@@ -146,24 +146,66 @@ def parse_owner_repo(row: dict):
 # =========================
 # 3) REST + GRAPHQL FETCH
 # =========================
+_TRANSIENT = {500, 502, 503, 504}
+_MAX_RETRIES = 5
+_BACKOFF_BASE = 10  # seconds; doubles each attempt
+
 def fetch_rest(url, params=None):
-    time.sleep(REQUEST_SLEEP)
-    r = requests.get(url, headers=HEADERS_REST, params=params)
-    if r.status_code == 200:
-        return r.json()
-    print(f"[REST] {r.status_code} for {url} :: {r.text[:200]}")
+    for attempt in range(_MAX_RETRIES):
+        try:
+            time.sleep(REQUEST_SLEEP)
+            r = requests.get(url, headers=HEADERS_REST, params=params, timeout=30)
+            if r.status_code == 200:
+                return r.json()
+            if r.status_code == 429:
+                wait = int(r.headers.get("Retry-After", 60))
+                print(f"[RATE-LIMIT] 429 on {url} — waiting {wait}s (attempt {attempt+1}/{_MAX_RETRIES})")
+                time.sleep(wait)
+                continue
+            if r.status_code in _TRANSIENT:
+                wait = _BACKOFF_BASE * (2 ** attempt)
+                print(f"[RETRY] {r.status_code} on {url} — waiting {wait}s (attempt {attempt+1}/{_MAX_RETRIES})")
+                time.sleep(wait)
+                continue
+            # 404, 403, 401, etc. — not transient, no point retrying
+            print(f"[REST] {r.status_code} for {url} :: {r.text[:200]}")
+            return None
+        except requests.exceptions.RequestException as e:
+            wait = _BACKOFF_BASE * (2 ** attempt)
+            print(f"[RETRY] Network error on {url}: {e} — waiting {wait}s (attempt {attempt+1}/{_MAX_RETRIES})")
+            time.sleep(wait)
+    print(f"[FAIL] Exhausted {_MAX_RETRIES} retries for {url}")
     return None
 
 def fetch_gql(query: str, variables: dict):
-    time.sleep(REQUEST_SLEEP)
-    r = requests.post(GRAPHQL_URL, headers=HEADERS_GQL, json={"query": query, "variables": variables})
-    if r.status_code == 200:
-        payload = r.json()
-        if "errors" in payload:
-            print(f"[GQL] errors: {payload['errors'][:1]}")
+    for attempt in range(_MAX_RETRIES):
+        try:
+            time.sleep(REQUEST_SLEEP)
+            r = requests.post(GRAPHQL_URL, headers=HEADERS_GQL,
+                              json={"query": query, "variables": variables}, timeout=30)
+            if r.status_code == 200:
+                payload = r.json()
+                if "errors" in payload:
+                    print(f"[GQL] errors: {payload['errors'][:1]}")
+                    return None
+                return payload
+            if r.status_code == 429:
+                wait = int(r.headers.get("Retry-After", 60))
+                print(f"[RATE-LIMIT] GQL 429 — waiting {wait}s (attempt {attempt+1}/{_MAX_RETRIES})")
+                time.sleep(wait)
+                continue
+            if r.status_code in _TRANSIENT:
+                wait = _BACKOFF_BASE * (2 ** attempt)
+                print(f"[RETRY] GQL {r.status_code} — waiting {wait}s (attempt {attempt+1}/{_MAX_RETRIES})")
+                time.sleep(wait)
+                continue
+            print(f"[GQL] {r.status_code} :: {r.text[:200]}")
             return None
-        return payload
-    print(f"[GQL] {r.status_code} :: {r.text[:200]}")
+        except requests.exceptions.RequestException as e:
+            wait = _BACKOFF_BASE * (2 ** attempt)
+            print(f"[RETRY] GQL network error: {e} — waiting {wait}s (attempt {attempt+1}/{_MAX_RETRIES})")
+            time.sleep(wait)
+    print(f"[FAIL] Exhausted {_MAX_RETRIES} GQL retries")
     return None
 
 # =========================
@@ -895,6 +937,7 @@ def process_csv(csv_path: str):
     total = len(rows)
     ok = 0
     skipped = 0
+    failed = []  # (owner, repo) pairs that raised an exception
 
     for i, row in enumerate(rows, start=1):
         owner, repo = parse_owner_repo(row)
@@ -911,8 +954,34 @@ def process_csv(csv_path: str):
             raise
         except Exception as e:
             print(f"[ERR] {owner}/{repo}: {repr(e)}")
+            failed.append((owner, repo))
 
-    print(f"\n[SUMMARY] processed={ok} skipped={skipped} total_rows={total}")
+    # Retry repos that raised exceptions (network blip, timeout, etc.)
+    if failed:
+        print(f"\n{'='*60}")
+        print(f"[RETRY PASS] Re-attempting {len(failed)} failed repo(s)...")
+        print(f"{'='*60}")
+        retry_failed = []
+        for owner, repo in failed:
+            print(f"\n[RETRY] {owner}/{repo}")
+            try:
+                process_repo(owner, repo)
+                ok += 1
+                print(f"[RETRY-OK] {owner}/{repo}")
+            except KeyboardInterrupt:
+                raise
+            except Exception as e:
+                print(f"[RETRY-FAIL] {owner}/{repo}: {repr(e)}")
+                retry_failed.append(f"{owner}/{repo}")
+
+        if retry_failed:
+            print(f"\n[UNRECOVERED] {len(retry_failed)} repo(s) still failed after retry:")
+            for name in retry_failed:
+                print(f"  - {name}")
+        else:
+            print(f"\n[RETRY PASS] All previously failed repos recovered successfully.")
+
+    print(f"\n[SUMMARY] processed={ok} skipped={skipped} failed={len(failed)} total_rows={total}")
 
 if __name__ == "__main__":
     process_csv("out/repos/github_repos_unique.csv")

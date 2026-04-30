@@ -43,7 +43,7 @@ OUTPUT_STATS = "out/exclusion_statistics.txt"
 INACTIVITY_MONTHS = 6
 MIN_LANGUAGES = 1     # Must have at least 1 programming language
 
-CUTOFF_DATE = datetime(2026, 3, 3, 0, 0, 0)
+CUTOFF_DATE = datetime(2026, 4, 25, 0, 0, 0)
 
 # =========================
 # HELPERS

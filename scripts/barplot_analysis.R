@@ -3,7 +3,7 @@ final_dataset <- read.csv("out/filtered_repo_dataset.csv", check.names = FALSE)
 commits_spreadsheet <- read.csv("out/all_commits_spreadsheet.csv", check.names = FALSE)
 
 # Create output folder if needed
-if (!dir.exists("figs")) dir.create("figs", recursive = TRUE)
+if (!dir.exists("figs/descriptive")) dir.create("figs/descriptive", recursive = TRUE)
 
 # Colors assigned by category name
 category_colors <- c(
@@ -48,11 +48,11 @@ draw_barplot_commits <- function() {
   box(lwd = 2)
 }
 
-postscript("figs/barplot_commits.eps", width = 4.5, height = 2.3, paper = "special", horizontal = FALSE)
+postscript("figs/descriptive/barplot_commits.eps", width = 4.5, height = 2.3, paper = "special", horizontal = FALSE)
 draw_barplot_commits()
 dev.off()
 
-png("figs/barplot_commits.png", width = 810, height = 415, res = 150)
+png("figs/descriptive/barplot_commits.png", width = 810, height = 415, res = 150)
 draw_barplot_commits()
 dev.off()
 
@@ -89,11 +89,11 @@ draw_barplot_docs <- function() {
   box(lwd = 2)
 }
 
-postscript("figs/barplot_docs.eps", width = 4.5, height = 2.3, paper = "special", horizontal = FALSE)
+postscript("figs/descriptive/barplot_docs.eps", width = 4.5, height = 2.3, paper = "special", horizontal = FALSE)
 draw_barplot_docs()
 dev.off()
 
-png("figs/barplot_docs.png", width = 810, height = 415, res = 150)
+png("figs/descriptive/barplot_docs.png", width = 810, height = 415, res = 150)
 draw_barplot_docs()
 dev.off()
 
@@ -160,11 +160,11 @@ draw_inflow_distribution <- function() {
          bty = "n", cex = 1.1, seg.len = 1.5)
 }
 
-postscript("figs/newcomer_inflow_distribution.eps", width = 5.5, height = 4.0, paper = "special", horizontal = FALSE)
+postscript("figs/descriptive/newcomer_inflow_distribution.eps", width = 5.5, height = 4.0, paper = "special", horizontal = FALSE)
 draw_inflow_distribution()
 dev.off()
 
-png("figs/newcomer_inflow_distribution.png", width = 990, height = 720, res = 150)
+png("figs/descriptive/newcomer_inflow_distribution.png", width = 990, height = 720, res = 150)
 draw_inflow_distribution()
 dev.off()
 
@@ -225,10 +225,10 @@ draw_inflow_owner <- function() {
          bty = "n", cex = 1.1, seg.len = 1.5)
 }
 
-postscript("figs/newcomer_inflow_owner.eps", width = 5.5, height = 4.0, paper = "special", horizontal = FALSE)
+postscript("figs/descriptive/newcomer_inflow_owner.eps", width = 5.5, height = 4.0, paper = "special", horizontal = FALSE)
 draw_inflow_owner()
 dev.off()
 
-png("figs/newcomer_inflow_owner.png", width = 990, height = 720, res = 150)
+png("figs/descriptive/newcomer_inflow_owner.png", width = 990, height = 720, res = 150)
 draw_inflow_owner()
 dev.off()

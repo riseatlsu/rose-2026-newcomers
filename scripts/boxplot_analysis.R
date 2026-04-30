@@ -6,7 +6,7 @@
 input_file <- "out/filtered_repo_dataset.csv"
 
 # Output folder
-output_dir <- "figs"
+output_dir <- "figs/descriptive"
 
 # Create output folder if it does not exist
 if (!dir.exists(output_dir)) {

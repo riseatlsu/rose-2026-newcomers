@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """
-Master runner for the entire newcomers-ros pipeline.
+Master runner for the newcomers-ros pipeline.
 
-Orchestrates:
-1. Data collection via pipeline scripts (00-11)
-2. Visualization generation
+Stages:
+  1. Package Discovery  (scripts 00-08)  — ROS index → GitHub repo mapping
+  2. Data Collection    (scripts 09-11)  — GitHub API fetch + exclusion filter
+  3. Newcomer Analysis  (scripts 12-19)  — inflow, contributions, PR outcomes, plots
 
-Run from project root: python run_pipeline.py
+Run from project root:
+
+  python run_pipeline.py                  # full pipeline
+  python run_pipeline.py --from-collection  # skip discovery, run 09 onward
+  python run_pipeline.py --from-analysis    # skip 00-11, run 12 onward
+  python run_pipeline.py --skip-discovery   # same as --from-collection
 """
 
 import os
@@ -16,13 +22,10 @@ import time
 from pathlib import Path
 from datetime import datetime
 
-# Get paths
 SCRIPT_DIR = Path(__file__).parent / "scripts"
 PROJECT_ROOT = Path(__file__).parent
-DESCRIPTIVE_STATS_DIR = PROJECT_ROOT / "scripts" / "descriptive_stats"
 
-# Define pipeline stages
-PIPELINE_SCRIPTS = [
+DISCOVERY_SCRIPTS = [
     "00_download_ros_index_json.py",
     "01_build_mapping_from_rosdistro.py",
     "02_join_index_with_rosdistro.py",
@@ -32,9 +35,27 @@ PIPELINE_SCRIPTS = [
     "06_diagnose_unresolved.py",
     "07_extract_unique_repos.py",
     "08_repo_overlap_table.py",
+]
+
+COLLECTION_SCRIPTS = [
     "09_extract_repo_features_and_commits.py",
     "10_build_final_repo_dataset.py",
     "11_apply_exclusion_criteria.py",
+    "12_newcomer_first_contributions.py",   # identifies newcomers from collected JSON
+    "13_newcomer_pr_outcomes.py",            # joins newcomers to collected PR JSON
+    "14_collect_pr_engagement.py",           # fetches PR comments/reviews from GitHub API
+]
+
+ANALYSIS_SCRIPTS = [
+    "15_inflow.py",
+    "16_plot_inflow.py",
+    "17_plot_documentation_metrics.py",
+    "18_plot_newcomers_stratified.py",
+    "19_newcomer_success.py",
+    "20_plot_newcomer_contributions.py",
+    "21_correlation_analysis.py",
+    "22_group_comparison_analysis.py",
+    "23_pr_engagement_analysis.py",
 ]
 
 # ============================================================================
@@ -42,200 +63,125 @@ PIPELINE_SCRIPTS = [
 # ============================================================================
 
 def print_section(title, level=1):
-    """Print a formatted section header."""
     if level == 1:
         print("\n" + "=" * 80)
         print(f"  {title}")
         print("=" * 80)
-    elif level == 2:
+    else:
         print("\n" + "-" * 80)
         print(f"  {title}")
         print("-" * 80)
 
 def print_step(step_num, total, script_name):
-    """Print a step indicator."""
     print(f"\n[{step_num}/{total}] {script_name}")
     print("   " + "─" * 76)
 
 def print_status(status, message):
-    """Print a status message."""
-    status_map = {
-        'ok': '✅',
-        'error': '❌',
-        'skip': '⊝',
-        'running': '▶',
-        'info': 'ℹ',
-    }
-    symbol = status_map.get(status, '•')
-    print(f"{symbol}  {message}")
+    symbols = {'ok': '✅', 'error': '❌', 'skip': '⊝', 'info': 'ℹ'}
+    print(f"{symbols.get(status, '•')}  {message}")
 
-def run_script(script_path, description=""):
-    """Run a Python script and return success status."""
+def run_script(script_path):
     try:
         result = subprocess.run(
             [sys.executable, str(script_path)],
             cwd=PROJECT_ROOT,
-            capture_output=False
+            capture_output=False,
         )
         return result.returncode == 0
     except Exception as e:
         print_status('error', f"Exception: {e}")
         return False
 
-# ============================================================================
-# PIPELINE STAGES
-# ============================================================================
+def run_stage(label, scripts, skip=False):
+    """Run a list of scripts as a named stage. Returns True if all succeeded."""
+    print_section(label, level=1)
 
-def run_data_pipeline(skip=False):
-    """Run the main data collection pipeline (scripts 00-11)."""
-    print_section("STAGE 1: DATA PIPELINE (Scripts 00-11)", level=1)
-    
     if skip:
-        print_status('skip', "Skipping data pipeline (already completed)")
+        print_status('skip', f"Skipping {label}")
         return True
-    
-    print_status('info', f"Running {len(PIPELINE_SCRIPTS)} data processing scripts")
-    print_status('info', f"Estimated time: 30-60 minutes (depends on GitHub API rate limits)")
-    
+
     failed = []
-    successful = []
-    start_time = time.time()
-    
-    for idx, script in enumerate(PIPELINE_SCRIPTS, 1):
-        script_path = SCRIPT_DIR / script
-        
-        if not script_path.exists():
-            print_status('skip', f"Script not found: {script}")
-            continue
-        
-        print_step(idx, len(PIPELINE_SCRIPTS), script)
-        
-        if run_script(script_path):
-            print_status('ok', f"Completed successfully")
-            successful.append(script)
-        else:
-            print_status('error', f"Failed with non-zero exit code")
-            failed.append(script)
-    
-    elapsed = (time.time() - start_time) / 60
-    
-    print_section(f"Data Pipeline Summary ({elapsed:.1f} minutes)", level=2)
-    print_status('info', f"Successful: {len(successful)}/{len(PIPELINE_SCRIPTS)}")
-    
-    if failed:
-        print_status('error', "Failed scripts:")
-        for script in failed:
-            print(f"           - {script}")
-        return False
-    
-    print_status('ok', "All data pipeline scripts completed successfully!")
-    return True
+    start = time.time()
 
-def run_visualizations(skip=False):
-    """Run all visualization generation scripts via run_all_plots.py."""
-    print_section("STAGE 2: VISUALIZATION GENERATION", level=1)
-    
-    if skip:
-        print_status('skip', "Skipping visualizations (already generated)")
-        return True
-    
-    # Run the master visualization script
-    script_file = DESCRIPTIVE_STATS_DIR / "run_all_plots.py"
-    
-    if not script_file.exists():
-        print_status('error', f"Script not found: {script_file}")
+    for idx, script in enumerate(scripts, 1):
+        path = SCRIPT_DIR / script
+        if not path.exists():
+            print_status('skip', f"Not found, skipping: {script}")
+            continue
+        print_step(idx, len(scripts), script)
+        if run_script(path):
+            print_status('ok', "Completed successfully")
+        else:
+            print_status('error', "Failed — check output above")
+            failed.append(script)
+
+    elapsed = (time.time() - start) / 60
+    print_section(f"{label} done ({elapsed:.1f} min)", level=2)
+
+    if failed:
+        print_status('error', f"Failed scripts: {', '.join(failed)}")
         return False
-    
-    print_status('info', "Running all visualization scripts...")
-    start_time = time.time()
-    
-    if run_script(script_file):
-        elapsed = (time.time() - start_time) / 60
-        print_section(f"Visualization Summary ({elapsed:.1f} minutes)", level=2)
-        print_status('ok', "All visualizations generated successfully")
-        return True
-    else:
-        print_section("Visualization Summary", level=2)
-        print_status('error', "Visualization generation failed")
-        return False
+
+    print_status('ok', "All scripts in this stage completed successfully")
+    return True
 
 # ============================================================================
 # MAIN
 # ============================================================================
 
 def print_welcome():
-    """Print welcome message."""
     print("\n")
     print("╔" + "═" * 78 + "╗")
-    print("║" + " " * 78 + "║")
-    print("║" + "  NEWCOMERS-ROS PIPELINE - Complete Analysis & Visualization Generator".center(78) + "║")
-    print("║" + " " * 78 + "║")
-    print("║" + "  Orchestrates: Data Collection → Visualization".center(78) + "║")
-    print("║" + " " * 78 + "║")
-    print("╚" + "═" * 78 + "╝")
-    print()
+    print("║" + "  NEWCOMERS-ROS PIPELINE".center(78) + "║")
+    print("║" + "  Discovery → Collection (incl. newcomer ID + PR data) → Analysis".center(78) + "║")
+    print("╚" + "═" * 78 + "╝\n")
 
-def print_summary(data_ok, viz_ok, total_time):
-    """Print final summary."""
-    print_section("FINAL SUMMARY", level=1)
-    
-    print(f"\nCompleted at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f"Total time: {total_time / 60:.1f} minutes ({total_time / 3600:.1f} hours)")
-    
-    print("\n  Pipeline Results:")
-    print_status('ok' if data_ok else 'error', "Stage 1: Data Pipeline")
-    print_status('ok' if viz_ok else 'error', "Stage 2: Visualizations")
-    
-    if data_ok and viz_ok:
-        print("\n" + "=" * 80)
-        print_status('ok', "ALL STAGES COMPLETED SUCCESSFULLY! 🎉")
-        print("=" * 80)
-        print_status('info', "Output files are in:")
-        print(f"           - {PROJECT_ROOT / 'out'}")
-        print(f"           - {PROJECT_ROOT / 'scripts' / 'descriptive_stats' / 'plots'}")
-    else:
-        print("\n" + "=" * 80)
-        print_status('error', "SOME STAGES FAILED - Check errors above")
-        print("=" * 80)
+def parse_args():
+    args = sys.argv[1:]
+    skip_discovery = '--skip-discovery' in args or '--from-collection' in args or '--from-analysis' in args
+    skip_collection = '--from-analysis' in args
+    return skip_discovery, skip_collection
 
 def main():
     print_welcome()
-    
-    # Get command line options
-    skip_data = '--skip-data' in sys.argv
-    skip_viz = '--skip-viz' in sys.argv
-    skip_all_data = '--skip-all-data' in sys.argv
-    
-    if skip_all_data:
-        skip_data = skip_viz = True
-    
-    print_status('info', "Command line options:")
-    if skip_data:
-        print("           - Skipping data pipeline")
-    if skip_viz:
-        print("           - Skipping visualizations")
-    if not (skip_data or skip_viz):
-        print("           - Running all stages (full pipeline)")
-    
-    start_time = time.time()
-    
-    # Run stages
-    data_ok = run_data_pipeline(skip=skip_data)
-    viz_ok = run_visualizations(skip=skip_viz)
-    
-    total_time = time.time() - start_time
-    
-    # Print summary
-    print_summary(data_ok, viz_ok, total_time)
-    
-    # Exit with appropriate code
-    sys.exit(0 if (data_ok and viz_ok) else 1)
+    skip_discovery, skip_collection = parse_args()
+
+    if skip_collection:
+        print_status('info', "Starting from Stage 3 (Newcomer Analysis — scripts 12-19)")
+    elif skip_discovery:
+        print_status('info', "Starting from Stage 2 (Data Collection — scripts 09-11)")
+    else:
+        print_status('info', "Running full pipeline (scripts 00-19)")
+
+    start = time.time()
+
+    ok1 = run_stage("STAGE 1: Package Discovery  (00-08)", DISCOVERY_SCRIPTS,  skip=skip_discovery)
+    ok2 = run_stage("STAGE 2: Data Collection   (09-14)", COLLECTION_SCRIPTS, skip=skip_collection)
+    ok3 = run_stage("STAGE 3: Newcomer Analysis (15-23)", ANALYSIS_SCRIPTS)
+
+    total = time.time() - start
+
+    print_section("FINAL SUMMARY", level=1)
+    print(f"\nCompleted at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"Total time:   {total / 60:.1f} min\n")
+    print_status('ok' if ok1 else ('skip' if skip_discovery else 'error'), "Stage 1: Package Discovery")
+    print_status('ok' if ok2 else ('skip' if skip_collection else 'error'), "Stage 2: Data Collection")
+    print_status('ok' if ok3 else 'error', "Stage 3: Newcomer Analysis")
+
+    all_ok = (ok1 or skip_discovery) and (ok2 or skip_collection) and ok3
+    print()
+    if all_ok:
+        print_status('ok', "Pipeline finished successfully.")
+        print_status('info', f"Outputs: {PROJECT_ROOT / 'out'}  |  {PROJECT_ROOT / 'figs'}")
+    else:
+        print_status('error', "One or more stages failed — check output above.")
+
+    sys.exit(0 if all_ok else 1)
 
 if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\n\n" + "=" * 80)
-        print_status('error', "Pipeline interrupted by user")
-        print("=" * 80)
+        print("\n")
+        print_status('error', "Interrupted by user.")
         sys.exit(1)

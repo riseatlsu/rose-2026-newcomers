@@ -1,0 +1,33 @@
+Spearman Correlations: Repository Characteristics vs. Total Newcomer Inflow
+(BH-corrected p-values; α = 0.05)
+
+--------------------------------------------------------------------------------
+Variable                                N        ρ    p (adj.)   Sig      Effect
+--------------------------------------------------------------------------------
+Contributors                          405   +0.678      <.0001   ***       large
+Forks                                 405   +0.545      <.0001   ***       large
+Open issues                           405   +0.541      <.0001   ***       large
+Merged PRs                            405   +0.533      <.0001   ***       large
+Closed issues                         405   +0.512      <.0001   ***       large
+Stars                                 405   +0.442      <.0001   ***    moderate
+Watchers                              405   +0.442      <.0001   ***    moderate
+Commits (total)                       405   +0.440      <.0001   ***    moderate
+Avg. commits / month                  405   +0.384      <.0001   ***    moderate
+Avg. PR close time (days)             378   +0.269      <.0001   ***       small
+Repository age (months)               405   +0.218      <.0001   ***       small
+Has PR template                       405   +0.216      <.0001   ***       small
+Has CONTRIBUTING                      405   +0.203      <.0001   ***       small
+Has Code of Conduct                   405   +0.171      0.0008   ***       small
+CONTRIBUTING size (KB)                405   +0.169      0.0008   ***       small
+Has README                            405   -0.112      0.0302     *       small
+Has newcomer labels                   405   -0.091      0.0781        negligible
+Has issue template                    405   -0.061      0.2453        negligible
+Is organization                       405   +0.042      0.4180        negligible
+README size (KB)                      405   -0.012      0.8053        negligible
+--------------------------------------------------------------------------------
+
+Significance: * p<.05  ** p<.01  *** p<.001  (Benjamini-Hochberg FDR)
+Effect size (|ρ|): negligible <.10, small .10–.29, moderate .30–.49, large ≥.50
+
+Dependent variable: total newcomers per repo over the study window
+  Mean  = 3.39   Median = 2.0   SD = 5.45   Range = 0–61

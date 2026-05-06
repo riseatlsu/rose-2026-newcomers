@@ -1,12 +1,62 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:13:33Z",
+    "fetched_at": "2026-05-06T18:58:43Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "moveit",
-    "repo": "moveit_task_constructor"
+    "repo": "moveit_task_constructor",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "4b94350370952ed6f0ad9ff25ab962292a326106",
+      "author": "Daniel García López",
+      "author_login": "DaniGarciaLopez",
+      "date": "2026-04-23T17:45:14Z",
+      "message": "LimitSolutions: prevent child compute calls after max_solutions is reached (#745)"
+    },
+    {
+      "sha": "e217ddfad77fa957944994ec00bbb571bf9748b0",
+      "author": "Robert Haschke",
+      "author_login": "rhaschke",
+      "date": "2026-04-07T14:21:38Z",
+      "message": "Merge fixup"
+    },
+    {
+      "sha": "f4c17839ad3a3074d823679cf62545d65a8d09b8",
+      "author": "Robert Haschke",
+      "author_login": "rhaschke",
+      "date": "2026-04-07T14:14:56Z",
+      "message": "Partially revert #733\n\npybind11_catkin is pulled in as a dependency of py_binding_tools.\nJust keep the removal of explicit find_package(pybind11)"
+    },
+    {
+      "sha": "a7e3961e2031c7eb8e9398ea6587270e923e4aca",
+      "author": "Robert Haschke",
+      "author_login": "rhaschke",
+      "date": "2026-04-07T08:50:41Z",
+      "message": "Fix #737 (pruning in fallback stages with a connect stage) (#742)\n\n* Add unit test for #737\n* Consider pruning property in Connect stage\n   Even if pruning was disabled, pruning could sneak in via the Connect stage.\n* Shift definition of pruning property's default\n   Previously, it was explicitly disabled in Task's constructor.\n   Child containers inherited the setting from their parent, i.e. ultimately the task.\n   However, this meant that the property remained undefined for standalone containers.\n   Now, the default value is declared in each container.\n   Additionally, the property is still inherited from the parent.\n* Reenable state before passing it to Fallbacks child - fixing the pruning problem"
+    },
+    {
+      "sha": "a3d4e742228b169b048a8884673f14de51d3270c",
+      "author": "Robert Haschke",
+      "author_login": "rhaschke",
+      "date": "2026-03-28T10:53:38Z",
+      "message": "CI: Update GitHub Actions"
+    },
+    {
+      "sha": "c13fe5c5e6f82406aa061864daa39377d36aa854",
+      "author": "Robert Haschke",
+      "author_login": "rhaschke",
+      "date": "2026-03-26T15:17:13Z",
+      "message": "Directly lift solutions of SerialContainer (#730)\n\nTo avoid the impression of starvation, directly lift solutions instead of enumerating and sorting them first.\nSorting is handled in the parent's container too."
+    },
+    {
+      "sha": "884844b755131339b8771f430f4ec8371af429be",
+      "author": "Demonmasterlqx",
+      "author_login": "Demonmasterlqx",
+      "date": "2026-03-06T20:01:42Z",
+      "message": "Mention InitStageException's type in its what() method (#738)\n\nCo-authored-by: Robert Haschke <rhaschke@users.noreply.github.com>"
+    },
     {
       "sha": "369cc9767943cc9977cb98c5c3e8ecddedc00188",
       "author": "v4hn",

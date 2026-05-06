@@ -1,12 +1,125 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T09:37:02Z",
+    "fetched_at": "2026-05-06T19:16:07Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "MRPT",
-    "repo": "mrpt_ros_bridge"
+    "repo": "mrpt_ros_bridge",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "03e471b0be74aebfb6761c254e94e8c5fbfe00fe",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-24T18:30:25Z",
+      "message": "3.5.3"
+    },
+    {
+      "sha": "c11d1bbbf7ed8210419a282e7fe28de8f8bd768a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-24T18:30:14Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "6c2cc2caec1bd71a6185e16541313377d135775e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T22:08:49Z",
+      "message": "Merge pull request #8 from MRPT/fix/potential-ub-reinterpret-cast\n\nFIX: Potential UB for reinterpret_cast"
+    },
+    {
+      "sha": "3c03c357487df5e48312417e1711a19de4688894",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T21:58:34Z",
+      "message": "FIX: Potential UB for reinterpret_cast"
+    },
+    {
+      "sha": "af7b869bbbb5f40845d19d655c8708c1fefc378e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T17:33:24Z",
+      "message": "3.5.2"
+    },
+    {
+      "sha": "d1a23ccaa753512d026605c145e5eff48b050924",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T17:33:15Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "e6f4aa8e390941678777ce45052768b40db28f82",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T15:12:18Z",
+      "message": "Merge pull request #7 from MRPT/fix/gps-nmea-regression\n\nFix/gps nmea regression"
+    },
+    {
+      "sha": "bb0ac0e4dcc4bcc32c2c750f7c2ba0c81c6ec717",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T14:59:31Z",
+      "message": "Add GPS unit tests"
+    },
+    {
+      "sha": "3e664903830e689b195f91693f43fd8ea0db43c9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T14:52:02Z",
+      "message": "FIX: Regression in populating GPS ROS2 messages for mrpt>=2.15.11"
+    },
+    {
+      "sha": "0e4ead0cb4285007b2594ed13c59602b3924bbb0",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-06T07:52:29Z",
+      "message": "3.5.1"
+    },
+    {
+      "sha": "2b6b83827811e121336730f02931e50d2f04d4c9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-06T07:52:22Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "3266f39022cf62a0ffbcc7f7d7232eb30482a843",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-05T23:40:08Z",
+      "message": "Merge pull request #6 from MRPT/fix/new-mrpt-api\n\nUpdate to build against mrpt >=2.15.13"
+    },
+    {
+      "sha": "59a5894e5d252100ce4d9bd9fdd1daf2e4652126",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-05T23:33:53Z",
+      "message": "Update to build against mrpt >=2.15.13 (pointcloud field names as std::string instead of string_view)"
+    },
+    {
+      "sha": "a59259c580758917277057627623c75babae250b",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-08T17:55:00Z",
+      "message": "Merge pull request #5 from MRPT/feat/new-gps-obs-fields\n\nSupport new MRPT 2.15.11 GPS data fields"
+    },
+    {
+      "sha": "d5360ba406c8b3abdac8aad9fde774f23bd55258",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-08T17:49:16Z",
+      "message": "Add formatter clang-format script"
+    },
+    {
+      "sha": "8f6b7731ec06536dffeca1c5b2b84283679b7863",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-08T17:23:49Z",
+      "message": "Support new MRPT 2.15.11 GPS data fields"
+    },
     {
       "sha": "9662ec71350a878e5bd3bcefd5bda47e9990be41",
       "author": "Jose Luis Blanco-Claraco",

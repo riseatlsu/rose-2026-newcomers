@@ -1,12 +1,62 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T15:04:18Z",
+    "fetched_at": "2026-05-06T19:26:52Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "NVIDIA-ISAAC-ROS",
-    "repo": "greenwave_monitor"
+    "repo": "greenwave_monitor",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "544eab035178d0aaae9b66711cc59fb80a664b55",
+      "author": "RobbieG15",
+      "author_login": "RobbieG15",
+      "date": "2026-04-08T18:26:38Z",
+      "message": "Fix build system for windows targets (#38)\n\nFix build system for windows targets\n\nSigned-off-by: Robert Greenslade <robert.greenslade@resonantsciences.com>\nSigned-off-by: Robert Greenslade <robbieg1515@gmail.com>"
+    },
+    {
+      "sha": "6f5c134bd731c4470fb7bc00887ad4cf582e0778",
+      "author": "Sean Gillen",
+      "author_login": "sgillen",
+      "date": "2026-02-27T23:03:13Z",
+      "message": "Changelog and version bump for 1.0.0 release (#37)\n\n* Add CHANGELOG for 1.0.0"
+    },
+    {
+      "sha": "0bb90db42a06c4ada3d05ccff54c430b31d8552e",
+      "author": "bmchalenv",
+      "author_login": "bmchalenv",
+      "date": "2026-02-27T21:53:38Z",
+      "message": "Fix flakey minimal publisher shutdown (#36)\n\nSigned-off-by: Blake McHale <bmchale@nvidia.com>"
+    },
+    {
+      "sha": "dbae71f6ca32443f5d485d1f3d317cdeadce18f7",
+      "author": "bmchalenv",
+      "author_login": "bmchalenv",
+      "date": "2026-02-27T21:36:52Z",
+      "message": "Fix errors overlaying on topics in ncurses frontend (#35)\n\nLogs are now directed to a logfile instead of the screen by default. \n---------\n\nSigned-off-by: Blake McHale <bmchale@nvidia.com>"
+    },
+    {
+      "sha": "07040696253a02a157bc6b1593986906ac3bbc77",
+      "author": "bmchalenv",
+      "author_login": "bmchalenv",
+      "date": "2026-02-27T19:18:46Z",
+      "message": "Fix issue #23: prevent duplicate diagnostics when external node is already publishing (#33)\n\nFixes #23.\n\nSubscribe to /diagnostics in GreenwaveMonitor to track topic names already published externally. add_topic() now returns an error if a topic's diagnostics are already being published by an external node, preventing duplicate and potentially conflicting diagnostic entries.\n\n----\nSigned-off-by: Blake McHale <bmchale@nvidia.com>"
+    },
+    {
+      "sha": "9dda9325125c77b7eb4e833778763db13afdff53",
+      "author": "bmchalenv",
+      "author_login": "bmchalenv",
+      "date": "2026-02-26T21:34:54Z",
+      "message": "Unify timestamp checks and fix headerless FPS checks (#31)\n\nFixes #18 . Also migrates the time check logic to one shared class configured with flags. This unifies logic between node and message time allowing for them to both verify similar failure cases. The current checks that can be enabled are:\n\ncheckFpsJitter: the normal check previously implemented where we produce diagnostic errors if the time between frames is ever outside of the FPS tolerance\ncheckFpsWindow: a new check that uses the average frame rate from the FPS window to evaluate if it is out of range. This is useful for timestamps that have high variance and may trigger the FpsJitter check frequently.\ncheckIncreasing: same check from before but also being applied to node time now too. Makes sure time is always increasing.\nAlongside the new checks there is a ROS parameter gw_time_check_preset. This parameter accepts presets HeaderWithFallback, HeaderOnly, NodeOnly, and None. The HeaderWithFallback configures the tests to use message time when a message timestamp exists and node time when it does not. None does not change the configuration and allows the user to fully specify the checks they want to be enabled. The *Only presets enable flags specifically for Header or Node time."
+    },
+    {
+      "sha": "40a70102517a2c27001618b2b8e4f33914a09d65",
+      "author": "bmchalenv",
+      "author_login": "bmchalenv",
+      "date": "2026-02-26T20:19:13Z",
+      "message": "Remove ament_target_dependencies to match ROS 2 Rolling (#32)\n\nApparently ROS 2 on rolling is fully deprecating ament_target_dependencies 😮 #572\n\nUpdate the Cmakelist to do the same. Recently in Jan 2026 it was fully removed. The post I linked is the reasons for doing it.\n\n---\nSigned-off-by: Blake McHale <bmchale@nvidia.com>"
+    },
     {
       "sha": "3fd89babe257aa5391bff169c50a7159cff3e56b",
       "author": "Sean Gillen",

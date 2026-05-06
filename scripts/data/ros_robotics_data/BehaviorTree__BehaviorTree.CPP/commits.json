@@ -1,12 +1,83 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T12:22:35Z",
+    "fetched_at": "2026-05-06T19:21:08Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "BehaviorTree",
-    "repo": "BehaviorTree.CPP"
+    "repo": "BehaviorTree.CPP",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "e6754eeb550f0c76b82da42e377a4d807ce51a6b",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-07T19:26:09Z",
+      "message": "Merge pull request #1128 from XinyuKhan/patch-1\n\nRename header guard for shared_library.h"
+    },
+    {
+      "sha": "8b2c01f76478d490ca5f74c5937a8ec75131ac7a",
+      "author": "Xinyu Han",
+      "author_login": "XinyuKhan",
+      "date": "2026-04-07T08:46:34Z",
+      "message": "Rename header guard for shared_library.h"
+    },
+    {
+      "sha": "67cf6df06919473b58c4a43ad8a9c0e3afdad22f",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-06T08:59:06Z",
+      "message": "Merge pull request #1126 from BehaviorTree/dependabot/github_actions/prefix-dev/setup-pixi-0.9.5\n\nBump prefix-dev/setup-pixi from 0.9.4 to 0.9.5"
+    },
+    {
+      "sha": "7119df95a17086f55e3690cf8d7b7663b59319d0",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-06T08:58:43Z",
+      "message": "Merge pull request #1127 from botsandus/add-sleep-override\n\nAdd `Tree::wakeUpSignal()` getter"
+    },
+    {
+      "sha": "fbcdf4189e436b73f29113de513fc6792c1166db",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-06T08:57:33Z",
+      "message": "Merge pull request #1121 from PickNikRobotics/fix-subtree-literal-numeric-types\n\nPreserve numeric types for literal subtree port values"
+    },
+    {
+      "sha": "e60501df1bf7d117a97a34d689dc9bb9cb848d8e",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-04-05T19:51:18Z",
+      "message": "version 2\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "de7390b5d7acded73dde571ef01b8b0b960f11b2",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-04-04T12:23:01Z",
+      "message": "lint\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "5ec2e9bf8fcb54e22944b3b573b63abe8dd5ca51",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-04-04T11:29:24Z",
+      "message": "Add support for custom sleep override function in Tree class\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "43bb4563dd758bfb95fe494c579b534ed4497b04",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-03T09:34:49Z",
+      "message": "Bump prefix-dev/setup-pixi from 0.9.4 to 0.9.5\n\nBumps [prefix-dev/setup-pixi](https://github.com/prefix-dev/setup-pixi) from 0.9.4 to 0.9.5.\n- [Release notes](https://github.com/prefix-dev/setup-pixi/releases)\n- [Commits](https://github.com/prefix-dev/setup-pixi/compare/v0.9.4...v0.9.5)\n\n---\nupdated-dependencies:\n- dependency-name: prefix-dev/setup-pixi\n  dependency-version: 0.9.5\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "5e5f65b9475e8fb55484be2a66be103349402acb",
+      "author": "Ladislav Skvarka",
+      "author_login": "L4co77",
+      "date": "2026-03-12T08:59:21Z",
+      "message": "Preserve numeric types for literal subtree port values\n\nWhen literal values are passed to SubTree ports (not blackboard remapping),\ndetect numeric types (int64_t, double) before storing them in the child\nblackboard. Previously all literals were stored as std::string, which caused\ntype-mismatch errors in Script expressions that tried to do arithmetic.\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+    },
     {
       "sha": "3ff6a32ba0497a08519c77a1436e3b81eff1bcd6",
       "author": "Davide Faconti",

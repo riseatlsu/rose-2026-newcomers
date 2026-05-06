@@ -1,12 +1,776 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:15:33Z",
+    "fetched_at": "2026-05-06T18:53:14Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "frankaemika",
-    "repo": "franka_ros2"
+    "repo": "franka_ros2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "652adeaa373622aaf583a8fa4219251f364a7174",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-05-04T10:50:46Z",
+      "message": "bump the version"
+    },
+    {
+      "sha": "bc2ef5d05051369b98c2a81d3b03f4f01b56ea94",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-28T09:58:09Z",
+      "message": "Pull request #248: Feat/recover from hardware\n\nMerge in MOCTRL/franka_ros2 from feat/recover-from-hardware to humble\n\n* commit 'a0df469dce0c1bb6da02b7989c48ea7e6ea6e1bb':\n  chore: remove the jazzy leftovers\n  test: uncomment the action test\n  update changelog\n  fix the setLoad bug and add Ptpmotion exception misses tests\n  removed the reconnect function\n  refactor: replace running flags with ControlMode enum\n  test: add re-activation tests and disable segfaulting PTP tests\n  test: add tests for the error recoverable franka hardware interface\n  feat: recoverable franka hardware interface"
+    },
+    {
+      "sha": "a0df469dce0c1bb6da02b7989c48ea7e6ea6e1bb",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-27T11:15:55Z",
+      "message": "chore: remove the jazzy leftovers"
+    },
+    {
+      "sha": "35482152644585a93ff63bf0b1d60d44f9f6e41c",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-10T14:20:44Z",
+      "message": "test: uncomment the action test"
+    },
+    {
+      "sha": "af8ba87a47156b12d23c430b4a359bd6fc047d9a",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-07T16:54:01Z",
+      "message": "update changelog"
+    },
+    {
+      "sha": "176d5fc68e0714675c6b5483d1a8cdab721edfa1",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-09T13:28:11Z",
+      "message": "fix the setLoad bug and add Ptpmotion exception misses tests"
+    },
+    {
+      "sha": "bbdb4ed56e9097de943c41052e88a20f484dab34",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-09T12:49:43Z",
+      "message": "removed the reconnect function"
+    },
+    {
+      "sha": "84b56384f1951e85e06148b83a7f3bbff87a98cb",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-08T10:22:58Z",
+      "message": "refactor: replace running flags with ControlMode enum\n\nReplace 10 boolean flags (6 running + 4 first_update) with a single\nControlMode enum and one needs_initial_command bool. This eliminates\nthe risk of forgetting to reset flags during error recovery and makes\nthe write/perform_command_mode_switch paths cleaner.\n\nUse std::copy instead of vector assignment in initializePositionCommands\nto avoid heap reallocation that would invalidate command interface\npointers."
+    },
+    {
+      "sha": "b8b0297cbd8f4bfdf05587420173406c92374792",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-08T09:24:03Z",
+      "message": "test: add re-activation tests and disable segfaulting PTP tests\n\nAdd unit tests verifying that write() blocks until read() provides\nfresh state after on_activate() is called again (error recovery path).\nCovers joint position, cartesian pose, and cartesian pose with elbow.\nDisable 3 pre-existing PTP motion tests that segfault on teardown."
+    },
+    {
+      "sha": "8341bab66d09957b0b8627e417a6ffe6ad176a7f",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-07T16:53:49Z",
+      "message": "test: add tests for the error recoverable franka hardware interface"
+    },
+    {
+      "sha": "160166b5c5b53fd79894792ca693ffdf9b4a7f93",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-07T16:37:49Z",
+      "message": "feat: recoverable franka hardware interface"
+    },
+    {
+      "sha": "fd53f4ceec363bb493459350f2bfb843ceb1b588",
+      "author": "Guillermo Gomez Pena",
+      "author_login": "gomezgu",
+      "date": "2026-04-22T15:52:28Z",
+      "message": "Pull request #246: fix: fr3 urdf updated\n\nMerge in MOCTRL/franka_ros2 from fix/urdf-version to humble\n\n* commit '5c77ad23c9c07bcbef3b8fb161a0d3d9b861e539':\n  fix: segmentation fault errors from unit tests\n  fix: fr3 urdf updated"
+    },
+    {
+      "sha": "5c77ad23c9c07bcbef3b8fb161a0d3d9b861e539",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-04-22T15:27:20Z",
+      "message": "fix: segmentation fault errors from unit tests"
+    },
+    {
+      "sha": "781cf3a1a4b6d03c6b9ec6a90d94d6258c416bd2",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-04-22T10:10:56Z",
+      "message": "fix: fr3 urdf updated"
+    },
+    {
+      "sha": "874c125dec786724c900b2564cc13fed38fdc270",
+      "author": "Ömer Aydin",
+      "author_login": "omzo8",
+      "date": "2026-04-10T07:02:58Z",
+      "message": "Pull request #240: Filename change\n\nMerge in MOCTRL/franka_ros2 from hotfix/filename to humble\n\n* commit 'a987e06ae7bec9ccd09362134d1de7644c05c7c2':\n  fix: xacro filename"
+    },
+    {
+      "sha": "a987e06ae7bec9ccd09362134d1de7644c05c7c2",
+      "author": "Oemer Aydin",
+      "author_login": "omzo8",
+      "date": "2026-04-08T13:41:22Z",
+      "message": "fix: xacro filename"
+    },
+    {
+      "sha": "6b6420ced713d10d9e968379016f97239d2fe502",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-08T13:45:33Z",
+      "message": "Merge branch 'PRCUN-6045/triple-buffer-robot-state-broadcaster' into humble"
+    },
+    {
+      "sha": "5b0b630c56fd2cdbd2b80cfcf552fbeb2225cc15",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-08T13:23:52Z",
+      "message": "docs: Add migration guide for best_effort QoS breaking change\n\nAdd C++ and Python subscriber examples showing how to switch from\nthe default reliable QoS to best_effort for the broadcaster\nconvenience topics."
+    },
+    {
+      "sha": "d3ab2ea6857ab8f97361cdd9f88beee136788b6b",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-08T12:32:58Z",
+      "message": "Fix clang-tidy warnings in async_buffer.hpp\n\nAdd [[nodiscard]] to is_consistent(), replace C-style array with\nstd::array, and suppress misc-non-private-member-variables-in-classes\nfor the POD-like State struct members."
+    },
+    {
+      "sha": "b53f8f2f16fd1a56aa0b0e74a90f4ed234be4987",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-07T15:23:40Z",
+      "message": "test: update the test broadcaster initialization"
+    },
+    {
+      "sha": "822d3741270a07c38c2e8824750483514b4e863a",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-07T13:31:48Z",
+      "message": "docu: add docu for the franka robot state broadcaster convenience topics"
+    },
+    {
+      "sha": "3943133ddf1f391338ab341f566504f2a0bb3605",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-07T12:11:37Z",
+      "message": "doc: Update CHANGELOG for franka_robot_state_broadcaster refactor"
+    },
+    {
+      "sha": "637239f3e30a1c19c1ea27f3b1bea600d17539ab",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-07T12:11:37Z",
+      "message": "test: Update FrankaRobotStateBroadcaster tests for AsyncBuffer"
+    },
+    {
+      "sha": "7233ddf09578d5c7164cc57f8ba9f8e2528825a4",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-07T12:11:36Z",
+      "message": "chore: Remove obsolete lock parameters from FrankaRobotStateBroadcaster config files"
+    },
+    {
+      "sha": "7947ce2622e0428c36fceb4f55983c5207478ea0",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-07T12:11:36Z",
+      "message": "BREAKING_CHANGE: Replace blocking mutex in franka_robot_state_broadcaster with lock-free AsyncBuffer\n\nbreaking change is the QoS for the convenience topic downgraded to the best_effort to not to block the reliable robot state topic. Everybody who is using the convenience topics for control are recommended to use the robot_state topic with the Reliable QoS. It's always better to use the states provided through the ros2_control state interfaces as they are the one guaranteed to be real time."
+    },
+    {
+      "sha": "b38678d685e2a3c16bc1b680f2380e48e9c7b41c",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-07T12:11:36Z",
+      "message": "feat: Add `convenience_publish_rate` parameter to FrankaRobotStateBroadcaster"
+    },
+    {
+      "sha": "3b370dfc2dcbcb911d810da1b80753a09350684b",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-04-07T12:11:36Z",
+      "message": "feat: Add lock-free AsyncBuffer utility"
+    },
+    {
+      "sha": "4aa9f3de41a83dec53ba17c273af4e2b3e99a250",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-04-01T07:29:16Z",
+      "message": "chore: Adding .gitattributes to avoid merge conflicts with .md/.rst files"
+    },
+    {
+      "sha": "3067a31866a971889adccd322f85d8c3bfb6533a",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-27T15:25:15Z",
+      "message": "Pull request #226: BFFTRAC-2633 use fake hardware humble\n\nMerge in MOCTRL/franka_ros2 from BFFTRAC-2633-use-fake-hardware-humble to humble\n\n* commit 'c567718deca5db997a968069dc882dfd0ed70c6b':\n  chore: Adapting to the swerve drive changes in the mobile teleop launch file\n  chore: Bumping franka_description version to 2.7.0\n  fix: Re-adding tests for fake hardware"
+    },
+    {
+      "sha": "c567718deca5db997a968069dc882dfd0ed70c6b",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-27T08:01:02Z",
+      "message": "chore: Adapting to the swerve drive changes in the mobile teleop launch file"
+    },
+    {
+      "sha": "9f2a72fa003e94fd5eeb3a0734980cb008ea3c75",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-25T14:39:40Z",
+      "message": "chore: Bumping franka_description version to 2.7.0"
+    },
+    {
+      "sha": "938b3b07b5c9d2682eec5efd3c1b8ac84a00b8fb",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-25T14:12:38Z",
+      "message": "fix: Re-adding tests for fake hardware"
+    },
+    {
+      "sha": "a2e480f939bdbc6851bc7918fa664e11c8fc6ba7",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-26T12:26:12Z",
+      "message": "Merge branch 'bitbucket/feat/PRCUN-6181-swerve-drive-controller-humble' into humble"
+    },
+    {
+      "sha": "ef5e583783a58a247f4a2a75ad5970725976aaab",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-25T14:59:27Z",
+      "message": "feat: added unit tests for kinematics and odometry"
+    },
+    {
+      "sha": "4d3a4a6bb01b2c061d54e02cbf62740a2f0026d1",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-25T13:37:12Z",
+      "message": "chore: cleaned up controllers from jazzy"
+    },
+    {
+      "sha": "b9c7eb03d30e50de984a8ccf9534070562699743",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-25T13:28:21Z",
+      "message": "added missing diff drive controller dependency"
+    },
+    {
+      "sha": "4399aa758e95ff9c813bd5fc41730af96b7faadc",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-25T13:22:29Z",
+      "message": "chore: humble adaptations"
+    },
+    {
+      "sha": "d577c633f634722a407ce163837e5703706ff607",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-25T13:22:29Z",
+      "message": "backport 'feat/PRCUN-6181-swerve-drive-controller' into humble"
+    },
+    {
+      "sha": "cb3e5213d3303585d37b253c2eae1bd4b1f118e0",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-25T09:04:29Z",
+      "message": "Pull request #221: PRCUN-6159 docu maintenance\n\nMerge in MOCTRL/franka_ros2 from PRCUN-6159-docu-maintenance to humble\n\n* commit '544a64ebf38b1f422edb15c744da57e220618169':\n  fix: Fix warnings, wrong launch commands and links\n  docs: If a new tag is created, it creates a new release\n  chore: Updating docu"
+    },
+    {
+      "sha": "544a64ebf38b1f422edb15c744da57e220618169",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-23T09:36:19Z",
+      "message": "fix: Fix warnings, wrong launch commands and links"
+    },
+    {
+      "sha": "a946b64b74dae46c8e2d253ad25d22c3066d28e4",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-20T14:55:16Z",
+      "message": "docs: If a new tag is created, it creates a new release"
+    },
+    {
+      "sha": "17aa117a2f974d656116809eab8028bf15cc2e1d",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-20T14:01:57Z",
+      "message": "chore: Updating docu"
+    },
+    {
+      "sha": "eff033efe2835c765f842f1e171834c98870f4ae",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-17T17:02:05Z",
+      "message": "fix: updated docu to not build libfranka tests"
+    },
+    {
+      "sha": "6a1019a13af0c686179f244e3bf932ec5eaf72fe",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-12T14:27:53Z",
+      "message": "Pull request #215: Feat/PRCUN-6158 tmr ik controller humble\n\nMerge in MOCTRL/franka_ros2 from feat/PRCUN-6158-tmr-ik-controller-humble to humble\n\n* commit '4b501c7d01c367e6c1ff4912b561664715111793':\n  fix: clang tidy\n  fix: formatting\n  fix: humble adaptations\n  refactor: swerve ik controller"
+    },
+    {
+      "sha": "4b501c7d01c367e6c1ff4912b561664715111793",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-12T12:58:21Z",
+      "message": "fix: clang tidy"
+    },
+    {
+      "sha": "32ee218c42a7c43f36e7d0ef949447538e066392",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-12T10:16:00Z",
+      "message": "fix: formatting"
+    },
+    {
+      "sha": "e7677adde1f19d9cfee655f4350d51951ad58d3b",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T17:11:48Z",
+      "message": "fix: humble adaptations"
+    },
+    {
+      "sha": "16b0de381531cf8a42b3a2e5219118dd1cbcfdcb",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T13:56:31Z",
+      "message": "refactor: swerve ik controller\n\nfix: used franka cartesian velocity semantic component interface to unify examples in gazebo\n\ncleanup : removed xacro\n\ncleanup\n\nfix: formatting, renaming, PR review\n\nfeat: added tests, cleaned up unused params\n\nfix: disable spamming log\n\nfix: tests updated\n\nfix: use base link to visualize in rviz\n\nfix: changelog\n\nchore: ik cleanup"
+    },
+    {
+      "sha": "7ed045886cdfaf60810e5bf7450f1d56ccb6c8f4",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-10T15:19:00Z",
+      "message": "bump version 2.3.0"
+    },
+    {
+      "sha": "d5653faa91fa79148378285e06ba5ef4d2957140",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-10T13:28:51Z",
+      "message": "Pull request #211: Feat/PRCUN-6130 gazebo launch file tests humble\n\nMerge in MOCTRL/franka_ros2 from feat/PRCUN-6130-gazebo-launch-file-tests-humble to humble\n\n* commit 'bfee17713538782eba31cce967f5b93539051720':\n  fix: changelog updated\n  chore: docu updated\n  feat: grouped launch files, added tests for different controllers"
+    },
+    {
+      "sha": "bfee17713538782eba31cce967f5b93539051720",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-09T16:40:13Z",
+      "message": "fix: changelog updated"
+    },
+    {
+      "sha": "77146180c3b657326b8f0d2c737a04dd4a4b49a9",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-05T09:25:06Z",
+      "message": "chore: docu updated"
+    },
+    {
+      "sha": "2d2713e7d2f0017c7eabfc8e86670c1e9d6b0d1c",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-04T14:30:22Z",
+      "message": "feat: grouped launch files, added tests for different controllers"
+    },
+    {
+      "sha": "9d17e66a1881fdb339e17e81fb21c847dc3667de",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-06T09:31:05Z",
+      "message": "Pull request #209: Feat/PRCUN-5837 integration launch on jenkins humble\n\nMerge in MOCTRL/franka_ros2 from feat/PRCUN-5837-integration-launch-on-jenkins-humble to humble\n\n* commit 'd0dbb5df30e3266ec510125092d8a064182194a5':\n  fix: disable humble hardware tests due to BFFTRAC-2632\n  fix: define workspace as home for ros logs\n  fix: restored cleanWs\n  fix: removed groovy api, added pure bash script from libfranka\n  feat: reworked franka_ros2 jenkins pipeline (incremental build) feat: added FERobotAPI in jenkins pipelines for reuse feat: removed integration tests packages, moved tests where they belong"
+    },
+    {
+      "sha": "d0dbb5df30e3266ec510125092d8a064182194a5",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-06T08:20:13Z",
+      "message": "fix: disable humble hardware tests due to BFFTRAC-2632"
+    },
+    {
+      "sha": "6b6574cc58a71205ca46adac34a9de4bc5ca0b0a",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-05T16:45:54Z",
+      "message": "fix: define workspace as home for ros logs"
+    },
+    {
+      "sha": "bcead1c76676d6e5a02c8ad952422cdb8e27eb33",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-05T13:15:36Z",
+      "message": "fix: restored cleanWs"
+    },
+    {
+      "sha": "5a33427cf23d86af8ae8fb619b6f1f188162ea18",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-04T17:35:53Z",
+      "message": "fix: removed groovy api, added pure bash script from libfranka"
+    },
+    {
+      "sha": "9adebb7e60436615e705ffb6bd4d8df5f234136b",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-02T09:20:05Z",
+      "message": "feat: reworked franka_ros2 jenkins pipeline (incremental build)\nfeat: added FERobotAPI in jenkins pipelines for reuse\nfeat: removed integration tests packages, moved tests where they belong"
+    },
+    {
+      "sha": "11633352e6da5d37253999922af2828be81ce6cf",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-03-05T10:03:12Z",
+      "message": "Pull request #207: Humble gazebo sensors\n\nMerge in MOCTRL/franka_ros2 from humble-gazebo-sensors to humble\n\n* commit 'e3ba370b30ca919c78ebc82181dde8be39f27c2e':\n  docs: update CHANGELOG for gazebo sensors integration\n  chore: add olive robotics descriptions to dependency.repos\n  feat: enable franka_mobile_sensors with proper Python packaging\n  feat: refactor franka_gazebo_bringup and remove franka_ign_ros2_control"
+    },
+    {
+      "sha": "e3ba370b30ca919c78ebc82181dde8be39f27c2e",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-03-05T09:31:10Z",
+      "message": "docs: update CHANGELOG for gazebo sensors integration"
+    },
+    {
+      "sha": "56e445d850bb8cda7cf3e19c55edd567cc243061",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-03-05T09:31:06Z",
+      "message": "chore: add olive robotics descriptions to dependency.repos\n\nAdd olvx_descriptions_module for OLV IMU sensor descriptions\nused by franka_mobile_sensors."
+    },
+    {
+      "sha": "d5e8009ebf5e509de52b0c32f07332b030e49992",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-03-05T09:30:47Z",
+      "message": "feat: enable franka_mobile_sensors with proper Python packaging\n\n- Remove COLCON_IGNORE to activate package\n- Install launch/ as a Python package via ament_cmake_python\n- Add __init__.py to launch/, cameras/, lidars/ for clean imports\n- Replace sys.path hacks with proper package imports\n- Fix flake8/pep257 linting across all launch files\n- Add package documentation and mobile_sensors.repos"
+    },
+    {
+      "sha": "da3164c4aedeb8adf3b4aa930ba60b9261886d4e",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-03-05T09:30:28Z",
+      "message": "feat: refactor franka_gazebo_bringup and remove franka_ign_ros2_control\n\n- Replace custom franka_ign_ros2_control with official gz_ros2_control\n- Handle gravity via <gravity>false</gravity> overrides in arm xacro\n- Add mobile robot gazebo launch with sensor world support\n- Rename franka_gazebo/franka_gazebo_bringup to top-level franka_gazebo_bringup\n- Remove unused gravity_overrides.xacro\n- Update gazebo docs and index"
+    },
+    {
+      "sha": "7e764190f61bf98d55705d62f5134c3a059ebec8",
+      "author": "Jakob Schlichting",
+      "author_login": null,
+      "date": "2026-02-27T09:26:49Z",
+      "message": "Pull request #205: Enable arm_prefixes for the example controllers Humble\n\nMerge in MOCTRL/franka_ros2 from BFFTRAC-2630-humble-franka-ros-2-command-interfaces-are-not-found-once-arm-prefix-is-used to humble\n\n* commit '7a592843ef0bcc352dc256a765f7e9b0674a2406':\n  fix: arm_prefix works for example_controllers and franka_robot_state"
+    },
+    {
+      "sha": "7a592843ef0bcc352dc256a765f7e9b0674a2406",
+      "author": "schl_ja",
+      "author_login": null,
+      "date": "2026-02-26T15:34:25Z",
+      "message": "fix: arm_prefix works for example_controllers and franka_robot_state"
+    },
+    {
+      "sha": "d3b6adb81bc88dbf572b4cef340862db88c76a4b",
+      "author": "mohy_ka",
+      "author_login": "kmohyeldine",
+      "date": "2026-02-26T15:46:48Z",
+      "message": "docs: update docu"
+    },
+    {
+      "sha": "263a3bbf54efd36e2dc05c0999173f66df0f8d80",
+      "author": "Guillermo Gomez Pena",
+      "author_login": "gomezgu",
+      "date": "2026-02-25T17:00:10Z",
+      "message": "Pull request #196: feat: mobile fr3 duo available in gazebo\n\nMerge in MOCTRL/franka_ros2 from PRCUN-5966-simulate-mobile-fr3-duo-with-gazebo to humble\n\n* commit 'e37f559a22012afc021abf6130fbc238f15a54f7':\n  chore: revert config file\n  feat: gazebo multi robot example can display sensors\n  chore: formatting\n  feat: franka example controllers divided by robot type and gazebo example modified\n  feat: mobile fr3 duo available in gazebo"
+    },
+    {
+      "sha": "e37f559a22012afc021abf6130fbc238f15a54f7",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-02-25T14:50:10Z",
+      "message": "chore: revert config file"
+    },
+    {
+      "sha": "686ed8a0b813148900839ed49d45b6ec7db2debe",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-02-25T14:30:22Z",
+      "message": "feat: gazebo multi robot example can display sensors"
+    },
+    {
+      "sha": "3e33c9436cd3c154b8be05da59fc4075a2b0f9d5",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-02-25T14:00:09Z",
+      "message": "chore: formatting"
+    },
+    {
+      "sha": "d4fcea5bce2cf8ce0687e364a46296b185baebbb",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-02-24T22:54:04Z",
+      "message": "feat: franka example controllers divided by robot type and gazebo example modified"
+    },
+    {
+      "sha": "99d74c5c82fb7ef52366aeeec184ef5eb8bcdfbf",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-02-10T18:20:32Z",
+      "message": "feat: mobile fr3 duo available in gazebo"
+    },
+    {
+      "sha": "a0d066bd960138caf8efe7f8072047e58b565c21",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-02-20T09:58:36Z",
+      "message": "fix: Fixed the JointPTP test due to changes in libfranka"
+    },
+    {
+      "sha": "ee9dfbe714fe7b5936054996ff325b8990b2985f",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-02-16T09:16:22Z",
+      "message": "Pull request #198: PRCUN-5894 the franka ros 2 test cases shall start the examples via their launch files humble\n\nMerge in MOCTRL/franka_ros2 from PRCUN-5894-the-franka-ros-2-test-cases-shall-start-the-examples-via-their-launch-files-humble to humble\n\n* commit '30edb477b6c179b0b377e52f7ad240129d6580c4':\n  chore: add CHANGELOG entries\n  refactor: rename utils folder to integration_launch_testing and refactor oneliner\n  fix: BFFTRAC-2606 rclpy.parameter_client.AsyncParameterClient replaced with custom version because missing in humble\n  fix: launch file now considers robot_ips as optional, line not too long anymore.\n  refactor: start also existing integration tests with colcon test\n  test: integration tests for example.launch.py directly using colcon test"
+    },
+    {
+      "sha": "30edb477b6c179b0b377e52f7ad240129d6580c4",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-02-13T15:48:06Z",
+      "message": "chore: add CHANGELOG entries"
+    },
+    {
+      "sha": "6200ddc25734ebabcbaf63e29c60c3b2da48cbcd",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-02-13T15:38:33Z",
+      "message": "refactor: rename utils folder to integration_launch_testing and refactor oneliner"
+    },
+    {
+      "sha": "28897466ca134e28799c04a4f6b2318235000998",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-02-13T14:36:44Z",
+      "message": "fix: BFFTRAC-2606 rclpy.parameter_client.AsyncParameterClient replaced with custom version because missing in humble"
+    },
+    {
+      "sha": "424066fb51f211780abbcd818dfc3bc0abc5277f",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-02-12T18:48:15Z",
+      "message": "fix: launch file now considers robot_ips as optional, line not too long anymore."
+    },
+    {
+      "sha": "990b55293d2a08c584c59a584cf1ff4e3b31bffc",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-02-10T20:42:43Z",
+      "message": "refactor: start also existing integration tests with colcon test"
+    },
+    {
+      "sha": "2092d21bc2e68d703fd7c2d07f30be123490e650",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-02-02T13:38:22Z",
+      "message": "test: integration tests for example.launch.py directly using colcon test"
+    },
+    {
+      "sha": "749c8c5dead9a98ae096a3c3e54b76538efbae83",
+      "author": "Andreas Gaßner",
+      "author_login": "AndreasJosefGassner",
+      "date": "2026-02-13T12:46:34Z",
+      "message": "Pull request #181: Feat/franka mobile sensors urdfs\n\nMerge in MOCTRL/franka_ros2 from feat/franka_mobile_sensors_urdfs to humble\n\n* commit '7c7ef55be29feacfb54041ef475f2695a5da4808':\n  feat: add sensor URDFs to franka mobile sensors"
+    },
+    {
+      "sha": "7c7ef55be29feacfb54041ef475f2695a5da4808",
+      "author": "Andreas Gassner",
+      "author_login": "AndreasJosefGassner",
+      "date": "2026-01-15T09:06:46Z",
+      "message": "feat: add sensor URDFs to franka mobile sensors"
+    },
+    {
+      "sha": "501c6331f2915a3f0f83f69cef133540657901ac",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-12T16:15:06Z",
+      "message": "Pull request #194: Feat/clang tidy timeout increase\n\nMerge in MOCTRL/franka_ros2 from feat/clang_tidy_timeout_increase to humble\n\n* commit '005fd81a82f3751d782a2c0b6443ac1a10a023ab':\n  feat: increaset clang-tidy timeout to 600 seconds"
+    },
+    {
+      "sha": "005fd81a82f3751d782a2c0b6443ac1a10a023ab",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-11T16:16:53Z",
+      "message": "feat: increaset clang-tidy timeout to 600 seconds"
+    },
+    {
+      "sha": "5c74c95630e6c4be9207709688dd171a1c104f1c",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-12T15:20:57Z",
+      "message": "Pull request #192: chore: cleanup imports of launch utils in franka_bringup\n\nMerge in MOCTRL/franka_ros2 from feat/franka_bringup_better_utils_humble to humble\n\n* commit '457e76ad3ebf89bd84ed2d973d2d98cb0b70ae0f':\n  chore: cleanup imports of launch utils in franka_bringup"
+    },
+    {
+      "sha": "457e76ad3ebf89bd84ed2d973d2d98cb0b70ae0f",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-11T12:48:06Z",
+      "message": "chore: cleanup imports of launch utils in franka_bringup"
+    },
+    {
+      "sha": "f3a841e60ac49ed50d1ad0918a8e2721e2cdd205",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-11T12:47:34Z",
+      "message": "Pull request #177: feat: update Jenkins pipeline to internal remote\n\nMerge in MOCTRL/franka_ros2 from feat/private_remote to humble\n\n* commit '7a29b997cc7bb8578b16430799f8e9028c147ad4':\n  feat: backporting jazzy pipeline to humble fix: use ros distro fix: change correct defaults"
+    },
+    {
+      "sha": "7a29b997cc7bb8578b16430799f8e9028c147ad4",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-10T08:54:49Z",
+      "message": "feat: backporting jazzy pipeline to humble\nfix: use ros distro\nfix: change correct defaults"
+    },
+    {
+      "sha": "1f84267f56d0d4e6ca6349ebc1589cbdb2d21296",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-10T08:46:11Z",
+      "message": "Pull request #184: feat: pull gtest/gmock in the docker to find_package(GTest) correctly\n\nMerge in MOCTRL/franka_ros2 from feat/humble_gtest_gmock_docker_install to humble\n\n* commit '71f11c8bcaa842d15a18d4ec11001b5ce4c6ff1b':\n  feat: pull libgtest and libgmock in the docker for correct find_package"
+    },
+    {
+      "sha": "71f11c8bcaa842d15a18d4ec11001b5ce4c6ff1b",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-10T08:29:21Z",
+      "message": "feat: pull libgtest and libgmock in the docker for correct find_package"
+    },
+    {
+      "sha": "582193d32ac2a00f6d356a5bb54d5c6e7e4131b3",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-09T17:41:15Z",
+      "message": "Pull request #180: Stable franka_hardware tests\n\nMerge in MOCTRL/franka_ros2 from fix/franka_hardware_stable_tests_humble to humble\n\n* commit 'd9ea814fed4a0617adb31c5457a7cded2ab248fa':\n  feat: update to libfranka 0.20.4\n  chore: changelog updated\n  fix: probable use after free in PTP motion handler"
+    },
+    {
+      "sha": "d9ea814fed4a0617adb31c5457a7cded2ab248fa",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-09T16:34:38Z",
+      "message": "feat: update to libfranka 0.20.4"
+    },
+    {
+      "sha": "85b99fb6088b9bc26fe61e1876d4534c7461a1a2",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-09T16:34:38Z",
+      "message": "chore: changelog updated"
+    },
+    {
+      "sha": "5c05ffa0761f88b6bdccb6f00516d4fa41b5bf8d",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-09T16:34:30Z",
+      "message": "fix: probable use after free in PTP motion handler\n\nfix: keep shared ptrs alive in the threads\n\nfix: exit when abort, clean futures before resetting the control handler ptr\n\nfix: correct destructor order"
+    },
+    {
+      "sha": "cc887939f69afcd594ae3bbd8ba521f942ddb8c7",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-09T15:52:17Z",
+      "message": "fix: missing rclcpp_action depend"
+    },
+    {
+      "sha": "83559dd4f839fb2b91df4ccd5be025a3a6e08aad",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-02-09T10:32:13Z",
+      "message": "Pull request #171: fix: The joint_impedance_with_ik_example_controller checked a wrong argument\n\nMerge in MOCTRL/franka_ros2 from PRCUN-5853-fix-joint-impedance-ik-example-humble to humble\n\n* commit '3f8a428b3ffd8fc2349cfbeecc8fe25c6024c947':\n  fix: The joint_impedance_with_ik_example_controller checked a wrong argument"
+    },
+    {
+      "sha": "3f8a428b3ffd8fc2349cfbeecc8fe25c6024c947",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-01-28T14:56:22Z",
+      "message": "fix: The joint_impedance_with_ik_example_controller checked a wrong argument"
+    },
+    {
+      "sha": "f5c355fbafb41259f0deb229d9eb0b95c1c4c7da",
+      "author": "Jakob Schlichting",
+      "author_login": null,
+      "date": "2026-02-05T08:33:11Z",
+      "message": "Pull request #179: BFFTRAC-2597: Parametrized robot types for humble\n\nMerge in MOCTRL/franka_ros2 from BFFTRAC-2597_gravity_compensation_example_controller_humble to humble\n\n* commit '3e8a49d3fe9f8364a48a3fb99b551591014f7d17':\n  fix: handle parametrized robot types for example controllers"
+    },
+    {
+      "sha": "3e8a49d3fe9f8364a48a3fb99b551591014f7d17",
+      "author": "schl_ja",
+      "author_login": null,
+      "date": "2026-02-03T09:47:44Z",
+      "message": "fix: handle parametrized robot types for example controllers"
+    },
+    {
+      "sha": "6248559981c6728dc9a30b43c5b821fb0c67e5f8",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-02T14:30:43Z",
+      "message": "feat: added colored logs in docker"
+    },
+    {
+      "sha": "cacef22e8c8ac7a686224502a414bf75982ade4f",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-02-02T08:43:41Z",
+      "message": "Pull request #173: PRCUN-5858: Handle empty namespace for gripper example controller\n\nMerge in MOCTRL/franka_ros2 from PRCUN-5858-ros-2-bug-gripper-example-controller-humble to humble\n\n* commit '20414943981a465b4589e65c1d5996136cbff244':\n  docu: correct cli command to start only franka gripper tests\n  test: add test for gripper_example_controller that would have caught the bug\n  fix: gripper_example_controller also works without namespace"
+    },
+    {
+      "sha": "20414943981a465b4589e65c1d5996136cbff244",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-01-29T17:28:32Z",
+      "message": "docu: correct cli command to start only franka gripper tests"
+    },
+    {
+      "sha": "618708fb09bc8993e772e829ae0fd88c623b3951",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-01-29T17:17:23Z",
+      "message": "test: add test for gripper_example_controller that would have caught the bug"
+    },
+    {
+      "sha": "6479b192140b152c4b67a7b1baf1b3824ee944fc",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-01-29T14:35:54Z",
+      "message": "fix: gripper_example_controller also works without namespace"
+    },
+    {
+      "sha": "85ef1a5d9047b91494b0b8f967cb58b704ca655b",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-01-28T10:07:24Z",
+      "message": "Pull request #169: test: adds integration tests for example controllers\n\nMerge in MOCTRL/franka_ros2 from PRCUN-5656/ros2-intergration-tests-humble to humble\n\n* commit '2ea66b16f6b57238973c6a1d055cf5300dfab0c1':\n  test: adds integration tests for example controllers"
+    },
+    {
+      "sha": "2ea66b16f6b57238973c6a1d055cf5300dfab0c1",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-01-27T13:54:44Z",
+      "message": "test: adds integration tests for example controllers"
+    },
+    {
+      "sha": "62ecd23232478238ddb90e6489bb60cab00d0a19",
+      "author": "Madeleine Kaufmann",
+      "author_login": "madeleineFrankaRobotics",
+      "date": "2026-01-21T16:35:52Z",
+      "message": "Pull request #164: FIX: usb port ids for cameras in default_sensor_suite.yaml\n\nMerge in MOCTRL/franka_ros2 from hotfix/tmr-sensors-camera-usb-port-ids to humble\n\n* commit 'f4e4871ec7272e825b49c8b55e792ea2208db0a3':\n  FIX: usb port ids for cameras in default_sensor_suite.yaml"
+    },
+    {
+      "sha": "f4e4871ec7272e825b49c8b55e792ea2208db0a3",
+      "author": "Madeleine Kaufmann",
+      "author_login": "madeleineFrankaRobotics",
+      "date": "2026-01-19T09:47:32Z",
+      "message": "FIX: usb port ids for cameras in default_sensor_suite.yaml"
+    },
     {
       "sha": "7ef0ab00964a0d2b5e19e9292bbcef9f32dda811",
       "author": "Marius Winkelmeier",

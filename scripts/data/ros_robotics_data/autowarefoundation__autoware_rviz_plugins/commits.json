@@ -1,12 +1,55 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T20:37:22Z",
+    "fetched_at": "2026-05-06T18:57:49Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "autowarefoundation",
-    "repo": "autoware_rviz_plugins"
+    "repo": "autoware_rviz_plugins",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "2840a458239e0bb598427a0217b9b867d6af39f7",
+      "author": "awf-autoware-bot[bot]",
+      "author_login": "awf-autoware-bot[bot]",
+      "date": "2026-05-01T20:05:29Z",
+      "message": "chore: bump version (0.5.0) and update changelog (#41)\n\n* fix: to be consistent version in all package.xml(s)\n\n* chore: update all \"CHANGELOG.rst\"s\n\n* 0.5.0\n\n---------\n\nCo-authored-by: github-actions <github-actions@github.com>"
+    },
+    {
+      "sha": "35b0d9090fd577f447e0bc7b4fdf9f569039e166",
+      "author": "Shohei Sakai",
+      "author_login": "saka1-s",
+      "date": "2026-05-01T19:57:12Z",
+      "message": "fix(autoware_string_stamped_overlay_rviz_plugin): clear overlay if message timestamp is old (#22)\n\nSigned-off-by: Shohei Sakai <saka1s.jp@gmail.com>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "11814cca0e97cd0f3a4b3bd76f3e32421e13bf00",
+      "author": "Vishal Chauhan",
+      "author_login": "vish0012",
+      "date": "2026-05-01T19:55:38Z",
+      "message": "refactor(autoware_rviz_plugins): use autoware_ament_auto_package (#35)\n\nCo-authored-by: github-actions <github-actions@github.com>"
+    },
+    {
+      "sha": "9f4978ca2b6bbb2367cdb8ccdce1b124a917ca9a",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-04-21T02:00:37Z",
+      "message": "ci(docker): switch CI to core-devel-humble images (#38)\n\n- Point build-and-test, build-and-test-daily, and build-test-tidy-pr\n  (plus the reusable workflow default) at the core-devel-humble image\n  from the consolidated docker pipeline (autowarefoundation/autoware#7040),\n  replacing the tag-less core-devel / universe-devel images.\n- Drop the stringly-typed container-suffix input on both reusable\n  workflows. CUDA state is now derived once at workflow-env scope via\n  contains(inputs.container, '-cuda'), removing two identical \"Export\n  CUDA state\" shell steps.\n- Pin CCACHE_DIR=/root/.ccache in the workflows that dereference\n  ${CCACHE_DIR} so it agrees with the /root/.ccache path used by\n  actions/cache (the image-baked /home/aw/.ccache was diverging).\n- Add .github/actions/tune-dds-network composite action and apply it in\n  both build/test jobs (container uses --cap-add=NET_ADMIN). GitHub\n  Actions overrides the image entrypoint with tail -f /dev/null, so the\n  entrypoint's loopback multicast + DDS tweaks never run.\n\nMirrors the pattern from autowarefoundation/autoware_universe#12494.\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "3e8de969b06c453289bdaee45f10ddaae3d87556",
+      "author": "Satoshi OTA",
+      "author_login": "satoshi-ota",
+      "date": "2026-04-21T01:52:59Z",
+      "message": "feat(rviz): add topic text overlay plugin (#37)\n\n* feat(rviz): add topic text overlay plugin\n\nSigned-off-by: satoshi-ota <satoshi.ota928@gmail.com>\n\n* refactor(rviz): reuse shared overlay utility\n\nSigned-off-by: satoshi-ota <satoshi.ota928@gmail.com>\n\n* style(rviz): use snake case in topic text overlay\n\nSigned-off-by: satoshi-ota <satoshi.ota928@gmail.com>\n\n* fix(topic_text_overlay): hide topic types in overlay\n\nSigned-off-by: satoshi-ota <satoshi.ota928@gmail.com>\n\n* fix(topic_text_overlay): remove tier4 debug message support\n\nSigned-off-by: satoshi-ota <satoshi.ota928@gmail.com>\n\n* chore: add maintainer\n\nSigned-off-by: satoshi-ota <satoshi.ota928@gmail.com>\n\n* docs(topic_text_overlay): add README\n\nSigned-off-by: satoshi-ota <satoshi.ota928@gmail.com>\n\n---------\n\nSigned-off-by: satoshi-ota <satoshi.ota928@gmail.com>"
+    },
+    {
+      "sha": "584fd1be2b68c44a3c1f5da2d6e37663e0eab9ac",
+      "author": "GenkiOhtani-T4",
+      "author_login": "GenkiOhtani-T4",
+      "date": "2026-04-17T07:55:58Z",
+      "message": "fix: call update_value_type in onInitialize (#36)"
+    },
     {
       "sha": "5d3d4f0aa296470912ca7ff94f3524d9aed1f8b1",
       "author": "awf-autoware-bot[bot]",

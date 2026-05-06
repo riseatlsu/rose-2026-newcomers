@@ -1,12 +1,69 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T19:38:42Z",
+    "fetched_at": "2026-05-06T18:51:22Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "kroshu",
-    "repo": "kuka_drivers"
+    "repo": "kuka_drivers",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "27c844aeb6d024f2ad79753394501ac41192267a",
+      "author": "Karnitscher",
+      "author_login": "Karnitscher",
+      "date": "2026-04-29T11:49:14Z",
+      "message": "Added synchronus cycle time change to sunrise similar to RSI pattern (#340)\n\n* Addied synchronus cycle time change to sunrise similar to RSI pattern\n\n* format fixes\n\n* Reduced variables\n\nCo-authored-by: Copilot <copilot@github.com>\n\n* Review changes\n\n---------\n\nCo-authored-by: Copilot <copilot@github.com>"
+    },
+    {
+      "sha": "c83a42911053d531dab8efc37f87ca386a50ad15",
+      "author": "Áron Svastits",
+      "author_login": "Svastits",
+      "date": "2026-03-31T07:42:23Z",
+      "message": "Call controller `update` with fixed period to avoid interpolation jitter (#335)\n\n* fixed period\n\n* format"
+    },
+    {
+      "sha": "71241b096666124f1dbb194f11dcc8cb95cf4c72",
+      "author": "Karnitscher",
+      "author_login": "Karnitscher",
+      "date": "2026-03-20T10:08:28Z",
+      "message": "Synchronize update rate of controller manager (#323)\n\n* Changed sunrise param naming outward name cycle_time server side send_period_ms\n\n* Added cycle time parameter to rsi friver\n\n* made RSI cycle time on the fly modifiable\n\n* RSI/EKI minimized code duplication during control mode switch\n\n* Format fixes and sentry fixes\n\n* EKI/RSI update rate same as cycle time\n\n* Added update rate fix to fri\n\n* Format fixes\n\n* Review changes\n\n* Added extra publishing to configure function\n\n* Format fixes\n\n* Improved logging\n\n* format fixes\n\n* Update kuka_rsi_driver/include/kuka_rsi_driver/robot_manager_base.hpp\r\n\r\nAdded class to CycleTime enum definition\n\nCo-authored-by: Kristof Pasztor <100444459+pasztork@users.noreply.github.com>\n\n* Wiki update\n\n* Wiki update update\n\n* Update rate fix after merge from cycle time branch\n\n* Control node calculates based on time passed independetly from update rate\n\n* Upgrade update rate into sync request\n\n* Reentrant fix\n\n* Added sync request\n\n* format fixes\n\n* Sentry fixes\n\n* Separeted cycletime validation and changing for stability\n\n* format fixes\n\n* format and sentry fixes\n\n* time and format fix\n\n* Sonar and sentry fixes\n\n---------\n\nCo-authored-by: Áron Svastits <49677296+Svastits@users.noreply.github.com>\nCo-authored-by: Kristof Pasztor <100444459+pasztork@users.noreply.github.com>"
+    },
+    {
+      "sha": "116222a5a5ce144d73c83156763b53d60bf4761b",
+      "author": "Áron Svastits",
+      "author_login": "Svastits",
+      "date": "2026-03-06T08:24:09Z",
+      "message": "Suppress `controller_manager` overrun warnings (#329)\n\n* suppress overrun warnings properly\n\n* format\n\n* fixes\n\n* eci test fix"
+    },
+    {
+      "sha": "85508cb0f08fcc87372f9d21d457e67f9c5a9ae8",
+      "author": "Áron Svastits",
+      "author_login": "Svastits",
+      "date": "2026-03-05T10:02:00Z",
+      "message": "Fix cycle time publisher namespace and parameter access rights (#330)\n\n* ci stabilization\n\n* format\n\n---------\n\nCo-authored-by: Svastits <49677296+Svastits@users.noreply@github.com>"
+    },
+    {
+      "sha": "d2327eea9f4997ef0b1a53dc0ab3893f387588ca",
+      "author": "Kristof Pasztor",
+      "author_login": "pasztork",
+      "date": "2026-03-05T08:57:20Z",
+      "message": "Fix broken link on Wiki (#326)\n\n* Fix borken links\n\n* Revert changes to OS2 doc\n\n---------\n\nCo-authored-by: Áron Svastits <49677296+Svastits@users.noreply.github.com>"
+    },
+    {
+      "sha": "c33d47a2d9ef4ea522a58bf5f97d212cc031334d",
+      "author": "Karnitscher",
+      "author_login": "Karnitscher",
+      "date": "2026-03-04T15:46:50Z",
+      "message": "Add `cycle_time` parameters to drivers using RSI (#322)\n\n* Changed sunrise param naming outward name cycle_time server side send_period_ms\n\n* Added cycle time parameter to rsi friver\n\n* made RSI cycle time on the fly modifiable\n\n* RSI/EKI minimized code duplication during control mode switch\n\n* Format fixes and sentry fixes\n\n* Review changes\n\n* Added extra publishing to configure function\n\n* Format fixes\n\n* Improved logging\n\n* format fixes\n\n* Update kuka_rsi_driver/include/kuka_rsi_driver/robot_manager_base.hpp\r\n\r\nAdded class to CycleTime enum definition\n\nCo-authored-by: Kristof Pasztor <100444459+pasztork@users.noreply.github.com>\n\n* Wiki update\n\n* Wiki update update\n\n---------\n\nCo-authored-by: Áron Svastits <49677296+Svastits@users.noreply.github.com>\nCo-authored-by: Kristof Pasztor <100444459+pasztork@users.noreply.github.com>"
+    },
+    {
+      "sha": "e9adb49e41fda2b86bdf686bc0dd18e273313339",
+      "author": "Áron Svastits",
+      "author_login": "Svastits",
+      "date": "2026-03-03T08:30:13Z",
+      "message": "Add option to lock memory (#324)\n\n* add mlockall\n\n* lock_memory\n\n* doc\n\n* format\n\n* bool fixes\n\n* fix\n\n* unlock memory\n\n* format"
+    },
     {
       "sha": "25a5476c579a054b5f76f302ac08f91a7e0701e9",
       "author": "Áron Svastits",
@@ -290,7 +347,7 @@
     {
       "sha": "28c7e5d8b69ad0ecb06d6e4ee1ca2e4033361598",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2024-10-24T13:27:27Z",
       "message": "fix badge links"
     },
@@ -668,7 +725,7 @@
     {
       "sha": "cb2ba67362f64e84ec77916404a1e29bf51e8a4c",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-11-10T14:50:13Z",
       "message": "fix CI upstrea"
     },
@@ -717,7 +774,7 @@
     {
       "sha": "f93987cda2ece0faf780390d17a0baf05951287c",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-08-01T10:22:30Z",
       "message": "add fake hw to launch file"
     },
@@ -843,7 +900,7 @@
     {
       "sha": "374ec052ec553597dcd99f2407b9142c4ee6cfed",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-31T07:54:41Z",
       "message": "add support for iisy15"
     },
@@ -857,56 +914,56 @@
     {
       "sha": "c5d593e3248165555f86873cc76d65790ec8e77a",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-26T09:29:21Z",
       "message": "const ref"
     },
     {
       "sha": "0e2d3fb5b4cb30b092a5631134c7c303eed5c2e6",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-26T08:53:22Z",
       "message": "uncrustify"
     },
     {
       "sha": "9b82888d738c67d83a48a05557e70fd87a6e3aa5",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-26T08:51:14Z",
       "message": "lint"
     },
     {
       "sha": "b1b017a2d256a297409777d0746b0d166f48664f",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-26T08:36:27Z",
       "message": "add robot_model_argument to planning demo"
     },
     {
       "sha": "32fbafd9b5206b046d983a663ab71148a2896ec2",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-26T08:10:44Z",
       "message": "clean up moveit planing example"
     },
     {
       "sha": "0f86118de706b786d670c012dbe991da34f5c342",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-26T07:42:09Z",
       "message": "combine controller spawners"
     },
     {
       "sha": "c236260e94282a65a72468e7f93ec71c71edb413",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-26T06:44:13Z",
       "message": "Merge branch 'master' into feature/welding_demo"
     },
     {
       "sha": "340b906a013805471e28a1e73ff433067b646c90",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-26T06:44:07Z",
       "message": "remove tf_buffer and welding source"
     },
@@ -920,7 +977,7 @@
     {
       "sha": "9119e85141481fec0a3404facc5a31c472655c94",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-26T06:16:17Z",
       "message": "fix srdf name in launch file"
     },
@@ -934,7 +991,7 @@
     {
       "sha": "0887fe95debe6c30ab2a4189acd885120b44bb4a",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-25T14:51:29Z",
       "message": "remove before_init"
     },
@@ -976,42 +1033,42 @@
     {
       "sha": "67cc3e0e7cf1804ef1d8d2addc6f2f46de56752f",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-24T07:26:22Z",
       "message": "extend package.xml"
     },
     {
       "sha": "dcdf0164d26f1e94004a0b0ec8b449da1f1d5ba7",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-22T14:27:27Z",
       "message": "Revert \"Revert \"Merge branch 'master' of https://github.com/kroshu/ros2_kuka_drivers\"\"\n\nThis reverts commit bdd1003ebb7ce38b5c0ee545af32822dfdffeb92."
     },
     {
       "sha": "32ee290410a6e3ff8ea78fcb743142c7c35e81aa",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-22T14:25:38Z",
       "message": "Revert \"add dtls\"\n\nThis reverts commit 86784b0b319ead3d2d329197397e371a94121c1a."
     },
     {
       "sha": "bdd1003ebb7ce38b5c0ee545af32822dfdffeb92",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-22T12:22:39Z",
       "message": "Revert \"Merge branch 'master' of https://github.com/kroshu/ros2_kuka_drivers\"\n\nThis reverts commit e7afe719b581b3552960ce090fc917a2936fb609, reversing\nchanges made to 86784b0b319ead3d2d329197397e371a94121c1a."
     },
     {
       "sha": "e7afe719b581b3552960ce090fc917a2936fb609",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-22T12:22:17Z",
       "message": "Merge branch 'master' of https://github.com/kroshu/ros2_kuka_drivers"
     },
     {
       "sha": "86784b0b319ead3d2d329197397e371a94121c1a",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-22T12:22:07Z",
       "message": "add dtls"
     },
@@ -1025,91 +1082,91 @@
     {
       "sha": "1e6750c5ef9f56bfb2aea4721b0cd33aec799abf",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-18T07:28:32Z",
       "message": "add node to executor"
     },
     {
       "sha": "52715254d5516db39b6a965941fab79ddd9671cc",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-15T13:16:38Z",
       "message": "revert refinement"
     },
     {
       "sha": "56f803f647844d1e7e9e71f5da045fbafc6d1fab",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-15T13:02:31Z",
       "message": "try to refine weaving"
     },
     {
       "sha": "cfd32bdebf12671996430b4f4974935e86acc9f3",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-15T12:28:54Z",
       "message": "add tf_listener"
     },
     {
       "sha": "028670768a9dd702639c4df19921599ac43c3451",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-15T12:11:44Z",
       "message": "zigzag pattern"
     },
     {
       "sha": "2b29d710bba12d9674ef32cfcf87a12bb864e3e1",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-15T06:57:22Z",
       "message": "finer weave"
     },
     {
       "sha": "f8e306f2e281ab5f270f4b397654091b0cd36bd2",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-10T08:50:25Z",
       "message": "add another segment to weld"
     },
     {
       "sha": "c98b597800772e672f69e21701198c773dd92af4",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-04T08:39:45Z",
       "message": "add upstream repos"
     },
     {
       "sha": "5733e7f2562ac6cf68377e148d9be466cebf22bb",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-04T07:58:45Z",
       "message": "add exec deps to package.xml"
     },
     {
       "sha": "ae07f06b29230a371b36a8bf97a2c3237273764f",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-03T15:12:31Z",
       "message": "add weaving pattern"
     },
     {
       "sha": "0a205d73e8a6bc2229637b2f2f700df5626c0596",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-03T15:11:28Z",
       "message": "Revert \"weaving + robot model param in manager node\"\n\nThis reverts commit 62ee9759d138219b0818a2a074f83c096bb01870."
     },
     {
       "sha": "62ee9759d138219b0818a2a074f83c096bb01870",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-03T11:08:39Z",
       "message": "weaving + robot model param in manager node"
     },
     {
       "sha": "b1b14573b0929c3a6645586e51d21189be0f5218",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-04-26T12:38:37Z",
       "message": "support for iisy11 in hwif"
     },
@@ -1123,7 +1180,7 @@
     {
       "sha": "2728db4aa81f01e728e8e75222949874b6ccddbe",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-04-26T06:23:00Z",
       "message": "rerun ci"
     },
@@ -1151,7 +1208,7 @@
     {
       "sha": "c7715385ea69f1881770888008b105f95950e810",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T14:27:35Z",
       "message": "adapt to ros-in conventions"
     },
@@ -1375,14 +1432,14 @@
     {
       "sha": "25ba9a76ed863b3f8f6446f9a15be03850aa1270",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-24T13:10:37Z",
       "message": "uncrustify"
     },
     {
       "sha": "ad0f5ef7e1e1045eb91205f91186c15bef18c4fe",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-24T12:01:52Z",
       "message": "set qos in configure"
     },
@@ -1396,14 +1453,14 @@
     {
       "sha": "3c9dc7b9a15d7ee22e30ed32aa0f13496a626ae8",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-24T11:09:49Z",
       "message": "remove further publishes"
     },
     {
       "sha": "10c3695b16e2424726134313b70b0eb411480c44",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-24T11:05:36Z",
       "message": "remove unconfigured pub after change to failure return"
     },
@@ -1424,7 +1481,7 @@
     {
       "sha": "be01d3153788c962269875aded54d8d129dd932c",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-23T11:29:52Z",
       "message": "update setup instructions"
     },
@@ -1438,49 +1495,49 @@
     {
       "sha": "deca703e6378517d969e284f4ec72c6c8fbbabb9",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-23T11:04:55Z",
       "message": "use enums in hwif state requests"
     },
     {
       "sha": "989474086d8186c16a16aa7e7455df47dc3e59f4",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-23T10:52:19Z",
       "message": "cpplint"
     },
     {
       "sha": "eb36d3f11748e18b24e74554701ec6173d1bdf71",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-23T10:47:53Z",
       "message": "change string to enums"
     },
     {
       "sha": "cadad1317619c4f8c93c7a19dd8c27132deebdb7",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-23T08:23:04Z",
       "message": "lint"
     },
     {
       "sha": "a720b1bee1a559def8c08945e7a72d72f36e4cc3",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-23T08:07:47Z",
       "message": "simplify controller name handling"
     },
     {
       "sha": "6648322795fbde33fe7530a760b869ad043b587b",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-23T07:20:23Z",
       "message": "fix mock enum name segfault"
     },
     {
       "sha": "c4866f6eeb73a6488fd233c951b9ee5df4d312ed",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-23T07:00:04Z",
       "message": "Merge branch 'master' into fix/combine_parameters"
     },
@@ -1494,14 +1551,14 @@
     {
       "sha": "1a7905a363cbb1e23b654359b6be088a7e11b883",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-22T14:49:11Z",
       "message": "remove duplicated todo"
     },
     {
       "sha": "eb55b523ea3e25319ecdd24c83c8c55eb1d926e2",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-22T14:47:34Z",
       "message": "Merge branch 'feature/rox_driver_small_refactor' of https://github.com/kroshu/ros2_kuka_drivers into feature/rox_driver_small_refactor"
     },
@@ -1522,21 +1579,21 @@
     {
       "sha": "3df6b6071b4c49c445a380b06da0e9f70ab7a639",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-22T14:47:11Z",
       "message": "remove unused includes"
     },
     {
       "sha": "7d4bc586d7212e4e02f93db7fb82074d2ddcac98",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-22T14:43:53Z",
       "message": "Merge branch 'feature/rox_driver_small_refactor' of https://github.com/kroshu/ros2_kuka_drivers into feature/rox_driver_small_refactor"
     },
     {
       "sha": "e52f456e045da7793830136278b04d050bf6ffe6",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-22T14:42:03Z",
       "message": "readd todo"
     },
@@ -1557,7 +1614,7 @@
     {
       "sha": "8314487845df3008bc32b4120e5fa1e880a101ae",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-22T10:31:05Z",
       "message": "cmake lint"
     },
@@ -1634,7 +1691,7 @@
     {
       "sha": "60e267fef97890d908315d9315982bb74f9fb3bc",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-21T15:05:32Z",
       "message": "Merge branch 'fix/combine_parameters' of https://github.com/kroshu/ros2_kuka_drivers into fix/combine_parameters"
     },
@@ -1655,14 +1712,14 @@
     {
       "sha": "f2ed8383de5a61cf544033f15762f4427e33bbaf",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-21T13:53:08Z",
       "message": "deactivate robot manager on stop"
     },
     {
       "sha": "c23c574e9101d516bce98b7f52494320241de415",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-21T13:27:51Z",
       "message": "fix mock build"
     },
@@ -1676,7 +1733,7 @@
     {
       "sha": "6eecf6d9ccc5050af17128ef8ad6e6adef028545",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-21T12:52:02Z",
       "message": "add observectrl to manager node"
     },
@@ -1690,70 +1747,70 @@
     {
       "sha": "bc1431383e7b31935e6d094fbd584451d98b7a2f",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-21T09:25:24Z",
       "message": "remove hardcoded dofs"
     },
     {
       "sha": "5223d491923c641bf37f73de266d1d66dfccfe74",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T16:08:03Z",
       "message": "use samw config file in node and xacro"
     },
     {
       "sha": "2079598f11fc748d4b8325615df3d95deb3ce9eb",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T15:01:37Z",
       "message": "tmp solution for proto package linking bug"
     },
     {
       "sha": "625789e2816c6a3b86a98f49d0733bbdf02c19b6",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T12:47:21Z",
       "message": "Revert \"adapt to core changes\"\n\nThis reverts commit de782d91ec2f20089007d889a30505c6a407a79f."
     },
     {
       "sha": "de782d91ec2f20089007d889a30505c6a407a79f",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T12:40:25Z",
       "message": "adapt to core changes"
     },
     {
       "sha": "306c0fc4f347bd38098c703552d531ee0f64ce8c",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T12:22:05Z",
       "message": "Merge branch 'master' into fix/combine_parameters"
     },
     {
       "sha": "cddde4b48365579e1897d9ca4b2e47b8b98488eb",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T12:21:07Z",
       "message": "set param access rights of ctrl mode"
     },
     {
       "sha": "d25344766e0c43cb7a1d802f5fae106e34b78d36",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T12:10:44Z",
       "message": "control mode to static param"
     },
     {
       "sha": "62fd4a1fce26f234e6ea2c56ca8ba7ab45cf8319",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T12:03:39Z",
       "message": "link proto lib"
     },
     {
       "sha": "eab3f745dbc63ec17ed0c6748b05a9d97ed31d5f",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T11:54:13Z",
       "message": "change robot manager node param type"
     },
@@ -1767,14 +1824,14 @@
     {
       "sha": "79961938657b066f2495d34be1b986332e73e061",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T08:49:18Z",
       "message": "simplify rviz launch file"
     },
     {
       "sha": "f976f3ae1d553498c738f7246755ad59d4452b83",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T08:23:13Z",
       "message": "add torque controller name to launch files"
     },
@@ -2285,7 +2342,7 @@
     {
       "sha": "1c96bf9cbba62788bb5c9064f76e57c51035f575",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-24T15:10:39Z",
       "message": "update user guide"
     },
@@ -2348,7 +2405,7 @@
     {
       "sha": "a1a41dedea9e0b380d5158c952442a8a4e6c0131",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-20T10:53:04Z",
       "message": "fix readme"
     },
@@ -2698,35 +2755,35 @@
     {
       "sha": "e07736d0b1663a8165c287ad4e211038a273f79a",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-04T15:51:58Z",
       "message": "fix rox if name in sonar sources"
     },
     {
       "sha": "c9fbfbb301a4d0ba34814ff9466e08e401ce50fe",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-04T10:18:13Z",
       "message": "Merge branch 'feature/rox_driver' of https://github.com/kroshu/ros2_kuka_drivers into feature/rox_driver"
     },
     {
       "sha": "9c258eddbfce048f30751e0441c3dd705fe5ff17",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-04T10:18:04Z",
       "message": "fix sonar sources"
     },
     {
       "sha": "a0d5f77992c03e1b1d2e2146b6b5a860310452b8",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-04T09:55:21Z",
       "message": "cmake lint"
     },
     {
       "sha": "2ff9157829068aea4a480a7750472bc84a294e45",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-04T09:29:42Z",
       "message": "fix sunrise excludes"
     },
@@ -2740,21 +2797,21 @@
     {
       "sha": "e45330712594f80e5eec4aad84522a87cb897189",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-04T08:33:19Z",
       "message": "exclude mock from checks"
     },
     {
       "sha": "71c83b85b2eb3244720c6575438cacef82a3505d",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T15:57:53Z",
       "message": "Merge remote-tracking branch 'origin/feature/rox_driver' into feature/rox_driver"
     },
     {
       "sha": "42f12b07b04b27bb6a7ca9e98ee00b34d60c25d1",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T15:55:32Z",
       "message": "copyright, uncrustify"
     },
@@ -2810,7 +2867,7 @@
     {
       "sha": "02732a59e170e1ae04a781994da0944793751bc3",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T14:03:15Z",
       "message": "exclude mock from cpplint"
     },
@@ -2859,28 +2916,28 @@
     {
       "sha": "cc3f45a6233327ade8a9150a1caa1860ee9146ad",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T10:53:47Z",
       "message": "cpplint, exclude mock from tests"
     },
     {
       "sha": "ac9848ea1144eb526982bab456aa8bcc1b8612b6",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T09:46:19Z",
       "message": "uncrustify, flake8"
     },
     {
       "sha": "3914051b8e8315f4cce9c95a02c9d7a08e5d19fa",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T09:31:40Z",
       "message": "apt update"
     },
     {
       "sha": "a18f463f8de974ad53e6a36e620c1f46820fccdf",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T09:28:19Z",
       "message": "enable universe"
     },
@@ -2894,35 +2951,35 @@
     {
       "sha": "80ebc8820f8afb45bd84a6b487b54884625a00a4",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T09:13:06Z",
       "message": "remove sudo"
     },
     {
       "sha": "563257ff12f88c076ed2113a24fff44e6d11b7e5",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T09:07:51Z",
       "message": "add before init step"
     },
     {
       "sha": "cb9c6be60a67e68d3456457772566040f3e0570d",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T08:24:20Z",
       "message": "extend include file path"
     },
     {
       "sha": "114bcb3ede863c7293ba6a54c4edabfe27734107",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T08:08:25Z",
       "message": "check include files"
     },
     {
       "sha": "605e1e0109e25bf68f342dcf944abeadd0d9bbb9",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-03T07:26:03Z",
       "message": "try to install missing libs"
     },
@@ -2950,14 +3007,14 @@
     {
       "sha": "cd610b3e2ab6934483993bbe4ff3ba540078bfe8",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2022-12-21T17:19:57Z",
       "message": "add additional dependencies to readme"
     },
     {
       "sha": "7c41668a424e746123c9153c462e4d7d5ef51d10",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2022-12-21T17:14:30Z",
       "message": "Merge branch 'feature/rox_driver' into feature/rox_driver_joint_impedance"
     },
@@ -2971,14 +3028,14 @@
     {
       "sha": "0caf99e29c796d70326c1a9445b6d8ef62b1c3df",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2022-12-21T17:02:44Z",
       "message": "Merge remote-tracking branch 'origin/feature/build_with_mock_libs' into feature/build_with_mock_libs"
     },
     {
       "sha": "7dea7f7a9ac075c6517e08ff1f143548fc5fad7b",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2022-12-21T16:59:18Z",
       "message": "mock for all proto libs"
     },
@@ -2992,14 +3049,14 @@
     {
       "sha": "ea15f62d494941e7afb258486525c895622885ea",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2022-12-21T09:42:03Z",
       "message": "add protobuf to package xml"
     },
     {
       "sha": "7821b04b9ac4a2f32ed566091fe7941050df4037",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2022-12-21T08:07:36Z",
       "message": "add protobuf package to cmakelists"
     },

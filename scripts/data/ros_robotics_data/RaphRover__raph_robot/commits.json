@@ -1,12 +1,69 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T11:19:05Z",
+    "fetched_at": "2026-05-06T19:19:14Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "RaphRover",
-    "repo": "raph_robot"
+    "repo": "raph_robot",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "a929fc69da4f74ab4a383ccdfacfd94a250461cc",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-25T13:54:56Z",
+      "message": "1.1.1"
+    },
+    {
+      "sha": "c7c27d8b234375ceb5044f97a4de950ca1deddb4",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-25T13:54:44Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "eab2229adfc523454c4841248248f987f8797af7",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-25T13:54:04Z",
+      "message": "Fix package dependencies (#11)"
+    },
+    {
+      "sha": "e2e53539e88b82d0002a9cde68de0c54f5b58787",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-25T13:37:43Z",
+      "message": "1.1.0"
+    },
+    {
+      "sha": "697718859f7fa5a22afc83e6c1d8d622273b5acb",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-25T13:35:51Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "695f32ae75771a4bf6c8ce89d29210fedf1fed2f",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-25T13:33:19Z",
+      "message": "feat: Add raph_fw package (#10)\n\n* raph_fw initial\n\n* Initial flash command\n\n* Update console module\n\n* refactor: reorganize imports and enhance type hinting in console module\n\n* fix: time import\n\n* Add functions for getting bootloader and firmware versions from binaries\n\n* Reformat\n\n* Make get_bootloader_version work for future versions of info header\n\n* Fix mypy errors\n\n* Add get_confirmation_prompt\n\n* Use sphinx-style docstrings\n\n* Add resolve module\n\n* Add choice prompt\n\n* Add rich and zeroconf to dependencies\n\n* Update flash command\n\n* Add initial update script\n\n* Refactor FlashCommand to validate binary path, check binary version, and resolve device address\n\n* Add missing license\n\n* Check binary size\n\n* Add flashing server discovery\n\n* Working flashing procedure\n\n* Add progress bar to flashing\n\n* Check for OSError\n\n* fix typo in mdns\n\n* Add ament_index_python to dependencies\n\n* Ignore packets with unexpected opcode\n\n* Catch unexpecetd error codes"
+    },
+    {
+      "sha": "4cecfa4fa6cc2cdb034298a5653a0dec33a74cf9",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-20T14:58:18Z",
+      "message": "feat: Add ruff and pre-commit config (#9)\n\n* feat: Add ruff and pre-commit config\n\n* Fix lint errors\n\n* Fix comments in pyproject.toml\n\n* Align actions/checkout versions\n\n* Remove project section, add target-version\n\n* fix: Update OS version response structure in get_os_version service"
+    },
+    {
+      "sha": "5c17ece31f17da4c266da8b7aca4fe26b181ec74",
+      "author": "Aleksander Szymański",
+      "author_login": "Bitterisland6",
+      "date": "2026-03-02T15:11:45Z",
+      "message": "feat: Add custom OAK wrapper (#8)\n\n* raph_oak: initial package with oak wrapper\n\n* raph_bringup: oak.yaml: update config file to custom parameters\n\n* raph_bringup: oak.launch.xml: update the launch file to use the custom wrapper and remove redundant nodes\n\n* raph_oak: oak_wrapper: format code\n\n* Change copyright header\n\n* fix: correct include directive for ImuConverter in oak_wrapper.cpp\n\n* Log parameter changes\n\n* Fix dynamic callback management\n\n* Use original rotation for depth images, hopefully fix issues with camera info\n\n* Split the code into multiple files\n\n* Fix comment indentation\n\n* Add more parameters\n\n* Add automatic reconnect\n\n* Add ir projector params\n\n* Apply copilot suggestions\n\n* Add myself to authors\n\n* Add clang-tidy test\n\n* Replace uncrustify with clang-format\n\n* Add missing oak_wrapper parameters\n\n* Add sensor_msgs to dependencies\n\n* Reorganize includes\n\n* Increase default depth confidence threshold to 110\n\n* Add raw images for mono cameras\n\n* Fix crash on disconnect\n\n* Change imu topic\n\n* Add rectify_rgb node\n\n* Mark IMU orientation as unknown in publish_imu method\n\n---------\n\nSigned-off-by: Aleksander Szymański <bitterisland6@gmail.com>\nCo-authored-by: Błażej Sowa <bsowa123@gmail.com>"
+    },
     {
       "sha": "204fad08629682ddb4d9a69f30aaef2eb23abfb1",
       "author": "Błażej Sowa",

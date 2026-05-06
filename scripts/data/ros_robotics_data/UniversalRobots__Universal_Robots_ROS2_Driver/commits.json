@@ -1,12 +1,195 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T19:39:15Z",
+    "fetched_at": "2026-05-06T18:57:19Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "UniversalRobots",
-    "repo": "Universal_Robots_ROS2_Driver"
+    "repo": "Universal_Robots_ROS2_Driver",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "23c6261240ffc7ae59df827e84c4bfa90468571e",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-05-06T07:35:48Z",
+      "message": "Verify the robot type on startup (#1771)\n\nCheck the ur_type parameter given from ROS with the type that the driver\nis actually connected to. If they don't match, hardware configuration\nfails."
+    },
+    {
+      "sha": "fbf570433955ffb7a4419fe8f9ba0a6b2e450d3c",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-04-29T12:55:07Z",
+      "message": "Check payload state in gpio_controller (#1770)\n\nBefore, we were returning success, as soon as the hardware interface\nattempted to setup the payload.\n\nThis change reads the payload information from the robot and only\nreturns success if the read payload matches with what the user\nrequested.\n\nThis is active by default, but will be inactive when using mock\nhardware.\n\nAdd tests verifying setPayload works with URSim and mock hardware"
+    },
+    {
+      "sha": "21ebf67a2a76702dfd1bb4319afb184eaeb1726c",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-04-24T05:11:29Z",
+      "message": "BREAKING: Remove scaled joint trajectory controller (#1769)\n\nThe functionality has been merged upstream a while back. Now, it's time\nto remove it before Lyrical is released."
+    },
+    {
+      "sha": "f324db67b4eb14365c94a250ea826190f58285ad",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-04-14T12:53:10Z",
+      "message": "[Doc moveit_config] Add a note about joint_limits.yaml (#1764)"
+    },
+    {
+      "sha": "b584d13583e648f544dfacf52aa349076de7d1d3",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-13T13:51:56Z",
+      "message": "Bump codecov/codecov-action from 5 to 6 (#1736)\n\nBumps [codecov/codecov-action](https://github.com/codecov/codecov-action) from 5 to 6.\n- [Release notes](https://github.com/codecov/codecov-action/releases)\n- [Changelog](https://github.com/codecov/codecov-action/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/codecov/codecov-action/compare/v5...v6)\n\n---\nupdated-dependencies:\n- dependency-name: codecov/codecov-action\n  dependency-version: '6'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n..."
+    },
+    {
+      "sha": "95fba62064554189106cccb9ff52856b118540fe",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-04-13T13:50:18Z",
+      "message": "Auto-update pre-commit hooks (#1759)"
+    },
+    {
+      "sha": "9f313cc921c5ef0f088c3c95ff6b75fdc8c4c42e",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-04-09T11:16:27Z",
+      "message": "Release/5.0.0 (#1757)\n\n* Update changelogs for upcoming release\n\n* 5.0.0"
+    },
+    {
+      "sha": "7c54a6e83e31244c309373e76679ff8de9c4b55f",
+      "author": "Rune Søe-Knudsen",
+      "author_login": "urrsk",
+      "date": "2026-04-08T11:29:00Z",
+      "message": "Improved controller usage documentation (#1754)\n\nImproved controller usage documentation adding a dedicate page for\n* Position and Velocity related controllers\n* Force Torque related controllers\n* Utility controller page for all others controllers\n\nAnd\n* Add a Test verifying that all the controllers have been mentioned\n* Document tcp_pose_broadcaster in more detail\n\n---------\n\nCo-authored-by: Felix Exner <feex@universal-robots.com>"
+    },
+    {
+      "sha": "37887bb599075449864e716ba7b00cd22fc410f8",
+      "author": "Rune Søe-Knudsen",
+      "author_login": "urrsk",
+      "date": "2026-04-07T12:36:35Z",
+      "message": "Friction model controller (#1704)\n\nAdds a friction model controller to control\nthe viscous and coulomb parameters used with\nthe direct_torque effort interface."
+    },
+    {
+      "sha": "77ae79e6a4a3950d235abbb0084a02e859bd3090",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-04-07T11:10:40Z",
+      "message": "Add deprecation warning for tool comm script (#1747)\n\nThis will be removed in ROS M"
+    },
+    {
+      "sha": "86dd19225fb2c116f574e47facc70dbb9c52645f",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-04-02T06:36:45Z",
+      "message": "Fix formatting issues introduced earlier (#1748)"
+    },
+    {
+      "sha": "b5e32786c5d2f0731f34b82a784b818d453af69f",
+      "author": "Sergi Romero",
+      "author_login": "srvald",
+      "date": "2026-03-30T14:35:15Z",
+      "message": "Update driver to use refactored tool communication script (#1721)\n\nForward tool_communication.py from ur_robot_driver  to the ur_client_library. UR control launch modified to point to the new tool_communication.py"
+    },
+    {
+      "sha": "7de6e8b2d979ebe56f7435181009112fac62a2d5",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-30T13:04:58Z",
+      "message": "Use integer representation of SafetyStatus.msg (#1734)\n\nThis matches the other interfaces more closely:\n\n- RTDE\n- Primary\n- urinterfaces package\n\nThe necessary conversion in the ROS dashboard client has been added."
+    },
+    {
+      "sha": "72158a5d155af57ea6d5faab9c1142efadd8c21e",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-03-30T07:45:31Z",
+      "message": "Auto-update pre-commit hooks (#1735)"
+    },
+    {
+      "sha": "14a402f0ff1c7a0775040725ee1587fde0fcbbe8",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-27T09:59:54Z",
+      "message": "Use refactored RTDE client in driver (#1726)"
+    },
+    {
+      "sha": "7d2d8b2f6888f872602ba8754b425ae8bff92da2",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-27T09:06:04Z",
+      "message": "Pass controller config to spawners (#1719)"
+    },
+    {
+      "sha": "dab8d42fde8527de1bb41ba7fdbe46b752253854",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-26T10:24:46Z",
+      "message": "[Docs] Fix service definition of UpdateProgram (#1723)\n\nThe service used is UploadProgram"
+    },
+    {
+      "sha": "2fb2d5a9b1e2f2b8cab162734464cdc1234a6cb2",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-26T09:57:48Z",
+      "message": "[ur_controllers] Remove Werror from CMakeLists (#1720)\n\nWhile this might be good for CI reasons, this has broken our buildfarm\nbuilds a couple of times over the last years due to upstream warnings.\n\nIn CI we want to treat warnings as errors in order to see deprecations\nmore quickly.\n\nRight now, adding -Wno-error=cpp is necessary because of upstream\nraising internal deprecation warnings."
+    },
+    {
+      "sha": "f24afbeef35da7d1933061aa7d85d21fbe483e49",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-03-20T11:05:00Z",
+      "message": "Auto-update pre-commit hooks (#1705)"
+    },
+    {
+      "sha": "6e20133f558cbecaf3c3691f574bbc46519b4013",
+      "author": "Rune Søe-Knudsen",
+      "author_login": "urrsk",
+      "date": "2026-03-20T10:39:11Z",
+      "message": "Make pre-commit less depending on system setup (#1703)"
+    },
+    {
+      "sha": "9aff85af599c2361a8ee57cb2c5e6e02b0f1ce5a",
+      "author": "URJala",
+      "author_login": "URJala",
+      "date": "2026-03-13T08:31:55Z",
+      "message": "Services to support various dashboard calls (#1674)\n\nAdd more dashboard client calls that we didn't support so far."
+    },
+    {
+      "sha": "79fbf743da82c7c76b106c0fb4514faa0db69fcc",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-03-02T15:31:33Z",
+      "message": "Auto-update pre-commit hooks (#1689)"
+    },
+    {
+      "sha": "f4eac2d60491ceaf1bc6cf1f78589471851c11fd",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-02T13:37:40Z",
+      "message": "Use a secondary program to confirm urscript_interface initialization (#1685)\n\nWhen sending a script not being wrapped in a secondary program, that can\ninterrupt the main program, which isn't necessarily what we want at this\npoint."
+    },
+    {
+      "sha": "4dc3bdf5abf8c22c19800d1e589e1df435b18562",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-02T12:45:47Z",
+      "message": "Dashboard client new x commands (#1679)\n\n* Add new Robot API calls to dashboard client ROS\n\n* Add some integration tests\n\n* Add new services to documentation\n\n* Add exception message to output\n\n* Error and exit if connection to dashboard server cannot be made\n\n* Retry connecting to dashboard server\n\n* Add test_program\n\nCo-authored-by: Rune Søe-Knudsen <41109954+urrsk@users.noreply.github.com>"
+    },
+    {
+      "sha": "d87cef316402be185b729cbf7536d308d36eff95",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-02T12:39:06Z",
+      "message": "Bump actions/upload-artifact from 6 to 7 (#1690)"
+    },
+    {
+      "sha": "142ae85a251de7694c6d357ad3b9aa30c3d2625c",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-02-26T10:27:35Z",
+      "message": "Fix cleanup (#1683)\n\n* Reset instruction executor on cleanup, as well\n\nOtherwise the ur_driver pointer is still held by the instruction\nexecutor.\n\n* Add component lifecycle test to CMakeLists.txt"
+    },
     {
       "sha": "637422151a12e14bef9b1c68a6da3b424180ec35",
       "author": "Felix Exner",

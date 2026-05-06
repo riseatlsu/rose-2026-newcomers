@@ -1,12 +1,286 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T20:38:05Z",
+    "fetched_at": "2026-05-06T19:08:10Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros-controls",
-    "repo": "mujoco_ros2_control"
+    "repo": "mujoco_ros2_control",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "d8a610a537c1a32442974ed3b6921e5f5087ab86",
+      "author": "Erik Holum",
+      "author_login": "eholum-nasa",
+      "date": "2026-05-05T20:07:00Z",
+      "message": "Refactor the core mujoco simulation to be in its own container (#175)\n\n* Move the core mujoco simulation to its own container\n\n* Cleanup and consolidation\n\n* remove old clamp\n\n* consolidate load_model into initialize\n\n* Fix typos\n\n* Apply suggestions from code review\n\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>\n\n---------\n\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>"
+    },
+    {
+      "sha": "a5e5c917f2ced4d56ac4c4df37371bad9ac2756b",
+      "author": "Tianlin Zhang",
+      "author_login": "skywoodsz",
+      "date": "2026-05-05T17:50:46Z",
+      "message": "Handle topic model loading failures with nullptr instead of exit (#183)\n\nCo-authored-by: Sai Kishor Kothakota <sai.kishor@pal-robotics.com>\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>"
+    },
+    {
+      "sha": "90824504d1723769b641d8304b05c1a0e566c20d",
+      "author": "Tianlin Zhang",
+      "author_login": "skywoodsz",
+      "date": "2026-05-05T13:59:54Z",
+      "message": "Improve LiDAR validation in URDF-to-MJCF conversion (#182)\n\n* Validate referenced LiDAR sites in add_lidar_from_sites\n\n* Validate positive angle_increment for lidar tags\n\n* update `test_add_lidar_from_sites_no_matching_sites` and add `test_get_processed_mujoco_inputs_lidar_zero_angle_increment`\n\n---------\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>"
+    },
+    {
+      "sha": "a85d6d17bc71dc5018d1d1728427518b30b2062a",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-05-02T22:02:49Z",
+      "message": "Fix Sphinx xref_missing reference (#186)"
+    },
+    {
+      "sha": "4b214ee906458dfea6bad0589203d101a3015532",
+      "author": "Erik Holum",
+      "author_login": "eholum-nasa",
+      "date": "2026-05-01T18:05:22Z",
+      "message": "Handle duplicate mesh file names in the conversion tool (#171)\n\n* Apply underscores to duplicate meshfiles if found\n\n* Update LIDAR docs\n\n* Update docs\n\n* Typos\n\n* Handle using pre-generated duplicated assets\n\n* I cannot type\n\n* Apply suggestions from code review\n\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>\n\n* Update mujoco_ros2_control/mujoco_ros2_control/urdf_to_mujoco_utils.py\n\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>\n\n* Apply suggestion from @saikishor\n\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>\n\n* Add defaults formatter to argparser for conversion script\n\n* Update mujoco_ros2_control/docs/TOOLS.md\n\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>\n\n* Format tweak\n\n* Ok last read through and insignificant nit\n\n---------\n\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>"
+    },
+    {
+      "sha": "35ba8174b62d9560093614f981a3d4b978a96036",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-05-01T06:15:47Z",
+      "message": "0.0.3"
+    },
+    {
+      "sha": "90c4ccf96d22f5fdd8d9b32a4d6f5af430234280",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-05-01T06:15:39Z",
+      "message": "Update Changelog"
+    },
+    {
+      "sha": "f6cef54b360cff49ad23a03400d9c8b4bed1dbea",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-04-30T18:36:53Z",
+      "message": "Add macro check using realtime_tools_MAJOR_VERSION (#181)"
+    },
+    {
+      "sha": "dc158b4700d1d675a5f636b6b63e876db693bccd",
+      "author": "Erik Holum",
+      "author_login": "eholum-nasa",
+      "date": "2026-04-29T16:02:48Z",
+      "message": "Temp disable rolling build check (#179)"
+    },
+    {
+      "sha": "050ce8205cc6fca0032e5c08fc5eaf3fc62f5186",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-04-29T13:37:31Z",
+      "message": "Add more useful plugins for the mujoco_ros2_control (#165)\n\n* Add constraint violation publisher plugin\n\n* Fix the crash and document the message regarding the units\n\n* Add apply external wrench message\n\n* Apply pre-commit formatting\n\n* Add a way to visualize information from the plugin\n\n* Add external wrench plugin\n\n* Remove visualization from the native visualizer\n\n* Publish marker array instead\n\n* Add test for the constraint violation publisher plugin\n\n* Use publish rate as integer rather than double\n\n* Cache the constraints information and only update data in update loop\n\n* Fix the plugin\n\n* Update marker publishing\n\n* Apply pre-commit\n\n* Add rampdown method to allow for gradually reducing the load\n\n* Publish in the link frame name\n\n* rotate to orient the force to the world frame\n\n* Use jacobian approach so it can transform the local frame reference to world\n\n* Fix Cmakelists\n\n* Add tests for the external wrench plugin\n\n* Fix pre-commit of tests\n\n* Update README.md\n\n* Update using new publish_markers method for the plugins\n\n* Fix compilation\n\n* Update tests to the new publish_markers method\n\n* Improve logic in the update method and publish in namespace\n\n* Fix  tests of contraint violations\n\n* Add debug prints for CI\n\n* Add more fine prints\n\n* Remove the prints\n\n* Add backward_ros dependency\n\n* Set FASTDDS_BUILTIN_TRANSPORTS env\n\n* Use the Case instead of Suite\n\n* Revert fix\n\n* Add fix for tinyXML issue\n\n* Revert \"Fix compilation\"\n\nThis reverts commit 21c3070d046a1755fcbb350b06bada337c04ee3b.\n\n* Revert \"Update using new publish_markers method for the plugins\"\n\nThis reverts commit 694b0eb15bb7e07eeb7931539ddcb92acddb378c.\n\n* cleanup marker frame id\n\n* If there is no service request, then return early\n\n* Add new messages named ExternalWrench and the array version to the msgs\n\n* Add changes to support an array of the wrenches\n\n* Update tests for the new changes to support array of external wrenches\n\n* Apply pre-commit changes\n\n* Retry again with the xfrc_applied instead of the qfrc_applied\n\n* Add missing xfrc_applied\n\n* Add a way to capture the xfrc properly\n\n* Cleanup\n\n* pre-commit changes\n\n* condition the try_publish\n\n* Add missing rclcpp version include\n\n* Remove constraints violation publisher\n\n* Update main README.md\n\n* Fix the behaviour\n\n* rename publishMarkers\n\n* fix README-md\n\n* Update mujoco_ros2_control_plugins/test/test_external_wrench_plugin.cpp\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n---------\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>"
+    },
+    {
+      "sha": "3de616a50fd7e1907ead39c929e9a26f077756e3",
+      "author": "Óscar Martínez Martínez",
+      "author_login": "OscarMrZ",
+      "date": "2026-04-29T09:46:59Z",
+      "message": "Explicit scipy version for numpy >2.0 compatibility (#177)"
+    },
+    {
+      "sha": "eb5590ca7c888e3500cd248765224cf3609acda0",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-24T07:20:13Z",
+      "message": "Switch to forward_command_controller dependency (#173)"
+    },
+    {
+      "sha": "ea6d6725c636dac1a76061b2745da3719b566fa7",
+      "author": "Erik Holum",
+      "author_login": "eholum-nasa",
+      "date": "2026-04-21T16:14:03Z",
+      "message": "Use pkg install dir for requirements in conversion script (#170)"
+    },
+    {
+      "sha": "8e32702fc170d1e0eab92345542a288571cb1d3b",
+      "author": "Emily Sheetz",
+      "author_login": "esheetz-nasa",
+      "date": "2026-04-13T20:08:04Z",
+      "message": "Documentation on Generating MJCFs (#167)\n\n* add additional notes on raw/processed inputs\n\n* fix typo\n\n* stub out additional pages; pending content\n\n* add docs on modeling environment objects\n\n* add moveable objects info\n\n* add additional notes on raw/processed inputs\n\n* fix typo\n\n* stub out additional pages; pending content\n\n* add docs on modeling environment objects\n\n* add moveable objects info\n\n* reformat to one sentence per line\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* change docs to one sentence per line\n\n* generalize explanation of moveable objects without pointer to other repo\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* remove confusing note on gravcomp; it's not adding anything\n\n* add visual of model before convex hulls\n\n* reformat to one sentence per line\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* change docs to one sentence per line\n\n* generalize explanation of moveable objects without pointer to other repo\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* remove confusing note on gravcomp; it's not adding anything\n\n* add visual of model before convex hulls\n\n* rename 'modeling environments' to 'modeling complex geometries'\n\n* add note about how to visualize convex hulls\n\n* remove CTB reference\n\n* point to MuJoCo contact docs\n\n* fix gravity phrasing\n\n* generalize gravity examples\n\n* rename moveable objects to be more general\n\n* markdown tidying\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* remove unnecessary links\n\n* wording change\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* add info about MuJoCo built-in Simulate app\n\n* combine modeling tips and object MJCFs into one doc and update references accordingly\n\n* Update mujoco_ros2_control/docs/TOOLS.md\n\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>\n\n---------\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>"
+    },
+    {
+      "sha": "0ff1cfd97b33b3e62cb9516a09dc847dca0e8943",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-04-09T16:51:20Z",
+      "message": "Add epsilon to avoid floating point comparison (#166)"
+    },
+    {
+      "sha": "c904bca07f814b02cf39ba725b21fb3dc8bc2e61",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-04-06T17:03:09Z",
+      "message": "Use requirements.txt to install python dependencies (#151)\n\nCo-authored-by: Mathias Lüdtke <mathias.luedtke@pal-robotics.com>\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>"
+    },
+    {
+      "sha": "4527c5d0fce3833feca0a8b24015727efab0eb09",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-04-06T12:50:02Z",
+      "message": "Allow freejoint without name (#163)"
+    },
+    {
+      "sha": "f0c74fbc710f0afa76932c203b78b0949731c618",
+      "author": "Erik Holum",
+      "author_login": "eholum-nasa",
+      "date": "2026-04-01T19:57:12Z",
+      "message": "Replace stream logging with compiled log statements (#160)\n\nCo-authored-by: Sai Kishor Kothakota <sai.kishor@pal-robotics.com>"
+    },
+    {
+      "sha": "f49a712d07b91df839b23fef84e74acc3c1890b1",
+      "author": "Nathan Dunkelberger",
+      "author_login": "ndunkelb-nasa",
+      "date": "2026-04-01T14:45:57Z",
+      "message": "Increase timeout on sim being ready to 10s (#161)"
+    },
+    {
+      "sha": "4dd8698edce259634aba53d7e1c0eb1bfccaf16d",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-03-31T21:08:01Z",
+      "message": "improve debug logs (#159)"
+    },
+    {
+      "sha": "2f92e70f0d344034848965f42d76388f21b6482e",
+      "author": "Erik Holum",
+      "author_login": "eholum-nasa",
+      "date": "2026-03-31T20:33:20Z",
+      "message": "Ensure the clock messages are flushed before time checking (#153)\n\n* Ensure the clock messages are flushed before time checking\n\n* Really guarantee that the clock has stopped progressing\n\n* Remove the second step while paused for now\n\n* Record timestamp in CB and use that to advance\n\n* Re-add the step while paused check\n\n* Update comment, accept the extra step is inevitable :/\n\n* Clocked settled as a verification of pause\n\n* Really bump up settling time for joint_states\n\n* More flexibility, reduce logic\n\n* Re-add re-pause\n\n---------\n\nCo-authored-by: Sai Kishor Kothakota <sai.kishor@pal-robotics.com>"
+    },
+    {
+      "sha": "f7e4481228d322a2ef7f94190dbd99ce1bfb943e",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-03-30T21:23:01Z",
+      "message": "Search delimiter from back to support joint names with '/' (#158)"
+    },
+    {
+      "sha": "f7b494b5fc34e09f5640e4140742ef858cdcbf09",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-19T14:52:38Z",
+      "message": "Use right arrow key to advance the simulation instead of S key (#150)"
+    },
+    {
+      "sha": "7c250724030181951c9343c0acecbfac7a504fd7",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-18T14:57:27Z",
+      "message": "[Feature] Add ability to run the simulation progress by steps upon pause  (#139)"
+    },
+    {
+      "sha": "4ae6408a7acae1c15bf7b00155cbb16515f3078b",
+      "author": "Nathan Dunkelberger",
+      "author_login": "ndunkelb-nasa",
+      "date": "2026-03-17T18:55:36Z",
+      "message": "disable site visuals by default in the visualizer and cameras (#149)\n\n* disable site visuals by default in the visualizer and cameras\n\n* adding comment for explanation\n\n* fix typo for visualizer\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* fix typo for realistic\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n---------\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>"
+    },
+    {
+      "sha": "c277c1d243af4ee81fb114ad47a985c1c540b8d4",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-17T08:38:46Z",
+      "message": "0.0.2"
+    },
+    {
+      "sha": "dc6cecfa2d7c71de854005786701d2d1c38d6592",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-17T08:38:34Z",
+      "message": "Update Changelog"
+    },
+    {
+      "sha": "b2d5afcb2058e4e7ae3d88dbf4fe16a9c80b5665",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-17T07:23:26Z",
+      "message": "Update internal links for myst-parser readthedocs (#148)"
+    },
+    {
+      "sha": "63720a18bd15093f3650c36f3657764b074bbb42",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-16T20:54:46Z",
+      "message": "Fix reset simulation service for robots using PID control (#140)"
+    },
+    {
+      "sha": "aeea2b1a037164a7a7fe69502e22934857ce0038",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-16T19:57:33Z",
+      "message": "throw on failing init of mujoco_ros2_control_plugins (#136)"
+    },
+    {
+      "sha": "2a602e6d3907d18d0dfb0e925e7edce71d605e4a",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-15T21:41:11Z",
+      "message": "Cleanup duplicate files (#146)"
+    },
+    {
+      "sha": "b358aca415cd0149139a86a90c5ba070eb02cf78",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-14T17:45:57Z",
+      "message": "Remove deprecated JointGroupPositionController with ForwardCommandController (#147)"
+    },
+    {
+      "sha": "375a5db49d2c92fcfdd8f88c1376c4fb3eee3a70",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-08T20:38:38Z",
+      "message": "Bump docker/build-push-action from 6 to 7 (#143)"
+    },
+    {
+      "sha": "bbb8b7593c5f2d2066b726d16a084547dfb7cba4",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-08T19:21:22Z",
+      "message": "Bump docker/setup-buildx-action from 3 to 4 (#141)"
+    },
+    {
+      "sha": "2ea49616aa2ea6a77e94fd57e2cee22bbb410857",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-08T19:21:00Z",
+      "message": "Bump docker/metadata-action from 5 to 6 (#142)"
+    },
+    {
+      "sha": "75389ef8bca0def866093301701c469030776435",
+      "author": "Julia Jia",
+      "author_login": "Juliaj",
+      "date": "2026-03-05T19:42:23Z",
+      "message": "Export mujoco_ros2_control_plugins (#138)"
+    },
+    {
+      "sha": "f3b7ffd77a581ba0bc46e08a94fd2f33fdb00d1e",
+      "author": "Ortisa",
+      "author_login": "Ortisa",
+      "date": "2026-03-05T15:36:18Z",
+      "message": "[URDF->MJCF] fixed path for urdf with test (#127)\n\n---------\n\nCo-authored-by: Nathan Dunkelberger <nathan.b.dunkelberger@nasa.gov>"
+    },
+    {
+      "sha": "73b718e427df25289c05ebef35f7cc06457ca63b",
+      "author": "Julia Jia",
+      "author_login": "Juliaj",
+      "date": "2026-03-05T13:58:59Z",
+      "message": "Set MuJoCo install include dirs (#135)"
+    },
+    {
+      "sha": "14ad85150f3914cc3014f0cf56f0bec0a79c0451",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-05T08:32:52Z",
+      "message": "[Feature] MuJoCo ros2 control plugins (#133)\n\n---------\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>"
+    },
     {
       "sha": "0795d08222e9881bded177e394dd669bc44976ec",
       "author": "Erik Holum",

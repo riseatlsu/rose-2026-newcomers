@@ -1,12 +1,69 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:30:35Z",
+    "fetched_at": "2026-05-06T18:59:24Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros-perception",
-    "repo": "image_transport_plugins"
+    "repo": "image_transport_plugins",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "f70683536355d519360f389c63f94f916d0aad5c",
+      "author": "Nicolas Frick",
+      "author_login": "nicolasfrick",
+      "date": "2026-04-20T07:34:17Z",
+      "message": "fix(compressed_depth): use push_back instead of index assignment (#222)\n\nparams.reserve(2) does not resize the vector, so params[0] and params[1]\nwere out-of-bounds accesses causing an abort. Replace with push_back.\n\nThe prior fix in 1d964fb removed params.resize(3,0) which fixed the\nodd-length OpenCV params bug but introduced this crash.\n\nCo-authored-by: Docker Container <docker@gmail.com>"
+    },
+    {
+      "sha": "267ff2a9a1ec739e64982f12c717eede017a4769",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-13T08:32:24Z",
+      "message": "6.2.4"
+    },
+    {
+      "sha": "f74f4eeefed57925706fb7ad32e62678c289f571",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-13T08:32:21Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "511bc3baa797ce89ec20d82cbe4b497f2cee1171",
+      "author": "Daisuke Nishimatsu",
+      "author_login": "wep21",
+      "date": "2026-04-13T08:30:23Z",
+      "message": "feat: support rcl buffer type (#219)"
+    },
+    {
+      "sha": "0d0638efb545e73e6a0687d075f58cfcefb56e09",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-06T08:54:37Z",
+      "message": "6.2.3"
+    },
+    {
+      "sha": "8678c2a53b485cc927dbc99f073140c0eadbd6d5",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-06T08:53:57Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "58b675fafd23046edbbdf7ad2ff2289dbfc585b7",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-06T08:51:51Z",
+      "message": "Update API (#217)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "3707345bff6a75d229e638bf1dda3e0fa4550920",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-03-25T14:41:23Z",
+      "message": "Publish with uniqueptr for efficiency (#216)\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>"
+    },
     {
       "sha": "04d565dc9f67070b418e1bebe27aeab9c8c1e22d",
       "author": "Alejandro Hernández Cordero",
@@ -731,7 +788,7 @@
     {
       "sha": "5c1cd5055c8a554b9d75556ffc86229ef5288f87",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-02-18T20:04:19Z",
       "message": "2.3.2\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -745,7 +802,7 @@
     {
       "sha": "07a5d7094bbb202c5eea1e31df4e33d0fa1e2243",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2021-07-14T21:38:09Z",
       "message": "Fix copyright year 20012 -> 2012 (#79)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -766,7 +823,7 @@
     {
       "sha": "745396da08d0d79443e7877048c42f4935532d13",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2021-07-13T19:55:06Z",
       "message": "2.3.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -794,14 +851,14 @@
     {
       "sha": "0565f23dc955fa2d56cffcfebc63de5a97cd005f",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-05-28T16:11:42Z",
       "message": "2.3.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "ce09f64c06143a8930bf7966f161e3c42eac4fef",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-05-28T02:00:01Z",
       "message": "Use non-deprecated image_transport headers (#59)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -815,14 +872,14 @@
     {
       "sha": "2532a4f8ae0f78a6404d7cfa7cf502b8a6339ef5",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-10-24T00:57:53Z",
       "message": "2.2.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "7480590aeb3628255a4271465f34aabda80ff949",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-10-23T14:41:16Z",
       "message": "Remove travis config for ROS2 (#47)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -836,21 +893,21 @@
     {
       "sha": "6b72b4b9fcfaa50d19504d71a7998093cccd86e5",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-09-27T15:31:13Z",
       "message": "2.2.0"
     },
     {
       "sha": "9a68306f4abcd7d45a9d5cae5354e534f300ee9d",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-08-23T20:21:20Z",
       "message": "2.1.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "bdd2ac125bc3e83c655f9ce57158c13382623fba",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-08-23T20:17:01Z",
       "message": "Fix Dashing deprecation warning. (#41)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -899,28 +956,28 @@
     {
       "sha": "fd1d84e982b750635ac8d8e4fb8f2057628ba35d",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-12-14T02:59:15Z",
       "message": "Pointer api updates (#31)\n\n* Update compressed_image_transport to new API.\r\n\r\n* Change theora_image_transport to new API.\r\n\r\n* Update compressed_depth_image_transport to new API."
     },
     {
       "sha": "58462aa850508659964bceac375419f542fec845",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-08-28T20:21:43Z",
       "message": "[ros2] image_transport_plugins 'meta'package. (#30)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "33620356327dffd93e7e36691358384bea95c114",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-08-28T19:59:22Z",
       "message": "Bring ros2-devel back into ros2 mainline. (#29)\n\n* Ignore other packages for now.\r\n\r\n* Update to new plugin API.\r\n\r\n* Add support for parameters.\r\n\r\n* Address reviewer feedback.\r\n\r\n* Switch to RCLCPP loggers.\r\n\r\n* Update compress_depth_image_transport to ROS2 (#27)\r\n\r\n* Port compress_depth_image_transport to ROS2\r\n\r\n* Specifiers final for methods\r\n\r\n* Use rcutils logging\r\n\r\n* Implement parameters for encoding\r\n\r\n* Use RCLCPP_* macros instead of rcutils\r\n\r\n* Update theora_image_transport to ROS2  (#28)\r\n\r\n* Port theora plugin to ROS2\r\n\r\n* Implement network options from ROS1 into rmw_qos_profile_t\r\n\r\n* Improve comment to clarify the use of dynamic reconfigure in ROS1\r\n\r\n* Use RCLCPP logging instead of RCUTILS\r\n\r\n* Addressed reviewer comments"
     },
     {
       "sha": "cc030a7b81360e84beb8cd7f9c4a3eab5c0b568d",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-08-21T15:10:00Z",
       "message": "Update compressed_image_transport to ros2 (#26)\n\n* Ignore other packages for now.\r\n\r\n* Update to new plugin API.\r\n\r\n* Add support for parameters.\r\n\r\n* Address reviewer feedback.\r\n\r\n* Switch to RCLCPP loggers."
     },

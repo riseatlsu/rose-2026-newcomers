@@ -1,12 +1,356 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:21:01Z",
+    "fetched_at": "2026-05-06T18:53:27Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "EasyNavigation",
-    "repo": "EasyNavigation"
+    "repo": "EasyNavigation",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "5efd8c12a904f5718b70a316fac1d89003d732b5",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-29T09:56:18Z",
+      "message": "Merge pull request #100 from Butakus/odometry_perception\n\nAdd Odometry perception"
+    },
+    {
+      "sha": "3c1a6b4ba2ea7d6aac26fe837f327a519a76cd75",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-04-28T15:26:54Z",
+      "message": "Add Odometry perception handler to sensors"
+    },
+    {
+      "sha": "eb39ceace17b4f5cf5a17c27b4fda4a4c2baaff1",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-04-28T15:22:20Z",
+      "message": "Register Odometry printer in base LocalizerNode"
+    },
+    {
+      "sha": "66fe6ac9332d881a1fce8a55dab657871230f94f",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-04-28T07:50:10Z",
+      "message": "Remove nav_state write from dummy localizer"
+    },
+    {
+      "sha": "f1ae62b25ddc17ad63108d3929a797602a944015",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-28T07:33:21Z",
+      "message": "Merge pull request #99 from Butakus/bugfix_sensor_trigger\n\nFix bug when using multiple sensors"
+    },
+    {
+      "sha": "7b865357abb976daa0a8c60d662b55f0ae029f72",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-04-27T16:01:22Z",
+      "message": "Fix bug when using multiple sensors"
+    },
+    {
+      "sha": "a01e226376dc4e66fc9510151d194114c1129bbe",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-22T08:44:39Z",
+      "message": "Update roadmap by removing completed tasks\n\nRemoved RD006, RD012, and RD013 tasks from the roadmap."
+    },
+    {
+      "sha": "298a6dc0f5b52cd8570e2c3552baedec5d516db5",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-22T08:29:32Z",
+      "message": "Update roadmap to reflect plugin development status"
+    },
+    {
+      "sha": "ac757f35239761624d66ffb11bea3c7d046d1c31",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-10T06:22:20Z",
+      "message": "Update roadmap with completed development goals"
+    },
+    {
+      "sha": "3f01b506af0a18ce2ca3b001abec49386e2c571a",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-04-03T08:51:20Z",
+      "message": "Merge pull request #94 from EasyNavigation/refactor_perception\n\nRefactor perception: Add sensors' PerceptionHandler as plugins, make them responsible for a single sensor input."
+    },
+    {
+      "sha": "8939e1242c92ed16fd6c96b4a6a780336d8df68d",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-03T08:13:49Z",
+      "message": "Updating tests\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "20dd69ad3e052b696ca91ca926d95b17b274a104",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-03T07:49:59Z",
+      "message": "Added get_no_group in NavState\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "6b0ed410ea5b3aca62adfc8b4bc5993f91e10e6c",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-03T07:17:19Z",
+      "message": "get_by_type and get_to_vector in NavState\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "f852221e9da52ef219698d485ffcf2d2a558e767",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-02T07:58:21Z",
+      "message": "Add default group. Add debug info\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "18ab0fbf1b61afc2a212fe68d37b19639fe8c630",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-02T07:53:30Z",
+      "message": "Add default group. Add debug info\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "12d95cc46cd03dbcf112cbaea4cc8992c13997cc",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-02T06:13:47Z",
+      "message": "Merge branch 'refactor_perception' of https://github.com/EasyNavigation/EasyNavigation into refactor_perception"
+    },
+    {
+      "sha": "d109aeae32fd09824355cc1a744eb58535b7e748",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-03-31T17:00:12Z",
+      "message": "Fix bug in NavState when updating an existing key via pointer"
+    },
+    {
+      "sha": "bb37a22ba91e6b2c73619c8ce69f9a682ddedf75",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-03-31T16:33:50Z",
+      "message": "PerceptionHandler: Store parent node as weak_ptr"
+    },
+    {
+      "sha": "d96cf705c0f793d9e52c9d5f0a7bec472dc8abf1",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-03-31T15:53:20Z",
+      "message": "Merge branch 'rolling' into refactor_perception"
+    },
+    {
+      "sha": "5ba7206b6c2eeca831550156741b6cacb0ba27b5",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-03-31T15:51:06Z",
+      "message": "Merge rolling (coverage changes) into refactor_perception"
+    },
+    {
+      "sha": "fbca0699e523dfef579aa0af51e2fcd73bd0c777",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-03-31T15:36:09Z",
+      "message": "Refactor PerceptionHandler\n\nPerceptionHandler now represents a single sensor input, not a sensor group"
+    },
+    {
+      "sha": "e76a6cacba40af25affa7109d2438fab72faf056",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-25T06:12:44Z",
+      "message": "Merge with rolling\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "6c3d40156d103dafc839baef7a81ad80ce3e726b",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-24T11:53:12Z",
+      "message": "Merge pull request #95 from EasyNavigation/increase_coverage\n\nIncrease coverage"
+    },
+    {
+      "sha": "35a48f683bc9fb138d67be004dd7bf31c5297cba",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-24T10:46:45Z",
+      "message": "Fix test bug in plugin class loader\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "7fce4676b306ce9634fbbcfe7f989d3ad80f8476",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-24T09:16:17Z",
+      "message": "Increase coverage\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "7b18646d77914a213be741b058ecf6266bcf5343",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-24T08:19:49Z",
+      "message": "Merge branch 'rolling' into increase_coverage"
+    },
+    {
+      "sha": "1752fb27fdad031a3f29487b50ded8909f3872e8",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-24T08:02:12Z",
+      "message": "fix(coverage): ignore easynav_tools/vendor directory in Codecov"
+    },
+    {
+      "sha": "291d84609b5cc2e88a25f5bde36958187303d326",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-24T07:36:03Z",
+      "message": "fix(tests): fix node destructors and add comprehensive tests for controller/planner/localizer/maps_manager\n\n- Fix != to == in lifecycle transition guards in all 4 node destructors\n- Fix MapsManagerNode destructor: declare_parameter -> get_parameter with has_parameter guard\n- Fix unloadLibraryForClass to use actual plugin class name (from .plugin param) not sensor name\n- Null method/manager pointers before calling unload to avoid ClassLoader SIGSEGV\n- Expand inline catch blocks to satisfy uncrustify style\n- Add 11 tests for ControllerNode, 11 for PlannerNode, 12 for LocalizerNode, 10 for MapsManagerNode\n- All tests cover: node name, lifecycle transitions, plugin loading success/failure, cycle methods"
+    },
+    {
+      "sha": "e9287807cea06164f2a73da4afa90f687c9a32b0",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-24T07:29:17Z",
+      "message": "Add codecov badge\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "3a9116631fedf2556f31184999b7d9f2c5a943c2",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-24T07:13:50Z",
+      "message": "Add codecov badge\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "8261ab1c936e51d961f4ec8c9edf6be76b86168e",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-24T07:02:15Z",
+      "message": "ci: ignore build/, install/, ThirdParty and vendor dirs in codecov"
+    },
+    {
+      "sha": "961f1d303e0f120da3fb2f037947627ee3440c74",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T20:01:21Z",
+      "message": "ci: fix coverage setup per action-ros-ci docs (colcon-defaults mixin, coverage-pytest, files path)"
+    },
+    {
+      "sha": "9de9f6ea6f64021de9353506f3e9ca6bba2eb7ef",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T19:56:31Z",
+      "message": "ci: improve coverage debug step to check .gcno files and cmake flags"
+    },
+    {
+      "sha": "32d214457ff1af4976f8e9e73a8f408e6e5eb95d",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T19:41:54Z",
+      "message": "Add codecov badge\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "1d2ffac82ed80a3fb4ee7adfef77e30918e26e5c",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T19:29:58Z",
+      "message": "Add codecov badge\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "9dd7c1fcbe5688d44a8cea96e96af244abfa3c59",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T19:16:32Z",
+      "message": "Add codecov badge\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "d3cad4d1dba0f339200d73a195c707884e42053c",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T19:14:58Z",
+      "message": "Add codecov badge\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "be3d62c54c42faa559e3c4992031ba2594034550",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T19:14:40Z",
+      "message": "Configure failure propagation\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "e874021d7b1979460ae07eab9c90b08754f180cd",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T19:04:12Z",
+      "message": "Mantain Perception Handler per sensor\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "9c85090a4fbdcd7276df5fae5f23e0a5e84bbfb7",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T19:03:06Z",
+      "message": "Add codecov badge\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "165119dfaaebc9ea0e86c7a1b314f41371313e6d",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T18:58:18Z",
+      "message": "Add codecov badge\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "61844b4e9c5ecff79ab90111c1b544ea7b49e84f",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T18:40:36Z",
+      "message": "Add codecov badge\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "d81e15fec9f2c5830b0fea8947ddc16636ff7b41",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-23T05:32:03Z",
+      "message": "Add sensors' PerceptionHandler as plugins\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "0c344894fdf52624cc626a40694ee876ebf84fb6",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-22T08:04:42Z",
+      "message": "Merge branch 'rolling' into refactor_perception"
+    },
+    {
+      "sha": "7206cdedbecfe296079971cc4e4a70b78a10cb08",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-22T07:02:22Z",
+      "message": "Merge pull request #92 from EasyNavigation/fix_seg\n\nFix segfault in some cases and reduce extrapolation to the future"
+    },
+    {
+      "sha": "c0c50edd18192919b21d0f6149780fc2b7b1cfc9",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-06T19:37:25Z",
+      "message": "Merge pull request #93 from Butakus/rolling\n\nRemove scheduled CI runs (except in rolling)"
+    },
+    {
+      "sha": "154fe8bec1d7c419c146ff35ea54131b7c01bf8f",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-03-06T19:00:28Z",
+      "message": "Run scheduled CI only in rolling. Add manual CI trigger."
+    },
+    {
+      "sha": "84127deb10aed23593d0998e94121628763c4198",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-06T06:50:15Z",
+      "message": "Perception types and ops to easynav_sensors\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "e462dca037d6e63d98c6a4eb46517a3094b18ac8",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-02T19:50:06Z",
+      "message": "Fix segfault in some cases and reduce extrapolation to the future\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
     {
       "sha": "ce3fedba579f9bb24bf3fb59feb51e92e629af4d",
       "author": "Francisco Martín Rico",

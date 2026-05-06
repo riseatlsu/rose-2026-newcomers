@@ -64,6 +64,9 @@ class InflowVisualizer:
         self.monthly_df = self._aggregate_to_monthly()
         self.month_columns = [col for col in self.monthly_df.columns if col != 'project']
         print(f"Aggregated to {len(self.month_columns)} months of data")
+
+        # Load stratification variables (stars, forks, has_contributing, has_newcomer_labels)
+        self.strat_df = self._load_stratification_data()
     
     def _extract_distributions(self):
         """
@@ -602,6 +605,132 @@ class InflowVisualizer:
         
         plt.close()
     
+    # ------------------------------------------------------------------ #
+    #  Stratification helpers                                             #
+    # ------------------------------------------------------------------ #
+
+    def _load_stratification_data(self):
+        """Load per-repo stratification columns from filtered_repo_dataset.csv."""
+        if not self.filtered_repos_csv or not os.path.exists(self.filtered_repos_csv):
+            print("Warning: filtered_repos_csv not available for stratification.")
+            return None
+        df = pd.read_csv(self.filtered_repos_csv)
+        df['project_key'] = df['Owner'] + '/' + df['Name']
+        allowed = set(self.df['project'].values)
+        df = df[df['project_key'].isin(allowed)]
+        return df.set_index('project_key')
+
+    def _median_split(self, col):
+        """Return (strat_dict, median) splitting repos above/below median of col."""
+        if self.strat_df is None:
+            return {}, 0
+        values = pd.to_numeric(self.strat_df[col], errors='coerce').dropna()
+        median = values.median()
+        high = f'Above median ({median:.0f})'
+        low  = f'At/below median ({median:.0f})'
+        strat = {}
+        for project, row in self.strat_df.iterrows():
+            val = pd.to_numeric(row.get(col), errors='coerce')
+            if pd.isna(val):
+                continue
+            strat[project] = high if val > median else low
+        return strat, median
+
+    def _boolean_split(self, col, true_label, false_label):
+        """Return strat_dict splitting repos by a boolean column."""
+        if self.strat_df is None:
+            return {}
+        strat = {}
+        for project, row in self.strat_df.iterrows():
+            val = row.get(col, False)
+            if isinstance(val, str):
+                val = val.strip().lower() in ('true', '1', 'yes')
+            strat[project] = true_label if bool(val) else false_label
+        return strat
+
+    def _plot_stratified(self, strat_dict, filename_base, group_colors, group_linestyles=None):
+        """Generic two-group monthly inflow plot saved to figs/stratified/."""
+        period_columns = self.month_columns
+        df_to_use = self.monthly_df
+
+        group_data   = defaultdict(lambda: [0] * len(period_columns))
+        group_counts = defaultdict(int)
+
+        for _, row in df_to_use.iterrows():
+            project = row['project']
+            group = strat_dict.get(project)
+            if group is None:
+                continue
+            vals = pd.to_numeric(row[period_columns], errors='coerce').values
+            group_counts[group] += 1
+            for i, v in enumerate(vals):
+                if pd.notna(v):
+                    group_data[group][i] += v
+
+        plt.figure(figsize=(3.5, 2.5))
+        for group, color in group_colors.items():
+            if group not in group_data:
+                continue
+            ls  = (group_linestyles or {}).get(group, '-')
+            lw  = 2 if list(group_colors.keys()).index(group) == 0 else 1.5
+            plt.plot(range(len(group_data[group])), group_data[group],
+                     linewidth=lw, alpha=0.8, color=color,
+                     label=f"{group} (n={group_counts[group]})", linestyle=ls)
+
+        plt.xlabel('Month', fontsize=12)
+        plt.ylabel('# Newcomers', fontsize=12)
+        plt.legend(loc='upper left', ncol=1, fontsize=8, framealpha=0,
+                   handlelength=1, handletextpad=0.2, borderpad=0)
+        plt.grid(True, color='#d9d9d9', linewidth=0.5)
+
+        ax = plt.gca()
+        tick_positions, tick_labels = self._month_tick_labels(period_columns)
+        plt.xticks(tick_positions, tick_labels, rotation=0, fontsize=8)
+        ax.xaxis.set_major_locator(MultipleLocator(1))
+        plt.yticks(fontsize=9)
+        plt.tight_layout()
+
+        out_dir = os.path.join(self.output_folder, 'stratified')
+        os.makedirs(out_dir, exist_ok=True)
+        plt.savefig(os.path.join(out_dir, f'{filename_base}.png'), dpi=300, bbox_inches='tight')
+        plt.savefig(os.path.join(out_dir, f'{filename_base}.eps'), bbox_inches='tight')
+        print(f"Saved: {out_dir}/{filename_base}.png/eps")
+        plt.close()
+
+    # ------------------------------------------------------------------ #
+    #  Stratified plots                                                    #
+    # ------------------------------------------------------------------ #
+
+    def plot_stars_stratified(self):
+        strat, median = self._median_split('Number of stars')
+        high = f'Above median ({median:.0f})'
+        low  = f'At/below median ({median:.0f})'
+        self._plot_stratified(strat, 'stratified_stars',
+                              {high: '#3498DB', low: '#E67E22'},
+                              {high: '-',       low: '--'})
+
+    def plot_forks_stratified(self):
+        strat, median = self._median_split('Number of forks')
+        high = f'Above median ({median:.0f})'
+        low  = f'At/below median ({median:.0f})'
+        self._plot_stratified(strat, 'stratified_forks',
+                              {high: '#3498DB', low: '#E67E22'},
+                              {high: '-',       low: '--'})
+
+    def plot_contributing_stratified(self):
+        strat = self._boolean_split('has_contributing',
+                                    'Has CONTRIBUTING', 'No CONTRIBUTING')
+        self._plot_stratified(strat, 'stratified_contributing',
+                              {'Has CONTRIBUTING': '#3498DB', 'No CONTRIBUTING': '#E67E22'},
+                              {'Has CONTRIBUTING': '-',       'No CONTRIBUTING': '--'})
+
+    def plot_newcomer_labels_stratified(self):
+        strat = self._boolean_split('has_newcomer_labels',
+                                    'Has newcomer labels', 'No newcomer labels')
+        self._plot_stratified(strat, 'stratified_newcomer_labels',
+                              {'Has newcomer labels': '#3498DB', 'No newcomer labels': '#E67E22'},
+                              {'Has newcomer labels': '-',       'No newcomer labels': '--'})
+
     def generate_plot(self):
         """
         Generate the visualizations (both weekly and monthly versions).
@@ -612,7 +741,11 @@ class InflowVisualizer:
         
         self.plot_distribution_inflow_multi_category(use_monthly=True)
         self.plot_owner_type_inflow(use_monthly=True)
-        
+        self.plot_stars_stratified()
+        self.plot_forks_stratified()
+        self.plot_contributing_stratified()
+        self.plot_newcomer_labels_stratified()
+
         print("\n" + "="*60)
         print(f"Plots saved to: {os.path.abspath(self.output_folder)}")
         print("="*60)

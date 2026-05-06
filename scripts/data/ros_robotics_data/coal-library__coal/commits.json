@@ -1,12 +1,531 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T13:06:35Z",
+    "fetched_at": "2026-05-06T19:23:17Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "coal-library",
-    "repo": "coal"
+    "repo": "coal",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "8f11750ece98742ccefed4e15f5285563bc41ef6",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-05T14:50:35Z",
+      "message": "Merge tag 'v3.0.3' into devel\n\nRelease of version 3.0.3."
+    },
+    {
+      "sha": "b768a1fac018e43ed727cd7ab252fec3fea0a09d",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-05T14:13:10Z",
+      "message": "release: Update CITATION.cff version to 3.0.3"
+    },
+    {
+      "sha": "d872808e93fab563cedfb0353c134688f2cf2f78",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-05T14:13:10Z",
+      "message": "release: Update pixi.toml version to 3.0.3"
+    },
+    {
+      "sha": "ca1ead811dd5dde4a3135307dcf253445246c760",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-05T14:13:10Z",
+      "message": "release: Update CHANGELOG.md for 3.0.3"
+    },
+    {
+      "sha": "c71207efc91ec18f67488d22bf7762b48572288d",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-05T14:13:10Z",
+      "message": "release: Update package.xml version to 3.0.3"
+    },
+    {
+      "sha": "f2876da7d1135b19c7061e69af713a0fa7408cd7",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-05T13:56:50Z",
+      "message": "fix changelog date"
+    },
+    {
+      "sha": "e2d6b5e00bcedc1a6e80f2abfb0d6c5b322f3744",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-05T13:56:07Z",
+      "message": "add changelog entry"
+    },
+    {
+      "sha": "19482694898575cd75479729356f67ae92683a59",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-05T09:00:41Z",
+      "message": "CMake: remove Boost::system\n\nref. https://github.com/coal-library/coal/pull/744\nref. https://build.ros2.org/view/Lbin_uR64/job/Lbin_uR64__coal__ubuntu_resolute_amd64__binary/2/console:\n```\n15:49:34 CMake Error at /usr/lib/x86_64-linux-gnu/cmake/Boost-1.90.0/BoostConfig.cmake:141 (find_package):\n15:49:34   Could not find a package configuration file provided by \"boost_system\"\n15:49:34   (requested version 1.90.0) with any of the following names:\n15:49:34\n15:49:34     boost_systemConfig.cmake\n15:49:34     boost_system-config.cmake\n15:49:34\n15:49:34   Add the installation prefix of \"boost_system\" to CMAKE_PREFIX_PATH or set\n15:49:34   \"boost_system_DIR\" to a directory containing one of the above files.  If\n15:49:34   \"boost_system\" provides a separate development package or SDK, be sure it\n15:49:34   has been installed.\n15:49:34 Call Stack (most recent call first):\n15:49:34   /usr/lib/x86_64-linux-gnu/cmake/Boost-1.90.0/BoostConfig.cmake:262 (boost_find_component)\n15:49:34   CMakeLists.txt:170 (find_package)\n```"
+    },
+    {
+      "sha": "3331077cbb268a80d409491c2a976ce6cf4edd7b",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-05-05T10:42:39Z",
+      "message": "Merge pull request #849 from coal-library/topic/update-pixi\n\nUpdate pixi lockfile"
+    },
+    {
+      "sha": "cb68283e83bfaa6461dea19703898452191192b1",
+      "author": "jorisv",
+      "author_login": "jorisv",
+      "date": "2026-05-01T07:25:26Z",
+      "message": "pixi: Update pixi lockfile"
+    },
+    {
+      "sha": "5121979c638f282a202e06386a840893a16c176a",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-05-04T12:54:42Z",
+      "message": "Merge pull request #844 from ahoarau/topic/bump-ros-ci-action\n\nci: disable industrial_ci PRERELEASE"
+    },
+    {
+      "sha": "4508df6e70946234727a014a7c8fbbbde5a841a1",
+      "author": "Antoine Hoarau",
+      "author_login": "ahoarau",
+      "date": "2026-05-01T06:53:41Z",
+      "message": "ci: integrate ros-ci from jrl-v2 pr"
+    },
+    {
+      "sha": "5784392b96ce820ff4237a89235ff7d300f29194",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-02T10:48:04Z",
+      "message": "Merge pull request #851 from coal-library/dependabot/github_actions/devel/docker/build-push-action-7\n\nbuild(deps): bump docker/build-push-action from 6 to 7"
+    },
+    {
+      "sha": "e048f4284c2070a3286774a7cde0468328de7fc3",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-05-01T08:22:10Z",
+      "message": "build(deps): bump docker/build-push-action from 6 to 7\n\nBumps [docker/build-push-action](https://github.com/docker/build-push-action) from 6 to 7.\n- [Release notes](https://github.com/docker/build-push-action/releases)\n- [Commits](https://github.com/docker/build-push-action/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: docker/build-push-action\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "2f4a8edee9c08fe8150834a5cf31fd093a0927b3",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-21T07:31:56Z",
+      "message": "Merge pull request #824 from coal-library/topic/update-pixi\n\nUpdate pixi lockfile"
+    },
+    {
+      "sha": "0a1c0e4414ff38a0addfe35da372e459aa24a00c",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-20T14:09:49Z",
+      "message": "pixi: Downgrade clangxx version on Windows"
+    },
+    {
+      "sha": "23d03a29ecc6ea8179115756c75e6fa765830e6d",
+      "author": "jorisv",
+      "author_login": "jorisv",
+      "date": "2026-04-01T06:25:53Z",
+      "message": "pixi: Update pixi lockfile"
+    },
+    {
+      "sha": "b00501415d374c49b39c2ee20ed359c55c1dafc9",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-13T12:50:54Z",
+      "message": "Merge pull request #833 from ManifoldFR/topic/python/fix-bvh-shared-ptr\n\nNanobind bindings : fix `shared_ptr<>` for BVH classes"
+    },
+    {
+      "sha": "2f422cc49ee9b4f98081e6eee92d953d68dbcb98",
+      "author": "ManifoldFR",
+      "author_login": "ManifoldFR",
+      "date": "2026-04-13T12:49:06Z",
+      "message": "Update CHANGELOG"
+    },
+    {
+      "sha": "fdd2b9bf71119a6c675f73cbdc1957ada202f5eb",
+      "author": "ManifoldFR",
+      "author_login": "ManifoldFR",
+      "date": "2026-04-09T14:38:16Z",
+      "message": "python-nb : fix shared_ptr<...> in BVH bindings"
+    },
+    {
+      "sha": "d690e7e971f851d3a08bfaeab7482ce05dff00f9",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-07T11:53:07Z",
+      "message": "Merge pull request #830 from coal-library/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "6359cca71cbe9b529c9b8a6a3b1bf1b1e3c2d58a",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-04-06T20:49:07Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/astral-sh/ruff-pre-commit: v0.14.10 → v0.15.9](https://github.com/astral-sh/ruff-pre-commit/compare/v0.14.10...v0.15.9)\n- [github.com/pre-commit/mirrors-clang-format: v21.1.8 → v22.1.2](https://github.com/pre-commit/mirrors-clang-format/compare/v21.1.8...v22.1.2)\n- [github.com/BlankSpruce/gersemi: 0.25.0 → 0.26.1](https://github.com/BlankSpruce/gersemi/compare/0.25.0...0.26.1)"
+    },
+    {
+      "sha": "e56cc744501c1de59bb3d6960cc76579407e43d6",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-02T14:48:43Z",
+      "message": "Merge pull request #828 from coal-library/dependabot/github_actions/devel/cachix/cachix-action-17\n\nbuild(deps): bump cachix/cachix-action from 16 to 17"
+    },
+    {
+      "sha": "e75d127ac10ddb75f4050096f72aec57a205e64f",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-02T11:34:59Z",
+      "message": "build(deps): bump cachix/cachix-action from 16 to 17\n\nBumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 16 to 17.\n- [Release notes](https://github.com/cachix/cachix-action/releases)\n- [Commits](https://github.com/cachix/cachix-action/compare/v16...v17)\n\n---\nupdated-dependencies:\n- dependency-name: cachix/cachix-action\n  dependency-version: '17'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "d1655b14051bcfd2129b8c7f68b8d79c4be809db",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-02T11:33:59Z",
+      "message": "Merge pull request #827 from coal-library/dependabot/github_actions/devel/docker/metadata-action-6\n\nbuild(deps): bump docker/metadata-action from 5 to 6"
+    },
+    {
+      "sha": "828bf246d2ed6e0152c3df91681b223f1c81f016",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-02T08:00:08Z",
+      "message": "build(deps): bump docker/metadata-action from 5 to 6\n\nBumps [docker/metadata-action](https://github.com/docker/metadata-action) from 5 to 6.\n- [Release notes](https://github.com/docker/metadata-action/releases)\n- [Commits](https://github.com/docker/metadata-action/compare/v5...v6)\n\n---\nupdated-dependencies:\n- dependency-name: docker/metadata-action\n  dependency-version: '6'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "1f09fb91137e45fe34d4737e11a7233832fe5e07",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-02T07:58:26Z",
+      "message": "Merge pull request #826 from coal-library/dependabot/github_actions/devel/actions/create-github-app-token-3\n\nbuild(deps): bump actions/create-github-app-token from 2 to 3"
+    },
+    {
+      "sha": "5c110f246b66b387c585e5a0652b7aec067ad5ba",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-01T23:37:26Z",
+      "message": "build(deps): bump actions/create-github-app-token from 2 to 3\n\nBumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 2 to 3.\n- [Release notes](https://github.com/actions/create-github-app-token/releases)\n- [Commits](https://github.com/actions/create-github-app-token/compare/v2...v3)\n\n---\nupdated-dependencies:\n- dependency-name: actions/create-github-app-token\n  dependency-version: '3'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "6bc02b526871fc37c9b3c4dc52c7468e7b84cec0",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-01T23:24:21Z",
+      "message": "Merge pull request #829 from coal-library/dependabot/github_actions/devel/docker/login-action-4\n\nbuild(deps): bump docker/login-action from 3 to 4"
+    },
+    {
+      "sha": "694d6da5829eade72c99179b63a957d2e0a95cfa",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-01T14:18:43Z",
+      "message": "build(deps): bump docker/login-action from 3 to 4\n\nBumps [docker/login-action](https://github.com/docker/login-action) from 3 to 4.\n- [Release notes](https://github.com/docker/login-action/releases)\n- [Commits](https://github.com/docker/login-action/compare/v3...v4)\n\n---\nupdated-dependencies:\n- dependency-name: docker/login-action\n  dependency-version: '4'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "a41544f2af35150f986aa3cdf1f68cb46a538c17",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-01T12:51:06Z",
+      "message": "Merge pull request #825 from coal-library/dependabot/github_actions/devel/prefix-dev/setup-pixi-0.9.5\n\nbuild(deps): bump prefix-dev/setup-pixi from 0.9.4 to 0.9.5"
+    },
+    {
+      "sha": "28c25dc8b4c11e25bd70937b539c647dd2b69448",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-01T07:57:44Z",
+      "message": "build(deps): bump prefix-dev/setup-pixi from 0.9.4 to 0.9.5\n\nBumps [prefix-dev/setup-pixi](https://github.com/prefix-dev/setup-pixi) from 0.9.4 to 0.9.5.\n- [Release notes](https://github.com/prefix-dev/setup-pixi/releases)\n- [Commits](https://github.com/prefix-dev/setup-pixi/compare/v0.9.4...v0.9.5)\n\n---\nupdated-dependencies:\n- dependency-name: prefix-dev/setup-pixi\n  dependency-version: 0.9.5\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "14b40842f09bff644f9bf668fedc60380298dc8f",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-03-24T09:46:31Z",
+      "message": "Merge pull request #820 from rjoomen/override\n\nAdd missing override specifiers"
+    },
+    {
+      "sha": "99cb7c8d0161cf4e8814e212927f3165082ece1a",
+      "author": "Roelof Oomen",
+      "author_login": "rjoomen",
+      "date": "2026-03-17T14:49:20Z",
+      "message": "Add missing override specifiers"
+    },
+    {
+      "sha": "12982953672e2ceecc8fee2894f4bb67e6cab7f5",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-19T12:22:00Z",
+      "message": "Merge pull request #821 from jorisv/topic/deactivate-pixi-build-ci\n\nDeactivate pixi build ci#629"
+    },
+    {
+      "sha": "cd840fe94e29334d41ea23f065916efd61f8ff13",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-19T10:19:22Z",
+      "message": "pixi: Remove test-pixi-build from lockfile"
+    },
+    {
+      "sha": "2704b26b8088a987392266214c9cf324c72df664",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-19T10:18:49Z",
+      "message": "pixi: Deactivate pixi build CI"
+    },
+    {
+      "sha": "9de2ae65cf1cf59db915827fa6b5d5deac4bbe1f",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-03-17T09:35:43Z",
+      "message": "Merge pull request #819 from rjoomen/compute_local_aabb\n\nAdd missing calls to computeLocalAABB for internal objects"
+    },
+    {
+      "sha": "d8e0c9ca525c32cbfa109d2ea03a431ddc18f9f0",
+      "author": "Roelof Oomen",
+      "author_login": "rjoomen",
+      "date": "2026-03-17T07:33:00Z",
+      "message": "Update CHANGELOG"
+    },
+    {
+      "sha": "1a5c5527e58744df67ffcadd47b8cbc04bdb8a04",
+      "author": "Roelof Oomen",
+      "author_login": "rjoomen",
+      "date": "2026-03-17T07:25:00Z",
+      "message": "Add missing calls to computeLocalAABB for internal objects"
+    },
+    {
+      "sha": "12c8a72ae6741af6c87d67611cd5bbb20f9a20cf",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-16T11:52:46Z",
+      "message": "Merge pull request #815 from coal-library/dependabot/github_actions/devel/actions/attest-build-provenance-4\n\nbuild(deps): bump actions/attest-build-provenance from 3 to 4"
+    },
+    {
+      "sha": "d0ef37e8695bac5879c6b6f650b27b5fffdc5e6d",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-16T09:51:58Z",
+      "message": "build(deps): bump actions/attest-build-provenance from 3 to 4\n\nBumps [actions/attest-build-provenance](https://github.com/actions/attest-build-provenance) from 3 to 4.\n- [Release notes](https://github.com/actions/attest-build-provenance/releases)\n- [Changelog](https://github.com/actions/attest-build-provenance/blob/main/RELEASE.md)\n- [Commits](https://github.com/actions/attest-build-provenance/compare/v3...v4)\n\n---\nupdated-dependencies:\n- dependency-name: actions/attest-build-provenance\n  dependency-version: '4'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "ff01445364a7b386e8e5c46ccd530ed9d9a8e8cf",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-09T17:42:52Z",
+      "message": "Merge pull request #814 from coal-library/topic/update-pixi\n\nUpdate pixi lockfile"
+    },
+    {
+      "sha": "8c5549cd7f200fc5a5f751f8f304152b08776d32",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-09T15:42:44Z",
+      "message": "pixi: Use new eigen-abi-devel dependency"
+    },
+    {
+      "sha": "01a2a4786bb01d6022d78796b26561becbe6c0cb",
+      "author": "jorisv",
+      "author_login": "jorisv",
+      "date": "2026-03-01T05:53:34Z",
+      "message": "pixi: Update pixi lockfile"
+    },
+    {
+      "sha": "5af33aff9d36e4e585b0902fd0b9779cf7605f82",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-03-09T13:44:32Z",
+      "message": "Merge pull request #816 from rjoomen/patch-1\n\nFix condition for negative bounding volume check"
+    },
+    {
+      "sha": "70e81c4a31692aa5ca6015f9cf8cfd72c819d7cc",
+      "author": "Roelof Oomen",
+      "author_login": "rjoomen",
+      "date": "2026-03-06T11:47:28Z",
+      "message": "Update CHANGELOG"
+    },
+    {
+      "sha": "4b363c149c206677bb622ff1fee5b46ea90f888d",
+      "author": "Roelof Oomen",
+      "author_login": "rjoomen",
+      "date": "2026-03-06T11:44:02Z",
+      "message": "Fix condition for negative bounding volume check\n\nA triangle has a volume of zero, but gets flagged here as having a negative volume."
+    },
+    {
+      "sha": "545f27388078f0b5781b7c1b43213b1fb4253038",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-02-27T13:00:28Z",
+      "message": "Merge pull request #813 from lmontaut/topic/enhance-patch-simplifier\n\nEnhance patch simplifier"
+    },
+    {
+      "sha": "22f66c9f37ca6d5529c22c60ae4c6bd8537ba194",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-02-27T10:36:00Z",
+      "message": "test: Fix polygon_convex_hull test build on Windows"
+    },
+    {
+      "sha": "1eb0b7b94dc2a4ffd21c82a44d70a48ba7658e7e",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-02-27T10:21:52Z",
+      "message": "pixi: Update lockfile for osx platform"
+    },
+    {
+      "sha": "fe4a1bc6fd24a240cac63af527be7911664382f6",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-02-27T10:20:55Z",
+      "message": "contact_patch: Include missing headers"
+    },
+    {
+      "sha": "d1f3d26243cc681a25591f5e40fb525d878e43f1",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-02-26T14:39:40Z",
+      "message": "boost: Provide boost::span when building with boost < 1.78"
+    },
+    {
+      "sha": "f85f44445f29cbede1793d4c4db89a8332318041",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-02-26T13:50:14Z",
+      "message": "cmake: Update cmake module"
+    },
+    {
+      "sha": "27a2fc8a96137df3caae30a35a4fde549729a45b",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-02-25T09:07:26Z",
+      "message": "pixi: Fix lockfile"
+    },
+    {
+      "sha": "fd663077b4b3f89120a8b3123d3bec9261081072",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-25T08:22:29Z",
+      "message": "alloca: fix missing include and use std::vector instead of Type[]"
+    },
+    {
+      "sha": "28bc64cd2bbfc593e613c1bb41b7487bcadf53ee",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-24T16:36:24Z",
+      "message": "polygon-convex-hull: use std::sort instead of std::stable_sort"
+    },
+    {
+      "sha": "10d44bd0354e5662554f0658e20cb25c00596f18",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-24T16:36:08Z",
+      "message": "all: use boost::span instead of custom ArrayView"
+    },
+    {
+      "sha": "fcaf5c2296d8f5eb7bf7117138934913b69926f4",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-24T12:16:35Z",
+      "message": "polygon-convex-hull: remove useless reference -> use copy instead"
+    },
+    {
+      "sha": "fdffd84ac06d43abec181298bdd05d5e92f6cd81",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-24T10:52:48Z",
+      "message": "polygon-convex-hull: add documentation to computePolygonConvexHull"
+    },
+    {
+      "sha": "42365fbe2ce5b03184a3f1824d6ee2e282fb6bdf",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-24T10:49:44Z",
+      "message": "polygon-convex-hull: move function to new header file and move implementation to .cpp file"
+    },
+    {
+      "sha": "1caf350a0e1d4287468c06a0560196b1544f7a8e",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-24T10:43:33Z",
+      "message": "array-view: use std::size_t in operator[]"
+    },
+    {
+      "sha": "f3dfa08f730c67f2fd5bba4940694962a628e289",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-24T09:46:23Z",
+      "message": "update changelog"
+    },
+    {
+      "sha": "f8e9c76fe86027f7342bf53c87ce2ef5ca8e72e2",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-24T09:39:29Z",
+      "message": "patch-simplifier: add test for `ContactPatchSimplifierMaxArea`"
+    },
+    {
+      "sha": "cf8328c330462eed1998199df2d9d6ef9a9a6286",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-24T09:09:09Z",
+      "message": "test: add tests for alloca and ArrayView"
+    },
+    {
+      "sha": "b8cb5b545da2c5c4702192607902f68ad330f962",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-24T08:43:34Z",
+      "message": "test: add test for computePolygonConvexHull"
+    },
+    {
+      "sha": "b81abbb85ce6d7688e46267bc51539fcd6e50c3f",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-24T07:51:11Z",
+      "message": "utils: move computePolygonConvexHull to utils file"
+    },
+    {
+      "sha": "92e04aea8c9f798992da63d7b107ce6e93f122e5",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-23T16:10:12Z",
+      "message": "contact-patch: stop using Polygon typedef in the code"
+    },
+    {
+      "sha": "9864be7e40ff4f2e6a49a674cd0afda0cefa7d12",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-23T16:08:03Z",
+      "message": "ConvexBaseTpl: fix warning in debug mode"
+    },
+    {
+      "sha": "6dc7345b82521cc229127abb041a8e25a0827cc6",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-23T15:44:05Z",
+      "message": "contact-patch: add ContactPatchSimplifierNative for tests"
+    },
+    {
+      "sha": "eb8a72494915702a8fe4d9acda836dbe357a07b8",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-23T15:43:48Z",
+      "message": "contact-patch: add computeArea method"
+    },
+    {
+      "sha": "48a5482b79b88d58542df534601a403806462124",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-23T14:57:01Z",
+      "message": "contact-patch: improve efficiency of ContactPatchSimplifierMaxArea"
+    },
+    {
+      "sha": "01b3ecf88b60f1bffcaa96d0d4c933fa0874dd05",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-23T14:54:34Z",
+      "message": "utils: add ArrayView wrapper"
+    },
+    {
+      "sha": "66bed9010bae45d9cc31392690eb0b1b9e3c316a",
+      "author": "Louis Montaut",
+      "author_login": "lmontaut",
+      "date": "2026-02-23T14:53:42Z",
+      "message": "utils: add alloca helper"
+    },
     {
       "sha": "6438d5308fd0677ea0834057c480d4b8efe4bb79",
       "author": "Guilhem Saurel",

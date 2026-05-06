@@ -1,12 +1,27 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T07:41:22Z",
+    "fetched_at": "2026-05-06T19:08:36Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros-perception",
-    "repo": "perception_pcl"
+    "repo": "perception_pcl",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "487059e7ba61d0a3dad081d40d099ac9f47d566f",
+      "author": "Steve Macenski",
+      "author_login": "SteveMacenski",
+      "date": "2026-04-29T23:13:30Z",
+      "message": "Bumping to 2.9.0 for release (#531)\n\nSigned-off-by: SteveMacenski <stevenmacenski@gmail.com>"
+    },
+    {
+      "sha": "0f123d3ca7edb8c503a06b3417c2ce3c6f5d26d7",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-28T18:37:17Z",
+      "message": "Remove unused find_package(Boost) (#530)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
     {
       "sha": "b7013aa154d83e999363c2f58ffdd7a2451671ef",
       "author": "Adraub",
@@ -1459,14 +1474,14 @@
     {
       "sha": "eba277ffc0360f2b6bd3d616c9da34b3ae02c4a5",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-21T23:01:44Z",
       "message": "Add build depend on libproj, since it's not provided by vtk right now"
     },
     {
       "sha": "7fd1bac6769c6679053cb4bb7b5c82f208cbc236",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-21T22:18:33Z",
       "message": "manually remove dependency on vtkproj from PCL_LIBRARIES"
     },

@@ -1,12 +1,55 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T03:29:12Z",
+    "fetched_at": "2026-05-06T18:56:39Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "open-rmf",
-    "repo": "rmf_ros2"
+    "repo": "rmf_ros2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "895f135357b929189b60eea28978a21b13e19edb",
+      "author": "kj",
+      "author_login": "kjchee",
+      "date": "2026-05-05T04:41:47Z",
+      "message": "Make expected_finish_state reflect cumulative delay, plus frustration penalty (#518)\n\nSigned-off-by: kjchee <keai_jiang_chee@cgh.com.sg>"
+    },
+    {
+      "sha": "55cdd8eed75cfc5354bcec4eec930174af2dbd58",
+      "author": "Luca Della Vedova",
+      "author_login": "luca-della-vedova",
+      "date": "2026-04-23T07:12:34Z",
+      "message": "Force C++-17 for rmf_websocket (#517)\n\nSigned-off-by: Luca Della Vedova <lucadv@intrinsic.ai>"
+    },
+    {
+      "sha": "9d52b946a24bb7b689a1d532b0c31639f5fc97fa",
+      "author": "Aaron Chong",
+      "author_login": "aaronchongth",
+      "date": "2026-04-09T03:52:52Z",
+      "message": "Resolve compilation warnings (#514)\n\n* resolve compilation warnings\n\nSigned-off-by: Aaron Chong <aaronchongth@gmail.com>\n\n* more deprecated changes\n\nSigned-off-by: Aaron Chong <aaronchongth@gmail.com>\n\n* differentiate deprecated\n\nSigned-off-by: Aaron Chong <aaronchongth@gmail.com>\n\n* capture only one variable for cumulative delay\n\nSigned-off-by: Aaron Chong <aaronchongth@gmail.com>\n\n* revert string literal\n\nSigned-off-by: Aaron Chong <aaronchongth@gmail.com>\n\n---------\n\nSigned-off-by: Aaron Chong <aaronchongth@gmail.com>"
+    },
+    {
+      "sha": "2eaeb504d4b67f1f89e3b054ad8c5b5fc361842b",
+      "author": "Aaron Chong",
+      "author_login": "aaronchongth",
+      "date": "2026-03-27T02:21:57Z",
+      "message": "Checks idle behavior before executing emergency charge (#512)\n\n* check idle behaviors when considering emergency charge\n\nSigned-off-by: Aaron Chong <aaronchongth@gmail.com>\n\n* check for label\n\nSigned-off-by: Aaron Chong <aaronchongth@gmail.com>\n\n---------\n\nSigned-off-by: Aaron Chong <aaronchongth@gmail.com>"
+    },
+    {
+      "sha": "f31a3e848378972ad2ddab084263d463513b4cba",
+      "author": "Aaron Chong",
+      "author_login": "aaronchongth",
+      "date": "2026-03-23T10:50:18Z",
+      "message": "emit completion legacy state if lift is already on the level (#510)\n\nSigned-off-by: Aaron Chong <aaronchongth@gmail.com>"
+    },
+    {
+      "sha": "81f0b9315dd018179095e4246944d614dae37d3a",
+      "author": "Grey",
+      "author_login": "mxgrey",
+      "date": "2026-03-10T01:47:15Z",
+      "message": "Fix potential deadlocks from execution of mutex lock and release (#490)\n\n* Fix mutex lock placement within execution\n\nSigned-off-by: Michael X. Grey <greyxmike@gmail.com>\n\n* Clean up debug code\n\nSigned-off-by: Michael X. Grey <greyxmike@gmail.com>\n\n* Introduce the concept of a current event waypoint\n\nSigned-off-by: Michael X. Grey <greyxmike@gmail.com>\n\n* Set current_event_waypoint during mutex lock event\n\nSigned-off-by: Michael X. Grey <greyxmike@gmail.com>\n\n* Debugging\n\nSigned-off-by: Michael X. Grey <greyxmike@gmail.com>\n\n* Eliminate undefined behavior from RobotContext::location change\n\nSigned-off-by: Michael X. Grey <greyxmike@gmail.com>\n\n* Finish debugging\n\nSigned-off-by: Michael X. Grey <greyxmike@gmail.com>\n\n* Set orientation based on location update\n\nSigned-off-by: Michael X. Grey <mxgrey@intrinsic.ai>\n\n---------\n\nSigned-off-by: Michael X. Grey <greyxmike@gmail.com>\nSigned-off-by: Michael X. Grey <mxgrey@intrinsic.ai>"
+    },
     {
       "sha": "3bac8bda75c4417e32249db44680809bbbe8804f",
       "author": "Luca Della Vedova",

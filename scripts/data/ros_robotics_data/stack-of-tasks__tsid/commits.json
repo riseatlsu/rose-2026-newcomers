@@ -1,12 +1,265 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T21:39:25Z",
+    "fetched_at": "2026-05-06T19:58:58Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "stack-of-tasks",
-    "repo": "tsid"
+    "repo": "tsid",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "839cb596d357bfb67f8b5660b5e0639222f01fe1",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-05-02T10:43:22Z",
+      "message": "Merge pull request #316 from stack-of-tasks/dependabot/github_actions/conda-incubator/setup-miniconda-4\n\nBump conda-incubator/setup-miniconda from 3 to 4"
+    },
+    {
+      "sha": "de980109a2873ecb0cfaf63a79c1d7e1a7ab9950",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-02T10:28:53Z",
+      "message": "Merge pull request #317 from stack-of-tasks/dependabot/github_actions/ros-industrial/industrial_ci-f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d\n\nBump ros-industrial/industrial_ci from 0f4bd2d1b926eac95fd6bc5bd1fcb3051a6e927d to f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d"
+    },
+    {
+      "sha": "30b62e34240c350aeda32bc9464a1ed0ef40f43c",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-05-02T01:02:12Z",
+      "message": "Bump ros-industrial/industrial_ci\n\nBumps [ros-industrial/industrial_ci](https://github.com/ros-industrial/industrial_ci) from 0f4bd2d1b926eac95fd6bc5bd1fcb3051a6e927d to f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d.\n- [Commits](https://github.com/ros-industrial/industrial_ci/compare/0f4bd2d1b926eac95fd6bc5bd1fcb3051a6e927d...f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d)\n\n---\nupdated-dependencies:\n- dependency-name: ros-industrial/industrial_ci\n  dependency-version: f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "15ff685f454c12d50987cebaa8597300add118b6",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-05-02T01:02:07Z",
+      "message": "Bump conda-incubator/setup-miniconda from 3 to 4\n\nBumps [conda-incubator/setup-miniconda](https://github.com/conda-incubator/setup-miniconda) from 3 to 4.\n- [Release notes](https://github.com/conda-incubator/setup-miniconda/releases)\n- [Changelog](https://github.com/conda-incubator/setup-miniconda/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/conda-incubator/setup-miniconda/compare/v3...v4)\n\n---\nupdated-dependencies:\n- dependency-name: conda-incubator/setup-miniconda\n  dependency-version: '4'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "591f737435f4f84be7844c9b6c59ec1a8792a738",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T15:24:21Z",
+      "message": "release: Update CHANGELOG.md for 1.10.0"
+    },
+    {
+      "sha": "1e3b4ad6d5fbec459c71869a655926ca82ed5740",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T15:24:20Z",
+      "message": "release: Update package.xml version to 1.10.0"
+    },
+    {
+      "sha": "9c458c57a52f5f2f1fcef1207110fecde882adbe",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T15:20:01Z",
+      "message": "flake.lock: Update\n\nFlake lock file updates:\n\n• Updated input 'gepetto':\n    'github:gepetto/nix/6f91e7137bd26dd218518ff609ca3633b6735043?narHash=sha256-%2BY3hgzrqhNdtowq/IA6EOUxnOemVRWAgfmnWSD0eYx8%3D' (2026-04-14)\n  → 'github:gepetto/nix/20b24c29f89877ff627e1a3e1c9cede1d5febcb4?narHash=sha256-7mrCYnNjgnB5wVjL2Mk6ND0mgrkgSM3A%2BdbjqbXp31s%3D' (2026-04-14)"
+    },
+    {
+      "sha": "4e8a9b195250fd09e833ac2ad552fdcd55a13668",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T13:31:33Z",
+      "message": "drop submodule"
+    },
+    {
+      "sha": "fa00704a0abdfcaedf3aab6c706004eca5ae2101",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T13:26:57Z",
+      "message": "CI conda: eigen 3\n\nfix ` 8/16 Test  #8: hqp_solvers ......................***Failed    0.73 sec`\nlooks like a precision issue with an eigen 5 solver.\n\npinocchio 4 also fix this.\n\nCo-authored-by: Joris Vaillant <778707+jorisv@users.noreply.github.com>"
+    },
+    {
+      "sha": "cb49a51bbb174a5a2a96378563dc7fd6fa41cdcc",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T11:15:01Z",
+      "message": "nix: switch to mkFlakoboros"
+    },
+    {
+      "sha": "a4c675aab68572e33958aec01531f1ccb4e611ac",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T09:04:42Z",
+      "message": "add missing include"
+    },
+    {
+      "sha": "efd6e30f54846964e6868370c8d2fab9cdba26eb",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T09:00:23Z",
+      "message": "update changelog"
+    },
+    {
+      "sha": "4213580574e840dc77ff5beabc2821c4dc1c66e6",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T08:56:15Z",
+      "message": "nix: switch to mkflakoboros"
+    },
+    {
+      "sha": "c8844f6443751b7a397c1cab56ce94c05218face",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-07T09:41:14Z",
+      "message": "Merge pull request #314 from stack-of-tasks/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "1720a37edda33fa6390aa1c9db927607b17624ca",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-07T09:02:49Z",
+      "message": "manual UP031 fixes in notebooks"
+    },
+    {
+      "sha": "ff5db9c5839b95e0d88be650795350dc3be33737",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-07T08:58:59Z",
+      "message": "chmod -x"
+    },
+    {
+      "sha": "f4b31a1c4cd8eca99648601a62ca6b8947073657",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-07T08:58:33Z",
+      "message": "pre-commit run -a"
+    },
+    {
+      "sha": "20e6199011d1ec59ce69d765cd7e4d8192543bfa",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-07T08:58:13Z",
+      "message": "cmake-format -> gersemi"
+    },
+    {
+      "sha": "7aa843d9510293d76ff67d7abda6d71e8cacbb93",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-07T08:53:38Z",
+      "message": "flake.lock: Update\n\nFlake lock file updates:\n\n• Updated input 'flake-parts':\n    'github:hercules-ci/flake-parts/f20dc5d9b8027381c474144ecabc9034d6a839a3?narHash=sha256-rHuJtdcOjK7rAHpHphUb1iCvgkU3GpfvicLMwwnfMT0%3D' (2026-03-01)\n  → follows 'gepetto/flake-parts'\n• Removed input 'flake-parts/nixpkgs-lib'\n• Added input 'gepetto':\n    'github:gepetto/nix/a3c788ed38891251ae710fd9864df2befedd5932?narHash=sha256-7AEzFWwP5t%2BiLw663b27Tm7DCyCV6G7DGnNrBi%2BtVvE%3D' (2026-04-06)\n• Added input 'gepetto/flake-parts':\n    follows 'gepetto/gazebros2nix/flake-parts'\n• Added input 'gepetto/flakoboros':\n    follows 'gepetto/gazebros2nix/flakoboros'\n• Added input 'gepetto/gazebros2nix':\n    'github:gepetto/gazebros2nix/873b616afa62f305911880c0b39ebd9df1a86947?narHash=sha256-RiWQZm%2Bfm%2BGyWREPrcbzBc17z9MdllzhxI6WvIYu6cY%3D' (2026-04-04)\n• Added input 'gepetto/gazebros2nix/flake-parts':\n    follows 'gepetto/gazebros2nix/flakoboros/flake-parts'\n• Added input 'gepetto/gazebros2nix/flakoboros':\n    'github:gepetto/flakoboros/f01c99b0c3e2e75de484bd350353d4f7383385c2?narHash=sha256-FkBoiFcTxu4I4QYBV731G30zfEpowFHaQla95mpgBqY%3D' (2026-04-03)\n• Added input 'gepetto/gazebros2nix/flakoboros/flake-parts':\n    'github:hercules-ci/flake-parts/3107b77cd68437b9a76194f0f7f9c55f2329ca5b?narHash=sha256-91qqW8lhL7TLwgQWijoGBbiD4t7/q75KTi8NxjVmSmA%3D' (2026-04-01)\n• Added input 'gepetto/gazebros2nix/flakoboros/flake-parts/nixpkgs-lib':\n    'github:nix-community/nixpkgs.lib/333c4e0545a6da976206c74db8773a1645b5870a?narHash=sha256-%2BU7gF3qxzwD5TZuANzZPeJTZRHS29OFQgkQ2kiTJBIQ%3D' (2026-03-29)\n• Added input 'gepetto/gazebros2nix/flakoboros/nix-ros-overlay':\n    'github:lopsided98/nix-ros-overlay/909dbfd8cbe571a6cb63ac7a526e71c8d3f85a26?narHash=sha256-6k6GChuNuVU70rq5Stp7PHsH1haAX7q4uRv6hBwGMoc%3D' (2026-04-03)\n• Added input 'gepetto/gazebros2nix/flakoboros/nix-ros-overlay/flake-utils':\n    'github:numtide/flake-utils/11707dc2f618dd54ca8739b309ec4fc024de578b?narHash=sha256-l0KFg5HjrsfsO/JpG%2Br7fRrqm12kzFHyUHqHCVpMMbI%3D' (2024-11-13)\n• Added input 'gepetto/gazebros2nix/flakoboros/nix-ros-overlay/flake-utils/systems':\n    'github:nix-systems/default/da67096a3b9bf56a91d16901293e51ba5b49a27e?narHash=sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768%3D' (2023-04-09)\n• Added input 'gepetto/gazebros2nix/flakoboros/nix-ros-overlay/nixpkgs':\n    'github:NixOS/nixpkgs/0182a361324364ae3f436a63005877674cf45efb?narHash=sha256-0NBlEBKkN3lufyvFegY4TYv5mCNHbi5OmBDrzihbBMQ%3D' (2026-02-17)\n• Added input 'gepetto/gazebros2nix/flakoboros/nixpkgs':\n    follows 'gepetto/gazebros2nix/flakoboros/nix-ros-overlay/nixpkgs'\n• Added input 'gepetto/gazebros2nix/flakoboros/systems':\n    follows 'gepetto/gazebros2nix/flakoboros/nix-ros-overlay/flake-utils/systems'\n• Added input 'gepetto/gazebros2nix/flakoboros/treefmt-nix':\n    'github:numtide/treefmt-nix/75925962939880974e3ab417879daffcba36c4a3?narHash=sha256-2qYcPgzFhnQWchHo0SlqLHrXpux5i6ay6UHA%2Bv2iH4U%3D' (2026-04-02)\n• Added input 'gepetto/gazebros2nix/flakoboros/treefmt-nix/nixpkgs':\n    follows 'gepetto/gazebros2nix/flakoboros/nixpkgs'\n• Added input 'gepetto/gazebros2nix/nix-ros-overlay':\n    follows 'gepetto/gazebros2nix/flakoboros/nix-ros-overlay'\n• Added input 'gepetto/gazebros2nix/nixpkgs':\n    follows 'gepetto/gazebros2nix/flakoboros/nixpkgs'\n• Added input 'gepetto/gazebros2nix/pyproject-build-systems':\n    'github:pyproject-nix/build-system-pkgs/b6e74f433b02fa4b8a7965ee24680f4867e2926f?narHash=sha256-ZoTdqZP03DcdoyxvpFHCAek4bkPUTUPUF3oCCgc3dP4%3D' (2026-03-18)\n• Added input 'gepetto/gazebros2nix/pyproject-build-systems/nixpkgs':\n    follows 'gepetto/gazebros2nix/nixpkgs'\n• Added input 'gepetto/gazebros2nix/pyproject-build-systems/pyproject-nix':\n    follows 'gepetto/gazebros2nix/pyproject-nix'\n• Added input 'gepetto/gazebros2nix/pyproject-build-systems/uv2nix':\n    follows 'gepetto/gazebros2nix/uv2nix'\n• Added input 'gepetto/gazebros2nix/pyproject-nix':\n    'github:pyproject-nix/pyproject.nix/946e5fb82c3443940c45e5a61686d173e2e21155?narHash=sha256-W9dcvnvbpZZexKVnDp/8NiNXqy2gnq1FWCD142/Skp8%3D' (2026-04-03)\n• Added input 'gepetto/gazebros2nix/pyproject-nix/nixpkgs':\n    follows 'gepetto/gazebros2nix/nixpkgs'\n• Added input 'gepetto/gazebros2nix/systems':\n    follows 'gepetto/gazebros2nix/flakoboros/systems'\n• Added input 'gepetto/gazebros2nix/treefmt-nix':\n    follows 'gepetto/gazebros2nix/flakoboros/treefmt-nix'\n• Added input 'gepetto/gazebros2nix/uv2nix':\n    'github:pyproject-nix/uv2nix/7fac30f496a7d9853e8c301a8edbfc35af50d418?narHash=sha256-uaPmLBiYfd6dpTJD8SI6%2B8Cg0ciUpHc5uN5EbFmd6SE%3D' (2026-04-03)\n• Added input 'gepetto/gazebros2nix/uv2nix/nixpkgs':\n    follows 'gepetto/gazebros2nix/nixpkgs'\n• Added input 'gepetto/gazebros2nix/uv2nix/pyproject-nix':\n    follows 'gepetto/gazebros2nix/pyproject-nix'\n• Added input 'gepetto/home-manager':\n    'github:nix-community/home-manager/49ca96b2714c5931e17401eff87f3edd42d2b0f2?narHash=sha256-OXcxobt7lBkh1B8AjwreU%2B24myhtKpqeLfAeIyNLFY8%3D' (2026-04-01)\n• Added input 'gepetto/home-manager/nixpkgs':\n    follows 'gepetto/nixpkgs'\n• Added input 'gepetto/nix-ros-overlay':\n    follows 'gepetto/gazebros2nix/nix-ros-overlay'\n• Added input 'gepetto/nix-system-graphics':\n    'github:soupglasses/nix-system-graphics/ac37f0f3ec0cb15d63a520918433c794d01d9dac?narHash=sha256-K9JBscC7ApwCnl0wR0sVkxrKFsoDYVqXN5fOujvyBWA%3D' (2025-11-16)\n• Added input 'gepetto/nix-system-graphics/nixpkgs':\n    follows 'gepetto/nixpkgs'\n• Added input 'gepetto/nixpkgs':\n    follows 'gepetto/gazebros2nix/nixpkgs'\n• Added input 'gepetto/system-manager':\n    'github:numtide/system-manager/7dced4829576f6e540e2b985b9e47859ac5b8421?narHash=sha256-NO8/XIfx/MVpWPL4KzdezhmdwDLT6B699cS/RkhoVb0%3D' (2026-04-01)\n• Added input 'gepetto/system-manager/flake-compat':\n    'github:edolstra/flake-compat/5edf11c44bc78a0d334f6334cdaf7d60d732daab?narHash=sha256-vNpUSpF5Nuw8xvDLj2KCwwksIbjua2LZCqhV1LNRDns%3D' (2025-12-29)\n• Added input 'gepetto/system-manager/nixpkgs':\n    follows 'gepetto/nixpkgs'\n• Added input 'gepetto/system-manager/userborn':\n    'github:jfroche/userborn/55c2cd7952c207a62736a5bbd9499ea73da18d24?narHash=sha256-q2pnlX2IW0kg80GLFnwWd/GigIpkuZnyKPLhrgJql3E%3D' (2026-02-06)\n• Added input 'gepetto/system-manager/userborn/flake-compat':\n    follows 'gepetto/system-manager/flake-compat'\n• Added input 'gepetto/system-manager/userborn/flake-parts':\n    'github:hercules-ci/flake-parts/80daad04eddbbf5a4d883996a73f3f542fa437ac?narHash=sha256-PVvu7OqHBGWN16zSi6tEmPwwHQ4rLPU9Plvs8/1TUBY%3D' (2026-01-11)\n• Added input 'gepetto/system-manager/userborn/flake-parts/nixpkgs-lib':\n    follows 'gepetto/system-manager/userborn/nixpkgs'\n• Added input 'gepetto/system-manager/userborn/nixpkgs':\n    follows 'gepetto/system-manager/nixpkgs'\n• Added input 'gepetto/system-manager/userborn/pre-commit-hooks-nix':\n    'github:cachix/pre-commit-hooks.nix/a1ef738813b15cf8ec759bdff5761b027e3e1d23?narHash=sha256-Efs3VUPelRduf3PpfPP2ovEB4CXT7vHf8W%2Bxc49RL/U%3D' (2026-01-22)\n• Added input 'gepetto/system-manager/userborn/pre-commit-hooks-nix/flake-compat':\n    follows 'gepetto/system-manager/userborn/flake-compat'\n• Added input 'gepetto/system-manager/userborn/pre-commit-hooks-nix/gitignore':\n    'github:hercules-ci/gitignore.nix/637db329424fd7e46cf4185293b9cc8c88c95394?narHash=sha256-HG2cCnktfHsKV0s4XW83gU3F57gaTljL9KNSuG6bnQs%3D' (2024-02-28)\n• Added input 'gepetto/system-manager/userborn/pre-commit-hooks-nix/gitignore/nixpkgs':\n    follows 'gepetto/system-manager/userborn/pre-commit-hooks-nix/nixpkgs'\n• Added input 'gepetto/system-manager/userborn/pre-commit-hooks-nix/nixpkgs':\n    follows 'gepetto/system-manager/userborn/nixpkgs'\n• Added input 'gepetto/system-manager/userborn/systems':\n    'github:nix-systems/default/da67096a3b9bf56a91d16901293e51ba5b49a27e?narHash=sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768%3D' (2023-04-09)\n• Added input 'gepetto/systems':\n    follows 'gepetto/gazebros2nix/systems'\n• Added input 'gepetto/treefmt-nix':\n    follows 'gepetto/gazebros2nix/treefmt-nix'\n• Removed input 'nixpkgs'\n• Added input 'systems':\n    follows 'gepetto/systems'"
+    },
+    {
+      "sha": "1571368cd6de12640c6466cd6c8f556a7e01f751",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-07T08:53:55Z",
+      "message": "sync with gepetto/nix template"
+    },
+    {
+      "sha": "5bb7fc33c1da3da876ac419b7b07c7412a245f82",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-04-06T19:52:22Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/astral-sh/ruff-pre-commit: v0.15.8 → v0.15.9](https://github.com/astral-sh/ruff-pre-commit/compare/v0.15.8...v0.15.9)"
+    },
+    {
+      "sha": "1bed657121fab722df06f6a6fba3cd81374fd668",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-02T12:59:36Z",
+      "message": "Merge pull request #310 from stack-of-tasks/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "bc435046b55da5db29c7025d1262de27f1a5c1c2",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-02T12:59:18Z",
+      "message": "Merge pull request #313 from nim65s/pin4\n\nfix use of pinocchio 3"
+    },
+    {
+      "sha": "89a94eb845bb263ec8111f49e509c1b0e42a4808",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-02T12:59:07Z",
+      "message": "Merge pull request #311 from stack-of-tasks/dependabot/github_actions/devel/cachix/cachix-action-17\n\nBump cachix/cachix-action from 16 to 17"
+    },
+    {
+      "sha": "cab3f66044fd04fc968d7739b08cd8557fb36ae8",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-02T09:51:15Z",
+      "message": "fix use of pinocchio 3\n\nref https://github.com/stack-of-tasks/pinocchio/blob/devel/doc/_porting.md"
+    },
+    {
+      "sha": "55edc36520d7d3f444d845971c161ef870e35523",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-03-30T19:27:29Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/astral-sh/ruff-pre-commit: v0.15.6 → v0.15.8](https://github.com/astral-sh/ruff-pre-commit/compare/v0.15.6...v0.15.8)\n- [github.com/pappasam/toml-sort: v0.24.3 → v0.24.4](https://github.com/pappasam/toml-sort/compare/v0.24.3...v0.24.4)\n- [github.com/pre-commit/mirrors-clang-format: v22.1.1 → v22.1.2](https://github.com/pre-commit/mirrors-clang-format/compare/v22.1.1...v22.1.2)"
+    },
+    {
+      "sha": "56072107f90fc196ca147def90de69014051437d",
+      "author": "Manabu Nishiura",
+      "author_login": "alpha-soliton",
+      "date": "2026-03-26T11:41:46Z",
+      "message": "Fix inverted condition in setSupportLimitsXAxis/YAxis (#312)\n\n* Fix setSupportLimits condition and add capture point inequality tests\n\nThe condition in setSupportLimitsXAxis/YAxis was inverted: it used\nx_min >= x_max instead of x_min <= x_max, causing valid inputs to\nthrow and invalid inputs to pass through silently.\n\nAlso add test case for TaskCapturePointInequality covering input\nvalidation and basic compute behavior.\n\n---------\n\nAuthored-by: alpha-soliton"
+    },
+    {
+      "sha": "174146c2177ca046c5d56e09b297d97211746bbc",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-23T21:35:37Z",
+      "message": "Bump cachix/cachix-action from 16 to 17\n\nBumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 16 to 17.\n- [Release notes](https://github.com/cachix/cachix-action/releases)\n- [Commits](https://github.com/cachix/cachix-action/compare/v16...v17)\n\n---\nupdated-dependencies:\n- dependency-name: cachix/cachix-action\n  dependency-version: '17'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "da44a48762831f3320d0b037ee6c590e110d12c8",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-03-18T17:12:57Z",
+      "message": "Merge pull request #309 from stack-of-tasks/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "fe196295e2107e6f4f84c0c6ebed26caab6bfefa",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-03-16T19:43:19Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/astral-sh/ruff-pre-commit: v0.15.5 → v0.15.6](https://github.com/astral-sh/ruff-pre-commit/compare/v0.15.5...v0.15.6)\n- [github.com/pre-commit/mirrors-clang-format: v22.1.0 → v22.1.1](https://github.com/pre-commit/mirrors-clang-format/compare/v22.1.0...v22.1.1)"
+    },
+    {
+      "sha": "f3da9e39f70ead4779995422ce27920e2759705c",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-03-14T21:44:16Z",
+      "message": "Merge pull request #308 from stack-of-tasks/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "69f9d18e8426c6605c2b2c367011840efea2dd22",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-03-09T19:52:38Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/astral-sh/ruff-pre-commit: v0.15.4 → v0.15.5](https://github.com/astral-sh/ruff-pre-commit/compare/v0.15.4...v0.15.5)"
+    },
+    {
+      "sha": "dfe2aea32e30d9b2aaa0efc35b3fb51c4f3e836e",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-03-07T14:01:32Z",
+      "message": "Merge pull request #307 from stack-of-tasks/update_flake_lock_action\n\nflake.lock: Update"
+    },
+    {
+      "sha": "e93d77e66217378cd5cbed086f7c69284a9d04e8",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-03-07T13:41:51Z",
+      "message": "flake.lock: Update\n\nFlake lock file updates:\n\n• Updated input 'flake-parts':\n    'github:hercules-ci/flake-parts/5792860' (2026-02-02)\n  → 'github:hercules-ci/flake-parts/f20dc5d' (2026-03-01)\n• Updated input 'flake-parts/nixpkgs-lib':\n    'github:nix-community/nixpkgs.lib/7271616' (2026-02-01)\n  → 'github:nix-community/nixpkgs.lib/c185c7a' (2026-03-01)\n• Updated input 'nixpkgs':\n    'github:NixOS/nixpkgs/00c21e4' (2026-02-04)\n  → 'github:NixOS/nixpkgs/aca4d95' (2026-03-06)"
+    },
+    {
+      "sha": "faadedc6c85594be709b15466e61ca27e89d10b1",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-03-06T12:42:19Z",
+      "message": "Merge pull request #306 from stack-of-tasks/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "1efa9480aa65ab09548f90dff3fb4b52302ee563",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-03-02T19:54:05Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/astral-sh/ruff-pre-commit: v0.15.2 → v0.15.4](https://github.com/astral-sh/ruff-pre-commit/compare/v0.15.2...v0.15.4)\n- [github.com/pre-commit/mirrors-clang-format: v21.1.8 → v22.1.0](https://github.com/pre-commit/mirrors-clang-format/compare/v21.1.8...v22.1.0)"
+    },
     {
       "sha": "1d655bee6ac99cc378aa3af61692bfc923c8c81b",
       "author": "Guilhem Saurel",

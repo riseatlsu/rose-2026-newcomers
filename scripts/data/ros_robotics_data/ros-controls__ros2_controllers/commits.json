@@ -1,12 +1,356 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T00:51:08Z",
+    "fetched_at": "2026-05-06T18:48:34Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros-controls",
-    "repo": "ros2_controllers"
+    "repo": "ros2_controllers",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "ce8521e4cb49ea8fc218e933cb1a8f2a4dc70197",
+      "author": "Maksim Sviridov",
+      "author_login": "sviridovm",
+      "date": "2026-05-03T19:47:58Z",
+      "message": "added warning messages when unable to remap the interface properly in Joint State Broadcaster.  (#2082)\n\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>\nCo-authored-by: Christoph Fröhlich <christophfroehlich@users.noreply.github.com>\nCo-authored-by: Surya! <thedevmystic@gmail.com>"
+    },
+    {
+      "sha": "a7f1c085ae192bd64636b9d0995372335163ca29",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-05-01T16:07:55Z",
+      "message": "Bump version of pre-commit hooks (#2337)"
+    },
+    {
+      "sha": "b822e35b088b8b45719efadd20f635884ba2a51e",
+      "author": "Souri Rishik",
+      "author_login": "SouriRishik",
+      "date": "2026-05-01T11:44:19Z",
+      "message": "fix: correct ASSERT_EQ to ASSERT_NE in admittance controller load test (#2264)"
+    },
+    {
+      "sha": "2482f04d6cbbbb5ec2ff6277fd41610298b90a8b",
+      "author": "Bhavin Umatiya",
+      "author_login": "Bhavin-umatiya",
+      "date": "2026-04-30T18:41:41Z",
+      "message": "Remove deprecated publish_rate from diff_drive_controller (#2259)"
+    },
+    {
+      "sha": "d81a337de4414ab210bc4dc5cc2062140e19493e",
+      "author": "Ege Kural",
+      "author_login": "kuralme",
+      "date": "2026-04-29T17:06:04Z",
+      "message": "Remove deprecated odometry reset methods (#2252)"
+    },
+    {
+      "sha": "55862e95a0ce04c6c2cbd92acbb17e9feb1e3796",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-28T06:40:44Z",
+      "message": "Bump C++ version to C++20 (#2331)"
+    },
+    {
+      "sha": "f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7",
+      "author": "Mithun Chakladar",
+      "author_login": "greencookie-afk",
+      "date": "2026-04-27T20:31:38Z",
+      "message": "fix(joint_state_broadcaster): suppress confusing warning for standard interfaces (#2276)"
+    },
+    {
+      "sha": "ede5b332f0205570506f778ac5dbf896ed790e2d",
+      "author": "kamal2730",
+      "author_login": "kamal2730",
+      "date": "2026-04-25T18:50:59Z",
+      "message": "diff_drive: set parameters as read_only or dynamically update them (#2293)"
+    },
+    {
+      "sha": "2f0ab5c377dc88c189ca3ef3134a4cf1d5fb19c4",
+      "author": "ahmedbilal9",
+      "author_login": "ahmedbilal9",
+      "date": "2026-04-25T08:01:08Z",
+      "message": "fix JTC userdoc YAML indentation and stray quote (#2327)"
+    },
+    {
+      "sha": "27ea5396731e4f7243a21cab7d6373de0de9511e",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-23T06:24:09Z",
+      "message": "Remove deprecated controller specializations (#2016)"
+    },
+    {
+      "sha": "bc28346251f99fe2eec073cf0aa2d043094cd676",
+      "author": "Sahil Lakhmani",
+      "author_login": "lakhmanisahil",
+      "date": "2026-04-22T17:06:16Z",
+      "message": "[rqt_jtc] Use urdf_parser_py (#2254)"
+    },
+    {
+      "sha": "be5f23c3bd6fe1d5f811f0fb997c3ddbc90b0660",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-22T08:26:29Z",
+      "message": "6.6.0"
+    },
+    {
+      "sha": "6acf08f00847a73ba696a1f443e7c365e4f721f5",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-22T08:26:12Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "5a52e843140f42a6070425012e1378972be36b63",
+      "author": "Iñigo Moreno",
+      "author_login": "InigoMoreno",
+      "date": "2026-04-20T19:27:15Z",
+      "message": "Fix segfault in jtc if joint name not in urdf (#2321)"
+    },
+    {
+      "sha": "5a74f297b61c2a230b1fa8822c713fae9fcd9d8d",
+      "author": "Akshay Arjun",
+      "author_login": "AkshayArjun",
+      "date": "2026-04-17T07:04:48Z",
+      "message": "fix(parallel_gripper): rename variables for consistency (#2314)"
+    },
+    {
+      "sha": "799f93e8898722bda72e5552627e4b961ab2f506",
+      "author": "Naitik",
+      "author_login": "naitikpahwa18",
+      "date": "2026-04-16T08:42:31Z",
+      "message": "Update admittance_controller to use shared 6D robot description (#2173)"
+    },
+    {
+      "sha": "ab5ce0ccccbbd6707bd9d80310ada7d96058b5a9",
+      "author": "Junius Santoso",
+      "author_login": "jsantoso91",
+      "date": "2026-04-15T10:36:23Z",
+      "message": "Update controller tests to use configure/activate instead of on_configure/on_activate  (#1682)"
+    },
+    {
+      "sha": "db900159e7988ca468812ac703d89a7572d90335",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-15T09:18:51Z",
+      "message": "Change windows CI to semi-binary build (#2295)"
+    },
+    {
+      "sha": "cbc948eaefae6fb0d5ab4e03d0e3fd605cd83610",
+      "author": "JiaHui Huang",
+      "author_login": "hjh059",
+      "date": "2026-04-13T13:29:01Z",
+      "message": "RateLimiter: Don't update parameters before input checks (#2074)"
+    },
+    {
+      "sha": "4ccff70a0304b09e5369a0d3496d10e7c8e97dfc",
+      "author": "Sahil Lakhmani",
+      "author_login": "lakhmanisahil",
+      "date": "2026-04-12T20:22:54Z",
+      "message": "[RQT_JTC] add unit tests for parse_joint_limits (#2281)"
+    },
+    {
+      "sha": "6c1299fd446ad3ff4b0a54a109be1ce2f6f0ac08",
+      "author": "Devdoot Chatterjee",
+      "author_login": "Devdoot57",
+      "date": "2026-04-10T07:08:01Z",
+      "message": "Added test for open-loop odometry with clamped input (#2280)"
+    },
+    {
+      "sha": "fafccb546c26c997ebb683fb9f64662cd805f0e2",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-02T18:42:38Z",
+      "message": "6.5.0"
+    },
+    {
+      "sha": "859bc7773cf68e619f18dee3fb8465f5a3314e8b",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-02T18:42:29Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "7c64f3adc8322e7ab24a4a62ffbf404e83bba0d0",
+      "author": "Sai Teja Bojja",
+      "author_login": "Saitejabojja07",
+      "date": "2026-04-02T14:24:52Z",
+      "message": "Fix open-loop odometry by applying SpeedLimiter first (#2260)"
+    },
+    {
+      "sha": "629afee68da528acaf8d876647bf8a1221061366",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-04-01T09:30:53Z",
+      "message": "Bump version of pre-commit hooks (#2272)"
+    },
+    {
+      "sha": "7d3babc88467044ba1bd4ac90803c7d31ffb6ce7",
+      "author": "Ivane Kotanov",
+      "author_login": "rainingmp3",
+      "date": "2026-03-31T20:40:38Z",
+      "message": "Remove ament linters (#2267)"
+    },
+    {
+      "sha": "2bf30933fb8b3280762dfd5976f05c7e6807e017",
+      "author": "Zack Lain",
+      "author_login": "ZacharyLain",
+      "date": "2026-03-31T20:39:57Z",
+      "message": "Remove unnecessary publish_limited_velocity_ member (#2266)"
+    },
+    {
+      "sha": "fc570f842a52faab6162c83a88a11735a4dd1e27",
+      "author": "Bhavin Umatiya",
+      "author_login": "Bhavin-umatiya",
+      "date": "2026-03-29T09:08:50Z",
+      "message": "Deprecate publish_rate and resolve initialization anti-pattern in diff_drive_controller (#2245)"
+    },
+    {
+      "sha": "f912c6c2259f455a3696c93e2d8fe43298cf1b40",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-29T07:49:28Z",
+      "message": "Fix link to REP103 (#2255)"
+    },
+    {
+      "sha": "b23af3b726e138af7edc00bf619c68567329b50e",
+      "author": "Ege Kural",
+      "author_login": "kuralme",
+      "date": "2026-03-28T18:21:42Z",
+      "message": "set odometry service addition - steering controllers library (#2244)"
+    },
+    {
+      "sha": "28cdcb75da77489d5943a55cad7e69367314537f",
+      "author": "Tim Clephas",
+      "author_login": "Timple",
+      "date": "2026-03-28T06:38:58Z",
+      "message": "Fix REP url locations (#2004)"
+    },
+    {
+      "sha": "3e66d39c777afd94e186a9449238a547a636355d",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-26T08:10:36Z",
+      "message": "rqt_jtc: Check for interface type when adding joint names (#2231)"
+    },
+    {
+      "sha": "813ed25b48d8cec5ce789d323082b36dfe839303",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-25T19:20:35Z",
+      "message": "GPL custom validator: Use tl_expected from libexpected-dev (#2212)"
+    },
+    {
+      "sha": "8fc037732eb0113c2b531523a77baa88e3b15b3c",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-24T21:27:35Z",
+      "message": "(win): Remove ninja_packages input (#2232)"
+    },
+    {
+      "sha": "80bfe93450b95df379d00a16c75e284c2303c589",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-23T18:41:48Z",
+      "message": "Install cpp-expected for windows job (#2225)"
+    },
+    {
+      "sha": "a0143224eee179621a77c56491941eab1cb51021",
+      "author": "Marq Rasmussen",
+      "author_login": "MarqRazz",
+      "date": "2026-03-20T09:49:59Z",
+      "message": "Add decelerate to stop functionality when trajectory is canceled or preempted (#2163)"
+    },
+    {
+      "sha": "2942d730feecd296ddea9fb7e8f37c3072a2b99f",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-17T18:56:30Z",
+      "message": "[JSB] Fix joint_state message corruption issue (#2217)"
+    },
+    {
+      "sha": "88138fb41029fd8a4da75d7e25e8b0798eed6f03",
+      "author": "Bence Magyar",
+      "author_login": "bmagyar",
+      "date": "2026-03-17T07:25:17Z",
+      "message": "Deprecate publish_dynamic_joint_states parameter in joint_state_broadcaster (#2107)"
+    },
+    {
+      "sha": "0a9db9c1135eccca95740cccf3428d62939801ba",
+      "author": "Ege Kural",
+      "author_login": "kuralme",
+      "date": "2026-03-15T15:30:25Z",
+      "message": "reset odometry service update - tricycle controller (#2081)"
+    },
+    {
+      "sha": "927d94cb74ab9b4341124b3779dae5b00250f310",
+      "author": "Michal Sojka",
+      "author_login": "wentasah",
+      "date": "2026-03-14T20:09:13Z",
+      "message": "mecanum_drive_controller: Don't require std_srvs (#2213)"
+    },
+    {
+      "sha": "b3e8a3041d13acce754d0b491abbb83807e66258",
+      "author": "Bence Magyar",
+      "author_login": "bmagyar",
+      "date": "2026-03-12T11:12:56Z",
+      "message": "6.4.0"
+    },
+    {
+      "sha": "06aac1837115f34dcd0a210af70475ed9c4d4618",
+      "author": "Bence Magyar",
+      "author_login": "bmagyar",
+      "date": "2026-03-12T11:12:22Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "bb214dc0563d3e03764063367adecfb0988b2855",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-11T06:26:59Z",
+      "message": "[PID Controllers] Set first set point to current measurement (#2205)"
+    },
+    {
+      "sha": "d3a4c1767612e5b398d46e0b5cdb8bbe2d57d62c",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-10T14:37:50Z",
+      "message": "Run all workflows also on push to cache ccache (#2206)"
+    },
+    {
+      "sha": "52f647b3ed14044cec90fa88f2c0228595cb16cd",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-04T10:19:21Z",
+      "message": "Win-CI: Build also the tests (#2192)"
+    },
+    {
+      "sha": "8b90d97fd006532db5e7caeb3eeb2e059fbac5e2",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-03T23:10:54Z",
+      "message": "Consistently add <cmath> include with define for windows (#2193)"
+    },
+    {
+      "sha": "f730c7afd36bd555c86ffee1f326e0f743ed0545",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-03-02T11:02:47Z",
+      "message": "Bump version of pre-commit hooks (#2188)"
+    },
+    {
+      "sha": "eaefb1ebc86f0d82de1085962fd0fd03ba6e6813",
+      "author": "Jiayi Cai",
+      "author_login": "C88-YQ",
+      "date": "2026-02-25T19:14:04Z",
+      "message": "Fix deprecation warning in diff_drive_controller (#2174)"
+    },
+    {
+      "sha": "9d2e196734e7b44812e0529db21f0aed92f71a32",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-02-25T13:34:21Z",
+      "message": "Fix the teardown of the controller tests (#2183)"
+    },
     {
       "sha": "665c60c2e1ffbcdb9c91e95f427024573c19ca15",
       "author": "Vedh",

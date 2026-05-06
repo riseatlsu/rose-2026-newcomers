@@ -1,12 +1,76 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T09:28:41Z",
+    "fetched_at": "2026-05-06T19:15:55Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros",
-    "repo": "resource_retriever"
+    "repo": "resource_retriever",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "b1d8e4e2927e06fffc98572277be241e9307ffca",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:56:14Z",
+      "message": "3.10.0"
+    },
+    {
+      "sha": "d2bb4c0af0c8cb351af4d655dd148d63209cf407",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:56:02Z",
+      "message": "Changelog.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "09d43b14b458eca076571e4b6a6e18b1619eed98",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T08:50:55Z",
+      "message": "3.9.3"
+    },
+    {
+      "sha": "ec1f0a15f08029b410448786df738689e831d7fe",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T08:50:51Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "280cf932dc430c1304ae6d01b1930e8a748c49b3",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-16T08:46:41Z",
+      "message": "Removed python2 code (#121)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "a57e1c31885c15f8c1642c0b8d44ec2c3e6dd643",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-09T14:24:39Z",
+      "message": "Delete resource_retriever/setup.py (#120)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "50774cf752fe27b63ae1a9b88b13e142ec0206ce",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-02-25T12:49:27Z",
+      "message": "3.9.2"
+    },
+    {
+      "sha": "468b0d7adbb13b68bdd1d4ba37f4c88d290d5d44",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-02-25T12:49:22Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "6fc75337453ce5959428841f0261667d99945fbb",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-02-25T09:53:20Z",
+      "message": "Use get_package_share_path (#119)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
     {
       "sha": "9095aa07667037e83f63ba041f284997edd8d3e6",
       "author": "Alejandro Hernandez Cordero",
@@ -136,7 +200,7 @@
     {
       "sha": "cc80ce3b7814f3f4199f0d0553fcda8f95f5fdcd",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-04-03T16:34:21Z",
       "message": "Add a plugin mechanism to resource_retriever (#103)\n\n* Add a plugin mechanism to resource_retriever\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* Update memory resource\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* Address comments (#104)\n\nSigned-off-by: Voldivh <eloyabmfcv@gmail.com>\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* avoid variable shadowing\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* Lint\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* address review comments and change error handling for libcurl\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* fixup\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* get() -> get_shared(), MemoryResourcePtr -> MemoryResourceSharedPtr, and deprecate get()\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* copyright update\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* address review feedback\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* Update resource_retriever/src/plugins/filesystem_retriever.cpp\n\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>\nSigned-off-by: Michael Carroll <carroll.michael@gmail.com>\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* fixup broken change to MemoryResource, deprecate for Resource\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* add missing include to prevent API break of resource_retriever\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* avoid mixing [[deprecated]] with other __attribute__ statements for RHEL\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* handle not found resource case again in get() method\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* restore exception behavior for get()\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n* fix test for invalid files\n\nSigned-off-by: William Woodall <william@osrfoundation.org>\n\n---------\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\nSigned-off-by: William Woodall <william@osrfoundation.org>\nSigned-off-by: Voldivh <eloyabmfcv@gmail.com>\nSigned-off-by: Michael Carroll <carroll.michael@gmail.com>\nCo-authored-by: Eloy Briceno <51831786+Voldivh@users.noreply.github.com>\nCo-authored-by: William Woodall <william@osrfoundation.org>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>"
     },
@@ -234,21 +298,21 @@
     {
       "sha": "405d6d34a69646893f6ba352048ecc9e54badb70",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2024-04-15T13:43:03Z",
       "message": "Update resource retreiver to use rule of five (#95)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
     {
       "sha": "33fafda1c91c0e3df9937b243881801c2507c499",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2024-04-12T21:34:39Z",
       "message": "Use default ament_lint_auto (#92)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
     {
       "sha": "b0c989d446350f667921536fd41844c7e4fe5f0d",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2024-04-12T15:14:13Z",
       "message": "Revert \"Stop using python_cmake_module. (#90)\" (#93)\n\nThis reverts commit 5f4f2c0df0b6c325b5b9bc8462369d56c07e9f4b.\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -885,35 +949,35 @@
     {
       "sha": "27befa65821f9e26eb340f20baaede49c06f134f",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-10T21:16:09Z",
       "message": "1.12.2"
     },
     {
       "sha": "2a00bed34e8237ce01310095a74584e586fdf3b6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-10T21:15:52Z",
       "message": "Changelog"
     },
     {
       "sha": "f26fffcc04cdfc5a916d63b61aaca2d9ea3a9690",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-10T21:15:20Z",
       "message": "fix failing build due to cmake error (#6)"
     },
     {
       "sha": "336f4baa481dc58c5e667a96a5610f072529e5c5",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-10T17:28:07Z",
       "message": "1.12.1"
     },
     {
       "sha": "40b0172b90e11f60c9baf2ceb1e526c3b2332181",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-10T17:27:48Z",
       "message": "Changelog"
     },
@@ -927,7 +991,7 @@
     {
       "sha": "3a0ddefa5c053e0491c9411b849a978668f6306d",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-05-23T16:22:38Z",
       "message": "Merge pull request #4 from DLu/kinetic-devel\n\nAdd c++11 flag"
     },

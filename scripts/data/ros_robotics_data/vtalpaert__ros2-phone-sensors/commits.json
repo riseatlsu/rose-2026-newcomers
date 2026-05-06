@@ -1,12 +1,202 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T01:15:17Z",
+    "fetched_at": "2026-05-06T19:45:56Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "vtalpaert",
-    "repo": "ros2-phone-sensors"
+    "repo": "ros2-phone-sensors",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "4e48b19c120fc6f8f44eb74566e68a7ee592b01a",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-18T23:45:32Z",
+      "message": "replace Image with CompressedImage and remove opencv and numpy dependency"
+    },
+    {
+      "sha": "83f92cf5fb5223539a5cb1a8dcd2f2dc5423e62e",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-18T21:56:47Z",
+      "message": "moved to performance timing instead of Date.now()"
+    },
+    {
+      "sha": "10524c61397f10d1f79db37c447df4ef01986f0f",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-18T20:45:41Z",
+      "message": "use inflation parameters for all IMU covariances, fix error in GPS covariance, fix error in odometry child_frame_id. Update corresponding doc and examples"
+    },
+    {
+      "sha": "02cde0d1842c9eda4fcda1d2f17fd17a5b8197f7",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-14T01:07:39Z",
+      "message": "added IMU ROS parameters"
+    },
+    {
+      "sha": "a950a6bd7edec821c9a020b6df0dc773a7623d61",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-11T17:36:09Z",
+      "message": "add imu calibration script and doc"
+    },
+    {
+      "sha": "d0bdd924b70bda08cdf355db9b544390687d1eb1",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-04T14:12:06Z",
+      "message": "reworked how to register JS functions to avoid double stream issues on page reload"
+    },
+    {
+      "sha": "8a3d022c505b264cae4c389655715f3e86535b59",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-03T23:06:28Z",
+      "message": "update the launch example for viewing all sensors"
+    },
+    {
+      "sha": "d932218b4b1c308d2c62dd531a60380f2b2910f0",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-03T19:10:48Z",
+      "message": "rewrite RVIZ examples"
+    },
+    {
+      "sha": "bfc2c1a0e1ff6dde8abbf32e64b9942c87200fa4",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-02T18:26:14Z",
+      "message": "update documentation for more impact"
+    },
+    {
+      "sha": "004bdf194f2538a47724c56baf48283290663bc3",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-02T17:55:21Z",
+      "message": "add usb bridge and corresponding doc"
+    },
+    {
+      "sha": "b48ce150feaad1b4ec839993691a7ba6c088c327",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-02T14:38:10Z",
+      "message": "document WebUSB usage"
+    },
+    {
+      "sha": "a8093a3be5d1b5e0db1c23430fef2a7223f4e784",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-02T14:23:04Z",
+      "message": "move configuration doc"
+    },
+    {
+      "sha": "7da65dcd30ebab68882eba56a7cff54c5efdae81",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-02T14:10:08Z",
+      "message": "add serial communication over WebUSB in test page for Teensy and UART converters"
+    },
+    {
+      "sha": "41af198755d2779c2c15e402ba60785e36fbaef5",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-01T21:01:45Z",
+      "message": "add test pages for WebUSB and WebSerial"
+    },
+    {
+      "sha": "b14c3fa40a529589216687dafcadf9d4fed98848",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-01T19:39:54Z",
+      "message": "use toBlob instead of toDataURL to send video as binary instead of base64, reducing the latency by 40%"
+    },
+    {
+      "sha": "3dfc93120843fb21368e3d2c35cd944539b5d170",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-01T17:21:09Z",
+      "message": "change default frame for gnss and imu"
+    },
+    {
+      "sha": "e660b0111a2c5cc336b51b3cefd39d5dac1e278b",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-01T17:12:20Z",
+      "message": "add latency measurement and plotjuggler images with documentation on time issues"
+    },
+    {
+      "sha": "741e0b3fb23d6953816e0a7e58a6d1ebbcabc05e",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-02-28T15:51:57Z",
+      "message": "removed unused GNSS mechanism with get, only watchPosition is now possible (was only one working)"
+    },
+    {
+      "sha": "ab9c5931a8d348f97a9da50d588b9f85717cbf64",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-02-28T15:26:26Z",
+      "message": "reworked gnss"
+    },
+    {
+      "sha": "ff098a316616e124d6bdb5e4ba18f5e42eaa22b9",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-02-27T21:48:19Z",
+      "message": "update doc"
+    },
+    {
+      "sha": "52831b7f51ca079afe8b2b67200d241dd2a4ac12",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-02-27T21:37:26Z",
+      "message": "feat: publish GPS speed and heading as twist-only nav_msgs/Odometry on gnss/odometry"
+    },
+    {
+      "sha": "9e4266957dc794b45c350afd60120d91fb421344",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-02-27T20:41:38Z",
+      "message": "fix GNSS, new behaviour is to publish a new position whenever the browser allows it"
+    },
+    {
+      "sha": "6157ba2836d76086a9af20b5eaa5c19d5e685512",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-02-27T20:19:57Z",
+      "message": "move access requests to separate functions for IMU and GNSS"
+    },
+    {
+      "sha": "3c4b92032c02dcd123c0d99a119a6217975eee34",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-02-27T19:59:45Z",
+      "message": "fix imu not working"
+    },
+    {
+      "sha": "60455ed83bf3612b3f63bb550a39e20a28e3a3d9",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-02-25T22:18:09Z",
+      "message": "add dual camera support for simultaneous video streaming"
+    },
+    {
+      "sha": "d8a9033f5416e0efd860da4d1972752df47ab5a4",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-02-25T21:52:42Z",
+      "message": "refactor: move geolocation permission request into geolocationStartSending"
+    },
+    {
+      "sha": "64386725baefd331d0a5cc2dea2b157ae7949457",
+      "author": "Victor Talpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-02-25T21:46:09Z",
+      "message": "feat: add dual camera stream support with independent source selection"
+    },
     {
       "sha": "618f88c3963b9574acdc0170eb37fe76f105c0aa",
       "author": "Victor Talpaert",

@@ -1,12 +1,671 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T22:02:07Z",
+    "fetched_at": "2026-05-06T19:41:44Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "MOLAorg",
-    "repo": "mp2p_icp"
+    "repo": "mp2p_icp",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "1f3028498235318cfbc43e3314e731b4c16cc51d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T21:04:55Z",
+      "message": "2.10.1"
+    },
+    {
+      "sha": "e67372a25566d6818115d58c0df2fe8fb0276782",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T21:04:46Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "d330a7c13ec9533b879d82955c62b97ce6a8a71e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T01:15:49Z",
+      "message": "FIX: sm2mm pipeline for keyframe maps need valid KF poses"
+    },
+    {
+      "sha": "d9e9bf2ed70ec8370262e72c4f65aaa5706d76a3",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T00:45:04Z",
+      "message": "FIX: copy/paste error in guard against missing layer"
+    },
+    {
+      "sha": "9c2e9cae3d28ed1cee8042e7682a6ea329360def",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-03T21:42:56Z",
+      "message": "mm-viewer: UI now has an easier near/far clipping plane tool"
+    },
+    {
+      "sha": "5ded6a5f93d5de885bb93d2d0e5f3c55634b0d08",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-03T20:45:55Z",
+      "message": "chore: map contents as string made less verbose (hide full covariance)"
+    },
+    {
+      "sha": "d96d71e78af8cbde2f834ea300664425637780ec",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-03T08:53:27Z",
+      "message": "Merge pull request #63 from MOLAorg/feat/optional-final-run-quality-matchers\n\nfeat: optional last run of matchers with final ICP_ITERATION for adaptive thresholds to see final thresholds"
+    },
+    {
+      "sha": "01ee58f8ce41646a9e4fec3c3cd987754471ffc5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-03T08:37:31Z",
+      "message": "feat: optional last run of matchers with final ICP_ITERATION for adaptive thresholds to see final thresholds"
+    },
+    {
+      "sha": "25c6f631a2d3b3bace75329abc8e4d0d4e27a94e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T22:19:49Z",
+      "message": "fix: wrong decimation applied in sm2mm filters"
+    },
+    {
+      "sha": "72c083d2d1225ca23ea1268731ddc8d3e36608e2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T13:30:51Z",
+      "message": "Merge pull request #62 from MOLAorg/feat/prior-weight-mitigations\n\nfeat: Implement Birge-ratio auto-balance for cov2cov and prior weighting"
+    },
+    {
+      "sha": "3a6725aefaa64c297d41a233a3830c970c8bff8a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T09:57:42Z",
+      "message": "feat: Implement Birge-ratio auto-balance for cov2cov and prior weighting"
+    },
+    {
+      "sha": "79c8fde77a1335ef0fc46662fed823421130cffa",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T09:19:10Z",
+      "message": "fix: icp-log-viewer didn't show the prior covariance at its correct location"
+    },
+    {
+      "sha": "7e1b2dc3a24b177c6f79cf13385febdc54f70318",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T08:33:47Z",
+      "message": "2.10.0"
+    },
+    {
+      "sha": "382cc56bc9e5d9b64558a1f9cfdddecb24034cac",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T08:33:34Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "fb8994d0e476a582291aaa988b82f05b85df7f25",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T22:34:41Z",
+      "message": "Merge pull request #61 from MOLAorg/update-ci-new-ros-rolling\n\nCI: Update actions for new ROS rolling"
+    },
+    {
+      "sha": "d58a45b7202d16cad669a21fd70846e6f6c011b6",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T22:17:50Z",
+      "message": "CI: Update actions for new ROS rolling"
+    },
+    {
+      "sha": "b8850f3c4ee02a47cd07cc8853a047131c6f4f8d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T14:49:09Z",
+      "message": "icp-log-viewer: better formatting of uncertainties"
+    },
+    {
+      "sha": "3b32d08147f30e3b83fc65f8ff23b3624e700487",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T11:35:22Z",
+      "message": "demo sm2mm file: store as independent keyframes"
+    },
+    {
+      "sha": "2ad7624393dfb19fba728c7f32e4e33d0e08c95c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T09:50:11Z",
+      "message": "Merge pull request #60 from MOLAorg/feat/censi3d-covariance\n\nFeat: Censi3D covariance method"
+    },
+    {
+      "sha": "0258aaae0cfe8ac11d0eeb2202a4db5a65d0e6ee",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T08:40:08Z",
+      "message": "feat: Add new covariance method (Censi, 3D version)"
+    },
+    {
+      "sha": "691506cdffd7c4f156961d1d48004b5ca7dfe315",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T21:46:36Z",
+      "message": "demo sm2mm files: add Keyframe map variant"
+    },
+    {
+      "sha": "3236df250fced430c3a210270329c73db77ba570",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T09:44:41Z",
+      "message": "2.9.1"
+    },
+    {
+      "sha": "0200304cf380470f4c0887d1d96e500f2a854bb4",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T09:44:29Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "4c3e07d98b8689d3d15e7039123e534a0d1f36b8",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T18:31:21Z",
+      "message": "Merge pull request #59 from MOLAorg/fix/cov2cov-covariance-whitening\n\nFix cov2cov whitening and add residual-variance scaling in covariance()"
+    },
+    {
+      "sha": "1bdc476aee392afb05febf0c43a5e9bdccc4965a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T18:05:30Z",
+      "message": "Fix cov2cov whitening and add residual-variance scaling in covariance()\n\nThe cov2cov branch in covariance.cpp whitened residuals with the full\ninformation matrix (cov_inv * e), so the assembled Hessian became\nJ^T * cov_inv^2 * J instead of J^T * cov_inv * J. Combined with hundreds\nof pairings this drove |cov| down to ~1e-20 and made the estimate\nunusable.\n\n- Use the Cholesky factor L^T (with L L^T = cov_inv) to whiten the\n  cov2cov residual, matching what optimal_tf_gauss_newton accumulates.\n- Multiply the inverse-Hessian by chi^2 / (m - 6), the standard\n  a-posteriori unit-weight variance, to rescale the (otherwise\n  optimistic) result by the empirical residual level."
+    },
+    {
+      "sha": "5b4bdea17c032f61f2d681fc7955128a9f9836dd",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T15:54:01Z",
+      "message": "Merge pull request #58 from MOLAorg/feat/icp-viewer-show-prior\n\nfeat: icp-logs now store the prior SE(3) PDF"
+    },
+    {
+      "sha": "fba7893e8d137e526e03b5b6103062176e060786",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T15:33:03Z",
+      "message": "feat: icp-logs now store the prior SE(3) PDF"
+    },
+    {
+      "sha": "7b05b31956ae75f903a84b57f693ab3516ad3eb5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T11:44:34Z",
+      "message": "icp-log-viewer: safer against exceptions in gui thread"
+    },
+    {
+      "sha": "66ef6379f910c779fa70ca4a4a8fcf3db192f7eb",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T17:30:03Z",
+      "message": "demo sm2mm files: ignore_accelerometer=true in all deskew stages by default (prevent noisy maps from low-quality IMUs)"
+    },
+    {
+      "sha": "08536ec08c0f4f8f3bdf13b9c14af180b1423413",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T10:26:05Z",
+      "message": "2.9.0"
+    },
+    {
+      "sha": "77092219f3f46c3ee0f9772f0d1f0377c90e0b17",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T10:25:53Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "29b8d42275b96b2037ab504b807ec186cc6a4572",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T10:21:36Z",
+      "message": "Merge pull request #57 from MOLAorg/feat/deskew-filter-ignore-acc\n\nFilterDeskew: add new option \"ignore_accelerometer\""
+    },
+    {
+      "sha": "2f165ad95fafbd54c099c3342b779fd968207627",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T10:02:11Z",
+      "message": "FilterDeskew: add new option \"ignore_accelerometer\""
+    },
+    {
+      "sha": "09dec3a0e8f5b411cc5479df2e419de1011e282f",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-15T22:10:57Z",
+      "message": "Merge pull request #55 from MOLAorg/feat/mm-viewer-read-bin-files\n\nmm-viewer: can be also open .bin files with serialized CGenericPointsMap"
+    },
+    {
+      "sha": "c3553ea615e75feaf1b5e11b4a7e0996504f67e6",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-15T21:49:25Z",
+      "message": "mm-viewer: can be also open .bin files with serialized CGenericPointsMap"
+    },
+    {
+      "sha": "52058dc6c9c9d78d3d9c07b46510442196ea146d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-13T21:23:07Z",
+      "message": "Merge pull request #54 from MOLAorg/feat/mm-apps-plugins\n\nmm-info, mm2grid, mm2las, mm2ply, mm2txt now have a --load-plugins flag"
+    },
+    {
+      "sha": "d0847ea53be5602414b98ef05f78f32ba87da3cf",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-13T20:10:20Z",
+      "message": "Optimization in PointCloudToVoxelGridSingle"
+    },
+    {
+      "sha": "a627f964f24379ded9f89ca71122fe9abc82ced2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-13T20:03:46Z",
+      "message": "Add <stdexcept> to all required files (don't depend on transitive includes)"
+    },
+    {
+      "sha": "1c7ca9147b6871343b028693bdc18e7ba23d1420",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-13T18:06:54Z",
+      "message": "mm-info, mm2grid, mm2las, mm2ply, mm2txt now have a --load-plugins flag"
+    },
+    {
+      "sha": "d7ff03dc7902a4d1c14fc0474d71e2fc517bc8ae",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T15:45:01Z",
+      "message": "Merge branch 'generator-generic-cloud' into develop"
+    },
+    {
+      "sha": "ceb7b43a2d8fc255098470b3f361211c13709aa3",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T15:44:33Z",
+      "message": "cloud rendering: Implement observing the autoBoundingBoxOutliersPercentile"
+    },
+    {
+      "sha": "c34c8691e59d46f3063408f93dca4d3a07259160",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T14:13:25Z",
+      "message": "Merge pull request #53 from MOLAorg/generator-generic-cloud\n\nGenerator: creates CGenericPointsMap by default; add sanity checks in most filters"
+    },
+    {
+      "sha": "a6abccb3c3015ca24c7e2e98f10b5a34ef34e93e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T11:33:17Z",
+      "message": "remove more old mrpt version guards"
+    },
+    {
+      "sha": "bf7ac18e75e648358ef9729637733fd8a546d50a",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T11:17:43Z",
+      "message": "FIX: FilterMLS now requires reordering of field registration"
+    },
+    {
+      "sha": "fa27211efe5b312b93f8c7cc1c14dbab239b4a27",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T10:57:02Z",
+      "message": "Make it compatible with different MRPT API versions"
+    },
+    {
+      "sha": "d48ceab28d5d3c1f984398491bb2fff86190caaf",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T10:43:12Z",
+      "message": "New sanity check function: warn_on_field_padding_mismatch()"
+    },
+    {
+      "sha": "8acbc10162f4d06a489117cde48380c2c9bef861",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T10:20:04Z",
+      "message": "FilterDeskew: guard against new MRPT behavior to keep all field lengths in sync"
+    },
+    {
+      "sha": "74c5bc0bc72255b719f85d367afd88204332087d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T10:12:00Z",
+      "message": "Add sanity checks in filters"
+    },
+    {
+      "sha": "b526601d5acf31cbac6c86b39acad8bd7c94edee",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T09:34:36Z",
+      "message": "fix typos"
+    },
+    {
+      "sha": "5bbf03432967551e12442c45e21a8231420a0d15",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T09:32:02Z",
+      "message": "Bump minimum MRPT version to 2.15.4 (and remove now old dead code)"
+    },
+    {
+      "sha": "e0dd101c84d4414ea95ff84d44c7ed41ef330fec",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T09:24:30Z",
+      "message": "Generator new param 'filterOutPointsAtZero', set to true in demo pipelines"
+    },
+    {
+      "sha": "bd98aa01785abac8b6a7fe862e4087dcd832168c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T09:15:56Z",
+      "message": "Generator: now has a param 'default_pointcloud_class' which defaults to 'CGenericPointsMap'"
+    },
+    {
+      "sha": "0fb9d7ddb4dfc07dd219a51e1fb3bf4e00edd94c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T09:10:39Z",
+      "message": "Code clean up (remove now dead code; mrpt backwards compatibility)"
+    },
+    {
+      "sha": "63cc0fdb46c82bbb4bd74ae00593d510af80ff6c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T08:34:20Z",
+      "message": "Merge pull request #52 from MOLAorg/icp-log-viewer-quality-filter\n\nicp-log-viewer: add --min-quality filter CLI flag"
+    },
+    {
+      "sha": "a59cfe461ede73a5d232a5ddc099b6470b937462",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T07:41:27Z",
+      "message": "icp-log-viewer: add --min-quality filter CLI flag"
+    },
+    {
+      "sha": "37628b06e0b4506e50668a8d1f2451fd0c9d5c3c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-06T07:40:35Z",
+      "message": "2.8.1"
+    },
+    {
+      "sha": "cefa1f5531f942e109ec12745a4e62ebfbb163e5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-06T07:40:26Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "efa81dafe0a1e8a2c4d3e297e108d9b89497e5a8",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-05T23:52:02Z",
+      "message": "Merge pull request #51 from MOLAorg/fix/new-mrpt-api\n\nUpdate to build against mrpt >=2.15.13"
+    },
+    {
+      "sha": "719201afc51efb090737b01bd5fd7c5cedf83c78",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-05T23:34:52Z",
+      "message": "Update to build against mrpt >=2.15.13 (pointcloud field names as std::string instead of string_view)"
+    },
+    {
+      "sha": "661d0a813fd40c65a16d5e9e1a4f0aaf9171c448",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T20:09:41Z",
+      "message": "2.8.0"
+    },
+    {
+      "sha": "b6090bb463e8554b5512a8d18a44484b5071193a",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T20:09:29Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "467d4e68cd81fd5c5a353ec914225aa7ffcf54f3",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-24T20:39:55Z",
+      "message": "BUGFIX: Fix potential crash (regression in former voxel parallelization)"
+    },
+    {
+      "sha": "b1aaf7eaccf6aea5415fddc597b2cfd9df04dfb8",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T17:35:00Z",
+      "message": "Merge pull request #50 from MOLAorg/fix/ram-usage\n\nFix/ram usage"
+    },
+    {
+      "sha": "bac78d48650db7bce10b94fe8076c34146218fb7",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T17:21:47Z",
+      "message": "Process points by chunks to limit RAM usage"
+    },
+    {
+      "sha": "7cc33f6074e5d7bcef1bf1265b990b650c40635a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T16:51:59Z",
+      "message": "reduce memory allocations in voxel views"
+    },
+    {
+      "sha": "3954981c88e4e02b6233008827d0e46f884ba11d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T15:46:34Z",
+      "message": "Smarter usage of reserve() in tsl maps"
+    },
+    {
+      "sha": "caa89b683e1c48828a161ac5e3746b8558ac92cc",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T15:25:56Z",
+      "message": "Add agents.md"
+    },
+    {
+      "sha": "620661c1a29f598f4bd122a12d0d1518d28e5028",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T09:51:35Z",
+      "message": "Merge pull request #49 from MOLAorg/mm2las/georef\n\nmm2las: export flag '--frame geodetic' for georeferenced clouds"
+    },
+    {
+      "sha": "ce0585bf1e0d1562f59c8711fb15582774ca70ac",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T09:35:32Z",
+      "message": "Use geodetic coords cache"
+    },
+    {
+      "sha": "9de43099505e2363603ae6ef1350b4c50dd8c332",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T09:24:49Z",
+      "message": "Correctly honor exportGeodetic"
+    },
+    {
+      "sha": "ec944379186649bf6f91b6eb22953745fef4cbc8",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-17T22:02:54Z",
+      "message": "mm2las: Add sanity checks"
+    },
+    {
+      "sha": "f66e2a409a1c40807f05b0bb4639c2a3458b2df5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-17T21:54:56Z",
+      "message": "Fix: X=lon, Y=lat coord order for WKT2"
+    },
+    {
+      "sha": "963b01ae256f2c53054fbe0268e06eecadd23f2e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-17T18:36:27Z",
+      "message": "mm2las: export flag '--frame geodetic' for georeferenced clouds"
+    },
+    {
+      "sha": "148597d9426360b55b37d899f3347c6c624b38ec",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-08T22:35:21Z",
+      "message": "2.7.1"
+    },
+    {
+      "sha": "7d398bb9966a5937f4309f360b3807b5b0be2ec4",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-08T22:35:10Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "ac1448d91165522a8997571d650549f8f0decc08",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-06T09:51:58Z",
+      "message": "Merge pull request #48 from MOLAorg/fix/filter-adaptive-avoid-fpe\n\nFIX: Avoid potential division by zero in FilterDecimateAdaptive"
+    },
+    {
+      "sha": "8bcb77226362936e73283898853d1e76f6282fa1",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-05T17:12:57Z",
+      "message": "Update minimum required MRPT version 2.15.0"
+    },
+    {
+      "sha": "4289cb75555e34a3f04323a6bb00a2963dd5fb44",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-05T17:04:58Z",
+      "message": "FIX: Avoid potential division by zero in FilterDecimateAdaptive"
+    },
+    {
+      "sha": "295634465982a9db7e85a15cb259229ffad11999",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-04T21:41:17Z",
+      "message": "Merge pull request #47 from MOLAorg/fix/georef-yaml-missing-fields\n\nFIX: georeferencing yaml serialization missed orientation fields"
+    },
+    {
+      "sha": "f4ba146348b7ace87d9d77dc6b0cdc99f8822cdb",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-04T21:14:23Z",
+      "message": "FIX: georeferencing yaml serialization missed orientation fields"
+    },
+    {
+      "sha": "b01daeb12a3c1e4e378cb8bbe6cb5b6225d57de2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-04T19:08:54Z",
+      "message": "Merge pull request #46 from MOLAorg/feat/sm2mm-in-enu-frame\n\nsm2mm: new  feature to directly use georef as input and produce maps (and apply filters!) in ENU frame"
+    },
+    {
+      "sha": "4a8a6d9a89ca20abc626ddff76468440611cdfb5",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-04T18:55:40Z",
+      "message": "sm2mm: new  feature to directly use georef as input and produce maps in ENU frame"
+    },
+    {
+      "sha": "ecfcc86c255cd8e323169e28da540329baf232d8",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T18:14:56Z",
+      "message": "2.7.0"
+    },
+    {
+      "sha": "a169c191296b89719d07805a315aef3f49f5bbf9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T18:14:48Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "62f2b571ecdcf6caaecc9c21f7fe47123383a2da",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T16:43:08Z",
+      "message": "Merge pull request #45 from MOLAorg/feat/mm2grid\n\nAdd new cli app: mm2grid"
+    },
+    {
+      "sha": "be7006e94cec0e3d6dec2051b96241ebe78e75bc",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T16:19:29Z",
+      "message": "Add new cli app: mm2grid"
+    },
+    {
+      "sha": "0f0bb447564f7ce9a791801f1b1d0f1508f00302",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T10:47:08Z",
+      "message": "Merge pull request #44 from MOLAorg/feat/view-vector\n\nGenerators now optionally generate a 'view' direction vector per point"
+    },
+    {
+      "sha": "f128e976e8f5f034be2cca8d25b137dd72d56437",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T10:33:37Z",
+      "message": "FilterMLS: now uses the view-direction vectors to ensure normals point outwards"
+    },
+    {
+      "sha": "4e999727e22dd75f087d8dc900b013128b63dc9c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T09:16:35Z",
+      "message": "Generator: add safety consistency check"
+    },
+    {
+      "sha": "58dc04ef874802340311f32a0e997f363e216c3c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T09:11:09Z",
+      "message": "Generators are now also included into sm2mm profiler"
+    },
+    {
+      "sha": "cc9d52e462e67aacbb0321266bcfe8714c9a9815",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-02T21:35:15Z",
+      "message": "Generators now optionally generate a 'view' direction vector per point"
+    },
+    {
+      "sha": "e93a6558be432749460328729b0acef793eda441",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-02-28T23:13:17Z",
+      "message": "mm-viewer: FIX: show/hide all buttons did not apply to extra viz layers"
+    },
+    {
+      "sha": "bd3a90039898e88db6bdfff94464db9c61ee9377",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-02-28T20:29:44Z",
+      "message": "mm-georef: Fix creation of empty output map if input didn't exist"
+    },
+    {
+      "sha": "7146a6f27eaacad783cfadb19d36c649b997adc5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-02-28T20:20:39Z",
+      "message": "mm2txt: Fix wrong console message saying mm-info instead of mm2txt"
+    },
     {
       "sha": "9e8b1dff0da673de1dceee68044de946139fc45f",
       "author": "Jose Luis Blanco-Claraco",

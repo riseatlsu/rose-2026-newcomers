@@ -1,12 +1,48 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T06:49:01Z",
+    "fetched_at": "2026-05-06T19:06:38Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ctu-vras",
-    "repo": "ros-utils"
+    "repo": "ros-utils",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "7f7ba6e6f2cb07848918af6d1a671ed351b1fb33",
+      "author": "Martin Pecka",
+      "author_login": "peci1",
+      "date": "2026-03-10T22:21:24Z",
+      "message": "cras_bag_tools: Fix"
+    },
+    {
+      "sha": "b20204be50c43917efcae3cee68a632a6d83172d",
+      "author": "Martin Pecka",
+      "author_login": "peci1",
+      "date": "2026-03-10T22:13:05Z",
+      "message": "cras_bag_tools: filter_bag: Added include/exclude options to MergeInitialStaticTf."
+    },
+    {
+      "sha": "5804570aa4dc0c800dee9ef661afcb5be06c6983",
+      "author": "Martin Pecka",
+      "author_login": "peci1",
+      "date": "2026-03-07T01:22:46Z",
+      "message": "cras_bag_tools: filter_bag: Fixed RecomputeStaticTFFromRobotModel"
+    },
+    {
+      "sha": "eacf978172d2819f621da88afc257afb9162e5a3",
+      "author": "Martin Pecka",
+      "author_login": "peci1",
+      "date": "2026-03-07T01:11:28Z",
+      "message": "cras_bag_tools: filter_bag: Changed the way RecomputeStaticTFFromRobotModel works.\n\nIt now lets all messages pass, adds the whole model TFs to the first message, and then it overwrites all TFs that relate to the robot."
+    },
+    {
+      "sha": "d1f4a3c532c6fe980e14c45549174eda9c080a69",
+      "author": "Martin Pecka",
+      "author_login": "peci1",
+      "date": "2026-03-06T20:40:23Z",
+      "message": "cras_bag_tools: filter_bag: Added RecomputeStaticTFFromRobotModel"
+    },
     {
       "sha": "3874682de5a1772601cd56bbe18409301b978f39",
       "author": "Martin Pecka",

@@ -1,12 +1,76 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:30:46Z",
+    "fetched_at": "2026-05-06T19:52:09Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "rmw_cyclonedds"
+    "repo": "rmw_cyclonedds",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "962089cfcc646cd7d8af044a7ad38255bb3f2072",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:32:03Z",
+      "message": "4.2.0"
+    },
+    {
+      "sha": "ddc7add777a91902705750d115b70dcd964ef2a7",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:31:44Z",
+      "message": "Changelog.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "ace0c94fa6b856f5b9292dd037aca6fcca743ac8",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-14T18:33:42Z",
+      "message": "4.1.4 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "46619e4dfe918f47c89da8567c63923bb57a0b7c",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-09T18:55:08Z",
+      "message": "Silence unused variable warning in Release builds (#580)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "92f6d89676326e14e4fdd89bee047cdd8c0fbbd5",
+      "author": "eboasson",
+      "author_login": "eboasson",
+      "date": "2026-04-04T16:48:09Z",
+      "message": "Key support (#575)\n\n* No data is not an error in rmw_take\n\nThe addition of the trace point in rmw_take_loan_int changed the return value from OK to\nERROR when no data is available. This restores the behavior.\n\n* Key support and Cyclone versions beyond 0.10.x\n\nThis finally brings support for keys in ROS 2 when using Cyclone DDS. It\nalso finally brings support for current Cyclone while retaining\ncompatibility with Cyclone 0.10.x.\n\nThanks to:\n\n- R. Andrianov for Cyclone DDS dynamic type construction based on the\n  ROS 2 type\n- J. Machowinsky for the application of CRTP and some undefined\n  behaviour fixes in (de)serializer\n\nSigned-off-by: Erik Boasson <eb@ilities.com>\nCo-authored-by: Splinter1984 <rom.andrianov1984@gmail.com>\nCo-authored-by: Janosch Machowinski <J.Machowinski@cellumation.com>"
+    },
+    {
+      "sha": "ceb2eca8edead7d98d30bcbab80099a92a4c5015",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-03-31T21:45:34Z",
+      "message": "set faluse explicitly for content filtering support. (#574)\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "1cf18c066e5c9cc6c4069b68c4b242155d606d2f",
+      "author": "Oren Bell PhD",
+      "author_login": "nightduck",
+      "date": "2026-03-29T19:39:15Z",
+      "message": "Added tracepoint to rmw_take_loan_int (#566)\n\nSigned-off-by: Oren Bell <oren.bell@autonomous-teaming.ai>"
+    },
+    {
+      "sha": "e7f44399fbadb474f0136370c232ed7eaf5be581",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-03-25T04:21:28Z",
+      "message": "fix a few warnings \"may be used uninitialized\". (#573)\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "fd48d5854a2b6f9278258121334d9fb97c454e34",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-03-17T13:21:51Z",
+      "message": "improve MessageTypeSupport performance. (#562)\n\n* improve MessageTypeSupport performance.\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n* address review comments.\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n---------\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
     {
       "sha": "5147e01a012103d9cd650faa83ca18257136a362",
       "author": "Janosch Machowinski",
@@ -766,7 +830,7 @@
     {
       "sha": "4e711c7451912b0237322a50b33ddb0516cef4be",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2022-05-03T17:35:02Z",
       "message": "Handle 'best_available' QoS policies (#389)\n\nIf users set certain QoS policies to BEST_AVAILABLE, then we query the graph for endpoint info.\r\nThe policy is updated such that it is compatible with all endpoints while maintaining the\r\nhighest possible level of service.\r\n\r\n* Handle best available policies for services and clients\r\n\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -2194,14 +2258,14 @@
     {
       "sha": "03a49c515357c8db2ee8cb2ba0539cf58d7ca5af",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-04-24T20:56:16Z",
       "message": "Rename rosidl_message_bounds_t (#166)\n\n* Rename rosidl_message_bounds_t\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "224d761ecaf7fe4a69a3311d8dce9e8eb599407f",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-04-24T16:49:15Z",
       "message": "Add support for taking a sequence of messages (#148)\n\n* Add support for taking a sequence of messages\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Reorder valid messages to front of sequence\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Initialize taken value\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2516,7 +2580,7 @@
     {
       "sha": "7d4e17224a4b5d87ebf72bfe3241b424381fd3e7",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-02-18T18:19:56Z",
       "message": "Correct std::hash return type sizes (#102)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2656,7 +2720,7 @@
     {
       "sha": "ce3466447209bcfd5a7713d1ac53c6f7bef18bbe",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-20T05:17:41Z",
       "message": "0.4.4\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2670,7 +2734,7 @@
     {
       "sha": "4089feee815a4687b30f757ab1c87bf028804c93",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-13T13:50:14Z",
       "message": "0.4.3\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2733,7 +2797,7 @@
     {
       "sha": "de359efb5f4e13eb738c0a591995edef40bfd139",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-10-24T13:30:46Z",
       "message": "0.4.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },

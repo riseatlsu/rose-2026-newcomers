@@ -1,12 +1,181 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T05:57:09Z",
+    "fetched_at": "2026-05-06T19:04:08Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "pal-robotics",
-    "repo": "omni_base_robot"
+    "repo": "omni_base_robot",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "925c034064c6823cf3d23f959b4b56f2f100d2af",
+      "author": "thomaspeyrucain",
+      "author_login": "thomaspeyrucain",
+      "date": "2026-04-20T15:16:55Z",
+      "message": "2.17.0"
+    },
+    {
+      "sha": "264d5246be2d4998327c09138783a8eabbcc280c",
+      "author": "thomaspeyrucain",
+      "author_login": "thomaspeyrucain",
+      "date": "2026-04-20T15:16:55Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "af485dcc1c3b243b749a1f2d4f3932e7de1770f6",
+      "author": "thomaspeyrucain",
+      "author_login": "thomaspeyrucain",
+      "date": "2026-04-20T15:10:31Z",
+      "message": "Merge branch 'tpe/update_joystick' into 'humble-devel'\n\nSwitch to pal_joy + Update layout\n\nSee merge request robots/omni_base_robot!82"
+    },
+    {
+      "sha": "fe5a555f05cd7df1d350779736327bae0930e211",
+      "author": "thomaspeyrucain",
+      "author_login": "thomaspeyrucain",
+      "date": "2026-03-05T10:22:27Z",
+      "message": "Add pal configuration"
+    },
+    {
+      "sha": "7a09d14994969ea6f222931182d065360ddc7e89",
+      "author": "thomaspeyrucain",
+      "author_login": "thomaspeyrucain",
+      "date": "2026-01-19T14:21:15Z",
+      "message": "Add compatibility for namespace"
+    },
+    {
+      "sha": "4e388e089e3b15512c57e2812d4d32464fbfa7df",
+      "author": "thomaspeyrucain",
+      "author_login": "thomaspeyrucain",
+      "date": "2025-11-10T16:50:31Z",
+      "message": "Switch to pal_joy + Update layout"
+    },
+    {
+      "sha": "67d632c6a8e9d2849ccac174aa8a595e789976f8",
+      "author": "martinaannicelli",
+      "author_login": null,
+      "date": "2026-03-25T10:47:38Z",
+      "message": "2.16.1"
+    },
+    {
+      "sha": "feaed5ba6ab7d3bf4edd4689d42e56de4f566ce4",
+      "author": "martinaannicelli",
+      "author_login": null,
+      "date": "2026-03-25T10:47:37Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "f83486ab61e9e37deac27510b59717d1d3300883",
+      "author": "martinaannicelli",
+      "author_login": null,
+      "date": "2026-03-25T10:30:54Z",
+      "message": "Merge branch 'fix/tun/controller-not-loading' into 'humble-devel'\n\nfix controller not loading on the robot\n\nSee merge request robots/omni_base_robot!89"
+    },
+    {
+      "sha": "5e9dcc0b8b39e8edaf4c22cedc2c7498fbab0b3b",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-03-25T09:47:40Z",
+      "message": "fix controller not loading on the robot"
+    },
+    {
+      "sha": "be43f48bb7ba72a4bd488ffa3f8b1930004a338e",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-20T09:14:22Z",
+      "message": "2.16.0"
+    },
+    {
+      "sha": "68cf58e14507c8c9d13f5d9275b2123a6e702678",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-20T09:14:21Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "f78c27bd67bb45d6589b58cc1ce18827393b61b1",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-20T09:05:57Z",
+      "message": "Merge branch 'feat/tun/gz-migration' into 'humble-devel'\n\nadd gazebo versioning parameters\n\nSee merge request robots/omni_base_robot!87"
+    },
+    {
+      "sha": "ce081ee01234d9592b5e9407686a6afb719c9d32",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-20T08:32:03Z",
+      "message": "Remove unused import UnlessCondition"
+    },
+    {
+      "sha": "c46d90e3820026b6f8b511c624f48fc846ee559e",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-03-18T12:02:19Z",
+      "message": "adjust mu and mu2 parameters"
+    },
+    {
+      "sha": "091da87d86e9450ca67d22f0880c9e1cd3e23461",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-03-18T11:48:09Z",
+      "message": "load controller only for gazebo version in pal environments"
+    },
+    {
+      "sha": "30cee5eb6e07ce43542429e18e834f065d3e4db8",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-03-18T10:42:41Z",
+      "message": "add back the condition to not load gz control for the simulation"
+    },
+    {
+      "sha": "7ec6e5cc8d98ddd352a8382fd9ed6b8192840bbf",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-03-11T15:01:41Z",
+      "message": "use robot control plugin when using the real robot"
+    },
+    {
+      "sha": "35a53ffdc8f6c24515168e937bca10b3c7a8d138",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-03-11T14:54:56Z",
+      "message": "fix linting"
+    },
+    {
+      "sha": "7eadab9dd0fe546a3c90ead80fe286763a5e43ac",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-03-10T14:45:11Z",
+      "message": "add mu values that work"
+    },
+    {
+      "sha": "f2370cf1a302fda14cd6902aec5ec12c5fadf740",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-03-10T14:16:10Z",
+      "message": "just load the ros2 control config file"
+    },
+    {
+      "sha": "de4d76d1255a3bc2a2682297cc1e7303033d55b3",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-03-10T14:15:36Z",
+      "message": "remove condition to not start ros2 control in simulation"
+    },
+    {
+      "sha": "06cc9b36c0876c31d143a74d1e42498be3c887e0",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-03-10T13:12:03Z",
+      "message": "remove mecanum wheel controller"
+    },
+    {
+      "sha": "0756c58a22253bd7ae68b4db61a51556f95befbf",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-02-23T09:26:48Z",
+      "message": "add gazebo versioning parameters"
+    },
     {
       "sha": "1a66854ef525c4bf33cac52b186e23e87b1aae85",
       "author": "Noel Jimenez",

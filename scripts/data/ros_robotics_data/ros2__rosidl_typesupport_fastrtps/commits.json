@@ -1,12 +1,69 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T07:19:29Z",
+    "fetched_at": "2026-05-06T19:07:43Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "rosidl_typesupport_fastrtps"
+    "repo": "rosidl_typesupport_fastrtps",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "1fde1d08f3d108403b3306b1a5772a0f13797143",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-05T17:26:57Z",
+      "message": "3.10.0"
+    },
+    {
+      "sha": "a5bda25bdc3aa91e427a159ff0085fd051845a76",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-05T17:26:49Z",
+      "message": "Changelog.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "fa6cab41fd21f034fc735337b4f3fe9d83829a49",
+      "author": "Scott K Logan",
+      "author_login": "cottsay",
+      "date": "2026-04-16T13:37:43Z",
+      "message": "3.9.5"
+    },
+    {
+      "sha": "5993033bb2c0dcac5086ebf0130f55d51edce9df",
+      "author": "Scott K Logan",
+      "author_login": "cottsay",
+      "date": "2026-04-15T19:31:34Z",
+      "message": "Add missing build dependencies for exported dependencies (#149)\n\nThe call to ament_export_dependencies for this exported build\ndependency requires that the dependency is `find_package`-able during\nthis package's build. We should declare that dependency explicitly.\n\nSigned-off-by: Scott K Logan <logans@cottsay.net>"
+    },
+    {
+      "sha": "1439ec0f08eb445aabd98c3cfc3a25f1ee3c0a5e",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T13:34:14Z",
+      "message": "3.9.4"
+    },
+    {
+      "sha": "0f566567dc4bba96371b97293b7269788da1aaa8",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T13:34:09Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "1a4aa9627d5c0930643ae46bcfa68c99370f2b80",
+      "author": "CY Chen",
+      "author_login": "nvcyc",
+      "date": "2026-04-06T23:01:14Z",
+      "message": "Add support for rosidl::Buffer type serialization (#144)\n\n* Add support for rosidl::Buffer type serialization\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Set owns_rosidl_buffer for deserialized buffer field\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Replace global buffer functionality with buffer context passed by RMW\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Update descriptor ops to use non-owning pointers\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Update from_descriptor_with_endpoint to return type-erased unique_ptr\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Use kMaxBufferDescriptorSize for buffer descriptor allocation size\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Ensure no extra copies for CPU-buffer and C sequence on CPU path\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Clean up buffer serializaion/deserialization code for C path\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Use get_buffer_serialized_size() for buffer size estimation in C path\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Fix lint error in generated code\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Take CPU fallback into account get_buffer_serialized_size\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Use two-word marker check for buffer serialization\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Use unique_ptr for creating new buffers in buffer deserialization\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Take empty array into account when checking 2-word buffer serialization marker\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n---------\n\nSigned-off-by: CY Chen <cyc@nvidia.com>"
+    },
+    {
+      "sha": "82f41be79fd5017f64c54be9cf0ef30fcb76d753",
+      "author": "Jay Sridharan",
+      "author_login": "jay-sridharan",
+      "date": "2026-03-17T09:06:05Z",
+      "message": "use variable to control shared/static build type (#138)\n\nSigned-off-by: Jay Sridharan <jsridharan@relativityspace.com>\nCo-authored-by: Jay Sridharan <jsridharan@relativityspace.com>"
+    },
     {
       "sha": "07c1e0f3c9169c56bd8f9e40f0cd2807453b305d",
       "author": "Anthony Welte",
@@ -108,7 +165,7 @@
     {
       "sha": "32ee5bbf2ee6b3acb89f6220311f0409a4489912",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-03-21T14:34:32Z",
       "message": "Switch to ament_cmake_ros_core package (#127)\n\nSigned-off-by: Scott K Logan <logans@cottsay.net>"
     },
@@ -178,7 +235,7 @@
     {
       "sha": "431d6f934ab25f0f592910697cbd7f1e2617e95c",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2024-04-09T16:04:57Z",
       "message": "Fix how header template works to prevent double-inclusion (#117)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\nSigned-off-by: Alejandro Hernández Cordero <ahcorde@gmail.com>\r\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>"
     },
@@ -927,7 +984,7 @@
     {
       "sha": "150a4a7f17f226fd070b3f3e59348c96ae2f1b61",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-08T23:14:46Z",
       "message": "0.7.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -955,7 +1012,7 @@
     {
       "sha": "a09e9bb50f035532d5eaa3ed5a07e31e9035a9fb",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-03T22:31:59Z",
       "message": "Ensure boolean initialization in FastRTPS (#24)\n\n* handle uninitialized booleans gracefully\r\n\r\nSigned-off-by: Dirk Thomas <dirk-thomas@users.noreply.github.com>\r\n\r\n* Make C implementation similar to the current cpp.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1333,7 +1390,7 @@
     {
       "sha": "a48c21d3f43818bb7a6398bda9c00db79adb757e",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-05-03T14:00:36Z",
       "message": "Fix deserialization segfault in bionic. (#199)\n\n* Fix deserialization segfault in bionic."
     },
@@ -2355,7 +2412,7 @@
     {
       "sha": "6a09beb7c7c419122da135782fd2e89dbaaf3ebb",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-07-06T17:19:59Z",
       "message": "Merge pull request #49 from esteve/avoid-str-copy-universal-reference\n\nUse a universal reference to avoid extra std::string copies"
     },
@@ -2425,14 +2482,14 @@
     {
       "sha": "880476e40195c3c370d6183df79ea5c9dd50d4ab",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-22T01:02:20Z",
       "message": "Merge pull request #27 from eProsima/typesupport_c\n\nAdded support for type support in C"
     },
     {
       "sha": "a779ca2d9052a1585920a817773cb76123728212",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-16T21:50:36Z",
       "message": "Use condition variable predicate"
     },
@@ -2523,7 +2580,7 @@
     {
       "sha": "d59e5cf5c069240bd0b8c3635c63a60b085380a5",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-29T22:33:37Z",
       "message": "Register language of typesupport packages (#25)\n\n* Register language of typesupport packages"
     },
@@ -2558,7 +2615,7 @@
     {
       "sha": "97c7a6be8d03f6a8519deff3a1854cbd6ff11ae6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-15T18:30:58Z",
       "message": "Make identifier consistent (#26)"
     },
@@ -2579,7 +2636,7 @@
     {
       "sha": "8e4586f68a1b983e8022bbeb8313d934fb830155",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-01T21:08:37Z",
       "message": "Remove fixed guard conditions\n\n* remove fixed guard conditions"
     },
@@ -2600,7 +2657,7 @@
     {
       "sha": "1cfbe2e9cf626d6f6f5def103fece97d195814f6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-25T22:46:40Z",
       "message": "Merge pull request #21 from codebot/patch-1\n\nExplicit downcast of type size"
     },
@@ -2614,7 +2671,7 @@
     {
       "sha": "b19a0b470f916bb88ea511df1b6a294686aa1dfa",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-01T00:58:32Z",
       "message": "Merge pull request #17 from eProsima/request_header\n\nDon't type-erase request header"
     },
@@ -2677,14 +2734,14 @@
     {
       "sha": "7631ef13594cdd7badd40d3d5c4d5d478ec9bd48",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-01-13T01:48:12Z",
       "message": "Merge pull request #9 from eProsima/waitset_handle\n\nRefactor for rmw_wait/rmw_waitset changes"
     },
     {
       "sha": "c4ec13ae6debde157a9d6e7dd786b30ae7791739",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-18T22:16:40Z",
       "message": "Refactor for rmw_wait/rmw_waitset changes"
     },

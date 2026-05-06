@@ -1,12 +1,293 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T12:35:00Z",
+    "fetched_at": "2026-05-06T19:21:30Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "tier4",
-    "repo": "callback_isolated_executor"
+    "repo": "callback_isolated_executor",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "93a054d7e90db536ad1d1bafdb91f32e95625aa7",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-22T21:41:55Z",
+      "message": "Merge pull request #52 from autowarefoundation/fix/ci-and-cancel-executor-race\n\nfix(cie): update checkout action and fix cancel_executor race"
+    },
+    {
+      "sha": "9271f2c730f8c8462f18d0296df233cfeccc8d7f",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-22T21:29:55Z",
+      "message": "fix(cie): address review findings\n\n- Add comment explaining why cancel_executor must always wait for\n  is_spinning() to prevent re-introduction of the race condition.\n- Add joinable() guard to avoid undefined behavior when the thread\n  was never started.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "38fb2cf42c88dd355bd8f3d1ef19d79b8a872279",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-22T21:25:39Z",
+      "message": "fix(cie): update checkout action and fix cancel_executor race\n\n- Update actions/checkout from v2 to v4 in run-pre-commit workflow\n  for consistency with build-and-test workflow and security.\n- Fix race condition in cancel_executor where thread_initialized could\n  be true before spin() sets spinning=true, causing cancel() to have\n  no effect. Always wait for is_spinning() before cancelling.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "bbe470f11a83623ff61618803098e18fdf58487a",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-22T21:12:40Z",
+      "message": "Merge pull request #51 from autowarefoundation/fix/misc-code-quality-issues\n\nfix(cie): address misc code quality issues"
+    },
+    {
+      "sha": "2fc0e5bebdc28cbd6773c2d6c6fda63ddc96f025",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-22T20:56:27Z",
+      "message": "fix(cie): address review findings\n\n- Add thread_id to unknown-policy error message for consistency\n- Validate policy string at YAML load time and fail fast on typos\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "b3708e5f40ed217d5c6a09e03ef67992403509c8",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-22T20:48:11Z",
+      "message": "fix(cie): address misc code quality issues\n\n- Reject unknown scheduling policies in issue_syscalls() instead of\n  silently succeeding\n- Remove trailing comma when writing cpuset.cpus\n- Add inline to sched_setattr() in header to prevent ODR violation\n- Remove stale CARGO_TERM_COLOR env var from CI workflow\n- Zero-initialize ThreadConfig members (priority, runtime, period,\n  deadline)\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "fbca058be8edb2d16f00a6a9f0d49b219a490d86",
+      "author": "Takahiro Ishikawa-Aso",
+      "author_login": "sykwer",
+      "date": "2026-04-22T10:26:05Z",
+      "message": "Merge pull request #49 from autowarefoundation/fix/always-reapply-thread-config\n\nfix(cie): always re-apply thread configuration and keep running"
+    },
+    {
+      "sha": "ff528282a120174f99fb03b08528a17176f661bc",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-18T09:20:41Z",
+      "message": "fix(cie): remove has_configured_once and guard print_all_unapplied\n\nMove the unapplied check into print_all_unapplied() itself so main\nalways calls it unconditionally, and remove the now-unused\nhas_configured_once() method.\n\nUpstream: https://github.com/autowarefoundation/agnocast/pull/1262\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "72115d95e297579b90c59136947d02b6eaa5eff4",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-18T05:35:07Z",
+      "message": "fix(cie): handle empty config case in constructor\n\nWhen the YAML contains zero configured threads, call on_all_configured()\nduring construction so has_configured_once() returns true and the\nshutdown path does not misleadingly warn about unapplied configs.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "eb6fb642a9666a28ce9286dfecd07e9c1af6eea7",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-18T04:42:40Z",
+      "message": "fix: prevent on_all_configured from firing on every re-apply message\n\nAfter the first full configuration cycle, unapplied_num_ stays at 0\nand all configs have applied=true. When a target app restarts and\nre-sends callback info, on_all_configured() was called for every\nsingle re-apply message because unapplied_num_==0 was always true.\nGuard the call with !configured_at_least_once_ so the \"all configured\"\nlog fires only once during the initial configuration round.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "1af4012aa917938782e6da60e1b0018d3ab4727b",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-18T04:18:54Z",
+      "message": "fix(cie): always re-apply thread configuration and keep running\n\nPort the \"always re-apply\" behavior from agnocast's\nfix/thread-configurator-always-reapply branch. The configurator now:\n\n- Always re-applies scheduling configuration when a CallbackGroupInfo\n  or NonRosThreadInfo message is received, even if the callback group\n  was already configured. This handles the case where the OS reuses\n  thread IDs after an application restarts.\n- Keeps running via executor->spin() instead of exiting after all\n  configurations are applied, enabling automatic re-configuration\n  when target applications restart.\n- Tracks configured_at_least_once_ to report unapplied threads only\n  when the configurator is terminated before any complete round.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "0d942a65a145f26c1c9871aac2fe00436b6001e4",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-17T23:31:33Z",
+      "message": "Merge pull request #48 from autowarefoundation/fix/apply-deadline-immediately\n\nfix(cie): apply SCHED_DEADLINE immediately using SCHED_FLAG_RESET_ON_FORK"
+    },
+    {
+      "sha": "e1a02117cd80daa99bb7f98bbb1ec62ea990a7f7",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-17T23:24:20Z",
+      "message": "Revert \"fix(cie): remove early return on syscall failure\"\n\nRestore the early return in callback_group_callback and\nnon_ros_thread_callback when issue_syscalls fails.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "3ea597b423d16ff92b552bcc18c8decf46505f31",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-17T23:20:55Z",
+      "message": "fix(cie): address PR review comments\n\n- Mark config as applied even on syscall failure so the node can\n  terminate instead of spinning indefinitely.\n- Fix misleading cgroup cleanup prompt wording to match the actual\n  has_cgroup() condition.\n- Update README to accurately describe the configurator's exit behavior\n  (exits after all configs applied, not after target app finishes).\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "86309c38b1ef96ccb12fce7a8c86c88a55b1de9c",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-17T23:12:31Z",
+      "message": "fix(docs): clarify that cgroup cleanup prompt is conditional\n\nUpdate README to explain that the \"Press enter to exit and remove\ncgroups...\" prompt only appears when SCHED_DEADLINE threads with\nCPU affinity (cgroup-based) are configured.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "9220026cfdc9f8378ef36c0dd56c6ddf8a8985d4",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-17T23:04:31Z",
+      "message": "fix(cie): apply SCHED_DEADLINE immediately using SCHED_FLAG_RESET_ON_FORK\n\nPreviously, SCHED_DEADLINE configurations were delayed because threads\nwith this policy could not call fork(2)/clone(2), causing EAGAIN errors\nin nodes that spawn child threads at startup (e.g., EKF Localizer).\n\nThis commit sets SCHED_FLAG_RESET_ON_FORK in sched_attr.sched_flags,\nwhich allows SCHED_DEADLINE threads to call fork/clone (children reset\nto SCHED_OTHER). This eliminates the need for the interactive\n\"Apply sched deadline?\" prompt and delayed application logic.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "69cee4ec18c138d9ffb07333ce00fda25f274409",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-14T07:58:49Z",
+      "message": "Merge pull request #47 from autowarefoundation/fix/add-missing-export-dependencies\n\nfix(cie): add missing export dependencies in cie_thread_configurator"
+    },
+    {
+      "sha": "fc539c303870304fb12f9d93830c3213602df2d1",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-14T07:55:58Z",
+      "message": "fix(cie): add missing export dependencies in cie_thread_configurator\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "e80f7b9ee5493d7f73c863d4a2df7aa3e7b449ea",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-13T06:07:58Z",
+      "message": "Merge pull request #46 from autowarefoundation/refactor/cie-thread-configurator-ros-params\n\nrefactor(cie): restructure thread_configurator into ROS-param-based nodes"
+    },
+    {
+      "sha": "cdebca3272965a95d98b08e339be8d457011c836",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-10T23:04:35Z",
+      "message": "Update cie_thread_configurator/include/cie_thread_configurator/thread_configurator_node.hpp\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "bbbe1ec79ca3730bbaf119e8fed341be1c366cd1",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-10T23:04:28Z",
+      "message": "Update cie_thread_configurator/src/thread_configurator_node.cpp\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "eb7fbf4e975bb3e14a6c588b4371055d2ac5bbe0",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-10T22:55:09Z",
+      "message": "fix(cie): address PR #46 review findings\n\n- Move \"Loaded config from\" log before hardware validation so the\n  YAML path is still reported when validation fails.\n- Remove duplicate \"Success: All of the configurations are applied.\"\n  log that was printed twice when SCHED_DEADLINE configs existed.\n- Add explicit <stdexcept> / <vector> includes in thread_configurator_node.cpp.\n- Clarify launch-file description for the 'config_file' arg (required\n  when prerun is false).\n- Document that ThreadConfiguratorNode's constructor may throw\n  std::runtime_error in three distinct cases.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "c96db44c4540b97ece31c3680608c05333abc0f9",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-10T22:39:36Z",
+      "message": "refactor(cie): restructure thread_configurator into ROS-param-based nodes\n\nPort the structural changes from autowarefoundation/agnocast#1234:\n\n- Split prerun out into its own executable (prerun_node) with a\n  dedicated main (prerun_node_main.cpp). ThreadConfiguratorNode and\n  PrerunNode now both accept rclcpp::NodeOptions, making them usable as\n  components.\n- Drop the bespoke --prerun / --config-file CLI. thread_configurator_node\n  now reads the YAML path from the ROS parameter \"config_file\" and\n  performs hardware validation / YAML load in its constructor, throwing\n  std::runtime_error on failure. Rename the old src/main.cpp to\n  src/thread_configurator_node_main.cpp for naming symmetry with\n  prerun_node_main.cpp, and wrap its executor loop in try/catch so\n  startup failures exit cleanly with code 1.\n- Add launch/thread_configurator.launch.xml with prerun (bool, default\n  false) and config_file (string, default \"\") args, switching between\n  prerun_node and thread_configurator_node via if/unless.\n- Install the launch directory under share/ and update the README with\n  the new CLI and launch examples.\n\nDeadline-specific behavior (apply_deadline_configs / exist_deadline_config\n/ std::cin.get) and the spin_once()+all_applied() loop are preserved.\nNo backward compatibility is provided for the removed CLI flags.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "4ae45cf156f23abad307dd33e765f290d90bd48a",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-03T18:31:58Z",
+      "message": "Merge pull request #44 from autowarefoundation/change_to_transient_local\n\nfeat(cie): align QoS settings with agnocast cie_thread_configurator"
+    },
+    {
+      "sha": "32d8eafdc1d50997329ac3b918d62041f0a9f103",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-03T18:26:21Z",
+      "message": "Merge branch 'main' into change_to_transient_local"
+    },
+    {
+      "sha": "5c2e2a044cfe7695ba29b96f7742a7b2ae9776cf",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-03T18:25:52Z",
+      "message": "fix(cie): use KeepAll for publisher QoS in create_client_publisher\n\nAlign publisher QoS with subscriber by using rclcpp::KeepAll() directly\ninstead of rclcpp::QoS(5000).keep_all().\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "ed07729dc0b0491bf4a117a203b230f7962f7ca0",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-03T06:43:03Z",
+      "message": "Merge pull request #43 from autowarefoundation/fix/guard-sched-attr-redefinition\n\nfix: guard sched_attr definition to prevent redefinition with glibc 2.42"
+    },
+    {
+      "sha": "f3fe2de56c425bb4838791e42dbc531e80239d92",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-03T06:42:44Z",
+      "message": "Merge pull request #40 from autowarefoundation/fix/cie-client-node-duplicate-name\n\nfix(cie): prevent duplicate node name by setting use_global_arguments(false)"
+    },
+    {
+      "sha": "3a67ee17945294b01031ef54a1c3b2d79073b29c",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-03T03:25:30Z",
+      "message": "refactor(cie): use create_client_publisher in component_container_single\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "90b6532889e0437c05587ab38c2b28705f2dacec",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-03T03:08:59Z",
+      "message": "Merge pull request #45 from autowarefoundation/docs/component-container-single-comment\n\ndocs(cie): add doc comment explaining purpose of component_container_single"
+    },
+    {
+      "sha": "e818cde3d866912620b18155538c8e5931a938d5",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-03T03:00:09Z",
+      "message": "docs(cie): add doc comment explaining purpose of component_container_single\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "231f2936a9b242b6d0dc0186cd3ac677c8087aca",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-03T02:40:41Z",
+      "message": "fix(cie): use KeepAll for subscriber QoS to match agnocast PR #1218\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "2c7f10faca77953e955104382a422a6c923b2173",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-03T01:58:21Z",
+      "message": "fix(cie): align QoS settings with agnocast cie_thread_configurator\n\nAlign QoS depth and settings to match agnocast's\nfix/cie-thread-configurator-qos-alignment branch:\n- Increase QoS depth from 1000/100 to 5000 across all pub/sub\n- Add explicit .reliable() to CallbackGroupInfo publishers\n- Use named QoS variables (cbg_qos, non_ros_thread_qos) in PrerunNode\n- Add .reliable().transient_local() to component_container_single publisher\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "fb515734abf2fa18c620e0bbffc9e1c0fe5e16d3",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-02T10:42:08Z",
+      "message": "feat(cie): use transient local QoS for CallbackGroupInfo topic\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "5eaa59ec30313e446449cb9303e683531da9f20c",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-02T09:32:47Z",
+      "message": "fix: guard sched_attr definition to prevent redefinition with glibc 2.42\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "97ec0b9481b76a1d6fe1d007efc22415e2b9d27d",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-04-02T07:54:40Z",
+      "message": "fix(cie): prevent duplicate node name by setting use_global_arguments(false)\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "1ea2a77d24968299aff94b77cf51e918a6f02df0",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-04-02T06:24:03Z",
+      "message": "Merge pull request #30 from autowarefoundation/feat/parameterize-multi-threaded-executor-internal\n\nfeat: parameterize MultiThreadedExecutorInternal configuration"
+    },
+    {
+      "sha": "b16df10b3d127c6ef21b6ba3f35925e21e7fd267",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-03-03T02:28:05Z",
+      "message": "Merge pull request #36 from autowarefoundation/docs/clarify-mainline-criterion\n\ndocs: clarify ROS 2 mainline criterion description"
+    },
+    {
+      "sha": "5c28e416c9914b66f59877c830ff950ade9df7f1",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-03-03T02:16:23Z",
+      "message": "docs: clarify ROS 2 mainline criterion description\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "9fe5e08e613efd5d8d4f7aedf30aefd793252c6a",
+      "author": "Takahiro Ishikawa-Aso",
+      "author_login": "sykwer",
+      "date": "2026-02-26T12:29:50Z",
+      "message": "Merge branch 'main' into feat/parameterize-multi-threaded-executor-internal"
+    },
     {
       "sha": "5cf19e5ecbbdae4f2348f6325a30fb6b57c119cf",
       "author": "atsushi yano",
@@ -111,6 +392,20 @@
       "author_login": "atsushi421",
       "date": "2026-01-28T02:26:15Z",
       "message": "fix(cie_thread_configurator): wait for subscriber before publishing thread info\n\n- Add subscriber discovery wait loop in spawn_non_ros2_thread with 1 second\n  timeout to prevent message loss when publishing NonRosThreadInfo\n- Add warning when no subscriber is connected for CallbackGroupInfo to guide\n  users to start thread_configurator_node\n- Backport from tier4/agnocast#967"
+    },
+    {
+      "sha": "9f43b2248688a29c3204fd1ebe151fdc6b1956a0",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-01-27T22:56:35Z",
+      "message": "fix: address review comments\n\n- Add default member initializers to CallbackIsolatedExecutor\n- Validate reentrant_parallelism parameter is non-negative before casting"
+    },
+    {
+      "sha": "f1ddc47414f613ea0ff00569ce305c29e56e19ff",
+      "author": "atsushi421",
+      "author_login": "atsushi421",
+      "date": "2026-01-27T22:52:58Z",
+      "message": "feat: parameterize MultiThreadedExecutorInternal configuration\n\nAllow users to configure reentrant_parallelism, yield_before_execute,\nand next_exec_timeout parameters when using MultiThreadedExecutorInternal\nfor reentrant callback groups.\n\n- CallbackIsolatedExecutor: accept parameters via constructor arguments\n- ComponentManagerCallbackIsolated: accept parameters via ROS parameters\n  (reentrant_parallelism, yield_before_execute, next_exec_timeout_ns)\n- Update sample application to demonstrate parameter usage"
     },
     {
       "sha": "cbce5f31601e12fe0801003b7496587dff8a360c",

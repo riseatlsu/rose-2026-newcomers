@@ -1,12 +1,76 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T10:41:58Z",
+    "fetched_at": "2026-05-06T19:18:08Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "realtime_support"
+    "repo": "realtime_support",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "a404dcc8839201d48651f2a9d065bad9d4a7178c",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-05-06T14:45:11Z",
+      "message": "cleanups and removed dead code (#141)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "d30eef4c0a40120eb71da8013d6b5bb9604b906b",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-05-04T14:11:22Z",
+      "message": "fix: remove newly added overloads of AllocatorMemoryStrategy (#143)\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\nCo-authored-by: Janosch Machowinski <J.Machowinski@cellumation.com>"
+    },
+    {
+      "sha": "c00b942cd984db1cfc29d7c6ce370f56e3c5be56",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-05-04T09:35:56Z",
+      "message": "fix: Removed AllocatorMemoryStrategy (#140)\n\nThis did nothing since the jazzy release.\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\nCo-authored-by: Janosch Machowinski <j.machowinski@cellumation.com>"
+    },
+    {
+      "sha": "3b5b290eb25b75d6ab4a5c120a3e6dc0f03d4ab9",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-20T22:59:40Z",
+      "message": "0.20.0"
+    },
+    {
+      "sha": "02b2a43bfa81e6628963bdb5d39c3c4b3f8d7cde",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-20T22:59:03Z",
+      "message": "changelogs\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "d7f9bb8d9e31775faff625518ba9e5226da1185b",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-20T13:55:23Z",
+      "message": "Removed deprecation warnings (#139)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "f0f1ee3344d8ef273c93c8b741fcb376d4576902",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-24T16:10:15Z",
+      "message": "0.19.2"
+    },
+    {
+      "sha": "92b26140e4c46f0648691ef8af05cbf6c117a18d",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-24T16:10:08Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "4b738361526e3dd7e5355ecfd896a3a903225bf3",
+      "author": "Emerson Knapp",
+      "author_login": "emersonknapp",
+      "date": "2026-03-24T08:59:20Z",
+      "message": "Use new ROSIDL aggregate CMake target (#137)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>"
+    },
     {
       "sha": "ec0c8dc05d56a5fcfc92f3ea76169d4433fc94f0",
       "author": "Julien Enoch",
@@ -213,7 +277,7 @@
     {
       "sha": "ba01b23b1db4c6928ec24e1b0fb63337c16b16ec",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-05-27T15:32:44Z",
       "message": "Addressing issues found in Humble testing (#116)\n\n* Update example to use modern CMake target\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -458,7 +522,7 @@
     {
       "sha": "a9534f8638d58d38c57a26fa9a97642e642d3662",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-13T13:47:35Z",
       "message": "0.8.2\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -591,7 +655,7 @@
     {
       "sha": "cd3a2d801909523996b3a236f800d9e94df5d5fb",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-02-06T07:10:57Z",
       "message": "Update for parameter idiom. (#70)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -892,7 +956,7 @@
     {
       "sha": "388c205c3ceaa3d21837cdb58e0924fb47b54525",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-07T16:23:44Z",
       "message": "Merge pull request #41 from esteve/android\n\nDisable on Android"
     },
@@ -906,14 +970,14 @@
     {
       "sha": "e700f1d82721aafee03a6711cf21b314ca599499",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-07T01:31:13Z",
       "message": "Clean up workaround for old gcc compiler"
     },
     {
       "sha": "57de61cae248ba3b58a52ed2ec0291eb85af4406",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-07T01:08:36Z",
       "message": "Remove warnings on g++5.3"
     },
@@ -934,7 +998,7 @@
     {
       "sha": "32a06da8a28aba73d95f9570fdf02c76d7041f90",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-05-03T20:39:50Z",
       "message": "remove unneeded get_rmw_typesupport call (#35)"
     },
@@ -976,7 +1040,7 @@
     {
       "sha": "dc1a3073a6cf90814f057735ce51943661779d6c",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-30T05:07:58Z",
       "message": "Merge pull request #34 from ros2/cleanup\n\nRemove extraneous argument in test"
     },
@@ -990,7 +1054,7 @@
     {
       "sha": "bb38aaf3983417f1c8d5fb855cf44ee478c1d31e",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-01T23:49:32Z",
       "message": "Merge pull request #33 from ros2/long_times\n\nuint32 -> long in a few places for time calculation"
     },
@@ -1018,7 +1082,7 @@
     {
       "sha": "6edf812a76d81c6db07a58c39451ea2744a6d995",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-18T00:14:50Z",
       "message": "Merge pull request #31 from ros2/export_headers\n\nexport headers"
     },
@@ -1032,7 +1096,7 @@
     {
       "sha": "47ecaa2bb20cca88146f1e98e4095423b1f22f09",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-17T23:24:23Z",
       "message": "Merge pull request #30 from ros2/export_tlsf\n\nExport tlsf package"
     },
@@ -1060,7 +1124,7 @@
     {
       "sha": "fa2fe42a6beee6016ab8b9a8377f72a6633db699",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-03T17:36:22Z",
       "message": "Merge pull request #29 from ros2/memory_issues\n\nStore filename string on the heap"
     },
@@ -1074,7 +1138,7 @@
     {
       "sha": "31a51b2d4d590319bfed0182052cf65ce6d7e941",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-01-13T01:48:22Z",
       "message": "Merge pull request #18 from ros2/waitset_handle\n\nRefactor for executor arguments change"
     },
@@ -1102,7 +1166,7 @@
     {
       "sha": "96071e8a65b7dfcc71fda851fba5fd0ccb2cb99e",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-22T01:10:56Z",
       "message": "Merge pull request #24 from ros2/style-fix\n\nFix whitespace"
     },
@@ -1186,7 +1250,7 @@
     {
       "sha": "e5129aa5cca52e7b59321afe4f67bf1a4862b4de",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-18T00:14:09Z",
       "message": "Merge pull request #16 from ros2/reorganize\n\nReorganize realtime_support repository"
     },
@@ -1221,7 +1285,7 @@
     {
       "sha": "cb445293d731dc16d1625293c57c817e6743c424",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-02T21:53:14Z",
       "message": "Merge pull request #12 from ros2/cpplint\n\nCorrect style to comply with cpplint"
     },
@@ -1277,7 +1341,7 @@
     {
       "sha": "c7bc444f24afd48fce5273b25c364854e5aa2ab2",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-26T18:34:18Z",
       "message": "Merge pull request #8 from ros2/improve_data_collection\n\nAllow test to run indefinitely, add histogram plotting"
     },
@@ -1298,7 +1362,7 @@
     {
       "sha": "a854cc1e472490d2a0bd5d7081ee1d2c90478b9e",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-09-29T16:22:02Z",
       "message": "add analyze script"
     },
@@ -1340,7 +1404,7 @@
     {
       "sha": "c5845b59e2a676648f4248b908a08227fbf70391",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-08-27T22:19:40Z",
       "message": "Merge pull request #6 from ros2/fix_build\n\nFix mismatched alloc/dealloc"
     },
@@ -1354,7 +1418,7 @@
     {
       "sha": "922152b3914780bd47931d4a7b57e526aca4a0f5",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-08-26T16:13:09Z",
       "message": "Merge pull request #5 from ros2/catch_memory_exception\n\nRecover more gracefully from memory errors"
     },
@@ -1382,7 +1446,7 @@
     {
       "sha": "364ad178b68628fa9fca7d161bb0b1cebbba6c19",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-08-22T00:41:26Z",
       "message": "Merge pull request #3 from ros2/correct_cmake\n\nMove ament_lint_auto before ament_package"
     },
@@ -1403,7 +1467,7 @@
     {
       "sha": "0bd9d0016d293efbcac704c15ff514daec54d0d8",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-08-21T17:30:32Z",
       "message": "Merge pull request #2 from ros2/rttest_tests\n\nAdd gtests, comply to uncrustify, don't build on Windows"
     },
@@ -1494,14 +1558,14 @@
     {
       "sha": "795eaa18f2f8b283e41f261482426c2c9c62f2dd",
       "author": "Jackie",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-07-09T19:01:18Z",
       "message": "Fix plotting"
     },
     {
       "sha": "41b94883b5fbcc61a02724a7734d63ce2f2bd915",
       "author": "Jackie",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-07-09T16:54:16Z",
       "message": "remove redundant output"
     },
@@ -1543,7 +1607,7 @@
     {
       "sha": "099db4552f3ec02f67426f5d97efc0cb44a084d8",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-07-02T20:04:06Z",
       "message": "Fix stddev calculation"
     },
@@ -1578,56 +1642,56 @@
     {
       "sha": "5e3a564eeb3e809d4872c941513329793ad5079a",
       "author": "Jackie",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-06-30T01:19:21Z",
       "message": "update readme"
     },
     {
       "sha": "6b520177bec9696c95ab43fba99de0c269ef19b0",
       "author": "Jackie",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-06-29T22:53:26Z",
       "message": "remove console output from example"
     },
     {
       "sha": "4eaa75e9600960fcbeb50aff227bfc4cf29c489a",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-06-30T01:20:03Z",
       "message": "Fixed cmake"
     },
     {
       "sha": "68575c1fb8f700c86d0231f2ec0c1648475692d2",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-06-29T21:56:45Z",
       "message": "Finished plot script"
     },
     {
       "sha": "fa7d9b46a5ebbb9534ef46bf840f6484819a6d47",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-06-29T21:35:15Z",
       "message": "Finished command line arguments"
     },
     {
       "sha": "b228c7ee89cc3a494ded6468b30af68aa96cf09f",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-06-29T20:19:47Z",
       "message": "Fix file writing"
     },
     {
       "sha": "6eb5db2b6c2ca902f70ec6381f675baae51f04bb",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-06-29T16:47:56Z",
       "message": "Implemented arg parsing"
     },
     {
       "sha": "f2a083bf24c7ecb848c9ef45026a7bfa2b423e6a",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-06-29T01:32:26Z",
       "message": "Implemented file writing"
     },

@@ -1,12 +1,90 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T12:36:52Z",
+    "fetched_at": "2026-05-06T19:21:34Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "christianrauch",
-    "repo": "camera_ros"
+    "repo": "camera_ros",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "03c9e034f785c47cbb4a0d15fea305b7970c9a2e",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-04-12T09:48:30Z",
+      "message": "Merge pull request #167 from christianrauch/metadata\n\npublish device and frame metadata"
+    },
+    {
+      "sha": "a74e88a3e98ac3ac6a9e88f1fe9523d413662214",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-04-12T09:40:30Z",
+      "message": "sort metadata list"
+    },
+    {
+      "sha": "59467bbeeca7b7541858efbc181f7c8f832bd5fb",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2025-12-07T00:05:46Z",
+      "message": "publish metadata via diagnostics"
+    },
+    {
+      "sha": "7c87e8215787fa0e0b619f473b90eca7bfa8ed7a",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2025-12-06T23:40:06Z",
+      "message": "prepare message header before request check"
+    },
+    {
+      "sha": "121c98a7fef9ea745ad000ff28bf48da6dee994a",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-03-03T21:18:43Z",
+      "message": "Merge pull request #164 from christianrauch/fix_request_queue\n\nextend error checking"
+    },
+    {
+      "sha": "46f85674f86adfd922d039f55a0e8492a4c5eb05",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-03-02T23:20:40Z",
+      "message": "error checking on deconstruction"
+    },
+    {
+      "sha": "45c9d7884e14fef03ca46d5a8379f0d1a1b6ffc1",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-03-02T23:12:53Z",
+      "message": "check for errors starting the camera manager"
+    },
+    {
+      "sha": "e8307e1701827d858c3166c4b2ca24493f3b1700",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-03-02T23:01:06Z",
+      "message": "check for allocation errors"
+    },
+    {
+      "sha": "b94594a6fa0c6b28e2f966bb6cb7f89c9d0e2062",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-03-02T22:43:40Z",
+      "message": "do not access request after is has been queued"
+    },
+    {
+      "sha": "8b20d7c8248444bdb117ac9d91d562f024b7483c",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-02-28T16:21:24Z",
+      "message": "Merge pull request #163 from christianrauch/fix_exposure_time_restore\n\ndo not restore \"ExposureTime\" if it has been set already"
+    },
+    {
+      "sha": "a7dc497cb164e3e8b08595ec4728037e9c930702",
+      "author": "Christian Rauch",
+      "author_login": "christianrauch",
+      "date": "2026-02-28T15:45:47Z",
+      "message": "do not restore \"ExposureTime\" if it has been set already"
+    },
     {
       "sha": "d267b0295d3e7d49d1b884b187a395cf655f2fad",
       "author": "Christian Rauch",

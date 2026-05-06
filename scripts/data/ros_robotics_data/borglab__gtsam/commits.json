@@ -1,12 +1,2491 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T20:07:12Z",
+    "fetched_at": "2026-05-06T19:30:11Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "borglab",
-    "repo": "gtsam"
+    "repo": "gtsam",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "21d9ae11b9549e9d11de3ab82d1ad6eeacf10446",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-05-06T05:37:23Z",
+      "message": "Merge pull request #2518 from borglab/doc/images\n\nImages from ChatGpt"
+    },
+    {
+      "sha": "c260abcd64f19724d94b41f9cc7b90054223835d",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-05-06T05:35:16Z",
+      "message": "Rename [skip ci]"
+    },
+    {
+      "sha": "cee2113169205b6f2ee7f8bb36a92c11ee39a8a8",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-05-06T05:28:51Z",
+      "message": "Images from ChatGpt"
+    },
+    {
+      "sha": "625dc72ec3ec7da4934ba12ce198c2e11e6faf88",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-05-05T23:51:17Z",
+      "message": "Merge pull request #2515 from ChiyunNoh/fix/legged-fixed-lag-bias-init\n\nnavigation: honor configured IMU bias in LeggedFixedLagSmoother"
+    },
+    {
+      "sha": "4150d0021dcb40e86ac69dfe6c74e9f3e21f6833",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-05-05T21:08:45Z",
+      "message": "Merge pull request #2514 from utiasASRL/ct-gp-pr/wnoa-factor-graph\n\nContinuous Time GP Factor Graph"
+    },
+    {
+      "sha": "6a043e4e8022f09235f2ccc4bbabb51cdcf4ffb6",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-05-04T19:17:36Z",
+      "message": "Hash lookups using `at` rather than `operator[]`"
+    },
+    {
+      "sha": "7d9c40fc27a852cfbcfe6ce73a12ac5cd4931b11",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-05-03T23:36:43Z",
+      "message": "Apply fix for Cayley map issue"
+    },
+    {
+      "sha": "9b45274606bfa85afbd0a3d77b67b3fc72572362",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-05-03T23:03:17Z",
+      "message": "condolodate loops in factor graph constructor"
+    },
+    {
+      "sha": "3971447c167cbc5ccf5f0981cf82aed5a3b8ff69",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-05-03T22:37:00Z",
+      "message": "Move functions related to factor graphs into WnoaFactorGraph header"
+    },
+    {
+      "sha": "f4847e54930f41d358d9e5e01461bb02300d64a3",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-05-03T21:57:52Z",
+      "message": "Apply copilot review suggestions."
+    },
+    {
+      "sha": "6067b8419738d380fce8a0e4b5b2ec85af709e68",
+      "author": "ChiyunNoh",
+      "author_login": "ChiyunNoh",
+      "date": "2026-05-03T06:47:43Z",
+      "message": "navigation: honor configured IMU bias in LeggedFixedLagSmoother\n\nUse params.imuBias for PIM construction/reset and initialize biasEstimate_ from params.imuBias to keep fixed_lag_single_bias behavior consistent with configured startup bias."
+    },
+    {
+      "sha": "1b29f72ebe46f11159801607a6333a2e0fc4b01f",
+      "author": "Connor Holmes",
+      "author_login": "holmesco",
+      "date": "2026-05-02T20:59:37Z",
+      "message": "Merge pull request #32 from borglab/codex/wnoa-eval-cache-polymorphic-optimizers\n\nRefactor Wnoa cache and optimizer polymorphism"
+    },
+    {
+      "sha": "a0bdff5bc506f551a668b6f6aec30ead59bc121a",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-05-02T20:07:57Z",
+      "message": "Simplify optimizer graph polymorphism"
+    },
+    {
+      "sha": "b024caa0b104d9b6b1f357acc1778b529a702c6e",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-05-02T19:36:48Z",
+      "message": "Refactor Wnoa graph cache and optimizer polymorphism"
+    },
+    {
+      "sha": "e0b21bd54f0a3ebac12d605019833c3577b31b22",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-05-01T21:18:03Z",
+      "message": "Merge pull request #2502 from inuex35/dd-rtk-factor\n\nfeat: double difference factor for rtk gnss"
+    },
+    {
+      "sha": "b5246f881e5ea23d7c0cb38ef7de673683a582da",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-05-01T20:41:30Z",
+      "message": "Replace Q_psd with q_psd_diag"
+    },
+    {
+      "sha": "0f57119fcd6440b9c98e658c5f8202998ef12482",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-05-01T20:27:01Z",
+      "message": "Fixed interpolateFactorGraph function so that it can also return WNOAFactorGraphs"
+    },
+    {
+      "sha": "b83f57562f0b33ead2d246fb76c89bb0390d7656",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-05-01T20:00:36Z",
+      "message": "Use up-to-date variables in WNOAFactorGraph"
+    },
+    {
+      "sha": "e5ca68fa16a624de97883d21007fa80e48d64541",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-05-01T17:38:56Z",
+      "message": "Change file references to camel case WNOA acronym. Adjust formatting for Google Clang format"
+    },
+    {
+      "sha": "e42cf88ede521419d23393335c1e6d3faf77616d",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-05-01T17:26:31Z",
+      "message": "Add WNOA factor graph files and unit test."
+    },
+    {
+      "sha": "685d7b717469ff901d36d531c626693bec599a31",
+      "author": "Claude",
+      "author_login": "claude",
+      "date": "2026-04-28T15:13:16Z",
+      "message": "Factor shared DD geometry and lever-arm logic into gnss helpers\n\nAddress PR review feedback that the DD pseudorange/carrier-phase\nfactors and the *Arm variants are nearly copy-paste of each other.\nExtract the shared work into two helpers in `gtsam/navigation/GnssCommon`:\n\n- `gnss::DoubleDifferenceData` owns the four (rover/base x ref/target)\n  observations, satellite ECEF positions at rover and base time, and\n  the base station ECEF position.  Provides `observed()` and\n  `model(rcv, H)` which computes the DD geometric range with Sagnac\n  correction and its 1x3 Jacobian.  Used by\n  DoubleDifferencePseudorangeFactor[Arm] and\n  DoubleDifferenceCarrierPhaseFactor[Arm] -- the carrier-phase factor\n  just adds the `+ lam * (ambRef - ambTarget)` term and its scalar\n  Jacobians.\n\n- `gnss::LeverArm` owns `bL` + optional `ecef_T_nav`.  Provides\n  `antennaPosition(pose, &frame)` which composes the (optional)\n  ecef_T_nav, applies the lever arm, and caches the rotation /\n  compose-Jacobian needed later, plus\n  `antennaPoseJacobian(H_antenna_1x3, frame)` which folds in the\n  lever-arm chain rule and (optional) compose chain rule.  Used by\n  PseudorangeFactorArm, DifferentialPseudorangeFactorArm,\n  CarrierPhaseFactorArm, DoubleDifferencePseudorangeFactorArm and\n  DoubleDifferenceCarrierPhaseFactorArm so the\n  `H_ecef = [u*-R*[bL]_x | u*R]; *H_pose = has_nav ? H_ecef * H_compose : H_ecef`\n  block lives in one place.\n\nEach *Arm factor now stores a single `gnss::LeverArm arm_` member\ninstead of separate `bL_` / `ecef_T_nav_` fields; the public\n`leverArm()` / `ecefTnav()` accessors and serialization NVP tags are\npreserved so the navigation.i bindings and existing serialization\nstreams continue to work.  DD factors store a single\n`gnss::DoubleDifferenceData dd_` member; the per-field NVP tags from\nthe original layout (`prRovRef_`, `satRefRov_`, etc.) are kept for\nserialization compatibility.\n\ntestPseudorangeFactor.cpp and testCarrierPhaseFactor.cpp share a new\nheader `gnssTestHelpers.h` that holds the previously copy-pasted\n`makeEcefTnav()`, the L1 wavelength, the speed of light, the\n`SinglePointPositioningExample` sample (sat / receiver / clock), the\nDD shared geometry constants (kBasePos, kSatRefRov, ..., kTruePos),\nthe Tokyo ENU origin, and a `geodistRange()` convenience.  Tests now\nsay e.g. `sample::kSatPos`, `dd::kTruePos`, `tokyo::ecefTnav()`\ninstead of duplicating the numeric literals.\n\nAll 30 navigation tests pass (including testSerializationNavigation).\n\nhttps://claude.ai/code/session_01HR3meboi8CCNsqntZzVxXH"
+    },
+    {
+      "sha": "1941cc5f62b0582badcce894d50257751f6dd5c0",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-28T17:09:20Z",
+      "message": "Merge pull request #2475 from rohan-bansal/feature/eqf-impl\n\nEqVIO Filter Implementation"
+    },
+    {
+      "sha": "eb35d6be0f83aa1d785b3bb95a7c25b65f20ef0e",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-28T04:42:54Z",
+      "message": "fix merge"
+    },
+    {
+      "sha": "9f05848f9a628aecd716f26449dad0f9aad77820",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-28T04:13:51Z",
+      "message": "Merge branch 'develop' into feature/eqf-impl"
+    },
+    {
+      "sha": "47c2678bc113ce6eda36a7c36f66f5532397ae76",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-27T20:48:49Z",
+      "message": "Merge pull request #2507 from SchmidL/wrap-local-plane-factor\n\nAdd python wrapper and test for LocalOrientedPlane3Factor"
+    },
+    {
+      "sha": "a97082b1c017052e41a19dda3e1f9ef603553ac7",
+      "author": "SchmidL",
+      "author_login": "SchmidL",
+      "date": "2026-04-24T09:09:01Z",
+      "message": "Address PR feedback: Refactor LocalOrientedPlane3Factor to inherit from NoiseModelFactor and add overloaded constructor for OrientedPlane3"
+    },
+    {
+      "sha": "b9d5689242fee1e0a9144b8c9252ccc8fa2639b4",
+      "author": "SchmidL",
+      "author_login": "SchmidL",
+      "date": "2026-04-24T08:33:38Z",
+      "message": "Add python wrapper and test for LocalOrientedPlane3Factor"
+    },
+    {
+      "sha": "96ad8064ea16c85910465c2171590cde54b839a1",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-24T01:53:06Z",
+      "message": "Merge pull request #2411 from utiasASRL/ct-gp-pr/wnoa-factors\n\nContinuous-Time Gaussian Process Factors (Factors and Interpolation)"
+    },
+    {
+      "sha": "e1b4edc8ebe7ba60c1c6aace820794a7844b37e8",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-23T20:30:39Z",
+      "message": "update to isotropic noise factors in tests where applicable"
+    },
+    {
+      "sha": "250e30dfe376df8485e935f7ee3378e277517b8d",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-23T16:47:42Z",
+      "message": "Modified Wnoa tests to avoid global variable definitions. This was causing issues when building in Windows environment. [skip ci]"
+    },
+    {
+      "sha": "72af7681fb50c7fa1f1e7472dc921b8d6636b78f",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-04-23T14:00:37Z",
+      "message": "Rename carrier-phase ctor params to make meters unit explicit\n\nPer review: carrier phase is conventionally quoted in cycles, but our\nAPI takes meters (= lambda * cycles). Rename constructor parameters to\n`...Meters` so the unit is unambiguous at the call site, without touching\nthe shared base member `measurement_` (also used by PseudorangeFactor).\n\n- `measuredCarrierPhase` -> `measuredCarrierPhaseMeters`\n  (CarrierPhaseFactor, CarrierPhaseFactorArm x2)\n- `cpRovRef/cpBaseRef/cpRovTarget/cpBaseTarget` -> `...Meters`\n  (DoubleDifferenceCarrierPhaseFactor, DoubleDifferenceCarrierPhaseFactorArm x2)\n\n.h / .cpp / navigation.i all updated. No behavior change; both\ntestCarrierPhaseFactor and testPseudorangeFactor pass."
+    },
+    {
+      "sha": "e1bbb0821eb46a44b91edee6e606a158e237797e",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-21T17:05:50Z",
+      "message": "Merge pull request #2495 from kathirgounder/feature/global_positioner\n\nAdded GlobalPositioner Class"
+    },
+    {
+      "sha": "d05dab6b6a3b6b2cde49dca6fc67609e1e152e1a",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-20T23:03:51Z",
+      "message": "Fixed warning from possibly uninited values: Now storing factors on the heap to avoid problematic copy constructor call."
+    },
+    {
+      "sha": "2789930cda9a273546b43b6ea3e43b8eae4d4468",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-20T23:03:01Z",
+      "message": "Fix warning due to hidden names with `error` function redefinition. Now explicitly fetching signatures from base class."
+    },
+    {
+      "sha": "6fc998fa15ac9850b784135f3d76add478c8b8b3",
+      "author": "Kathirvel Gounder",
+      "author_login": "kathirgounder",
+      "date": "2026-04-20T17:31:10Z",
+      "message": "Updated Python Bindings"
+    },
+    {
+      "sha": "fdfbe0f4dbf9eaf13a666369fd1aed3a0a7c4bd8",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-20T16:12:58Z",
+      "message": "Rename WNOA using camel case in file names"
+    },
+    {
+      "sha": "1814a31798aecdf3aeeb80a2a9f75eb2cf0cbef5",
+      "author": "Connor Holmes",
+      "author_login": "holmesco",
+      "date": "2026-04-20T15:57:49Z",
+      "message": "Merge pull request #31 from borglab/dellaert/pr2411-helper-refactor-tests [skip ci]\n\nWNOAInterpFactor helper cleanup and overload coverage"
+    },
+    {
+      "sha": "86485fda660cd0d0cde20336aeb3adbad46f65f8",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-20T03:50:44Z",
+      "message": "Refactor w helpers [skip ci]"
+    },
+    {
+      "sha": "42fe27db393f96bc879396fd16083be0768d61cf",
+      "author": "Connor Holmes",
+      "author_login": "holmesco",
+      "date": "2026-04-19T22:18:08Z",
+      "message": "Merge pull request #30 from borglab/dellaert/pr2411-5-commits-for-review\n\nWNOA interpolator cleanup: 5 review commits"
+    },
+    {
+      "sha": "a473285730e4fa4a28a15e2efd66fccc6013a5d3",
+      "author": "Kathirvel Gounder",
+      "author_login": "kathirgounder",
+      "date": "2026-04-19T21:30:05Z",
+      "message": "Tests"
+    },
+    {
+      "sha": "015a2115e5107a9519b6cfb66005abcf3667b33d",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-19T20:45:06Z",
+      "message": "naming"
+    },
+    {
+      "sha": "40307261dadad374c68cf2f237e6cfe919c6f9ba",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-19T20:41:35Z",
+      "message": "StateJacobians"
+    },
+    {
+      "sha": "fe369c6b8a0908728dbc873c3dcb8de2b61462f7",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-19T20:29:38Z",
+      "message": "naming and formatting"
+    },
+    {
+      "sha": "7a91ea318a0b2e8457a67f2e63f9fed55b375a2d",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-19T19:58:43Z",
+      "message": "Use references, static naming"
+    },
+    {
+      "sha": "5da4ed1d5cb267aa629797ccd115e3ecb5528917",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-19T19:48:29Z",
+      "message": "Tighten header"
+    },
+    {
+      "sha": "9b17180eb9d27c703c4979078ed3ab735fdcaae7",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-17T17:06:31Z",
+      "message": "replace uint variables. Windows doesn't support"
+    },
+    {
+      "sha": "967a49dcd1bde591d86f7310ca2745e2e9463d85",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-17T15:50:47Z",
+      "message": "Change Jacobian naming"
+    },
+    {
+      "sha": "e21666378565aacdc58510b11f657f6549c18f70",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-04-17T11:06:35Z",
+      "message": "Merge pull request #13 from inuex35/claude/add-double-difference-factor-8Fpni\n\nAddress PR #2502 review feedback (round 2)"
+    },
+    {
+      "sha": "2984bccdef8a68283bb44a43ecfce7ef67f728d0",
+      "author": "Claude",
+      "author_login": "claude",
+      "date": "2026-04-16T23:56:59Z",
+      "message": "Address PR #2502 review feedback (round 2)\n\n- Consolidate PseudorangeBase and CarrierPhaseBase into a shared\n  GnssMeasurementBase struct in GnssCommon.h (per @masoug's suggestion).\n  Rename the measurement member from `pseudorange_`/`carrierPhase_` to the\n  signal-agnostic `measurement_`.\n- Move gnss::geodist() implementation from the GnssCommon.h header into a\n  new GnssCommon.cpp translation unit (per @masoug's suggestion).\n- Add testGnssCommon.cpp covering the Sagnac-corrected range, unit-vector\n  normalization, the r==0 singularity handling, the analytic Jacobian vs.\n  numerical derivative, and the Sagnac contribution to the Jacobian\n  (per @masoug's request for unit/jacobian tests).\n- Expand DoubleDifferencePseudorangeFactor and\n  DoubleDifferenceCarrierPhaseFactor docstrings to explain when these DD\n  convenience factors should be used vs. composing undifferenced factors\n  (per @masoug's question about purpose).\n- Remove the accidental duplicate `#include <gtsam/navigation/PseudorangeFactor.h>`\n  in navigation.i (per Copilot).\n- Keep `using Base::evaluateError` with a short comment: removing it\n  hides the NoiseModelFactorN convenience overloads that the unit tests\n  rely on, matching the pattern used throughout gtsam/navigation."
+    },
+    {
+      "sha": "a82dd46a598cc7413aa9aa144575f9d75af88d12",
+      "author": "Kathirvel Gounder",
+      "author_login": "kathirgounder",
+      "date": "2026-04-16T21:29:00Z",
+      "message": "Added Author"
+    },
+    {
+      "sha": "357c1335eee083b95500c2dbb84941225ed6570b",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-04-16T02:14:07Z",
+      "message": "Merge pull request #12 from inuex35/claude/gtsam-pr-2502-dcCAw\n\nClaude/gtsam pr 2502 dc c aw"
+    },
+    {
+      "sha": "9af55178f7dcb6734c5737b0714c044554348f90",
+      "author": "Kathirvel Gounder",
+      "author_login": "kathirgounder",
+      "date": "2026-04-16T01:57:26Z",
+      "message": "Base Class Refactor"
+    },
+    {
+      "sha": "c5b42ef3097a7b026d3ab950435320ad5a9de41f",
+      "author": "Claude",
+      "author_login": "claude",
+      "date": "2026-04-16T00:01:46Z",
+      "message": "Rename DD prefix to DoubleDifference per PR #2502 review\n\n- DDPseudorangeFactor          -> DoubleDifferencePseudorangeFactor\n- DDPseudorangeFactorArm       -> DoubleDifferencePseudorangeFactorArm\n- DDCarrierPhaseFactor         -> DoubleDifferenceCarrierPhaseFactor\n- DDCarrierPhaseFactorArm      -> DoubleDifferenceCarrierPhaseFactorArm\n\nAlso expands \"DD\" in the doxygen class summaries to\n\"Double-difference\" so the class purpose is obvious without\nneeding to know the GNSS jargon.\n\nnavigation.i, the unit tests, and all internal references are\nupdated. Local make check on the navigation tests still passes:\n  testPseudorangeFactor   - no test failures\n  testCarrierPhaseFactor  - no test failures"
+    },
+    {
+      "sha": "7b8be6e2f7af445d6ce48f9a5ab628c9621a12de",
+      "author": "Claude",
+      "author_login": "claude",
+      "date": "2026-04-15T23:58:04Z",
+      "message": "Address PR #2502 review feedback for DD GNSS factors\n\n- Move heavy DD factor evaluateError(), print(), equals(), and ctor bodies\n  from PseudorangeFactor.h / CarrierPhaseFactor.h into the matching .cpp\n  files so headers stay light and follow the rest of the navigation module.\n- Refactor gnss::geodist() to take an OptionalJacobian<1, 3> for the range\n  derivative w.r.t. the receiver position. The Jacobian now includes the\n  Sagnac correction term, fixing the inconsistency between the modeled\n  range and the previous Euclidean-only unit-vector Jacobian used by the\n  DD factors.\n- Guard gnss::geodist() against zero distance (sat == rcv) to avoid NaNs.\n- DD pseudorange / carrier-phase factors (with and without lever arm) now\n  consume the new Jacobian, so the chain rule through the Sagnac term is\n  exact and consistent across all variants.\n- Drop the duplicate `#include <gtsam/navigation/CarrierPhaseFactor.h>` in\n  navigation.i and fix the doxygen typo \"= lambda * N)..\" in\n  CarrierPhaseFactor.h.\n\nLocal make check on the navigation tests passes:\n  testPseudorangeFactor   - no test failures\n  testCarrierPhaseFactor  - no test failures"
+    },
+    {
+      "sha": "2d3a943f96df8cb5558ab754aab0241b307941b9",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-15T23:42:23Z",
+      "message": "Merge pull request #2459 from borglab/dcsam-improvements\n\nHybrid improvements"
+    },
+    {
+      "sha": "40f2d5a3c4a5673439dbd994ae19ad473434e828",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-15T22:51:07Z",
+      "message": "fix productgroup - should be overwritten by changes from #2494 later"
+    },
+    {
+      "sha": "7bcc3fd703442ed61ff4ce76e41186dc9697ce01",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-15T22:12:53Z",
+      "message": "fix constructor"
+    },
+    {
+      "sha": "409c88c2f5fd38b65a165d630b9f4f53284929df",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-15T21:38:32Z",
+      "message": "resolve merge conflicts"
+    },
+    {
+      "sha": "4f28294355451a7a9ca6f34c67aba965cf75ab9f",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-15T21:29:24Z",
+      "message": "remove unused conveniences, simplifications, etc."
+    },
+    {
+      "sha": "83c7c1916c8bea69d7d0d19fa0940a7f615b31d7",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-15T20:20:18Z",
+      "message": "Merge pull request #2503 from borglab/feature/geometry_enhancements\n\nGeometry enhancements"
+    },
+    {
+      "sha": "5a9c2ccc00ec3c5a36c630c1563c295371364b15",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-15T17:14:32Z",
+      "message": "Simplify + docs"
+    },
+    {
+      "sha": "25d285bf8af46d4605319472a12329ddf9d475b9",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-15T16:56:53Z",
+      "message": "All same style"
+    },
+    {
+      "sha": "5fb35b6928652c04e8c228029d2c0b53eb1b5b60",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-15T16:49:32Z",
+      "message": "inline"
+    },
+    {
+      "sha": "563f06a06507c457af3476ab739924459fee1ad1",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-15T00:04:23Z",
+      "message": "Fix Cayley map issue"
+    },
+    {
+      "sha": "8fa565d084fc6337b5dbd1ddd60e7055eb053365",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-14T22:46:16Z",
+      "message": "Format DCSAM.cpp"
+    },
+    {
+      "sha": "1f7a9afbe7e816acfc7ddff67258ddadfb04e94c",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-14T22:45:52Z",
+      "message": "fix bug in DCSAM test"
+    },
+    {
+      "sha": "750d3ebdb25c8f4786e0fcb60ec7c8d324361eb2",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-14T19:07:09Z",
+      "message": "fix update"
+    },
+    {
+      "sha": "7f5088b4dfeb8e1b1787b2265016bbb9a04e9bc0",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-14T18:06:14Z",
+      "message": "Better inverse"
+    },
+    {
+      "sha": "65375a1e060fb677ed0dce01caf69ec816dedf64",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-14T16:40:05Z",
+      "message": "Merge remote-tracking branch 'upstream/develop' into ct-gp-pr/wnoa-factors"
+    },
+    {
+      "sha": "a12c1e8b9127da491184def2fb7524a454e1b602",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-14T16:38:01Z",
+      "message": "fix PSD matrix naming"
+    },
+    {
+      "sha": "6144253046117d00ad91f1e2a923fb6f407a9f3c",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-14T16:25:07Z",
+      "message": "Add test for DCSAM::error"
+    },
+    {
+      "sha": "98717ce7884d1d52b3f4cf26cc0f15e7173dbdcf",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-14T14:54:28Z",
+      "message": "Use auto in navigation"
+    },
+    {
+      "sha": "71f06bc2b12acf1e0e85094689ca5211587c400a",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-14T14:54:28Z",
+      "message": "Use auto in geometry"
+    },
+    {
+      "sha": "887662e3ad36f2318c9ef88df18c9901dc5d6837",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-14T14:54:09Z",
+      "message": "Modernize ND"
+    },
+    {
+      "sha": "408a83ce1a0f6f46ac9bc4f612100f0bf53956ce",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-13T18:57:12Z",
+      "message": "Geometry enhancements"
+    },
+    {
+      "sha": "f62a5f8bb3963617e56eb90d58a3e2257c65a1d5",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-04-14T00:59:35Z",
+      "message": "Merge pull request #10 from inuex35/claude/review-dd-rtk-factor-KUU7y\n\nA localization test"
+    },
+    {
+      "sha": "dfee9c8ac1a373ba7d6e575f2ddde7057f181f17",
+      "author": "Claude",
+      "author_login": "claude",
+      "date": "2026-04-14T00:58:59Z",
+      "message": "Unify DD factor error sign to model-minus-observation\n\nChange all four DD factors (DDPseudorangeFactor, DDPseudorangeFactorArm,\nDDCarrierPhaseFactor, DDCarrierPhaseFactorArm) from (observed - model)\nto (model - observed), matching the convention used by the undifferenced\nPseudorangeFactor and CarrierPhaseFactor. Jacobian signs updated\naccordingly.\n\nhttps://claude.ai/code/session_01Wqjya7ZCHeJFJiZ5Sxxgwt"
+    },
+    {
+      "sha": "8c3493684ff6cddb53aa48508f4001504fd64fa6",
+      "author": "Claude",
+      "author_login": "claude",
+      "date": "2026-04-14T00:56:19Z",
+      "message": "Extract GnssCommon.h: unify geodist and C_LIGHT across GNSS factors\n\nMove duplicated geodist(), OMGE, and C_LIGHT into a shared\ngtsam/navigation/GnssCommon.h header. This eliminates identical\ncopies from DDPseudorangeFactor, DDPseudorangeFactorArm,\nDDCarrierPhaseFactor, and DDCarrierPhaseFactorArm. Also unifies\nthe naming from CLIGHT (anonymous namespace) to gnss::C_LIGHT\nin both .cpp files.\n\nhttps://claude.ai/code/session_01Wqjya7ZCHeJFJiZ5Sxxgwt"
+    },
+    {
+      "sha": "80b623cb314de815d827450a7227d7a908aa1662",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-14T00:34:10Z",
+      "message": "Merge pull request #2500 from borglab/fix/AttitudeFactorWrap\n\nFix AttitudeFactor Wrapping"
+    },
+    {
+      "sha": "4d7bb17b32d9161acaaa9461d72cc8728f476cec",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-13T20:42:08Z",
+      "message": "Split large interpolation function into fiv more digestible\nfunctions [skip ci]"
+    },
+    {
+      "sha": "280563ae7b4f614af8faec14320e0ac179afc6d2",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-04-13T22:22:30Z",
+      "message": "Merge branch 'borglab:develop' into dd-rtk-factor"
+    },
+    {
+      "sha": "a7941dc5177bfe9c9d53d675419fc71164a7be0c",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-13T19:59:43Z",
+      "message": "Remove unused vars in test function"
+    },
+    {
+      "sha": "d57cc9792af1f427764857f15c8a951669167093",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-13T19:54:33Z",
+      "message": "use more precision for expeced error test for HybridSmoother"
+    },
+    {
+      "sha": "1feecf206b09d08e7d1db35e65a8ee3d391a002b",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-13T19:49:08Z",
+      "message": "rename discrete_marginal to discreteMarginalBN"
+    },
+    {
+      "sha": "bad2cb209dd6b4fdee48ce4a130f816029114426",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-13T19:48:35Z",
+      "message": "New error methods in HybridSmoother with tests + formatting"
+    },
+    {
+      "sha": "3c2cb55b393709a1988f09affc2acb7cd7ef488b",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-13T19:46:05Z",
+      "message": "Commonize jacobian computation.\nFinished fd comments for WNOAFactor"
+    },
+    {
+      "sha": "5c786d5bab0160a1efdcb60eda20f37b315a6766",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-04-13T18:29:51Z",
+      "message": "Fixing name change comments"
+    },
+    {
+      "sha": "208e00060cfbe6f73b938e639cfe3f17478df142",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-13T16:50:42Z",
+      "message": "Merge pull request #2501 from borglab/feature/customFactor\n\nNew CustomFactor examples"
+    },
+    {
+      "sha": "867b941ed5af97c6df5b5d7200938d638a1f514c",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-13T15:19:57Z",
+      "message": "Use analytic Jacs"
+    },
+    {
+      "sha": "d7a637a88b906447393a9e4e36ea76eeb1c5179a",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-04-13T14:36:21Z",
+      "message": "Add DD/SD pseudorange and carrier phase factors for RTK\n\nNonlinear DD and SD factors for GNSS RTK positioning:\n- DDPseudorangeFactor / DDCarrierPhaseFactor\n- DDPseudorangeFactorArm / DDCarrierPhaseFactorArm\n- PseudorangeFactor / CarrierPhaseFactor (undifferenced)\n- PseudorangeSDFactor / CarrierPhaseSDFactor\n- DifferentialPseudorangeFactor\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "6b9208b52cc3c89be1b2f76b1317bf6f8bb32b3b",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-13T13:57:58Z",
+      "message": "Examples"
+    },
+    {
+      "sha": "3e9490675c9bf18486dbd89f0b07e557e42b67c5",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-13T13:14:48Z",
+      "message": "A localization test"
+    },
+    {
+      "sha": "793c158416ff5370f11d4d892765579ccf4b3530",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-13T06:05:30Z",
+      "message": "errr"
+    },
+    {
+      "sha": "1970e19bbcab19c5e7a15ead5b7bc98c7b96e21e",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-12T20:46:12Z",
+      "message": "Docs"
+    },
+    {
+      "sha": "511952c52c42637e8f5719d38917aebf29c004fd",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-12T20:36:18Z",
+      "message": "Omit typedefs in c++, use templates in navigation.i"
+    },
+    {
+      "sha": "e471c700760292ea0de8c7ef08f351a3b5d7c0a5",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-12T03:03:47Z",
+      "message": "Merge pull request #2499 from borglab/feature/substate_factors\n\nGeneralize AttitudeFactor"
+    },
+    {
+      "sha": "389c3c1716386e13728769dd130f2cc22678c3fa",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-12T01:55:26Z",
+      "message": "Merge branch 'develop' into dcsam-improvements"
+    },
+    {
+      "sha": "d7dbf3e84ced03999e9d0406a109df9d8f17a27e",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T21:02:53Z",
+      "message": "Merge pull request #2498 from borglab/feature/fasterBearingFactors\n\nSimplify SAM factors"
+    },
+    {
+      "sha": "27e2c39d4f554f6892c9221972ead9fe07863df2",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T20:43:27Z",
+      "message": "Templated AttitudeFactor for SE_k(3)"
+    },
+    {
+      "sha": "2ebde72fcb7efe82191aa6418e7e018444b9b6d5",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T20:25:54Z",
+      "message": "Wrapper"
+    },
+    {
+      "sha": "7013ab2a4ba8cef8c596e8641020e3cfbea866ae",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T20:20:50Z",
+      "message": "Generalize AttitudeFactor"
+    },
+    {
+      "sha": "30ac1ccf35d1bc87e44ff93bd08000ef1a043bfd",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T18:20:22Z",
+      "message": "Assume Local Jacobian = I for small errors"
+    },
+    {
+      "sha": "64289913755c27dba2d6c0cdd6d4b12d832174fb",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T16:51:01Z",
+      "message": "Use EXPECT_CORRECT_FACTOR_JACOBIANS"
+    },
+    {
+      "sha": "03ab37c0a6ed82d961595f571475c0b60dadbc7d",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T16:42:47Z",
+      "message": "biased range as in #2109"
+    },
+    {
+      "sha": "bc818fcae041ad109e873d054f7289c901b3d3d7",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T14:01:22Z",
+      "message": "Refactor bearing factors"
+    },
+    {
+      "sha": "289c40a81f12bc2888962d67a72957b26bb34982",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T16:25:43Z",
+      "message": "Merge pull request #2497 from borglab/feature/fasterRangeFactor\n\n[codex] Refactor RangeFactor to remove expression overhead"
+    },
+    {
+      "sha": "164b8465c8d219d97dc556aec5ccbb98fa11c8c9",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T16:18:25Z",
+      "message": "Merge pull request #2496 from borglab/fix/missing_wraps\n\nAdd missing templates in wrapper"
+    },
+    {
+      "sha": "33243eadceb6b84f7ff063a748e56daea01dfa46",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T13:40:44Z",
+      "message": "Refactor RangeFactor"
+    },
+    {
+      "sha": "6a0f81e60998839b3fa975f9af43104feab1d826",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T13:22:11Z",
+      "message": "Plaza 2 timing"
+    },
+    {
+      "sha": "b284ce0d79bbf63e20caa573b0865c74bfccc256",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T13:04:47Z",
+      "message": "Add missing templates"
+    },
+    {
+      "sha": "b6234f2dd513317d32b169c0f6e41f54cc9d268f",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-11T12:39:37Z",
+      "message": "Se23 alias"
+    },
+    {
+      "sha": "a360e552a690418074dc63fa4dde7d57de36df1c",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-10T21:30:31Z",
+      "message": "Merge pull request #2454 from borglab/fix-examples\n\nWrap DCSAM class and remove hybrid examples"
+    },
+    {
+      "sha": "513b7be2f752b620e6ec6d6838f6f34232368631",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-10T19:00:01Z",
+      "message": "Remove incorrectly added arg in wrapper"
+    },
+    {
+      "sha": "90c976ec30e3353d4378746baee4460a7d4b4ccf",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-10T18:54:38Z",
+      "message": "Merge pull request #2493 from borglab/matlab-numerical-derivative\n\nnumerical derivatives in MATLAB"
+    },
+    {
+      "sha": "2737d6c62aa4b709e0abbdefceb1c8fcbce56fc0",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-10T18:02:24Z",
+      "message": "Add jupyter notebook for hybrid inference"
+    },
+    {
+      "sha": "0841c5977bae5d0d8f6e69734e8ba58551d019e5",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-10T17:36:50Z",
+      "message": "DCSAM tests in python"
+    },
+    {
+      "sha": "72985526907c0e5d68cbe0c2e8452b0720e7a183",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-10T17:36:33Z",
+      "message": "small renaming in HybridBayesNet for better clarity"
+    },
+    {
+      "sha": "a8640e2f4e40aa7fde07f986642d42aee4dd1347",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-10T17:36:04Z",
+      "message": "Wrap additional HybridValues constructor and add test"
+    },
+    {
+      "sha": "b2772b428f94a37c045f0a3c6e7f70f8dc55f6dc",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-10T17:19:37Z",
+      "message": "improve DCSAM tests documentation"
+    },
+    {
+      "sha": "349b39c4e06c349076d7cd6239441856d4a4f828",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-10T17:18:57Z",
+      "message": "Address Comments"
+    },
+    {
+      "sha": "8aa88655d65a1a90fd09b64b8f2d9955316592dd",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-04-10T16:55:12Z",
+      "message": "Merge branch 'develop' into fix-examples"
+    },
+    {
+      "sha": "029211a9a173eab6bda0dd9412f24e453465eb46",
+      "author": "Kathirvel Gounder",
+      "author_login": "kathirgounder",
+      "date": "2026-04-10T03:56:58Z",
+      "message": "Added GlobalPositioner Class, Tested End-to-End with GTSFM locally"
+    },
+    {
+      "sha": "00601af69b7896e36985e5122698eaf2c7b325d8",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-09T17:52:54Z",
+      "message": "address copilot remaining, and add longer data!"
+    },
+    {
+      "sha": "722b486e3240465062a469e36e953942b549523a",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-09T17:30:17Z",
+      "message": "Merge branch 'feature/eqf-impl' of https://github.com/rohan-bansal/gtsam into feature/eqf-impl"
+    },
+    {
+      "sha": "deb05362fb5e9ece7bebc0a9b6783ff1a325bb2c",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-09T17:29:55Z",
+      "message": "patch for cheirality exceptions"
+    },
+    {
+      "sha": "6f29214ceb330d3360b03b680747cbd269acae7d",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-09T17:21:18Z",
+      "message": "[skip ci]"
+    },
+    {
+      "sha": "c04ea7c3e6127f4220ebd05376a039839f49707a",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-09T17:20:57Z",
+      "message": "remove gating fixes, not needed. can be done externally"
+    },
+    {
+      "sha": "afa6bbf9f1860e8f00296e0a2b1066766fe95ca2",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-09T16:31:24Z",
+      "message": "fix filter seeding"
+    },
+    {
+      "sha": "8f4c8181085d8a46114235065fa6196b06702e09",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-06T22:30:20Z",
+      "message": "Fix tests"
+    },
+    {
+      "sha": "936caa668d249f6208343f1d6e56a47642ee495d",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-06T21:09:22Z",
+      "message": "numerical derivatives"
+    },
+    {
+      "sha": "3ed41051c189387927ceef3cc7e117a1bb5b471e",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-06T18:43:10Z",
+      "message": "Merge pull request #2491 from borglab/feature/matlab_custom_factor\n\nMATLAB CustomFactor"
+    },
+    {
+      "sha": "2b4ab7a11ff9e8d722e84e47ab1ee80896b619af",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-06T15:43:53Z",
+      "message": "Improve example and add matlab version"
+    },
+    {
+      "sha": "59c0a954ef8db92c3b72339a9e6d7dc3c6851746",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-06T12:28:37Z",
+      "message": "Merge pull request #2490 from borglab/fix/matlab\n\nFix matlab wrapper"
+    },
+    {
+      "sha": "bcfbb2681eff2be8db2031ead8ec21fb87f3a8b8",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-05T11:46:58Z",
+      "message": "CustomFactor"
+    },
+    {
+      "sha": "23147828906c2df50c4772f2863de332c7d92f67",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-05T14:51:59Z",
+      "message": "Update readme"
+    },
+    {
+      "sha": "1b893030dec74ea1759382e9b01ae77c1395f1dc",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-05T14:59:54Z",
+      "message": "Merge pull request #2487 from borglab/fix/normalization\n\nFix/normalization"
+    },
+    {
+      "sha": "4bf6b52a7a7e7e71953c45b0510ca9460ebe5d96",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-05T14:38:15Z",
+      "message": "Fix buttons in legacy gui"
+    },
+    {
+      "sha": "3f1a13a958994f45be825c7f5a736cb4104639fe",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-05T14:27:12Z",
+      "message": "Test for serialization in a different way"
+    },
+    {
+      "sha": "5e3f7420cd90cf11d3cd8c99cdfdc2e32809c99f",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-05T14:14:41Z",
+      "message": "Enhance MATLAB wrapping: improve mex path configuration and runtime linking"
+    },
+    {
+      "sha": "f59fce90e9fcd540bf360308a452820cdbcfec3c",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-05T14:11:22Z",
+      "message": "Add missing cameras.i"
+    },
+    {
+      "sha": "9e7e337e86ec44c681b2410688940f7b0cb4a5f9",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-05T11:14:31Z",
+      "message": "Fix cameras return value"
+    },
+    {
+      "sha": "d973a4dea340bda11fb857284774b62fb1298c3c",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-05T04:16:06Z",
+      "message": "CI: DGTSAM_ENABLE_CONSISTENCY_CHECKS=ON"
+    },
+    {
+      "sha": "f9189b49eb3f49779385d43239ade31c7e38fdd5",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-05T04:15:08Z",
+      "message": "Add extra checks in retract"
+    },
+    {
+      "sha": "8338e170c34d4d81db659e392ddc7716e4ee969b",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-05T04:14:48Z",
+      "message": "Add large magnitude retract tests"
+    },
+    {
+      "sha": "ad5ec15022fa60885a0bc2d1d38812d1f5d1211c",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T22:22:58Z",
+      "message": "Use Se23 constructor where possible"
+    },
+    {
+      "sha": "d1bd37e38492f3e7fefbd93fa420a1e2ecabf9c6",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T22:22:28Z",
+      "message": "New constructor"
+    },
+    {
+      "sha": "6b17c9305e6c92f58bc0e71352ef210edf9b85f0",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T21:49:45Z",
+      "message": "Merge pull request #2486 from borglab/feature/covarianceRecovery\n\n[codex] Move covariance recovery into GaussianBayesTree and expose ISAM2 queries"
+    },
+    {
+      "sha": "0c344c6deecdb9547c95497c0d30a061c2b6085e",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T21:07:27Z",
+      "message": "Flatten sensor state"
+    },
+    {
+      "sha": "ee4f1093a1502f679706a18f74e60a18f4dd364b",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T20:10:04Z",
+      "message": "Less casting"
+    },
+    {
+      "sha": "39f91ae122d7abd06d606f02d785e2568022bb44",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T19:37:24Z",
+      "message": "No more Landmark, use gtsam structures"
+    },
+    {
+      "sha": "c6e2a7c29884434b2a2349999eb3e43760daf117",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T19:12:27Z",
+      "message": "Simplify filter"
+    },
+    {
+      "sha": "85e086974a3972f074a60e53176476c23395a631",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T18:00:40Z",
+      "message": "Zero only when needed"
+    },
+    {
+      "sha": "32e8429dba039c9f50806d027eda62586fdab3b2",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T15:47:46Z",
+      "message": "New results"
+    },
+    {
+      "sha": "895e6ac29bf6f3e358f2e9f946c95e334fbd8f3d",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T15:40:33Z",
+      "message": "Now start from iSAM init"
+    },
+    {
+      "sha": "5b50a1fd9a49ff4b805a81be818de2ee3b3ff337",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T13:52:14Z",
+      "message": "Add iSAM experiments"
+    },
+    {
+      "sha": "65925417e79e20bee04bc48e64435c7c97fb3b4d",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-04T13:09:06Z",
+      "message": "iSAM cov timing [skip ci]"
+    },
+    {
+      "sha": "5238bb9bb69534da74c31cac15e15f1f19e26637",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-03T17:27:17Z",
+      "message": "remove python example for now"
+    },
+    {
+      "sha": "c6893fabdd55cd1d594ecf6ef44d8a3f5d44e411",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-02T20:23:41Z",
+      "message": "run clang-format"
+    },
+    {
+      "sha": "1b8c3dcaae48db3420c6625936e607c600cbde0a",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-02T20:21:33Z",
+      "message": "simplift"
+    },
+    {
+      "sha": "e9df1514e10161a25dab2ee3e038dcbb48b84883",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-02T19:02:37Z",
+      "message": "[skip ci] check diffs"
+    },
+    {
+      "sha": "91330e83cb0bfe2fa6a492aa458fe0f9468a4a2a",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-02T19:00:21Z",
+      "message": "proper bindings"
+    },
+    {
+      "sha": "f9e459e36b81179cffa646f8e7b8fbc26137aecd",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-04-02T18:39:14Z",
+      "message": "temp wrapping"
+    },
+    {
+      "sha": "9d5ceb9d9222507673712c0b0c7f64e1e4d54d91",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-02T12:46:38Z",
+      "message": "Numerical tests for 3-key query"
+    },
+    {
+      "sha": "a62441a2047344a147de0c9511cbde391f3f66a1",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-02T12:37:25Z",
+      "message": "Use scatter"
+    },
+    {
+      "sha": "637867c6708c2a6f236d6ea59ea782567a5980ea",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-02T12:19:55Z",
+      "message": "Inline and comments"
+    },
+    {
+      "sha": "5465abfcbdf1748955881b8e737a0a70bd145a8b",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-02T03:54:01Z",
+      "message": "Wrap and docs"
+    },
+    {
+      "sha": "2f24e330a32262b4ed9885d10fe08dd618276339",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-04-02T03:37:35Z",
+      "message": "Queries API All across"
+    },
+    {
+      "sha": "4f934679852002abc6e2375c4e63203091e81b1f",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-31T13:18:49Z",
+      "message": "Merge pull request #2477 from inuex35/feature/ecef-T-nav-support\n\nAdd optional ecef_T_nav to PseudorangeFactorArm for GNSS/IMU coupling"
+    },
+    {
+      "sha": "6ec49ac5de01fe5cf384069ac8d40cfebef40147",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-29T22:17:12Z",
+      "message": "Merge pull request #2482 from borglab/doc/Marginals\n\nSimplify Marginals and add docs"
+    },
+    {
+      "sha": "636ead940ca1d9b1a4402e7b0a4fabf25b89f21e",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-29T22:16:53Z",
+      "message": "Fix paper [skip ci]"
+    },
+    {
+      "sha": "648eafda0dd4b09affe642c4996be50a09dd6830",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-29T21:14:09Z",
+      "message": "Add docs"
+    },
+    {
+      "sha": "7c691c3f2557d24bbc0e33348a4b5e1c8aba004b",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-29T21:13:59Z",
+      "message": "Remove crossCovariance"
+    },
+    {
+      "sha": "c8afb7816967ab258f7693057f47919f029ceeb6",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-29T21:13:20Z",
+      "message": "Remove slow test"
+    },
+    {
+      "sha": "a5d5a8c6b10dbdc2ae51fd6a605724ff4e177de7",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-29T19:39:37Z",
+      "message": "factor out key from state object"
+    },
+    {
+      "sha": "7d9496fd26c537dfb35c295822fc2c8b3d223945",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-29T08:37:17Z",
+      "message": "trigger ci"
+    },
+    {
+      "sha": "6ea2eb56eddc377b3db69bb1d6bdbd428959938a",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-29T08:24:36Z",
+      "message": "rename to predict/update"
+    },
+    {
+      "sha": "4ec15dcd0484d6e460f0c4bd99478228b8bcda79",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-29T08:15:19Z",
+      "message": "[skip ci] reorganize"
+    },
+    {
+      "sha": "5a2f94a7a253ce6ea48ff00307f75a1d56742175",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-29T07:57:26Z",
+      "message": "prune some more"
+    },
+    {
+      "sha": "e643fc03213afaa759c920e3dbf52d26cf72b570",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-29T07:52:23Z",
+      "message": "prune"
+    },
+    {
+      "sha": "9b5e83b614f6e0bdb7299584b56f15ceeab70c2a",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-29T07:44:26Z",
+      "message": "new propagation"
+    },
+    {
+      "sha": "3808432b7cadd38b67f2faf8d7ed68fe14f1aa33",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-29T07:23:31Z",
+      "message": "switch to keys from ids"
+    },
+    {
+      "sha": "5325b58f22cbf26a331cc15227e1336f4d5d5a05",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-29T01:56:39Z",
+      "message": "address comments"
+    },
+    {
+      "sha": "0523ea81784139cc13aa03837a4cef8e499417d6",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-28T20:15:11Z",
+      "message": "trigger ci"
+    },
+    {
+      "sha": "eab0cc491a18931edcc9a0eaea0ff4a4180346ca",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-28T19:45:45Z",
+      "message": "[skip ci] check diffs"
+    },
+    {
+      "sha": "333223168465054f4ed48080e93c179d4af8f672",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-28T19:45:22Z",
+      "message": "cleanup"
+    },
+    {
+      "sha": "9c864578b953a4d84469bed5e8f6ac3b6dc2c6b2",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-28T18:54:27Z",
+      "message": "address copilot review"
+    },
+    {
+      "sha": "36cccb5cd6e0f7265df3d5f86a8e1630a1a11833",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-28T18:43:53Z",
+      "message": "xi_ref renames"
+    },
+    {
+      "sha": "a37602fef55a645c1c47c32e894404b0a49bcd26",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-28T18:34:03Z",
+      "message": "factor out snapshot, remove double-owned vars"
+    },
+    {
+      "sha": "572315552134d76c6221c14ad857cef69a10971e",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-27T20:27:09Z",
+      "message": "Merge pull request #2476 from borglab/feature/SteinerTrees\n\nSteiner trees for Covariance Recovery"
+    },
+    {
+      "sha": "99d17cab31fcaf65a4acdb38c8e6a9845ecfe3cf",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-27T15:22:19Z",
+      "message": "One more test + comments"
+    },
+    {
+      "sha": "cb5ae6c7e8110e94fc025f5d193b17eea2f8a24d",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-26T18:54:33Z",
+      "message": "Merge pull request #2471 from jashshah999/fix/python-reserved-keywords\n\nRename Python reserved keywords in wrapper interface files"
+    },
+    {
+      "sha": "1ce550a2d6da0348f63ab5fee3375bd8e3684609",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-26T15:34:40Z",
+      "message": "Merge pull request #2474 from Ellon/fix_incremental_fixed_lag_smoother_with_removal\n\nFix IncrementalFixedLagSmoother with factor removal"
+    },
+    {
+      "sha": "86ee482d078052932ce5edcb40ab56b6259c90c5",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-26T14:58:55Z",
+      "message": "Fix equations"
+    },
+    {
+      "sha": "87ec75de48874a5fa57bafcf90db2a9c730553d4",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-26T05:40:18Z",
+      "message": "solveInPlace"
+    },
+    {
+      "sha": "5704a0c2760a68de8f3772a6a96fdf8c1c8e3a9e",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-25T02:16:33Z",
+      "message": "Update pdf"
+    },
+    {
+      "sha": "d9f0d54a2ff64adbbb707c4cb79e15fd24aaf705",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-25T02:05:46Z",
+      "message": "Wrapper"
+    },
+    {
+      "sha": "4a8d874620612a5b352a9754647949b38485d045",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-25T00:45:02Z",
+      "message": "start ci"
+    },
+    {
+      "sha": "488c5eca24e87743c7da3dda18a34ad3960f8886",
+      "author": "Ellon Paiva Mendes",
+      "author_login": "Ellon",
+      "date": "2026-03-24T09:49:41Z",
+      "message": "[bug-fix] Remove unused keys from marginalizable keys in the IncrementalFixedLagSmoother"
+    },
+    {
+      "sha": "4507ddd2a1c3414979e308bcd5f5d9612d0b73c0",
+      "author": "Ellon Paiva Mendes",
+      "author_login": "Ellon",
+      "date": "2026-03-20T09:24:44Z",
+      "message": "[bug-fix] Remove unused keys from the constraints when doing ISAM2 batch recalculate"
+    },
+    {
+      "sha": "4da5084e3f12392523d3b8776e727108f2686833",
+      "author": "Ellon Paiva Mendes",
+      "author_login": "Ellon",
+      "date": "2026-03-20T10:12:42Z",
+      "message": "[bug-fix] Remove keys that became unused after update from the key-timestamp database"
+    },
+    {
+      "sha": "7a3811ac0fb0ce5190076859dda56d07d008fc27",
+      "author": "Ellon Paiva Mendes",
+      "author_login": "Ellon",
+      "date": "2026-03-24T10:57:56Z",
+      "message": "Update test to cover case when a key is both unused and marginalizable during an update"
+    },
+    {
+      "sha": "21424e4e82822de30d36e62ebf9110bf6dff99d3",
+      "author": "Ellon Paiva Mendes",
+      "author_login": "Ellon",
+      "date": "2026-03-18T16:07:31Z",
+      "message": "Update testIncrementalFixedLagSmoother.cpp to expose a bugs ...\n\n... related to values becoming unused when factors are removed during\nan update."
+    },
+    {
+      "sha": "04d4aa0e032ca70c86db5ab8f4ce01043831b0bc",
+      "author": "Ellon Paiva Mendes",
+      "author_login": "Ellon",
+      "date": "2026-03-24T10:51:17Z",
+      "message": "Print unused keys after update if in debug mode"
+    },
+    {
+      "sha": "58fc16887c6f4324bd1db1704250be650d50fc5d",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-24T07:22:23Z",
+      "message": "[skip ci] simplify"
+    },
+    {
+      "sha": "e268c83f88ca33ba9ae6ccce5da83ac06577c339",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-24T07:05:05Z",
+      "message": "[skip ci] better commenting pt 2"
+    },
+    {
+      "sha": "70f7f14cbef9f61c422ed0ba2d24629105c0238f",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-24T06:56:52Z",
+      "message": "[skip ci] prune comments, explain things that should be explained better"
+    },
+    {
+      "sha": "b606d5329eca185255282292f8e6ee428317a594",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-24T06:32:03Z",
+      "message": "[skip ci] generated some docs"
+    },
+    {
+      "sha": "4889ba6f9398448c0b4eed45ad7bd46efddbe375",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-24T06:18:32Z",
+      "message": "rename view to snapshot, clean up example"
+    },
+    {
+      "sha": "1f5f01232884e4feadcc9d597f8535e2255c966a",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-24T03:18:16Z",
+      "message": "[skip ci] cherry-pick #2473"
+    },
+    {
+      "sha": "e83648882724551762e28c3cf291e747dbfa43cb",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-24T00:27:23Z",
+      "message": "Address Copilot review: fix serialization and print formatting\n\nInclude std_optional_serialization.h for portable std::optional\nserialization and fix inconsistent newline in print() labels.\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "57f47dd27a3c34a2339d913f41f63dd7ed153d80",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-23T22:57:17Z",
+      "message": "Address review comments"
+    },
+    {
+      "sha": "655b101e8524451081e922b9930328eb7035fe5f",
+      "author": "Jash Shah",
+      "author_login": "jashshah999",
+      "date": "2026-03-16T06:15:58Z",
+      "message": "Rename Python reserved keywords in wrapper files and C++ headers\n\nRename `lambda` to `_lambda` and `global` to `_global` in .i wrapper\nfiles and matching C++ header parameter names, so generated Python stubs\navoid reserved keywords. The `lambda()` method on LevenbergMarquardtOptimizer\nis left unchanged -- the wrapper generator handles the renaming to `lambda_`\nin Python automatically."
+    },
+    {
+      "sha": "441899ada415753fd6b5b198cda9e2f2eb992980",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-23T04:48:34Z",
+      "message": "Paper"
+    },
+    {
+      "sha": "59f8990890612a2510688b728f38facf3b973fdf",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-23T04:38:41Z",
+      "message": "Repeats"
+    },
+    {
+      "sha": "8a929391b0d43200808f889a1f11aaf19c2905b1",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-23T03:46:56Z",
+      "message": "[skip ci] misc."
+    },
+    {
+      "sha": "f406bf26b3e7c40a714c2198f7aba09b4e3e9c5c",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-23T01:45:55Z",
+      "message": "[skip ci] clean up filter a bit"
+    },
+    {
+      "sha": "f4d18a72b00b0bcc1b85578009edd900beae3ccf",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-23T00:56:51Z",
+      "message": "pruned old median depth function, moved single-use stuff to tests"
+    },
+    {
+      "sha": "0827b301c9d64a0a4e3b3a7a7ff43d78bdfb6bf0",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-23T00:43:58Z",
+      "message": "add csv, update example, change headers, remove continuous lift velocity"
+    },
+    {
+      "sha": "d4e0710eb10bf2123962137cf8b8bf3e1b3f4989",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-22T23:50:22Z",
+      "message": "zero initialize jacobian temporaries to fix CI again"
+    },
+    {
+      "sha": "c862d7bc73cef30fe2ad19d864f835418d2c4d61",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-22T23:48:46Z",
+      "message": "tighten impl, change ambiguous naming"
+    },
+    {
+      "sha": "683cef0e21abe582005a48912c5045c6ba92dc00",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-22T23:19:18Z",
+      "message": "fix propagation and simplify"
+    },
+    {
+      "sha": "45d1de29ba257284a6f130d062c157ee090f0865",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-22T22:55:39Z",
+      "message": "fix uninitialized jacobian error in CI"
+    },
+    {
+      "sha": "2cda76cd32ef740bd8aa094229e7f9cfd433ba37",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-22T22:42:15Z",
+      "message": "move csv helpers into example file"
+    },
+    {
+      "sha": "010149adfbc11a61cecc2feb110e36312b235ed0",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-22T22:34:16Z",
+      "message": "reduce tests and combine files"
+    },
+    {
+      "sha": "4c53f0bcd927804b3364b364736aa19f2144a1ea",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-22T22:17:53Z",
+      "message": "prune unused"
+    },
+    {
+      "sha": "3b2a49221a17e39d8ca8e6891225dc6a1a26a662",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-22T21:48:09Z",
+      "message": "compat"
+    },
+    {
+      "sha": "e36bf02fac025cc0d5ce5b99133e8f270bf36595",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-22T21:40:41Z",
+      "message": "transplant on top of develop"
+    },
+    {
+      "sha": "3ace3618fd227331ff5c4a6ca299104cc3e0ddd7",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-22T14:20:48Z",
+      "message": "Merge pull request #2455 from rohan-bansal/feature/VIOGroup-minimal\n\nAdd EqVIO Group, Manifold Foundation"
+    },
+    {
+      "sha": "985e852f65fa7ecbdbff34c6d4261d94b8017e8e",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-22T06:17:29Z",
+      "message": "Fix potential use of uninitialized H_compose in evaluateError\n\nCache ecef_T_nav_.has_value() in a local bool to avoid reading\nH_compose when ecef_T_nav is not set.\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "ea2df9d1847830c39ed645218c389b1480bd7b14",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-21T04:23:14Z",
+      "message": "Merge branch 'borglab:develop' into feature/ecef-T-nav-support"
+    },
+    {
+      "sha": "d1bc03298f1271a9d9a8ad28806fbedbc6180c15",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-21T04:18:05Z",
+      "message": "Add optional ecef_T_nav transform to PseudorangeFactorArm classes\n\nAllow PseudorangeFactorArm and DifferentialPseudorangeFactorArm to\naccept a local navigation frame pose (e.g., ENU) by providing an\necef_T_nav transform. This enables sharing the same Pose3 variable\nwith ImuFactor without manual frame conversion.\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "30f294a94af8e82ab6bda5f8aaef92720d7497e5",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-20T04:33:30Z",
+      "message": "address changes"
+    },
+    {
+      "sha": "fcb484a2715e2eeb40ef65e65730a759c3d06082",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-20T01:59:11Z",
+      "message": "remove unnecessary"
+    },
+    {
+      "sha": "7d5aaab84a79f761fbb6c2c90c0a58251cff0b0d",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-20T01:53:21Z",
+      "message": "add typo fix from #2472"
+    },
+    {
+      "sha": "ab2bb455dabff365bd819bc1a3440fe529eafedf",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-20T01:50:05Z",
+      "message": "address comments"
+    },
+    {
+      "sha": "75b421980c97f5335893dca099eea7ee89a7e096",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-19T16:24:31Z",
+      "message": "Merge pull request #2447 from inuex35/feature/PseudorangeFactorLever\n\nAdd PseudorangeFactorArm and DifferentialPseudorangeFactorArm"
+    },
+    {
+      "sha": "663dc2e654b20362b3120cf45cdefae2f26fc779",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-18T02:58:45Z",
+      "message": "Small queries"
+    },
+    {
+      "sha": "dcc51033c6c7fff089d0418eff4013ad641c3c2d",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-17T18:26:54Z",
+      "message": "Docs and readme"
+    },
+    {
+      "sha": "a67db3eeb5e346fe23dda78a307fb9a555a65afb",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-17T18:09:26Z",
+      "message": "Timing"
+    },
+    {
+      "sha": "583cca94827f52a988ed8a174b51192af797de72",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-17T18:09:17Z",
+      "message": "Steiner tree improvement"
+    },
+    {
+      "sha": "b068bc046b060182e70773c896ff7afa0d4c5dcd",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-17T12:34:30Z",
+      "message": "Merge pull request #2470 from borglab/feature/leggedEstimators\n\n4 legged state estimators"
+    },
+    {
+      "sha": "3a98c5e055a97eab7982991a51be6cb4dd04b059",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-16T20:08:09Z",
+      "message": "Remove duplicate export"
+    },
+    {
+      "sha": "37f92c9780d93343fa85f2a3df53a215a7b59a86",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-16T18:39:30Z",
+      "message": "Another export attempt"
+    },
+    {
+      "sha": "8ec33797333875bc20fcb982c2d1a40eade92292",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-16T17:03:50Z",
+      "message": "Fix inheritance"
+    },
+    {
+      "sha": "58e343140a2f4dd8c2972eda136c655d05e04ede",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-16T16:37:11Z",
+      "message": "Windows linker issue"
+    },
+    {
+      "sha": "74470d3a0cd77e411102eb5d26103700836d8ce9",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-16T14:37:55Z",
+      "message": "Fix dataset resolution"
+    },
+    {
+      "sha": "29082b1d8a763da8ebf2906ed9aa5027d90bc8d9",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-16T14:25:12Z",
+      "message": "Apply suggestions from code review\n\nCo-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "8c6b3af24e9afd5d9934682329cf727dfacf7acc",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-16T07:03:55Z",
+      "message": "rename to IMUInput"
+    },
+    {
+      "sha": "a3bf7169049cac933302c3eff80c1a8952375a25",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-16T06:37:03Z",
+      "message": "change accessor names"
+    },
+    {
+      "sha": "9787ba86f806cafb8d4b3112f2684dfde55d8986",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-16T05:49:01Z",
+      "message": "get rid of visionmeasurement"
+    },
+    {
+      "sha": "90a12e841e812da45ccd4b477806e5b54c9b55c2",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-16T05:35:09Z",
+      "message": "fix group logic"
+    },
+    {
+      "sha": "90fe49da696efa674a342611b93f13373f152d76",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-16T04:36:32Z",
+      "message": "address comments pt 2"
+    },
+    {
+      "sha": "801cef6f984c7542f05904e2d5948f39f3d5839e",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-15T22:35:43Z",
+      "message": "4 legged state estimators\nAnimation\nIkInitializer\nBlend with P0\nFix height\nHeight-prior API\nKill Shared front-end\nSimplify height prior API\nSimplify to ExtendedPose3d\nKill non-invariant filter\nRemoved the flat-ground detector\nDebugging smoother\nFlat piece\nRevise language\nShowcase variants on staircase\nLegged estimator core"
+    },
+    {
+      "sha": "7e2e3f29b2ea3625704cd4e1894ae706ca860f09",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-13T17:26:14Z",
+      "message": "Merge pull request #2464 from jashshah999/fix/timing-tmin-reset\n\nFix tMin_ reset when an iteration has zero duration"
+    },
+    {
+      "sha": "a31669a4e06c8af830204859465cb1701ba17e16",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-13T15:52:45Z",
+      "message": "Merge pull request #2463 from jashshah999/fix/cheirality-wrong-key\n\nFix incorrect key in cheirality error message for PPP/PPPC factors"
+    },
+    {
+      "sha": "4d5af0db810b2f58e2ecaa0253c39854a0b5291f",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-13T15:51:08Z",
+      "message": "Merge pull request #2467 from jashshah999/fix/linear-container-factor-rekey\n\nFix LinearContainerFactor::rekey() segfault without linearization point"
+    },
+    {
+      "sha": "a163b3b3d6b0cbe61aedca4c14bbfbea15032c69",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-03-12T18:02:10Z",
+      "message": "Merge pull request #2461 from borglab/fix-gnc\n\nMove free functions definitions to `GncOptimizer.cpp`"
+    },
+    {
+      "sha": "e4748622d7be459b18a8e09dd28919d73691d7e1",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-12T17:55:49Z",
+      "message": "Merge pull request #2465 from jashshah999/fix/negative-sigma-validation\n\nReject negative sigma values in noise model constructors"
+    },
+    {
+      "sha": "4623c09e7352b735b9b304c9a20bab324319ff31",
+      "author": "Jash Shah",
+      "author_login": "jashshah999",
+      "date": "2026-03-12T16:33:14Z",
+      "message": "fix(LinearContainerFactor): guard rekey against missing linearization point\n\nLinearContainerFactor::rekey() would segfault when called on a factor\nconstructed without a linearization point, since it unconditionally\ndereferenced the optional linearizationPoint_ member. Wrap the\nlinearization point rekeying in a has_value() check for both overloads.\n\nFixes #1904"
+    },
+    {
+      "sha": "bbc244224fd8f5742d0564ac572f0e30b81f1747",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-03-12T15:48:54Z",
+      "message": "Rename Type to GncFactorType"
+    },
+    {
+      "sha": "345ea618a2a291066be837cf1ef8283d75098748",
+      "author": "Jash Shah",
+      "author_login": "jashshah999",
+      "date": "2026-03-12T15:35:13Z",
+      "message": "fix: reject negative sigma values in noise model constructors\n\nNegative sigma values were silently accepted, producing nonsensical\nnoise models. Add validation checks in Diagonal constructor,\nIsotropic::Sigma, and Isotropic::Variance to throw\nstd::invalid_argument for negative values.\n\nFixes #695"
+    },
+    {
+      "sha": "3aa468d51e7026c2762715bdfad15caed3308714",
+      "author": "Jash Shah",
+      "author_login": "jashshah999",
+      "date": "2026-03-12T15:32:46Z",
+      "message": "fix: initialize tMin_ to max value to handle zero-duration iterations\n\ntMin_ was initialized to 0 and the finishedIteration() check used\ntMin_ == 0 as a proxy for 'first iteration'. This caused tMin_ to\nreset whenever an iteration legitimately completed in 0 microseconds,\nproducing incorrect minimum timing statistics.\n\nInitialize tMin_ to std::numeric_limits<size_t>::max() so that any\nreal timing value is smaller, and simplify the comparison.\n\nFixes #1636"
+    },
+    {
+      "sha": "44f2718489eb4c7d5b2489f78b365a82edb40c79",
+      "author": "Jash Shah",
+      "author_login": "jashshah999",
+      "date": "2026-03-12T15:30:15Z",
+      "message": "fix: print correct landmark key in cheirality error message\n\nProjectionFactorPPP and ProjectionFactorPPPC were printing key2()\n(the transform key) instead of key3() (the landmark key) in the\nverbose cheirality exception message.\n\nFixes #849"
+    },
+    {
+      "sha": "100b18784f6b8ab87033945bb222aeb803510ae4",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-03-12T15:03:57Z",
+      "message": "Split Chi2inv into .h and .cpp"
+    },
+    {
+      "sha": "46d999c70e74772b260c9a2e481bb10143ce2fa4",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-03-12T14:19:44Z",
+      "message": "minor test fix"
+    },
+    {
+      "sha": "6cec4e45ade46c06892fc36185d6eb27f8a52af9",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-03-12T14:14:59Z",
+      "message": "Add unit tests for GNC factor type checking"
+    },
+    {
+      "sha": "390c30d773c1b27d10ca60e3ef2b828011d83c2b",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-03-12T14:12:22Z",
+      "message": "Function delimiters"
+    },
+    {
+      "sha": "0db4fb018f5153ebb2d7aebee6cedfc191c6b1ed",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-03-12T14:12:04Z",
+      "message": "Make Chi2inv inline instead of static so we don't get unused function warnings"
+    },
+    {
+      "sha": "cf052b882768c2554c9f7960c0d2e56ce4f8e646",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-03-12T06:37:50Z",
+      "message": "Mark functions with GTSAM_EXPORT"
+    },
+    {
+      "sha": "fe4d0210b847ae15c25cd7f1015e82ddb657c10a",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-12T05:45:56Z",
+      "message": "fix comments"
+    },
+    {
+      "sha": "a044ac6ef7fb57329a3dd7c517fc8cd6ba9eaeeb",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-12T05:39:46Z",
+      "message": "change vector1 to double"
+    },
+    {
+      "sha": "40cac1350b0d5f0611f063987521dcb326f6683a",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-12T05:27:52Z",
+      "message": "debloat"
+    },
+    {
+      "sha": "72ee46c705354accedcce830b391f01b2a709677",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-03-12T03:34:16Z",
+      "message": "add GncOptimizer.cpp and move free functions definitions to it"
+    },
+    {
+      "sha": "8396ac5cda6554dbd9f98cbadce7963bde0c8d66",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-12T00:45:37Z",
+      "message": "Merge pull request #5 from inuex35/claude/add-pseudorange-lever-arm-MSv2B\n\nRename frame variables from nTb/nRb to ecef_T_body/ecef_R_body"
+    },
+    {
+      "sha": "c792c0597c7282d6646e05460bb70a011cfa0914",
+      "author": "Claude",
+      "author_login": "claude",
+      "date": "2026-03-12T00:40:23Z",
+      "message": "Rename frame variables from nTb/nRb to ecef_T_body/ecef_R_body\n\nAddress PR review feedback from dellaert: rename frame variables to\nmake explicit that the body pose and satellite position are in ECEF,\nnot a generic navigation frame. Also update documentation to clarify\nthat local frame (NED/ENU) conversion is the caller's responsibility.\n\nhttps://claude.ai/code/session_01GqWXxUkLXHV89MnocPt1ws"
+    },
+    {
+      "sha": "4b8b943e035514a9b1522dbdcd84fc15e6da78e2",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-03-11T19:31:20Z",
+      "message": "Fix HybridSmoother::error"
+    },
+    {
+      "sha": "f3fc4fc3b9c475c5ed441de578daeea53e4c865e",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-11T12:36:22Z",
+      "message": "Merge pull request #4 from inuex35/claude/address-pr-feedback-uyVmT\n\nAddress PR #2447 review feedback from Copilot"
+    },
+    {
+      "sha": "15b7d8732dfcd191dba4e8b568c021cb74dbc4e3",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-11T07:50:31Z",
+      "message": "Update gtsam_unstable/navigation/EqVIOGroup.h\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "113aae0a33c2f5d3a37f7ed9f3ce2d374cc08e05",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-11T07:50:17Z",
+      "message": "Update gtsam_unstable/navigation/EqVIOCommon.h\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "2f350750c862d3bedbe022eac443f303afebc480",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-11T02:09:58Z",
+      "message": "Merge pull request #2456 from jashshah999/fix/batch-fixed-lag-smoother-enforce-consistency\n\nFix enforceConsistency_ in BatchFixedLagSmoother"
+    },
+    {
+      "sha": "1ad90147ac6f11ef461a35dc17461adec7b5bc5c",
+      "author": "Jash Shah",
+      "author_login": "jashshah999",
+      "date": "2026-03-10T18:39:31Z",
+      "message": "test: add Monte Carlo NEES comparison for enforceConsistency\n\nPose2 trajectory with 100 trials, 30 steps, lag=3, significant\nrotation per step. Shows enforceConsistency now has observable\neffect on NEES after the linearValues_ fix."
+    },
+    {
+      "sha": "1ff220c5f155ddc95f80758caa303dff2fcedcb1",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-10T18:25:47Z",
+      "message": "Merge pull request #2458 from borglab/codex/use-myst-internal-doc-links\n\nUse internal MyST links in published docs"
+    },
+    {
+      "sha": "a79333a9b28fda546fed8b6070aa222d05ae1450",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-10T18:20:27Z",
+      "message": "Fix script"
+    },
+    {
+      "sha": "2114e018c54ab0d15cd085b921fef6022854b09d",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-10T18:20:21Z",
+      "message": "Fix ids"
+    },
+    {
+      "sha": "ea4c005415df1807fd6d62accff9bb8cb69fd7a9",
+      "author": "Jash Shah",
+      "author_login": "jashshah999",
+      "date": "2026-03-10T18:19:48Z",
+      "message": "Add test for enforceConsistency_ in BatchFixedLagSmoother\n\nAdds a test that creates two smoothers (enforceConsistency on/off),\nruns them through a chain of between-factors with poor initial\nestimates, and verifies both produce valid results after\nmarginalization has occurred."
+    },
+    {
+      "sha": "4e144107c8df74e4129724e792cd0f3bdfc3bb09",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-10T18:05:07Z",
+      "message": "fix math warning"
+    },
+    {
+      "sha": "8ab96f2bbcabe9019a8b8a327a20267bafac90f4",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-10T17:56:08Z",
+      "message": "Don't benchmark for python-only"
+    },
+    {
+      "sha": "ac11aa18630e4c1bc7bb439d8b4a7e86c6ab1d4e",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-10T17:48:32Z",
+      "message": "Use internal MyST links for published docs"
+    },
+    {
+      "sha": "5787085b737bdbee4e826bace2bb92b0502d9d16",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-10T17:38:11Z",
+      "message": "Merge pull request #2457 from borglab/codex/audit-published-doc-links\n\nFix published notebook/doc links to website routes"
+    },
+    {
+      "sha": "165143c1a08464781faf7eeb5de38c888d893a3c",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-10T17:09:17Z",
+      "message": "Fix published doc links to site routes"
+    },
+    {
+      "sha": "494d3d19c3b7ffd3ec63d7ac0c01dcb4cf6f27ac",
+      "author": "Jash Shah",
+      "author_login": "jashshah999",
+      "date": "2026-03-10T07:24:39Z",
+      "message": "Fix enforceConsistency_ in BatchFixedLagSmoother\n\nThe linearValues_ member was never populated, making the\nenforceConsistency_ guard condition always false.\n\nAfter marginalization, the new LinearContainerFactors are only valid\nat the linearization point where they were computed. When\nenforceConsistency_ is enabled, we now record those variables and\ntheir linearization points in linearValues_ so that the existing\nlogic in optimize() can restore them after each LM iteration.\n\nFixes #948"
+    },
+    {
+      "sha": "b535776905274749deab1ba50c93e81f0609e28f",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-10T05:47:07Z",
+      "message": "fix more CI - exports"
+    },
+    {
+      "sha": "44733c9d73f0659dd2ef898953db72502ccc1dbc",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-10T05:33:25Z",
+      "message": "fix CI"
+    },
+    {
+      "sha": "47fd3d77fddf95f9713d144bceb619e861673f54",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-10T04:58:41Z",
+      "message": "added doxygen"
+    },
+    {
+      "sha": "babf6dba29359111a993b53818dddb236ad5da58",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-10T04:35:14Z",
+      "message": "renamed to remove ambiguity"
+    },
+    {
+      "sha": "55535f8583acc7a26173cdf0803fe558e8c4bc23",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-10T04:27:41Z",
+      "message": "pruned tests, files"
+    },
+    {
+      "sha": "8356327b346f6c6fd3e949040b2fac8b006699cc",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-10T03:34:59Z",
+      "message": "make SOT3 a using"
+    },
+    {
+      "sha": "3e74b3a2011ff5b05e629eac35f464d035e5ecc7",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-10T03:23:14Z",
+      "message": "added states, symmetries"
+    },
+    {
+      "sha": "0209b0217a050068b7e83ff00e2ca626cde2fbea",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-08T07:28:23Z",
+      "message": "Add minimal Product/Power derivative fallback and VIO API fixes"
+    },
+    {
+      "sha": "2656bbe4b71b0d01708b2e479a3533843badae76",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-08T07:15:27Z",
+      "message": "Port VIOGroup files from acdb05fb2 (drop core Product/Power edits)"
+    },
+    {
+      "sha": "43951f256910deb8a21f8b4ebffbdeb3feadc816",
+      "author": "Rohan Bansal",
+      "author_login": "rohan-bansal",
+      "date": "2026-03-08T07:05:15Z",
+      "message": "matrixliegroup to productgroup"
+    },
+    {
+      "sha": "00e0d730f2d632dceb2b331b8f8ca5d072d75f03",
+      "author": "Fan Jiang",
+      "author_login": "ProfFan",
+      "date": "2026-03-09T04:03:08Z",
+      "message": "Merge pull request #2451 from borglab/fan/remove_bench_cache\n\nRemove benchmark caching"
+    },
+    {
+      "sha": "d2636f1a91e803519bfce3d34ad6d7db3ba37cfc",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-08T17:57:54Z",
+      "message": "Merge pull request #2452 from borglab/fix/wheels\n\nReduce wheel CI flakiness"
+    },
+    {
+      "sha": "2d84dc6cd40ccb852aa2db14d858fbbccb88fe48",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-08T16:36:16Z",
+      "message": "Split geometry.i"
+    },
+    {
+      "sha": "e4cf0236c1acdf4c0226f66299d4a55da0fe950d",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-08T16:36:03Z",
+      "message": "Turn off LTO"
+    },
+    {
+      "sha": "98a2f5079de696bf1e113ee3c629602f9652a588",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-08T15:53:38Z",
+      "message": "Limit parallelism"
+    },
+    {
+      "sha": "c3ea543fefef59e818921926f25760be26f99422",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-08T15:40:27Z",
+      "message": "Attempt at fixing CI failure"
+    },
+    {
+      "sha": "7731a8b75ae03d58ae61b7c83aceccb78a5ad21b",
+      "author": "Fan Jiang",
+      "author_login": "ProfFan",
+      "date": "2026-03-08T10:21:21Z",
+      "message": "Remove benchmark caching"
+    },
+    {
+      "sha": "0e5ba10b9074c6b13d4d024c959c38a27cfa486e",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-08T03:58:15Z",
+      "message": "Merge branch 'borglab:develop' into feature/PseudorangeFactorLever"
+    },
+    {
+      "sha": "6b076f1ddd5a67135b8f947c730cfe10520a2173",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-08T02:08:45Z",
+      "message": "Merge pull request #2449 from dvorak0/smartfactor-bal\n\nAdd BAL SmartFactor example"
+    },
+    {
+      "sha": "21a075c058aa604fad263daa9f66267503843317",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-08T02:05:46Z",
+      "message": "Merge pull request #2450 from borglab/feature/variable_product\n\nvariable dimension product groups"
+    },
+    {
+      "sha": "3af6780f5ae124a36c82ed8f74664b9d72b85aff",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-07T18:50:51Z",
+      "message": "ABC should remain size_t"
+    },
+    {
+      "sha": "5ce9bba97be28651b9901cb76c445616ea2612da",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-07T17:58:21Z",
+      "message": "Reduce slop"
+    },
+    {
+      "sha": "5437c0a59e4cf382a8c27fbbd6dce54c45034a46",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-07T17:38:38Z",
+      "message": "Move declarations out"
+    },
+    {
+      "sha": "b33047573a6807ed2ba071520c11006e0c5fe53b",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-07T16:15:27Z",
+      "message": "Variable product"
+    },
+    {
+      "sha": "d315cb449bc5f152a9f977b7d2beb76a19ff01fd",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-07T15:57:00Z",
+      "message": "Address comments"
+    },
+    {
+      "sha": "6833d66080dc77bcfa662264665f37167fab4c06",
+      "author": "Claude",
+      "author_login": "claude",
+      "date": "2026-03-07T14:56:11Z",
+      "message": "Address PR #2447 review feedback from Copilot\n\n- Initialize PseudorangeBase in default constructors of PseudorangeFactorArm\n  and DifferentialPseudorangeFactorArm to avoid undefined behavior\n- Replace Hbias.norm() with Hbias(0, 0) in tests to avoid floating-point\n  issues with sqrt on large values like the speed of light\n- Add explicit #include <limits> in PseudorangeFactor.cpp for\n  std::numeric_limits usage\n\nhttps://claude.ai/code/session_01WwBj5et3656PootjzHLNEJ"
+    },
+    {
+      "sha": "596352ef87b7d236dddd08a5140f0c289cced37f",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-07T14:51:00Z",
+      "message": "Fix wrapper CI issue"
+    },
+    {
+      "sha": "90386a5bb42d17bf7ddeea21ceb3f24b217365ce",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-07T14:28:13Z",
+      "message": "isMatrixOfSize"
+    },
+    {
+      "sha": "8bab3632e11e4e7cbab78bd9a961c5767202cb70",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-07T14:16:14Z",
+      "message": "Fix getDimension type inconsistency"
+    },
+    {
+      "sha": "97f29c63551cf1326ac17f7749de0e87a52c4369",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-07T14:04:04Z",
+      "message": "Simplify"
+    },
+    {
+      "sha": "b5e4a93ef1e39efa773aba2a3f8fb9a4bb23c242",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-07T05:38:17Z",
+      "message": "fix"
+    },
+    {
+      "sha": "306006fcb0cccb728e4a8fb857db960e1a90e952",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-06T20:35:13Z",
+      "message": "Initial proto"
+    },
+    {
+      "sha": "607db7b512ce41e63a8ef44ed4c0ac20a8e1534e",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-06T00:33:26Z",
+      "message": "Merge branch 'borglab:develop' into feature/PseudorangeFactorLever"
+    },
+    {
+      "sha": "06b3457c3c01b1cef57bed5697844ee08dcbca4f",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-05T19:24:53Z",
+      "message": "Merge pull request #2446 from inuex35/feature/spherical-camera-bindings\n\nAdd SphericalCamera Python bindings"
+    },
+    {
+      "sha": "dee4dd5e9d73e299ed43cb02943cf1facc767a54",
+      "author": "dvorak",
+      "author_login": "dvorak0",
+      "date": "2026-03-05T13:57:33Z",
+      "message": "Add BAL SmartFactor example"
+    },
+    {
+      "sha": "51dde28d3c2ffcb12ea8913776c8d3431f9fdbb4",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-05T03:46:40Z",
+      "message": "Merge pull request #3 from inuex35/claude/simplify-unit3-traits-BmPL5\n\nSimplify Unit3 measurement error: use traits::Local instead of Measur…"
+    },
+    {
+      "sha": "a9a80e618a565ac351445394ef857654f3f46b87",
+      "author": "Claude",
+      "author_login": "claude",
+      "date": "2026-03-04T09:31:28Z",
+      "message": "Simplify Unit3 measurement error: use traits::Local instead of MeasurementErrorHelper\n\nRemove the MeasurementErrorHelper traits mechanism and MeasurementTraits.h.\nUnit3 is a 2D manifold just like Point2, so traits<Measurement>::Local works\ndirectly for both types without needing a specialized errorVector path.\n\nhttps://claude.ai/code/session_01NGPWjL8oTZqkvqup7RxDMf"
+    },
+    {
+      "sha": "e351cbce11eaeebcc0b8e60a9e736dd5c790e1fa",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-03-03T20:13:52Z",
+      "message": "test bug fixes"
+    },
+    {
+      "sha": "d65e9892ea207f2246afe921f8a6cbc5d9b21d5c",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-02T13:52:08Z",
+      "message": "add differential"
+    },
+    {
+      "sha": "43549d012a4b87d30aaf6963d0e3917007a5265b",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-02T13:05:00Z",
+      "message": "Merge branch 'feature/PseudorangeFactorLever' of https://github.com/inuex35/gtsam into feature/PseudorangeFactorLever"
+    },
+    {
+      "sha": "a964316056384df770c4a388efc3222472766c4a",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-02T13:04:14Z",
+      "message": "add leverarm for pseudorange"
+    },
+    {
+      "sha": "b4ceb7797d2aeaa7c05d7183c6cc42fdfea1d2ba",
+      "author": "inuex35",
+      "author_login": "inuex35",
+      "date": "2026-03-02T11:04:59Z",
+      "message": "for spherical camera"
+    },
+    {
+      "sha": "f4f67facdf3f2c28b9453e57200ecb48ad8dc293",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-02T02:51:15Z",
+      "message": "Merge pull request #2408 from DanMcGann/feature/risam-isam2-updates\n\niSAM2 Updates to Support riSAM Implementation"
+    },
+    {
+      "sha": "fa9b4e787c067587fec40f9a23e4ed3ecf831c56",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-03-01T23:50:05Z",
+      "message": "Adjust structure for DLLS Params"
+    },
+    {
+      "sha": "9abbd458e914fe5babf78a7208db6bcd706ab244",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-03-01T21:39:56Z",
+      "message": "Merge pull request #2445 from borglab/sim3-points\n\nTrajectoryAlignerSim3 - add point3 constraints if available, optionally use GNC"
+    },
+    {
+      "sha": "4c7139613da8c39005d386ac8272430720b965cb",
+      "author": "Akshay Krishnan",
+      "author_login": "akshay-krishnan",
+      "date": "2026-03-01T20:37:39Z",
+      "message": "change point3_factor_sigma to double"
+    },
+    {
+      "sha": "b1027bb1c6a6ea9e1ea3204770ee311427d3ce81",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-03-01T19:12:04Z",
+      "message": "Fix camel case naming in added tests"
+    },
+    {
+      "sha": "b91ca3a2a951eedddd73638faf6bcfaf80437803",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-03-01T19:10:01Z",
+      "message": "Camel case naming in ISAM2DoglegLineSearchParams"
+    },
+    {
+      "sha": "d350b78b1ff50b5874e7d84f4fd8569b7aaf0906",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-03-01T19:06:52Z",
+      "message": "Fix make_pair useage"
+    },
+    {
+      "sha": "f514cfef40ab9084032c56287f283f15e402177d",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-03-01T19:00:10Z",
+      "message": "Update naming conventions for traverseTop"
+    },
+    {
+      "sha": "885281f283e6c2667eb1b11ea1225e6a4ba4237e",
+      "author": "Akshay Krishnan",
+      "author_login": "akshay-krishnan",
+      "date": "2026-03-01T18:20:45Z",
+      "message": "add python test with points"
+    },
+    {
+      "sha": "8e14d473863a98a1dbe533481339c83595b9efbd",
+      "author": "Akshay Krishnan",
+      "author_login": "akshay-krishnan",
+      "date": "2026-03-01T18:18:44Z",
+      "message": "fix test"
+    },
+    {
+      "sha": "0bf0eb0c49b1d95dad2d41e3ba1f5f608354dccd",
+      "author": "Akshay Krishnan",
+      "author_login": "akshay-krishnan",
+      "date": "2026-03-01T17:37:50Z",
+      "message": "wrapper fix"
+    },
+    {
+      "sha": "173023dfedece6d68726f28a2f30b05a2210d437",
+      "author": "Akshay Krishnan",
+      "author_login": "akshay-krishnan",
+      "date": "2026-03-01T17:37:43Z",
+      "message": "unit test"
+    },
+    {
+      "sha": "44e5c0e149c2afc77909675bcffd3d6c740419ae",
+      "author": "Akshay Krishnan",
+      "author_login": "akshay-krishnan",
+      "date": "2026-03-01T17:37:38Z",
+      "message": "fixes and formatting"
+    },
+    {
+      "sha": "f2ef45eb8ff9ef9b44588a8415298bfb75f0c2ea",
+      "author": "Akshay Krishnan",
+      "author_login": "akshay-krishnan",
+      "date": "2026-03-01T05:24:18Z",
+      "message": "wrapper update"
+    },
+    {
+      "sha": "0a9f08845e12d27254ff60ef52cdda47d546d6ff",
+      "author": "Akshay Krishnan",
+      "author_login": "akshay-krishnan",
+      "date": "2026-03-01T05:10:40Z",
+      "message": "gnc flag"
+    },
+    {
+      "sha": "3f81a8a2e96982b078719a789a346d34adb0feda",
+      "author": "Akshay Krishnan",
+      "author_login": "akshay-krishnan",
+      "date": "2026-03-01T05:01:05Z",
+      "message": "add point3-point3 factors"
+    },
+    {
+      "sha": "f7dddec7b8766e97c1c04894da096d304bbdda92",
+      "author": "Frank Dellaert",
+      "author_login": "dellaert",
+      "date": "2026-02-28T17:26:21Z",
+      "message": "Merge pull request #2417 from hkhanuja/feature/tlsloss\n\nTLS loss and Rene Vidal TLS implementation"
+    },
+    {
+      "sha": "9d72d1e3c171e6b16dcda3ddcf3475944da0ad52",
+      "author": "Harneet Singh Khanuja",
+      "author_login": null,
+      "date": "2026-02-27T21:56:25Z",
+      "message": "Making TLS loss available in python wrapper"
+    },
+    {
+      "sha": "57aada7405106821e30e32d68ea6a5f1293e38dc",
+      "author": "Harneet Singh Khanuja",
+      "author_login": null,
+      "date": "2026-02-27T01:43:26Z",
+      "message": "Making TLS Scheduler available in Python wrapper"
+    },
+    {
+      "sha": "5c38f3e2879f20a6e9c7f2195a4e551ee2338146",
+      "author": "Harneet Singh Khanuja",
+      "author_login": null,
+      "date": "2026-02-26T01:03:59Z",
+      "message": "Adding a muMax param for TLS"
+    },
+    {
+      "sha": "64ac1747a71ebe99787f46affbbddbd96f7ec925",
+      "author": "Harneet Singh Khanuja",
+      "author_login": null,
+      "date": "2026-02-25T20:07:01Z",
+      "message": "Resolving TLS PR comments"
+    },
     {
       "sha": "0eaa7974a6a4a71107be53cb12396e19897970af",
       "author": "Frank Dellaert",
@@ -92,6 +2571,41 @@
       "message": "Address review comments"
     },
     {
+      "sha": "5d2f2cd3dc3dd98c194623d2d684e36989a2b188",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-02-23T18:21:14Z",
+      "message": "Modify files to satisfy they are consistent with the conventions of GTSAM"
+    },
+    {
+      "sha": "de538af6b61274b6cb783028b4cc9177ea7af5bb",
+      "author": "Harneet Singh Khanuja",
+      "author_login": null,
+      "date": "2026-02-23T17:27:53Z",
+      "message": "Added SuperLinear Schedule for TLS"
+    },
+    {
+      "sha": "64fad34fb3222137502a5113065c81c5a617be89",
+      "author": "Harneet Singh Khanuja",
+      "author_login": null,
+      "date": "2026-02-23T17:26:03Z",
+      "message": "Added SuperLinear Schedule for TLS"
+    },
+    {
+      "sha": "e4b32890ecd4c36c198762df0f6034afc443d787",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-02-23T16:28:04Z",
+      "message": "removed superfluous test that was causing \"variable unused\" error"
+    },
+    {
+      "sha": "3611155e9b3d7d707a3d6da1a058eb478250481c",
+      "author": "Harneet Singh Khanuja",
+      "author_login": null,
+      "date": "2026-02-23T04:17:58Z",
+      "message": "Added TLS loss in LossFunction"
+    },
+    {
       "sha": "fc993a2d4ef04534da449ffa132dd5591d9c42b7",
       "author": "Frank Dellaert",
       "author_login": "dellaert",
@@ -167,6 +2681,34 @@
       "author_login": null,
       "date": "2026-02-23T00:01:54Z",
       "message": "removed redundant scalar factor"
+    },
+    {
+      "sha": "65e793ce30aab7343108afc9f45e912ab9b45e4c",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-02-22T23:48:22Z",
+      "message": "HybridSmoother::error method"
+    },
+    {
+      "sha": "5bb2bed7f4d172a87c6e7104b10e8c2565c2187e",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-02-22T23:42:02Z",
+      "message": "methods to compute error in DCSAM"
+    },
+    {
+      "sha": "2e08cd4726f4c422132b97832dd9d0ac1c4fef7a",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-02-22T23:35:20Z",
+      "message": "wrap DCSAM"
+    },
+    {
+      "sha": "053903d430ff58d42b02333e3de01484650c522d",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2026-02-22T23:35:02Z",
+      "message": "Add error method to DCSAM"
     },
     {
       "sha": "a8dc187f3039825b52e9665ca6d8294cae1f513f",
@@ -316,11 +2858,32 @@
       "message": "Removing redundant code for GM Weight calculation"
     },
     {
+      "sha": "cb1a4ccc3e0281a9906973737e15ed0a743ad0e5",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-02-21T22:37:00Z",
+      "message": "Add export macro for class defined in cpp file."
+    },
+    {
+      "sha": "a5d70227177c85678f01add1c4c6546924fdcebf",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-02-21T22:26:25Z",
+      "message": "remove references to boost"
+    },
+    {
       "sha": "aabb068d306c14fcb81a5234cb92ac0686a9c0d1",
       "author": "Harneet Singh Khanuja",
       "author_login": null,
       "date": "2026-02-21T21:56:55Z",
       "message": "Weight update in Gnc GM through static function is LossFunctions"
+    },
+    {
+      "sha": "869985ef2ed7a621adef814422f1b4ab0656146c",
+      "author": "Sven Lilge",
+      "author_login": "SvenLilge",
+      "date": "2026-02-20T15:14:53Z",
+      "message": "precomputation of interpolation matrices (lambda psi) now uses an unordered map to store values for robust and deterministic accessing"
     },
     {
       "sha": "afff38a7374382b00ac831240ac49f047fa73861",
@@ -365,6 +2928,20 @@
       "message": "Adding a vector of enums with Types for each factor"
     },
     {
+      "sha": "f2a6b4a519a1e56770fc11429e9aaab91ffbc1c6",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-02-17T23:59:04Z",
+      "message": "Second round of copilot comments. Some changes to improve search time when looking through keys (to log(N))"
+    },
+    {
+      "sha": "d338cd433a8c6050f841916f25fccbb4d60c08fb",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-02-17T21:08:39Z",
+      "message": "Resolved all copilot comments. Namely, removal of `using namespace std`"
+    },
+    {
       "sha": "8633b7bee811641b55f016cdddf1c0718e122c9c",
       "author": "Tzvi Strauss",
       "author_login": "tzvist",
@@ -400,6 +2977,20 @@
       "message": "Adding unit tests for updated GncOptimizer"
     },
     {
+      "sha": "cec55e472313bb7a24184d2919a5c8f76af6337b",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-02-16T17:39:44Z",
+      "message": "Add StateData file. Rename StateData header file to WNOAStateData. Add header to StateData header file."
+    },
+    {
+      "sha": "9d5236d92fb9c2648216d918d391cb2c686a9933",
+      "author": "cholmes",
+      "author_login": "holmesco",
+      "date": "2026-02-16T17:26:32Z",
+      "message": "Add files from dev repo"
+    },
+    {
       "sha": "a7ba2136dd3cd92797131b3747b8ba5d9bc6a2c9",
       "author": "Harneet Singh Khanuja",
       "author_login": null,
@@ -407,11 +2998,95 @@
       "message": "Allowing Non Noise Model Factors"
     },
     {
+      "sha": "b6ec946d93458b98f597b63a255ee4ff9962d916",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-02-15T03:08:53Z",
+      "message": "Address co-pilot review comments"
+    },
+    {
       "sha": "76d3d2b57d09900e7a769c41997c8da6c1079d5d",
       "author": "Frank Dellaert",
       "author_login": "dellaert",
       "date": "2026-02-14T18:33:06Z",
       "message": "Merge pull request #2407 from Gold856/optimize-cibw\n\nOptimize cibuildwheel build times"
+    },
+    {
+      "sha": "19b1203ca7485f75ba10aad26261d1f3c57a23fa",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-02-14T16:44:25Z",
+      "message": "Fix format in all sections with changes"
+    },
+    {
+      "sha": "e6f2a6b8508dad8ae4f5d6e16fdd78232d371eb2",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-02-14T16:38:29Z",
+      "message": "Add Missing ;"
+    },
+    {
+      "sha": "4ae524a014ea22e301aac55f2dd13175f657d7a7",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-02-14T16:29:09Z",
+      "message": "Update iSAM2 Python Interface definition"
+    },
+    {
+      "sha": "6b445250407f541e87dbba8d63c954e3d2fc55b4",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-02-11T04:54:30Z",
+      "message": "Fix user requirements in predictUpdateInfo"
+    },
+    {
+      "sha": "91086d52bfacdb1839a598b01ada812b9ddb5854",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-02-11T04:40:32Z",
+      "message": "Fix duplicate delta updates in iSAM2"
+    },
+    {
+      "sha": "1b6daf32fd2690da046341adebb2a6e93edf2f26",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-02-05T03:32:27Z",
+      "message": "Cleanup Param Constructor"
+    },
+    {
+      "sha": "6bcb911e9d0d38554ff9a4d60e1c4d0d4cd3c662",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-02-05T02:21:21Z",
+      "message": "Fix DoglegLineSearch Tests"
+    },
+    {
+      "sha": "69e6679100d9807f0d4b5c49872a635fb0fc0365",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-02-04T00:45:31Z",
+      "message": "Update phrasing in tests documentation"
+    },
+    {
+      "sha": "c774c8f1cf510ca2ffed33cd54ca40b9154099f5",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2026-02-02T04:16:12Z",
+      "message": "Test and Fix structure bug in Compute Blend\n\nThe sequence of actions in isam2.update could cause there to be a\nstructural miss-match between the steepest descent direction vector and\nthe gauss-newton decent direction vector which are required to have the\nsame structure in DoglegOptimizerImpl::ComputeBlend."
+    },
+    {
+      "sha": "2bec83540c54f3db10ecc05a6a91b916ee83fc30",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2025-12-23T20:15:12Z",
+      "message": "Add Tests + Improve Docs"
+    },
+    {
+      "sha": "109468fe6628d2c98cd319594bfebaaf8e2efcfb",
+      "author": "Dan McGann",
+      "author_login": "DanMcGann",
+      "date": "2025-12-22T16:58:35Z",
+      "message": "ISAM2 Updates to Support riSAM\n\nThis commit includes\n- Adding Dogleg Line Search (DLLS)\n- Adding Bayes Tree Traversal\n- Adding one-step-look ahead to ISAM2"
     },
     {
       "sha": "66fa39d601e91a510b9e1794057ffd016bb2e71d",
@@ -874,6 +3549,13 @@
       "author_login": "varunagrawal",
       "date": "2026-02-01T18:13:45Z",
       "message": "Fix Eigen issue in PseudorangeFactor"
+    },
+    {
+      "sha": "4219e1db5ff123b1af06702ebfafaa3b46d53d77",
+      "author": "Varun Agrawal",
+      "author_login": "varunagrawal",
+      "date": "2025-10-01T05:18:43Z",
+      "message": "wrap DCSAM class and remove hybrid examples which have been moved to another project"
     },
     {
       "sha": "4c7b219ab3ac3ee47070d276942d696940e1ce9a",
@@ -4357,7 +7039,7 @@
     {
       "sha": "9455e15a25eda021da063b019b8084503b9a3367",
       "author": "Warren Yun",
-      "author_login": "nebudev14",
+      "author_login": "warrenyun",
       "date": "2025-10-08T09:24:13Z",
       "message": "Update macos CI, fix geographiclib version checking"
     },
@@ -4378,7 +7060,7 @@
     {
       "sha": "29d4491db29ef9d6b41b0a6efccf16d7d6a8e560",
       "author": "Warren Yun",
-      "author_login": "nebudev14",
+      "author_login": "warrenyun",
       "date": "2025-10-08T03:25:21Z",
       "message": "Merge branch 'remove-geographic-lib' of github.com:nebudev14/gtsam into remove-geographic-lib"
     },
@@ -4413,7 +7095,7 @@
     {
       "sha": "5d1a4592208791f5a9927107b371a3063316640a",
       "author": "nebudev14",
-      "author_login": "nebudev14",
+      "author_login": "warrenyun",
       "date": "2025-10-07T03:40:00Z",
       "message": "Add correct geographiclib build name on apt"
     },
@@ -4441,7 +7123,7 @@
     {
       "sha": "7c157a39e217b1515ba125e8d11a52cb4c3ddf02",
       "author": "nebudev14",
-      "author_login": "nebudev14",
+      "author_login": "warrenyun",
       "date": "2025-10-06T21:54:37Z",
       "message": "Add back removed conditional for navigation test serialization"
     },
@@ -4476,7 +7158,7 @@
     {
       "sha": "5479714ac7152ff3cd0604fba577e52ee78678dc",
       "author": "Warren Yun",
-      "author_login": "nebudev14",
+      "author_login": "warrenyun",
       "date": "2025-10-03T06:47:24Z",
       "message": "Merge branch 'develop' into remove-geographic-lib"
     },
@@ -4511,14 +7193,14 @@
     {
       "sha": "0af08f7b1d785ce572f112db328e3e769259980d",
       "author": "Warren Yun",
-      "author_login": "nebudev14",
+      "author_login": "warrenyun",
       "date": "2025-10-02T02:14:49Z",
       "message": "Pass geographiclib arg into unix.sh build"
     },
     {
       "sha": "1395f1c2da7a27b62e2ceca0b1a19d39cb981de4",
       "author": "Warren Yun",
-      "author_login": "nebudev14",
+      "author_login": "warrenyun",
       "date": "2025-10-02T02:05:50Z",
       "message": "Update workflows for optional GeographicLib installation testing"
     },
@@ -4595,7 +7277,7 @@
     {
       "sha": "000d419c5f2676f8bf1791dd1cd398d9890d79bb",
       "author": "Warren Yun",
-      "author_login": "nebudev14",
+      "author_login": "warrenyun",
       "date": "2025-10-01T12:55:06Z",
       "message": "Undo formatter artifacts"
     },
@@ -4679,7 +7361,7 @@
     {
       "sha": "1d329bb649b74296ff02465261cec9ddbc561810",
       "author": "nebudev14",
-      "author_login": "nebudev14",
+      "author_login": "warrenyun",
       "date": "2025-09-29T14:05:45Z",
       "message": "Fix navigation unit tests, test new CMAKE structure"
     },
@@ -5281,14 +7963,14 @@
     {
       "sha": "eb7343b53b79558157874290c1733502d616c5ff",
       "author": "nebudev14",
-      "author_login": "nebudev14",
+      "author_login": "warrenyun",
       "date": "2025-09-17T06:52:04Z",
       "message": "Rearrange geographiclib finding process, only build specific unit tests if lib is found"
     },
     {
       "sha": "dd56ea2c5a50159c229ac30de0ee005b246c43ee",
       "author": "nebudev14",
-      "author_login": "nebudev14",
+      "author_login": "warrenyun",
       "date": "2025-09-15T07:53:21Z",
       "message": "Get rid of Geographiclib from 3rd party folder entirely"
     },
@@ -84297,14 +86979,14 @@
     {
       "sha": "a4fac2ab621092c57da7a70ea8bce968f41d4ee5",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-04-12T19:38:40Z",
       "message": "added cout style print statements for similarity"
     },
     {
       "sha": "226f6ad0cec2bd68d8d0726d90647020672636a6",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-04-11T14:28:44Z",
       "message": "added sift index options to dataset for reassosiation of data"
     },
@@ -87384,7 +90066,7 @@
     {
       "sha": "52b0ac8af33bdf98bc45a19fb21b4891781ef972",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-02-12T19:10:07Z",
       "message": "removed MultiDisparityFactor"
     },
@@ -87398,49 +90080,49 @@
     {
       "sha": "91b16766dd4566b0524a911d87ef4ef6f2d8f48f",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-02-12T14:52:12Z",
       "message": "fixed the resizing issues. Kudos to Jenkins for catching that !"
     },
     {
       "sha": "ce85eecaff5360f4c7c4b5fbb5187deda74bdd99",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-02-12T13:22:25Z",
       "message": "fixed formatting issues"
     },
     {
       "sha": "e4a6a2a95115a8fe014376ba788c9d9020c486c3",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-02-12T12:48:20Z",
       "message": "fixed OrientedPlane3Factor."
     },
     {
       "sha": "493a4f7f86117d74db86a94766c26eac92808b63",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-02-11T21:56:26Z",
       "message": "changed optional matrices to Optional Jacobians"
     },
     {
       "sha": "a6ee1231a0eee56479f4173c68b7b6b8ed55f872",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-02-11T21:49:56Z",
       "message": "Make check works. But ISAM segfaults."
     },
     {
       "sha": "d771710a68cdc954775c4c4231eb491383076f18",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-02-11T19:46:02Z",
       "message": "testOrientedPlane3 works. Still have to change boost::optional to Optional Jacobian"
     },
     {
       "sha": "aefd213cbaeb0293f8137160825d3aa16d915808",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-02-11T19:45:13Z",
       "message": "added unitVector() function to Unit3"
     },
@@ -87461,7 +90143,7 @@
     {
       "sha": "1b634b5472de74e73f5d8258c4210c3a78e0c2fa",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-02-11T18:28:51Z",
       "message": "Merge remote-tracking branch 'origin/develop' into feature/oriented_plane3"
     },
@@ -88056,14 +90738,14 @@
     {
       "sha": "e1ae980d455945ec401af1ec762b74b4f8d4a2e7",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-01-21T18:16:13Z",
       "message": "Fix for #204\n\nint to size_t conversions and few others"
     },
     {
       "sha": "be37e1ed0540e403d4d51bd6f058379cefcf0cde",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-01-21T18:02:35Z",
       "message": "Fix for Issue #201\n\nIt seems like MSVC was unable to identify the template specialization\nfor the 'const' keyword. So added a specialization in each of these\nfiles for that"
     },
@@ -88329,21 +91011,21 @@
     {
       "sha": "69deb225b8aac4198d0d552d01fdeebe59ef3871",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-01-14T00:23:52Z",
       "message": "changed bind to boost::bind"
     },
     {
       "sha": "9c4942021a74ef58565f4f077038692a48979d77",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-01-14T00:23:23Z",
       "message": "fixed some coding error"
     },
     {
       "sha": "8bd03e7e50da354cc4242f1a534e56361f1bb34c",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2015-01-14T00:22:46Z",
       "message": "dllimport does not allow definition in header"
     },
@@ -91269,7 +93951,7 @@
     {
       "sha": "a5877a96b89e949615a15af4a0fc72d63189b9f9",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-05T21:01:10Z",
       "message": "@dellaert. Works with quaternion switch on in gcc 4.7, 4.8 and MSVC 2012. Pls Merge if compiles on MAC"
     },
@@ -91318,7 +94000,7 @@
     {
       "sha": "f5db91a56fefdcc49a91827d2cc26f5d061d8210",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-05T16:08:13Z",
       "message": "works on gcc 4.8"
     },
@@ -91612,7 +94294,7 @@
     {
       "sha": "bd6f210b877a42868ca3bab880e506a3954577d1",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-04T14:36:00Z",
       "message": "changed << to =. gives error because range() was removed from PinholeCamera.h ?"
     },
@@ -91794,21 +94476,21 @@
     {
       "sha": "cabf17f294739d870b4f5ab0d134c9f9a7418342",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-03T23:23:08Z",
       "message": "fixed DLT to constant sized matrices"
     },
     {
       "sha": "30b77d73e73968655021ba4776e903c82ac879b2",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-03T21:39:15Z",
       "message": "commited the wrong file. This one compiles"
     },
     {
       "sha": "0f95890215b3979e0d6b926104c40a5c8a9728e7",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-03T21:34:58Z",
       "message": "done with geometry"
     },
@@ -91843,7 +94525,7 @@
     {
       "sha": "aad0b2876b023d60d461a054205a59c234c42140",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-03T20:16:55Z",
       "message": "Changed Matrix.h to correct return values amd impleemnted rectangular matrix types.\nAlso changed block operations to <<"
     },
@@ -91948,14 +94630,14 @@
     {
       "sha": "deff8b1e25109349345c69aca976a4c2e393bf7e",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-03T16:27:18Z",
       "message": "fixed the (*) to -> and code some more code beautification."
     },
     {
       "sha": "7116661a2e12dab77557f43a1d62194a0c09d3e3",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-03T15:57:42Z",
       "message": "changed naming convention of const matrices to _DxD. @dellaert"
     },
@@ -91983,7 +94665,7 @@
     {
       "sha": "4e557d38e68b44d7bdf967b6aee174e7c349146e",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-03T14:59:10Z",
       "message": "updated Matrix.h with commonly used matrices."
     },
@@ -92123,21 +94805,21 @@
     {
       "sha": "a8c15103433f3475c0930103a813df2e7788045f",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-02T19:20:23Z",
       "message": "fixed all. Cant deal with conservative resize becaue this is dependent on the template dimension. Maybe OptionalJacobian<3,dimK> or somehting like that ?"
     },
     {
       "sha": "7138263d85f3100bd2ed90461876d53bbf26a3ac",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-02T18:49:03Z",
       "message": "completed essentialmatrix."
     },
     {
       "sha": "22bbde6fe02b4a95af0ad676f2192c31fc2747db",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-02T17:40:18Z",
       "message": "completed all calibration files"
     },
@@ -92305,7 +94987,7 @@
     {
       "sha": "595afb51fe65b06f00f57b7715843f40bc64cb57",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-01T23:20:03Z",
       "message": "fixed Rot3(). @dellaert, I will do the '->', Identity(), setZero() etc . once I am fully done with geometry."
     },
@@ -92333,7 +95015,7 @@
     {
       "sha": "1b2d86929a37bb141b238a20ae497b766a687477",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-01T20:52:30Z",
       "message": "partially fixed Pose3(). Also adressed some of frank's comments from previous commits"
     },
@@ -92375,7 +95057,7 @@
     {
       "sha": "ccda2e1b3b75df4e3048c6946107a9e9971f67ad",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-01T19:29:32Z",
       "message": "replaced block with <> to identify sizes at compile time."
     },
@@ -92417,7 +95099,7 @@
     {
       "sha": "96f2c8eebeb68221057545580d63ac451fe2d17a",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-01T15:57:36Z",
       "message": "removed unecessary Z12"
     },
@@ -92431,7 +95113,7 @@
     {
       "sha": "490e75b103046421c523e721323008f0f27a2165",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-12-01T15:51:01Z",
       "message": "finished Pose2.cpp using @dellaert 's temporary matrices idea. Still have a couple of functions that are not fixed for instance wedge<Pose2>, a template specialization from Lie.h."
     },
@@ -92634,14 +95316,14 @@
     {
       "sha": "bee32cc4722b9972d4bb200cdfcac23f9518c9de",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T23:01:15Z",
       "message": "Rot2 done, make check works"
     },
     {
       "sha": "186b01fd71f7dc61384973d7a65cbfd0a36e6212",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T22:49:01Z",
       "message": "Done with Point3 and fixed size matrices. make check works"
     },
@@ -92676,21 +95358,21 @@
     {
       "sha": "d9b6aed23cf22d450f288e42fc4151e8e4bb8242",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T22:24:02Z",
       "message": "Point2 changed to fixed size matrices. Make check works"
     },
     {
       "sha": "73564f1170d4f2e9fc1fbfc20fe431972de1b4ea",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T22:07:26Z",
       "message": "removed unecessary code"
     },
     {
       "sha": "c250f1d732f2d234ceb24c8a644a46134fcf8363",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T22:06:03Z",
       "message": "removed unecessary code"
     },
@@ -92711,7 +95393,7 @@
     {
       "sha": "ca9c66073feb8352c5448db9941949bf0e0b5cdd",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T21:09:46Z",
       "message": "Rot2 rotate() and unrotate() changes to OptionalJacobians"
     },
@@ -92739,14 +95421,14 @@
     {
       "sha": "010631a2eb373f474a2bcc1dc4d8d528d1be76dc",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T20:45:37Z",
       "message": "removed unecessary block oprations"
     },
     {
       "sha": "8457ef4182595f10a6839b975687b4ed5215c67a",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T20:42:50Z",
       "message": "make check works in this commit"
     },
@@ -92781,14 +95463,14 @@
     {
       "sha": "9137123f5f005db0674d4a11888331258bd726c9",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T16:59:32Z",
       "message": "added OptionalJacobian to relativeBearing"
     },
     {
       "sha": "61d9948c3d0edc34e626be29d126fa81917640d6",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T16:54:27Z",
       "message": "added more typedefs for matrices"
     },
@@ -92844,21 +95526,21 @@
     {
       "sha": "2c4adcc6af83b8827273404e51c49b7a63d976bf",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T13:33:35Z",
       "message": "replaces insertsub in Pose2. make check works. Are all functions in Matrix.h required ?"
     },
     {
       "sha": "bbe657d19d1f9eef561f1174bad90051cf060c78",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T13:32:52Z",
       "message": "Fixed REturn Value of Matrix() in Rot3"
     },
     {
       "sha": "0ac6c8b80bdc539857a286a9952617b1ce0bd24a",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T13:32:35Z",
       "message": "Fixed the return value of Rot3"
     },
@@ -92942,7 +95624,7 @@
     {
       "sha": "85032364f124f8b3aa3817b724a86c9d8b08e176",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-30T00:36:43Z",
       "message": "as @cbeall3 pointed out, Matrix(3,3) is still a dynamic Matrix. so changed this to Matrix3"
     },
@@ -92956,21 +95638,21 @@
     {
       "sha": "72164170179d3d8fd11d45b193b76a93bd87d74e",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-29T21:54:21Z",
       "message": "changed eye() to Identity()"
     },
     {
       "sha": "296de694119588d4b3a031f25cf53df730d3751c",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-29T21:35:27Z",
       "message": "Not sure if you really need this becasue bearing and transform_to have already got OptionalJacobian. But I guess it won't hurt."
     },
     {
       "sha": "1ccb395a6c9301f8eeff929b54e5fb380774f411",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-29T21:27:49Z",
       "message": "changed return value of adjoint map to Matrix3 and also updated the inverse factor os Pose2"
     },
@@ -92984,21 +95666,21 @@
     {
       "sha": "b4ee5e11052e2cb8358e4e9196796230dc333871",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-29T20:42:21Z",
       "message": "between factor in Cal3_S2"
     },
     {
       "sha": "708a3d69e8553feb19397f7c2bcc92a0905a938a",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-29T20:41:19Z",
       "message": "ignore file for QtCreator IDE"
     },
     {
       "sha": "4d495a0267d217e1e6b66279526b06c66c3f73ba",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-29T20:39:43Z",
       "message": "changed the between factor in Pose2 using Optional Jacobian. This fixes build errors in unstable also."
     },
@@ -93341,7 +96023,7 @@
     {
       "sha": "c9936763e29530fce51487656815d9a06c87778e",
       "author": "nsrinivasan7",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-11-27T15:34:44Z",
       "message": "testCal3S2"
     },
@@ -99956,14 +102638,14 @@
     {
       "sha": "921a18ae272c002199ccd1db8fcf3d593b5377cf",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-06-20T22:43:08Z",
       "message": "fixed windows build issues with chris"
     },
     {
       "sha": "f5b3c75133381560940d65ec691b04cf9c12ec50",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-06-20T18:28:18Z",
       "message": "Fixes for windows\n\nSeems like a default constructor for KeyInfoEntry() is needed"
     },
@@ -100537,21 +103219,21 @@
     {
       "sha": "19b7734a97dfa8e4cc00f2f9db0fcc9403a60fd0",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-05-31T20:21:55Z",
       "message": "Removed unnecessary file"
     },
     {
       "sha": "cd1b503985af6a7f3354466da81fda92db702f68",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-05-31T20:13:29Z",
       "message": "comments explaining the funtion"
     },
     {
       "sha": "34962d46691fb97165909ad7da690dff0f1dff12",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-05-31T20:03:16Z",
       "message": "removed debug statement"
     },
@@ -100565,21 +103247,21 @@
     {
       "sha": "afcddf823a2e3a78c906065c04a8a4809beb86f2",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-05-31T19:53:41Z",
       "message": "unit test now works"
     },
     {
       "sha": "bdeeb48c6e1fe8c8e89efaefa33001235d0e9f7a",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-05-31T19:52:40Z",
       "message": "removed rewritten file"
     },
     {
       "sha": "6e0c2f8560f68105f17655849cbc645818987010",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-05-31T19:52:06Z",
       "message": "merge changes"
     },
@@ -100726,14 +103408,14 @@
     {
       "sha": "120723b718fa26806b821d887caebe50c47886b5",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-05-30T20:41:45Z",
       "message": "ignore the rewritten file"
     },
     {
       "sha": "0e40be46ae3432c15e5601f5547648bf3ed78b7a",
       "author": "balderdash-devil",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-05-30T20:39:21Z",
       "message": "removed the rewritten file"
     },
@@ -101286,14 +103968,14 @@
     {
       "sha": "b08894564146d252c4a5de019ad40783c5cdd6b3",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-05-22T17:33:02Z",
       "message": "In response to Chris's comment"
     },
     {
       "sha": "814b01a995f54911d1c35d61aa4e5b7cd2162c0d",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-05-22T16:09:31Z",
       "message": "Added a fix to install unsupported Eigen"
     },
@@ -104520,7 +107202,7 @@
     {
       "sha": "734f0fbdf327195cd19f527b219885d4e66b0d09",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-02-03T22:26:09Z",
       "message": "Working copy of multi view disparity factor"
     },
@@ -104667,70 +107349,70 @@
     {
       "sha": "2817a059119315243bca57fc938fcd7c02171ddc",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-31T23:11:50Z",
       "message": "Added camera pose and image co-ordinate measurements"
     },
     {
       "sha": "a75df298d77f44a652c406fc9625bc16e7b9d417",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-31T20:33:02Z",
       "message": "Fixed Link errors ,etc for Multi-Disparity Factor"
     },
     {
       "sha": "a1ef0c9c420af8b3e627138f80eb898cdc36e9e9",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-31T18:12:59Z",
       "message": "Turns out that you can use it with ::Sigmas. So added SharedIsotropic\nnoise model back in"
     },
     {
       "sha": "ca255a4cee768f09f257da3429acab6ccc22681f",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-31T16:57:50Z",
       "message": "Removed shared pointer to Isotropic becasue it has a protected\nconstructor"
     },
     {
       "sha": "2500bfce7351c16e73da78a86e2c2ff35d119edb",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-31T16:42:47Z",
       "message": "Added a shared pointer for Isotropic Noise model"
     },
     {
       "sha": "ed896ee286577ff592c166b9cc592d9536a3e394",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-31T15:49:30Z",
       "message": "Added multi-view disparity factor"
     },
     {
       "sha": "2f3845069686cead98b05157598bfb84d1b6d0ed",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-31T15:48:55Z",
       "message": "Added inline"
     },
     {
       "sha": "3c21c31353994e6bfc349cf9af1f4b1bffeeb61e",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-31T15:47:15Z",
       "message": "Renamed landmarkSymbol_ to landmarkKey_"
     },
     {
       "sha": "411d3a22736fd6b4b61107a31c4048c49c804c5e",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-31T15:44:19Z",
       "message": "Changed unit test from symbol to key"
     },
     {
       "sha": "2b06c8ad3690b53d324b54712465675c538ca801",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-31T15:43:54Z",
       "message": "Changes Symbol to Key in Prior Factor. Can remove \"symbol.h\" after\nAlex's Change"
     },
@@ -104779,14 +107461,14 @@
     {
       "sha": "89b582d1480ca116a4c3c138f8015677aceb7d7a",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-30T18:05:55Z",
       "message": "1 .Changed wrongly named getmultipleNormal() to normal\n2. Added more limnearization points in unit test."
     },
     {
       "sha": "08b8e56579f38b087d82b8f8fd52419c02c79af1",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-30T16:00:24Z",
       "message": " Added unit tests for OrientedPlane3DirectionPrior"
     },
@@ -104800,14 +107482,14 @@
     {
       "sha": "9876537252c2ea7c1da19adf535a690b8d0eef0b",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-30T03:26:20Z",
       "message": "added"
     },
     {
       "sha": "a8e54f53dc927be7aa0ecf30f3589670523aaa6a",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-30T03:26:02Z",
       "message": "added Prior Factor for oriented Planes"
     },
@@ -104835,7 +107517,7 @@
     {
       "sha": "0b29073c0b6401cf185817454147639f214da0b6",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2014-01-30T02:00:45Z",
       "message": "added a prior factor for plane orientation"
     },
@@ -111191,14 +113873,14 @@
     {
       "sha": "3200c999b24e3cd73cda87c9cdd26a4722a48baf",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2013-08-02T17:00:22Z",
       "message": "function for computing log-determinant"
     },
     {
       "sha": "74f7e3e16a2794042f1f2a42b79571baef7eafad",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2013-08-02T16:59:46Z",
       "message": "added a funtion for computing log-Determinant"
     },
@@ -113326,7 +116008,7 @@
     {
       "sha": "edffa347a845c043aaa936670bda85c206912d89",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2013-06-06T02:23:20Z",
       "message": "added documentation for noisemodel"
     },
@@ -128677,7 +131359,7 @@
     {
       "sha": "905377efb630e981d1fb303f0936a733796b5d84",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2011-10-21T18:05:32Z",
       "message": "Compile changes for matlab - still doesn't work"
     },
@@ -129412,7 +132094,7 @@
     {
       "sha": "3014daa1405b8bb9b19e18804446f76cbc7354ef",
       "author": "Natesh Srinivasan",
-      "author_login": "balderdash-devil",
+      "author_login": "nateshsrinivasan",
       "date": "2011-09-09T02:34:29Z",
       "message": "Updated the Doxygen style Comments on NonlinearOptimizer.h"
     },

@@ -1,12 +1,146 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:15:47Z",
+    "fetched_at": "2026-05-06T19:51:33Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "rcutils"
+    "repo": "rcutils",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "bfa86e32bdb3f2f67ddfb156c8e0898edf7f9609",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:34:17Z",
+      "message": "7.2.0"
+    },
+    {
+      "sha": "72631a4f0990661a25bb193abe913994c84155e2",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:34:10Z",
+      "message": "Changelog.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "96aea05e6ce03b851d1123e29faa1d7f8665b6bc",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-22T23:21:30Z",
+      "message": "7.1.1"
+    },
+    {
+      "sha": "1460139688e02cf2e66f29435b0b16df33632c56",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-22T23:21:15Z",
+      "message": "Changelogs\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "e132faacfb2629e397fc230ee344ae350e31abd5",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-22T23:20:31Z",
+      "message": "Add buildtool_export_depend on ament_cmake_ros_core (#558)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "717be79db2177c80b518d95ddb12d4721f484a76",
+      "author": "Miguel Company",
+      "author_login": "MiguelCompany",
+      "date": "2026-04-22T15:11:51Z",
+      "message": "fix: typo in parameter documentation for overwrite (#557)\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>"
+    },
+    {
+      "sha": "a7d947e5d7248be23d75f9600c4194901cf0a2ba",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-21T20:53:41Z",
+      "message": "7.1.0"
+    },
+    {
+      "sha": "76fb7f3aef8ab64647766a0ade987046d9cb0564",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-21T20:53:16Z",
+      "message": "Changelogs generated with gemini\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "f40bb9fba15e45335f86be337257d68061be4db4",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-21T20:51:04Z",
+      "message": "Remove ATOMIC_VAR_INIT (#556)\n\n* Remove ATOMIC_VAR_INIT\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n* Try {} for Windows\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n---------\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "94c6b359c879051c95e1a47ac1f9d7b55d05e1fc",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-17T21:35:20Z",
+      "message": "Use ament_set_default_language_standards from ament_cmake_core (#548)\n\n* Use ament_set_default_language_standards from ament_cmake_core\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\n\n* use ament_cmake_ros\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\n\n* Update CMakeLists.txt\n\nCo-authored-by: Michael Carlstrom <rmc@carlstrom.com>\nSigned-off-by: Alejandro Hernández Cordero <ahcorde@gmail.com>\n\n* fix: Fix compilation of downstream packages\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* chore: Fix lint waring\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n---------\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\nSigned-off-by: Alejandro Hernández Cordero <ahcorde@gmail.com>\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\nCo-authored-by: Michael Carlstrom <rmc@carlstrom.com>\nCo-authored-by: Janosch Machowinski <J.Machowinski@cellumation.com>"
+    },
+    {
+      "sha": "0afe4f1b2a192a7e1bdf133ea0d616a7f6203d61",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-04-15T15:22:49Z",
+      "message": "use uncommon variable name in macro to avoid being overwritten. (#551)\n\nSigned-off-by: Tomoya Fujita <tomoya.fujita825@gmail.com>"
+    },
+    {
+      "sha": "8bba7077a171ac54586292ce5dd21f51bac8b698",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-14T18:58:34Z",
+      "message": "7.0.9 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "cb7b71197b8bf8390d8da14777e76eca965cb258",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-04-11T23:05:26Z",
+      "message": "remove ament_export_link_flags() for atomic operations. (#528)\n\n* remove ament_export_link_flags() for atomic operations.\n\nSigned-off-by: Tomoya.Fujita <tomoya.fujita825@gmail.com>\n\n* adjust the comment.\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n---------\n\nSigned-off-by: Tomoya.Fujita <tomoya.fujita825@gmail.com>\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "974a1b1b0158f8bda8253396be8b777f4d23ac75",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-10T00:31:24Z",
+      "message": "Use less common variable name in macro (#550)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "cfff5e52ebcc6c166cda805bd68484de177ae560",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:32:56Z",
+      "message": "7.0.8"
+    },
+    {
+      "sha": "4f1d22d2a62f597d7deb0fefb69562d7f37321d1",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:32:50Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "4b4bb326f389f2d9c001f095c25e16e44accd4de",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-03T12:38:08Z",
+      "message": "Fix missing include for std::get_time (#549)\n\nUncovered when using system gtest version\n\nPart of https://github.com/ament/googletest/issues/37\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "054468dc94d01be2310bb85ae3f0d9bdc2bc9e59",
+      "author": "Michael Carroll",
+      "author_login": "mjcarroll",
+      "date": "2026-03-17T14:44:22Z",
+      "message": "7.0.7\n\nSigned-off-by: Michael Carroll <mjcarroll.oss@gmail.com>"
+    },
+    {
+      "sha": "193d3195a27e7979d573254099e9d49d86d23573",
+      "author": "EddyGharib",
+      "author_login": "EddyGharib",
+      "date": "2026-03-16T16:43:02Z",
+      "message": "Fix gcc 15.2.1 warning for discarding 'const' qualifier (#547)\n\nSigned-off-by: Eddy Gharib <eddy.gharib@idealworks.com>"
+    },
     {
       "sha": "a663ed7468f15f9f2ee99e6cc727aa35300bb3cf",
       "author": "Barry Xu",
@@ -269,7 +403,7 @@
     {
       "sha": "2af780a183365a92c790ec25c16615af096e72a6",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-03-21T14:33:41Z",
       "message": "Switch to ament_cmake_ros_core package (#489)\n\nSigned-off-by: Scott K Logan <logans@cottsay.net>\nCo-authored-by: Scott K Logan <logans@cottsay.net>"
     },
@@ -2145,7 +2279,7 @@
     {
       "sha": "fe215b4a3db580358f09bda6269e1356165fa920",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-18T23:40:29Z",
       "message": "0.8.4\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2229,7 +2363,7 @@
     {
       "sha": "54ecb72a3784cc54d361f38bb9cab5bad7172772",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-09-24T17:22:49Z",
       "message": "0.8.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2285,7 +2419,7 @@
     {
       "sha": "ea283cb8c2bd12bc279c9ea60eded5aae9cc02ad",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-29T23:57:32Z",
       "message": "0.7.3\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2327,7 +2461,7 @@
     {
       "sha": "627767f39b8a5b4f2c8284c2cf279d6284ea2651",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-08T21:02:29Z",
       "message": "0.7.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2726,14 +2860,14 @@
     {
       "sha": "9092a2581aba9be2a44f90a646e75f8d129ccdfa",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-05-01T21:39:40Z",
       "message": "Merge pull request #100 from ros2/misra_fixup\n\nMISRA Fixup: #if -> #ifdef"
     },
     {
       "sha": "79a929621c7a8e406f0cba257b8a42d372f49e00",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-04-23T15:12:49Z",
       "message": "Change #if to #ifdef."
     },

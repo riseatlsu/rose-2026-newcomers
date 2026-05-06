@@ -1,12 +1,83 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:09:25Z",
+    "fetched_at": "2026-05-06T18:58:28Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "launch"
+    "repo": "launch",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "06308316b46a734188a6688603763185d2b3de54",
+      "author": "Michael Carroll",
+      "author_login": "mjcarroll",
+      "date": "2026-05-05T07:26:44Z",
+      "message": "Fix Pytest 8/9 compatibility and coroutine leaks in launch_pytest (#972)\n\nThis commit addresses two issues:\n1. Renames deprecated path argument to module_path/collection_path in pytest hooks to support Pytest 8/9.\n2. Ensures LaunchService run_async task is always awaited by registering the finalizer earlier and passing the task explicitly.\n\nAssisted-by: Gemini CLI:2.0-Flash [run_shell_command, replace, git, gh]\n\nSigned-off-by: Michael Carroll <mjcarroll.oss@gmail.com>"
+    },
+    {
+      "sha": "a5a6dd7eb7865dbc64d0e18f0229b0ebad826082",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:19:28Z",
+      "message": "3.9.7"
+    },
+    {
+      "sha": "5cd4b7238098067577462c3a2ed191d021c2e3b2",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:19:23Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "b51d67a0fb3c572a8255855ac73364ca53ed3691",
+      "author": "Auguste Lalande",
+      "author_login": "augustelalande",
+      "date": "2026-04-01T07:31:08Z",
+      "message": "Correct typos (#961)\n\nSigned-off-by: augustelalande <auguste.lalande@gmail.com>"
+    },
+    {
+      "sha": "aec653a77cc1112597d3f4bfa9fa0cc339243aae",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-31T01:59:24Z",
+      "message": "Fix test_io_tests for Ubuntu26 (#960)\n\n* fix test_io_tests\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Fix other test case\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n---------\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "544417b2632f7282989998ecedfb01f5158231ae",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-25T01:23:07Z",
+      "message": "fix regressions (#959)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "40422a85d60055892ef720f2c72955deaa67b6d1",
+      "author": "Daisuke Nishimatsu",
+      "author_login": "wep21",
+      "date": "2026-03-24T15:51:15Z",
+      "message": "fix: add get_launch_test_fixture_scope for pytest compatibility (#949)\n\n* fix: add get_launch_test_fixture_scope for pytest compatibility\n\nSigned-off-by: wep21 <daisuke.nishimatsu1021@gmail.com>\n\n* Use _pytest.fixtures.getfixturemarker()\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n* Remove now unused imports\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n---------\n\nSigned-off-by: wep21 <daisuke.nishimatsu1021@gmail.com>\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\nCo-authored-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "2ef03440536e357009fc1a7087259ce1e2ea2e9e",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-18T09:52:41Z",
+      "message": "Fix flake8 (#952)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "84935debdcc396fd08623e14f1836a2c07b68c20",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-01T17:37:27Z",
+      "message": "hotfix (#950)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "7b15f52c9ba0d14175468672994c66ed372d8f47",
+      "author": "David V. Lu!!",
+      "author_login": "DLu",
+      "date": "2026-02-28T03:59:12Z",
+      "message": "Declare Boolean Launch Argument (#944)\n\n* Declare Boolean Launch Argument\n\nSigned-off-by: David V. Lu <davidvlu@gmail.com>\n\n* PR Feedback\n\nSigned-off-by: David V. Lu <davidvlu@gmail.com>\n\n---------\n\nSigned-off-by: David V. Lu <davidvlu@gmail.com>"
+    },
     {
       "sha": "cf96072c2045e821eecf43c80c326ab74cb74b7a",
       "author": "Christophe Bedard",
@@ -2159,7 +2230,7 @@
     {
       "sha": "0a49508f716c498f3f4acee6dfaf21f25e6bca6f",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-04-24T20:10:27Z",
       "message": "0.10.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2376,7 +2447,7 @@
     {
       "sha": "20d7adc1fdcbca1dfd2a709809ffd8d35f95b7b4",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-08T21:47:23Z",
       "message": "0.9.4\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2852,7 +2923,7 @@
     {
       "sha": "a0be2bf295d34099b7e51e9dcc1d2b1a1a4fac15",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-21T00:54:41Z",
       "message": "0.8.2\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2950,7 +3021,7 @@
     {
       "sha": "d9def23d24b500c7c4b10f79297059b793b27152",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-08T21:21:59Z",
       "message": "0.8.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -3286,7 +3357,7 @@
     {
       "sha": "282fb0857659088145ceac85aa732d5538d3ce70",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-11-15T20:58:45Z",
       "message": "Ensure that shutdown event is handled correctly (#154)\n\nThere is a potential race condition in bewteen when the shutdown event\r\nis emitted and the rest of the shutdown handling code.  This introduces\r\nan additional await to ensure that the event is emitted before\r\nproceeding."
     },
@@ -3979,14 +4050,14 @@
     {
       "sha": "6a23bbf01414bc6afd458a43336f6cd4be7eab87",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-30T01:53:32Z",
       "message": "lint (#29)"
     },
     {
       "sha": "02741040aede59ffa313b4d1da0653ead3bdae34",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-29T22:45:38Z",
       "message": "Add ignore signal exit handler (#27)\n\n* Add ignore signal exit handler which ignores SIGINT and SIGTERM received from launch\r\n\r\n* Add terminated_from_launch state in task_state"
     },
@@ -4091,7 +4162,7 @@
     {
       "sha": "7886a66af4fb32a19b68644f90e5c89e59d7f40f",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-17T00:57:24Z",
       "message": "Merge pull request #19 from ros2/complete_matching\n\nComplete matching"
     },

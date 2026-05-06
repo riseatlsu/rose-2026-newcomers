@@ -1,12 +1,398 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:27:03Z",
+    "fetched_at": "2026-05-06T18:53:46Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros-controls",
-    "repo": "ros2_control"
+    "repo": "ros2_control",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "0f36dc98bff7fa6892887a38178ab61174c5c669",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-05-01T16:07:46Z",
+      "message": "Bump version of pre-commit hooks (#3259)"
+    },
+    {
+      "sha": "9eac211ab6cf8b7a87688d0d012e870981746bec",
+      "author": "kamal2730",
+      "author_login": "kamal2730",
+      "date": "2026-05-01T11:47:47Z",
+      "message": "Add tests for duplicate prevention (fixes #2952) (#3189)"
+    },
+    {
+      "sha": "6481c2b526f5246701fa476edca99213ab69ae67",
+      "author": "Shahazad Abdulla",
+      "author_login": "ShahazadAbdulla",
+      "date": "2026-04-27T20:37:44Z",
+      "message": "[doc] Add dedicated documentation page for running controllers asynchronously (#3195)"
+    },
+    {
+      "sha": "26fb9faf37d40b38361d4b15ee595c1859ec228c",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-27T08:53:12Z",
+      "message": "Bump C++ version to C++20 (#3253)"
+    },
+    {
+      "sha": "4f21bef24044340f89cad7ccdff57d2a6a0dc5bb",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-24T07:44:13Z",
+      "message": "Remove removed packages from CI config (#3249)"
+    },
+    {
+      "sha": "cd704074053749f585e0171cea0366cab2d9fa43",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-23T17:11:14Z",
+      "message": "6.7.0"
+    },
+    {
+      "sha": "7c6905f26360ef946be59c3f64a4639b05bae3b0",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-23T17:10:48Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "6b58637b57230dc38aa94155824e298965be3e4e",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-23T11:30:17Z",
+      "message": "Fix C++20 behavior changes of `std::from_chars` (#3244)"
+    },
+    {
+      "sha": "36a104d3ab200d3858ae32391bdb003376f09592",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-23T11:26:20Z",
+      "message": "Fix LNK2005 in joint*limiter (#3243)"
+    },
+    {
+      "sha": "c178e16cc0fcaf6b929d9321bbf51ba377f4370a",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-20T19:22:39Z",
+      "message": "Add missing `charconv` header (#3234)"
+    },
+    {
+      "sha": "c0f21c456ca828398380e7ba44938937f27693bf",
+      "author": "Shlok Mehndiratta",
+      "author_login": "shlok-mehndiratta",
+      "date": "2026-04-19T21:12:54Z",
+      "message": "refactor: replace deprecated ros2param API with native rclpy parameter clients (#3210)"
+    },
+    {
+      "sha": "35c8db97ccedd90899a3abef6bc10bd7f502a848",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-17T18:12:36Z",
+      "message": "6.6.0"
+    },
+    {
+      "sha": "6082e7b0542cabf73b162833ae5042933b871820",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-17T18:12:30Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "0870f0ec33542ed82f590b97fccba902e92474a4",
+      "author": "Naitik",
+      "author_login": "naitikpahwa18",
+      "date": "2026-04-15T19:16:42Z",
+      "message": "Add 6D robot description to ros2_control_test_assets (#3032)"
+    },
+    {
+      "sha": "b99368e3cf3d0faf9068269d41b0aeda2dd21057",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-14T15:59:38Z",
+      "message": "Change windows CI to semi-binary build (#3221)"
+    },
+    {
+      "sha": "7c5e76766307705b3ef0c28247a17c91814fb311",
+      "author": "Naitik",
+      "author_login": "naitikpahwa18",
+      "date": "2026-04-14T06:29:15Z",
+      "message": "Unify transmission tests using shared minimal robot URDF in test assets (#3031)"
+    },
+    {
+      "sha": "a82e34bcc08c72ffc4d0663009ce2014e21600a8",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-13T19:38:32Z",
+      "message": "Add test_utils file for transition tests (#3048)"
+    },
+    {
+      "sha": "60a72444f3bb5c23e16c7ba93b37571ed4ecf1e5",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-09T11:13:17Z",
+      "message": "lexical_casts: use gMock instead of gTest (#3204)"
+    },
+    {
+      "sha": "308e4aab78958b730d847c0054c69f2cefabd8db",
+      "author": "Shlok Mehndiratta",
+      "author_login": "shlok-mehndiratta",
+      "date": "2026-04-08T16:54:51Z",
+      "message": "[CM] Migrate controllers_lock_ to RT-safe PI recursive mutex (#3197)"
+    },
+    {
+      "sha": "64f9645a6c948ad9ecf4bb1a51746f7227c45e38",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-07T20:00:18Z",
+      "message": "Fix RCLCPP_VERSION_GTE for add_node (#3198)"
+    },
+    {
+      "sha": "bb07fdd55a59ea750f06bb2fee7a3a1c113b10dd",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-05T20:19:33Z",
+      "message": "6.5.1"
+    },
+    {
+      "sha": "b5d4c8f7891c526916932818d4a123ac0e9af6be",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-05T20:19:07Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "7aafd1ebbb75b5f3ef574ed0752d3aa6e59ea949",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-05T20:17:52Z",
+      "message": "Fix API breaking change of Executor::add_node (#3080)"
+    },
+    {
+      "sha": "150c84bdeab54c6802e0820b856d417917572c47",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-02T18:19:45Z",
+      "message": "6.5.0"
+    },
+    {
+      "sha": "f45ef9bcd94b707444a6a5cada7cbd69cc1adbb4",
+      "author": "Christoph Froehlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-04-02T18:19:40Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "4c8ff6bcfa36b581e7080458fb59c9c6ce9e06e3",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-04-01T22:14:17Z",
+      "message": "Migrate hardware components to new handle API (#2987)"
+    },
+    {
+      "sha": "963f2c0bf00bbc4fed71e23c9a9df26dc8fcf526",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-04-01T09:43:11Z",
+      "message": "Bump version of pre-commit hooks (#3181)"
+    },
+    {
+      "sha": "3a2d60d7d00e01a6287c78b22a7eab9a116d4b0d",
+      "author": "Khushi Verma",
+      "author_login": "khushijmverma-beep",
+      "date": "2026-03-30T18:41:41Z",
+      "message": "fix: replace broken gdb-refcard link with official sourceware.org source (#3176)"
+    },
+    {
+      "sha": "d87a1b07511f15fc890eb16f07937a7fd96a0fc5",
+      "author": "Michal Sojka",
+      "author_login": "wentasah",
+      "date": "2026-03-30T17:56:15Z",
+      "message": "hardware_interface: Fix build error with GCC 15 (#3174)"
+    },
+    {
+      "sha": "31fa9613f0369ce6daf767217d675193c6205e72",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-28T22:59:37Z",
+      "message": "Activate hardware components by group sequentially (#2984)\n\n* Add first logic to activate components by group\n\n* Add logic to skip rest of the components"
+    },
+    {
+      "sha": "eaf5f49a012323db7aebab200e0a93541d99c1b6",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-28T22:48:32Z",
+      "message": "Add pal_statistics as explicit dependency (#3163)"
+    },
+    {
+      "sha": "64b096324a554ebdeb3503fbce73acbe46b53bc8",
+      "author": "Shlok Mehndiratta",
+      "author_login": "shlok-mehndiratta",
+      "date": "2026-03-28T13:41:47Z",
+      "message": "fix(hardware_interface): include component name in parsing error messages (#3144)"
+    },
+    {
+      "sha": "cec9033b4e4841112c04a9e323035789dce1f762",
+      "author": "Sahil Lakhmani",
+      "author_login": "lakhmanisahil",
+      "date": "2026-03-28T09:51:19Z",
+      "message": "[rqt_controller_manager] show update_rate and is_async in details window (#3154)"
+    },
+    {
+      "sha": "620d4418f1f36d146d97c54876866c7e37f98ebd",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-27T17:30:16Z",
+      "message": "Export information of supported interfaces from transmissions (#3049)"
+    },
+    {
+      "sha": "a583699101f6d84aa7c8f88bf7d873623170d8df",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-25T20:42:16Z",
+      "message": "[Spawner] Allow parsing the parameter files parsed from spawner to controllers (#3136)"
+    },
+    {
+      "sha": "450698af8f997910fd360cf4ced14496fe3eb102",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-24T21:10:07Z",
+      "message": "(win): Remove ninja_packages input (#3146)"
+    },
+    {
+      "sha": "1a35a329b21b842224908e34f59441d1e7b9f2c3",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-23T19:42:31Z",
+      "message": "Install cpp-expected for windows job (#3138)"
+    },
+    {
+      "sha": "152ed06afe897e9f9f8cdd1ab4d116089a241e35",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-14T12:50:46Z",
+      "message": "[Spawner] Fix exception of time.sleep in spawner (#3124)"
+    },
+    {
+      "sha": "91be41ca3308242893626ff169d7c14838693179",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-12T09:12:22Z",
+      "message": "Fix forwarding handle_exceptions parameter to resource manager (#3107)"
+    },
+    {
+      "sha": "254868487bd5b72ae1db64e19cb0e0454c62abb2",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-11T19:02:54Z",
+      "message": "Fix the conditioning in extract_command_interfaces_for_controller method (#3109)"
+    },
+    {
+      "sha": "d4c122db3573af1f44f00e50421ec28839c5a30b",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-11T18:21:50Z",
+      "message": "Protect controller switching, when switching from nonRT loop (#3060)"
+    },
+    {
+      "sha": "9bdf82a2a09dd30854357607c2706ff1368f3eb2",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-11T18:21:26Z",
+      "message": "Stop forwarding controller manager node options (#3016)"
+    },
+    {
+      "sha": "8c8bd837c1f502ed75d16371d8e456e5af913da8",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-10T14:37:45Z",
+      "message": "Run all workflows also on push to cache ccache (#3103)"
+    },
+    {
+      "sha": "344e0d854fc4cbae2564c0aa4d8f241f89896359",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-10T07:23:38Z",
+      "message": "Bump docker/build-push-action from 6 to 7 (#3088)"
+    },
+    {
+      "sha": "17020ff4c1e5ce12cd49ba80a6d46a4479f264e4",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-10T07:23:28Z",
+      "message": "Bump docker/login-action from 3 to 4 (#3087)"
+    },
+    {
+      "sha": "ee0c9f3b0569a5849272c43b7934c80535c42507",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-10T07:23:18Z",
+      "message": "Bump docker/metadata-action from 5 to 6 (#3086)"
+    },
+    {
+      "sha": "39e79656e2cf371669cf73035f179e2635e894b5",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-10T07:23:09Z",
+      "message": "Bump docker/setup-buildx-action from 3 to 4 (#3085)"
+    },
+    {
+      "sha": "27941322a205ef8972dcf41aefe489918c510c55",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-04T09:53:57Z",
+      "message": "[Spawner] Block further SIGINTs with unload_on_kill option (#3075)"
+    },
+    {
+      "sha": "15cd90041585de05e663f3af42bd9e01250aa1e1",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-03T13:04:51Z",
+      "message": "Win-CI: Build also the tests, but don't run them (#3068)"
+    },
+    {
+      "sha": "7aad46d1f253860c3e406de45bf5545c6e4dca5e",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-03T11:42:22Z",
+      "message": "Consistently add <cmath> include with define for windows (#3061)"
+    },
+    {
+      "sha": "5e74ebed3a48e8aa3a27924edcd8bc58f95391a0",
+      "author": "Christoph Fröhlich",
+      "author_login": "christophfroehlich",
+      "date": "2026-03-03T07:59:47Z",
+      "message": "Remove linters from msg package (#3059)"
+    },
+    {
+      "sha": "4c7228fdd0edf40acf0316a2949070bc9d303bea",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-03-02T11:02:19Z",
+      "message": "Bump version of pre-commit hooks (#3055)"
+    },
+    {
+      "sha": "cb9a98307a5ed41322b56cdb9fdb4d5f51ef8738",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-02-26T11:49:56Z",
+      "message": "[Spawner] Allow arguments per controller instead of global args (#2895)"
+    },
+    {
+      "sha": "f10dd93784b153b22d56f2550491098d23ccda82",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-02-25T19:23:29Z",
+      "message": "Add new API for chainable controller interface exporting (#2988)"
+    },
+    {
+      "sha": "1c445c737026e913cc69e980336d5828522afd27",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-02-25T07:36:50Z",
+      "message": "Cache interface name to avoid failing at the destruction time (#3043)"
+    },
     {
       "sha": "ae3d0312fbe1e01e3e7a2f4aa1cd902f96338269",
       "author": "Christoph Fröhlich",

@@ -1,12 +1,34 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T21:18:19Z",
+    "fetched_at": "2026-05-06T19:58:03Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "swri-robotics",
-    "repo": "swri_console"
+    "repo": "swri_console",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "e07b048a7c6aac7e6e5f714e5520db11f2446328",
+      "author": "david.anthony@swri.org",
+      "author_login": "danthony06",
+      "date": "2026-05-06T18:07:49Z",
+      "message": "2.1.3"
+    },
+    {
+      "sha": "4d21e0b9a7a8a8b7925a2771c87b688b6a295f80",
+      "author": "david.anthony@swri.org",
+      "author_login": "danthony06",
+      "date": "2026-05-06T18:07:27Z",
+      "message": "Updating Changelog"
+    },
+    {
+      "sha": "b629cfaedcd813deb032006fedb85adfcff5299d",
+      "author": "Robert Brothers",
+      "author_login": "rjb0026",
+      "date": "2026-05-06T18:06:50Z",
+      "message": "Improve bag reading (#76)\n\n* Opening bag from parent directory so that metadata can be found. Added .db3 as option so both mcap and sqlite3 supported.\n\n* Added some extra safe-guards around reading bags w/ no metadata"
+    },
     {
       "sha": "1c57f48c603fa02728c097712f537ec219430e4e",
       "author": "David Anthony",

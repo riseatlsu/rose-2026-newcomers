@@ -1,12 +1,90 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:58:58Z",
+    "fetched_at": "2026-05-06T19:53:30Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "rosidl_python"
+    "repo": "rosidl_python",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "e210dc31e57ce2701855362499fb14a9e1cb302e",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-05T17:31:51Z",
+      "message": "0.28.0"
+    },
+    {
+      "sha": "ebca44a66dce6971a415410211c393eccc759b10",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-05T17:31:42Z",
+      "message": "Changelog.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "a7e54557a4f6a910f1c4dfa9cf590e36f8828413",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-14T04:23:06Z",
+      "message": "0.27.2 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "be347f187338fb6d9571327780e1e2c3f72dbfac",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-04-11T15:10:21Z",
+      "message": "Use Absolute names for type hints (#258)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "828b3239ce5cb29afc994ff37e128f0e19462009",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T13:28:48Z",
+      "message": "0.27.1"
+    },
+    {
+      "sha": "b645a1f312c1b179aadb16ba56cc2330d751b7f0",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T13:28:44Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "2860e2d0c18e2bb62ea1207145e39182ad57a8c9",
+      "author": "Nadav Elkabets",
+      "author_login": "nadavelkabets",
+      "date": "2026-04-08T01:20:32Z",
+      "message": "Feature: add depends flag for ament_python_install_package (#254)\n\nSigned-off-by: = <elnadav12@gmail.com>"
+    },
+    {
+      "sha": "3ce862fedc5d8c7aeeebb0ec0b1228de58d7f83b",
+      "author": "CY Chen",
+      "author_login": "nvcyc",
+      "date": "2026-04-06T23:01:29Z",
+      "message": "Add support for rosidl::Buffer in rosidl Python path for rclpy (#250)\n\n* Add support for rosidl::Buffer in rosidl Python path for rclpy\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Add missing rosidl_buffer_py dependency\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n* Add owns_rosidl_buffer assignment\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\n\n---------\n\nSigned-off-by: CY Chen <cyc@nvidia.com>"
+    },
+    {
+      "sha": "01af6097d3ca820865df8826e43dafef51760275",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-03-03T17:10:24Z",
+      "message": "0.27.0\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "0f0d8613ce87dd332ae3037be8bb2be709d9bc91",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-03-03T17:10:05Z",
+      "message": "Update changelogs\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "3c3bd8d2cccc66b70bba74ca430221af7d0c8954",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-02T00:16:37Z",
+      "message": "Cast Sequence to list on assignment (with templates) (#249)\n\n* test\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* move check fields generatoin into generate_py_impl\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* init\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* implementation complete\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* add tests for castig\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* remove comment\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* with bonus template\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* fix cmakelist\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* fix merge\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Make check_fields isolated\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n---------\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
     {
       "sha": "aad4cce9aba9d64316b6ffa21df91328a4b4922f",
       "author": "Michael Carlstrom",
@@ -1585,7 +1663,7 @@
     {
       "sha": "92c4eabd8d1d037711a1ac5181a847454a3165f9",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-06-18T21:30:33Z",
       "message": "Generate structures with MISRA-compliant constants. (#274)\n\n* Generate structures with MISRA-compliant constants.\r\n\r\nBecause the underlying type of an enum isn't defined (it should\r\ngenerally be the width of an int), it makes comparisons with the\r\nconstants differ in sign, which is against MISRA rules.\r\n\r\n* Change generated comments and change to tuple.\r\n\r\n* Fix some test warnings with integral constants.\r\n\r\n* Change to constexpr for Windows.\r\n\r\n* Overlooked unescaped newline."
     },
@@ -1641,14 +1719,14 @@
     {
       "sha": "cfedd4afb8383965590f3234c169c6839f16468c",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-05-01T22:24:47Z",
       "message": "Merge pull request #273 from ros2/misra_fixup\n\nChange #if to #ifdef."
     },
     {
       "sha": "3cc9b9b31a7c8335532722b265677e7a4fd6c366",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-04-23T15:37:16Z",
       "message": "Change #if to #ifdef.\n\nNeeded because you can't use preprocessor on undefined variables in\nMISRA."
     },
@@ -2579,7 +2657,7 @@
     {
       "sha": "32eaeebfa5df7df64b5a7a7cb16be79b820e24a3",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-22T18:03:23Z",
       "message": "Fix bug with fastrtps/connext building redundant library (#156)\n\n* Fix bug with fastrtps/connext building redundant library\r\n\r\n* Add a missing dependency export"
     },
@@ -2698,7 +2776,7 @@
     {
       "sha": "d9ba77eb5c25297c6f65160632d89858f60d6d4c",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-03T21:25:47Z",
       "message": "Fix nested messages for introspection C (#141)\n\n* Fix nested messages for introspection C"
     },
@@ -2775,7 +2853,7 @@
     {
       "sha": "9b672006fc7a4108f50a7548d4e7bca818e847f1",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-05-25T16:44:04Z",
       "message": "Document string behavior and initialize to the empty string (#138)\n\n* Document string behavior and initialize to the empty string\r\n\r\n* Check for failure of malloc\r\n\r\n* Return bool out of String init\r\n\r\n* Exit instead of assert"
     },
@@ -2964,7 +3042,7 @@
     {
       "sha": "c0dd6fbccd26bbfdf70b3061e21069ff90094a8c",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-29T22:34:10Z",
       "message": "Get list of typesupports from ament index (#115)\n\n* Get list of typesupports from ament index"
     },
@@ -3069,7 +3147,7 @@
     {
       "sha": "ff37b89ac2b1f8bea2bba94841ba8a839dab7a04",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-24T23:54:16Z",
       "message": "Merge pull request #97 from ros2/c_services\n\nGenerate service header including request and response message"
     },
@@ -3083,7 +3161,7 @@
     {
       "sha": "5752bb68a259ea02034b79de5cba1b63541509b1",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-09T21:02:56Z",
       "message": "Merge pull request #95 from ros2/fail_without_typesupport\n\nFail in rosidl_generator_py if no typesupport implementations found"
     },
@@ -3097,7 +3175,7 @@
     {
       "sha": "c5139620a61d20cc7953fec1425a4f49af266d59",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-09T06:29:27Z",
       "message": "Merge pull request #106 from ros2/fix_inconsistent_dll_linkage\n\nfix inconsistent dll linkage"
     },
@@ -3111,14 +3189,14 @@
     {
       "sha": "d20956f7297e59e5c45c817952aff7ea9a6c8df8",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-04T21:47:04Z",
       "message": "Merge pull request #105 from ros2/python_generator_warnings\n\nFix python generator warnings"
     },
     {
       "sha": "34f3eac2a0ddb26ea2c7903d726b9f98c699c464",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-03T23:35:56Z",
       "message": "Cast float, byte and short data types from Python to avoid warnings on Windows"
     },
@@ -3195,7 +3273,7 @@
     {
       "sha": "51cdff2c02b9044dcce6e6db34cbf78ef0b116f2",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-19T22:42:45Z",
       "message": "Merge pull request #94 from ros2/share_field_types\n\nShare enums for fields with rosidl_typesupport_introspection_c"
     },
@@ -3342,7 +3420,7 @@
     {
       "sha": "f8f67cf4f66a1598c42d6d931d32dce5fdcc8365",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-10T21:33:14Z",
       "message": "Merge pull request #79 from ros2/connext_c_typesupport\n\nAdded connext C typesupport"
     },
@@ -3419,7 +3497,7 @@
     {
       "sha": "c68676107e434196b674f449e2ce2859740e4ef3",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-02T02:55:54Z",
       "message": "Merge pull request #76 from ros2/issue_75\n\nGet rid of faulty assumptions in test"
     },
@@ -3454,7 +3532,7 @@
     {
       "sha": "7b604784a69df0aa59877ffc5d451d1cb27519d2",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-01T04:25:00Z",
       "message": "Get rid of faulty assumptions in test"
     },
@@ -4000,7 +4078,7 @@
     {
       "sha": "02691ef98fede877d11021b01c686a68cc95f930",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-12T17:56:22Z",
       "message": "Merge pull request #41 from ros2/unique_ptr_deleter\n\nadd alias for unique pointer with deleter"
     },
@@ -4154,7 +4232,7 @@
     {
       "sha": "5c64221e87d37c365094b4e3e7d59b331ae17570",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-07-22T18:55:05Z",
       "message": "Merge pull request #33 from ros2/fixed_size\n\nImplement has_fixed_size and test"
     },

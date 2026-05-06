@@ -1,12 +1,132 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:34:22Z",
+    "fetched_at": "2026-05-06T18:50:53Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "ros2cli"
+    "repo": "ros2cli",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "bf77534b626751c3dfa6f84b27c69fc6a70937b4",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:21:52Z",
+      "message": "0.41.0"
+    },
+    {
+      "sha": "53fd91b0a9bc0c924600d6ef1957db77245a2ff6",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:21:45Z",
+      "message": "Changelog.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "6d13168c64a9169a4de5462132fd336af8d09822",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-05-05T09:09:20Z",
+      "message": "Update template to use c17 and c++20 (#1221)\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "cda3643c4062753c39f98e5564da29371cc0a3f7",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-04-30T16:18:18Z",
+      "message": "0.40.7\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "209890119587c8a50f1f3f96ce975fae6f6ffa0f",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-04-30T16:17:55Z",
+      "message": "Update changelogs\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "28e7dfd8bd79698cbefc05f3f61ae4012eff2adc",
+      "author": "Michael Carroll",
+      "author_login": "mjcarroll",
+      "date": "2026-04-28T14:21:06Z",
+      "message": "Improve test isolation and suppress Connext license noise (#1225)\n\n- Enable RMW isolation earlier in the test lifecycle.\n- Ensure daemon is stopped in the isolated environment before starting.\n- Set ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST for robust isolation.\n- Suppress RTI Connext license header noise.\n- Maintain strict output matching for all RMW implementations.\n\nFixes: https://github.com/ros2/ros2cli/issues/1129\n\nAssisted-by: Gemini CLI:2.0-Flash [run_shell_command, replace, git, gh]\n\nSigned-off-by: Michael Carroll <mjcarroll.oss@gmail.com>"
+    },
+    {
+      "sha": "3b57dd3de6edbf3c7c5e04cffd34628a029b770d",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-14T05:22:15Z",
+      "message": "0.40.6 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "8cf474907f3eccff55aa85a34139bd6d34e31e77",
+      "author": "Yuyuan Yuan",
+      "author_login": "YuanYuYuan",
+      "date": "2026-03-27T15:27:31Z",
+      "message": "fix(test_ros2cli_daemon): add RMW isolation fixture for zenoh router (#1216)\n\ntest_ros2cli_daemon.py spawns a daemon subprocess with no explicit env=,\nso the daemon inherits os.environ.  When running with rmw_zenoh_cpp, the\ndaemon and the test node cannot discover each other without a router.\n\nAdd an autouse session fixture that calls rmw_test_isolation_start() when\navailable; this starts an in-process router and sets ZENOH_CONFIG_OVERRIDE\nso the daemon inherits the connection endpoint.\n\nSigned-off-by: yuanyuyuan <az6980522@gmail.com>"
+    },
+    {
+      "sha": "e88f0eb569b407764fe5507675ad39455110482d",
+      "author": "SPeak",
+      "author_login": "Sunrisepeak",
+      "date": "2026-03-25T17:15:39Z",
+      "message": "feat: add support for fish (#1211)\n\n- https://github.com/ament/ament_package/pull/164\n- https://github.com/ros2/ros2cli/pull/1211\n\nSigned-off-by: sunrisepeak <speakshen@163.com>"
+    },
+    {
+      "sha": "d8ae64fdf4acf127e561fd109708a078b26b79ef",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-24T14:47:42Z",
+      "message": "Fix flake8 (#1215)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "ef39b604d785666e10d289be8828b198077b6f4d",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-03-16T22:15:48Z",
+      "message": "add timeout arguments elsewhere (#1185)\n\n* add timeout for \"ros2 service call\".\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n* add timeout for \"ros2 action send_goal\".\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n* add timeout for \"ros2 component\".\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n* add timeout for \"ros2 lifecycle\".\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n* add timeout for \"ros2param\".\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n---------\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "401876461924b6bd4d4f9db95e22deb6243fce8b",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-06T16:01:47Z",
+      "message": "0.40.5"
+    },
+    {
+      "sha": "a483f54622ef4a295595a14932bccd022f440f04",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-06T16:01:41Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "21c08c61a2b44cf5e44f232cf6febfa5d3ef5ac4",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-03-06T08:46:29Z",
+      "message": "ros2 param set /node_name <param1 value1 param2 value2...> support. (#1204)\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "ed992f7982716f6c80a5fcd5257561c0d54646a2",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-03-05T22:55:32Z",
+      "message": "ros2 param get /node_name <param1 param2 param3...> support. (#1203)\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "e7bb62e9e55db2b2ac411406577c87c2648fce94",
+      "author": "Bartlomiej Styczen",
+      "author_login": "styczen",
+      "date": "2026-02-26T08:05:10Z",
+      "message": "Remove \"rclrs\" duplicate dependency (#1197)\n\nSigned-off-by: Bartlomiej Styczen <styczen.bartlomiej@gmail.com>"
+    },
+    {
+      "sha": "85e0c4904ef014e3c44610ca0dbd2a9d0fba7306",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-02-25T22:37:34Z",
+      "message": "Fix future flake8 regressions (#1196)\n\n* fix regressions\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* add copyright notice\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Update ros2pkg/ros2pkg/resource/__init__.py\n\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n---------\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>"
+    },
     {
       "sha": "227509aa3423944f8938a2f6c94393bebba2494a",
       "author": "Tomoya Fujita",
@@ -528,7 +648,7 @@
     {
       "sha": "a9ef32e58e88570d4dc06aaf6739c464b1b1c95e",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-04-03T13:56:40Z",
       "message": "Revert \"Patch CVE-2024-42002\" (#1000)\n\nThis reverts commit 644310d5afec2b6744549e782e83dfa0cbd2e30a.\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -556,7 +676,7 @@
     {
       "sha": "b677df5e9cc264c089da006c10e10c77a5f767c5",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-03-26T21:27:43Z",
       "message": "Allow zenoh tests to run with multicast (#992)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\nSigned-off-by: Yadunund <yadunund@gmail.com>\nCo-authored-by: Yadunund <yadunund@gmail.com>"
     },
@@ -1214,7 +1334,7 @@
     {
       "sha": "e875ed0f35213bda9dc9609f4e179af57730f62b",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-05-08T14:38:27Z",
       "message": "Shutdown ros2doctor hello when ctrl-c is received (#826)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -2880,7 +3000,7 @@
     {
       "sha": "b0c9f3c5532810fd1d9e3fa8a3647723df0f0f37",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-20T05:50:13Z",
       "message": "0.8.6"
     },
@@ -2915,7 +3035,7 @@
     {
       "sha": "909e458cdf0e00140f703f878cbd11297e8919f6",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-13T17:48:55Z",
       "message": "0.8.4\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -3132,14 +3252,14 @@
     {
       "sha": "e386fbe31ee52b4f3bdaa74d45628deeccb9a8a6",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-10-04T23:13:16Z",
       "message": "0.8.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "2253d558a3ac5dc00a46a5248b66d25eae6037f3",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-10-04T21:54:38Z",
       "message": "Use setup.py fields rather than setup.cfg (#346)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -3482,7 +3602,7 @@
     {
       "sha": "75b0e357a7c511a9196fe356744508bfd68a0cd3",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-29T21:18:11Z",
       "message": "[ros2component] Stop the standalone container when load fails (#269)\n\n* Stop the standalone container when load fails\r\n\r\nThis prevents zombie container processes from hanging around when a\r\ncomponent fails to load.\r\n\r\nCloses: ros2/ros2cli#260\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -3622,7 +3742,7 @@
     {
       "sha": "a2d73c07f0245744e3d8e08d153752058470c9b4",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-17T01:34:18Z",
       "message": "[ros2topic] Update pub to use qos command line settings. (#238)\n\n* Update pub to use qos command line settings.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Clean up logic, remove type=str, add comment.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Address deprecation warnings.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -3706,14 +3826,14 @@
     {
       "sha": "74a49fe7f8403b087dd6faea3b38e05d90c78062",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-04-17T22:14:17Z",
       "message": "0.7.1"
     },
     {
       "sha": "4535e0677cbecfbb1ddd551b718eeb91608e3211",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-04-17T22:13:55Z",
       "message": "Fix component package version.\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -3727,7 +3847,7 @@
     {
       "sha": "930dea5c8de47d47ac0b3814ee1c08bac8a70c22",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-04-16T20:19:37Z",
       "message": "Fix component arguments to be inline with service. (#220)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },

@@ -1,12 +1,118 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T08:10:01Z",
+    "fetched_at": "2026-05-06T19:09:48Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "rmw_zenoh"
+    "repo": "rmw_zenoh",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "ec43c4c622753435b6d7b9daad1f6bfecab1f0e9",
+      "author": "Julien Enoch",
+      "author_login": "JEnoch",
+      "date": "2026-04-20T13:44:40Z",
+      "message": "Use zenoh-cpp 481b71b fixing build with MSVC 2022 in C++20 mode (#969)"
+    },
+    {
+      "sha": "1fa8df191053b414dd7f3065a5f072a27abd38f2",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-14T18:16:50Z",
+      "message": "0.10.3 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "ba1ab30921c750aafa022fcedbe231aab2a60eee",
+      "author": "Yuyuan Yuan",
+      "author_login": "YuanYuYuan",
+      "date": "2026-04-13T03:11:31Z",
+      "message": "Bump zenoh to 1.8.0 - 2nd attempt (#964)\n\n* chore(zenoh_cpp_vendor): bump to latest zenoh-c and zenoh-cpp\n\n- zenoh-c main: 102df1a3 (2026-04-10)\n- zenoh-c ROS/rust-1.75: 0193595c (2026-04-07)\n- zenoh-cpp main: af381b42 (2026-04-10)\n\n* fix: close session explicitly in shutdown() to prevent hang on Windows\n\nzenoh commit e5db0ce changed session.close() to call wait_callbacks(),\nwhich blocks until all in-flight callbacks finish. With the older\nteardown order, session_.reset() was called while node-level entities\n(publishers, subscriptions, etc.) still held shared_ptr<Session> refs,\nso the session wasn't actually destroyed until ~Data() called\nnodes_.clear() — at which point wait_callbacks() would deadlock against\ncallbacks being concurrently destroyed on Windows.\n\nFix: call session_->close() explicitly in shutdown() before\nsession_.reset(). At shutdown time the spin loop has already exited,\nso no callbacks are in-flight and wait_callbacks() returns immediately.\nThe session is then marked closed; when the shared_ptr refcount\neventually drops to zero during normal rcl teardown, the session\ndestructor finds is_closed()==true and skips the blocking close().\n\n* chore(zenoh_cpp_vendor): restore get_cargo_version.cmake from #945\n\nExtract cargo version detection into a reusable CMake function instead\nof inlining execute_process, matching the approach from PR #945.\n\n* fix: disable ANSI color codes in Zenoh log output (#951)\n\nSet RUST_LOG_STYLE=never before initializing the Zenoh logger so that\ncolor escape sequences do not leak into captured command output. This\nfixes YAML parsing failures in ros2param tests where the ESC character\nwas treated as an unacceptable character.\n\nThe env var is set with overwrite=0 so callers can still override it.\n\n* Use zenoh-c commits for Zenoh 1.8.0 + #2493\n\n* Fix synchronization due to changes in undeclare in zenoh 1.8.0\n\nThis commit re-applies changes made in https://github.com/ros2/rmw_zenoh/pull/935 , while keeping the explicit call to session_.close() added in rmw_context_impl_s::shutdown()\n\n* Use zenoh 2687c5135\n\nhttps://github.com/eclipse-zenoh/zenoh/commit/2687c51352121f006e3a603ce07925a8ad0b295c\n\nfrom branch https://github.com/eclipse-zenoh/zenoh/tree/suppress-admin-err-message-on-session-close\n\nbased on 1.8.0 plus few fixes, including removal of a error log at closure causing failure of a ros2cli test\n\n* revert disable ANSI color codes in Zenoh log output\n\n---------\n\nCo-authored-by: Julien Enoch <julien.e@zettascale.tech>"
+    },
+    {
+      "sha": "0c8fec6453a5b0d810123bfe1980beef0b5f17a4",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-08T07:29:51Z",
+      "message": "Revert 1.8.0 (#960)\n\n* Revert \"Build against rust >= 1.75 for ROS Lyrical (#945)\"\n\nThis reverts commit 860546a412e08735c2fa1b85fe322011a1f54fb7.\n\n* Revert \"Bump zenoh to 1.8.0 (#935)\"\n\nThis reverts commit 5bd81ae84a0a4e4fa19ceee7743cbc01f5e936e4."
+    },
+    {
+      "sha": "bdd848fab7cb03b53368c2b1941f1ec6fcc091e5",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-07T19:55:35Z",
+      "message": "Revert \"Patch Cargo.lock with newew Zenoh commit (#957)\" (#959)\n\nThis did not improve the Windows test result situation\n\nThis reverts commit 40e4a04f8a9dc05b82bee6abc96671399ccbbbe6."
+    },
+    {
+      "sha": "40e4a04f8a9dc05b82bee6abc96671399ccbbbe6",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-07T03:39:34Z",
+      "message": "Patch Cargo.lock with newew Zenoh commit (#957)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "ea35231f504724624a8762a4c124b3f83d447846",
+      "author": "Hervé Audren",
+      "author_login": "haudren-woven",
+      "date": "2026-04-05T20:55:05Z",
+      "message": "Don't hold both locks when processing event data (#937)\n\n* Don't hold both locks when processing event data\n\nFixes #921. A deadlock can happen due to two code paths acquiring both\nlocks in opposite order. The simplest fix is to take the locks in\nsequence, but not at the same time.\n\nSigned-off-by: herve.audren@woven.toyota"
+    },
+    {
+      "sha": "860546a412e08735c2fa1b85fe322011a1f54fb7",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-05T08:59:22Z",
+      "message": "Build against rust >= 1.75 for ROS Lyrical (#945)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\nSigned-off-by: Julien Enoch <julien.e@zettascale.tech>\nCo-authored-by: Julien Enoch <julien.e@zettascale.tech>"
+    },
+    {
+      "sha": "5bd81ae84a0a4e4fa19ceee7743cbc01f5e936e4",
+      "author": "Julien Enoch",
+      "author_login": "JEnoch",
+      "date": "2026-04-01T07:50:11Z",
+      "message": "Bump zenoh to 1.8.0 (#935)\n\nCo-authored-by: Denis Biryukov <denis.biryukov@zettascale.tech>"
+    },
+    {
+      "sha": "29d19ac3d942fa4e56a7bcb7a97d08e4a03e8338",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-04-01T07:30:43Z",
+      "message": "set false explicitly for content filtering feature. (#938)\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "aa7c17f18e9e687420d6e94750ef5879e00c42ac",
+      "author": "Yuyuan Yuan",
+      "author_login": "YuanYuYuan",
+      "date": "2026-04-01T07:29:02Z",
+      "message": "fix(event): add deadline/liveliness QoS events to rmw_zenoh_cpp (#934)\n\nSigned-off-by: yuanyuyuan <az6980522@gmail.com>\nSigned-off-by: Yuan Yu <yuanyu@zettascale.tech>"
+    },
+    {
+      "sha": "944a8715f5af6f58e74e318d31510409f69a5e6e",
+      "author": "Nikola Banović",
+      "author_login": "Nibanovic",
+      "date": "2026-03-13T14:16:33Z",
+      "message": "Catch `PackageNotFoundError` during default config uri loading to prevent crash (#915)"
+    },
+    {
+      "sha": "7df1400c6bf1a2649b379a0d0fd5d5b42fef48dd",
+      "author": "Romain Reignier",
+      "author_login": "romainreignier",
+      "date": "2026-03-11T22:42:30Z",
+      "message": "Fix the domain id in the liveliness token examples of the design doc (#925)\n\nChecked on real system."
+    },
+    {
+      "sha": "3cbcffb735d5c2361c13dd6babec9fbb40faf3f4",
+      "author": "Yuyuan Yuan",
+      "author_login": "YuanYuYuan",
+      "date": "2026-03-10T08:20:00Z",
+      "message": "fix: populate reception_sequence_number and advertise sequence number features (#920)"
+    },
+    {
+      "sha": "8a0808e586a7b2a4fc50997f2cb25535c926f895",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-02-25T09:53:12Z",
+      "message": "Use get_package_share_path (#913)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
     {
       "sha": "a8714a2bbbe3e6e2a55699e082a291c1346c7b26",
       "author": "Øystein Sture",

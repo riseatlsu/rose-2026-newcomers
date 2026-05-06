@@ -1,12 +1,83 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T07:31:30Z",
+    "fetched_at": "2026-05-06T19:08:07Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "launch_ros"
+    "repo": "launch_ros",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "1c0a7ae2f1e513111278147e703eb9ce33a652a6",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T00:45:53Z",
+      "message": "Fix launch_testing_ros so it works with pytest 7. (#543)\n\nWe need this compatibility because Windows pixi is\nstill using an older pytest.  This doesn't really\nhurt anything either.\n\nWhile we are in here, fix a pep257 warning that I noticed\nin the tests.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "5ba9fa4608ee7de7125ca12c80a9fd31dbaf19d0",
+      "author": "Michael Carroll",
+      "author_login": "mjcarroll",
+      "date": "2026-05-05T07:26:40Z",
+      "message": "Fix Pytest 8/9 compatibility in launch_testing_ros hooks (#540)\n\nRename deprecated path argument to module_path to avoid warnings and failures in newer pytest versions.\n\nAssisted-by: Gemini CLI:2.0-Flash [run_shell_command, replace, git, gh]\n\nSigned-off-by: Michael Carroll <mjcarroll.oss@gmail.com>"
+    },
+    {
+      "sha": "830fadbbc97711654010d5cc1c89d2ad28dd7e64",
+      "author": "Skyler Medeiros",
+      "author_login": "skyegalaxy",
+      "date": "2026-04-20T20:14:14Z",
+      "message": "Add tests for new component container refactor (#536)\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\nCo-authored-by: Skyler Medeiros <skye@polymathrobotics.com>"
+    },
+    {
+      "sha": "0367dedc61d216196d289163baadbe2736c3bf9e",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:20:20Z",
+      "message": "0.29.7"
+    },
+    {
+      "sha": "c0e47b8ed9ff04081cb7c18e848498855bb41fb0",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:20:11Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "35d83b0dda5c0a7e20e8aa8c2e10143eb6967784",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-24T14:47:26Z",
+      "message": "Fix flake8 (#529)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "7879398909d1c1294da3e3aca950a243b083551a",
+      "author": "Julien Enoch",
+      "author_login": "JEnoch",
+      "date": "2026-03-13T16:39:06Z",
+      "message": "Add tests isolation in launch_testing_ros (#528)\n\nSigned-off-by: Julien Enoch <julien.e@zettascale.tech>"
+    },
+    {
+      "sha": "746ffee8178d4c228897f569bc9330b4777706a3",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-03-09T08:33:43Z",
+      "message": "Surpressing multi-threaded process warning from flake8. (#520)\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "26828a6f34fed36e205fbfb224a1cad17f78d8c1",
+      "author": "Auguste Lalande",
+      "author_login": "augustelalande",
+      "date": "2026-03-09T08:15:49Z",
+      "message": "correct typos (#524)\n\nSigned-off-by: augustelalande <auguste.lalande@gmail.com>"
+    },
+    {
+      "sha": "630fbf74ef8521cef555e5c9b2166e26fc048bb3",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-02-25T21:27:41Z",
+      "message": "Fix regression (#521)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
     {
       "sha": "aa6ef2125269ccf9fcf4eba3f80fe9da9ec317ae",
       "author": "Clara Berendsen",
@@ -59,7 +130,7 @@
     {
       "sha": "c8b9f526d39ad41f31d0a70943c31a6185027d84",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-12-15T09:15:19Z",
       "message": "Fix launch_ros_testing shutdown race in WaitForTopics (#511)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -1529,7 +1600,7 @@
     {
       "sha": "7ef6a862c8a826f3100ddbde3a190db3bf3aae24",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-05-13T18:40:26Z",
       "message": "Clean up various pytest warnings (#143)\n\nThis also adds explicit tests for the warnings produced from using\r\ndeprecated parameters.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1725,7 +1796,7 @@
     {
       "sha": "025596b2ec2e4cbd844cfc0ef660d9b3240e3457",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-20T05:36:00Z",
       "message": "0.9.4\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1963,7 +2034,7 @@
     {
       "sha": "c86ee0b7c74af84c3b54eebede1501b7735431df",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-31T00:25:34Z",
       "message": "0.8.4\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2005,7 +2076,7 @@
     {
       "sha": "930ca26217dcaf3be957d26d5d6428ee9609bb10",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-21T01:19:54Z",
       "message": "0.8.2\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2061,7 +2132,7 @@
     {
       "sha": "2bd186b54ccad7f1a3509eb83fd902bc2351d632",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-09T00:22:43Z",
       "message": "0.8.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2369,7 +2440,7 @@
     {
       "sha": "282fb0857659088145ceac85aa732d5538d3ce70",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-11-15T20:58:45Z",
       "message": "Ensure that shutdown event is handled correctly (#154)\n\nThere is a potential race condition in bewteen when the shutdown event\r\nis emitted and the rest of the shutdown handling code.  This introduces\r\nan additional await to ensure that the event is emitted before\r\nproceeding."
     },
@@ -3062,14 +3133,14 @@
     {
       "sha": "6a23bbf01414bc6afd458a43336f6cd4be7eab87",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-30T01:53:32Z",
       "message": "lint (#29)"
     },
     {
       "sha": "02741040aede59ffa313b4d1da0653ead3bdae34",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-29T22:45:38Z",
       "message": "Add ignore signal exit handler (#27)\n\n* Add ignore signal exit handler which ignores SIGINT and SIGTERM received from launch\r\n\r\n* Add terminated_from_launch state in task_state"
     },
@@ -3174,7 +3245,7 @@
     {
       "sha": "7886a66af4fb32a19b68644f90e5c89e59d7f40f",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-17T00:57:24Z",
       "message": "Merge pull request #19 from ros2/complete_matching\n\nComplete matching"
     },

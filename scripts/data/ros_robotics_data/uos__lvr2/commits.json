@@ -1,12 +1,69 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T20:31:25Z",
+    "fetched_at": "2026-05-06T19:40:07Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "uos",
-    "repo": "lvr2"
+    "repo": "lvr2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "8b345bfdfbaf5a1379f85bc60b95d46b897785d1",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-30T19:58:15Z",
+      "message": "Merge pull request #58 from uos/release/25.2.3\n\nPrepare for release 25.2.3"
+    },
+    {
+      "sha": "57ee5e00cad5b6987fc998ba5e6f3058c952807f",
+      "author": "Justus Braun",
+      "author_login": "JustusBraun",
+      "date": "2026-03-30T16:21:51Z",
+      "message": "25.2.3"
+    },
+    {
+      "sha": "52c8879bb16ba305b11e793bec8f1358e2d5b29f",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-20T14:20:44Z",
+      "message": "Merge pull request #57 from JustusBraun/fix/deb-dependencies\n\nSync DEB and package.xml dependencies"
+    },
+    {
+      "sha": "62b54ac170b2f2cf64fdfd21e914d595291338cf",
+      "author": "Justus Braun",
+      "author_login": "JustusBraun",
+      "date": "2026-03-20T10:40:02Z",
+      "message": "Sync DEB and package.xml dependencies\n\nThere were some dependencies missing from the generated DEB which lead\nto build failures of downstream packages when using a system wide\ninstallation of the lvr2 libraries."
+    },
+    {
+      "sha": "257e7a5df4ab9929d19ab113055e7c6b84d9914e",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-08T23:51:45Z",
+      "message": "bumped version to 25.2.2"
+    },
+    {
+      "sha": "97b49394e5ce4dc9ea265fea6cb41bfb059b9e4f",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-08T23:48:08Z",
+      "message": "generated changelog"
+    },
+    {
+      "sha": "5c5158f31a19f936fbff7d04e5e2da6dbfea2be4",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-07T06:56:42Z",
+      "message": "Merge pull request #56 from JustusBraun/feat/use-vertex-normals-in-height-differences\n\nUse the vertex's normal in calcVertexHeightDifferences()"
+    },
+    {
+      "sha": "aed8c044b7c8fe857a2854a66563e94ac03aa080",
+      "author": "Justus Braun",
+      "author_login": "JustusBraun",
+      "date": "2026-03-06T22:16:26Z",
+      "message": "Use the vertex's normal in calcVertexHeightDifferences() to define the local plane"
+    },
     {
       "sha": "3430d94a9ea0e5d372b591ba5dba118d447c1442",
       "author": "Thomas Wiemann",

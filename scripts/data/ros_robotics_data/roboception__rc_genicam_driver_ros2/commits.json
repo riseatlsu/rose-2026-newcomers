@@ -1,12 +1,97 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:07:40Z",
+    "fetched_at": "2026-05-06T19:51:03Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "roboception",
-    "repo": "rc_genicam_driver_ros2"
+    "repo": "rc_genicam_driver_ros2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "01d5d98eaaff98315ef7b67b01814a9f14248f99",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-04-21T13:22:30Z",
+      "message": "Release 0.4.1"
+    },
+    {
+      "sha": "f35b67234c6cee7050f5777262c6cd7aa756b26c",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-04-21T13:18:15Z",
+      "message": "Added possibility to specify initial GenICam parameters that are applied before streaming starts"
+    },
+    {
+      "sha": "df07d2147639da884c3668a75f2b3f8b2d4fdeab",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-03-12T10:03:36Z",
+      "message": "Release 0.4.0"
+    },
+    {
+      "sha": "f42c16c4cf657b57eced644b28487769d19b7feb",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-03-11T15:30:37Z",
+      "message": "Fixed camera software trigger call"
+    },
+    {
+      "sha": "ee1049b6592413abf330a16e795502f5d2bf0eb3",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-03-11T15:00:49Z",
+      "message": "Make setting parameters more robust by reporting failures instead of failing"
+    },
+    {
+      "sha": "74211a0710fce3b779e47c16f0e93f47181e5275",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-03-11T14:39:25Z",
+      "message": "Catching exceptions in cleaning up parameter declarations to ensure that it also works for half initialized node"
+    },
+    {
+      "sha": "e0a462c2adb6f3144354f3705abfac1d24d77ec6",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-03-11T14:09:37Z",
+      "message": "Fixed undeclaring all parameters"
+    },
+    {
+      "sha": "92c957622d70845b6b101c00be5f5fafd2b4d163",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-03-11T13:49:39Z",
+      "message": "Rename trigger parameters to make clear that they belong to camera"
+    },
+    {
+      "sha": "b391a1f39120f47435214d9189d5e621c200427d",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-03-11T13:17:13Z",
+      "message": "Added parameters and service call to trigger camera image acquisition"
+    },
+    {
+      "sha": "a450e48336d93cf8552aeae30cbdfbfde4897069",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-03-10T16:45:35Z",
+      "message": "Fixed not requiring Gev package size to support USB cameras"
+    },
+    {
+      "sha": "92c36b87dfb6736c402c11395bffadadc2670bc7",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-03-10T16:33:03Z",
+      "message": "Do not require parameters in nodemap for MAC and IP to also support USB cameras"
+    },
+    {
+      "sha": "a58b319c0a78e8303cf7ce143649ec6cb5dabd2d",
+      "author": "Heiko Hirschmueller",
+      "author_login": "heikohimu",
+      "date": "2026-03-10T15:41:29Z",
+      "message": "Added parameter binning"
+    },
     {
       "sha": "d310467f5663afac3ee66a7855e3f0d044bf3768",
       "author": "Felix Ruess",

@@ -1,12 +1,153 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:56:47Z",
+    "fetched_at": "2026-05-06T18:52:16Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "IntelligentRoboticsLabs",
-    "repo": "ros2_planning_system"
+    "repo": "ros2_planning_system",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "529fd8871f415ef0b911067360b597f9563965ed",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-04-16T08:50:40Z",
+      "message": "Merge pull request #406 from avalen2022/feature/bt-out-msg\n\nSupport custom messages in BTAction via out_msg blackboard"
+    },
+    {
+      "sha": "17f8dfc357dbe5193ded9b280ca74162a8642553",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-04-15T10:14:55Z",
+      "message": "Support custom messages in BTAction via out_msg blackboard\n\nRead out_msg from the BT blackboard and use it as the status string\nin send_feedback() and finish() calls. Falls back to the default\ngeneric messages when out_msg is empty. This allows BT action nodes\nto forward custom context (e.g. perception events) through the\naction hub.\n\nSigned-off-by: avalen2022 <a.valencia.2022@alumnos.urjc.es>"
+    },
+    {
+      "sha": "c2e082d832aa5c9660afe71a0d1617297757309e",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-17T06:07:15Z",
+      "message": "Merge pull request #401 from PlanSys2/tui_and_cli\n\nFix publish execution Info. TUI and CLI"
+    },
+    {
+      "sha": "7d5b3c2614a276ec8ce307f26a1f5f7cc2a2706d",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-17T05:29:10Z",
+      "message": "Fix test import\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "7a360dbea4b852d4cdc864162882f45f0656ce9f",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-17T05:24:41Z",
+      "message": "Potential fix for pull request finding\n\nCo-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "10e1513e511ff817cd2bdc6504c7a0fe9b17751e",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-17T05:24:01Z",
+      "message": "Potential fix for pull request finding\n\nCo-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "bcda11ea31ca63a0cc2e53bc7ed04b0e428a6f20",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-15T19:48:38Z",
+      "message": "Fix publish execution Info. TUI and CLI\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "1668bebaf4654b7c46580b30eb6dc9728575ec5b",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-14T18:59:46Z",
+      "message": "Update CI\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "dbcd5f60d078e5d4b5249a67a4d30f03eeb878f6",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-14T18:39:58Z",
+      "message": "Merge pull request #400 from PlanSys2/various_fixes\n\nFix data races, optional access crash, and execvp UB in plansys2_core / plansys2_terminal"
+    },
+    {
+      "sha": "83d11fa96e10eb64375ceafd85886140d40922d0",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-14T18:13:40Z",
+      "message": "Merge branch 'various_fixes' of https://github.com/PlanSys2/ros2_planning_system into various_fixes"
+    },
+    {
+      "sha": "41cfe800fbea96b2df37820143f52b5b44d13fba",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-14T18:13:22Z",
+      "message": "Deprecate BTAction with rate. Fix all warnings\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "f39a6e25eba4dd83a99512a511314c6081344e7d",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-14T17:47:48Z",
+      "message": "Potential fix for pull request finding\n\nCo-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "8fc2c1bebf8d2bf28fd201db2583563cd8f601cf",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-14T17:47:31Z",
+      "message": "Potential fix for pull request finding\n\nCo-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "b4afbbf160bf0aa261cf350d0a49005b96d2bb8a",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-14T16:50:42Z",
+      "message": "Merge pull request #399 from PlanSys2/fix_rqt_plugin_bt_execution\n\nFix rqt plugins thread safety, spurious node warning, and executor performer hang"
+    },
+    {
+      "sha": "a3d1677e94f964adfa27939ab59ceffa1452686b",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-14T13:05:15Z",
+      "message": "Fix data races, optional access crash, and execvp UB in plansys2_core / plansys2_terminal\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "e69f6949d35542fd88bcc66ca6cf2c3cc9d64629",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-14T12:38:47Z",
+      "message": "Fix  performer hang\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "80621ed57793d775870cfa6e1c1359604c554010",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-14T08:52:52Z",
+      "message": "Fix RQT plugins\n\nSigned-off-by: Francisco Martín Rico <fmrico@gmail.com>"
+    },
+    {
+      "sha": "a1549130d16e009fc505b0b7766932f5ab8804c8",
+      "author": "Francisco Martín Rico",
+      "author_login": "fmrico",
+      "date": "2026-03-12T09:43:30Z",
+      "message": "Merge pull request #398 from Butakus/rolling\n\nUpdate CI to use container workers"
+    },
+    {
+      "sha": "4bcc1f91f8116ed619a046adc5299d1323bde98b",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-03-11T13:14:55Z",
+      "message": "Remove sudo from CI"
+    },
+    {
+      "sha": "0aa200f7b88d8369872d4457bcc4a73dc1752f8e",
+      "author": "Francisco Miguel Moreno",
+      "author_login": "Butakus",
+      "date": "2026-03-11T09:43:47Z",
+      "message": "Update CI to use container workers"
+    },
     {
       "sha": "e7d15084ad3be9917ccabb18ee6dcc5e181d2cc9",
       "author": "Francisco Martín Rico",

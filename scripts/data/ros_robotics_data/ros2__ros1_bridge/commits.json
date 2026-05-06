@@ -1,10 +1,11 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:46:22Z",
+    "fetched_at": "2026-05-06T19:52:57Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "ros1_bridge"
+    "repo": "ros1_bridge",
+    "per_page": 100
   },
   "data": [
     {
@@ -157,7 +158,7 @@
     {
       "sha": "b30614c4164e9a0db87a4f524df30e785dec3f85",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-05-19T22:07:51Z",
       "message": "Fix array static_assertion with newer compilers (#363)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -199,7 +200,7 @@
     {
       "sha": "146b9c3ce2809dcefc661452ff1d8cbb3057bb56",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-04-12T19:22:03Z",
       "message": "Suppress warning when packages aren't available (#355)\n\n* Suppress warning when packages aren't available\r\n\r\nROS1 packages aren't available on all platforms.  In order to keep\r\nros1_bridge in ros2.repos without warnings turning CI yellow, we need to\r\nsuppress this warning.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -332,7 +333,7 @@
     {
       "sha": "08cf32ce88609e28d36f27dbc55fd7c4b46e7d59",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-12-22T16:07:28Z",
       "message": "Fix logging for updated rclcpp interface (#303)\n\n* Fix logging for updated rclcpp interface\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Update src/bridge.cpp\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\nCo-authored-by: Ivan Santiago Paunovic <ivanpauno@ekumenlabs.com>\r\n\r\n* Update to pass char *\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Uncrustify\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\nCo-authored-by: Ivan Santiago Paunovic <ivanpauno@ekumenlabs.com>"
     },
@@ -528,7 +529,7 @@
     {
       "sha": "60f903cb159ad4ef59b9b09badf71caa601cba04",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-01-17T20:28:06Z",
       "message": "0.8.2\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -584,7 +585,7 @@
     {
       "sha": "e8568f19c85c70fe677a0470c4281e411f338311",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-09-27T16:00:24Z",
       "message": "0.8.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1753,7 +1754,7 @@
     {
       "sha": "52e8c2d5510c85392520b98c23354af40ffd3325",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-05T22:54:08Z",
       "message": "Add note to README about not using fastrtps\n\n* Add note to README about not using fastrtps"
     },

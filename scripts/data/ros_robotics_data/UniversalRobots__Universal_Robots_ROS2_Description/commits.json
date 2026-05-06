@@ -1,12 +1,34 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T21:56:47Z",
+    "fetched_at": "2026-05-06T19:59:46Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "UniversalRobots",
-    "repo": "Universal_Robots_ROS2_Description"
+    "repo": "Universal_Robots_ROS2_Description",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "b8614c073d1d1f1c7c0bad3df9dbb3937b9151ae",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-04-28T11:20:42Z",
+      "message": "Correct offsets of wrist3 meshes (#393)\n\nSome of the older meshes had a wrong offset. We correct this in this PR\nby adding an additional offset in the URDF. This is more a workaround,\nbut it avoids re-creating the meshes."
+    },
+    {
+      "sha": "ab8294b820041e074f7478eafc760ff983c7857d",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-03-17T07:52:20Z",
+      "message": "Auto-update pre-commit hooks (#388)"
+    },
+    {
+      "sha": "576bcc9ad457f3029ef87ac6f7a3efd88d919f30",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-03-09T12:24:17Z",
+      "message": "Auto-update pre-commit hooks (#385)"
+    },
     {
       "sha": "77546778ebe4381e1ab02b3cde9273b675144905",
       "author": "Felix Exner",

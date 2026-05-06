@@ -1,18 +1,33 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T10:14:29Z",
+    "fetched_at": "2026-05-06T19:17:07Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "roboception",
-    "repo": "rc_reason_clients_ros2"
+    "repo": "rc_reason_clients_ros2",
+    "per_page": 100
   },
   "data": [
     {
-      "sha": "f841883f2a5c9a8e13647c51000ae0931c8490df",
+      "sha": "fce3abe28a25bb8bbf028a527263a677278aa0bb",
+      "author": "schneider",
+      "author_login": "Infraviored",
+      "date": "2026-03-18T17:00:30Z",
+      "message": "Merge branch 'feat/trigger_dump' into 'master'\n\nFeat/trigger dump\n\nSee merge request ros2/rc_reason_clients!5"
+    },
+    {
+      "sha": "bf2f45de861e724377900fd33489c70d853bde14",
+      "author": "schneider",
+      "author_login": "Infraviored",
+      "date": "2026-03-18T17:00:30Z",
+      "message": "feat: add trigger_dump services to all rc_reason modules"
+    },
+    {
+      "sha": "e357969d32ce36eb1898f7bc68a5ee5ed179a9cb",
       "author": "Florian Schneider",
       "author_login": "Infraviored",
-      "date": "2026-02-17T12:01:00Z",
-      "message": "fix(image_event_client): update proto definition and fix timestamp parsing\n\nExtended image_interface.proto.\nUpdated rc_image_event_client.py to correctly access sec and nsec fields."
+      "date": "2026-02-13T09:42:56Z",
+      "message": "fix(image_event_client): update proto definition and fix timestamp parsing\n\nReplaced the incorrect image_interface.proto with the correct version matching the C++ client.\nUpdated rc_image_event_client.py to correctly access sec and nsec fields."
     },
     {
       "sha": "d559d0c062773872da5f342f892538636c93aa4c",

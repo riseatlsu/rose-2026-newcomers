@@ -1,12 +1,195 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T15:54:39Z",
+    "fetched_at": "2026-05-06T19:31:27Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "jrl-umi3218",
-    "repo": "jrl-cmakemodules"
+    "repo": "jrl-cmakemodules",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "f07de7952b35caf1c7a53a49138772cb9c534cf5",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-04T13:56:51Z",
+      "message": "Merge pull request #814 from nim65s/flakoboros\n\nnix: switch to flakoboros"
+    },
+    {
+      "sha": "736f179396050935f0a7615e83b2c73349083fb5",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-04T10:37:50Z",
+      "message": "nix: switch to flakoboros"
+    },
+    {
+      "sha": "7c95a1a258a59f95db4f087fc68b21a3320edcec",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-04T10:35:03Z",
+      "message": "Merge pull request #813 from jrl-umi3218/update_flake_lock_action\n\nflake.lock: Update"
+    },
+    {
+      "sha": "e73db5884c968ac7420ce0e4b0be3f54986b0e8b",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-05-03T19:26:02Z",
+      "message": "flake.lock: Update\n\nFlake lock file updates:\n\n• Updated input 'flake-parts':\n    'github:hercules-ci/flake-parts/3107b77' (2026-04-01)\n  → 'github:hercules-ci/flake-parts/5250617' (2026-05-01)\n• Updated input 'flake-parts/nixpkgs-lib':\n    'github:nix-community/nixpkgs.lib/333c4e0' (2026-03-29)\n  → 'github:nix-community/nixpkgs.lib/f590132' (2026-04-26)\n• Updated input 'nixpkgs':\n    'github:NixOS/nixpkgs/6201e20' (2026-04-01)\n  → 'github:NixOS/nixpkgs/15f4ee4' (2026-04-30)"
+    },
+    {
+      "sha": "1e445e54cd50c28e049b816c1cb15b39948995fe",
+      "author": "TANGUY Arnaud",
+      "author_login": "arntanguy",
+      "date": "2026-04-17T09:29:22Z",
+      "message": "Merge pull request #812 from arntanguy/topic/fix-upload-doc\n\ndoxygen: fix install of doxytag"
+    },
+    {
+      "sha": "1bcd696b793a0b11ac5c1a093e6a1046b98d7fff",
+      "author": "Arnaud TANGUY",
+      "author_login": "arntanguy",
+      "date": "2026-04-17T08:28:10Z",
+      "message": "doxygen: fix install of doxytag\n\nCommit 1707f20 modified the build-tree location of .doxytag file"
+    },
+    {
+      "sha": "76fb4cc9a3bf4614228730aaecf07f6f24e2eb67",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-10T12:52:16Z",
+      "message": "Merge pull request #811 from jorisv/topic/fix-pixi-lock-update\n\nFix pixi lockfile update when pixi build is not setup"
+    },
+    {
+      "sha": "303095bad2a2ec0b12a141afae1a48543c6f77f5",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-10T12:44:06Z",
+      "message": "release: Fix pixi lockfile update when pixi build is not setup\n\n`pixi update project` only work if the project have a special environment\nto test pixi build.\nUsing `pixi lock` will update the lockfile in this case and will do nothing\nif it doesn't exists."
+    },
+    {
+      "sha": "eda90a937d229494616c7b50a64047116d612ec3",
+      "author": "ahoarau",
+      "author_login": "ahoarau",
+      "date": "2026-04-10T09:24:23Z",
+      "message": "Merge pull request #810 from jrl-umi3218/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "e1e56fbb083e54438dc61847a99cbeab84fdc90c",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-04-06T19:41:20Z",
+      "message": "[pre-commit.ci] auto fixes from pre-commit.com hooks\n\nfor more information, see https://pre-commit.ci"
+    },
+    {
+      "sha": "e3bc883c1170fd4a316ee8c0715dfabbd96e8875",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-04-06T19:36:24Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/astral-sh/ruff-pre-commit: v0.14.10 → v0.15.9](https://github.com/astral-sh/ruff-pre-commit/compare/v0.14.10...v0.15.9)\n- [github.com/BlankSpruce/gersemi: 0.25.0 → 0.26.1](https://github.com/BlankSpruce/gersemi/compare/0.25.0...0.26.1)\n- [github.com/pre-commit/mirrors-clang-format: v21.1.8 → v22.1.2](https://github.com/pre-commit/mirrors-clang-format/compare/v21.1.8...v22.1.2)"
+    },
+    {
+      "sha": "ce48353e7f039017d5351f2011c432d9c02d964b",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-03T21:42:58Z",
+      "message": "Merge pull request #809 from jrl-umi3218/update_flake_lock_action\n\nflake.lock: Update"
+    },
+    {
+      "sha": "1200912d19a61ede4863a5515ca8ea2efdab33df",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-04-03T19:18:44Z",
+      "message": "flake.lock: Update\n\nFlake lock file updates:\n\n• Updated input 'flake-parts':\n    'github:hercules-ci/flake-parts/f20dc5d' (2026-03-01)\n  → 'github:hercules-ci/flake-parts/3107b77' (2026-04-01)\n• Updated input 'flake-parts/nixpkgs-lib':\n    'github:nix-community/nixpkgs.lib/c185c7a' (2026-03-01)\n  → 'github:nix-community/nixpkgs.lib/333c4e0' (2026-03-29)\n• Updated input 'nixpkgs':\n    'github:NixOS/nixpkgs/c06b4ae' (2026-03-13)\n  → 'github:NixOS/nixpkgs/6201e20' (2026-04-01)"
+    },
+    {
+      "sha": "e09061faf02e72baa0dc8f6e8aa006e54d01bff4",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-02T08:01:34Z",
+      "message": "Merge pull request #808 from jrl-umi3218/dependabot/github_actions/cachix/cachix-action-17\n\nbuild(deps): bump cachix/cachix-action from 16 to 17"
+    },
+    {
+      "sha": "deed3c5659631e050ff99d65493466267645e660",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-02T03:32:34Z",
+      "message": "build(deps): bump cachix/cachix-action from 16 to 17\n\nBumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 16 to 17.\n- [Release notes](https://github.com/cachix/cachix-action/releases)\n- [Commits](https://github.com/cachix/cachix-action/compare/v16...v17)\n\n---\nupdated-dependencies:\n- dependency-name: cachix/cachix-action\n  dependency-version: '17'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "54d31fb4793e1e1e9da1f75d7ca0918e10279bd4",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-03-17T14:11:08Z",
+      "message": "Merge pull request #807 from florent-lamiraux/master\n\n[doxygen.cmake] Install doxygen-xml directory if needed"
+    },
+    {
+      "sha": "f495738b2346f92ea888e7eb62f984a6a8cd57bb",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-03-17T14:03:33Z",
+      "message": "[pre-commit.ci] auto fixes from pre-commit.com hooks\n\nfor more information, see https://pre-commit.ci"
+    },
+    {
+      "sha": "36312fd60db95cd4edb49770be87379e8cbbfba2",
+      "author": "Florent Lamiraux",
+      "author_login": "florent-lamiraux",
+      "date": "2026-03-15T08:40:27Z",
+      "message": "[doxygen.cmake] Install doxygen-xml directory if needed\n\n  If DOXYGEN_GENERATE_XML option is set to YES, install doxygen-xml directory."
+    },
+    {
+      "sha": "a5a5dfd2ede0d969fec6da3e43d4cc4e18b86b62",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-03-17T09:53:38Z",
+      "message": "Merge pull request #806 from jrl-umi3218/docdir\n\nfix docdir"
+    },
+    {
+      "sha": "7fed5a1fa24348e9baba9c3e5d273beba393fcbe",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-03-15T19:31:15Z",
+      "message": "fix docdir"
+    },
+    {
+      "sha": "9a6e259acff5a17e169bd86c6b28e1306ff5c862",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-03-14T15:31:21Z",
+      "message": "Merge pull request #804 from jrl-umi3218/update_flake_lock_action\n\nflake.lock: Update"
+    },
+    {
+      "sha": "e2694f13b2187f1bb1ef8f97e3e607e910c107be",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-03-14T15:02:08Z",
+      "message": "flake.lock: Update\n\nFlake lock file updates:\n\n• Updated input 'nixpkgs':\n    'github:NixOS/nixpkgs/cf59864ef8aa2e178cccedbe2c178185b0365705?narHash=sha256-izhTDFKsg6KeVBxJS9EblGeQ8y%2BO8eCa6RcW874vxEc%3D' (2026-03-02)\n  → 'github:NixOS/nixpkgs/c06b4ae3d6599a672a6210b7021d699c351eebda?narHash=sha256-wvfdLLWJ2I9oEpDd9PfMA8osfIZicoQ5MT1jIwNs9Tk%3D' (2026-03-13)"
+    },
+    {
+      "sha": "7f602410902066fb8a8293ec04ea7930d0aff44f",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-03-03T19:19:25Z",
+      "message": "flake.lock: Update\n\nFlake lock file updates:\n\n• Updated input 'flake-parts':\n    'github:hercules-ci/flake-parts/a34fae9' (2025-12-15)\n  → 'github:hercules-ci/flake-parts/f20dc5d' (2026-03-01)\n• Updated input 'flake-parts/nixpkgs-lib':\n    'github:nix-community/nixpkgs.lib/2075416' (2025-12-14)\n  → 'github:nix-community/nixpkgs.lib/c185c7a' (2026-03-01)\n• Updated input 'nixpkgs':\n    'github:nim65s/nixpkgs/a945047' (2025-12-19)\n  → 'github:NixOS/nixpkgs/cf59864' (2026-03-02)"
+    },
+    {
+      "sha": "e2df2bb1552848e7660d992cdc6102f70ff8c1dc",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-02-26T13:49:11Z",
+      "message": "Merge pull request #805 from jorisv/topic/remove_symlink\n\nRemove cmake symlink"
+    },
+    {
+      "sha": "72a7a22c00fc904c231547d361f9b0e11b1a33af",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-02-26T13:45:11Z",
+      "message": "tests: Fix test_pkg-config.cmake"
+    },
+    {
+      "sha": "4554c902cf6cecde31c2d2ec31b64bc6e040468a",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-02-26T13:40:26Z",
+      "message": "tests: Remove cmake symlink"
+    },
     {
       "sha": "de6086b2387702f6a48eff3c58ea8c23966a12c4",
       "author": "Joris Vaillant",

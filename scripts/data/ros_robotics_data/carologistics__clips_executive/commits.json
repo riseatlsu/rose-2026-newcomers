@@ -1,12 +1,769 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:21:52Z",
+    "fetched_at": "2026-05-06T18:50:19Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "carologistics",
-    "repo": "clips_executive"
+    "repo": "clips_executive",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "0d66f00f3c15aef2e170ca17d3bb99f80db7d49c",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-04-17T01:02:40Z",
+      "message": "ros_msgs_plugin: fix build issue on jazzy due to partial action client backport"
+    },
+    {
+      "sha": "4e5807de17dbbb01f891da6ab59f9212952fef40",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-04-07T15:35:22Z",
+      "message": "pddl: add option to write planning domain and problem output"
+    },
+    {
+      "sha": "35e9c198d12f2ef410dacfb1cbf0ca1212a73ad8",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-04-07T14:50:25Z",
+      "message": "pddl: fix copy-paste error of handling pddl effects\n\nCo-authored-by: Samridhi Kalra <kalrasamridhi@protonmail.com>"
+    },
+    {
+      "sha": "bc4dd347f8b94483760c3df6935be05e7c3f520b",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-04-02T13:52:27Z",
+      "message": "workflows: build clips_vendor from source on humble"
+    },
+    {
+      "sha": "7242532b5771b6762e9d7c8aaaa22934f9bf21f6",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-26T14:24:00Z",
+      "message": "cx_msgs: add missing dependency"
+    },
+    {
+      "sha": "80128e48ffe09dd2fda9eb442571100cc58a9c26",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-26T12:24:45Z",
+      "message": "workflows: clean up repo artefacts from base image, repair build action"
+    },
+    {
+      "sha": "832bf6278d9b72536028b82dd7ef1f64a5892a7e",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T14:10:09Z",
+      "message": "docs: add missing figures"
+    },
+    {
+      "sha": "d8525f9eb0bd0f36f5d1ccfd7ca23cd32fc553e7",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T14:09:11Z",
+      "message": "cx_rl_clips: add missing file"
+    },
+    {
+      "sha": "3c41a4a70c8e10312e6c08b00b589ecc15788549",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T12:38:20Z",
+      "message": "workflows: migrate build test to github action"
+    },
+    {
+      "sha": "8430c1607f8bb8dd13b4375474c6f313007b80a9",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T12:31:30Z",
+      "message": "protobuf_plugin: add missing dependency to rclcpp_lifecycle"
+    },
+    {
+      "sha": "1e0bfbc7fbe3aadf941b5b9f5f85893564cc1ebc",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T12:27:45Z",
+      "message": "workflows: don't use date-tagged image"
+    },
+    {
+      "sha": "5bd4bdd8004f4991354a0ba792e14ec10469415b",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T12:12:25Z",
+      "message": "workflows: fix builds by not removing apt sources"
+    },
+    {
+      "sha": "4c938f4a7364bae4802df0a94d21725547c63ad4",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T11:35:21Z",
+      "message": "workflows: ignore new keys that are not updated yet"
+    },
+    {
+      "sha": "911368ee72a8de8dd1e9381902a602119ae811df",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T11:22:38Z",
+      "message": "workflows: upgrade packages before installing new ones"
+    },
+    {
+      "sha": "a0c6d7949342d8cc07afcb028a8abe21c306e181",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T11:22:04Z",
+      "message": "cx_z3_vendor: silence most warnings"
+    },
+    {
+      "sha": "0e3bb34e283ab10e0c322c8749465464b548a737",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T11:21:38Z",
+      "message": "cx_pddl_manager: replace tests_require unknown keyword"
+    },
+    {
+      "sha": "a189b310501ef65e49254ea9f706248f11281d72",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T11:17:40Z",
+      "message": "exteinsions: update package.xml files for correct dependencies"
+    },
+    {
+      "sha": "80d49eea02a9cf2981027cbe452652211c586f9b",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T11:16:57Z",
+      "message": "cx_ros_comm_gen: fix bug not detecting changed interface definitions"
+    },
+    {
+      "sha": "6954a6633203b12c795469eb68aa1cfb57089a11",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T11:16:33Z",
+      "message": "project: bump supported CMake versions"
+    },
+    {
+      "sha": "f63af35cd1c986677c688f889d748fe48ac47aa7",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-25T11:15:28Z",
+      "message": "project: replace deprecated ament_target_dependencies"
+    },
+    {
+      "sha": "6d614748e27f3f757f19795268be5a3d02610d67",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-18T10:28:51Z",
+      "message": "cx_ros_comm_gen: regress stop_callbacks as it is broken in older rclcpp"
+    },
+    {
+      "sha": "675715e855896c2f1b74bd8ccc2781ae28e09c6f",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-18T10:28:18Z",
+      "message": "cx_ros_msgs_plugin: add missing import"
+    },
+    {
+      "sha": "fb2b43dc3e42664b287866b6ba99951f7c5006e3",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-18T09:14:37Z",
+      "message": "workflows: conditionally use --break-system-packages option\n\nIt is not available yet in humble..."
+    },
+    {
+      "sha": "6dd759a43ca5227081685cd2c879de581a476aa8",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-18T09:07:04Z",
+      "message": "workflows: correct dockerfile base path"
+    },
+    {
+      "sha": "97d1910c249797750a498ab09904b24917854537",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-14T14:45:52Z",
+      "message": "workflows: add builds for ros distros"
+    },
+    {
+      "sha": "e0884899d11bae5ebfd59eefc0ba4e017a9c4a6f",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-14T13:58:50Z",
+      "message": "project: clean up and work on new build tests for multi-distro"
+    },
+    {
+      "sha": "3b1b0f80b6995ead3df7310a5c04b924e2f63ea7",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-14T10:42:08Z",
+      "message": "cx_ros_msgs_plugin: add missing import"
+    },
+    {
+      "sha": "16ded5fec467c54da8d73da6c318b36cc18809c5",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-14T08:57:05Z",
+      "message": "cx_ros_msgs_plugin: fix linting issue"
+    },
+    {
+      "sha": "832cb879e93f40746e3d3d3762e16813f4916106",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-12T08:05:36Z",
+      "message": "cx_ros_msgs_plugin: repair recursive message handling"
+    },
+    {
+      "sha": "a033299f62e560ec0c347e793d7606810428abbe",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-12T07:59:24Z",
+      "message": "cx_ros_msgs_plugin: release map mtx early in async-send-goal"
+    },
+    {
+      "sha": "3c320dbceb2e7354db7930786dc5579e63e7fb1a",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-07T10:30:15Z",
+      "message": "cx_rl_gym: properly expose CXRLGym class"
+    },
+    {
+      "sha": "5be5442bbf65df242c024291acfbad170f531d1f",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-07T10:23:51Z",
+      "message": "cx_rl: final cleanup"
+    },
+    {
+      "sha": "c15fb45ae417792509d5d916e105f859951f2a38",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-07T10:20:41Z",
+      "message": "cx_pddl_clips: add missing salience for condition checks"
+    },
+    {
+      "sha": "4657ff705bed2c9bc72f5476cc952c743a991063",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-07T10:19:35Z",
+      "message": "cx_pddl_clips: attach Plan ID to actions for better identification"
+    },
+    {
+      "sha": "d800b96326f927b0227a0589a4fdf720d9647716",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-07T10:16:11Z",
+      "message": "docs: improve PDDL docs further"
+    },
+    {
+      "sha": "6ce65f866816f4aa21ab63f3439a4ce34157c22d",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-06T13:23:53Z",
+      "message": "cx_pddl_clips: renamings to fit overall pattern and style"
+    },
+    {
+      "sha": "727abfb14acadd43f0d4a91f4856b7b98e293a6e",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-06T13:22:37Z",
+      "message": "cx_pddl_bringup: simplify tutorial further\n\nCombine first and next selection"
+    },
+    {
+      "sha": "5048d342c9f4a3bbdff221d893df1f400b6102ab",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-06T13:20:36Z",
+      "message": "docs: update PDDL docs"
+    },
+    {
+      "sha": "91ede46d670e2fa355eaecbec21d80e91cbaee19",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T15:28:49Z",
+      "message": "cx_pddl_bringup: rename files for clarity"
+    },
+    {
+      "sha": "1d988ae2275d81da92e0bba1a9820ff64b86e8d8",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T15:26:54Z",
+      "message": "cx_pddl_bringup: rename agents for clarity"
+    },
+    {
+      "sha": "ffbffc8376b23a0a7d2dbc53df26073443d78104",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T15:17:14Z",
+      "message": "cx_pddl_manager: make less verbose, clean up unused code"
+    },
+    {
+      "sha": "375dd5b5c4ee12cf012185bd364d4d854d77b0a5",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T15:16:38Z",
+      "message": "cx_pddl_clips: fix issues cleaning up messages"
+    },
+    {
+      "sha": "46870024f6592ae6dbb39df2a5695ba6bf47071e",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T15:14:56Z",
+      "message": "cx_pddl_clips: improve according to RL extension progress\n\nAdd missing temporal plan handling, add missing ros-comm initialization."
+    },
+    {
+      "sha": "c055381790bb6712286921dc39308d68f914743e",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T15:12:23Z",
+      "message": "cx_pddl_bringup: adapt usage example to latest changes"
+    },
+    {
+      "sha": "a3c41a8ded3ba9074d87165e079b54301c04cbe0",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T15:10:10Z",
+      "message": "cx_ros_comm_gen: dont cast blindly to enum-type without checking validity"
+    },
+    {
+      "sha": "82c0ae5b28b43f9848790da31d3693c24e3ebff0",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T13:23:36Z",
+      "message": "cx_bringup: add missing generic service example"
+    },
+    {
+      "sha": "0f23913e316388457ed03feededcde04a43da3b5",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T13:21:12Z",
+      "message": "cx_ros_msgs_plugin: delete response after processing service callback"
+    },
+    {
+      "sha": "5e4e129cc4cbf2349a15287ca897d63f8c296fee",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T13:14:45Z",
+      "message": "docs: add missing spaces in RosMsgsPlugin docs"
+    },
+    {
+      "sha": "99c602e2575650d54fc02fe7fbd6a2d2e9506802",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T13:09:36Z",
+      "message": "docs: update RosMsgsPlugin for new client functions and add example"
+    },
+    {
+      "sha": "89f0110bab7f681e991ec9356161b83c2e38c121",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-05T11:29:28Z",
+      "message": "cx_ros_msgs_plugin: split into multiple files and complete action clients\n\nThe file was getting too big to handle ...\nAlso, action clients were lacking some functionalities."
+    },
+    {
+      "sha": "90fd3fb188f907f247e1c081a0e38dee87e9722f",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-03-04T19:49:42Z",
+      "message": "docs: update docs and example for generated actions to include cancelation"
+    },
+    {
+      "sha": "d0e8035f2b28b436fab1e5fd5b361f604ffd52d4",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-27T15:45:25Z",
+      "message": "cx_utils: actually fix logging fr fr\n\nslay"
+    },
+    {
+      "sha": "052bd926519a410b74402421919175e2dbd52ade",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-27T15:41:26Z",
+      "message": "pddl: move generated plugins to cx_pddl_clips\n\nThis aligns with the way it is setup for RL"
+    },
+    {
+      "sha": "eca096d2e16f62add33d48d17237372b05a9ec4e",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-27T15:36:54Z",
+      "message": "pddl: rename cx_pddl_msgs -> cx_pddl_interfaces"
+    },
+    {
+      "sha": "5569b5503f7d47061de8c2183fa3e496db55fc7b",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-27T15:30:05Z",
+      "message": "cx_ros_comm_gen: add missing features to cancel goals"
+    },
+    {
+      "sha": "851fabb453c57cc83c64633210810f9f30562b3f",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-19T03:37:32Z",
+      "message": "cx-rl: fix style"
+    },
+    {
+      "sha": "12c29b7b38960b9c9d301466ba14a76099f6cf5f",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-18T19:31:53Z",
+      "message": "cx_rl_multi_robot_mppo: fix broken setting of action masking"
+    },
+    {
+      "sha": "a74af00793af9efab1d0b8e0baa61e7557327591",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-18T19:31:32Z",
+      "message": "cx_rl_gym: make less verbose per default"
+    },
+    {
+      "sha": "59bb08a94b7776ebcdd5979e3d3920af7147c199",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-18T08:58:12Z",
+      "message": "cx_rl: documentation and final cleanup"
+    },
+    {
+      "sha": "eabfa6d5b85f74847f35df61d0eee1275129489e",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-16T03:33:43Z",
+      "message": "cx_rl: rename observable slot param-values -> params\n\nThis is consistent with the other slot names"
+    },
+    {
+      "sha": "5b52660f42a63ff47efebcfc6cb3549b03fc36f8",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-12T09:40:09Z",
+      "message": "cx_rl_clips: add misisng files"
+    },
+    {
+      "sha": "5c20ddfc915ba06a93e4b5e2779a43f02a3d670a",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-12T09:36:24Z",
+      "message": "cx_rl_bringup: cleanup package"
+    },
+    {
+      "sha": "e6c2085a355ac5ad76c47d5e0c7437a429906599",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-12T09:32:15Z",
+      "message": "cx_docs: fix some stuff in pddl docs"
+    },
+    {
+      "sha": "78f98aecaee8efcb8ad3633d6583f2363bbb19b3",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-12T09:31:33Z",
+      "message": "cx_docs: update documentation"
+    },
+    {
+      "sha": "b867027cbbb95b7fa22dd0dfc71eff9da5a7e5d5",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-11T11:25:50Z",
+      "message": "cx_rl_bringup: delete unused pddl install"
+    },
+    {
+      "sha": "2439a320a84cd4b4a83c61250d19a92891f02674",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-11T11:10:55Z",
+      "message": "cx_pddl_bringup: properly pass down package arg to launch files"
+    },
+    {
+      "sha": "aacb8b2e1444f9f0c0c8e63cc5c5d7bac1feb30d",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-11T08:42:56Z",
+      "message": "cx_ros_comm_gen: actually match suffix path according to ament index\n\nThis should solve edge-cases, where subdirectories are used within the\nregular ROS interface definition structure (e.g., msg/subdir/Example.msg)."
+    },
+    {
+      "sha": "7e17b8cf50d7cc29d12b786e841b6e87813fd7ab",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-11T01:21:15Z",
+      "message": "cx_rl_clips: actually delay initial fact save after ROS IFs are init"
+    },
+    {
+      "sha": "27840377f984317111b5644a448b97ad69305440",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-11T01:20:52Z",
+      "message": "cx_rl: some cleanup of unusedcomments and code"
+    },
+    {
+      "sha": "b635830f13c23eb3cbad253adcb8d4dc203d158a",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-11T01:20:06Z",
+      "message": "cx_rl_gym: fix broken default values for params"
+    },
+    {
+      "sha": "217a9633a321422e2e9d7b57060a31ed91878ae0",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-11T01:19:24Z",
+      "message": "cx_rl_bringup: actually use model.n_robots instead of number_of_robot param"
+    },
+    {
+      "sha": "02b4cc456c21ecf9025920cc4a13f688a38a41c6",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-11T01:18:04Z",
+      "message": "cx_rl: make observable types SYMBOLs to match the rest"
+    },
+    {
+      "sha": "6b3c5d06decfdc01dc298f4bc8ca93dd0657d059",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-11T01:17:20Z",
+      "message": "cx_rl_clips: rename global variables to have CX-RL prefix"
+    },
+    {
+      "sha": "efe7ebad28de501f216f896b8c4422234b428b2a",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-10T22:06:18Z",
+      "message": "cx_rl_multi_robot_mpp: refactor node for easier interfacing\n\nThis allows users to easier override the loading of the model"
+    },
+    {
+      "sha": "f85995b2e5dcd125b9f1ade4eb6adb2e5c488956",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-10T22:05:24Z",
+      "message": "cx_rl: remove number_of_robots param in favor of model.n_robots\n\nAlso, shift to mppo node instead of cx_rl_gym base node."
+    },
+    {
+      "sha": "6bea61987a632373c54caea638a72e5f84354029",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-10T14:50:24Z",
+      "message": "cx_rl_multi_robot_mppo: rename agent_name -> model_name"
+    },
+    {
+      "sha": "190bbb2e0911cdcbb406739dbd9eea89cc6e3372",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-10T14:49:33Z",
+      "message": "cx_rl_gym: recurse down nested env for CXRLGym to set shutdown on deactivate"
+    },
+    {
+      "sha": "16cd74e5c437fd0c77b2f5a1cfca3c9d8cf255ff",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-10T14:47:59Z",
+      "message": "cx_rl: rework get_free_robot handling to always operate based on name\n\nThis removes an implicit assumptions that robot names have an index\nbettwen 1 and n_robots on position 5 of the name ..."
+    },
+    {
+      "sha": "e5e3923af1d328f5f55a2fa35068cb71b5d208d7",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-10T14:45:41Z",
+      "message": "cx_rl: rename message field actionid -> action_id"
+    },
+    {
+      "sha": "e87710a92ca2e77888746868704096a36af03339",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-10T14:43:27Z",
+      "message": "cx_ros_comm_gen: add message definition to dependency to rebuild on change"
+    },
+    {
+      "sha": "8597b65c66fc798342956f8847dcaf02cb983a01",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-09T23:06:06Z",
+      "message": "cx_rl: refactor startup and rl mode fetch\n\nInstead of informing the executor via a service request, let the\nexecutor fetch information at will.\nThat way the executor is in control of when to request the information\nand decouples information of current RL mode from setting the RL model.\n\nThis also allows to not load a model to the Env at all while training,\nas it is not technically needed."
+    },
+    {
+      "sha": "2eee23d0fa00b7af6b85207e8ef947f692b892fa",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-07T14:04:20Z",
+      "message": "c_rl_gym: more cleanup on CXRLBaseNode class"
+    },
+    {
+      "sha": "5e40dbf336b1ced2618e296f7d802811195c27f2",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-07T14:03:50Z",
+      "message": "cx_clips_env_manager: fix compiler warning and spelling error"
+    },
+    {
+      "sha": "1cf1a6a855e910e87c970f49df9a08bb96d86fc8",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-07T14:03:02Z",
+      "message": "cx_rl: align action space capture with observation space\n\nAlso, rename some fields so they align with rest of definition style."
+    },
+    {
+      "sha": "8e3a1bbc878169001b798493f62a9d1a05142d33",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-07T13:59:10Z",
+      "message": "cx_rl: rename CreateRLEnvState -> GetEnvState for consistency"
+    },
+    {
+      "sha": "540191266226932ec0a0c6740fc797bf8dc7ae45",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-07T11:58:31Z",
+      "message": "cx_rl_bringup: rename launch file to match other launch files"
+    },
+    {
+      "sha": "b3ee5f278c86016b7d2e4d7e07352ec42dc58946",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-07T11:24:05Z",
+      "message": "cx_rl: switch to lifecycle node and bond timer support"
+    },
+    {
+      "sha": "8ba7e54a4af6c9e0b56db9ec1e73192f4fa01da8",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-07T11:22:54Z",
+      "message": "cx_rl_clips: cleanup exec action selection client"
+    },
+    {
+      "sha": "a0826e439f6d9485b3dc7481a9f739cfef8e09db",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-07T11:22:26Z",
+      "message": "cx_rl_bringup: gracefully shutdown cx"
+    },
+    {
+      "sha": "b55a23e8f8e9f1b6f94a8bb96346499747839aee",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-06T14:55:27Z",
+      "message": "cx_clips_env_manager: add cx-shutdown function"
+    },
+    {
+      "sha": "1b27fbd5611bb7b954fa49ec76a7039e49a680c8",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-06T12:54:47Z",
+      "message": "cx_clips_env_manager: acutually also shutdown from unconfigured state"
+    },
+    {
+      "sha": "18ba9eea5c2d8379840104fc969228c61d4f12dd",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-06T10:45:45Z",
+      "message": "cx_rl_clips: only start exec action selection once the model is loaded\n\nAlso, retry as needed."
+    },
+    {
+      "sha": "837e0556931233d8665cb7a3e577166dc9ee924e",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-06T10:42:51Z",
+      "message": "cx_rl: properly handle edge-cases and parameters\n\nUtilize storage_dir to save the fact base, ensure ros-comm is only\ninitiated once, exlicitly store once RL model is loaded."
+    },
+    {
+      "sha": "1ec7ab2529c3b9d01484fb24b47e1f0120f58548",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-06T10:41:24Z",
+      "message": "cx_rl_bringup: pass down training and storage params to both nodes"
+    },
+    {
+      "sha": "65f8b672cba072cb3d8cddebc3a4191289c7fcc1",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-04T14:13:45Z",
+      "message": "cx_rl: use storage_path to determine save location"
+    },
+    {
+      "sha": "9551ddd473557d89958e16bcf64ffa6b7a30dd0a",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-04T12:57:40Z",
+      "message": "cx_rl_gym: fixes related to no-op action"
+    },
+    {
+      "sha": "6c7af633a18e4f07463ebc0f8e6fc3628efce272",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-04T12:56:13Z",
+      "message": "cx_rl_bringup: update launch according to latest refactor"
+    },
+    {
+      "sha": "67f64f52fd4058a0d90bc205aefb61eb5e9bd844",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-04T12:53:33Z",
+      "message": "cx_rl: refactor env node to become standalone\n\nAlso, do not rely on cx_rl_bringup env override per default.\nMight keep it for a tutorial, but the default does not need a custom\ndefined class anymore."
+    },
+    {
+      "sha": "37a80568009259d1596095e90a168a20f898b07d",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-04T12:47:22Z",
+      "message": "cx_rl_gym: prepend node name instead of relying on namespace\n\nThis aligns with the way the base cx handles it."
+    },
+    {
+      "sha": "1b60b961234c762c885cd2fedb6ff9ab9d718594",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-04T12:45:45Z",
+      "message": "cx_rl: work on execution mode"
+    },
+    {
+      "sha": "359576f5759f811c5ea1083bd1b8e49b9b06a3e0",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-04T11:55:52Z",
+      "message": "cx_rl_bringup: rewrite launch to use substitutions"
+    },
+    {
+      "sha": "3dd10af6fff14fff0e109215da0fe1e19046bc28",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-04T11:53:22Z",
+      "message": "cx_pddl_bringup: rewrite launch file to use substitutions"
+    },
+    {
+      "sha": "5cef2afe67e5ffc7f466b54b73cc438f00ec267b",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-02-04T11:49:29Z",
+      "message": "cx_bringup: rewrite launch file to utilize substitutions"
+    },
+    {
+      "sha": "7bdce065ec2d2d5b2284008c08847fe22bc2f708",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-01-28T12:39:54Z",
+      "message": "fixup! cx_rl: add end_training service"
+    },
+    {
+      "sha": "6048e9802a19b11eab3a1cd8f5e0e9cc0a2c55dd",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-01-28T12:36:05Z",
+      "message": "cx_rl: fix broken callback handling for stopping early\n\nInitial problem: StopTrainingOnMaxepisodes callback did not work\n\nFix:\n1. properly call callback on_step also when no-op action is selected\n2. properly add no-op action to action space (not index -1) and also\n   update rollout_buffer when no-op is selected (otherwise rollout\n   buffer will be empty on last iteration and crash"
+    },
+    {
+      "sha": "3d18331ebeaa106e647466c21de3bfe2bb0b5d33",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-01-28T12:30:02Z",
+      "message": "cx_rl: add end_training service"
+    },
+    {
+      "sha": "949846582faa214297719bd6b63caaa8c197bd82",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-01-28T12:25:06Z",
+      "message": "cx_rl_bringup: add first draft"
+    },
+    {
+      "sha": "1ab3472864a36abb591dfbf9f5acd6c5545e5347",
+      "author": "Tarik Viehmann",
+      "author_login": "TarikViehmann",
+      "date": "2026-01-26T09:39:03Z",
+      "message": "cx_rl: continue renaming of resetCX -> resetEnv"
+    },
     {
       "sha": "40fecfa68e23b0b9636e5edbbd1c948bd9d395e2",
       "author": "Tarik Viehmann",

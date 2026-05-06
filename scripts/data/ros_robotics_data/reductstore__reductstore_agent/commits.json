@@ -1,12 +1,41 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-04T03:33:17Z",
+    "fetched_at": "2026-05-06T20:03:46Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "reductstore",
-    "repo": "reductstore_agent"
+    "repo": "reductstore_agent",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "da79553e1fc0a2b8a8c931cea7eccd9761c94ff2",
+      "author": "Pico Claw",
+      "author_login": "mother-6000",
+      "date": "2026-03-25T22:17:04Z",
+      "message": "Mark reductstore_agent as maintenance mode and point to reduct-bridge (#59)"
+    },
+    {
+      "sha": "3dc7119802b973e882483b54f5a79c1d645bef9f",
+      "author": "Alexey Timin",
+      "author_login": "atimin",
+      "date": "2026-03-18T18:04:39Z",
+      "message": "Add schema name to attachments (#58)\n\n* add schema name to attachments\n\n* fmt"
+    },
+    {
+      "sha": "afa60d0f0c1b6aba07bb7e275d15cab982b1da19",
+      "author": "Hung Nguyen",
+      "author_login": "tuanhungngyn",
+      "date": "2026-03-16T15:24:58Z",
+      "message": "Fix-Replayer-Crashing (#57)\n\n* replayer now does not crash if missing dependency\n\n* updated changelog"
+    },
+    {
+      "sha": "abadb05f876efb3b9d668b9b8bcf97195af2945f",
+      "author": "Hung Nguyen",
+      "author_login": "tuanhungngyn",
+      "date": "2026-03-11T11:08:40Z",
+      "message": "Support ROS attachment and refactored Recorder Class (#56)\n\n* refactored code for pipelines and configs, added attachment class\n\n* formatting and fixing tests\n\n* unified logs, fixed linting\n\n* included attachment handling in cdr output, added integration test\n\n* added integration tests and unit, fixed function calls\n\n* finish refactoring, fixed integration tests\n\n* reduct-py now installed with gitlink\n\n* added git as dependency for runner\n\n* added dependy to workflow\n\n* removed ros attachment check, fixed minor issues, adjusted tests\n\n* fomatting\n\n* modified changelog"
+    },
     {
       "sha": "a7822d1799a6b9db2e63d3825c8696174213af9d",
       "author": "Hung Nguyen",

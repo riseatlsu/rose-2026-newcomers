@@ -1,12 +1,27 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T01:31:23Z",
+    "fetched_at": "2026-05-06T19:49:05Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "PlotJuggler",
-    "repo": "plotjuggler-ros-plugins"
+    "repo": "plotjuggler-ros-plugins",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "9cb0b596bc94bde4fa4e9f3a462dcbe78d5a2377",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-21T18:16:27Z",
+      "message": "fix: detect rclcpp API differences via RCLCPP_VERSION_GTE (#115)\n\n* fix: detect Humble via rclcpp_VERSION instead of ROS_DISTRO env var\n\nCommit 63e6e28 added a ROS_HUMBLE compile flag guarded by\n`if(\"$ENV{ROS_DISTRO}\" STREQUAL \"humble\")`, but in the GitHub Actions\nbuild farm that check did not match even though ROS_DISTRO was \"humble\"\nat configure time. As a result the Humble build compiled the Jazzy+\nbranch and failed with:\n\n  'get_message_typesupport_handle' is not a member of 'rclcpp';\n  did you mean 'get_typesupport_handle'?\n\nSwitch the detection to the rclcpp_VERSION variable populated by\nfind_package(rclcpp). Humble ships rclcpp 16.x (threshold <17); Jazzy\nand newer ship 28.x+. This is deterministic and independent of the\ninvoking shell's environment.\n\n* docs: point README CI badges at the actual workflow files\n\nThe previous badge referenced a legacy `ros2.yaml` workflow that no\nlonger exists. Replace with badges for the current workflows:\nros-humble, ros-jazzy, ros-rolling, and pre-commit.\n\n* refactor: replace ROS_HUMBLE define with RCLCPP_VERSION_GTE checks\n\nRelying on CMake `if(\"$ENV{ROS_DISTRO}\" STREQUAL \"humble\")` to forward\na ROS_HUMBLE compile flag is brittle — it broke in the Humble CI\nrunner even though ROS_DISTRO printed as \"humble\". Move the\nconditional compilation to the `RCLCPP_VERSION_GTE(major,minor,patch)`\npreprocessor macro from `<rclcpp/version.h>`, which is the authoritative\nversion shipped by rclcpp itself via ament_generate_version_header.\n\nPer-site thresholds now reflect when each API actually changed rather\nthan using a single rough ROS_HUMBLE flag:\n\n- typesupport_wrapper.cpp: rclcpp::get_message_typesupport_handle was\n  added in Jazzy (rclcpp 28). Use it at >=28 and fall back to the\n  (still existing) rclcpp::get_typesupport_handle below. Humble's\n  rclcpp has that name too, so the rosbag2_cpp/typesupport_helpers\n  include is no longer needed.\n- generic_publisher.h: the 6-arg rclcpp::PublisherBase constructor\n  (callbacks + use_default_events) was introduced between Humble and\n  Iron (rclcpp 17+). Guard the extra args and the callbacks_ member\n  on RCLCPP_VERSION_GTE(17, 0, 0).\n- dataload_ros2.cpp: rosbag2 SerializedBagMessage::time_stamp was\n  split into recv_timestamp/send_timestamp in Jazzy; gate the new\n  field name on >=28 too.\n\nWith everything moved to compile-time checks the `ROS_HUMBLE` compile\ndefinition and its CMake detection are unnecessary and have been\nremoved from src/CMakeLists.txt.\n\nAs a side benefit this also makes Iron compile, since the old setup\nunconditionally took the Jazzy path when ROS_HUMBLE wasn't defined."
+    },
+    {
+      "sha": "63e6e287d943da8de83b79a19da70a07609bb1dd",
+      "author": "Dominik",
+      "author_login": "authaldo",
+      "date": "2026-04-20T19:37:27Z",
+      "message": "Replace rosbag2_cpp typesupport helpers with rclcpp typesupport helpers (#105)\n\n* use rclcpp type support helpers instead of rosbag2_cpp ones\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>\n\n* use rclcpp::get_message_typesupport_handle instead of deprecated rclcpp::get_typesupport_handle\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>\n\n* fixed minor unused warnings\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>\n\n* fix humble compatibility using typesupport wrapper\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>\n\n* clang-format\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>\n\n---------\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>"
+    },
     {
       "sha": "e88cef25583f8183a1784e207fd1052c442cce5b",
       "author": "Davide Faconti",

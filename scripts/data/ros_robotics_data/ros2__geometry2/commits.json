@@ -1,16 +1,136 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:38:54Z",
+    "fetched_at": "2026-05-06T18:51:12Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "geometry2"
+    "repo": "geometry2",
+    "per_page": 100
   },
   "data": [
     {
-      "sha": "2d8d19dc1a6341780f6a750b80e59384b133e99e",
+      "sha": "a7a5bcf25f7fffc29a712f8537ff1e1a493f78a7",
+      "author": "Martin Pecka",
+      "author_login": "peci1",
+      "date": "2026-05-06T09:05:17Z",
+      "message": "tf2_ros_py: Ignore ExternalShutdownException in background thread (#930)\n\nSigned-off-by: Martin Pecka <peckama2@fel.cvut.cz>"
+    },
+    {
+      "sha": "49c2ba7ae760f3454dfbd62093450b271ab7bc76",
       "author": "Michael Carroll",
       "author_login": "mjcarroll",
+      "date": "2026-05-01T13:13:45Z",
+      "message": "Improve tf2_ros::MessageFilter test reliability (#929)\n\n* Improve tf2_ros::MessageFilter test reliability\n\n1. Use unique node names for each test case to avoid discovery collisions on high-load CI systems.\n\n2. Synchronize on transform availability before starting the message loop. This ensures that the TransformListener has received the static transforms.\n\n3. Use a more robust execution model by increasing the spin frequency and duration during the test loop.\n\n4. Ensure the same clock instance is used for messages and the buffer.\n\nFixes https://github.com/ros2/geometry2/issues/846\n\nAssisted-by: Gemini CLI:2.0-Flash"
+    },
+    {
+      "sha": "51cc6451e49385ff03a324d23641910972764414",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T08:58:44Z",
+      "message": "0.45.7"
+    },
+    {
+      "sha": "c82b7a02c5ae7f39ec81c4585cb07f32acd1c21a",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T08:58:40Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "a9e214741dadbffce9b89b292529fc58fd8a478d",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-01T17:01:52Z",
+      "message": "Added tests for static cache (#920)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "96e186e094fb6c329100abd0afde2804e2ad98c6",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-01T14:36:54Z",
+      "message": "Replacing with clean index-based iteration and avoid division by zero (#901)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\nCo-authored-by: Andrew Symington <andrew.c.symington@gmail.com>"
+    },
+    {
+      "sha": "febd947629a687583cbd5d52a8e965df80388e11",
+      "author": "Auguste Lalande",
+      "author_login": "augustelalande",
+      "date": "2026-03-30T13:48:22Z",
+      "message": "fix typos (#921)"
+    },
+    {
+      "sha": "b5bf42746ac9b4e357b4b2cbb42aeb26d69e08f7",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-24T14:46:54Z",
+      "message": "flake8 fixes (#919)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "088811d4f0badcfaa939b51c0fdf463bb936f259",
+      "author": "cramke",
+      "author_login": "cramke",
+      "date": "2026-03-24T09:02:21Z",
+      "message": "fix: doTransform of VelocityStamped added input vector after transform (#909)\n\nGenerated-by: GitHub Copilot"
+    },
+    {
+      "sha": "dad9b85bacf1dc9a1c0e826dd16ff19b72cadd93",
+      "author": "Pavel Guzenfeld",
+      "author_login": "PavelGuzenfeld",
+      "date": "2026-03-24T09:01:29Z",
+      "message": "Fix StaticCache::getData() returning true on empty cache (#908)\n\nStaticCache::getData() unconditionally returned true even when no data\nhad been inserted, causing callers to read uninitialized storage.\n\nAdd a populated_ flag that tracks whether insertData() has been called.\ngetData() now returns false with an appropriate error when the cache is\nempty. Also fix clearList() to reset the flag and getListLength() to\nreturn 0 when empty.\n\nFixes https://github.com/ros2/geometry2/issues/769\n\nSigned-off-by: Pavel Guzenfeld <me@pavelguzenfeld.com>\nSigned-off-by: Pavel Guzenfeld <pavelguzenfeld@gmail.com>"
+    },
+    {
+      "sha": "53510b785b3550e47125c1abcb1c180e34fa57f1",
+      "author": "Emerson Knapp",
+      "author_login": "emersonknapp",
+      "date": "2026-03-24T09:00:17Z",
+      "message": "Use new ROSIDL aggregate CMake target (#907)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>"
+    },
+    {
+      "sha": "8e8d6a439f0e713b406a1bc24efe44f52818db82",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-23T19:37:58Z",
+      "message": "Fix CPP style in tf2 (#902)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "4aa62d982a6621712d059e2ead8e3c0e9c523599",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-23T15:13:59Z",
+      "message": "local variable tf2 no longer shadows the tf2:: (#903)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "eb166933925962f6f7361b2343d9b0e723ae5711",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-23T15:13:15Z",
+      "message": "Replaced char* with std::string (#904)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "377b63c9633be99090c904abc090aae448a3d591",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-23T09:08:04Z",
+      "message": "prevent AttributeError when static_only=true (#906)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "9a326e1b517d90f8f24db5f02ceb48f9dd030b24",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-23T09:07:38Z",
+      "message": "fixed typoe in buffer.py (#905)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "876d31e6d3393b17773a643d94239c9ec4c37a40",
+      "author": "Selim Ağırman",
+      "author_login": "selimrecep",
+      "date": "2026-03-18T17:02:16Z",
+      "message": "Fix misleading extrapolation time in buffer_core (#832) (#896)"
+    },
+    {
+      "sha": "2d8d19dc1a6341780f6a750b80e59384b133e99e",
+      "author": "Michael Carroll",
+      "author_login": null,
       "date": "2026-02-02T11:37:29Z",
       "message": "Increase robustness of listener and broadcaster test (#894)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -1144,7 +1264,7 @@
     {
       "sha": "b98963d6e40f7df168d0f4d61fbb9d2b9f51c384",
       "author": "vineet131",
-      "author_login": "vineet131",
+      "author_login": null,
       "date": "2023-07-17T13:54:56Z",
       "message": "Fix for #589 - Should be able to transform with default timeout (#593)\n\nWhen the timeout is default (0.0), it should NOT error.\r\nWhen the timeout is NOT default, it should raise an error."
     },
@@ -1221,7 +1341,7 @@
     {
       "sha": "05e67074f393e6d1831345f8ba718ba8d9268a22",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-04-13T14:47:27Z",
       "message": "Destroy callback group before node (#595)\n\n* Destroy callback group before node\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\nCo-authored-by: Chris Lalancette <clalancette@gmail.com>"
     },
@@ -1375,7 +1495,7 @@
     {
       "sha": "308609798e436feb51e423c6f99d5191eec0c3a9",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-11-04T13:23:36Z",
       "message": "Use pytest rather than unittest to enable repeat (#558)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\nCo-authored-by: Chris Lalancette <clalancette@openrobotics.org>"
     },
@@ -1942,7 +2062,7 @@
     {
       "sha": "8d74d9b1a0725620f78515de191d365626b7ea96",
       "author": "vineet131",
-      "author_login": "vineet131",
+      "author_login": null,
       "date": "2021-09-27T17:55:55Z",
       "message": "Fix for issue #431 - Covariance is not transformed in do_transform_pose_with_covariance_stamped (#453)\n\n* -Fixed the issue of covariance not being transformed in do_transform_pose_with_covariance_stamped, corresponding to https://github.com/ros2/geometry2/issues/431 and made the same changes as the C++ API\r\n\r\nCo-authored-by: Abrar Rahman Protyasha <aprotyas@u.rochester.edu>"
     },
@@ -2551,21 +2671,21 @@
     {
       "sha": "e813f131e5663133b5db956fae1f413b6290a303",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-07-29T03:14:25Z",
       "message": "Avoid using invalid std::list iterators (#293)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "fa34fa6a581f8568dcc3128897430ad597ba365e",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-07-28T23:01:13Z",
       "message": "Suppress compiler warning on Centos (#290)\n\nCleans up compiler warnings that are from using older versions of Bullet.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "7a295c0c83be5530880931f3f7e265e30660630e",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-07-28T21:19:41Z",
       "message": "Explicitly initialize instances of tf2::Duration (#291)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -3111,7 +3231,7 @@
     {
       "sha": "fc654b8ab8b43ad8186eb8a4ebf378ca2eec2af3",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-10-15T18:52:13Z",
       "message": "Restore conversion via message traits (#167)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -3671,7 +3791,7 @@
     {
       "sha": "b043a97b6c5502787ebcdfcfa73cb19599a1405e",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-11-01T19:57:13Z",
       "message": "Fix Eigen3 dependency. (#77)"
     },
@@ -5288,21 +5408,21 @@
     {
       "sha": "ed65afc8de62ae3baf6a64035cd279e7fbc05b95",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-04-03T04:10:19Z",
       "message": "Enabled tf2 documentation"
     },
     {
       "sha": "097e595e3874e90feb9660a7337ea588453682f1",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-04-03T00:55:19Z",
       "message": "Bit o' cleanup"
     },
     {
       "sha": "589c7dc114312d2f7a91a70dacbc9f6119ab018a",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-04-03T00:52:12Z",
       "message": "Fixed chainToVector"
     },

@@ -1,12 +1,566 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T06:00:53Z",
+    "fetched_at": "2026-05-06T19:04:19Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "pal-robotics",
-    "repo": "pal_sea_arm"
+    "repo": "pal_sea_arm",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "25ed4254e84c693974c3ec232ebb1279f10d1f77",
+      "author": "ileniaperrella",
+      "author_login": "ileniaperrella",
+      "date": "2026-04-29T16:08:34Z",
+      "message": "2.2.1"
+    },
+    {
+      "sha": "b9a5543419ebf816e3c318674aaee68e46cb63ec",
+      "author": "ileniaperrella",
+      "author_login": "ileniaperrella",
+      "date": "2026-04-29T16:08:34Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "9d8e20eeb3601ad7f50cf136a2d4dc4d775e9548",
+      "author": "ileniaperrella",
+      "author_login": "ileniaperrella",
+      "date": "2026-04-29T15:30:29Z",
+      "message": "Merge branch 'sum/add-ft-sensor' into 'humble-devel'\n\nadd launch_argument ft_sensor\n\nSee merge request robots/pal_sea_arm!122"
+    },
+    {
+      "sha": "4d3f442723d3720d17828c7650d4c8ef038fc62a",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-04-16T14:13:23Z",
+      "message": "add launch_argument ft_sensor"
+    },
+    {
+      "sha": "e534005680dabf591ef5e4a0f57b531c026100a3",
+      "author": "ileniaperrella",
+      "author_login": "ileniaperrella",
+      "date": "2026-04-29T14:55:35Z",
+      "message": "Merge branch 'sum/change-limits-j6' into 'humble-devel'\n\nsum/change limits j6\n\nSee merge request robots/pal_sea_arm!116"
+    },
+    {
+      "sha": "2107f843fafbf3e02083a0601e470ee3427a2ca2",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-04-29T13:58:08Z",
+      "message": "update motions"
+    },
+    {
+      "sha": "44c5396ff6cd0b4757cdb978171ef8109af5617e",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-04-29T13:51:22Z",
+      "message": "remove module from CMakeList"
+    },
+    {
+      "sha": "ff2e1028f4628b9484874a42b7897d2ef9ab5ba2",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-04-29T13:49:30Z",
+      "message": "adding params for playmotion"
+    },
+    {
+      "sha": "4d8f3feed65c70b6d5ee53f63055e4bf4e7003b9",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-04-29T13:48:37Z",
+      "message": "delete file yaml"
+    },
+    {
+      "sha": "12d9620b5bd6d94e79071e593bfe4def2454d8c8",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-30T09:18:29Z",
+      "message": "change values limits joint6"
+    },
+    {
+      "sha": "b67c8ff8adf8f387d18228c19234974d1c653bd0",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-26T17:06:33Z",
+      "message": "fix errors"
+    },
+    {
+      "sha": "33f3e0f4b10a8ec53988dbfc5fd90108d30b72bf",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-04-28T15:21:53Z",
+      "message": "2.2.0"
+    },
+    {
+      "sha": "a72877e24814f6dfaab69b30e0c696a30c4b6cd3",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-04-28T15:21:53Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "4f516d1ee267f1f7c8fd004121467b7ab31287aa",
+      "author": "Aina Irisarri",
+      "author_login": "ainairisarri",
+      "date": "2026-04-28T14:49:34Z",
+      "message": "Merge branch 'feat/add_kangaroo_arm' into 'humble-devel'\n\nAdd kangaroo arms\n\nSee merge request robots/pal_sea_arm!121"
+    },
+    {
+      "sha": "f8728df8a9e0f713556de675bc21ed63716fc740",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-04-27T14:56:11Z",
+      "message": "tmp remove dependency"
+    },
+    {
+      "sha": "660401edd0862ae21c8f7080c43212f6d894e7aa",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-04-27T14:54:37Z",
+      "message": "Split end effectors into sides"
+    },
+    {
+      "sha": "0b5de932b1be3471883d707b87580ba37dc57627",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-04-27T11:05:13Z",
+      "message": "Add kangaroo arms"
+    },
+    {
+      "sha": "292100038ca3a0641421ac0061caca620481ba19",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-04-16T15:07:49Z",
+      "message": "2.1.1"
+    },
+    {
+      "sha": "0c0dbdf793b8954812b667d61162027aac227b76",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-04-16T15:07:49Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "c9b4ab16e18aafa073ada7f5c15e1da5c846e980",
+      "author": "ileniaperrella",
+      "author_login": "ileniaperrella",
+      "date": "2026-04-16T14:57:00Z",
+      "message": "Merge branch 'feat/robot_control/idle_mode_on_stop-error_protection' into 'humble-devel'\n\nAdd error_protection and idle_mode_on_stop parameters to true\n\nSee merge request robots/pal_sea_arm!120"
+    },
+    {
+      "sha": "73ec32d11fe5363ba6ca982daa52b65f50d65c98",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-04-16T14:29:23Z",
+      "message": "Add error_protection and idle_mode_on_stop parameters to true"
+    },
+    {
+      "sha": "5a6cfa8774fa5e33d12a271ecd3420ae4abbeda0",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-04-15T10:08:43Z",
+      "message": "2.1.0"
+    },
+    {
+      "sha": "19a35bcad4ec0f2efd4e2f02ff02ba5f63c46aad",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-04-15T10:08:43Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "d3ede68e540b0ea613dedfebd4b650bc996c4e72",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-04-15T09:47:20Z",
+      "message": "Merge branch 'tpe/feat/new_gazebo' into 'humble-devel'\n\nNew gazebo\n\nSee merge request robots/pal_sea_arm!112"
+    },
+    {
+      "sha": "744d833b0912e6a52786ea78b5d87530336ed630",
+      "author": "thomas.peyrucain",
+      "author_login": "thomaspeyrucain",
+      "date": "2026-04-15T09:05:19Z",
+      "message": "Add arguments to support the new gazebo"
+    },
+    {
+      "sha": "3620587dccd3d38b90026c105caf3e26ee79017c",
+      "author": "ileniaperrella",
+      "author_login": "ileniaperrella",
+      "date": "2026-04-10T10:45:27Z",
+      "message": "2.0.1"
+    },
+    {
+      "sha": "ed72cd4f674e08dd12a01b51be503456d03f94df",
+      "author": "ileniaperrella",
+      "author_login": "ileniaperrella",
+      "date": "2026-04-10T10:45:27Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "ab14b8529ee52b3938994b774b0b264db0a67a01",
+      "author": "ileniaperrella",
+      "author_login": "ileniaperrella",
+      "date": "2026-04-10T09:10:04Z",
+      "message": "Merge branch 'vmo/remove-open-loop' into 'humble-devel'\n\nFixing open loop param\n\nSee merge request robots/pal_sea_arm!118"
+    },
+    {
+      "sha": "3ef01e8ef29358f4c90429830c763ee2898ad79c",
+      "author": "vivianamorlando",
+      "author_login": "Viviana-Morl",
+      "date": "2026-04-10T08:40:49Z",
+      "message": "Fixing open loop param"
+    },
+    {
+      "sha": "ae67b8a2f276526cf316f46526739d23b172d056",
+      "author": "ileniaperrella",
+      "author_login": "ileniaperrella",
+      "date": "2026-04-09T16:06:00Z",
+      "message": "Merge branch 'sum/add-gravity-compensation-controller' into 'humble-devel'\n\nsum/add gravity compensation controller\n\nSee merge request robots/pal_sea_arm!117"
+    },
+    {
+      "sha": "955e18191880822e9d44eeb4e694d79ad7a68f4d",
+      "author": "ileniaperrella",
+      "author_login": "ileniaperrella",
+      "date": "2026-04-09T09:47:52Z",
+      "message": "fix typo"
+    },
+    {
+      "sha": "1850273997a6d962a388ac9c179c7ee224983b41",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-04-08T09:04:33Z",
+      "message": "adding depend gravity_compensation_controller2"
+    },
+    {
+      "sha": "f183e8b6339457cb9a6dc889e9ec922e05cad908",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-04-08T09:03:34Z",
+      "message": "adding check side for standalone"
+    },
+    {
+      "sha": "5a04d01d08417c5c30c77a872b4bad370545d084",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-04-08T09:02:20Z",
+      "message": "adding gravity_compensation_controller_effort"
+    },
+    {
+      "sha": "8fe3ace9d233bc57e4e8fde6e302f27a785df0fb",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-03-31T10:23:26Z",
+      "message": "2.0.0"
+    },
+    {
+      "sha": "918647e037ce3fad0f71b2af88953e1f6fe00471",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-03-31T10:23:26Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "c4dc2de00e33993e9a56eb4ff579f49b325a06d8",
+      "author": "Aina Irisarri",
+      "author_login": "ainairisarri",
+      "date": "2026-03-31T08:20:18Z",
+      "message": "Merge branch 'fix/add_module' into 'humble-devel'\n\nAdd play_motion2 module\n\nSee merge request robots/pal_sea_arm!115"
+    },
+    {
+      "sha": "e6a484c8f46b8b91b7d928068acb226079908b0f",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-03-27T09:30:14Z",
+      "message": "Add play_motion2 module"
+    },
+    {
+      "sha": "db08efd337c8b39ba0bc4f20f8e209419b8bce5e",
+      "author": "Aina Irisarri",
+      "author_login": "ainairisarri",
+      "date": "2026-03-27T09:10:55Z",
+      "message": "Merge branch 'sum/adding-infinite_joints' into 'humble-devel'\n\nAdding infinite joints\n\nSee merge request robots/pal_sea_arm!113"
+    },
+    {
+      "sha": "4ca74f045884a7c9d0b7095c7fa26bf1ada2c0c1",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-24T08:33:09Z",
+      "message": "delete comment"
+    },
+    {
+      "sha": "0da53dc5f9e440eddc98b3d34a15a8d465ac96f2",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-24T08:11:38Z",
+      "message": "fix property joint_type"
+    },
+    {
+      "sha": "90fcd362d39a8a874bce99e9608bc44138d9bd07",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-23T10:38:12Z",
+      "message": "set 3th and 5th as infinite joints"
+    },
+    {
+      "sha": "d1d722f02e1aba9118246f5e35117c41cfddaac1",
+      "author": "Aina Irisarri",
+      "author_login": "ainairisarri",
+      "date": "2026-03-23T10:12:19Z",
+      "message": "Merge branch 'sum/fix/arm-standalone' into 'humble-devel'\n\nupdate pal-sea-arm-standalone\n\nSee merge request robots/pal_sea_arm!110"
+    },
+    {
+      "sha": "df4a55073e1c6e368acdc0c37a10f3c5a1458202",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-23T09:45:54Z",
+      "message": "fix collision arm 6th and 7th"
+    },
+    {
+      "sha": "52b04186a4d710424af7072a37274e5d9f230c8c",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-23T09:31:19Z",
+      "message": "fix 6th link standalone"
+    },
+    {
+      "sha": "c3f0dfeca72a9028224053f8c48d54b2eebd6629",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-20T11:41:36Z",
+      "message": "delete import not used"
+    },
+    {
+      "sha": "9e3eed3fd1ff633a36eef1b924be074c7065e57a",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-20T11:39:59Z",
+      "message": "add 7th link collision"
+    },
+    {
+      "sha": "efe9d54824cf734702dc58197d1035f58d54ebe0",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-20T11:29:40Z",
+      "message": "delete comment"
+    },
+    {
+      "sha": "183526e9434080636dd23c347eb2aa2090c37159",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-20T11:29:01Z",
+      "message": "remove use_sim_time"
+    },
+    {
+      "sha": "4336ce9d08e2d339818e400a1b9213fd332df84b",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-20T11:27:21Z",
+      "message": "delete whitespace"
+    },
+    {
+      "sha": "945e8c93d626d4b9f9aaa086428c949f2e912e6f",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-20T11:26:27Z",
+      "message": "delete not necessary params"
+    },
+    {
+      "sha": "da7491f305cd5826e184ee3dd631cf214f93ef46",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-19T11:20:34Z",
+      "message": "add 5th joint in short and straight wrist properties"
+    },
+    {
+      "sha": "546bf341cea1f369637dd19840996baf49677ce5",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-03-19T10:05:41Z",
+      "message": "Fix spherical wrist properties and origins"
+    },
+    {
+      "sha": "7437b99fc6e11c193beb8b6cb18c3f40fc9281b5",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-19T10:03:44Z",
+      "message": "fix 1st joint"
+    },
+    {
+      "sha": "865a44238a2ae816e7bf9b08a9004a9e92eaf796",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-17T09:42:47Z",
+      "message": "fix path arm_standalone_motions.yaml"
+    },
+    {
+      "sha": "496f2671aadfe402034e3deaff6c0f927cbc3deb",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-17T09:40:31Z",
+      "message": "fix playmotion2"
+    },
+    {
+      "sha": "b9a180355ea7f167f76f78656df8e23850d912cf",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-17T09:38:26Z",
+      "message": "fix 7th joint"
+    },
+    {
+      "sha": "5dccba2b3a5e32b76918cb9eda1f8d6042e7bbfe",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-03-17T08:51:38Z",
+      "message": "Fix rotate axe for joint 6"
+    },
+    {
+      "sha": "52a73d0e9b6e8c6f9133da33bb9db8fbdb45da9e",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-03-16T12:44:20Z",
+      "message": "Fix module"
+    },
+    {
+      "sha": "ed9cc35193579e71f6efaf97ddc1ccdeed540d3f",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-10T13:23:14Z",
+      "message": "delete directory"
+    },
+    {
+      "sha": "4523dd48660aed19b88881ff55d10356e26266c5",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-06T10:29:25Z",
+      "message": "adding limit j1"
+    },
+    {
+      "sha": "3259ea9569c08c48c8035de7b96052dbf55345d2",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-06T07:52:51Z",
+      "message": "change limits j3"
+    },
+    {
+      "sha": "467615b66df4e67ec78f2d94da7888967d6a3452",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-05T16:04:05Z",
+      "message": "fix z_ value of base_link"
+    },
+    {
+      "sha": "9f1b6ba83b1eb5abc333346a6b79597e2d7eb715",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-05T14:13:25Z",
+      "message": "fix limits j1 and j3"
+    },
+    {
+      "sha": "12b1ded9f3ed2ac72dd7aee57223d700ab2900a2",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-05T14:11:28Z",
+      "message": "add continuous joint and remove camera param"
+    },
+    {
+      "sha": "c86a7be3bb4db64db90f540b0e4036d72006f9f3",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-05T14:09:22Z",
+      "message": "remove camera parameter from yaml file"
+    },
+    {
+      "sha": "d69d70aeb9aa5369290589ff31c5ef39a56f5a6e",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-05T14:06:17Z",
+      "message": "remove camera parameter"
+    },
+    {
+      "sha": "1e6fe11aece30777fa10e44bac3a0fcbeae1576e",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-05T13:19:05Z",
+      "message": "include arm_7_link collision"
+    },
+    {
+      "sha": "5f544e589e047a1db88270acda957251860c1e48",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-05T13:15:13Z",
+      "message": "add torque_estimation condition"
+    },
+    {
+      "sha": "9c0db907781c2877ab9875c5854aad44d73acb44",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-03-05T13:07:29Z",
+      "message": "remove tuck_arm node"
+    },
+    {
+      "sha": "83888fd972cfe938327da8182f1fb7d872025789",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-02-27T11:33:20Z",
+      "message": "Delete unused imports in launch files"
+    },
+    {
+      "sha": "010a5046d2525feeff2e8d701863ecf1feec799f",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-02-27T11:16:47Z",
+      "message": "update arm-standalone"
+    },
+    {
+      "sha": "e463a5fd5d25950d4740b7f09e4ce4f9f0a3aff2",
+      "author": "susannamastromauro",
+      "author_login": null,
+      "date": "2026-02-25T14:29:45Z",
+      "message": "fix simulation and 7-link-mesh"
+    },
+    {
+      "sha": "3ae4460175a7f6ac99cf53bf6501f11166b9b383",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-18T12:15:19Z",
+      "message": "1.25.0"
+    },
+    {
+      "sha": "2e64f3920ac55c422f98bc139fa3e7e868036f5d",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-18T12:15:18Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "8458c2ace71424fc1796a5a7c0becb277e6fa77f",
+      "author": "Aina Irisarri",
+      "author_login": "ainairisarri",
+      "date": "2026-03-18T12:02:52Z",
+      "message": "Merge branch 'feat/short-wrist' into 'humble-devel'\n\nAdd support for short-wrist\n\nSee merge request robots/pal_sea_arm!93"
+    },
+    {
+      "sha": "b5efa17e5c56d64630d7267759979a514cb1821a",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-18T11:37:26Z",
+      "message": "Raise on incompatibility of short-wrist and torque mode"
+    },
+    {
+      "sha": "74df7f5e629f356a03ac9fb29ef3e1c133e5097f",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-18T10:56:25Z",
+      "message": "Add missing limits_v2 for the arm_5_joint when using short-wrist"
+    },
+    {
+      "sha": "a5f9379e4bdc7e423602a4932d231a77da904267",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2025-10-02T16:12:38Z",
+      "message": "Add support for short-wrist"
+    },
     {
       "sha": "57b4730866fa6173a3f68297046e06ac8a438bc0",
       "author": "Aina",

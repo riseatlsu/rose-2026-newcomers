@@ -1,12 +1,55 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T10:45:47Z",
+    "fetched_at": "2026-05-06T19:18:16Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "robosoft-ai",
-    "repo": "SMACC2"
+    "repo": "SMACC2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "2f6e02885022be0ce3bfe3ad951813cdc2043fd1",
+      "author": "brettpac",
+      "author_login": "brettpac",
+      "date": "2026-03-27T16:50:56Z",
+      "message": "Incorporation of micro-ros-agent control into cl_px4_mr and refactor of PX4 arming sequence for successive runs (#718)\n\n* New set of behaviors for cl_px4_mr and new state machine sm_cl_px4_mr_test_2\n\n* Pre-commit fixes\n\n* Incorporated micro-ros-agent control into cl_px4_mr and refactored PX4 arming sequence to enable successive runs without PX4 restart\n\n* Precommit fixes\n\n* Retrigger CI"
+    },
+    {
+      "sha": "107a7482a6ba05f37a76928fa0d93579a24da947",
+      "author": "brettpac",
+      "author_login": "brettpac",
+      "date": "2026-03-26T22:59:22Z",
+      "message": "New set of behaviors for cl_px4_mr and new state machine sm_cl_px4_mr_test_2 (#717)\n\n* New set of behaviors for cl_px4_mr and new state machine sm_cl_px4_mr_test_2\n\n* Pre-commit fixes"
+    },
+    {
+      "sha": "72051c011666a770026f5776bef8b4ebe7d767f0",
+      "author": "brettpac",
+      "author_login": "brettpac",
+      "date": "2026-03-18T18:20:35Z",
+      "message": "Update prompts for cl_px4_mr and cl_ros2_timer packages (#716)\n\n* Update prompts for cl_px4_mr and cl_ros2_timer packages\n\nRefactor prompts for clarity and organization, including new plans for client architecture and testing procedures.\n\n* Revise prompts for client and state machine tasks\n\nUpdated prompts for loading key files, client creation, state machine debugging, and refactoring tasks. Added critical requirements for testing and enforcement rules."
+    },
+    {
+      "sha": "88519c69af1cb9af4b6fd0b15624e4844836c6bc",
+      "author": "brettpac",
+      "author_login": "brettpac",
+      "date": "2026-03-16T21:11:52Z",
+      "message": "Brettpac branch (#715)\n\n* Creation of PX4 multi-rotor client and initial state machine\n\n* Pre-commit fixes\n\n* Fixing CI builds to account for px4_msgs for cl_phx_mr\n\n* Update sm_cl_px4_mr_test_1 diagram"
+    },
+    {
+      "sha": "03a301386c514bbe42ff70d91daaa406407c157f",
+      "author": "brettpac",
+      "author_login": "brettpac",
+      "date": "2026-03-16T16:18:30Z",
+      "message": "Null guard fix for issues #711 and #713 (#714)\n\n* fixed sm_atomic launch readme and addition of px4_msgs & micro-ROS-Agent to vcstools .repos file\n\n* Null guard fix for Issues #711 and #713"
+    },
+    {
+      "sha": "1a84198d7a2a623d95d1299117acc381bb383777",
+      "author": "brettpac",
+      "author_login": "brettpac",
+      "date": "2026-03-14T17:13:34Z",
+      "message": "fixed sm_atomic launch readme and addition of px4_msgs & micro-ROS-Agent to vcstools .repos file (#712)"
+    },
     {
       "sha": "433244bbe7fb2342e4c58c1947a8953b28fd8d6f",
       "author": "brettpac",

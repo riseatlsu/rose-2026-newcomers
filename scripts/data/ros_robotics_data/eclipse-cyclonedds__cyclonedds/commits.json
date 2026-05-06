@@ -1,12 +1,496 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T13:25:45Z",
+    "fetched_at": "2026-05-06T19:24:14Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "eclipse-cyclonedds",
-    "repo": "cyclonedds"
+    "repo": "cyclonedds",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "1d33844e09d9b7618de5570109748f2d13a2079b",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-06T15:44:55Z",
+      "message": "Add files created building fuzzers to .gitignore"
+    },
+    {
+      "sha": "dd6278081d8d940763c0c99a02c30ac8a27d2763",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-06T15:44:39Z",
+      "message": "Add .clangd to .gitignore"
+    },
+    {
+      "sha": "99ece0962cdb1e62a5eb121fda7c2c658629aac3",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-05T14:00:27Z",
+      "message": "ddsi_vnet_conn_write should handle null pointer"
+    },
+    {
+      "sha": "ad1f73137c943010daef916bf4f6c8f59098e9c2",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-05T14:02:47Z",
+      "message": "Make fuzzing builds work locally on macOS"
+    },
+    {
+      "sha": "7bf2be084e7b60e0838e4595fa6998b5cc860017",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-04T13:48:34Z",
+      "message": "Guard security deserializer sequence allocations\n\nThe property lists are encoded inside parameter lists, and therefore are max 64kB\ncurrently. That means the check on the number of bytes remaining in the input prevents\noverflow, but it is still better to explicitly guard against overflow in the\nmultiplication."
+    },
+    {
+      "sha": "9164e55fb2e721103d7faea5fd833c1434af2020",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-06T12:01:16Z",
+      "message": "Make sample rank test output optional"
+    },
+    {
+      "sha": "d0b098a5734fe8aadd5d70049e30c5421e55f69f",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-06T09:59:28Z",
+      "message": "Fix dead code warning (CID 645976)"
+    },
+    {
+      "sha": "bbe9c1b260cb6641728b9783a6e93df2ea78aefc",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-06T09:57:48Z",
+      "message": "xmltype: fix 16-bit bitmask in scan_sample"
+    },
+    {
+      "sha": "5e5b91dbdb84f904ba5fdbfb3d5b96f3e107a3b5",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-06T09:56:27Z",
+      "message": "xmltype: suppress coverity f.p. sizeof warnings\n\nCID 645975\nCID 645978"
+    },
+    {
+      "sha": "a6c3a47e356c11975006f603527edfd50b0107a1",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-06T09:43:30Z",
+      "message": "xmltype: add null pointer checks (CID 645979)"
+    },
+    {
+      "sha": "b765fdc1fe562b660ffe08329a764a6e7b4a137a",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-06T09:34:28Z",
+      "message": "Fix try-construct test case loop (CID 645980)"
+    },
+    {
+      "sha": "2ddede4e79940610ec7c3eddb83107e64e3a1788",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-06T10:03:11Z",
+      "message": "pserop seq deser: guard against element size 0\n\nThis can't happen for the existing inputs and is not supposed to happen, but one can try\nto deserialize a sequence of an empty element and so it is probably best to handle it."
+    },
+    {
+      "sha": "371575bd207a2c65735c4d4fd5d5b8e3b9a4fae6",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-06T12:27:23Z",
+      "message": "fuzz_sample_deser: update for try-construct"
+    },
+    {
+      "sha": "d781633e7d6c5db35f7b97072b6f991fe7b00886",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-29T08:29:26Z",
+      "message": "Refactor dds_cdrstream_normalize\n\n* Bundle several constant (or almost always constant) arguments in a\n  struct. This is much more readable and should reduce register\n  pressure, while only requiring copying the argument struct in a few\n  some situations.\n\n* Make argument order consistent. With a bit of luck this avoids the\n  need to move arguments between registers all the time.\n\n* Try to make it easier to do tail-call optimizations in some cases.\n\n* Merge code handling sequences and arrays, they differ only in the\n  relative offsets of instruction operands and the number of\n  them. Making it perfectly regular would be nicer still, but that\n  requires transforming the instruction set and is probably be better\n  left for another time.\n\n* Limit maximum recursion depth by keeping track of the number of types\n  a backwards jump was taken. Backwards jumps occur for recursive types,\n  for inheritance, and for reuse of types defined earlier (but without\n  recursion).\n\n* Specialize some of the byteswap functions. There was no reduction in\n  code or improvement in readability from passing in the element size.\n\n* Add documentation to dds_cdrstream.h\n\n* Replace XCDR version and encoding magic numbers by enums\n\n* dds_cdr_alignto4_clear_and_resize: remove meaningless XCDR version\n  argument"
+    },
+    {
+      "sha": "90907bce806e79dfecf6730d1ece8b468c3d90d8",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-01T08:14:27Z",
+      "message": "Add .DS_Store to gitignore"
+    },
+    {
+      "sha": "e53552fbc378afab3f2500be1d4ab511a32b1837",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-29T15:23:49Z",
+      "message": "iox2 version check to handle enum symbol change\n\nThe \"unable to deliver strategy\" enum symbols used to be DISCARD_SAMPLE and BLOCK, but\nhave been remained (in 0.8.999) to DISCARD_DATA and RETRY_UNTIL_DELIVERED."
+    },
+    {
+      "sha": "068abb53fd2480d8806f0993d10eef91d67b47bf",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-28T13:36:46Z",
+      "message": "pserop generic sequence deserialize robustness\n\nThis adds a check to prevent overflow of the multiplication of sequence length and element\nsize. While it can't overflow given the small factors between in-memory and CDR sizes, the\nlimited input sizes and the code checking that the sequence length is bounded by the\nremaining bytes of the input, the conditions may change in the future."
+    },
+    {
+      "sha": "8e5209d75aae0c800b1ff077cf0ec13629056e21",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-28T13:35:58Z",
+      "message": "xmltype: configurable topicname, domain, partition"
+    },
+    {
+      "sha": "b5f656d660b7525e9f44d2d521990c7e1d4398e3",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-28T13:35:19Z",
+      "message": "xmltype: strip leading \"::\" from DDS type name"
+    },
+    {
+      "sha": "669256012529f75544cb3e4010b91d7ce0b19e20",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-24T08:33:26Z",
+      "message": "Suppress GCC 14.3 Ubuntu x64 f.p. stringop-overflow"
+    },
+    {
+      "sha": "60bedd064953b922e0f5091dd86337b2e31f43f4",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-22T14:23:10Z",
+      "message": "xmltype: use ddsi_serdata_from_..._err functions"
+    },
+    {
+      "sha": "d6d4f40277eeccdfd280f84edd62739dbae14114",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-22T14:21:00Z",
+      "message": "Add ddsi_serdata_from_..._err functions\n\nThese functions store the created serdata in an out-parameter and return a proper error\ncode. (On error, the output pointer is set to NULL.)\n\nThe functions that return a pointer now wrap these new ones and always return NULL on any\nfailure. This means that the ugly DDSI_SERDATA_FROM_SER_DISCARD macro is now entirely\nopt-in for the serdata implementation and no longer relevant for the rest of the code."
+    },
+    {
+      "sha": "d2ac4df030251cc16a8c62557deada877494cfde",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-20T12:53:54Z",
+      "message": "xmltype: iterate over top-level modules and types\n\nThis allows defining multiple modules or multiple types at\ntop-level in a single XML file."
+    },
+    {
+      "sha": "d6bf6a9cc96a5e8c03b59c61d5e8c0f1ed90e83d",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-20T12:29:33Z",
+      "message": "xmltype: add support for reading CDR from a file"
+    },
+    {
+      "sha": "ab358f8eeec6bdf8e02d63464caecbdab0fae8c6",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-20T12:28:53Z",
+      "message": "Check sequence memory size in cdrstream normalize"
+    },
+    {
+      "sha": "607317f59258fab9b7037906a315e2be455376de",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-20T10:32:18Z",
+      "message": "Check octetsToInlineQos for empty DATA"
+    },
+    {
+      "sha": "53eda3160d9baab54dca4e38067e5a8f79ee8382",
+      "author": "Deividas Išganaitis",
+      "author_login": "disganaitis",
+      "date": "2026-04-14T08:14:28Z",
+      "message": "Add integer values as a valid form of scanning an enumerator"
+    },
+    {
+      "sha": "e33a0f0b677249678359eacea7b079bf7407dc94",
+      "author": "Deividas Išganaitis",
+      "author_login": "disganaitis",
+      "date": "2026-04-13T12:21:42Z",
+      "message": "Add default extensibility configuration to dynamic types"
+    },
+    {
+      "sha": "cf06c80191820f8fe0a522e76d29f46a4b1ca143",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-10T15:04:12Z",
+      "message": "Assignability: final unions must have same labels"
+    },
+    {
+      "sha": "d89e796b5da4a52b9fb3fcc79baf3a3825a44aaa",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-21T09:40:47Z",
+      "message": "xmltype: support key flag on union"
+    },
+    {
+      "sha": "e59d87b270bb5f775ccf6332e217f602269be3af",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-21T09:40:10Z",
+      "message": "Dynamic type: add API for setting union key flag\n\nThis only provides an API function for setting the key flag on the\nunion. The typebuilder code doesn't yet support generating a topic\ndescriptor for this."
+    },
+    {
+      "sha": "3e56bc69e91a9c2b3f942c00167930f5d3cbf159",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-04T08:05:06Z",
+      "message": "Fix signed union discriminator labels\n\nThe generated union discriminator labels for negative 8- and 16-bit\ndiscriminants were incompatible with the (de)serializer because the\nformer sign extended them, whereas the latter did not. The way this sign\nextension was done furthermore caused compile-time warnings for implicit\nconversion of signed to unsigned.\n\nIt could easily be fixed by also performing the sign extension in\nthe (de)serializer, but not doing that has a small run-time benefit and\nresults in slightly simpler code. As these cases didn't work at all\nbefore, it is a reasonable assumption that no-one would benefit from\nkeeping the generated code unchanged."
+    },
+    {
+      "sha": "3f8fedc4114240851959e3e19a1e31fe21974a69",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-05-04T08:04:18Z",
+      "message": "Add some support for bitmask/uint64 discriminators\n\nDiscriminant values outside the 32-bit range are not supported yet and\nIDLC probably has some issues, but it mostly works"
+    },
+    {
+      "sha": "36c82a142531e40ca39227eff7efd5675474a694",
+      "author": "disganaitis",
+      "author_login": "disganaitis",
+      "date": "2026-04-10T07:57:08Z",
+      "message": "Update comment, enum literal should not be named \"default\"\n\n1. xtypes v1.3 specification, 7.3.2 XML Type Representation, Design rationale, the XML specification should be just a direct translation from the IDL specification, therefore the IDL specification should apply\r\n2. IDL v4.2 specification, 7.4.2 Keywords, \"default\" is a default keyword, and any identifiers that collide with a keyword are illegal, e.g. boolean is a valid keyword, Boolean and BooLean would be illegal identifiers\r\n3. IDL v4.2 specification, 7.4.1.4.4.4.3 Enumerations, enumerators are classified as identifiers\r\n\r\nTherefore an enum with a literal named \"default\" would be an illegal enum and there would be a problem somewhere else in Cyclone for not catching it"
+    },
+    {
+      "sha": "71a6ba79b1c7c18e0c8d779a4f0f281d4edc4377",
+      "author": "disganaitis",
+      "author_login": "disganaitis",
+      "date": "2026-04-08T12:53:05Z",
+      "message": "Add USE_DEFAULT tryconstruct option to bounded sequences in the typebuilder"
+    },
+    {
+      "sha": "bf795ef3b3843a21f542fba1810cd223352f6a5e",
+      "author": "disganaitis",
+      "author_login": "disganaitis",
+      "date": "2026-04-03T14:14:04Z",
+      "message": "FLOAT128 Mutable type update offset by 16 instead of 8"
+    },
+    {
+      "sha": "9cc82a7d6251df02bbcb37e5ad70704cbe4dd4fb",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-01T10:29:08Z",
+      "message": "add try-construct test for nested sequences"
+    },
+    {
+      "sha": "13c4b928f938d5e4749e1837f287eeaf31f1753d",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-01T09:11:40Z",
+      "message": "clean up skipping of sequences"
+    },
+    {
+      "sha": "1f318c0ed10257995793f2653339a95b46205453",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-27T10:46:19Z",
+      "message": "CDR: fix \"bitwise op between different enum types\"\n\nMicrosoft started warning, now Clang. It is only a matter of time until GCC and other\ncompilers add a warning. This\n\n* replaces all macros used in generated code by #defines,\n* changes the name of the enum symbols from DDS_OP to DDS_SOP (etc.),\n\nThis ensures the generated code compiles cleanly and that the CDR serializer code still\nchecks all enum opcodes and types are covered in switch statements."
+    },
+    {
+      "sha": "b881c105d672fa692eda6d38adcaeb58b46fe641",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-02-25T15:17:39Z",
+      "message": "Add example creating types from XML description\n\nThis is still very rudimentary with bad error handling, undocumented limitations and\ncertainly some leaks in error paths (and perhaps in non-error paths), but it has already\nproven to be quite useful."
+    },
+    {
+      "sha": "d55d75f3cf90dde231412d57f23c8c29b7fec36a",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-31T15:34:28Z",
+      "message": "Support try-construct\n\nCo-authored-by: Dennis Potman <dennis@zettascale.tech>\nSigned-off-by: Erik Boasson <eb@ilities.com>"
+    },
+    {
+      "sha": "587adf7ecd2884eebfaec5e6496bef82d4d6f29b",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-02T14:23:14Z",
+      "message": "Basic support for FLOAT128 in serializer"
+    },
+    {
+      "sha": "72f882c4ab6d7e94b5f8dd71c833ee96ddaaf6b4",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-27T15:23:57Z",
+      "message": "Dynamic type: fix double-free in error path"
+    },
+    {
+      "sha": "1cd8cae15711db63c37b2da6054eb08c4060c256",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-03T15:25:02Z",
+      "message": "Dynamic type: drop ref if minimal type present"
+    },
+    {
+      "sha": "aad6900bca5a2e63665600d7e7cc9ca7722de8be",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-02-27T16:06:47Z",
+      "message": "Dynamic type: struct depends on base type"
+    },
+    {
+      "sha": "59655b2097c2f1c9f8c3fa8e2a19bc9e090da642",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-02-27T16:06:13Z",
+      "message": "Dynamic type: union depends on discriminant type"
+    },
+    {
+      "sha": "e3d869fa3932410ece8f23eaaaf5db08a216f8af",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-02-27T13:31:29Z",
+      "message": "Dynamic type: allow BITMASK union discriminator"
+    },
+    {
+      "sha": "37a5cf7783b2860a90e996dc73ca37b5aecff9b6",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-02-27T11:09:46Z",
+      "message": "Dynamic type: setting flag on most recent member\n\nThis allows DDS_DYNAMIC_MEMBER_ID_AUTO as the member_id argument when updating a member\nand interprets it as the most recently added member."
+    },
+    {
+      "sha": "13da1f67a41b35dd781e7d4c2568586bae1b124e",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-27T10:58:32Z",
+      "message": "Address some uninit warnings in test code"
+    },
+    {
+      "sha": "5ec318eb5c3f331ac238fe2695a26bca22991cef",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-27T10:58:01Z",
+      "message": "Work around some \"maybe used uninitialized\""
+    },
+    {
+      "sha": "06f3183805eb2e1b9a34f09eb143a02da17833de",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-27T10:17:43Z",
+      "message": "Assignability: T2 with a key field not in T1"
+    },
+    {
+      "sha": "89f5a26719aa658c91e0f1d0c8b4ae707ee39bf0",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-25T14:48:12Z",
+      "message": "Assignability: same member name, different id\n\nSee XTypes 1.3 table 19:\n\n  Any members in T1 and T2 that have the same name also have the same ID and any members\n  with the same ID also have the same name.\n\nWe only looked at the name for members with the same ID (the second half of the\nsentence). This commits adds a check that the other way round.\n\nChecking the name hash is not a correct implementation of this requirement, but\nassignability is supposed to be determined from the minimal type ids, and this is\ntherefore all we have."
+    },
+    {
+      "sha": "1c2182b1964986c4ed7ed16b6810ec5ad85a9f05",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-25T13:52:47Z",
+      "message": "Extend DDSRT_FOREACH to more elements"
+    },
+    {
+      "sha": "3029b992768886f555dab44c6a33f40ab09cb225",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-04-28T13:37:52Z",
+      "message": "Treat OpenSplice writers as liveliness AUTO+inf\n\nThis is because of a documented limitation of OpenSplice, where it warns\nin the trace that it mishandles writers with any liveliness other than the\ndefault:\n\n  incorrectly treating it as of automatic liveliness kind with\n  lease duration = inf\n\nIn practice, this means it doesn't ensure liveliness assertions are sent\nin a timely manner when no regular data is being sent. As a consequence,\nsuch an OpenSplice writer will be considered to have lost its liveliness\nby Cyclone."
+    },
+    {
+      "sha": "9ea4a05d734e9db69de70612ef7c2fc56c767b95",
+      "author": "David Korczynski",
+      "author_login": "DavidKorczynski",
+      "date": "2026-04-15T10:37:23Z",
+      "message": "Fix broken OSS-Fuzz set up\n\nThe fuzzing build has been failing for a while\nhttps://oss-fuzz-build-logs.storage.googleapis.com/index.html#cyclonedds\n\nThis fixes it.\n\nSigned-off-by: David Korczynski <david@adalogics.com>"
+    },
+    {
+      "sha": "a6da5486287a2562f7b9b50bcf27a8bcef8fa65f",
+      "author": "Sven Trittler",
+      "author_login": "trittsv",
+      "date": "2026-04-08T12:03:21Z",
+      "message": "export set_log_sink functions (#2381)\n\n* export set_log_sink functions\n\n* add set log functions to symbol export test"
+    },
+    {
+      "sha": "66c0c33db76d5edc99854eee995fdecab86ccab4",
+      "author": "Sven Trittler",
+      "author_login": "trittsv",
+      "date": "2026-04-02T10:44:10Z",
+      "message": "fix CoreDX malformed packet warning"
+    },
+    {
+      "sha": "cc8a0856116d9285f85cee2cbd74e0be8e4534de",
+      "author": "Sven Trittler",
+      "author_login": "trittsv",
+      "date": "2026-04-01T10:51:48Z",
+      "message": "feature/rhc-statistics (#2378)\n\n* imlpement rhc statistics\n\n* improve rhc_present debmon setting\n\n* all all n_... variables to rhc statistics\n\n* add inline ddsi_rhc_get_state method to ddsi_rhc.c"
+    },
+    {
+      "sha": "fa4c9b98972345834d53b9a116358811766f6bfe",
+      "author": "disganaitis",
+      "author_login": "disganaitis",
+      "date": "2026-03-31T12:04:58Z",
+      "message": "Implementation of Take/Read/Peek_next_instance (#2376)\n\n* Implementation of Take/Read/Peek_next_instance\n\nAdding the missing API for iterating through instances, the\nimplementation itself is not the most optimal, however a more efficient\nimplementation would cause far more internal overhead in handling a\nproperly sorted list\n\n* Removed debugging printf statements\n\n* Removed unused variable\n\n* Added missing symbols to symbol export test"
+    },
+    {
+      "sha": "be3ecb81f4d6f0664d92fbbc0a2f8edb553bb4bf",
+      "author": "reicheratwork",
+      "author_login": "reicheratwork",
+      "date": "2026-03-24T10:48:25Z",
+      "message": "Fix for issue 2368 (#2371)\n\n* Fix for issue 2368\n\nThis fixes issue #2368 by changing `idl_array_size` to return\nsuccess/failure of calculating the array size, which is then multiplied\non the value of the outparameter\nThe function returns false if an array size could not be calculated:\n- the input/output parameters were not supplied\n- the input parameter was incorrect (did not contain a literal, or\n  was not of the correct declarator type)\n- the outparameter was 0, as multiplication is then pointless\n- there was an overflow exceeding UINT32_MAX in the array size\n  calculation\nAdded unittests to verify these steps\nChanged type information generator to use the new function parameters\n\nSigned-off-by: Martijn Reicher <martijn.reicher@zettascale.tech>\n\n* Changes due to Github Comments\n\nImplemented suggestions from eboasson\nSplit the array size function into a multiplication and a direct\noutput function.\n\nSigned-off-by: Martijn Reicher <martijn.reicher@zettascale.tech>\n\n---------\n\nSigned-off-by: Martijn Reicher <martijn.reicher@zettascale.tech>"
+    },
+    {
+      "sha": "e54e991f75a3e67f8e628da3171122e36ea5b872",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-20T08:07:21Z",
+      "message": "Fix \"unknown type name 'ddsrt_thread_list_id_t'\"\n\nThis error suddenly started happening on macOS 14 builds on CI."
+    },
+    {
+      "sha": "8cf1e618be3ef488061064aa91f35dc7376f471e",
+      "author": "Sven Trittler",
+      "author_login": "trittsv",
+      "date": "2026-03-20T03:57:14Z",
+      "message": "Bump version to 11.0.1"
+    },
+    {
+      "sha": "7f08e1e92eeb7f833f61f7665a5398491e6be8ad",
+      "author": "Phil",
+      "author_login": "poetinger",
+      "date": "2026-03-10T17:03:10Z",
+      "message": "Fix keyword and remove prefix\r\n\r\n`psmx_` is automatically added, and `name` is deprecated\n\nCo-authored-by: eboasson <eb@ilities.com>"
+    },
+    {
+      "sha": "811e90118c54a730fdf73a2a3f22a6f865ba92fe",
+      "author": "poetinger",
+      "author_login": "poetinger",
+      "date": "2026-03-10T14:25:14Z",
+      "message": "Fix outdated developer hint about shm and psmx"
+    },
+    {
+      "sha": "bfc04a72803743972202ae8d78bfa8ff0e7cf78a",
+      "author": "poetinger",
+      "author_login": "poetinger",
+      "date": "2026-03-06T10:01:18Z",
+      "message": "Add pkcs11 documentation"
+    },
+    {
+      "sha": "cc311db4a68db58143709a67455392eee8aeef77",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-04T14:23:45Z",
+      "message": "Fix typelookup request/reply headers"
+    },
+    {
+      "sha": "4cf22d335cb4838e112d966b987f337f08ba7fd5",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-03-03T09:17:19Z",
+      "message": "Fix UAF computing wraddrset w/ UDPv4MCGEN locators"
+    },
+    {
+      "sha": "af728d647e304d14f54f23254b8ae09f41e44197",
+      "author": "Erik Boasson",
+      "author_login": "eboasson",
+      "date": "2026-02-27T09:17:50Z",
+      "message": "Never set PKTINFO if packet info not supported\n\nThe IP_PKTINFO / IPV6_PKTINFO socket option was set if defined and the ExtendedPacketInfo\nconfiguration setting was true, even when the PACKET_DESTINATION_INFO macro in the UDP\nsupport code was false. This means it is requesting packet information without providing a\nbuffer, which on some platforms results in the MSG_CTRUNC flag getting set.\n\nThis avoids setting the PKTINFO socket option and graciously fails if the configuration\noption is set to true but the platform doesn't support it."
+    },
+    {
+      "sha": "5be9157bf210accb7c6dccddab8b9fa8ffb0f411",
+      "author": "Sven Trittler",
+      "author_login": "trittsv",
+      "date": "2026-02-27T16:09:04Z",
+      "message": "fix vs2022 and ubuntu20 builds (#2358)\n\n* fix vs2022 and ubuntu20 builds\n\n* conditionally set c standard"
+    },
     {
       "sha": "59d554eb5b8153d43498994d4c328ee3847d4467",
       "author": "Recep Selim Ağırman",

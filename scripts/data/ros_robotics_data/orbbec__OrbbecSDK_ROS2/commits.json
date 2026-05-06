@@ -1,12 +1,1112 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T07:35:29Z",
+    "fetched_at": "2026-05-06T19:08:24Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "orbbec",
-    "repo": "OrbbecSDK_ROS2"
+    "repo": "OrbbecSDK_ROS2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "9b69bbfa570cf69bf8befb8ecb8c84caea74f712",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-05-06T02:07:24Z",
+      "message": "fix: correct casing for Gemini 305g in README files"
+    },
+    {
+      "sha": "44e6398d996b930dbbb7824a9778935e04ca37b0",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-30T09:26:35Z",
+      "message": "docs: update README"
+    },
+    {
+      "sha": "b948d96640ed71ba796a6cdbd2fe8219fc9d1533",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-30T07:57:40Z",
+      "message": "Merge branch 'merge/sdk_2.8.6' into v2-main"
+    },
+    {
+      "sha": "f7ad98ed51c1b7ec0195de161e31b1c2291a5699",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-29T06:23:53Z",
+      "message": "refactor: remove redundant launch arguments for left and right color"
+    },
+    {
+      "sha": "2b1307b470ed028154051b1cf8da7dc24e928cb2",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-29T03:15:31Z",
+      "message": "fix: update log message for loading config JSON file path"
+    },
+    {
+      "sha": "7af688ae6c733124d05a6a4b5a33a2cb3dafc3fb",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-28T13:54:35Z",
+      "message": "Merge remote-tracking branch 'origin/feature/benchmark_cpu' into merge/sdk_2.8.6"
+    },
+    {
+      "sha": "29951b1393a41164b243162bbe362b2f61d8d5fe",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-28T13:32:56Z",
+      "message": "Merge remote-tracking branch 'origin/fix/model' into merge/sdk_2.8.6"
+    },
+    {
+      "sha": "ca36228b23ac54c919cc3d144eedfb9eaea316dc",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-28T13:31:35Z",
+      "message": "feat: increase default FPS for color, depth, and IR parameters to 30"
+    },
+    {
+      "sha": "9db09fdbee4fafe93be47d44e221cb9a0ab4a9d2",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-28T09:59:08Z",
+      "message": "refactor: comment out hot-swap fix for Gemini 305 series in startDevice method"
+    },
+    {
+      "sha": "b6b5532623d2aa0c78e05470f5374d83dc54c129",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-28T08:35:15Z",
+      "message": "fix: update collision origin positions in URDF files for improved accuracy"
+    },
+    {
+      "sha": "98ec830e5986898f917824ade7cd4dc853c40282",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-28T02:29:18Z",
+      "message": "feat: enhance camera monitoring with multiple camera support"
+    },
+    {
+      "sha": "715e48881d25a5cdac9a94c065169488b6180b14",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-28T02:22:26Z",
+      "message": "bump version to 2.8.6"
+    },
+    {
+      "sha": "47caf0f40d74039723c166ce1ea28c36dc0d4f65",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-28T02:07:12Z",
+      "message": "Merge branch 'feat/multi_camera_profile_list' into merge/sdk_2.8.6"
+    },
+    {
+      "sha": "2559ab39caef8beb6b0b84f4b6ce95134853b469",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-28T02:01:39Z",
+      "message": "update OrbbecSDK version to 2.8.6"
+    },
+    {
+      "sha": "bde8a548fb6b4b06a4ad3080b3bcc1088be0d188",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-28T01:53:17Z",
+      "message": "feat: add device_type and device_access_mode launch arguments; include frame timestamp CSV options"
+    },
+    {
+      "sha": "cb84e79c2097fe90987273dcfde693d51357bf7e",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-28T01:32:32Z",
+      "message": "feat: update enable_sync_host_time default to false and add time_sync_period argument"
+    },
+    {
+      "sha": "2a10c9080c885d7797f2546f246a11822dd97b6d",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-27T02:46:12Z",
+      "message": "feat: enhance list_camera_profile tool with serial number argument and usage instructions"
+    },
+    {
+      "sha": "04c9878edabda730acd4b7c9ae3cd7c78ff4555b",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-24T03:39:35Z",
+      "message": "feat: add set_dhcp_timeout command"
+    },
+    {
+      "sha": "211e6e387b32c83f24c9e5fce1e1ec562a267f97",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-23T08:07:26Z",
+      "message": "feat: update OrbbecSDK version to 2.8.5"
+    },
+    {
+      "sha": "ef92492d64c2768ea9ccbdbe8abf6e0920edfab1",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-21T02:08:35Z",
+      "message": "feat: rename old_ip to current_ip in CLI arguments and help documentation"
+    },
+    {
+      "sha": "a6f0cc02dd56f99001b44217769b22fd72ae9ebb",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-20T07:07:02Z",
+      "message": "feat: add metadata frame number and sensor timestamp handling for  csv log"
+    },
+    {
+      "sha": "7818e9cea15daca656675c634b6c0424b54f1d7e",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-20T06:53:46Z",
+      "message": "Merge remote-tracking branch 'origin/feature/gemini_dual_ir' into merge/sdk_2.8.4"
+    },
+    {
+      "sha": "5123e34069ad51ae803d4ba0e901413c9fefa534",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-20T05:59:57Z",
+      "message": "bump version to 2.8.4"
+    },
+    {
+      "sha": "28495a8f316da1e8730ba9a50e91af6fa54493a8",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-20T05:55:32Z",
+      "message": "feat: add YAML configuration for Gemini 2L dual IR mode"
+    },
+    {
+      "sha": "5f5ca3ad4204090b00817deb69a6025c405c3a67",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-17T08:53:26Z",
+      "message": "feat: add color_denoising_level launch argument and update handling in OBCameraNode"
+    },
+    {
+      "sha": "3dc25a9be460a0ee173ec579eb801e5f2899b8c0",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-17T08:44:49Z",
+      "message": "feat: add color_anti_flicker launch argument and update handling in OBCameraNode"
+    },
+    {
+      "sha": "21983b28f423535c99a1ab9c1a1dc7610a28ffbb",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-17T08:41:59Z",
+      "message": "feat: add color_ae_max_gain parameter and implement its handling in OBCameraNode"
+    },
+    {
+      "sha": "d5c6a1bcdf1b3f32e49b3df58811a10d8b1e09df",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-17T08:27:34Z",
+      "message": "update OrbbecSDK version to 2.8.4"
+    },
+    {
+      "sha": "da926e3df788f8c373b50512bafcf4cfb9a6654a",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-17T01:25:07Z",
+      "message": "Merge branch 'benchmark/timestamp_test' into merge/sdk_2.8.3"
+    },
+    {
+      "sha": "5caa3cb39cf12c032c7753f36bba34d38de83f8c",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-16T03:42:48Z",
+      "message": "Merge branch 'fix/filter_param_reset' into merge/sdk_2.8.3"
+    },
+    {
+      "sha": "7295e94965f79b0f4a59a82e5cdb11b6123dc066",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-16T03:25:15Z",
+      "message": "feat: implement logging directory management for camera crash reports"
+    },
+    {
+      "sha": "7eaa109164545c0a4140c9b304a480f8b7940dd2",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-16T01:55:43Z",
+      "message": "Fix: Fixed the issue of filter parameters resetting on every service call."
+    },
+    {
+      "sha": "1ef6b307d9f0dbf93054d05f02468a2f587e5d8c",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-15T07:38:00Z",
+      "message": "fix: update log path to use home directory for consistency"
+    },
+    {
+      "sha": "f0603b8b38c3dde15973643516fd9023f31bc4c1",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-15T07:24:58Z",
+      "message": "feat: add utility functions for string conversion of camera settings"
+    },
+    {
+      "sha": "7ee6e0033cf5bb492eb7a274a684aa54acabebbf",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-15T07:45:09Z",
+      "message": "Merge branch 'feat/mapping_filter_param' into merge/sdk_2.8.3"
+    },
+    {
+      "sha": "490cd5fa02671c0022362021a8d9ab5eb68a50cf",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-15T06:26:59Z",
+      "message": "update OrbbecSDK binaries"
+    },
+    {
+      "sha": "bf55c4c867c1d7a20b9039b8f54b3cd81db74302",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-15T06:03:18Z",
+      "message": "feat: rename SpatialAdvancedFilter to SpatialFilter in logging and callback methods"
+    },
+    {
+      "sha": "04ac89d7a445d32dc6e06118b989f8ede32a685d",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-15T05:39:08Z",
+      "message": "feat: add support for additional depth filter parameters and expose filtering conditions"
+    },
+    {
+      "sha": "fd6ac7f7954dc31df9e8816377e540562690315b",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-15T03:33:38Z",
+      "message": "refactor: remove unnecessary logging  in setFilterCallback"
+    },
+    {
+      "sha": "b7e948860e5f255856049cddfac6a0f61f3bf6c5",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-15T03:15:23Z",
+      "message": "feat: add depth filter status name and parameter mapping functions"
+    },
+    {
+      "sha": "75afca130e51b21b1df61fa1106923217849c150",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-15T03:18:09Z",
+      "message": "refactor: simplify printUsage function by removing program argument"
+    },
+    {
+      "sha": "39adc43865582f344abb93d9921ee890db02a2e2",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-15T01:37:52Z",
+      "message": "update OrbbecSDK version to 2.8.3"
+    },
+    {
+      "sha": "fa7e7086c90ec8ded692b387d598fed374e76750",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-15T01:25:53Z",
+      "message": "Merge remote-tracking branch 'origin/feature/log_2.8.2' into merge/sdk_2.8.2"
+    },
+    {
+      "sha": "6894dbeffa31e74f99efc2555c2f9f9781c5ddea",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-15T01:20:45Z",
+      "message": "Merge commit 'bc7b958218829b7d2c544a08bf3307a5d81f6fe7' into merge/sdk_2.8.2"
+    },
+    {
+      "sha": "1b4658e3a6a255a7bda33d4e91d2a740ec947921",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-15T01:19:17Z",
+      "message": "Merge branch 'customer/sdk_2.8.2_338' into merge/sdk_2.8.2"
+    },
+    {
+      "sha": "953a725c3deb1d0279de680cdf7cc0f3c9448555",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-14T12:13:38Z",
+      "message": "refactor: update filter log"
+    },
+    {
+      "sha": "ebb5d738b3bc2b1d7ee8f81566edfb6a99472457",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-14T09:36:23Z",
+      "message": "Merge branch 'feature/depth_filter_status' into merge/sdk_2.8.2"
+    },
+    {
+      "sha": "911216ea079b92fea8ba6c0be9cbee28ba1d257b",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-14T09:29:19Z",
+      "message": "refactor: improve logging levels and message clarity in camera node"
+    },
+    {
+      "sha": "bc7b958218829b7d2c544a08bf3307a5d81f6fe7",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-14T08:00:02Z",
+      "message": "refactor: revert undistortion changes in image processing"
+    },
+    {
+      "sha": "6eae5cda13ba487df9f8f786c0b5fe59bc925e75",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-14T07:43:02Z",
+      "message": "refactor: streamline depth filter parameter handling in buildDepthFilterState"
+    },
+    {
+      "sha": "5b808b19a7ef9fd3e11bce8230b22fa9109bc9d7",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-14T02:37:01Z",
+      "message": "fix: correct PID casing for Gemini 338 series in USB rules"
+    },
+    {
+      "sha": "cb60276274629449fb7fb01706561c0b8f813bf7",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T13:01:41Z",
+      "message": "fix: standardize PID naming for Gemini 338 series in constants and service files"
+    },
+    {
+      "sha": "a8395918439fb3fcd21a3449daf7caceaecd9773",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T12:48:41Z",
+      "message": "update package versions to 2.8.2 across all relevant files"
+    },
+    {
+      "sha": "f11e94f45209705b9a88e87ac61e264d7455aab4",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T12:47:25Z",
+      "message": "fix: update device PIDs and improve logging messages for Gemini series"
+    },
+    {
+      "sha": "fcd741f5415b7ce69a6abe8c3a5cb3f866eddd1e",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T12:44:35Z",
+      "message": "fix: update USB rules for Gemini 338L and 331L devices"
+    },
+    {
+      "sha": "0db8fdc5d3c8454ce60cb07c4b5081be35102b9d",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T12:10:23Z",
+      "message": "Update OrbbecSDK version to 2.8.2-338"
+    },
+    {
+      "sha": "5a1ef0ded565cd15f2b83127bec4edc8ec01319b",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-13T08:54:34Z",
+      "message": "refactor: remove ros_log_level argument from launch files and unify logging level handling"
+    },
+    {
+      "sha": "4a2a6bfc5a6150c0dddfe4d6c9c8b17d2d2ac573",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T07:36:27Z",
+      "message": "Merge branch 'fix/set_filter' into feature/depth_filter_status"
+    },
+    {
+      "sha": "8ea74e9bf6648960ac4e7f3305a2ceab2664acc4",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T06:50:26Z",
+      "message": "feat: expose dynamic depth filter params in status"
+    },
+    {
+      "sha": "0965559ffa429d62d472bf096fdd3c0a84eb8f24",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T06:34:36Z",
+      "message": "chore: remove set_filter debug dump"
+    },
+    {
+      "sha": "6253a39c8b347441c443ee156af025ace93b9e6c",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T06:33:32Z",
+      "message": "fix: preserve depth filter order in set_filter"
+    },
+    {
+      "sha": "86bda2ab6dbc8ad46b302a82c656f46e01cec45f",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T06:28:33Z",
+      "message": "fix: align property-backed set_filter behavior"
+    },
+    {
+      "sha": "d195044756233e0cddecafba69a2374d219bf5ed",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T06:27:26Z",
+      "message": "fix: align set_filter response handling"
+    },
+    {
+      "sha": "f1ee63028eb65db7c99e9e9b5369754106e21fad",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T06:12:28Z",
+      "message": "fix: synchronize depth filter list access"
+    },
+    {
+      "sha": "c5c5787e5679baf42b1c0772a5b2fe3279cb0682",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T06:05:20Z",
+      "message": "feat: publish property-based depth filter states"
+    },
+    {
+      "sha": "38d9dc7e4bf9799e08e1a1d31c281f4ebbcaa987",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-13T06:04:37Z",
+      "message": "refactor: align depth filter status params with SDK names"
+    },
+    {
+      "sha": "1b1b6715928e15541daab3a46db285e96d485c0e",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-13T02:42:09Z",
+      "message": "feat: add frame timestamp CSV logging arguments to launch files"
+    },
+    {
+      "sha": "b82ebc51fce600db1734f61af5b92977d226c20d",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-13T02:41:51Z",
+      "message": "feat: add frame timestamp CSV logging functionality"
+    },
+    {
+      "sha": "d7ff1bd2b1e33496d9717d18165e69507d0a86f5",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-10T09:48:39Z",
+      "message": "refactor: add ros_log_level argument for launch files"
+    },
+    {
+      "sha": "8ec0632b4d65f4be1e8f598056bf0bf642c77356",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-10T09:20:34Z",
+      "message": "refactor: improve logging messages for clarity and consistency in camera node"
+    },
+    {
+      "sha": "741b7ad250d8fcd43fa8159dbb9ccbc72988d4cd",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-09T08:07:43Z",
+      "message": "feat: enhance depth filter status management and improve filter handling logic"
+    },
+    {
+      "sha": "32232c8929fd1fe657c98823100e8c21b77a9442",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-08T13:24:32Z",
+      "message": "feat: add depth filter message types and implement depth filter status publishing"
+    },
+    {
+      "sha": "4a419902d4d58f3d830d0c4e65b1507f5e37ca4c",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-08T11:57:45Z",
+      "message": "fix: update usage message in firmware update tool"
+    },
+    {
+      "sha": "0035c0b18cf43a84dd69a5ea85c65fec2817298a",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-07T10:06:10Z",
+      "message": "refactor: enhance logging levels and improve message clarity in camera node"
+    },
+    {
+      "sha": "5a799bfc211e7305f12d590ef3a0ff6ff94b5dc2",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-07T09:39:00Z",
+      "message": "refactor: improve logging messages for clarity and consistency across camera and lidar nodes"
+    },
+    {
+      "sha": "194de7e33942bac0c28db7051dbfb50a6d281416",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-07T08:45:55Z",
+      "message": "Merge branch 'feature/log' into merge/sdk_2.8.2"
+    },
+    {
+      "sha": "31baab180c0dd321d419f5e6e615f57dcb25184a",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-07T03:21:08Z",
+      "message": "update OrbbecSDK version to 2.8.2"
+    },
+    {
+      "sha": "3bc3da0dc9d40cd690f9d6a46333c5b8acdfecac",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T16:57:19Z",
+      "message": "bump version to 2.8.1"
+    },
+    {
+      "sha": "11cf429bb330934542003312f7188372b934150f",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T16:54:33Z",
+      "message": "fix: update help message and improve code formatting in IP configuration tool"
+    },
+    {
+      "sha": "8d35f4af4a729759746002108c35f825197a879e",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T16:48:00Z",
+      "message": "fix: preserve DHCP and persistent mode flags during IP configuration updates"
+    },
+    {
+      "sha": "205e8916fc2496c2b49d18876c32eb00e6f78e48",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T14:03:05Z",
+      "message": "fix: validate old IP format when DHCP is enabled in IP configuration tool"
+    },
+    {
+      "sha": "8f3e2dbef4bd7ca9e4a839fdeb2e926cf97efc1e",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T13:45:42Z",
+      "message": "feat: add DHCP support to IP configuration tool and update command-line options"
+    },
+    {
+      "sha": "23ee217d4175818c68498352c26d8297f915b8a0",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T13:29:50Z",
+      "message": "Merge branch 'fix/305g' into merge/sdk_2.8.1"
+    },
+    {
+      "sha": "344d0f28b895dcc6f40303fba2dfe684d013bf50",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T13:29:36Z",
+      "message": "fix: skip setting AE ROI for color and depth based on reference stream"
+    },
+    {
+      "sha": "ff43c14298a25f66d5d29e6a884418370baa1304",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T12:40:22Z",
+      "message": "Merge branch 'feature/update_parameter_name' into fix/305g"
+    },
+    {
+      "sha": "22f7092175b8ede984c583a9a24df9ffa5b22006",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T11:25:18Z",
+      "message": "fix: update default FPS settings for color and depth streams in launch files"
+    },
+    {
+      "sha": "a531db78530da0467ed60670904df1b7c2e8755d",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-03T11:24:01Z",
+      "message": "feat: rename enable_sports_mode to ae_strategy and update related callbacks"
+    },
+    {
+      "sha": "85cb7ed0ee25b6f6fd08facc84105056f75c6db9",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-04-03T11:04:22Z",
+      "message": "feat: rename AE mode parameter to AE reference stream and update related callbacks"
+    },
+    {
+      "sha": "ddbea47c217091e1f5e9f166b026bfc2c16aff86",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T10:25:25Z",
+      "message": "fix: update default launch arguments for color and depth settings in gemini305_g.launch.py"
+    },
+    {
+      "sha": "17c7ceb2b1cdca2370c3baa55d2305d0bd4cdcd7",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T09:34:55Z",
+      "message": "feat: add support for Gemini 305 series in camera node and related components"
+    },
+    {
+      "sha": "9aa802083d7934eda6cfba63f83a24704374f798",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T08:55:07Z",
+      "message": "Merge branch 'feature/dhcp_alone' into merge/sdk_2.8.1"
+    },
+    {
+      "sha": "24591deac64096564fd8e07bcb0167a62914e01d",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T08:54:33Z",
+      "message": "feat: implement support for IP configuration V2 in ip_config_tool"
+    },
+    {
+      "sha": "7cb6ab3e4aeb2e9e3d8a34a5a0e03a04577f1a71",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T08:35:54Z",
+      "message": "feat: enhance ip_config_tool with CLI argument parsing and improved help documentation"
+    },
+    {
+      "sha": "e3e016ace4ae3cdf669390cd0c50887b97eca3f6",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T08:09:54Z",
+      "message": "fix: update CMakeLists.txt to include ip_config_tool and remove LLA parameters from ip_config_tool"
+    },
+    {
+      "sha": "2119a7d79b91aa53fa39d3c0f62f58d4fd90bf10",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T07:39:53Z",
+      "message": "Merge branch 'fix/filter_status' into merge/sdk_2.8.1"
+    },
+    {
+      "sha": "6a47379761ff97f6bfe744434c8e9301d9041e1a",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-03T07:18:11Z",
+      "message": "fix: improve error logging formatting in OBCameraNode methods"
+    },
+    {
+      "sha": "56101ad9556eb9578919114c479201cf669cf81b",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-02T08:16:16Z",
+      "message": "Merge branch 'fix/sync_host_time' into merge/sdk_2.8.1"
+    },
+    {
+      "sha": "f259887a4222fccd18b3dfc17dcdc8d792876d99",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-02T08:12:46Z",
+      "message": "Merge branch 'fix/bug' into merge/sdk_2.8.1"
+    },
+    {
+      "sha": "e37df1a27cc0f7883a3238ac503aac668ddb1ff3",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-02T08:10:41Z",
+      "message": "fix: remove unnecessary early return in onNewFrameCallback"
+    },
+    {
+      "sha": "6a76ba5c58928fb371722a421d628a3583ca8315",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-02T07:08:59Z",
+      "message": "Merge branch 'feature/gemini305_g' into merge/sdk_2.8.1"
+    },
+    {
+      "sha": "db9ea56b9d90c39d27dd08e56a42fa40d1c9eca8",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-02T07:07:10Z",
+      "message": "Merge branch 'feature/error_status' into merge/sdk_2.8.1"
+    },
+    {
+      "sha": "b82fc0c267d57e00657603fc0736bb9bf80c701b",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-01T12:52:46Z",
+      "message": "Enhance error handling by formatting error messages"
+    },
+    {
+      "sha": "ad55f90bcc4b41a2ad496e4d7a3c38bdb038556f",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-01T07:30:29Z",
+      "message": "update OrbbecSDK version to 2.8.1"
+    },
+    {
+      "sha": "6a449132fcceabb57e8e684936a2a63568dada2b",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-04-01T02:41:22Z",
+      "message": "refactor: improve logging for host time synchronization in OBCameraNodeDriver"
+    },
+    {
+      "sha": "e2079e659c72de06a2fbfa29e925047281b0217c",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-31T07:50:09Z",
+      "message": "feat: add gemini305_g.launch.py for gemini 305g"
+    },
+    {
+      "sha": "c26c1d0caf0650e69b2897b09cd4ab1e66110fc7",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-30T08:25:35Z",
+      "message": "fix: update Camera Info Publishing Conditions"
+    },
+    {
+      "sha": "90819d247039f76a3ad0f91ab501f034f3b71d04",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-30T07:46:05Z",
+      "message": "Merge branch 'feature/hdr_merge' into fix/bug"
+    },
+    {
+      "sha": "c653111d06250aeafddcdbfc932c361939dfbacd",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-30T07:45:21Z",
+      "message": "feat: fix HDRMerge filtering crash"
+    },
+    {
+      "sha": "2bcd81365401ff63bbc19faccdc5de9b68fce075",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-30T03:35:27Z",
+      "message": "enable periodic host time sync logging in OBCameraNodeDriver"
+    },
+    {
+      "sha": "e611aec62d0d1b845117c676e70cce8ddcecc572",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-30T03:24:14Z",
+      "message": "fix: add logging for ISP firmware version"
+    },
+    {
+      "sha": "7da9d4bb59573d1f349bf9e7ab4f05a72426f24e",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-27T09:03:44Z",
+      "message": "fix: remove unused parameter in publishDepthPointCloud function"
+    },
+    {
+      "sha": "94fc83f2ac15d35b2c2d992802bdaa48289ce89a",
+      "author": "obshenlanzhou",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-27T08:36:30Z",
+      "message": "Merge pull request #180 from HansRobo/fix/raw_step\n\nSet `row_step` after resizing point cloud"
+    },
+    {
+      "sha": "78f6ce7d05da0fd8e4ffa46442774917abc19e53",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-27T03:06:18Z",
+      "message": "feat: add ROS log level and custom log file name launch arguments for lidar"
+    },
+    {
+      "sha": "9d8f8486a58e3c87f0d0a1582829500e5523d6e1",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-27T02:48:06Z",
+      "message": "fix: remove firmware log parameters from lidar node and launch files"
+    },
+    {
+      "sha": "26f20bf0aedd45fd5625af0ec3fd336b36607ccc",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-27T02:46:10Z",
+      "message": "refactor: update lidar log messages for clarity and consistency"
+    },
+    {
+      "sha": "87f30c70b1640e4118673425cfd9b3603ac13e29",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-27T01:25:54Z",
+      "message": "refactor: update log messages for clarity and consistency"
+    },
+    {
+      "sha": "bec918f73a68ece391f9ddb72418c2b72dbac21d",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-26T09:05:23Z",
+      "message": "refactor: change log level from WARN to DEBUG in OBCameraNode cleanup and stream management"
+    },
+    {
+      "sha": "e8300f6ebc17728775fd6c90d4318a86fdcfc10b",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-26T09:05:23Z",
+      "message": "feat: update log and add support for setting ROS log level"
+    },
+    {
+      "sha": "e043e5192f1364adf3559c9b15851a6ffad344a9",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-25T09:45:15Z",
+      "message": "add Parameters section to firmware_update_tool help"
+    },
+    {
+      "sha": "66cad7b8ee8c5c667ea61308df22e0e9ce594c18",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-25T07:28:31Z",
+      "message": "bump wrapper version to 2.8.0"
+    },
+    {
+      "sha": "412e73c926ad1228e49dae3572d691caa70c838f",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-25T07:24:24Z",
+      "message": "Merge branch 'feature/LLA' into merge/sdk_2.8.0"
+    },
+    {
+      "sha": "06b5586bf546d08477cbf6aae60a54d4f19bcb21",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-25T06:45:13Z",
+      "message": "Merge branch 'feature/anti_flicker' into merge/sdk_2.8.0"
+    },
+    {
+      "sha": "23857df982173dc817eeeaeb0a876b08716feae2",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-25T06:32:03Z",
+      "message": "Merge branch 'feature/openni_filters' into merge/sdk_2.8.0"
+    },
+    {
+      "sha": "63afa46b3b72d0604f8a22b9f936583b43d23ee6",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-25T06:31:03Z",
+      "message": "Merge branch 'feature/firmware_update_tool' into merge/sdk_2.8.0"
+    },
+    {
+      "sha": "e6655683f3d24827aeb18ed77ff600b5daff6e4d",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-25T06:24:51Z",
+      "message": "feat: enhance logging for filter parameters"
+    },
+    {
+      "sha": "b27318ed7b5836811121037971c15e2a0f34248b",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-25T06:17:14Z",
+      "message": "feat: add filter validation in setFilterCallback to ensure supported filters"
+    },
+    {
+      "sha": "343f01d57166b10523638b27ffc9739d7844e2f1",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-25T06:06:25Z",
+      "message": "Merge branch 'feature/firmware_log' into merge/sdk_2.8.0"
+    },
+    {
+      "sha": "1421049cbf0282204b2e58505e0fa5a3ddff34a8",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-25T06:05:31Z",
+      "message": "refactor(ip_config_tool): simplify force-ip"
+    },
+    {
+      "sha": "8d3929ae49983a1d365f9085b0a6ff1c0f3756d9",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-25T05:40:57Z",
+      "message": "refactor: remove OpenNI UVC device checks and simplify noise removal filter setup"
+    },
+    {
+      "sha": "0085aeb9b3d28cd2f123c6a4085c721c4cf9dfdd",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-25T03:39:55Z",
+      "message": "feat: introduce ip_config_tool with set_device_ip compatibility"
+    },
+    {
+      "sha": "e85a79bcb92bcb0a8b845f2cb7ddab3767324ff1",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-25T03:00:06Z",
+      "message": "add force-ip mode to set_device_ip and isolate it from lla/set-ip paths"
+    },
+    {
+      "sha": "b05e7a87390a72d0d74acfc9eca7f69cacc21c57",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-25T02:17:09Z",
+      "message": "refactor: optimize IP configuration handling in set_device_ip tool"
+    },
+    {
+      "sha": "a67d7c495603c8950a9d51dbf37f8e43764da9c9",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-24T08:54:03Z",
+      "message": "feat: enhance firmware update logging with progress bucket tracking"
+    },
+    {
+      "sha": "caa028cf3f463218d4934512cef9a92d197b349d",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-24T08:38:02Z",
+      "message": "feat: add firmware update tool executable and implementation"
+    },
+    {
+      "sha": "a7b4c8e57b4bd178a29bc30a7b60a55201e3106d",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-24T08:06:58Z",
+      "message": "feat: add color anti-flicker support for Gemini 330 series"
+    },
+    {
+      "sha": "2a283e1874cad53a1c903e753cfd7fe58bf474e2",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-24T07:31:57Z",
+      "message": "feat: add help command and LLA parameter support in set_device_ip tool"
+    },
+    {
+      "sha": "a51cc2b4b8e6a8d7f04f6981f3206bdb574c130a",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-24T06:25:57Z",
+      "message": "feat: add OpenNI UVC noise removal filters support in configuration and launch files"
+    },
+    {
+      "sha": "e41e4b34b3f85eea2d10529cf63fd184b6e04e94",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-24T02:20:08Z",
+      "message": "feat: add firmware log enabling option to launch files and nodes"
+    },
+    {
+      "sha": "6344b2cfa0a402cd306995b31674ca4c723223a3",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-23T10:07:10Z",
+      "message": "update OrbbecSDK version to 2.8.0"
+    },
+    {
+      "sha": "25572985dccd975322f9fd1739d0e11d15a1548e",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-18T08:00:06Z",
+      "message": "feat: add firmware version logging for detected devices"
+    },
+    {
+      "sha": "07f2629d80a078453bd5fccb90ecab97fbd16094",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-18T03:27:26Z",
+      "message": "refactor: unify depth unalign topic naming convention"
+    },
+    {
+      "sha": "ebdae35a4cfbe79b22c340c0a1458e372bbdd4e2",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-18T02:27:41Z",
+      "message": "feat: add raw depth image publishing functionality to OBCameraNode"
+    },
+    {
+      "sha": "5677c79919e390b16a74e0fc2ea702271e4baffb",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-17T08:54:49Z",
+      "message": "fix: colcon build error"
+    },
+    {
+      "sha": "c5b11943a004b3c5daaeb1fce3999281d27a42f5",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-03T13:18:53Z",
+      "message": "feat: enhance color frame processing with undistortion support"
+    },
+    {
+      "sha": "1385fcc79b20172f6129da39f6a2372335947ccc",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-11T09:34:10Z",
+      "message": "feat: add logging for frame information with mutex protection"
+    },
+    {
+      "sha": "09e6b00e35934d732b6e10e97f1e5076307f2140",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-13T08:34:42Z",
+      "message": "feat: add new USB device rules for Gemini series cameras"
+    },
+    {
+      "sha": "1675fa1915b7f329fef97c6cf2ad41a25541b35c",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-04T03:43:57Z",
+      "message": "fix: correct formatting of supported disparity range modes in error message"
+    },
+    {
+      "sha": "4a754f822c30c2601d8e0e6a7d3e935a67ff0127",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-02-28T07:32:31Z",
+      "message": "feat: improve error messages and response details in disparity range mode and search offset callbacks"
+    },
+    {
+      "sha": "92df6da74d067d4f0b2c24c7287cdef5858d374f",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-02-27T10:03:49Z",
+      "message": "feat: enhance setDisparityRangeModeCallback with valid mode checks and detailed error messages"
+    },
+    {
+      "sha": "38c32d81f75aca886c0dfd440103917e6a79b040",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-02-27T09:33:34Z",
+      "message": "feat: add disparity resolution checks for Gemini 330 series in callbacks"
+    },
+    {
+      "sha": "134028503a647c2573caddba0fe4a86390d710c2",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-02-27T06:20:35Z",
+      "message": "feat: add set_disparity_search_offset service and callback to OBCameraNode"
+    },
+    {
+      "sha": "b583bae1eadc6f07b4ca3fe5b5de8493a9d8b0cd",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-02-27T03:29:18Z",
+      "message": "fix: add requested_mode_value and hw_mode_index to setDisparityRangeModeCallback"
+    },
+    {
+      "sha": "6fe7ad8e272614dcc157bc92989617d72164e362",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-02-27T02:57:43Z",
+      "message": "feat: add set_disparity_range_mode service and callback to OBCameraNode"
+    },
+    {
+      "sha": "49b5af99a0f52d1f0c38691b84ce56af2aa3058a",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-04T07:42:06Z",
+      "message": "feat: enhance device listing with IP source type and local net interface logging"
+    },
+    {
+      "sha": "ae3480c2a2e99c515e0c241db97aeab646c8caec",
+      "author": "ob-yalian",
+      "author_login": "ob-yalian",
+      "date": "2026-03-04T07:19:07Z",
+      "message": "update OrbbecSDK version to 2.7.7"
+    },
+    {
+      "sha": "e2ae1540b9814d521bbe619cc94e0c82a4f56a70",
+      "author": "slz",
+      "author_login": "obshenlanzhou",
+      "date": "2026-03-13T01:25:03Z",
+      "message": "feat: update example files"
+    },
+    {
+      "sha": "d8d2a02707815edcbd445cdda553b96f73bbd94e",
+      "author": "Kotaro Yoshimoto",
+      "author_login": "HansRobo",
+      "date": "2026-03-08T23:12:15Z",
+      "message": "Set row_step after resizing point cloud"
+    },
     {
       "sha": "c0c14f538a9faf24319d246a27580308c17b1b5e",
       "author": "ob-yalian",

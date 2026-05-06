@@ -1,12 +1,118 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:52:24Z",
+    "fetched_at": "2026-05-06T18:51:59Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros-industrial",
-    "repo": "ros2_canopen"
+    "repo": "ros2_canopen",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "ace7db77c935e0655cff6b296223a4cddd451bad",
+      "author": "Gerry Salinas",
+      "author_login": "gsalinas",
+      "date": "2026-04-30T07:17:19Z",
+      "message": "Fix status word of fake device in profiled position mode. (#345)\n\nCo-authored-by: Gerry Salinas <gerry@appliedinvention.com>\nCo-authored-by: Vishnuprasad Prachandabhanu <32260301+ipa-vsp@users.noreply.github.com>"
+    },
+    {
+      "sha": "69f701e61cbba7341bc9c9c284553e6e7dda3f07",
+      "author": "Vishnuprasad Prachandabhanu",
+      "author_login": "ipa-vsp",
+      "date": "2026-03-13T13:19:22Z",
+      "message": "Merge pull request #384 from mr-sven/named-can-register\n\nModified fake node to use named CAN registers"
+    },
+    {
+      "sha": "afd4b3f22f0e2e19329ef189c637a016dc2f0ea4",
+      "author": "Vishnuprasad Prachandabhanu",
+      "author_login": "ipa-vsp",
+      "date": "2026-03-13T13:11:01Z",
+      "message": "Merge pull request #340 from jvasi/fix_uninitialization_issues\n\nFix uninitialization issues"
+    },
+    {
+      "sha": "1cbcf2eb4ed3a6b5cb12510a3e8694036dc3b03b",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-13T13:09:57Z",
+      "message": "Bump docker/login-action from 3 to 4 (#418)\n\nBumps [docker/login-action](https://github.com/docker/login-action) from 3 to 4.\n- [Release notes](https://github.com/docker/login-action/releases)\n- [Commits](https://github.com/docker/login-action/compare/v3...v4)\n\n---\nupdated-dependencies:\n- dependency-name: docker/login-action\n  dependency-version: '4'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "346aa1c7c1480f6f6c4f97e9eb1b8739545e9fe5",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-13T13:09:41Z",
+      "message": "Bump docker/metadata-action from 5 to 6 (#417)\n\nBumps [docker/metadata-action](https://github.com/docker/metadata-action) from 5 to 6.\n- [Release notes](https://github.com/docker/metadata-action/releases)\n- [Commits](https://github.com/docker/metadata-action/compare/v5...v6)\n\n---\nupdated-dependencies:\n- dependency-name: docker/metadata-action\n  dependency-version: '6'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "fdfc713475f02d51926adeb342f5a3c349f6b31f",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-13T13:09:18Z",
+      "message": "Bump docker/build-push-action from 6 to 7 (#416)\n\nBumps [docker/build-push-action](https://github.com/docker/build-push-action) from 6 to 7.\n- [Release notes](https://github.com/docker/build-push-action/releases)\n- [Commits](https://github.com/docker/build-push-action/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: docker/build-push-action\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "81ee08ac8ae7a26b97d760792edbe19c3f8cf6d4",
+      "author": "Vishnuprasad Prachandabhanu",
+      "author_login": "ipa-vsp",
+      "date": "2026-03-13T13:08:51Z",
+      "message": "Merge pull request #410 from ros-industrial/fix/fake-slave\n\nFix fake slave accept new goal"
+    },
+    {
+      "sha": "4d44ee2a7b17e3c910b45a736bc651f77cab62cf",
+      "author": "ipa-vsp",
+      "author_login": "ipa-vsp",
+      "date": "2026-02-06T16:17:08Z",
+      "message": "Clear homing-related/ack bits on mode change so new targets are accepted"
+    },
+    {
+      "sha": "1f9aaef5270e6b0a51a6651a1f71470dc54dffa1",
+      "author": "Vishnuprasad Prachandabhanu",
+      "author_login": "ipa-vsp",
+      "date": "2026-03-13T13:03:14Z",
+      "message": "Merge pull request #409 from ros-industrial/fix/get-effort-optional\n\nMake get_effort optional"
+    },
+    {
+      "sha": "a3ae0b30e702efabf6e9e4612129d59a2e9f969c",
+      "author": "ipa-vsp",
+      "author_login": "ipa-vsp",
+      "date": "2026-02-06T15:43:46Z",
+      "message": "make get_effort optional."
+    },
+    {
+      "sha": "96c980a09900e2d97b2d4de8248e9469d385dd33",
+      "author": "Vishnuprasad Prachandabhanu",
+      "author_login": "ipa-vsp",
+      "date": "2026-03-13T12:18:41Z",
+      "message": "Merge pull request #404 from benmaidel/feature/multi_channel\n\nImplement CiA 402-2 multi-channel support for multiple axes per CANopen node"
+    },
+    {
+      "sha": "f19690982026328dc9ea6eb8ed09730c84e17280",
+      "author": "Benjamin Maidel",
+      "author_login": null,
+      "date": "2026-03-08T12:10:52Z",
+      "message": "Unified configure into configure_common to remove code duplication"
+    },
+    {
+      "sha": "3bc360c7b045385b9c93c8d3cc155e6fb5c9c1f2",
+      "author": "Benjamin Maidel",
+      "author_login": null,
+      "date": "2026-03-08T11:55:11Z",
+      "message": "Refactor NodeCanopen402Driver to support per-channel contexts and services"
+    },
+    {
+      "sha": "6665caa11f78d2e5336939b8ee0bba3de2a9da6b",
+      "author": "Benjamin Maidel",
+      "author_login": null,
+      "date": "2026-03-08T11:18:02Z",
+      "message": "fix namespace legacy behavior"
+    },
+    {
+      "sha": "039dad910bae8e6c32a0c108507d788d06147de5",
+      "author": "Sven",
+      "author_login": "mr-sven",
+      "date": "2026-02-17T10:36:55Z",
+      "message": "Merge branch 'ros-industrial:master' into named-can-register"
+    },
     {
       "sha": "de183204a2f55ad8b8858493f8318f0e627f8469",
       "author": "ipa-vsp",
@@ -76,6 +182,34 @@
       "author_login": "Timple",
       "date": "2026-02-02T08:20:42Z",
       "message": "Replace ament_target_dependencies by target_link_libraries by following the kilted deprecation logs"
+    },
+    {
+      "sha": "b767c8030c4569d536fc6c545c00b4a7b952f20f",
+      "author": "Benjamin Maidel",
+      "author_login": "benmaidel",
+      "date": "2026-01-14T14:33:54Z",
+      "message": "pre-commit fixes"
+    },
+    {
+      "sha": "c9c9a7780454ddf1adba311f2e0058d6874447bd",
+      "author": "Benjamin Maidel",
+      "author_login": "benmaidel",
+      "date": "2025-11-11T23:48:16Z",
+      "message": "Implement CiA 402-2 multi-channel support for multiple axes per CANopen node"
+    },
+    {
+      "sha": "f7221808c8d42ee83196b1cd2674751bd085d166",
+      "author": "Sven Fabricius",
+      "author_login": "mr-sven",
+      "date": "2026-01-09T09:22:43Z",
+      "message": "applied format fix"
+    },
+    {
+      "sha": "3b0da903b7e0b93c7b2d48f6d8462e7439e80758",
+      "author": "Sven",
+      "author_login": "mr-sven",
+      "date": "2026-01-09T08:00:19Z",
+      "message": "Merge branch 'ros-industrial:master' into named-can-register"
     },
     {
       "sha": "e1043013642029d0c9a672886b7047cc25f047de",
@@ -162,6 +296,13 @@
       "message": "Enhance command interface error handling and feedback reporting in CanopenProxyController"
     },
     {
+      "sha": "c825e1f0a21a558e329880db79d8e3e671c7cddb",
+      "author": "Sven",
+      "author_login": "mr-sven",
+      "date": "2025-11-28T10:30:58Z",
+      "message": "Merge branch 'ros-industrial:master' into named-can-register"
+    },
+    {
       "sha": "9e4f6f2c9cbc68cc72a23f811442d78ef1c7632d",
       "author": "ipa-vsp",
       "author_login": "ipa-vsp",
@@ -230,6 +371,13 @@
       "author_login": "hellantos",
       "date": "2025-09-25T09:11:52Z",
       "message": "Multiple SDO types for slaves (#278)\n\n* feat: add data objects for testing\n\n* feat: explicitly get object value based on object type\n\n* test: add tests for SDO writing to multiple data types\n\n---------\n\nCo-authored-by: Kurtis Thrush <kthrush@jlg.com>\nCo-authored-by: Christoph Hellmann Santos <christoph.hellmann.santos@ipa.fraunhofer.de>"
+    },
+    {
+      "sha": "f531367d1f3eec2ef551620f309104d9b13e60e5",
+      "author": "Sven Fabricius",
+      "author_login": "mr-sven",
+      "date": "2025-09-18T12:41:09Z",
+      "message": "added named can registers"
     },
     {
       "sha": "a8eda75c4bae1f46f377a6084d9382be3604b2d7",
@@ -552,6 +700,13 @@
       "author_login": null,
       "date": "2023-07-07T12:51:19Z",
       "message": "Add namespacing support\n\nSigned-off-by: Christoph Hellmann Santos <christoph.hellmann.santos@ipa.fraunhofer.de>"
+    },
+    {
+      "sha": "47c807333465796c21727176db5e32367c7201ea",
+      "author": "Krasimir Milchev",
+      "author_login": "kreceon",
+      "date": "2025-02-10T22:00:12Z",
+      "message": "Fix issues found while implementing tests caused by improper uninitialization:\n- `poll_timer_` not set when polling_ is disabled\n- DeviceContainer's `shutdown()` is not called anywhere\n- `init_thread` is already joined in the contructor. This thread should be removed in the future."
     },
     {
       "sha": "1cddaca4f2cf1354a23277c2f07cdd608dad1b86",

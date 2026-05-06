@@ -1,12 +1,181 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T19:44:27Z",
+    "fetched_at": "2026-05-06T19:14:02Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "eProsima",
-    "repo": "Fast-DDS"
+    "repo": "Fast-DDS",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "43d6be76bb15b781ecd988f2c6f8a905f67cc3ff",
+      "author": "Emilio Cuesta Fernandez",
+      "author_login": "emiliocuestaf",
+      "date": "2026-05-06T06:27:51Z",
+      "message": "Fix failure setting default locator in empty multicast locator list (#6351)\n\n* Fix failure when setting default locator in empty multicast locator lists. Only the port was being set to default, IP was initialized to 0\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Trying a cleaner approach\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Replicate unicast stack of functions to treat default addresses\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Uncrustify\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Batch of suggestion from code review\n\nCo-authored-by: Carlos Ferreira González <carloos.499@gmail.com>\nSigned-off-by: Emilio Cuesta Fernandez <emiliocuesta@eprosima.com>\n\n* Apply review\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Uncrustify\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Fix compilation issue\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Avoid ABI/API break by adding new private interface\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Fix cmake in tests\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Apply revision\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n---------\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\nSigned-off-by: Emilio Cuesta Fernandez <emiliocuesta@eprosima.com>\nCo-authored-by: Carlos Ferreira González <carloos.499@gmail.com>"
+    },
+    {
+      "sha": "24ab81e1fef372fe97b6e92416f77cd60b285b09",
+      "author": "Carlos Ferreira González",
+      "author_login": "cferreiragonz",
+      "date": "2026-05-06T06:23:22Z",
+      "message": "Fix TCP reconnection with listening port (#6378)\n\n* Refs #24379: Side bugfix - Apply tcp cleanup to chaning transports\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #24379: Regression test\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #24379: Avoid sender resource destruction if an active channel is using it\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #24379: Use weak_ptr to differentiate reconnected channels\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #24379: Avoid deletion iff channel is send_resource is reused by different channel\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #24379: Review\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n---------\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>"
+    },
+    {
+      "sha": "7dd4b4d17f2ef13931ca261101a21a3334e49a0d",
+      "author": "Carlos Ferreira González",
+      "author_login": "cferreiragonz",
+      "date": "2026-05-04T08:39:17Z",
+      "message": "Fix RTPSParticipantAttributes internal data races (#6370)\n\n* Refs #23923: Take mutex in getter and env file callback\n\nSigned-off-by: Juan Lopez Fernandez <juanlopez@eprosima.com>\n\n* Refs #23923: Only update mutable attributes\n\nSigned-off-by: Juan Lopez Fernandez <juanlopez@eprosima.com>\n\n* Refs #23923: Copy attributes in getter\n\nSigned-off-by: Juan Lopez Fernandez <juanlopez@eprosima.com>\n\n* Refs #23923: Undo copy attributes\n\nSigned-off-by: Juan Lopez Fernandez <juanlopez@eprosima.com>\n\n* Refs #23923: Avoid calling get_attributes in SecurityManager constructor\n\nSigned-off-by: Juan Lopez Fernandez <juanlopez@eprosima.com>\n\n* Refs #23923: Copy attributes\n\nSigned-off-by: Juan Lopez Fernandez <juanlopez@eprosima.com>\n\n* Refs #23923: Protect missing cases\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Create new method to avoid API break\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Doxygen & TODO in next major\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Copy method in RTPSParticipant\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Mock and tests changes\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Revision\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Add missing mutable attribute\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Create const copy\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Uncrustify\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Spelling\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Split const and mutable RTPSParticipantAttributes\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Review - Fix Mutable & Constant attributes\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Review - Apply methods and composition of BuiltinAttributes\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Review - Update Tests\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Review - Add ConstantDiscoverySettings\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Solve using statement visibility\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Uncrustify\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Store constant attributes set at 'setup_' methods\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Init const attributes and update later\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Refs #23923: Review - Improve doxygen\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n---------\n\nSigned-off-by: Juan Lopez Fernandez <juanlopez@eprosima.com>\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\nCo-authored-by: Juan Lopez Fernandez <juanlopez@eprosima.com>"
+    },
+    {
+      "sha": "bb01a946c64d7d433f8eadbca92b0a5cd6738bdf",
+      "author": "Carlos Ferreira González",
+      "author_login": "cferreiragonz",
+      "date": "2026-05-04T07:18:36Z",
+      "message": "Rearrange ASAN workflow (#6384)\n\n* Move build of ASAN tests to previous job\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Remove unused variables\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Preserve permissions between jobs\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Move CMake args to .meta\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n---------\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>"
+    },
+    {
+      "sha": "621f6d8267708d6ca311af880ad3f6820271e6a4",
+      "author": "Carlos Ferreira González",
+      "author_login": "cferreiragonz",
+      "date": "2026-04-29T06:29:36Z",
+      "message": "Set Fast DDS version 3.5 as EOL (#6374)\n\n* Update RELEASE_SUPPORT\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n* Update PR template\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>\n\n---------\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>"
+    },
+    {
+      "sha": "de70d42f62ea33ecec1abb2e91b621f004b402df",
+      "author": "Miguel Company",
+      "author_login": "MiguelCompany",
+      "date": "2026-04-28T14:22:13Z",
+      "message": "Make `on_xxx_matched` thread-safe (#6371)\n\n* Refs #21355. Added regression test.\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>\n\n* Refs #21355. Improve readability in EDP.cpp.\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>\n\n* Refs #21355. Protect `InnerDataWriterListener::on_writer_matched`.\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>\n\n* Refs #21355. Protect `InnerDataReaderListener::on_reader_matched`.\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>\n\n---------\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>"
+    },
+    {
+      "sha": "fed20e650514f35bb321bcceb70af7bd48dcca40",
+      "author": "juanlofer-eprosima",
+      "author_login": "juanlofer-eprosima",
+      "date": "2026-04-28T08:16:28Z",
+      "message": "Lower minimum CMake version in examples (#6379)\n\nSigned-off-by: Juan Lopez Fernandez <juanlopez@eprosima.com>"
+    },
+    {
+      "sha": "e8294c00d01d9f393b763241ed772d66b8d4c6c0",
+      "author": "Carlos Ferreira González",
+      "author_login": "cferreiragonz",
+      "date": "2026-04-27T08:55:00Z",
+      "message": "Improve windows tests (#6373)\n\n* Refs #24338: Fix System tests\n\n\n\n* Refs #24338: Fix IDL tests\n\n\n\n* Refs #24338: Improve deletion of WriterHistoryTests\n\n\n\n---------\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>"
+    },
+    {
+      "sha": "a8b635327b5f4da191f8ff26d2d5840df48d4399",
+      "author": "Emilio Cuesta Fernandez",
+      "author_login": "emiliocuestaf",
+      "date": "2026-04-21T09:45:13Z",
+      "message": "Bump to 3.6.1 (#6372)\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>"
+    },
+    {
+      "sha": "39d30303f02d9f941ccb6b7ca58e2058529f9aaf",
+      "author": "Ricardo González",
+      "author_login": "richiware",
+      "date": "2026-04-20T08:02:07Z",
+      "message": "Fix compilation warnings and errors in Ubuntu Focal (#6298)\n\nSigned-off-by: Ricardo González Moreno <ricardo@richiware.dev>"
+    },
+    {
+      "sha": "713d5d800272e4ad4b72ae55e571387f3e713c69",
+      "author": "Carlos Ferreira González",
+      "author_login": "cferreiragonz",
+      "date": "2026-04-13T06:06:37Z",
+      "message": "Remove deprecated doxygen warnings (#6356)\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>"
+    },
+    {
+      "sha": "36802f599263d7bede6d9690e7979fecfaf74f20",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-07T07:49:54Z",
+      "message": "Apply sqlite3 patch to eliminate const issue (#6354)\n\n* Supporess -Wdiscarded-qualifiers in sqlite3\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n* Remove whitespace\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n* Only suppress warning with gcc\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n* Clang defines __GNUC__ ...\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n* Apply https://sqlite.org/src/vinfo/51b5afdfac401cbf?diff=2\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n---------\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "1842347af6481714bb57a20ea35d7253d2567142",
+      "author": "Emilio Cuesta Fernandez",
+      "author_login": "emiliocuestaf",
+      "date": "2026-03-30T06:33:50Z",
+      "message": "Bump version to 3.6.0 (#6347)\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>"
+    },
+    {
+      "sha": "e898d0e1cecd34cc8e130da13875259cdb42ed46",
+      "author": "Miguel Company",
+      "author_login": "MiguelCompany",
+      "date": "2026-03-28T09:15:48Z",
+      "message": "Add context to type support operations (#6320)\n\n* Add context to type support calls\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>\n\n* Add empty APIs to DataReader and DataWriter.\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>\n\n* Add implementation to DataReader.\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>\n\n* Add implementation to DataWriter.\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>\n\n* Add tests\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Add missing docy comments\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* feat: Apply revision\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Fix compilation issue\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Fix broken test and apply revision\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Apply review\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n---------\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\nCo-authored-by: Emilio Cuesta <emiliocuesta@eprosima.com>"
+    },
+    {
+      "sha": "d7c2a94b834a79d2698573c4035af57c05d2a88d",
+      "author": "Emilio Cuesta Fernandez",
+      "author_login": "emiliocuestaf",
+      "date": "2026-03-25T10:06:15Z",
+      "message": "Add should_endpoints_match callback in DomainParticipant and RTPSParticipant (#6336)\n\n* feat: Add new callback for endpoint matching in DomainParticipantListener\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* feat: Add calls to new callback in EDP.cpp\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* fix: Behavioral fixes\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* feat: Add tests\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* feat: Add doxygen comments\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* feat: Uncrustify\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* feat: Apply revision\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Uncrustify\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n---------\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>"
+    },
+    {
+      "sha": "f6ccfcf45bda06a712f5886cb24f9250f8c1f396",
+      "author": "Emilio Cuesta Fernandez",
+      "author_login": "emiliocuestaf",
+      "date": "2026-03-24T15:48:58Z",
+      "message": "Branch out 3.6.x (#6337)\n\n* Branch out 3.6.x\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Update RELEASE_SUPPORT.md\n\nCo-authored-by: Miguel Company <miguelcompany@eprosima.com>\nSigned-off-by: Emilio Cuesta Fernandez <emiliocuesta@eprosima.com>\n\n---------\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\nSigned-off-by: Emilio Cuesta Fernandez <emiliocuesta@eprosima.com>\nCo-authored-by: Miguel Company <miguelcompany@eprosima.com>"
+    },
+    {
+      "sha": "382c5fe8a2d7a364dfb2335ad0c921466bda08ed",
+      "author": "Raül Ojeda Gandia",
+      "author_login": "raulojeda22",
+      "date": "2026-03-23T09:06:34Z",
+      "message": "Fix TinyXML2 library resolution in tests (#6329)\n\n* Fix example tests upgrading to ubuntu24\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Fix also dyn_network test\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Add argument break system packages in docker ubuntu 24 psutil\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Install tinyxml2 instead of creating volume\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Update copyright year of Dockerfile to 2026\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n---------\n\nSigned-off-by: Raül <raulojeda@eprosima.com>"
+    },
+    {
+      "sha": "e8c9e8bf45108cc669dba7e98a4dc06bb83d272f",
+      "author": "Raül Ojeda Gandia",
+      "author_login": "raulojeda22",
+      "date": "2026-03-16T06:35:39Z",
+      "message": "Fix abi break in register_service_type (#6327)\n\nSigned-off-by: Raül <raulojeda@eprosima.com>"
+    },
+    {
+      "sha": "610a04b13a8eceb6815162185be86ff37821bb0b",
+      "author": "Miguel Company",
+      "author_login": "MiguelCompany",
+      "date": "2026-03-09T12:00:45Z",
+      "message": "Fix CVE-2026-22591\n\nThis commit fixes CVE-2026-22591 by limiting the number of subexpressions in a filter expression.\n\nThis is a squashed commit of a privately reviewed branch.\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>\nReviewed-by: Ricardo González Moreno <ricardo@richiware.dev>"
+    },
+    {
+      "sha": "076fb1f0008132a4a933862ddc0977b4383cf77d",
+      "author": "Miguel Company",
+      "author_login": "MiguelCompany",
+      "date": "2026-03-10T14:20:01Z",
+      "message": "Change default python branch from 'main' to 'master' (#6325)\n\nSigned-off-by: Miguel Company <miguelcompany@eprosima.com>"
+    },
+    {
+      "sha": "6f7ac600c1c060d98fec1a1953989336b7a12156",
+      "author": "Emilio Cuesta Fernandez",
+      "author_login": "emiliocuestaf",
+      "date": "2026-03-03T10:07:10Z",
+      "message": "Update RELEASE_SUPPORT.md with `2.14.6` (#6313)\n\n* Update RELEASE_SUPPORT.md\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\n\n* Update RELEASE_SUPPORT.md\n\nCo-authored-by: Miguel Company <miguelcompany@eprosima.com>\nSigned-off-by: Emilio Cuesta Fernandez <emiliocuesta@eprosima.com>\n\n---------\n\nSigned-off-by: Emilio Cuesta <emiliocuesta@eprosima.com>\nSigned-off-by: Emilio Cuesta Fernandez <emiliocuesta@eprosima.com>\nCo-authored-by: Miguel Company <miguelcompany@eprosima.com>"
+    },
+    {
+      "sha": "5d3acdcba3f57391ad08b2739b09e70f3a2492ea",
+      "author": "Raül Ojeda Gandia",
+      "author_login": "raulojeda22",
+      "date": "2026-02-26T08:27:38Z",
+      "message": "Update CMake minimum required and Tier1 (#6274)\n\n* Update CMake minimum required and Tier1\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Update cmake version in workflows\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Upgrade cmakeVersion in mac and windows too\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Upgrade osrf version\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Upgrade osrf version to 2.3.0\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Swig version change to swig4.1\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Add GCC 13 bug workaround in tests setting error as warning in uninitialized\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Test forcing swig version and try osrf 1.5.3\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Test forcing swig4.1\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Fix wrong apt package\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Osrf version 1.5.2\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Test previous gcc version\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Try fixing asan test Data Race\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Uncrustify\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Downgrade to GCC11 in alternative builds\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Go back to osrf 1.4.0\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Fix CXX uppercase bug in ci\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* GCC12 log in tsan\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Fix null-dereference in asio alternative builds\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Update apt before install\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Use osrf 2.3.0\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Cmake clean cache on profilling tests build\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Set CXX_STANDARD as 17 in profiling tests cmakelists\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Use ubuntu 22 and gcc 12 in tsan test\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Downgrade to 3.22 because of tsan still using 3.22\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Also downgrade in thirdparty optionparser\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n* Downgrade also to 3.22 in tools fds Cmakelists\n\nSigned-off-by: Raül <raulojeda@eprosima.com>\n\n---------\n\nSigned-off-by: Raül <raulojeda@eprosima.com>"
+    },
+    {
+      "sha": "a9160e8c56b316b18f0b94e16a0cbd0f3a87a7fb",
+      "author": "Ricardo González",
+      "author_login": "richiware",
+      "date": "2026-02-26T08:27:17Z",
+      "message": "Fix ABI compliance (#6319)\n\n* Refs 23857. Fix abi\n\nSigned-off-by: Ricardo González Moreno <ricardo@richiware.dev>\n\n* Refs #23857. Fix warning on mac\n\nSigned-off-by: Ricardo González Moreno <ricardo@richiware.dev>\n\n---------\n\nSigned-off-by: Ricardo González Moreno <ricardo@richiware.dev>"
+    },
+    {
+      "sha": "2e4e4338ee39cf9d8e2dab86c497d685abc56a5f",
+      "author": "Carlos Ferreira González",
+      "author_login": "cferreiragonz",
+      "date": "2026-02-26T07:20:18Z",
+      "message": "Regenerate types with Fast DDS Gen 4.3.0 (#6318)\n\nSigned-off-by: Carlos Ferreira González <carlosferreira@eprosima.com>"
+    },
     {
       "sha": "a8c4f2096be037053c0ba7dafac8ef59e1233a50",
       "author": "Emilio Cuesta Fernandez",

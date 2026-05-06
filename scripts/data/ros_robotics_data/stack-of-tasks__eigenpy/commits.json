@@ -1,12 +1,251 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T14:02:10Z",
+    "fetched_at": "2026-05-06T19:25:23Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "stack-of-tasks",
-    "repo": "eigenpy"
+    "repo": "eigenpy",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "b217eec03ff3bd7e67cea4408e60d821f0662197",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-05-05T10:42:04Z",
+      "message": "Merge pull request #639 from stack-of-tasks/topic/update-pixi\n\nUpdate pixi lockfile"
+    },
+    {
+      "sha": "b1ad49359e79490b154dd26df3b356fd3a43f7db",
+      "author": "jorisv",
+      "author_login": "jorisv",
+      "date": "2026-05-01T07:20:52Z",
+      "message": "pixi: Update pixi lockfile"
+    },
+    {
+      "sha": "4578eac2c1864c480fad6ad6c57f9071e19ee459",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-02T14:53:30Z",
+      "message": "Merge pull request #640 from stack-of-tasks/dependabot/github_actions/devel/cachix/cachix-action-17\n\nbuild(deps): bump cachix/cachix-action from 16 to 17"
+    },
+    {
+      "sha": "fb28879e510551c66c4face708667f7ee5653949",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-05-02T10:35:46Z",
+      "message": "build(deps): bump cachix/cachix-action from 16 to 17\n\nBumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 16 to 17.\n- [Release notes](https://github.com/cachix/cachix-action/releases)\n- [Changelog](https://github.com/cachix/cachix-action/blob/master/RELEASE.md)\n- [Commits](https://github.com/cachix/cachix-action/compare/v16...v17)\n\n---\nupdated-dependencies:\n- dependency-name: cachix/cachix-action\n  dependency-version: '17'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "09f015df0466ff9170b073a6c2f4b622ed988409",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-05-02T10:28:01Z",
+      "message": "Merge pull request #641 from stack-of-tasks/dependabot/github_actions/devel/ros-industrial/industrial_ci-f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d\n\nbuild(deps): bump ros-industrial/industrial_ci from 0f4bd2d1b926eac95fd6bc5bd1fcb3051a6e927d to f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d"
+    },
+    {
+      "sha": "2827202a466133f1eefc065a3dd23d0b47a87a8f",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-05-02T03:09:07Z",
+      "message": "build(deps): bump ros-industrial/industrial_ci\n\nBumps [ros-industrial/industrial_ci](https://github.com/ros-industrial/industrial_ci) from 0f4bd2d1b926eac95fd6bc5bd1fcb3051a6e927d to f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d.\n- [Commits](https://github.com/ros-industrial/industrial_ci/compare/0f4bd2d1b926eac95fd6bc5bd1fcb3051a6e927d...f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d)\n\n---\nupdated-dependencies:\n- dependency-name: ros-industrial/industrial_ci\n  dependency-version: f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "00880074ef5610e4229f58d0cca8afc1df1b3dc6",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-07T11:50:55Z",
+      "message": "Merge pull request #637 from stack-of-tasks/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "331ba305befe62f016b3b16a2e2c5f450258c033",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-04-06T19:51:50Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/astral-sh/ruff-pre-commit: v0.14.10 → v0.15.9](https://github.com/astral-sh/ruff-pre-commit/compare/v0.14.10...v0.15.9)\n- [github.com/pappasam/toml-sort: v0.24.3 → v0.24.4](https://github.com/pappasam/toml-sort/compare/v0.24.3...v0.24.4)\n- [github.com/pre-commit/mirrors-clang-format: v21.1.8 → v22.1.2](https://github.com/pre-commit/mirrors-clang-format/compare/v21.1.8...v22.1.2)"
+    },
+    {
+      "sha": "ab5b089a0d0dcf97004c2265a3068f6622c1fb4d",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-03T21:43:52Z",
+      "message": "Merge pull request #636 from stack-of-tasks/update_flake_lock_action\n\nflake.lock: Update"
+    },
+    {
+      "sha": "e2d33c9704a499b98640035654c71dbcd036e684",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-04-03T15:38:50Z",
+      "message": "flake.lock: Update\n\nFlake lock file updates:\n\n• Updated input 'flake-parts':\n    'github:hercules-ci/flake-parts/f20dc5d' (2026-03-01)\n  → 'github:hercules-ci/flake-parts/3107b77' (2026-04-01)\n• Updated input 'flake-parts/nixpkgs-lib':\n    'github:nix-community/nixpkgs.lib/c185c7a' (2026-03-01)\n  → 'github:nix-community/nixpkgs.lib/333c4e0' (2026-03-29)\n• Updated input 'nixpkgs':\n    'github:NixOS/nixpkgs/cf59864' (2026-03-02)\n  → 'github:NixOS/nixpkgs/6201e20' (2026-04-01)"
+    },
+    {
+      "sha": "e6aae943d5fb4ef1243d29486b14b54870b52b44",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-02T16:04:21Z",
+      "message": "Merge pull request #635 from stack-of-tasks/dependabot/github_actions/devel/prefix-dev/setup-pixi-0.9.5\n\nbuild(deps): bump prefix-dev/setup-pixi from 0.9.4 to 0.9.5"
+    },
+    {
+      "sha": "53c098f7a5c88df9d791b8126de5c905827120fb",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-02T15:07:15Z",
+      "message": "build(deps): bump prefix-dev/setup-pixi from 0.9.4 to 0.9.5\n\nBumps [prefix-dev/setup-pixi](https://github.com/prefix-dev/setup-pixi) from 0.9.4 to 0.9.5.\n- [Release notes](https://github.com/prefix-dev/setup-pixi/releases)\n- [Commits](https://github.com/prefix-dev/setup-pixi/compare/v0.9.4...v0.9.5)\n\n---\nupdated-dependencies:\n- dependency-name: prefix-dev/setup-pixi\n  dependency-version: 0.9.5\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "4bdd9645fd54dab1bee3f32b398041484da9a80d",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-02T15:05:49Z",
+      "message": "Merge pull request #634 from stack-of-tasks/dependabot/github_actions/devel/docker/build-push-action-7\n\nbuild(deps): bump docker/build-push-action from 6 to 7"
+    },
+    {
+      "sha": "0cc6751e1f56f9aa5d864294dcbbc0add9cf4cb6",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-02T12:38:19Z",
+      "message": "build(deps): bump docker/build-push-action from 6 to 7\n\nBumps [docker/build-push-action](https://github.com/docker/build-push-action) from 6 to 7.\n- [Release notes](https://github.com/docker/build-push-action/releases)\n- [Commits](https://github.com/docker/build-push-action/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: docker/build-push-action\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "7efb27703d6208b356237d8877b63149dfcec729",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-02T12:25:49Z",
+      "message": "Merge pull request #633 from stack-of-tasks/dependabot/github_actions/devel/actions/create-github-app-token-3\n\nbuild(deps): bump actions/create-github-app-token from 2 to 3"
+    },
+    {
+      "sha": "9900e667aa1fb21c157bf6e0eecc7f342b5ba4b1",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-02T10:32:35Z",
+      "message": "build(deps): bump actions/create-github-app-token from 2 to 3\n\nBumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 2 to 3.\n- [Release notes](https://github.com/actions/create-github-app-token/releases)\n- [Commits](https://github.com/actions/create-github-app-token/compare/v2...v3)\n\n---\nupdated-dependencies:\n- dependency-name: actions/create-github-app-token\n  dependency-version: '3'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "b79a2f5ff9f312be019770f168865bd35d7b918d",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-02T10:20:17Z",
+      "message": "Merge pull request #632 from stack-of-tasks/dependabot/github_actions/devel/docker/login-action-4\n\nbuild(deps): bump docker/login-action from 3 to 4"
+    },
+    {
+      "sha": "287ce100b2aa7b4ab9a37ce6f954f1dab69f5a3a",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-02T08:04:16Z",
+      "message": "build(deps): bump docker/login-action from 3 to 4\n\nBumps [docker/login-action](https://github.com/docker/login-action) from 3 to 4.\n- [Release notes](https://github.com/docker/login-action/releases)\n- [Commits](https://github.com/docker/login-action/compare/v3...v4)\n\n---\nupdated-dependencies:\n- dependency-name: docker/login-action\n  dependency-version: '4'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "d22ce286102e1326a5addba3bbfcf3891fd2f580",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-02T08:02:18Z",
+      "message": "Merge pull request #631 from stack-of-tasks/dependabot/github_actions/devel/docker/metadata-action-6\n\nbuild(deps): bump docker/metadata-action from 5 to 6"
+    },
+    {
+      "sha": "3a335e7ce006b9c183314ccd68e43d816d815061",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-02T04:07:09Z",
+      "message": "build(deps): bump docker/metadata-action from 5 to 6\n\nBumps [docker/metadata-action](https://github.com/docker/metadata-action) from 5 to 6.\n- [Release notes](https://github.com/docker/metadata-action/releases)\n- [Commits](https://github.com/docker/metadata-action/compare/v5...v6)\n\n---\nupdated-dependencies:\n- dependency-name: docker/metadata-action\n  dependency-version: '6'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "2cae23e2011d6833952c38c4ab39f275a3a11936",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-04-01T09:35:25Z",
+      "message": "Merge pull request #630 from stack-of-tasks/topic/update-pixi\n\nUpdate pixi lockfile"
+    },
+    {
+      "sha": "951883ac48a41f03bcab73b639a5dd49ae1bb329",
+      "author": "jorisv",
+      "author_login": "jorisv",
+      "date": "2026-04-01T06:19:49Z",
+      "message": "pixi: Update pixi lockfile"
+    },
+    {
+      "sha": "73afd0b19c6ffb4eaebbaab1e3cb9aa461494aec",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-19T11:10:52Z",
+      "message": "Merge pull request #629 from jorisv/topic/deactivate-pixi-build-ci\n\nDeactivate pixi build ci"
+    },
+    {
+      "sha": "0f1c2e3d4791fa321185432b19a4ef6863fe0956",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-19T10:29:24Z",
+      "message": "ci: Comment eigenpy-pixi-build as required job"
+    },
+    {
+      "sha": "a970f2963709e6c94619b06b2b80b8455195537b",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-19T08:47:12Z",
+      "message": "pixi: Remove test-pixi-build from lockfile"
+    },
+    {
+      "sha": "60926534adcad6d601d6cd4759da24e83bab768a",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-19T08:37:12Z",
+      "message": "pixi: Deactivate pixi build CI"
+    },
+    {
+      "sha": "5d00d59c2028373509228829e8c7d9c437fa828c",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-16T14:28:18Z",
+      "message": "Merge pull request #627 from stack-of-tasks/dependabot/github_actions/devel/actions/attest-build-provenance-4\n\nbuild(deps): bump actions/attest-build-provenance from 3 to 4"
+    },
+    {
+      "sha": "624c35586bc30749355ead9e1f62e945d0520cf8",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-16T09:50:55Z",
+      "message": "build(deps): bump actions/attest-build-provenance from 3 to 4\n\nBumps [actions/attest-build-provenance](https://github.com/actions/attest-build-provenance) from 3 to 4.\n- [Release notes](https://github.com/actions/attest-build-provenance/releases)\n- [Changelog](https://github.com/actions/attest-build-provenance/blob/main/RELEASE.md)\n- [Commits](https://github.com/actions/attest-build-provenance/compare/v3...v4)\n\n---\nupdated-dependencies:\n- dependency-name: actions/attest-build-provenance\n  dependency-version: '4'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "de770b402fd512e49018a463839e9141240a952c",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-11T16:01:44Z",
+      "message": "Merge pull request #628 from stack-of-tasks/update_flake_lock_action\n\nflake.lock: Update"
+    },
+    {
+      "sha": "cc83054e016462890290d7a07b0143f562be30a2",
+      "author": "github-actions[bot]",
+      "author_login": "github-actions[bot]",
+      "date": "2026-03-03T15:47:42Z",
+      "message": "flake.lock: Update\n\nFlake lock file updates:\n\n• Updated input 'flake-parts':\n    'github:hercules-ci/flake-parts/5792860' (2026-02-02)\n  → 'github:hercules-ci/flake-parts/f20dc5d' (2026-03-01)\n• Updated input 'flake-parts/nixpkgs-lib':\n    'github:nix-community/nixpkgs.lib/7271616' (2026-02-01)\n  → 'github:nix-community/nixpkgs.lib/c185c7a' (2026-03-01)\n• Updated input 'nixpkgs':\n    'github:NixOS/nixpkgs/e6eae2e' (2026-02-03)\n  → 'github:NixOS/nixpkgs/cf59864' (2026-03-02)"
+    },
+    {
+      "sha": "4cf0c33b09c5901f8ea214f1b64ae2a23f613845",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-09T15:38:42Z",
+      "message": "Merge pull request #626 from stack-of-tasks/topic/update-pixi\n\nUpdate pixi lockfile"
+    },
+    {
+      "sha": "f4d104db8f258ccdfbcbcf09f62da86ce996ffb0",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-09T12:10:40Z",
+      "message": "pixi: Use new eigen-abi-devel dependency"
+    },
+    {
+      "sha": "85a9aad05a33cd6d187ebe3c9e79336f17e79e4e",
+      "author": "Joris Vaillant",
+      "author_login": "jorisv",
+      "date": "2026-03-09T12:07:51Z",
+      "message": "cmake: Update jrl-cmakemodule"
+    },
+    {
+      "sha": "738d6bc5f99ff231d4ca87199dd5920efecb1cac",
+      "author": "jorisv",
+      "author_login": "jorisv",
+      "date": "2026-03-01T06:32:10Z",
+      "message": "pixi: Update pixi lockfile"
+    },
     {
       "sha": "5cbee7c0e6a3301f39af8fb9be01da1f8ea67c83",
       "author": "Guilhem Saurel",

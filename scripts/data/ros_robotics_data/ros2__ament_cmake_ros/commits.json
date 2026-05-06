@@ -1,12 +1,41 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:24:42Z",
+    "fetched_at": "2026-05-06T18:59:11Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "ament_cmake_ros"
+    "repo": "ament_cmake_ros",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "04ecfb714d17f2bda9ef3a1bc4bd4cf5cd4fa5b8",
+      "author": "Michael Carroll",
+      "author_login": "mjcarroll",
+      "date": "2026-04-25T15:03:47Z",
+      "message": "Block signals during Python environment reload in rmw_test_fixture_implementation (#64)\n\nThis addresses a fatal Python error init_import_site: Failed to import the site module that occurs when a signal interrupts sub-interpreter initialization.\n\nAssisted-by: Gemini CLI:2.0-Flash [web_fetch, list_directory, grep_search, glob, read_file, run_shell_command, write_file, replace, google_web_search]\nSigned-off-by: Michael Carroll <mjcarroll.oss@gmail.com>"
+    },
+    {
+      "sha": "875ef9161ac8e5b8544c01a477784c5116414bc2",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-20T14:18:51Z",
+      "message": "0.15.7"
+    },
+    {
+      "sha": "94bfd76c7b1fd33eeed69d1e222a2c36227738b9",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-20T14:18:46Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "6a84b6f31dc047adfe525fa0d01af4eef8652c35",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-04-17T21:35:08Z",
+      "message": "Add `ament_ros_defaults` target (#62)\n\n* Init\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Move into seperate file\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* nits + c17\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Add other defaults\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Add missing targets to export\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Apply suggestion from @ahcorde\n\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Remove duped package name + build settings\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Remove other targets and REQUIRED property\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n---------\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>"
+    },
     {
       "sha": "1ebf5450912a971d70638a0713a2c18b649a4d1d",
       "author": "Alejandro Hernandez Cordero",
@@ -514,7 +543,7 @@
     {
       "sha": "e7c18f52a32e42f8847e65661d0521e5c29238c4",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-09-24T17:00:33Z",
       "message": "0.8.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },

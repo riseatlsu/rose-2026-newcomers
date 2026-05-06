@@ -1,12 +1,90 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T11:52:19Z",
+    "fetched_at": "2026-05-06T19:20:02Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "AprilRobotics",
-    "repo": "apriltag"
+    "repo": "apriltag",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "48bb4abc9f4c8404c473a82d7e6326ed45b11093",
+      "author": "Christian Rauch",
+      "author_login": "christian-rauch",
+      "date": "2026-05-06T15:44:20Z",
+      "message": "Merge pull request #442 from MqCreaple/master\n\nupdate copyright notice in image_u8_parallel related files"
+    },
+    {
+      "sha": "6dd0d54a42e742f9c50384d7e29708fac41e936e",
+      "author": "MqCreaple",
+      "author_login": "MqCreaple",
+      "date": "2026-05-06T15:29:42Z",
+      "message": "update copyright notice in image_u8_parallel related files"
+    },
+    {
+      "sha": "152eee7711871dee91d2dd5e9142fa5e577ff412",
+      "author": "Christian Rauch",
+      "author_login": "christian-rauch",
+      "date": "2026-04-21T18:45:59Z",
+      "message": "Merge pull request #439 from joshi-bharat/fix/unionfind-tsan-data-race\n\nFix data race in unionfind_get_representative using relaxed atomics"
+    },
+    {
+      "sha": "8a5657a8b9f417c5a55205e1c524511e525ae350",
+      "author": "bharatjoshi-dex",
+      "author_login": "bharatjoshi-dex",
+      "date": "2026-04-21T17:37:42Z",
+      "message": "Fix data race in unionfind_get_representative using relaxed atomics\n\nMultiple worker threads call unionfind_get_representative concurrently\nduring do_gradient_clusters. The path-halving writes race with reads\nfrom other threads, triggering ThreadSanitizer warnings. Use relaxed\natomic loads/stores to make these accesses TSan-clean. On x86, relaxed\natomics compile to plain mov instructions with zero performance cost.\n\nFalls back to plain loads/stores on MSVC which lacks TSan support."
+    },
+    {
+      "sha": "02e18fa6da2e44342a556b8199ee5b05bb9dc692",
+      "author": "Christian Rauch",
+      "author_login": "christian-rauch",
+      "date": "2026-04-17T15:45:25Z",
+      "message": "Merge pull request #438 from openmv/optimize_unionfind\n\nOptimize unionfind cache locality."
+    },
+    {
+      "sha": "ee7030131395b3a0e7e83edcf226eede09772966",
+      "author": "iabdalkader",
+      "author_login": "iabdalkader",
+      "date": "2026-03-21T10:38:28Z",
+      "message": "Optimize unionfind cache locality.\n\nThis patch interleaves node parent and size to improve cache locality.\nWith this, accessing parent[i] and size[i] hits the same cache line\ninstead of arrays that are MBs apart arrays.\n\nSigned-off-by: iabdalkader <i.abdalkader@gmail.com>"
+    },
+    {
+      "sha": "51cff0aa784f5416ff15c7a903c0f30fb3f06680",
+      "author": "Christian Rauch",
+      "author_login": "christian-rauch",
+      "date": "2026-04-06T15:23:28Z",
+      "message": "Merge pull request #437 from lleoliang/docs/apriltag-detector-detect\n\ndocs: improve apriltag_detector_detect comment"
+    },
+    {
+      "sha": "dacee727993c044d8d4c2815549a567cfa8b8948",
+      "author": "Leo",
+      "author_login": "lleoliang",
+      "date": "2026-04-06T14:53:03Z",
+      "message": "docs: improve apriltag_detector_detect comment"
+    },
+    {
+      "sha": "305766652af34cafa5bab68fc2ebb2ca272e1482",
+      "author": "Christian Rauch",
+      "author_login": "christian-rauch",
+      "date": "2026-03-06T09:58:55Z",
+      "message": "Merge pull request #429 from fspindle/deep_copy_utilities\n\nIntroduce deep-copy utilities"
+    },
+    {
+      "sha": "57918a2380308e35554cde7f761e79c84ff5a349",
+      "author": "Fabien Spindler",
+      "author_login": "fspindle",
+      "date": "2026-03-05T10:24:41Z",
+      "message": "Add copy utilities for apriltag_detection_t and apriltag_detector_t\n\n- Add apriltag_detection_copy() and apriltag_detections_copy() to deep copy\n  detection results including the matd_t* H homography matrix.\n- Add apriltag_detector_copy() to clone detector configuration by copying\n  all scalar fields and reinitializing pointer fields (tag_families, tp, wp)\n  to independent default values to avoid shared ownership and double-free\n  issues on destruction."
+    },
+    {
+      "sha": "02674c1f25597115afbd789c521b99c2318feb0b",
+      "author": "Gold856",
+      "author_login": "Gold856",
+      "date": "2026-02-28T23:29:17Z",
+      "message": "Remove redundant cluster size check (#423)\n\nSince fit_quad checks that the cluster size is above 24, the min_cluster_pixels comparision is essentially useless for values below 24. Invert it so that min_cluster_pixels is now 24, and remove the now redundant hardcoded 24 check. Move the size variable down as well for better locality of behavior."
+    },
     {
       "sha": "8c52e4c6f2c85cf753367bc45212e652ece5ffc2",
       "author": "Christian Rauch",

@@ -1,12 +1,76 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T10:10:28Z",
+    "fetched_at": "2026-05-06T19:16:57Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros-perception",
-    "repo": "point_cloud_transport"
+    "repo": "point_cloud_transport",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "d30494ad9a5ab0180d214b9fb01cc01b1c1a1fc0",
+      "author": "Michael Carroll",
+      "author_login": "mjcarroll",
+      "date": "2026-04-29T07:18:39Z",
+      "message": "Fix exit crash on aarch64 by using leaky singleton for global loader (#157)\n\n1. Remove unused thread_local loader which can cause exit instability.\n\n2. Fix redundant base class constructor calls in PointCloudTransport.\n\n3. Convert global unique_ptr loader to a leaky function-local static pointer. This avoids a use-after-free during static destruction where libpoint_cloud_transport.so was being destroyed after libclass_loader.so had already cleaned up its internal state.\n\nFixes https://github.com/ros-perception/point_cloud_transport/issues/154\n\nAssisted-by: Gemini CLI:2.0-Flash"
+    },
+    {
+      "sha": "9d1d67f936cf9c283e072ec15222a472808360cf",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-08T10:27:24Z",
+      "message": "5.4.0"
+    },
+    {
+      "sha": "0555b6a732710081335d7a760cf59fc57731b9e0",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-08T10:27:20Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "115acf1693d98a7cf90040a8b06c77fbaabc1a64",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-08T10:25:52Z",
+      "message": "Include message type (#152)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "91e7be5baa9354b6569176b9f8d102c001eb0c52",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-26T10:34:31Z",
+      "message": "5.3.4"
+    },
+    {
+      "sha": "e72d7aeb2c8d6d4343f44fbaf68bb585bf056dec",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-26T10:34:26Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "a726fbe7333d73b1a8fbf1f5dc5e1807e0cf5ccb",
+      "author": "Alexis Tsogias",
+      "author_login": "Zyrin",
+      "date": "2026-03-26T10:29:54Z",
+      "message": "Use new aggregate rosidl target instead of _TARGETS (#153)\n\nSigned-off-by: Alexis Tsogias <a.tsogias@cellumation.com>\nCo-authored-by: Alexis Tsogias <a.tsogias@cellumation.com>"
+    },
+    {
+      "sha": "a62c26272d7ad7cc45e4f369e9df567dc948f950",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-19T07:58:15Z",
+      "message": "Improvements (#150)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "9c2b928b643653ecfe0bbfe5662cb79e67226de5",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-18T08:54:16Z",
+      "message": "Python improvements (#151)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
     {
       "sha": "606d61f94f8b79d8214df231bf05cbf04a7312d1",
       "author": "Alejandro Hernandez Cordero",

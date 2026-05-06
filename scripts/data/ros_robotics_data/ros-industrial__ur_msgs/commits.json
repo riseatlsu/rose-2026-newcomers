@@ -1,12 +1,55 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T21:58:24Z",
+    "fetched_at": "2026-05-06T19:59:48Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros-industrial",
-    "repo": "ur_msgs"
+    "repo": "ur_msgs",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "f1e26597bd21f6a35c50928097f365e860c0cc9e",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-26T07:06:53Z",
+      "message": "2.5.0"
+    },
+    {
+      "sha": "5111285d7524f1c58bb780fb82ab724ce3020a35",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-26T07:06:38Z",
+      "message": "Update changelog for upcoming release"
+    },
+    {
+      "sha": "f0c20a3dd5a464b1c0a4416940a4c9513d6053d4",
+      "author": "AdamPettinger",
+      "author_login": "AdamPettinger",
+      "date": "2026-03-24T12:47:15Z",
+      "message": "Add service for setting gravity vector (#39)"
+    },
+    {
+      "sha": "8107d01cfe87f43d5214ffb47579d554314982e7",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-20T09:22:07Z",
+      "message": "2.4.0"
+    },
+    {
+      "sha": "9b0fb9150ae2bd4b5ce52e17f09aa3dd00a29bbf",
+      "author": "Felix Exner",
+      "author_login": "urfeex",
+      "date": "2026-03-20T09:21:58Z",
+      "message": "Prepare changelog for upcoming release"
+    },
+    {
+      "sha": "d10faf75373fb29902661aeb39d6c84f118793ad",
+      "author": "Rune Søe-Knudsen",
+      "author_login": "urrsk",
+      "date": "2026-03-17T13:32:15Z",
+      "message": "Add a service to set friction model parameters (#40)\n\nWith the new direct_torque function in UR,\nwe need a service msg to change the default\nfriction model parameters used with it."
+    },
     {
       "sha": "fbf46fb4fd48f4b017fec5d864311a6a84da4e45",
       "author": "Felix Exner",

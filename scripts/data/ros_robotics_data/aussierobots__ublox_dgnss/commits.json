@@ -1,12 +1,209 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:15:36Z",
+    "fetched_at": "2026-05-06T18:58:46Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "aussierobots",
-    "repo": "ublox_dgnss"
+    "repo": "ublox_dgnss",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "f4fdcf77f1427ef92195e064e42232855f016256",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-04-16T03:39:00Z",
+      "message": "0.7.4"
+    },
+    {
+      "sha": "f7c7ea2155da8067de98c4fc33beed5d8bd00bdb",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-04-16T03:38:24Z",
+      "message": "fix init"
+    },
+    {
+      "sha": "20cf0611abdaed120e0ef863f30a2cbccead120e",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-31T07:50:53Z",
+      "message": "Merge pull request #62 from gakutasu/fix/init-attach\n\nFix USB hotplug attach skip on startup by initializing `attached_`"
+    },
+    {
+      "sha": "5fa55efd58f77c59f559aea646c7498e9862ec01",
+      "author": "gakutasu",
+      "author_login": "gakutasu",
+      "date": "2026-03-31T07:29:38Z",
+      "message": "fix init"
+    },
+    {
+      "sha": "8c3180f21ded0842c280193534f0645612d72d25",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-29T03:48:35Z",
+      "message": "0.7.3"
+    },
+    {
+      "sha": "c8f2388ec4d1c5b6a9d021349fef6d8d0ae7ef4e",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-29T03:48:05Z",
+      "message": "changelog for release"
+    },
+    {
+      "sha": "c9c07f8ba85ff0ed5a3979cb9450802082a08bc0",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-26T05:44:58Z",
+      "message": "Added UBX_RXM_SFRBX and fixed bug for param set being sent to usb device upon change"
+    },
+    {
+      "sha": "b23e46619b2b250b3ee8b79567597013a5c89cf4",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-26T00:20:14Z",
+      "message": "fix uncrustify formatting"
+    },
+    {
+      "sha": "f0b36ebb6cf5a91c1f5462cd4e85c5dc3b828fce",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-25T23:22:26Z",
+      "message": "fix: handle concurrent access to parameters\nand remove deadlock risk"
+    },
+    {
+      "sha": "451fe0c125dbc2c90c2bf038f8030ed69eb15c97",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-25T19:07:19Z",
+      "message": "Merge pull request #60 from SayedMuhamad/fix/rtcm-callback-resize-to-reserve\n\nfix(rtcm_callback): replace resize() with reserve() to prevent leading zero bytes"
+    },
+    {
+      "sha": "c406af262b9cb52c41f28ce68161a720fc41a99a",
+      "author": "Sayed Muhammad",
+      "author_login": "SayedMuhamad",
+      "date": "2026-03-25T18:49:06Z",
+      "message": "fix(rtcm_callback): replace resize() with reserve() to prevent leading zero bytes\n\nIn rtcm_callback(), the output buffer was built using:\n\n  data_out.resize(N);          // pre-fills N zero bytes at indices [0..N-1]\n  for (auto b : msg.message)\n    data_out.push_back(b);     // appends real bytes at indices [N..2N-1]\n\nThis produced a 2N-byte buffer starting with N zero bytes, which\ncorrupts SPARTN/RTCM3 framing. The u-blox F9P USB parser scans for\nthe 0x73 (SPARTN) or 0xD3 (RTCM3) preamble at byte 0; with leading\nzeros it never found a valid frame start and silently discarded every\ncorrection message.\n\nFix: replace resize() with reserve(). This pre-allocates capacity\nwithout filling, so push_back() places the real data at indices\n[0..N-1] and the resulting buffer is exactly N bytes with the\npreamble byte at index 0.\n\nFixes: corrections delivered via /ntrip_client/rtcm having zero\neffect on receiver positioning accuracy."
+    },
+    {
+      "sha": "fc9e4dc0f128be4b96b7759380cd2da386c0f5ef",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-25T04:07:18Z",
+      "message": "Add ros2 runtime parameter reconfiguration support to ntrip_client_node"
+    },
+    {
+      "sha": "bd0d74b3a4e7abc9bbad8a3a57064f6079d3a8d4",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-20T18:53:45Z",
+      "message": "Merge pull request #59 from wentasah/fix\n\nFix missing include with GCC 14"
+    },
+    {
+      "sha": "08b42d1c0282b5b9eb5e4c7c64637687087bfdde",
+      "author": "Michal Sojka",
+      "author_login": "wentasah",
+      "date": "2026-03-20T18:06:52Z",
+      "message": "Fix missing include with GCC 14\n\nWithout this, the compiler complains with:\n\ninclude/ublox_dgnss_node/ubx/utils.hpp:188:8: error: 'reverse_copy' is not a member of 'std'"
+    },
+    {
+      "sha": "9d2d9f7db448240d8e1118e18bfc215403be85ec",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T23:41:16Z",
+      "message": "0.7.2"
+    },
+    {
+      "sha": "b28cc4611150bd082b89b65dd088ba2893697726",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T23:40:14Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "08e3b057d1aa9e9876c3a1669bde910d40d2b0ef",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T22:53:02Z",
+      "message": "uncrustify fixes"
+    },
+    {
+      "sha": "8517998ad7c909c2ddcfad7144881f38d3f97f65",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T22:34:25Z",
+      "message": "Add flags for LPP and has correction used"
+    },
+    {
+      "sha": "256cb90346e8dc7fec4d3e896badaa83855309bf",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T21:23:59Z",
+      "message": "Add new correlation flags to SatFlags.msg"
+    },
+    {
+      "sha": "2b4332e84723b3c4e42f3f1f03210d3fbb903174",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T21:22:05Z",
+      "message": "Add lpp_corr_used and has_corr_used to flags"
+    },
+    {
+      "sha": "6ed0a1dc6d924ef88f44f260795c27beb8db8cb6",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T03:27:30Z",
+      "message": "0.7.1"
+    },
+    {
+      "sha": "5e972d6f13a3cfa431982f2a827a76fed9ae42b4",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T03:27:10Z",
+      "message": "changelog update"
+    },
+    {
+      "sha": "827f3631e02db6ca900bc584b8abbd7fda929dfa",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T00:43:56Z",
+      "message": "fixed uncrustitfy comment space"
+    },
+    {
+      "sha": "84fb0fb0426cb0401312fa2e067576b9459b49b3",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T00:42:25Z",
+      "message": "reverted fix for warning as not supported jazzy & humble"
+    },
+    {
+      "sha": "f4916050a16f86cc77f40e04c4aa22c731bde7c7",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T00:10:05Z",
+      "message": "fix c++ header include for crustify"
+    },
+    {
+      "sha": "7bb09c17b94ddfea6fbd5df8ab8588d5805abbe0",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T00:04:19Z",
+      "message": "Fixed iterator bug and case labels"
+    },
+    {
+      "sha": "e7b09de49391efebdfb49ea504dbc32f71cc3ae7",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-18T00:03:53Z",
+      "message": "Fix deprecation warning"
+    },
+    {
+      "sha": "adb0485fdb73ce3143d99f12553ac5285d5956dd",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2026-03-17T23:07:54Z",
+      "message": "Merge remote-tracking branch 'refs/remotes/origin/main'"
+    },
     {
       "sha": "00550ea9631082c6e5ccc636b95b63a2ca3f2441",
       "author": "Nick Hortovanyi",
@@ -20,6 +217,13 @@
       "author_login": "stan-guer",
       "date": "2026-02-03T14:37:44Z",
       "message": "fix nav-status decoding\n\nAccording to u-blox 20 HPG 2.00 , the status bits in the fixStat and\nflag2 fields in the ubx-nav-status message are not always consecutive,\nthere are padding bits in there that are not accounted for in this\ndecoding logic. Fix that.\n\nAn obvious outcome is that the ubx-nav-status now properly shows\nRTK float or int status, the same status value that is in the (correctly\ndecoded) ubx-nav-pvt message."
+    },
+    {
+      "sha": "cc30453e91bd29c30696354117426978569983a9",
+      "author": "Nick Hortovanyi",
+      "author_login": "hortovanyi",
+      "date": "2025-12-20T23:48:57Z",
+      "message": "sync write lock scope changed"
     },
     {
       "sha": "980ae8875557f62c3c03d73d0c4e468f5b6e56ce",

@@ -1,12 +1,48 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T11:33:04Z",
+    "fetched_at": "2026-05-06T19:19:35Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "analogdevicesinc",
-    "repo": "imu_ros2"
+    "repo": "imu_ros2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "ca711b738e777b7ee1d104e8c7c9c5fc4dd4eb46",
+      "author": "Adrian-Stanea",
+      "author_login": "Adrian-Stanea",
+      "date": "2026-04-07T07:49:06Z",
+      "message": ".github: automate branch sync via trigger events\n\n- Add dispatch repository event action that emits a signal\n  which can be used in downstream projects to sync main branches\n\nSigned-off-by: Adrian-Stanea <Adrian.Stanea@analog.com>"
+    },
+    {
+      "sha": "12de059441899c21ea3435f99259dbdc26021325",
+      "author": "Tudor-Alinei-poiana_adi",
+      "author_login": "TudorAlinei",
+      "date": "2026-03-03T12:24:53Z",
+      "message": "Add motion detection to adaptive covariance estimators\n\n- Add MotionDetector class with configurable thresholds\n- Integrate motion detection into EWMA, Sliding Window, and Kalman providers\n- Only update covariance when sensor is stationary (gyro < threshold, accel ≈ gravity)\n- Add motion_detection parameters to factory and YAML config\n- Update README documentation\n- Remove build artifacts from repository\n\nSigned-off-by: Tudor-Alinei-poiana_adi <Tudor.Alinei-poiana@analog.com>"
+    },
+    {
+      "sha": "e6f5f125c8ba4e4f227dd73aa300bb86d7366b8f",
+      "author": "Tudor-Alinei-poiana_adi",
+      "author_login": "TudorAlinei",
+      "date": "2026-02-26T12:20:50Z",
+      "message": "feat(launch): Add covariance-enabled launch file and config\n\nAdd launch file for IMU node with covariance computation enabled.\nInclude YAML configuration file with all covariance algorithm\nparameters (static, welford, sliding_window, ewma, kalman).\n\nSigned-off-by: Tudor Alinei <tudor.alinei@analog.com>\nSigned-off-by: Tudor-Alinei-poiana_adi <Tudor.Alinei-poiana@analog.com>"
+    },
+    {
+      "sha": "0a9fea5e52c9c755e14f8650a3fef13d57f64153",
+      "author": "Tudor-Alinei-poiana_adi",
+      "author_login": "TudorAlinei",
+      "date": "2026-02-26T12:20:39Z",
+      "message": "feat(covariance): Add IMU covariance estimation framework\n\nImplement multiple covariance estimation algorithms for IMU sensor data:\n- Static: Fixed user-defined covariance values\n- Welford: Online single-pass variance estimation during calibration\n- Sliding Window: Adaptive covariance over recent samples\n- EWMA: Exponentially-weighted moving average for smooth adaptation\n- Kalman: Kalman filter-based variance estimation with optimal smoothing\n\nAdd ImuCovarianceInterface abstraction and factory pattern for runtime\nalgorithm selection via ROS2 parameters. Integrate covariance provider\ninto ImuDataProvider for automatic covariance field population.\n\nSigned-off-by: Tudor Alinei <tudor.alinei@analog.com>\nSigned-off-by: Tudor-Alinei-poiana_adi <Tudor.Alinei-poiana@analog.com>"
+    },
+    {
+      "sha": "01fb77c93163167abfa4efbb39475e2dfb1fc37e",
+      "author": "Ioan Dragomir",
+      "author_login": "trupples",
+      "date": "2026-02-26T19:44:24Z",
+      "message": "imu_ros2_node: Fix double-free of data providers\n\nPublishers effectively take ownership of their data providers and\ndelete them in their respective destructors. Deleting the providers\nand the publishers explicitly constitutes a double free and causes a\nSIGSEGV. It is sufficient to only delete the publishers.\n\nSigned-off-by: Ioan Dragomir <ioan.dragomir@analog.com>"
+    },
     {
       "sha": "365b399172d19e21627f3ba76fa59cb04a599c5e",
       "author": "laurent-19",

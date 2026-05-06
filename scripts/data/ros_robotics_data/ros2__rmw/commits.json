@@ -1,12 +1,76 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T08:01:06Z",
+    "fetched_at": "2026-05-06T19:09:25Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "rmw"
+    "repo": "rmw",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "967fe18f4d438115717f74048aefe837f08d61c7",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:28:21Z",
+      "message": "7.11.0"
+    },
+    {
+      "sha": "4f7dda37aeaa77be04a3e86b7997d94ca55daa36",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:28:06Z",
+      "message": "Changelog.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "69abaef996bdbe39488839bf230553af527a1d33",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:35:41Z",
+      "message": "7.10.1"
+    },
+    {
+      "sha": "fe96d6516f9343404c12a6cadf9ae0a995d81ae0",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:35:37Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "970bd470cd9c28a1406d1aba4636ba68ad384b8f",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-03T12:38:25Z",
+      "message": "find_package ament_cmake_gtest (#417)\n\nThis subdirectory uses ament_add_gtest, but does not find_package to get\naccess to the macro.\n\nPart of https://github.com/ament/googletest/issues/37\n\nUncovered by https://github.com/ament/ament_cmake/pull/622\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "df475dd41faed9f57e54446c48724fa07137022a",
+      "author": "Michael Carroll",
+      "author_login": "mjcarroll",
+      "date": "2026-04-02T15:16:04Z",
+      "message": "7.10.0"
+    },
+    {
+      "sha": "f90d2d9f34ac5cf820b9ff4e9fd7f175a006b7a4",
+      "author": "Michael Carroll",
+      "author_login": "mjcarroll",
+      "date": "2026-04-02T15:12:52Z",
+      "message": "Changelogs\n\nSigned-off-by: Michael Carroll <mjcarroll.oss@gmail.com>"
+    },
+    {
+      "sha": "fe0c75db6020fbaae99aeb31daf80960b280d7d8",
+      "author": "CY Chen",
+      "author_login": "nvcyc",
+      "date": "2026-03-27T08:18:50Z",
+      "message": "Add acceptable_buffer_backends field in rmw_subscription_options_s (#416)\n\nSigned-off-by: CY Chen <cyc@nvidia.com>"
+    },
+    {
+      "sha": "403ee71b0a987b701a1e7b6c72f6820917151f69",
+      "author": "Barry Xu",
+      "author_login": "Barry-Xu-2018",
+      "date": "2026-03-10T23:12:39Z",
+      "message": "Add is_cft_supported field to rmw_subscription_t for content filtering support (#415)\n\n* Add is_cft_supported field to rmw_subscription_t for content filtering support\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n* Address comments from Copilot\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n---------\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>"
+    },
     {
       "sha": "5cc9dda460cb5002fc69797a9f4e5fb070d9d011",
       "author": "Tomoya Fujita",
@@ -101,7 +165,7 @@
     {
       "sha": "713d0ad3779413764e929141cf49bb9aef93b82c",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-03-21T14:34:13Z",
       "message": "Switch to ament_cmake_ros_core package (#397)\n\nSigned-off-by: Scott K Logan <logans@cottsay.net>"
     },
@@ -1438,7 +1502,7 @@
     {
       "sha": "d9359456ed5ab905d193b5d86428ad767e1e5e97",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-04-24T20:56:04Z",
       "message": "Rename rosidl_message_bounds_t (#223)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1459,7 +1523,7 @@
     {
       "sha": "7703d742ac0b6501292976b051a3d5132b52075b",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-04-24T00:13:41Z",
       "message": "Add API for taking a sequence of messages (#212)\n\n* Add API for taking a sequence of messages\r\n\r\nThis will allow users to take multiple messages in one take call if they\r\nare available in the underlying middleware, verus having to make\r\nmultiple rmw_take calls in a row.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Apply suggestions from code review\r\n\r\nCo-Authored-By: Jacob Perron <jacob@openrobotics.org>\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Clarify rmw_take_sequence arguments\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Add support for using rcutils allocator\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Store allocator inside sequence structure\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Apply suggestions from code review\r\n\r\nCo-Authored-By: Jacob Perron <jacob@openrobotics.org>\r\nCo-Authored-By: William Woodall <william+github@osrfoundation.org>\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Update docs per reviewers\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Address reviewer feedback\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\nCo-authored-by: Jacob Perron <jacob@openrobotics.org>\r\nCo-authored-by: William Woodall <william+github@osrfoundation.org>"
     },
@@ -1669,7 +1733,7 @@
     {
       "sha": "dc7b2f49f1f961d6cf2c173adc54736451be8938",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-08T23:19:53Z",
       "message": "0.7.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1683,7 +1747,7 @@
     {
       "sha": "2a30008d711c3bc0297f4e92ab87632dbb4112d7",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-02T16:30:41Z",
       "message": "Rmw preallocate (#160)\n\n* Add methods related to middleware preallocation.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Changes to support RMW preallocation\r\n\r\nSigned-off-by: Gonzalo de Pedro <gonzalo@depedro.com.ar>\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* added fini for subscription allocation\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Address reviewer feedback.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Documentation.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Apply suggestions from code review\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Add allocation to `serialized_*` methods.\r\n\r\nAdditionally updates documentation accordingly.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Apply suggestions from code review\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Restore documentation for message_info.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1774,7 +1838,7 @@
     {
       "sha": "c3b70771fd480a17a8d6bc5ae374dedb398a3c69",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-11-28T16:36:43Z",
       "message": "Methods to retrieve matched counts on publisher and subscriber (#155)\n\n* Methods to retrieve matched counts on pub/sub.\r\n\r\n* Address reviewer feedback with naming and docs.\r\n\r\n* Fix typos.\r\n\r\n* Apply suggestions from code review\r\n\r\nCo-Authored-By: mjcarroll <michael@openrobotics.org>"
     },
@@ -1809,7 +1873,7 @@
     {
       "sha": "e185d65f02acccd5388cd664ae990d5227398f5f",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-09-06T13:06:26Z",
       "message": "Include node namespaces in get_node_names() (#148)\n\n* Include node namespaces in get_node_names().\r\n\r\n* Update documentation for get_node_names.\r\n\r\n* Refinement/clarification of documentation.\r\n\r\n* wrap after sentence"
     },
@@ -1879,14 +1943,14 @@
     {
       "sha": "8ea66dbbe89e78318cd2f2b4e7d8da51211d67bb",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-05-01T22:22:57Z",
       "message": "Merge pull request #137 from ros2/misra_fixup\n\nChange #if to #ifdef."
     },
     {
       "sha": "2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-04-23T15:35:02Z",
       "message": "Change #if to #ifdef.\n\nNeeded because you can't use preprocessor on undefined variables in\nMISRA."
     },
@@ -2404,7 +2468,7 @@
     {
       "sha": "60dbcaddb597ac037257bf6eee3d2d6258b30823",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-05-02T22:17:50Z",
       "message": "Check if ament index resource exists before accessing (#67)\n\n* Check if ament index resource exists before accessing"
     },
@@ -2418,7 +2482,7 @@
     {
       "sha": "206c5437070b8690098af2ef87fe8cbb70bd5d7f",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-29T22:32:55Z",
       "message": "Register language of typesupport for rmw implementation (#63)\n\nAdd macros for getting type support for a particular language for an rmw implementation"
     },
@@ -2446,14 +2510,14 @@
     {
       "sha": "07c605b3561aa5bb82744dc236b574ac7e42b879",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-01T21:08:19Z",
       "message": "remove fixed guard conditions"
     },
     {
       "sha": "a2e070a650ab969ec2e604f743cb905327fce3a6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-01T20:42:42Z",
       "message": "Merge pull request #61 from ros2/rmw_array_semantics\n\nDocument rmw_wait"
     },
@@ -2467,7 +2531,7 @@
     {
       "sha": "876645761751fc0be3fdaf4bf23d87b408f3e8b4",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-09T23:25:24Z",
       "message": "Merge pull request #56 from ros2/c_services\n\nAdd service name to client and service"
     },
@@ -2481,7 +2545,7 @@
     {
       "sha": "b446c341b69c37e87a58575fc29d7e6803a36662",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-01T00:58:12Z",
       "message": "Merge pull request #57 from ros2/request_header\n\nDon't type-erase request header"
     },
@@ -2544,7 +2608,7 @@
     {
       "sha": "c0b1048e06c76dc586f9525b3055ac8ec62e25e6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-01-13T01:46:59Z",
       "message": "Merge pull request #49 from ros2/waitset_handle\n\nAdd rmw_waitset_t and create/destroy functions"
     },
@@ -2761,21 +2825,21 @@
     {
       "sha": "65a952913a49b0f9c38088a8dc0504b6943ed609",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-06T20:28:54Z",
       "message": "Merge pull request #42 from ros2/use_calloc\n\nuse memset in rmw_allocate"
     },
     {
       "sha": "9dd823b7a1b4e2bb4df95c3c3b74be59988fec2f",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-09-28T17:33:22Z",
       "message": "Memset pointer to 0 in rmw_allocate"
     },
     {
       "sha": "719d61c325868ed93f15ee62fbdcb8e1865829b9",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-09-20T18:30:57Z",
       "message": "Merge pull request #40 from ros2/fix_service_qos\n\nPass QoS profile to rmw_create_service, rmw_create_client"
     },
@@ -2936,7 +3000,7 @@
     {
       "sha": "d5bd0c27972a32b6136735eb69d51edcb4ddc678",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-08-05T02:24:53Z",
       "message": "Merge pull request #25 from ros2/wait_timeout\n\nintroduce time struct, add timeout duration to rmw_wait"
     },

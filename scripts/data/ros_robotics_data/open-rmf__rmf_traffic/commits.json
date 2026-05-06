@@ -1,12 +1,41 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T10:19:28Z",
+    "fetched_at": "2026-05-06T19:17:19Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "open-rmf",
-    "repo": "rmf_traffic"
+    "repo": "rmf_traffic",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "bd2983a02807c2e8fb4a9c2692d84a6252125e32",
+      "author": "Michael Carroll",
+      "author_login": "mjcarroll",
+      "date": "2026-05-05T04:31:37Z",
+      "message": "Add missing <cstdint> headers for GCC 15 compatibility (#134)\n\nSeveral headers were using uint64_t and other fixed-width types without explicitly including <cstdint>, which causes compilation failures on newer toolchains (e.g. Ubuntu 26.04 Resolute).\n\nAssisted-by: Gemini CLI:2.0-Flash [run_shell_command, replace, write_file, read_file]"
+    },
+    {
+      "sha": "d5de7f3a982bd503a7424255a74362337b1fe584",
+      "author": "Aryan Gupta",
+      "author_login": "AKG451",
+      "date": "2026-04-07T07:08:34Z",
+      "message": "chore: resolve C++ compiler warnings in agv planning and graph (#132)\n\n* chore: resolve C++ compiler warnings in agv planning and graph\n\nSigned-off-by: AKG451 <akg451154@gmail.com>\n\n* Update rmf_traffic/src/rmf_traffic/agv/planning/DifferentialDrivePlanner.cpp\n\nCo-authored-by: Aaron Chong <aaronchongth@gmail.com>\nSigned-off-by: Aryan Gupta <akg451154@gmail.com>\n\n* chore: remove unused entry_event_cost variable\n\nSigned-off-by: AKG451 <akg451154@gmail.com>\n\n---------\n\nSigned-off-by: AKG451 <akg451154@gmail.com>\nSigned-off-by: Aryan Gupta <akg451154@gmail.com>\nCo-authored-by: Aaron Chong <aaronchongth@gmail.com>"
+    },
+    {
+      "sha": "12c4b2078d5a31c26106f84710fa73171ec29d19",
+      "author": "Michal Sojka",
+      "author_login": "wentasah",
+      "date": "2026-03-24T05:53:20Z",
+      "message": "Fix build with GCC 15 (#131)\n\nSigned-off-by: Michal Sojka <michal.sojka@cvut.cz>"
+    },
+    {
+      "sha": "e7a2e592203fd276da8d30715f0269bbfe5e6786",
+      "author": "Aryan Gupta",
+      "author_login": "AKG451",
+      "date": "2026-03-24T01:28:23Z",
+      "message": "fix: install package.xml to support ros2 doctor (#125) (#130)\n\nSigned-off-by: AKG451 <akg451154@gmail.com>"
+    },
     {
       "sha": "41bd791a5ba95dea90b8bd8fb84c35a9d8363e4c",
       "author": "Grey",

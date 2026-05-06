@@ -1,12 +1,55 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:39:46Z",
+    "fetched_at": "2026-05-06T19:52:32Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros",
-    "repo": "robot_state_publisher"
+    "repo": "robot_state_publisher",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "e4d3e079c9d2729e124a8d0b5dd78a95127e68a8",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:54:51Z",
+      "message": "3.6.0"
+    },
+    {
+      "sha": "f771a6f64ac0eec691a510ea416e5ddaa2e121b5",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:54:44Z",
+      "message": "Changelog.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "3de70dd8874f57e81bfa15095341f0756469281e",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T08:53:52Z",
+      "message": "3.5.5"
+    },
+    {
+      "sha": "49c5bdcfebda4a37ffc15825366d2ee83e7553da",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T08:53:49Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "74e7dbac4d4e515d381f436d6106ccacb9719071",
+      "author": "Emerson Knapp",
+      "author_login": "emersonknapp",
+      "date": "2026-03-24T08:56:55Z",
+      "message": "Use new ROSIDL aggregate CMake target (#246)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>"
+    },
+    {
+      "sha": "323b080d1c9b478e9b979d6645b5d26abc68dec8",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-19T10:05:03Z",
+      "message": "Improvements (#245)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
     {
       "sha": "06b9896394f63282bb0c988d423658c91ba04461",
       "author": "Alejandro Hernandez Cordero",
@@ -1158,14 +1201,14 @@
     {
       "sha": "d71e71a9fe8a6679148cd9cdce61d9248094c691",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-10T16:46:00Z",
       "message": "1.13.2"
     },
     {
       "sha": "7365110d17293fcf6a0ec3cd1f2918ec1eddeb3a",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-10T16:45:41Z",
       "message": "Changelog"
     },
@@ -1193,21 +1236,21 @@
     {
       "sha": "b206f1c396de656284f98fcebf42b374b932a996",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-05-20T16:36:04Z",
       "message": "Add back future dating for robot_state_publisher (#49) (#51)"
     },
     {
       "sha": "7fd689d997650d7905743671b61dc2c5296f1508",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-05-12T16:08:11Z",
       "message": "Fix subclassing test (#48)"
     },
     {
       "sha": "9efbbb44155190138d39e083d82b71ce0bdae1a6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-05-11T20:18:12Z",
       "message": "Support for subclassing (#45)\n\n* Get subclassing going\r\n* Add joint_state_listener as a library"
     },
@@ -1319,7 +1362,7 @@
     {
       "sha": "fb7d54563c7f1490dbf95979e2995c1de68ff844",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-01-22T23:14:29Z",
       "message": "Merge pull request #41 from ros/fix_tests_indigo\n\nRe-enable and clean up rostests"
     },
@@ -1368,7 +1411,7 @@
     {
       "sha": "02e64ed2c84b3dd06c1c9c06c25a66a333cf20c6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-19T16:59:28Z",
       "message": "Merge pull request #36 from remod/indigo-devel\n\nRemoved git merge related lines."
     },
@@ -1382,7 +1425,7 @@
     {
       "sha": "9e24de684f288cc2d90241d194eb9b575a26afa2",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-16T23:48:01Z",
       "message": "Merge pull request #28 from clearpathrobotics/tf2-static\n\nPort to tf2 and enable using static broadcaster"
     },

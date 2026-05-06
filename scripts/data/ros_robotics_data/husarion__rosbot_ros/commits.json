@@ -1,12 +1,125 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T20:34:26Z",
+    "fetched_at": "2026-05-06T18:54:26Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "husarion",
-    "repo": "rosbot_ros"
+    "repo": "rosbot_ros",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "9463f3e2eb828b8d70b610f1c540027870c8d36f",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-05-04T11:44:14Z",
+      "message": "Bump tf_namespace_bridge with frame_filters parameters"
+    },
+    {
+      "sha": "0f2bb1a2c807ab41facec916f90fff52fc407525",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-05-04T11:26:03Z",
+      "message": "Bump firmware to v1.1.0-jazzy"
+    },
+    {
+      "sha": "548cfad21eb10b8a4ce8ca9abbd4913ac2ff272a",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-05-04T11:20:03Z",
+      "message": "Add CLAUDE.md and ARCHITECTURE.md, fix serial_baudrate in README"
+    },
+    {
+      "sha": "bbd741bf395449658d3ce49b4996ab385e65f068",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-04-29T12:27:05Z",
+      "message": "Add led_strip arg\n\nCo-authored-by: Copilot <copilot@github.com>"
+    },
+    {
+      "sha": "b87b1a4da286b27ae0aa0ff801ed9055b5db1037",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-04-29T09:19:41Z",
+      "message": "Add rosbot firmware 1.0.1\n\n- calculate motors effort\n- increase IMU freq by using DMA"
+    },
+    {
+      "sha": "e5509b2820bad8fc88cb3d61a4060246dc50fb68",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-04-23T14:00:43Z",
+      "message": "Firmware with improved PID"
+    },
+    {
+      "sha": "631096775731dc32e3bdf3c287cd9212c8d246d3",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-04-22T19:13:24Z",
+      "message": "Fix pre-communication"
+    },
+    {
+      "sha": "063e0b26b4db95d820fc7b4a9b1a595a51c8011b",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-04-21T14:36:21Z",
+      "message": "1.0.0"
+    },
+    {
+      "sha": "532330642150ab534d1b351f91b5ab39c5bebfee",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-04-21T14:36:10Z",
+      "message": "Update changelog"
+    },
+    {
+      "sha": "5077f424798f2b97badaf3d8facbcfd556265131",
+      "author": "Rafal Gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-04-21T14:31:53Z",
+      "message": "New firmware with microros namespace pre-communication support (#168)\n\n- **New firmware** (`v1.0.0-jazzy`) for ROSbot 3 and ROSbot XL enabling namespace\n  configuration via serial pre-communication before microros agent starts\n- **`configure_robot` script** — serial pre-communication node: sends namespace to MCU\n  over FTDI/UART, verifies firmware version, waits for ACK\n- **Separated bringup** — `bringup.yaml` dispatches to `rosbot.yaml` / `rosbot_xl.yaml`;\n  ROSbot XL gets dedicated nodes: `battery_alert`, `led_strip_car_wave`\n- **`tf_namespace_bridge`** — bridges namespaced `/tf` to global `/tf` and `/tf_static`\n- **`microros_mode` arg** — allows overriding default communication mode (serial/udp)\n- Controller tuning: updated ICR, wheel params and acceleration limits for both robots\n- Renamed `FirmwareFlasherUSB/UART` → `McuManagerFTDI/UART` with added `reset_mcu()`\n- `battery_alert`: switched from `aplay` to `paplay` with configurable `audio_device`\n  ROS parameter (snap-friendly via `audio-playback` interface);\n  `pulseaudio-utils` dep commented pending [ros/rosdistro#50811](https://github.com/ros/rosdistro/pull/50811)\n- Fixed: argparse `required=True` ignoring `os.getenv()` default in `configure_robot`\n  and `flash_firmware`\n- Fixed: namespace validation before serial write in `configure_robot`\n- Fixed: missing `hasattr(e, \"stderr\")` guard in `mcu_manager_uart`\n- Fixed: deprecated `on_init(HardwareInfo&)` → `on_init(HardwareComponentInterfaceParams&)`\n  in `rosbot_hardware_interfaces`"
+    },
+    {
+      "sha": "6713d387042284efb4cd98ccc90c5ad191c7401a",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-03-16T09:36:05Z",
+      "message": "Docker build up-to"
+    },
+    {
+      "sha": "d975acfd61c5bad5175ff348f2e5824edca97742",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-03-11T10:19:56Z",
+      "message": "Rename mecanum pkg dependency"
+    },
+    {
+      "sha": "75868395e29021caba309413b0e141d61eb4bffa",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-03-11T08:57:06Z",
+      "message": "Remove deprecated vcs manipulator file"
+    },
+    {
+      "sha": "2706994a4601ac674dc82f5eabd58a8d0410f9be",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-03-11T08:34:17Z",
+      "message": "Fix rosbot_moveit dependencies"
+    },
+    {
+      "sha": "6cf3421956f4ad28011c4f47380e313890cfdaee",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-03-06T16:10:10Z",
+      "message": "Open manipulator use all apt depndencies; Make flash_firmware executable"
+    },
+    {
+      "sha": "7acd15aaab3e554520174fe28b3ee63a483a6507",
+      "author": "rafal-gorecki",
+      "author_login": "rafal-gorecki",
+      "date": "2026-03-04T13:43:41Z",
+      "message": "Fix Docker build and unify composes"
+    },
     {
       "sha": "df34368c025c2e810f57d1e2cca3e0d2436bf056",
       "author": "Rafal Gorecki",

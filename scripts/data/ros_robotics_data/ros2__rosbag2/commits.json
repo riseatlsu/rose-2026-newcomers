@@ -1,12 +1,188 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:01:35Z",
+    "fetched_at": "2026-05-06T18:49:13Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "rosbag2"
+    "repo": "rosbag2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "5f5c922c55642755aed3e4db273c0baa38b89c76",
+      "author": "jmackay2",
+      "author_login": "jmackay2",
+      "date": "2026-05-04T19:06:26Z",
+      "message": "Update README.md with updated topic recording (#2418)\n\nSigned-off-by: jmackay2 <1.732mackay@gmail.com>"
+    },
+    {
+      "sha": "838eeac3e0ce155c0f211439a2c81de9d4bea489",
+      "author": "Michael Orlov",
+      "author_login": "MichaelOrlov",
+      "date": "2026-05-03T04:23:41Z",
+      "message": "Bump rolling to 0.34.0 after Lyrical branching (#2419)\n\n0.34.0\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "86fbdb7276c5368c4f14bff92d86e60f8ffb7e8c",
+      "author": "Michael Orlov",
+      "author_login": "MichaelOrlov",
+      "date": "2026-04-23T17:52:23Z",
+      "message": "Reduce flakiness in rosbag2 recorder end-to-end tests (#2370)\n\n* Reduce flakiness in rosbag2 recorder end-to-end tests\n\nReduced flakiness in rosbag2 recorder tests by strengthening\nPublicationManager::wait_for_matched().\n\nThe helper  `PublicationManager::wait_for_matched()` now waits on ROS\ngraph events instead of relying only on fixed sleep-polling.\nIt still preserves the existing API and boolean return behavior, but\nuses a hybrid loop:\n• check the publisher’s current subscription count\n• wait for a graph change\n• re-check periodically with a short bounded wait slice\nThis improves readiness detection for recorder subscriptions that appear\nasynchronously during topic discovery, while still handling cases where\ngraph notifications are delayed or not sufficient on their own.\nNo test call sites were changed. Existing recorder tests continue to use\npub_manager.wait_for_matched(...), but they now benefit from the\nstronger synchronization automatically.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Fix a possible negative remaining time in wait_for_matched(..)\n\nRefactor logic to check deadline before calculating remaining time\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "9953b877ddd279ad35cc39379e2984ef447b671b",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-23T17:43:55Z",
+      "message": "Removed clang warning (#2404)\n\n* Removed clang warning\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\n\n* Use concrete types in file deletion logging in sequential_writer.cpp\n\n- Rationale:\n To avoid warnings about different types in logging macro on a different\n platforms.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\nCo-authored-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "546555ce5a3d2eb76eebe1b9761112190fd4cc7e",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-04-19T23:59:22Z",
+      "message": "fix: Fixed compile errors in rosbag2_transport for MSVC 2022 and C++20 (#2407)\n\nSigned-off-by: Janosch Machowinski <jmachowinski@users.noreply.github.com>"
+    },
+    {
+      "sha": "d2c4d6de80dc0a15f313a447ea341206255ed3fd",
+      "author": "Sahil Lakhmani",
+      "author_login": "lakhmanisahil",
+      "date": "2026-04-16T17:00:39Z",
+      "message": "Fix QoS overrides ignored when topic name has no leading slash (#2394)\n\n* Fix QoS overrides ignored when topic name has no leading slash\n\nSigned-off-by: root <lakhmanisahil8@gmail.com>\n\n* Address review feedback\n\nSigned-off-by: root <lakhmanisahil8@gmail.com>\nCo-authored-by: Michael Orlov <morlovmr@gmail.com>\n\n* change timeout to 5s\n\nSigned-off-by: root <lakhmanisahil8@gmail.com>\nCo-authored-by: Michael Orlov <morlovmr@gmail.com>\n\n* Use expanded_topic_name for logging in subscription_qos_for_topic\n\nAlso fixed code alignment in a couple other places with topic names are\nexpanded.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: root <lakhmanisahil8@gmail.com>\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\nCo-authored-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "9b422230cd0544e5117408d04620682eb6fc7a42",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-15T00:28:51Z",
+      "message": "Fix 0.33.1 version bumps in some files (#2403)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "42831cd6a17ba1f408627ccdecca28b95d52f97a",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-15T00:17:14Z",
+      "message": "0.33.1 (Generated changelogs using Gemini) (#2399)\n\n* 0.33.1 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n* Update changelogs after rebasing on top of #2398 and #2395\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\nCo-authored-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "b7370e4061b398c943a3fa7bc71e6210f0d6474b",
+      "author": "Michael Orlov",
+      "author_login": "MichaelOrlov",
+      "date": "2026-04-14T22:38:22Z",
+      "message": "Add validation for empty file path in compression process (#2398)\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "c7ced12be77d65afc10386b415f14b196c4aba27",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-04-14T22:37:22Z",
+      "message": "--repeat-all-transient-local small improvements (#2395)\n\n* Refactor transient-local topic detection and logging in RecorderImpl\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* lint\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* add tests\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* PR review\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* PR review\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "207338a5d16ce22571b76d277c3dfb84a4787d55",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-09T21:04:42Z",
+      "message": "Fix race condition in RecordSrvsSimTimeTest by waiting for clock subscriber (#2396)\n\nThe tests using simulated time are failing with `rmw_connextdds` on Windows.\nThis might be caused by the initial `/clock` message being sent before the recorder node has fully discovered the publisher.\nSince `Rosbag2QoS::UnitTestQoS()` uses volatile durability, the publisher won't keep any messages for late-joining subscribers, and the recorder never receives the first time message, leading to a timeout in `SetUp()`.\n\nThis commit assumes the issue is a discovery race condition where the clock message is lost, and attempts to fix the issue by waiting for the clock publisher to have at least one subscriber before publishing the initial clock message.\n\n(Commit message generated with Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "7711776948cda316484b1e0797b7865b5c21abc5",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-04-08T16:08:21Z",
+      "message": " Add `--repeat-all-transient-local` flag for automatic transient-local topic detection (#2391)\n\n* Implement --repeat-all-transient-local option for recorder and update related tests\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* linting\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* more lint\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* add default to 1\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* pr review\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* lint\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "0027003608d8c330c331ef69f3ed35ac6ff12249",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-04-04T04:41:50Z",
+      "message": "[3/3] Repeat transient-local topics: Recorder, CLI, and Python bindings (#2387)\n\n* Repeat transient-local topics: Recorder, CLI, and Python bindings\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor key-value parsing logic in record options handling\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Add warning for QoS profile override with repeat-transient-local messages\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Add documentation for repeating transient-local messages on split and snapshot\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* linting\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Fix order of repeat_transient_local_messages in RecordOptions\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* PR comments\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "6ee13f1fa56d265213669a93b9c4170b4bd80110",
+      "author": "Michael Orlov",
+      "author_login": "MichaelOrlov",
+      "date": "2026-04-03T18:41:19Z",
+      "message": "Add design document: Support repeating transient-local (“latched”) messages in Rosbag2 recorder (#2327)\n\n* Design: Support transient-local (“latched”) messages in rosbag2 recorder\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Renames in doc title and file\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Updates after a self-mock review\n\n- Mostly addressed style and some punctuations.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Replaced default `--repeat-tl` option with `--repeat-transient-local`\n\nAccording to the review feedback.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Address review comments.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "fca6f23284883b3b3f00e64f7ffb0fbf2ecb7007",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-04-02T19:33:53Z",
+      "message": "[2/3] Repeat transient-local topics: Writer API and split/snapshot integration (#2386)\n\n* Implement transient local topic creation in writer interfaces and sequential writer\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Renaming\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* check if topic exists\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* readability\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* remove const\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix type issue\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* handle lost messages\n\nSigned-off-by: Tony Najjar <tony.najjar.1997@gmail.com>\n\n* fix tests\n\nSigned-off-by: Tony Najjar <tony.najjar.1997@gmail.com>\n\n* Fix for segfault when evicting all messages from circular buffer\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Bugfix: Make cache enabled when max_cache_size=0 && max_cache_duration>0\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Make tests to more thorough cover use cases with snapshot and bag_split\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Use std::copy() with back_inserter instead of vector::insert(..)\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\nSigned-off-by: Tony Najjar <tony.najjar.1997@gmail.com>\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\nCo-authored-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "be0c6f47701b28814d2458ec8fcd58f244c20d84",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-03-29T22:01:01Z",
+      "message": "[1/3] Repeat transient-local topics: Core cache and RecordOptions (#2385)\n\n* feat: add TransientLocalMessagesCache and RecordOptions field\n\nAdd the core data structures for repeating transient-local messages\non bag split and snapshot:\n\n- TransientLocalMessagesCache: per-topic FIFO queues with configurable\n  depth, thread-safe push/retrieval, timestamp-sorted output\n- RecordOptions: new repeat_transient_local_messages map field with\n  YAML serialization/deserialization support\n- Unit tests for cache behavior (eviction, sorting, unregistered topics)\n- YAML roundtrip test for RecordOptions\n\nPart 1 of 3 for ros2/rosbag2#1159, ros2/rosbag2#1886\nDesign document: ros2/rosbag2#2327\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* refactor: optimize message retrieval by reserving vector capacity\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* feat: add YAML conversion support for unordered_map<string, size_t>\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "8b962b52e0d88da9fd7d3b83bc7bd75ef2043bf4",
+      "author": "Emerson Knapp",
+      "author_login": "emersonknapp",
+      "date": "2026-03-24T09:00:14Z",
+      "message": "Use new ROSIDL aggregate CMake target (#2384)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>"
+    },
+    {
+      "sha": "fd17c38def79d3cd1f6406d77f5ee9999ed4efe1",
+      "author": "Michael Orlov",
+      "author_login": "MichaelOrlov",
+      "date": "2026-03-16T01:58:36Z",
+      "message": "Fix for a possible race condition in compression writer on close (#2362)\n\nIt was a possible race condition in the close() method. If all\n compressor threads are busy compressing files, we may end up exiting\n before scheduling to compress the last file, which would lead to the\n issue when the last file appears uncompressed.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "7dad50f588103cd125dac3286b1637cdc6edd770",
+      "author": "Michael Orlov",
+      "author_login": "MichaelOrlov",
+      "date": "2026-03-16T01:57:43Z",
+      "message": "Fix for incorrect serialization format in metadata (#2372)\n\n* Fix for incorrect serialization format in metadata\n\n- Remap serialization format for storage and metadata if serialization\nconverter exists in the writer class.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Add `writer_uses_correct_serialization_format_in_metadata` test\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "22a408d0f36c63334a93fb60b278795af452b0aa",
+      "author": "Michael Orlov",
+      "author_login": "MichaelOrlov",
+      "date": "2026-03-16T01:55:02Z",
+      "message": "Address flakiness in the \"rosbag2_transport::test_record_services\" tests (#2368)\n\n* Use exec_->spin_until_future_complete() in successful_service_request()\n\n- Add pub_node_ spinning while waiting for matched.\n- Wait longer due to potential service latency after pause/resume\n operations.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\nCo-authored-by: ap-apexai <anup.patel@apex.ai>\n\n* Remove client_node_ from adding to the exec_\n\n- Rationale:\n To avoid a race condition and undefined behavior when transitioning\n client node from one executor to another which leads to the another\n flakiness in tests.\n\nIt was possible a race condition and UB because:\nIn setup, client_node_ is first attached to the background executor at\ntest_record_services.cpp:142, then removed at\ntest_record_services.cpp:185, and later immediately added to a temporary\nexecutor at test_record_services.cpp:197. In rclcpp, remove_node() only\nqueues removal; the old executor detaches the node’s callback groups\nlater when it processes its queue. The new executor, meanwhile, only\nauto-adds callback groups if they are not still marked associated with\nsome executor.\nThat means this can happen:\n1. exec_->remove_node(client_node_) clears the node association early\n at executor_entities_collector.cpp:114, so the temp executor is\n allowed to add_node(client_node_).\n2. But the client’s default callback group is still associated with the\n old executor until that old spin thread processes the pending removal.\n3. The temp executor never picks up the client waitable, so the service\n response is never taken on the client side.\n4. spin_until_future_complete() times out.\n\nIt is intermittent because it depends on timing between the old executor\n thread processing the queued removal and the new executor processing\n the queued add. The first request in tests like record_stop is\n especially exposed because it happens right after setup.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\nCo-authored-by: ap-apexai <anup.patel@apex.ai>"
+    },
+    {
+      "sha": "fd8102ba2fb209c071de59d6a2555b64a3521bd0",
+      "author": "carlos-apex",
+      "author_login": "carlos-apex",
+      "date": "2026-03-14T23:35:01Z",
+      "message": "Add support for time based Resume service (#2357)\n\n* Add support for time based Resume service\n\nSigned-off-by: Carlos San Vicente <carlos.sanvicente@apex.ai>\n\n* Clear pending resume request on stop()\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Gracefully handle new resume modes in Player class\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Update README.md file\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Address linter warning\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: Carlos San Vicente <carlos.sanvicente@apex.ai>\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\nCo-authored-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "db4c7da2d888e39a3ad4eb142ebed4d5080450bd",
+      "author": "Michael Orlov",
+      "author_login": "MichaelOrlov",
+      "date": "2026-03-08T02:31:20Z",
+      "message": "Address race condition in the \"wait_for_playback_to_start()\" (#2344)\n\n* Address race condition in the \"wait_for_playback_to_start()\"\n\n- Lock `is_in_playback_mutex_` before resetting\n `is_ready_to_play_from_queue_` to false in the\n  `play_messages_from_queue`to make sure that we won't have a race\n  condition between wait_for_playback_to_start() and when we\n  started and finished playback before checking for the\n  `is_ready_to_play_from_queue_` in the `wait_for_playback_to_start()`\n  function.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n* Unlock main_play_loop_mutex_ before locking is_in_playback_mutex_\n\n- Rationale: To avoid deadlocks in the stop() and seek() since they are\n locking the same mutexes in the reverse order.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "1cdee919af1c48cedcc49e7d485d1864467cf984",
+      "author": "Michael Orlov",
+      "author_login": "MichaelOrlov",
+      "date": "2026-03-08T02:26:35Z",
+      "message": "Add set_on_start_recording_callback() (#2340)\n\n- Sets the callback to be invoked when recording is started.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>"
+    },
+    {
+      "sha": "333f07f1ba96973774df8179ff96beb6e6b975cb",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-02-26T16:20:22Z",
+      "message": "Update to version 2.1.3 of mcap. (#2355)\n\nThis should fix building on Ubuntu 26.04, and also pass\nall of the tests.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "d1a58fcc5061e96ae2ffc37ef59b6897d7ac895d",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-02-25T17:45:37Z",
+      "message": "Remove unnecessary dependencies on yaml_cpp_vendor. (#2353)\n\n* Remove unnecessary dependencies on yaml_cpp_vendor.\n\nWhile looking at other things, I noticed that yaml_cpp_vendor\nis unnecessarily included in a number of places in rosbag2.\nIn particular:\n\n* rosbag2_performance_benchmarking has a dependency on it, but\n  never uses it directly.\n* rosbag2_storage_mcap does use it directly, but only in a\n  compatiblity-only capacity that is no longer needed.\n* rosbag2_transport has a dependency on it, but never uses\n  it directly.\n\nRemove these uses of yaml_cpp_vendor\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\n\n* Fix clang-format warnings.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\n\n---------\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
     {
       "sha": "826f72f3f92f25a63fcdb469d1fab163cd0df8d5",
       "author": "Michael Orlov",
@@ -682,7 +858,7 @@
     {
       "sha": "64247a7e1526bf642d3d56cc33c7e016da7d7dd7",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-04-26T02:24:51Z",
       "message": "Fix a maybe-uninitialized warning in player_action_client.cpp (#1969)\n\n* Suppress a maybe-uninitialized warning with clang\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\n\n* Use default section in switch-case to avoid warning about uninit var\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\nCo-authored-by: Michael Orlov <morlovmr@gmail.com>"
     },
@@ -5792,7 +5968,7 @@
     {
       "sha": "b4e36c83f29795a0c3a77e1d14222945bb018f3e",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-13T14:24:58Z",
       "message": "0.2.2\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -5911,7 +6087,7 @@
     {
       "sha": "592d7383b67c10a5b7ffe5fb1f233546e85e0635",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-09-26T21:24:24Z",
       "message": "0.2.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -6023,7 +6199,7 @@
     {
       "sha": "9d4e258e16b7a2a06395603114b503ade2b07edc",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-16T14:25:14Z",
       "message": "Update troubleshooting reference to index.ros.org (#120)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },

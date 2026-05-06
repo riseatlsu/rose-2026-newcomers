@@ -1,12 +1,391 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T14:48:22Z",
+    "fetched_at": "2026-05-06T19:26:28Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "frankaemika",
-    "repo": "franka_description"
+    "repo": "franka_description",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "2fd6aaa8c5e3bbfe857b8fb19978694cdc41e6ea",
+      "author": "mohy_ka",
+      "author_login": "kmohyeldine",
+      "date": "2026-05-04T13:47:01Z",
+      "message": "fix: trigger workflow on X.Y.Z tags instead of v* prefix"
+    },
+    {
+      "sha": "ec8789e18df38c1d08a694ee61ebc9b9495e22dc",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-05-04T09:04:23Z",
+      "message": "bump release 2.7.0"
+    },
+    {
+      "sha": "fc94bf01a7001e1b28216f0b17df48a98256fe9b",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-04-30T16:12:12Z",
+      "message": "fix: let's publish artifacts from main"
+    },
+    {
+      "sha": "58b1ed6e65eedc9221d720d5380f63619c46033c",
+      "author": "mohy_ka",
+      "author_login": "kmohyeldine",
+      "date": "2026-04-14T09:13:23Z",
+      "message": "feat: add GitHub Actions workflow for URDF generation and release\n\nAdd workflow triggered on tag push (v*) that:\n- Generates URDFs for fr3_duo, mobile_fr3_duo_v0_2, and fr3v2_1\n- Generates without gazebo, ros2_control, or end-effector\n- Validates each URDF with check_urdf and XML parsing\n- Creates a GitHub release with URDF files attached\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "fcb43ec6ac75d7cce798c847759166d0ee2885b9",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-04-23T09:38:55Z",
+      "message": "Pull request #96: PRCUN-5983 mobile fr 3 duo move it integration\n\nMerge in MOCTRL/franka_description from PRCUN-5983-mobile-fr-3-duo-move-it-integration to main\n\n* commit '62e62777000f3371ccf5e29d607b1a1712d3fa4d':\n  fix: extend test skip for unavailable franka_gazebo_bringup package to all robot_types\n  feat: add srdf for mobile fr3 duo fix: pass is_async and thread_priority to tmrv0_2.xacro"
+    },
+    {
+      "sha": "62e62777000f3371ccf5e29d607b1a1712d3fa4d",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-04-15T15:46:14Z",
+      "message": "fix: extend test skip for unavailable franka_gazebo_bringup package to all robot_types"
+    },
+    {
+      "sha": "f40cff6d40f50cdb469f5531c91dc2e680196439",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-04-09T08:21:22Z",
+      "message": "feat: add srdf for mobile fr3 duo\nfix: pass is_async and thread_priority to tmrv0_2.xacro"
+    },
+    {
+      "sha": "6a444ed6153d5db39af3ad2125627d1cc35ca9cf",
+      "author": "Guillermo Gomez Pena",
+      "author_login": "gomezgu",
+      "date": "2026-04-13T10:38:10Z",
+      "message": "Pull request #104: feat: ros2 control file added for fr3 duo\n\nMerge in MOCTRL/franka_description from PRCUN-6234-gazebo-sim-with-fr3-duo to main\n\n* commit '0d86d9190ab6e7fa072bb3d5bbd529a57ae34b36':\n  feat: ros2 control file added for fr3 duo"
+    },
+    {
+      "sha": "0d86d9190ab6e7fa072bb3d5bbd529a57ae34b36",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-04-07T16:43:01Z",
+      "message": "feat: ros2 control file added for fr3 duo"
+    },
+    {
+      "sha": "5d851994f41e58cbd399091f3286a6f6980d23d1",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-30T11:07:09Z",
+      "message": "Pull request #102: feat: Added Jenkinsfile for building franka_description on Jenkins\n\nMerge in MOCTRL/franka_description from PRCUN-6197-franka-description-on-jenkins to main\n\n* commit 'ea27fe9eea6f6643d41e287690138d0c00261aee':\n  feat: Added Jenkinsfile for building franka_description on Jenkins"
+    },
+    {
+      "sha": "ea27fe9eea6f6643d41e287690138d0c00261aee",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-23T10:28:58Z",
+      "message": "feat: Added Jenkinsfile for building franka_description on Jenkins"
+    },
+    {
+      "sha": "9f3cdb39cc4daf64fd0f1928750ee4813afa42a5",
+      "author": "Guillermo Gomez Pena",
+      "author_login": "gomezgu",
+      "date": "2026-03-25T10:30:35Z",
+      "message": "Pull request #103: fix: tmr inertials updated\n\nMerge in MOCTRL/franka_description from PRCUN-6192-update-tmr-inertials to main\n\n* commit '9f1bbfe9a0f1b345d037f4c6a8378cbd06681ca6':\n  fix: tmr inertials updated"
+    },
+    {
+      "sha": "9f1bbfe9a0f1b345d037f4c6a8378cbd06681ca6",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-03-19T15:20:37Z",
+      "message": "fix: tmr inertials updated"
+    },
+    {
+      "sha": "d9b22466bb6e75254fdcea08526f0662d971bc27",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-25T09:05:23Z",
+      "message": "Pull request #101: chore: Including franka_description in the FCI docu\n\nMerge in MOCTRL/franka_description from PRCUN-6159-docu-maintenance to main\n\n* commit 'a9f93bdd9a41c1570b5bdfc3a1e11f7ff6cd18f4':\n  chore: Including franka_description in the FCI docu"
+    },
+    {
+      "sha": "a9f93bdd9a41c1570b5bdfc3a1e11f7ff6cd18f4",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-20T14:03:06Z",
+      "message": "chore: Including franka_description in the FCI docu"
+    },
+    {
+      "sha": "3394b655bb8f6fe840f5e299f74b8826de672a58",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T14:42:16Z",
+      "message": "fix: formatting"
+    },
+    {
+      "sha": "9c181a5914236b6e490472f89657f0746af67e86",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T14:06:18Z",
+      "message": "Pull request #100: fix: adding tests for gazebo revealed bug in fr3_duo\n\nMerge in MOCTRL/franka_description from fix/gazebo_flag_tests to main\n\n* commit '2eb09cf64f19a0f51554fd2025be34670c97c898':\n  fix: adding tests for gazebo revealed bug in fr3_duo"
+    },
+    {
+      "sha": "2eb09cf64f19a0f51554fd2025be34670c97c898",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T13:28:26Z",
+      "message": "fix: adding tests for gazebo revealed bug in fr3_duo"
+    },
+    {
+      "sha": "f9d524808287aa6ea84ca31fc4be7b68352c7e88",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-11T13:54:01Z",
+      "message": "Pull request #98: fix: Adapted the fr3_duo srdf to match the new URDF structure\n\nMerge in MOCTRL/franka_description from PRCUN-5173-spine-action-server to main\n\n* commit '5a0f3728b0f282206ebbbfb84dd062d370c43df3':\n  fix: Adapted the fr3_duo srdf to match the new URDF structure"
+    },
+    {
+      "sha": "5a0f3728b0f282206ebbbfb84dd062d370c43df3",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-11T10:24:21Z",
+      "message": "fix: Adapted the fr3_duo srdf to match the new URDF structure"
+    },
+    {
+      "sha": "08989b38dc651e4fa3f7ae66607a87a44e9af522",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T13:26:37Z",
+      "message": "Pull request #99: Feat/refactor franka arm configs\n\nMerge in MOCTRL/franka_description from feat/refactor_franka_arm_configs to main\n\n* commit 'a10f0a0815006cccd74cd12eb68f7bb642e38435':\n  chore: changelog updated\n  fix: mfr3duo arm_prefixes index\n  refactor: configs"
+    },
+    {
+      "sha": "a10f0a0815006cccd74cd12eb68f7bb642e38435",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T13:16:58Z",
+      "message": "chore: changelog updated"
+    },
+    {
+      "sha": "e44de08ca80d9567f3bdab6b2583b8183e7d50e8",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T12:48:57Z",
+      "message": "fix: mfr3duo arm_prefixes index"
+    },
+    {
+      "sha": "97a377c60afa3f50ceac2545cb2a0910c44814ee",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T12:48:57Z",
+      "message": "refactor: configs"
+    },
+    {
+      "sha": "46055771a1237ee499298bc5218a84c66fa81086",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T12:46:17Z",
+      "message": "Pull request #97: feat: improved urdf tests\n\nMerge in MOCTRL/franka_description from feat/improved_urdf_tests to main\n\n* commit 'e4e4c0bad1d24030a515c5c06c62c59b5ab02f18':\n  fix: missing fr3_duo\n  feat: improved urdf tests"
+    },
+    {
+      "sha": "e4e4c0bad1d24030a515c5c06c62c59b5ab02f18",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T10:11:09Z",
+      "message": "fix: missing fr3_duo"
+    },
+    {
+      "sha": "e535e5d6e94f28350a254412e3f73070f2081f8f",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-11T09:57:05Z",
+      "message": "feat: improved urdf tests"
+    },
+    {
+      "sha": "bab731a19dd9681a92fdb92914fe3880e4740c50",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-03-09T09:47:28Z",
+      "message": "Pull request #95: fix: mobile_fr3_duo.urdf.xacro forwards is_async and thead_priority to ros2_control parts\n\nMerge in MOCTRL/franka_description from fix-mobile-fr3-duo-async-control-example to main\n\n* commit '2bffa5115b146e81ab97d9e7d05b92ef60a7cab2':\n  fix: mobile_fr3_duo.urdf.xacro forwards is_async and thead_priority to ros2_control parts"
+    },
+    {
+      "sha": "2bffa5115b146e81ab97d9e7d05b92ef60a7cab2",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-03-06T15:54:01Z",
+      "message": "fix: mobile_fr3_duo.urdf.xacro forwards is_async and thead_priority to ros2_control parts"
+    },
+    {
+      "sha": "3f4bb790ec8980452db65e029559e7721c4ba426",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-06T15:45:58Z",
+      "message": "Pull request #94: refactor: Moved the origin of the fr3_duo_mount to 0 0 0 + moved kinematics/inertials out\n\nMerge in MOCTRL/franka_description from adapt-mounting-frames to main\n\n* commit '3a170c1d6f50c346c523768b304706c25b4d88d8':\n  refactor: Moved the origin of the fr3_duo_mount to 0 0 0 + moved kinematics/inertials out"
+    },
+    {
+      "sha": "3a170c1d6f50c346c523768b304706c25b4d88d8",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-06T07:26:41Z",
+      "message": "refactor: Moved the origin of the fr3_duo_mount to 0 0 0 + moved kinematics/inertials out"
+    },
+    {
+      "sha": "d855869792d5de5fbb51f890342f72d640c3e183",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-05T16:34:00Z",
+      "message": "Pull request #92: refactor: Moved head, mount and spine to accessories\n\nMerge in MOCTRL/franka_description from PRCUN-6057-update-mount-frame-jazzy to main\n\n* commit '5edd901e3485b062ee942c13f6ff7d4f5cbaf520':\n  refactor: Moved head, mount and spine to accessories"
+    },
+    {
+      "sha": "5edd901e3485b062ee942c13f6ff7d4f5cbaf520",
+      "author": "Andreas Kuhner",
+      "author_login": "AndreasKuhner",
+      "date": "2026-03-03T14:48:34Z",
+      "message": "refactor: Moved head, mount and spine to accessories"
+    },
+    {
+      "sha": "72baf5bf4e88eaec27f0eb61be1b20a001abf2ab",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-03-02T14:39:18Z",
+      "message": "bump release 2.6.0"
+    },
+    {
+      "sha": "1cb1b26b18b783fdf69ee69cd6a64b9c4d2a0d82",
+      "author": "Jakob Schlichting",
+      "author_login": null,
+      "date": "2026-02-26T15:34:56Z",
+      "message": "Pull request #88: Arm_prefixes in SRDF\n\nMerge in MOCTRL/franka_description from BFFTRAC-2630-franka-ros-2-command-interfaces-are-not-found-once-arm-prefix-is-used to jazzy\n\n* commit 'fecb64d221d321c7ffd2ede12c329e1a955e18e9':\n  fix: properly handle arm_prefixes in srdf"
+    },
+    {
+      "sha": "fecb64d221d321c7ffd2ede12c329e1a955e18e9",
+      "author": "schl_ja",
+      "author_login": null,
+      "date": "2026-02-25T14:17:17Z",
+      "message": "fix: properly handle arm_prefixes in srdf"
+    },
+    {
+      "sha": "582bee945fd447c466090a6f3d85688c3b20e0fb",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-25T13:10:09Z",
+      "message": "Pull request #87: feat/PRCUN-2856-accelerometer-jazzy\n\nMerge in MOCTRL/franka_description from feat/PRCUN-2856-accelerometer-jazzy to jazzy\n\n* commit 'd2e4b147a457435a4bd8c4f15b622ec558fad169':\n  feat: fr3v2 accelerometers frames"
+    },
+    {
+      "sha": "d2e4b147a457435a4bd8c4f15b622ec558fad169",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-02-25T13:08:48Z",
+      "message": "feat: fr3v2 accelerometers frames\n\nfeat: fr3v1 variant\n\nchangelog updated\n\nfix: restored kinematics, changed fr3v1 accel frames\n\nchangelog fix"
+    },
+    {
+      "sha": "eeb9f26219fc0d58b995fc034cb0d27c230b5571",
+      "author": "Guillermo Gomez Pena",
+      "author_login": "gomezgu",
+      "date": "2026-02-23T17:20:49Z",
+      "message": "Pull request #85: PRCUN-5966 simulate mobile fr3 duo with gazebo in jazzy\n\nMerge in MOCTRL/franka_description from PRCUN-5966-simulate-mobile-fr3-duo-with-gazebo-in-jazzy to main\n\n* commit '1b6476d139c337820a0ffc6a02592495966f14e8':\n  fix: less than seven joints active for real hardware\n  revert lidar changes\n  update the lidar mounting angle and flip the left and right camera mounting\n  feat: head description added\n  feat: xacro for mobile fr3 duo\n  feat: adaptations for gazebo"
+    },
+    {
+      "sha": "1b6476d139c337820a0ffc6a02592495966f14e8",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-02-23T11:35:37Z",
+      "message": "fix: less than seven joints active for real hardware"
+    },
+    {
+      "sha": "45b5ba23831e5b9a2c66e7a519eb25d23184fdfe",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-02-19T14:53:48Z",
+      "message": "revert lidar changes"
+    },
+    {
+      "sha": "4d3da077a9810c1949825e4defbd8c798c4dd863",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-02-19T14:02:24Z",
+      "message": "update the lidar mounting angle and flip the left and right camera mounting"
+    },
+    {
+      "sha": "9ac440a18c4b5a3eb171aaf350015579322a641d",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-02-17T18:04:29Z",
+      "message": "feat: head description added"
+    },
+    {
+      "sha": "b6b659853580aa8455fd83ed3276a983f0acdfd9",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-02-17T15:31:16Z",
+      "message": "feat: xacro for mobile fr3 duo"
+    },
+    {
+      "sha": "2b84eb27e9b5dcffc5fb2ef1268a5c01816860f9",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-02-12T22:47:51Z",
+      "message": "feat: adaptations for gazebo"
+    },
+    {
+      "sha": "99901fde1377bf2b2413a04e7ca8f6fcac1ef6e7",
+      "author": "Marius Winkelmeier",
+      "author_login": "winkma",
+      "date": "2026-02-17T13:28:28Z",
+      "message": "bump: bump version"
+    },
+    {
+      "sha": "79441d6c70be1a64d0f73cba0a3f66c5472c89c5",
+      "author": "Guillermo Gomez Pena",
+      "author_login": "gomezgu",
+      "date": "2026-02-12T11:50:43Z",
+      "message": "Pull request #83: fix: adaptations for async control\n\nMerge in MOCTRL/franka_description from fix/adaptations_for_async_control to main\n\n* commit '4c80df6461d9bb5222466c7043a9b72f011fdd75':\n  fix: adaptations for async control"
+    },
+    {
+      "sha": "4c80df6461d9bb5222466c7043a9b72f011fdd75",
+      "author": "Guillermo Gomez",
+      "author_login": "gomezgu",
+      "date": "2026-02-06T10:14:18Z",
+      "message": "fix: adaptations for async control"
+    },
+    {
+      "sha": "a50ec8a51c824848368344ecd5bb312b570c6190",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-01-29T16:25:55Z",
+      "message": "Pull request #81: fix: use quotes for spaced paths\n\nMerge in MOCTRL/franka_description from fix/create_urdf_quotes to main\n\n* commit '43bd0ba598291eec744afa8d4920343f4e13a147':\n  fix: use quotes for spaced paths"
+    },
+    {
+      "sha": "43bd0ba598291eec744afa8d4920343f4e13a147",
+      "author": "Andrea Franceschetti",
+      "author_login": "francando",
+      "date": "2026-01-28T15:02:57Z",
+      "message": "fix: use quotes for spaced paths"
+    },
+    {
+      "sha": "f51938376c03c5302d75882f8b678819f80e73b5",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-01-28T12:57:18Z",
+      "message": "update changelog"
+    },
+    {
+      "sha": "796e9a00788945552b0d7ad395b6638d666e5f3d",
+      "author": "Baris Yazici",
+      "author_login": "BarisYazici",
+      "date": "2026-01-28T11:21:54Z",
+      "message": "add: motor inertia and gear ratios to urdf"
+    },
+    {
+      "sha": "2fd2ff5862d2eb374012d6967c33bfba856b6039",
+      "author": "Andreas Gaßner",
+      "author_login": "AndreasJosefGassner",
+      "date": "2026-01-27T11:36:41Z",
+      "message": "Pull request #78: chore: replace lidar with mounting point and add imu mounting point\n\nMerge in MOCTRL/franka_description from feat/tmr_add_imu_lidar_mounting_points to jazzy\n\n* commit 'e4948e3257d91d9e2f78808945cdafd6d9dea8ee':\n  chore: replace lidar with mounting point and add imu mounting point"
+    },
+    {
+      "sha": "e4948e3257d91d9e2f78808945cdafd6d9dea8ee",
+      "author": "Andreas Gassner",
+      "author_login": "AndreasJosefGassner",
+      "date": "2026-01-27T07:08:35Z",
+      "message": "chore: replace lidar with mounting point and add imu mounting point"
+    },
     {
       "sha": "1aa4fd30e6e274cbf5e986a5af8004df32bad284",
       "author": "Andrea Franceschetti",
@@ -850,7 +1229,7 @@
     {
       "sha": "b029149045fc0a0262c6e95d2f86f1704b95e62b",
       "author": "Moritz Martens",
-      "author_login": null,
+      "author_login": "snetramo-franka",
       "date": "2024-07-22T07:32:13Z",
       "message": "CHG: undo changes to CHANGELOG and package which will be done automatically"
     },

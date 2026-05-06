@@ -1,12 +1,104 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:14:17Z",
+    "fetched_at": "2026-05-06T18:49:54Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "demos"
+    "repo": "demos",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "3b5563738d62bd28ed7e11e227cef770af77ebb8",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-05-04T09:35:48Z",
+      "message": "fix: Removed AllocatorMemoryStrategy (#784)\n\n* fix: Removed AllocatorMemoryStrategy\n\nThis has been doing nothing since jazzy.\n\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Removed non needed include\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Removed more outdated AllocatorMemoryStrategy\n\nThis did now work since jazzy.\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n---------\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\nCo-authored-by: Janosch Machowinski <j.machowinski@cellumation.com>"
+    },
+    {
+      "sha": "362e5bb209922046e4f8720847fd7cde2fa9a322",
+      "author": "jmackay2",
+      "author_login": "jmackay2",
+      "date": "2026-05-04T07:50:15Z",
+      "message": "Update showimage.cpp removing extra std::cerr outputs (#785)\n\nSigned-off-by: jmackay2 <1.732mackay@gmail.com>"
+    },
+    {
+      "sha": "9b8109053170631c06582bc1318ce4d628a460b3",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-14T21:33:12Z",
+      "message": "0.37.8 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "4a12cb4841a8e3a9c7ff77d4fb5e085f978f1ce9",
+      "author": "Mohit Kumaresan",
+      "author_login": "mohit-swaran",
+      "date": "2026-04-13T14:55:28Z",
+      "message": "lifecycle_py: Add `ament_mypy` support (#778)\n\n* add ament_mypy support and type hints to action_tutorials_py - #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add stricter type hints #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add recommended changes #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* update cancel and feedback callback type hints to match rclpy action and client #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* added typing.union instead of X | Y syntax #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add ament_mypy support and type hints to lifecycle_py #768\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add stricter kwargs typing #768\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add suggested change #768\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* Ignore Unpack type error for RHEL compatibility\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* Ignore unused-ignore error for Linux #768\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add generic typing ignore\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add inline comment to ignore import Unpack\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n---------\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>"
+    },
+    {
+      "sha": "b4442a70b43cb2f845f8e7065dc73fdf259b4ddf",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-24T16:01:21Z",
+      "message": "0.37.7"
+    },
+    {
+      "sha": "99a545df709dfa6447a3852c9203434db50c9225",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-24T16:01:15Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "13c9b34953ea5cdd4f2663523cb4d176eb43764e",
+      "author": "Emerson Knapp",
+      "author_login": "emersonknapp",
+      "date": "2026-03-24T09:00:29Z",
+      "message": "Use new ROSIDL aggregate CMake target (#781)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>"
+    },
+    {
+      "sha": "c4807de5f89317c70be32db7264eeedc8264b881",
+      "author": "Dan Mascarenhas",
+      "author_login": "ielson",
+      "date": "2026-03-13T16:32:35Z",
+      "message": "Add mypy config (#776)\n\n* Add mypy config\n\nSigned-off-by: Daniel Mascarenhas <danmascandrade@gmail.com>\n\n* fix: fixes all the regressions found using 'mypy --strict . --ignore-missing-imports --allow-untyped-calls'\n\nSigned-off-by: Daniel Mascarenhas <danmascandrade@gmail.com>\n\n* fix: code review fixes\n\nSigned-off-by: Daniel Mascarenhas <danmascandrade@gmail.com>\n\n---------\n\nSigned-off-by: Daniel Mascarenhas <danmascandrade@gmail.com>"
+    },
+    {
+      "sha": "3e17a98300ccdeb3aba619c5cd19bc8739cfbd12",
+      "author": "mohit",
+      "author_login": "mohit-swaran",
+      "date": "2026-03-10T15:52:55Z",
+      "message": "Revert lifecycle_py accidental merge - ament_mypy (#777)\n\n* add ament_mypy support and type hints to action_tutorials_py - #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add stricter type hints #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add recommended changes #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* update cancel and feedback callback type hints to match rclpy action and client #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* added typing.union instead of X | Y syntax #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* Revert lifcycle_py merge\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n---------\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>"
+    },
+    {
+      "sha": "b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+      "author": "mohit",
+      "author_login": "mohit-swaran",
+      "date": "2026-03-08T21:20:58Z",
+      "message": "action_tutorials_py: add ament_mypy support (#775)\n\n* add ament_mypy support and type hints to action_tutorials_py - #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add stricter type hints #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add recommended changes #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* update cancel and feedback callback type hints to match rclpy action and client #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* added typing.union instead of X | Y syntax #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n---------\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>"
+    },
+    {
+      "sha": "fe48406e26f34d83ec8ee2b55e6d4380e56dfca9",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-03-05T22:49:27Z",
+      "message": "add child logger under parent node, with different log levels. (#772)\n\n* add child logger under parent node, with different log levels.\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n* add the same improvement for use_logger_service.py.\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n* fix expected result for use_logger_service with child logger results.\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n---------\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "865426ff5d91fbd8a5761a8de637af9a5605d14d",
+      "author": "Barry Xu",
+      "author_login": "Barry-Xu-2018",
+      "date": "2026-03-02T13:54:21Z",
+      "message": "Fix deprecated RcutilsLogger::warn() usage in LoggerServiceNode (#773)\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>"
+    },
+    {
+      "sha": "c68e86e520e92cb9c5274ab0af09e1c16f545fb0",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-02T01:01:39Z",
+      "message": "Ignore A005 (#771)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
     {
       "sha": "feec1e82ad7899592bbb469f945614fd7cb4f7b3",
       "author": "Julien Enoch",
@@ -2089,7 +2181,7 @@
     {
       "sha": "e1453fc25f0af51abe5aa6d75f5601f4ab69395c",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-20T05:41:46Z",
       "message": "0.8.4\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2131,7 +2223,7 @@
     {
       "sha": "7be64505982818d914afb2c452f3e4d7a4d84b1a",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-08T21:32:34Z",
       "message": "0.8.2\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2264,7 +2356,7 @@
     {
       "sha": "6364aa65ed70b77ce0eecadcd5aa99c43b9836c5",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-09-26T23:14:31Z",
       "message": "Add an demo component not inherited from rclcpp::Node (#393)\n\n* Add an demo of a non-inherited component.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Rename new demo component to Node-Like listener\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2600,14 +2692,14 @@
     {
       "sha": "1bf15a7dfdadb3428ef6c18b08622bc3be1ad768",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-04-25T17:40:33Z",
       "message": "Update constructor to const ref to NodeOptions. (#323)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "48c28dd4bece92c8a43e602ae4cd9558cee65bf3",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-04-24T23:45:30Z",
       "message": "Add basic composition launch demo (#324)\n\n* Add basic composition launch demo.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Address reviewer nits.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2649,7 +2741,7 @@
     {
       "sha": "388a07d96286f6a027e7403a5eac2f618257dae3",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-04-04T16:18:19Z",
       "message": "Update for new rclcpp_components (#319)\n\n* Remove API composition, port to rclcpp_components.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Update logging_demo to use rclcpp_components\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Fix logging_demo package.xml for components.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Lint and dropping rosidl from CMakeLists.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Add explicit to single-arg constructors.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2684,7 +2776,7 @@
     {
       "sha": "6d348de1f5c225bc0896facb463bc660b00b2464",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-02-06T07:10:50Z",
       "message": "Update for NodeOptions Node constructor (#308)\n\n* Update for NodeOptions Node constructor.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* [lifecycle] Update for NodeOptions.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Wrap long line.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2761,7 +2853,7 @@
     {
       "sha": "7dd5ce6ac63c04fdb528705b2766d8d4c1d49cb4",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-11-27T02:47:04Z",
       "message": "Update package maintainer. (#286)\n\nMikael -> Michael\r\n- demo_nodes_py\r\n- pendulum_control\r\n- pendulum_msgs"
     },
@@ -3076,14 +3168,14 @@
     {
       "sha": "6bd759854e961b8006d2683049b97495881651a6",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-05-01T22:22:26Z",
       "message": "Merge pull request #234 from ros2/misra_fixup\n\nChange #if to #ifdef"
     },
     {
       "sha": "8eebf5ae73cfff3f7046b4758e039a553514edac",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-04-26T15:18:15Z",
       "message": "Change #if to #ifdef"
     },
@@ -4455,7 +4547,7 @@
     {
       "sha": "dccee31bbe01987e840a33002eaac478fc7f6bfa",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-07T20:32:31Z",
       "message": "Merge pull request #63 from ros2/register_typesupport_language\n\nRemove unused rmw typesupport call"
     },
@@ -4483,7 +4575,7 @@
     {
       "sha": "27e765778afba76173824c9700a77ae093f50dc3",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-18T00:32:11Z",
       "message": "Merge pull request #60 from ros2/incorporate_tlsf\n\nuse TLSF allocator in demo"
     },
@@ -4546,7 +4638,7 @@
     {
       "sha": "eebec1e46efb4338699a9f65db2812ebfabb49d6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-01-13T01:47:53Z",
       "message": "Merge pull request #46 from ros2/waitset_handle\n\nChange Executor constructor signature"
     },
@@ -4686,7 +4778,7 @@
     {
       "sha": "5363207296e50695023e9c10426aef8051ce45e5",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-23T22:58:13Z",
       "message": "Merge pull request #45 from ros2/finite_timer\n\nchange WallTimer to TimerBase"
     },
@@ -4749,7 +4841,7 @@
     {
       "sha": "c65b29a34e32197ec9909700df9f118614862220",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-03T20:57:50Z",
       "message": "Merge pull request #39 from ros2/fix_pendulum_segfault\n\nFix pendulum segfault in binaries"
     },
@@ -4763,7 +4855,7 @@
     {
       "sha": "3482160bd04e2c981ca40ee75bdec9244c0bcca4",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-30T22:11:56Z",
       "message": "Merge pull request #38 from ros2/rclcpp_library\n\nFix build for making rclcpp a library"
     },
@@ -4777,14 +4869,14 @@
     {
       "sha": "fec57103f19c9f430108237e1dde2176cd1b3645",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-30T00:15:23Z",
       "message": "Merge pull request #33 from ros2/allocator_template\n\nremove HeapPoolMemoryStrategy"
     },
     {
       "sha": "1018e7b880f763da0dde0edcad571b6ef5711c4a",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-29T21:22:29Z",
       "message": "Merge pull request #37 from ros2/add_include\n\nAdd dependency on rttest for pendulum_teleop"
     },
@@ -4833,7 +4925,7 @@
     {
       "sha": "3539e314f4c66635623820e142052e3a2bc7ce82",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-26T18:48:03Z",
       "message": "Merge pull request #26 from ros2/improve_data_collection\n\nImprovements for realtime demo"
     },
@@ -4847,7 +4939,7 @@
     {
       "sha": "87ed61a5df34f6bee051c6f1635d7ef503a70ca4",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-06T17:18:53Z",
       "message": "malloc_hook exception"
     },
@@ -4924,7 +5016,7 @@
     {
       "sha": "23d00bc26732f1b0919fb1233dab091e6ffb4eee",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-14T17:25:50Z",
       "message": "Merge pull request #29 from ros2/publisher_template\n\nadd template parameters to publishers"
     },
@@ -4938,7 +5030,7 @@
     {
       "sha": "51ba2c881c04ba4113de03ca5ea4bcc39750195b",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-13T18:08:17Z",
       "message": "Merge pull request #27 from ros2/const_shared_ptr\n\nremove references to unique ptrs"
     },
@@ -4980,7 +5072,7 @@
     {
       "sha": "e8c2cee382d486a449fcd5efcdc12f5488e1735e",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-09-15T20:52:39Z",
       "message": "Merge pull request #23 from ros2/rt_memory_strategy\n\nRefactor for HeapPool/StackPoolMemoryStrategy"
     },
@@ -5183,7 +5275,7 @@
     {
       "sha": "19e5bbeacb86a8976527778ac7b7bc56451ce59f",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-08-22T01:40:11Z",
       "message": "Merge pull request #7 from ros2/realtime_demo\n\nMinimal implementation of realtime control demo"
     },

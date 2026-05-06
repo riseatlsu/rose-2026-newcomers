@@ -1,12 +1,27 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T13:42:24Z",
+    "fetched_at": "2026-05-06T19:24:19Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "domain_bridge"
+    "repo": "domain_bridge",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "75cdfae6d920a6b62284c22413344b42d06f14f2",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-04-27T19:50:21Z",
+      "message": "Merge pull request #89 from wentasah/fix-rosbag2-typesupport\n\nDon't use rosbag2_cpp/typesupport_helpers.hpp for Jazzy and later"
+    },
+    {
+      "sha": "4abe8a63ba82c816ccb46ec67bc89b05ff842604",
+      "author": "Michal Sojka",
+      "author_login": "wentasah",
+      "date": "2026-04-03T11:07:16Z",
+      "message": "Don't use rosbag2_cpp/typesupport_helpers.hpp for Jazzy and later\n\nThis fixes the following compile error in Jazzy:\n\n    src/domain_bridge/domain_bridge.cpp:38:10: fatal error:\n    rosbag2_cpp/typesupport_helpers.hpp: No such file or directory\n       38 | #include \"rosbag2_cpp/typesupport_helpers.hpp\"\n          |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nIt happens since rosbag2 release 0.26.10 and is caused by\nros2/rosbag2#2017 and its backport to Jazzy (ros2/rclcpp#2902).\n\nWe keep the previous implementation, which is needed for Humble and\nadd a new one, which works for Jazzy and later.\n\nSigned-off-by: Michal Sojka <michal.sojka@cvut.cz>"
+    },
     {
       "sha": "c2523e1d03d9c3e5e83b3e7e56503784feabf8f2",
       "author": "Tomoya Fujita",

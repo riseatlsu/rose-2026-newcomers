@@ -1,12 +1,111 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T03:53:00Z",
+    "fetched_at": "2026-05-06T18:57:55Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros-perception",
-    "repo": "image_common"
+    "repo": "image_common",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "1b31ba34339d0ca13bc870c893efbd0cafc476f9",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-05-04T08:10:56Z",
+      "message": "Added README.md to the package (#400)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "c541f584bdbb830733340cacefd7114061c77a61",
+      "author": "Michael Carroll",
+      "author_login": "mjcarroll",
+      "date": "2026-05-01T13:13:05Z",
+      "message": "Fix camera_info_manager flakiness and Windows crashes (#405)\n\n* Fix camera_info_manager flakiness and Windows crashes\n\n1. Fix Windows logging: Convert filesystem paths to strings before passing to RCLCPP macros. Passing path::c_str() directly was causing memory access violations on Windows (wchar_t* vs char*).\n\n2. Improve test reliability: Use unique node names for each test case to avoid discovery clashes on high-load CI systems.\n\n3. Robustness: Catch PackageNotFoundError in getPackageFileName to prevent unhandled exceptions during URL resolution.\n\nAssisted-by: Gemini CLI:2.0-Flash"
+    },
+    {
+      "sha": "4329b22bc6dfd40c2bd307f6564e78eeca144dd2",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-17T06:50:44Z",
+      "message": "Removed clang warning (#399)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "cfbb1fb00c9d1637933765e0ce6628945020223e",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-01T16:03:09Z",
+      "message": "6.4.7"
+    },
+    {
+      "sha": "20a38ecd53aee4b636ba0020a6d0c179604872fd",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-01T16:01:27Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "d07a1edd0a1cebbbd4c9dfad56d5b6697fb39f0f",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-31T14:23:04Z",
+      "message": "Include message type (#394)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\nSigned-off-by: Martin Pecka <peckama2@fel.cvut.cz>\nCo-authored-by: Martin Pecka <peci1@seznam.cz>"
+    },
+    {
+      "sha": "c816c395f1aa14ba56d87a977744d7c2aee156c8",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-24T21:11:03Z",
+      "message": "6.4.6"
+    },
+    {
+      "sha": "d2a0db72c4caf311d693ad2a0041560392fe7c6d",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-24T21:10:58Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "718396910bb29eab5dccb3b44965480d8fc89325",
+      "author": "Emerson Knapp",
+      "author_login": "emersonknapp",
+      "date": "2026-03-24T21:09:54Z",
+      "message": "Use new ROSIDL aggregate CMake target (#396)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>"
+    },
+    {
+      "sha": "2513107253e201feea239519b8b2d3ac85ece52a",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-12T15:01:12Z",
+      "message": "Added camera info manager unit test (#358)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "4de91aef2daf41ddfd43f700417b35198b331980",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-09T08:18:27Z",
+      "message": "Delete camera_calibration_parsers/setup.py (#393)"
+    },
+    {
+      "sha": "b8927e9714cd4ed79464e43ed3c14e19367c11d8",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-02-25T12:51:55Z",
+      "message": "6.4.5"
+    },
+    {
+      "sha": "2fe6247948e9c47400e40ed01e7096e6944c1afd",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-02-25T12:51:50Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "b9df4e42ae8b628d9635c716f55726c5201f53fb",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-02-25T09:53:33Z",
+      "message": "Use get_package_share_path (#391)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
     {
       "sha": "8ae6eb647c5eb46a32d39a0cb4bd591c93cee65d",
       "author": "Garrett Brown",
@@ -738,14 +837,14 @@
     {
       "sha": "9669ada76c0996c831bb8269ff22f08ada1b5c88",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-02-14T15:15:18Z",
       "message": "4.2.0"
     },
     {
       "sha": "6111514cef0bc4ee55043fff25bc77a1fcec990b",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-02-14T15:15:08Z",
       "message": "Changelog.\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1032,7 +1131,7 @@
     {
       "sha": "01cf3886148311fe499da6e3aa7677abdec58330",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2021-06-29T17:12:29Z",
       "message": "3.1.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1046,7 +1145,7 @@
     {
       "sha": "a62ab876da2599627fe6a86bbc79040c62509422",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2021-05-26T14:02:33Z",
       "message": "3.0.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1088,7 +1187,7 @@
     {
       "sha": "35b04819c39d202e50973f526df0a47c1ccbe771",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-05-27T21:10:19Z",
       "message": "2.3.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1116,7 +1215,7 @@
     {
       "sha": "e3f482846435eb65e299e9e5955788dc5bcf73c6",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-10-24T00:27:05Z",
       "message": "2.2.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1165,21 +1264,21 @@
     {
       "sha": "8a0d9cc1ba07924156651933fcd361e8401775d8",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-09-27T14:37:34Z",
       "message": "2.2.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "42cd97418b74ca1683dcd40c7f48a711302ac3f1",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-31T00:22:08Z",
       "message": "2.1.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "7528110cee702cb2fd33b085d12e25380544cf6f",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-30T21:11:46Z",
       "message": "[ros2] Update to use new count APIs (#128)\n\n* Update to use new count APIs\r\n\r\nWhat was here already was stubs from before rclcpp supported retrieving\r\ncounts directly from the publisher and subscription."
     },
@@ -1193,7 +1292,7 @@
     {
       "sha": "b62e408d9e877907f5688e1ee519138ccddd405f",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-09T23:35:09Z",
       "message": "2.1.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1235,49 +1334,49 @@
     {
       "sha": "2f5c7cb19b954a796a709d7e09d9cbeb2baf972c",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-12-06T00:33:30Z",
       "message": "camera_info_manager port (#94)\n\n* [ci_manager] Remove COLCON_IGNORE.\r\n\r\n* [ci_manager] Uncrustify.\r\n\r\n* [ci_manager] Rough camera_info_manager port.\r\n\r\n* Reenable logging.\r\n\r\n* Truly remove boost.\r\n\r\n* Fix DLL visibility.\r\n\r\n* Fixes from Windows side.\r\n\r\n* Clean up warnings related to DLL export.\r\n\r\n* More Windows Fixes\r\n\r\n* Fix macOS warnings/errors.\r\n\r\n* Fix hidden overloads on macOS."
     },
     {
       "sha": "ed8068bc6723a74a672cd6abe8c278be21e6704d",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-12-05T01:51:17Z",
       "message": "Camera Calibration Parsers Port (#105)\n\n* [cc_parsers] Remove COLCON_IGNORE.\r\n\r\n* [cc_parsers] Uncrustify existing code.\r\n\r\n* [cc_parsers] Rough port to ROS2.\r\n\r\n* [cc_parsers] Proper ament exporting.\r\n\r\n* Replace boost::spirit with simple parser.\r\n\r\n* Write roundtrip tests for INI and YML.\r\n\r\n* Completely remove Boost dependency.\r\n\r\n* Fix Windows build.\r\n\r\n* Fix Windows DLL and some of the linters.\r\n\r\n* Mark NOLINT.\r\n\r\n* Fix missing std::filesystem bits on MacOS.\r\n\r\n* Extra braces to suppress MacOS warnings.\r\n\r\n* Handle tmpnam_s errors.\r\n\r\n* Use #pragma warning with MSVC."
     },
     {
       "sha": "650a93bd627c3c7b37f1e9cc194652bc427808f4",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-11-27T13:07:32Z",
       "message": "Pointer api updates (#104)\n\n* Fix rcutils API change by just removing it.\r\n\r\n* Switch from SharedPtr to raw."
     },
     {
       "sha": "fbfc49cb96da418c7fadcde18c34452f5acc9327",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-11-16T14:43:54Z",
       "message": "Fix rcutils API change by just removing it. (#103)"
     },
     {
       "sha": "f26c88ac927be45b65d50a3b09c52cf5734da8fa",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-10-23T20:48:11Z",
       "message": "[ROS2] corrections to remapping for raw images (#97)\n\n* Add test which shows that remapping arguments passed to the node are not affecting the publisher\r\n\r\n* Remapping corrections."
     },
     {
       "sha": "14d206622ad49e14eb412ccde04f77028c8f4a19",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-08-28T19:50:01Z",
       "message": "Make ROS2 ImageTransport conform to old api (#88)\n\n* Make ImageTransport conform to old api.\r\n\r\n* Use node->get_parameter."
     },
     {
       "sha": "2aaa97034b9e490e2972dd6fa4151f6734d4c133",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-08-21T15:09:25Z",
       "message": "Image Transport rework port in progress for review (#84)\n\n* Remove boost where possible.\r\n\r\n* ros::VoidPtr to std::shared_ptr<void>\r\n\r\n* Conversions around boost where necessary.\r\n\r\n* Ignore other packages for now.\r\n\r\n* Basic ament_cmake port.\r\n\r\n* Port camera_common.\r\n\r\n* Port publisher.\r\n\r\n* Convert subscriber.\r\n\r\n* Port single_subscriber_publisher.\r\n\r\n* Type updates.\r\n\r\nVoidPtr -> std::shared_ptr<void>\r\nsensor_msgs::Image -> sensor_msgs::msg::Image\r\nsensor_msgs::ImageConstPtr -> sensor_msgs::msg::Image::ConstSharedPtr\r\n\r\n* Replace queue_size and latch with qos.\r\n\r\n* Implement simple subscriber and publisher.\r\n\r\n* Refactor.\r\n\r\n* Restore comments and naming.\r\n\r\n* Fixup transport and add republisher back in.\r\n\r\n* Add library export.\r\n\r\n* Address reviewer feedback.\r\n\r\n* Clean up a few warnings, remove boost headers.\r\n\r\n* compile_definitions -> compile_options\r\n\r\n* Reviewer feedback on necessary includes.\r\n\r\n* Address comments about CMakeLists and package.\r\n\r\n* Switch to RCLCPP loggers.\r\n\r\n* ERROR -> FATAL where asserts were used.\r\n\r\n* Add TODOs for ROS2 assert equivalents back.\r\n\r\n* Added a TODO for getNumPublishers."
     },

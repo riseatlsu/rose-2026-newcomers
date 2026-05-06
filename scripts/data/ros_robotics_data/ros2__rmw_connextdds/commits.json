@@ -1,12 +1,62 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T08:03:19Z",
+    "fetched_at": "2026-05-06T19:09:30Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "rmw_connextdds"
+    "repo": "rmw_connextdds",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "3dbef7ce04cff9503314bf7ec3bf4b65ae970649",
+      "author": "Francisco Gallego Salido",
+      "author_login": "fgallegosalido",
+      "date": "2026-05-04T14:07:54Z",
+      "message": "Add notice to the ROS 2 and RTI Connext documentation (#227)\n\nSigned-off-by: Francisco Gallego Salido <fgallego@rti.com>"
+    },
+    {
+      "sha": "0e1ba33cdc339f110e7b578400b30f4555d3f78f",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-04-20T22:24:53Z",
+      "message": "fix: Fixed compilation on MSVC 2022 (#225)\n\nwindows defines a min and max macro which causes compilation errors in rmw_connextdds_common.\nThis commit undefines those macros to allow the code to compile successfully."
+    },
+    {
+      "sha": "34cab01c2aa791c5ee05b18b649e7e46c4dc2c57",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-14T18:39:56Z",
+      "message": "1.2.5 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "fc24756c12edc388402eaca94cbdb7b5ef4963e9",
+      "author": "Francisco Gallego Salido",
+      "author_login": "fgallegosalido",
+      "date": "2026-04-12T02:18:15Z",
+      "message": "Added new variable RMW_CONNEXT_USER_TOPICS_PUBLISH_MODE and deprecate RMW_CONNEXT_USE_DEFAULT_PUBLISH_MODE (#224)\n\n* Added new variable RMW_CONNEXT_USER_TOPICS_PUBLISH_MODE and deprecate RMW_CONNEXT_USE_DEFAULT_PUBLISH_MODE\n\nSigned-off-by: Francisco Gallego Salido <fgallego@rti.com>\n\n* Better explanation for auto option in RMW_CONNEXT_USER_TOPICS_PUBLISH_MODE and removed default clause\n\nSigned-off-by: Francisco Gallego Salido <fgallego@rti.com>\n\n---------\n\nSigned-off-by: Francisco Gallego Salido <fgallego@rti.com>"
+    },
+    {
+      "sha": "6b387541eca2231dcb60caa8646a4d9350fa5ba1",
+      "author": "Francisco Gallego Salido",
+      "author_login": "fgallegosalido",
+      "date": "2026-04-08T18:59:16Z",
+      "message": "Update Connext from 7.3.0 to 7.7.0 (#219)\n\n* Update Connext from 7.3.0 to 7.7.0\n\nSigned-off-by: Francisco Gallego Salido <fgallego@rti.com>\n\n* Disable Monitoring library by default and force TypeObject V1\n\nSigned-off-by: Francisco Gallego Salido <fgallego@rti.com>\n\n* incrustify rmw_connextdds_common/src/ndds/dds_api_ndds.cpp\n\nSigned-off-by: lobolanja <lobolanja@gmail.com>\n\n* Use synchronous publishing mode by default\n\nSigned-off-by: Francisco Gallego Salido <fgallego@rti.com>\n\n---------\n\nSigned-off-by: Francisco Gallego Salido <fgallego@rti.com>\nSigned-off-by: lobolanja <lobolanja@gmail.com>\nCo-authored-by: lobolanja <juanca@rti.com>"
+    },
+    {
+      "sha": "3df16efcf68aeb80b134eb598631405f55e22924",
+      "author": "Francisco Gallego Salido",
+      "author_login": "fgallegosalido",
+      "date": "2026-03-24T11:54:11Z",
+      "message": "Enable the property dds.ros.demangle_topic_and_type_names to announce the demangled topic name as a topic alias (#221)\n\nSigned-off-by: Francisco Gallego Salido <fgallego@rti.com>"
+    },
+    {
+      "sha": "3c8315ae2937e763f74f588d45022cedd866db57",
+      "author": "Barry Xu",
+      "author_login": "Barry-Xu-2018",
+      "date": "2026-03-23T16:39:25Z",
+      "message": "Enable content filtering flag (#223)\n\n* Enable content filtering flag\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n* Apply Copilot's suggestion\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n---------\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
     {
       "sha": "08457cbb2ad89764dcd119b533fefaaa8fd15ff1",
       "author": "Francisco Gallego Salido",
@@ -836,7 +886,7 @@
     {
       "sha": "d267159188db5837ac7acd4a2e4df092d7f7d35e",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2022-05-03T17:34:59Z",
       "message": "Handle 'best_available' QoS policies in common  (#85)\n\nIf users set certain QoS policies to BEST_AVAILABLE, then we query the graph for endpoint info.\r\nThe policy is updated such that it is compatible with all endpoints while maintaining the\r\nhighest possible level of service.\r\n\r\n* Handle best available policies for services and clients\r\n\r\nCo-authored-by: Jacob Perron <jacob@openrobotics.org>\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },

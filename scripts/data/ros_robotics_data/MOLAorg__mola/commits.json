@@ -1,12 +1,727 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:12:05Z",
+    "fetched_at": "2026-05-06T18:49:45Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "MOLAorg",
-    "repo": "mola"
+    "repo": "mola",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "7cc1e42c302f321ae814939929be845cd6cb35cf",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T07:48:57Z",
+      "message": "fix: pep257 docs"
+    },
+    {
+      "sha": "d82068b26bc4ba7d9f5fdda7404a94d8b1168f7e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T07:08:25Z",
+      "message": "Merge pull request #142 from MOLAorg/feat/add-keyframe-map-capable-api\n\nfeat: Add keyframe map capable API"
+    },
+    {
+      "sha": "5ca8f4889a77ea46ecff3903781722cf04fe3da1",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-03T19:33:25Z",
+      "message": "feat: Add keyframe map capable API"
+    },
+    {
+      "sha": "88a2081e22916d93f3e2fd006f145004944d21c6",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T17:51:58Z",
+      "message": "Less verbose output: don't print covariance matrix for each geo-referenced solution"
+    },
+    {
+      "sha": "51df4b60ab60f277e6e1f0386c5f335344aef1c2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T17:51:13Z",
+      "message": "demos: replace mock sensor publisher scripts with one centralized script"
+    },
+    {
+      "sha": "cf14c47ad3b02bb92fba894b82c1988370c01b6c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T06:41:44Z",
+      "message": "kernel: utils RegexCache made thread-safe"
+    },
+    {
+      "sha": "8caedeb768b4f3e9ee8353e2a4f9d10b95d3ed92",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T09:47:01Z",
+      "message": "2.8.0"
+    },
+    {
+      "sha": "432a6feac60d68785db6ba01132c328e09e0dae3",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T09:46:11Z",
+      "message": "changelogs"
+    },
+    {
+      "sha": "11a1ad51a3b489a4d688fbdea527b164310759c3",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T14:11:43Z",
+      "message": "Merge pull request #141 from MOLAorg/feat/pose-list-multiple\n\nfeat: pose lists now support multiple nearby poses (Useful for non-repetitive scanners)"
+    },
+    {
+      "sha": "13b057299d327e4c03494205cd9b3cdfb654fd91",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T13:55:43Z",
+      "message": "feat: pose lists now support multiple nearby poses (Useful for Livox scanners)"
+    },
+    {
+      "sha": "72e679fecc72539f382594310a8d556596a733b5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T10:25:17Z",
+      "message": "CI: avoid redundant CI jobs"
+    },
+    {
+      "sha": "b21bfe0f5cea0f6554164f079f970ac26aad1f3d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T10:24:34Z",
+      "message": "Merge pull request #140 from MOLAorg/feat/bridge-ros2-qos\n\nfeat: BridgeROS2 now have configurable QoS"
+    },
+    {
+      "sha": "7cf57ce781ebd608f3420e299c9b583cf01cc76c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T10:08:43Z",
+      "message": "fix: harden parameter parsing"
+    },
+    {
+      "sha": "35794cf89c1c6758652847c6d1abb4d33b83e993",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T10:02:34Z",
+      "message": "feat: BridgeROS2 now have configurable QoS"
+    },
+    {
+      "sha": "3ef86b4e8099cc65c1a10e823988f98eed3feb8c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-27T23:25:35Z",
+      "message": "Merge pull request #139 from MOLAorg/fix/monothonic-kf-ids\n\nFix: ensure monothonic KF ids"
+    },
+    {
+      "sha": "b7be648da2d9af1faca74b07df82e31eb0a688f9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-27T23:17:02Z",
+      "message": "Fix: ensure monothonic KF ids"
+    },
+    {
+      "sha": "5e2a96c1ebee5577cc2e09a0fc3bcf29b9c50757",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T21:50:22Z",
+      "message": "Merge pull request #138 from MOLAorg/fix/kf-map\n\nfix: robustify edge cases from last API changes"
+    },
+    {
+      "sha": "608e74d7d78c0542a42270927c7e932c6d293d62",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T21:42:24Z",
+      "message": "fix: robustify edge cases from last API changes"
+    },
+    {
+      "sha": "4077d70fab5b1f3196a9583f1ec396621157c566",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T21:04:36Z",
+      "message": "Merge pull request #137 from MOLAorg/feat/metric-map-changes-for-lo-grav-align\n\nmola_metric_maps: per-KF pose plumbing for online gravity rebake"
+    },
+    {
+      "sha": "a074c08bb847df5e0e1bfbbc9f5970010355da65",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T20:50:54Z",
+      "message": "fix(mola_pose_list): cap k at cloud size in SearchablePoseList::check\n\nnn_multiple_search resizes its output vectors to the requested k\nregardless of how many neighbours actually exist, leaving trailing\nentries uninitialized when the cloud has fewer than k points. The\nbest-match selection in check() then iterated over those garbage\ndistances and indices, producing a wrong nearest-pose result whenever\nthe list held fewer than 20 entries.\n\nCap k to the actual cloud size before calling nn_multiple_search.\n\nAdds a regression test (test_check_with_few_kfs) that previously failed\nwith the stale code: 3 KFs along x, query at (4.9, 0, 0) used to snap\nto the (0, 0, 0) entry instead of the correct (5, 0, 0).\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "437b3b3cec3a3d9c0057bbf0c72ca00463552ed6",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T20:46:09Z",
+      "message": "feat(mola_pose_list): id-keyed SearchablePoseList for online gravity rebake\n\nAdd an optional KFID tag to SearchablePoseList entries plus an in-place\npose updater. This lets the LIO online gravity-rebake update its\ndistance-checkers when per-KF poses are corrected, without rebuilding\nthe whole list.\n\nNew API:\n- insert(pose, id) overload\n- setPoseById(id, new_pose): updates the stored pose and the kd-tree\n  point in place; no-op for unknown ids or in from_last_only mode\n\nremoveAllFartherThan now also maintains the id->index map for surviving\nentries.\n\nExports MOLA_POSE_LIST_HAS_ID_KEYED_API so downstream packages in\nseparate repos (mola_lidar_odometry) can guard usage with __has_include\n+ this macro and stay buildable against older mola_pose_list checkouts.\n\nAdds unit tests for the new id-keyed API in test-searchable-pose-list\n(also fills in the previously-empty test fixture).\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "2fe79f0b972917286c1d14b6ba70bf2914b8943b",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T19:12:00Z",
+      "message": "feat(mola_metric_maps): per-KF pose plumbing for online gravity rebake\n\nAdd the KeyframePointCloudMap APIs needed by mola_lidar_odometry's\nonline gravity-rebake feature:\n- cloneKFPoses: snapshot of all KF poses keyed by id\n- setKeyframePose: per-KF pose overwrite with cache invalidation\n- lastInsertedKeyFrameID / nextFreeKeyFrameID_public: id introspection\n- drainEvictedKeyFrameIDs: pull-then-clear list of KFs dropped during\n  remove_frames_farther_than-driven evictions inside insertObservation\n\nAlso exports the MOLA_METRIC_MAPS_HAS_KFM_POSE_PLUMBING feature macro\nso downstream packages in separate repos (mola_lidar_odometry) can\nguard usage with __has_include + this macro and stay buildable\nagainst older mola_metric_maps checkouts.\n\nAdds unit-test coverage for the new APIs in\ntest-mola_metric_maps_keyframemap.\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "715ce412d5d090a3c38f50f362aadb5e5f889717",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-24T18:23:24Z",
+      "message": "Merge branch 'Zeal-Robotics-fix/map-source-latched-replay' into develop"
+    },
+    {
+      "sha": "fad50bb81a9b3d0b78c92b5f0acce516f54ebd95",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-24T18:23:04Z",
+      "message": "chore: transient callbacks done with a copy of last updates"
+    },
+    {
+      "sha": "91a1a889eb648e362a7ea5cf36d0734ac9841bf6",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-04-24T15:18:26Z",
+      "message": "fix(mola_kernel): replay latched MapUpdates to late subscribers\n\n`MapSourceBase::subscribeToMapUpdates()` now caches the most recent\n`MapUpdate` per `map_name` whenever it was advertised with\n`keep_last_one_only=true`, and replays it once into any callback\nregistered later. This mirrors ROS' `transient_local` durability at\nthe MOLA-callback layer.\n\nWithout this, a producer that advertises its initial map before a\nconsumer has had a chance to subscribe (e.g. `mola_lidar_odometry`\npublishing the loaded `.mm` on its first scan, before\n`mola_bridge_ros2::doLookForNewMolaSubs()` has run for the first\ntime) would silently lose that update. The race is more likely with\nsmall maps, where odometry initialization is fast enough to beat the\nbridge's first sub-discovery poll. With this change the late\nsubscriber receives the cached update on registration, and the ROS\npublisher created by the bridge then carries the map onward via its\nexisting `transient_local` QoS.\n\nUpdates flagged with `keep_last_one_only=false` (e.g. deskewed\nscans) are intentionally not cached, matching their fire-and-forget\nsemantics."
+    },
+    {
+      "sha": "38643b2a1ac9ef47f6c9f4958983de87674a23d3",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-24T18:14:37Z",
+      "message": "Merge pull request #135 from MOLAorg/pr-132\n\nfeat(bridge_ros2): align REP-105 TF with Nav2 conventions without regressing direct-publish mode"
+    },
+    {
+      "sha": "781aecb03baf8c3545858e3977b01ee54be2f070",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-04-22T15:14:25Z",
+      "message": "feat(bridge_ros2): align REP-105 TF publishing with Nav2 conventions\n\nThis brings the localization /tf publisher in line with the convention\nused by AMCL, slam_toolbox, RTAB-Map and Cartographer, addressing three\nissues observed when MOLA is consumed by Nav2-style downstream nodes:\n\n1. REP-105 composition bug (fix). The inner factor of\n   map -> odom = (map -> base)(t_scan) * (base -> odom)(t)\n   was sampled at \"latest\" via waitForTransform(), which only supports\n   tf2::TimePoint{}. The two factors must be sampled at the same\n   instant or the published correction is biased by the odom-frame\n   motion accumulated during the localizer's processing latency. Switch\n   to tf_buffer_->lookupTransform(..., scan_tp). On lookup failure the\n   publish is skipped (an empty default-constructed TransformStamped\n   would inject TF_NO_FRAME_ID into every consumer's tf2 buffer).\n\n2. transform_tolerance (new param, default 0.1s). The published stamp\n   is now node->now() + transform_tolerance so consumers can do\n   lookupTransform(map, base_link, now()) without\n   ExtrapolationException. Mirrors AMCL's transform_tolerance and\n   RTAB-Map's tf_tolerance. Uses the ROS clock so use_sim_time is\n   honored automatically.\n\n3. transform_publish_period (new param, default 0.05s = 20 Hz). A\n   wall timer re-broadcasts the cached map -> odom independent of\n   localization update rate, keeping the TF buffer continuously fresh\n   even when the localizer runs slower than the consumer query rate.\n   Set to 0 to disable. Mirrors slam_toolbox's transform_publish_period\n   and RTAB-Map's tf_delay.\n\nBackwards compat: to exactly preserve the prior (post-bugfix) stamping\nbehavior set transform_tolerance: 0 and transform_publish_period: 0.\npublish_in_sim_time retains its meaning for all other publishers\n(sensor TFs, odom messages, etc.); only the localization /tf stamp\nsource changed."
+    },
+    {
+      "sha": "e78735c343f49a7d7635e5a89f9643d642cc5568",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T15:58:32Z",
+      "message": "Merge pull request #134 from Zeal-Robotics/perf/keyframe-prewarm-global-submap\n\nperf(mola_metric_maps): pre-warm global-frame submap data in icp_get_prepared_as_global"
+    },
+    {
+      "sha": "63620c2374d2ce9ebb9f6e181b073ea5958e3ff2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T15:50:07Z",
+      "message": "Merge branch 'develop' into perf/keyframe-prewarm-global-submap"
+    },
+    {
+      "sha": "42ed8ef672eb81f5bfff7a569a4f52929f8a6c4c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T15:48:31Z",
+      "message": "Merge pull request #133 from Zeal-Robotics/fix/bridge-ros2-throttle-tf-lookup-errors\n\nfix(bridge_ros2): throttle TF lookup error logging"
+    },
+    {
+      "sha": "4a0410b75559ea2a976f00b7d35d905a86798800",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-04-23T13:37:25Z",
+      "message": "perf(mola_metric_maps): pre-warm global-frame submap data in icp_get_prepared_as_global\n\nicp_get_prepared_as_global() was building, on the search submap, only the\nlocal-frame KD-tree and per-point covariances (via KeyFrame::buildCache):\n\n  - bbox\n  - kdTreeEnsureIndexBuilt3D() on pointcloud_     (local frame)\n  - computeCovariancesAndDensity()                 (local frame)\n\nThe very first call to nn_search_cov2cov() then lazily materialized the\nglobal-frame counterparts on the caller thread:\n\n  - pointcloud_global()      (deep copy of pointcloud_ rotated by pose())\n  - kdTreeEnsureIndexBuilt3D() on the global cloud\n  - covariancesGlobal()      (rotated covariances)\n\nFor a non-trivial preloaded local map this stalled the first ICP align()\nby several seconds (e.g. ~6 s on a typical localization map), defeating\nthe purpose of having a separate \"prepare global\" hook. Front-ends that\nexplicitly pre-warm via icp_get_prepared_as_global() at startup were\nhit hardest, since the remaining lazy work then showed up on the very\nfirst scan instead of being amortized across startup.\n\nPre-trigger the same three calls at the end of\nicp_get_prepared_as_global() so the search submap is fully ready by the\ntime ICP::align() / nn_search_cov2cov() runs."
+    },
+    {
+      "sha": "90e9e1e53f303a8e86cd8c3d4d4fac85ec169727",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-04-23T09:13:36Z",
+      "message": "fix(bridge_ros2): throttle TF lookup error logging\n\nFailed sensor TF lookups (e.g. missing static URDF transforms during\nbring-up) flooded the console with two unthrottled ERROR lines per\nobservation. With a Livox IMU at ~100 Hz this produced ~200 lines/s\nper affected topic, drowning out other diagnostics.\n\n- Throttle (5 s) every per-observation \"Could not forward ROS2\n  observation to MOLA due to timeout...\" in the PointCloud2,\n  LaserScan, Imu, NavSatFix and gps_msgs paths, plus the\n  \"Could not get /tf\" path that uses lookupSensorPose, and the\n  REP-105 odom->base_link recompute warning in publishLocalizationTf.\n- Drop the redundant printErrors plumbing from waitForTransform: the\n  inner MRPT_LOG_ERROR(ex.what()) duplicated what callers already\n  print with more context (frames + timestamp). The raw tf2 reason\n  is still emitted at DEBUG for deep diagnostics.\n\nPer-callsite throttle state means independent sensors still surface\n\"this stream stopped\" promptly; we just stop spamming the same one."
+    },
+    {
+      "sha": "678da6f90795444e0e8386dcf4a33d76733aab14",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T10:31:09Z",
+      "message": "2.7.0"
+    },
+    {
+      "sha": "a96c39bd14101217613336fbacb7e5806f374247",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T10:30:50Z",
+      "message": "changelogs"
+    },
+    {
+      "sha": "adaeaf339413bb1d4313bce57b7ceb18d19513d8",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-21T20:57:46Z",
+      "message": "docs: Added LO/LIO modes to rosbags2 input section"
+    },
+    {
+      "sha": "f0e3abb701479a2ade059f8c65e49f9e5f77020b",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-21T12:52:03Z",
+      "message": "Merge pull request #131 from MOLAorg/feat/actions-custom-runner\n\nCI actions: build for arm64 too"
+    },
+    {
+      "sha": "c641a852838c5ac1448a7cb1624072676797a200",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-21T09:07:06Z",
+      "message": "fix formatting"
+    },
+    {
+      "sha": "91894757c8a3423281d0d2694a859b9eda70b6d9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-21T08:59:13Z",
+      "message": "CI actions: build for arm64 too"
+    },
+    {
+      "sha": "c93b8424d048f162491eb5b2ed2e09d39dea3dd1",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-21T08:06:59Z",
+      "message": "Merge branch 'Zeal-Robotics-fix/bridge-ros2-skip-empty-tf-on-rep105-failure' into develop"
+    },
+    {
+      "sha": "7c2fa7188a0836d6ae5d0e6a9325e980f06997a4",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-21T07:46:50Z",
+      "message": "Fix formatting and clarify function arguments"
+    },
+    {
+      "sha": "b6343c5e4a102bed73c57618b9cb660f334e3ade",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-21T07:37:04Z",
+      "message": "Merge branch 'develop' into fix/bridge-ros2-skip-empty-tf-on-rep105-failure"
+    },
+    {
+      "sha": "041329de8323796c36f06e970dbb27284339e9fa",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-20T15:48:17Z",
+      "message": "docs: shorten header name"
+    },
+    {
+      "sha": "4ff5748d99b095420932864415aaa07560e43e01",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-04-20T15:10:42Z",
+      "message": "fix(bridge_ros2): skip TF publish when REP-105 odom lookup fails\n\nIn `publishLocalizationTf`, when `publish_localization_following_rep105`\nis enabled, the bridge needs to look up `odom_frame -> base_link_frame`\nto compose `map -> odom`. If that lookup fails (e.g. wheel odometry\nhasn't started publishing yet during system startup), the previous code\nlogged the error but still fell through to `tf_bc_->sendTransform(tf)`\nwith a default-constructed `TransformStamped` (empty `frame_id` and\n`child_frame_id`).\n\nThis poisoned every subscriber's tf2 buffer at the localization rate,\nproducing a continuous stream of `TF_NO_FRAME_ID`,\n`TF_NO_CHILD_FRAME_ID`, and `TF_SELF_TRANSFORM` errors across every\nnode in the system until the odom TF became available.\n\nFix: return early on lookup failure so no broadcast happens. While\nhere, restructure the function with an early-return guard for\n`publish_tf_from_slam` to flatten the nesting, and include the actual\nframe names in the error message.\n\nBehavior unchanged in the success path."
+    },
+    {
+      "sha": "3eb70dbb5050e2a0851114520d2ea721f1f52b86",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T23:26:39Z",
+      "message": "Merge pull request #129 from MOLAorg/feat/ros2-diagnostics\n\nFeature: ROS2 diagnostics"
+    },
+    {
+      "sha": "cd9ace46f2e0f686718fd030f37e29efed4d886a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:59:15Z",
+      "message": "feat(bridge_ros2): publish REP-107 /diagnostics DiagnosticArray\n\nCollect structured diagnostics from modules implementing the new\nmola::DiagnosticsProvider interface and publish them on the standard\nROS 2 /diagnostics topic alongside the existing ad-hoc mola_diagnostics/\ntopics. Adds the diagnostic_msgs dependency.\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "f918989511e2ee219fc3533ce9fbeee3ca35cc52",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:53:57Z",
+      "message": "feat(kernel): add DiagnosticsProvider interface for REP-107 diagnostics\n\nIntroduce an opt-in mix-in interface for modules to publish structured,\nseverity-tagged diagnostics, to be bridged to ROS 2 /diagnostics by\nmola_bridge_ros2 in a follow-up.\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "2a0f4684f2c8e7da51f5a0984d0cde46fe3ca756",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T19:41:56Z",
+      "message": "docs: removed a use case combination that didn't make sense"
+    },
+    {
+      "sha": "bd7932e4c8aaef534c21d32cdd2d2c1f0b7420d4",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T18:17:10Z",
+      "message": "docs: clarify role of each module in rep105"
+    },
+    {
+      "sha": "6e4322a6b1331b0e059faa00d1209081dc19e14c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-17T16:19:54Z",
+      "message": "Merge pull request #128 from MOLAorg/feat/docs-cookbook\n\nFeat/docs cookbook"
+    },
+    {
+      "sha": "a0f13e044075777052680699ecca93f46d46270b",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-17T15:11:02Z",
+      "message": "sanity checks; expand docs"
+    },
+    {
+      "sha": "8ff2df336bc407256faf47679c66e186e2625e06",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-17T14:34:52Z",
+      "message": "Docs: explain more odometry source cases"
+    },
+    {
+      "sha": "80f43edf407dc97b0bf359b8ec66bcbf014c7e1a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-17T09:01:14Z",
+      "message": "docs: add new 'cookbook' page"
+    },
+    {
+      "sha": "091aa4fdcaf68424bcac7fb053e97057dc25d79c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-17T09:00:05Z",
+      "message": "rosbag2: Enable custom /tf names (e.g. for namespaces)"
+    },
+    {
+      "sha": "d361ee12d1ecd112079ef23ba01004d7f74fae8f",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-10T19:12:13Z",
+      "message": "docs: add new LC tutorial"
+    },
+    {
+      "sha": "cde83cf8a22188e563814bb0f5a62b4375dda8e3",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-09T06:41:15Z",
+      "message": "docs: improve style"
+    },
+    {
+      "sha": "fccb38ca49a18cf8c8f989186fe8c80e6fef1811",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-08T17:43:08Z",
+      "message": "docs: update web style"
+    },
+    {
+      "sha": "3cb8f3a0dc3ae7ab9435463f50abf3923489ab61",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-07T22:49:25Z",
+      "message": "Reorganize website"
+    },
+    {
+      "sha": "3e69736c9d090e85a5f6ffc75e2e92741ba5eccb",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-07T16:20:09Z",
+      "message": "Merge pull request #122 from MOLAorg/feat/ros2-bridge-multiple-odometries\n\nAdd param 'odometry_as_robot_pose_observation' to switch OdometryMsg …"
+    },
+    {
+      "sha": "804285812a4c98dea6a71f01b4d23eeb2591c7ce",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-07T16:12:52Z",
+      "message": "format"
+    },
+    {
+      "sha": "f6b39ddcf14c13a9584f0fe8abbdece9a071b1c9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-07T16:10:40Z",
+      "message": "demo publishers: each odom starts at a random pose"
+    },
+    {
+      "sha": "0c8e695af35a8a918203fbf6fbc22c3dc22029a5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-07T15:01:23Z",
+      "message": "Skip entries with empty topic name"
+    },
+    {
+      "sha": "032d307c34e8e0dce81deef5d34f6a4573e4c7bf",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-07T13:21:13Z",
+      "message": "Add publisher scripts for state estimation demos"
+    },
+    {
+      "sha": "e37c8ac1b4b54b7fc8a566c90ca2c6f6738a0230",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-07T07:50:29Z",
+      "message": "FIX: mola-cli should not destroy modules too early to avoid race conditions"
+    },
+    {
+      "sha": "0d4e98d402eb32b663416ae566cb072c57783b40",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-06T20:45:34Z",
+      "message": "Add param 'odometry_as_robot_pose_observation' to switch OdometryMsg mapping to MRPT types"
+    },
+    {
+      "sha": "8851477cc96c905f42d9ab3edd582171c3e981a8",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-04T20:54:17Z",
+      "message": "Merge pull request #121 from MOLAorg/fix/clean-up-old-mrpt-version-checks\n\nClean up: remove old mrpt version fallback code sections"
+    },
+    {
+      "sha": "092f9e58cb83cd6f3953c7bf8ac564eb1e8707b1",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-04T20:45:06Z",
+      "message": "Bump minimum required MRPT version to 2.15.0"
+    },
+    {
+      "sha": "e1bcdf6135c9e3dfeb0027b6ee49adf48a933e18",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-04T06:04:02Z",
+      "message": "Clean up: remove old mrpt version fallback code sections"
+    },
+    {
+      "sha": "0163f73bbd6830cb695a68999fd8972e219453c9",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T21:04:11Z",
+      "message": "2.6.1"
+    },
+    {
+      "sha": "cdfc5a5aae980cd1d58ab19e5f357c3b9e984f84",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T21:03:41Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "5b639689c8ac5fa0725552b4f22083dd9cb065d2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T20:28:00Z",
+      "message": "Merge pull request #119 from MOLAorg/fix/thread-safety\n\nFix/thread safety"
+    },
+    {
+      "sha": "6e3eb3f626a938bfcd0eac8f6e1ce06bc8082e71",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T20:20:17Z",
+      "message": "Merge pull request #120 from MOLAorg/dependabot/pip/docs/requests-2.33.0\n\nBump requests from 2.32.2 to 2.33.0 in /docs"
+    },
+    {
+      "sha": "222b464bf8e454b08d4db0f39a9ab37c4293d915",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T19:58:05Z",
+      "message": "mola_metric_maps: FIX potential race conditions\n\nThey didn't happen in practice but to be safe\n\ncode clean up\n\nwip"
+    },
+    {
+      "sha": "d1fcd5938e936ab5f17e4f196f52f786495ef048",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-02T20:05:53Z",
+      "message": "Bump requests from 2.32.2 to 2.33.0 in /docs\n\nBumps [requests](https://github.com/psf/requests) from 2.32.2 to 2.33.0.\n- [Release notes](https://github.com/psf/requests/releases)\n- [Changelog](https://github.com/psf/requests/blob/main/HISTORY.md)\n- [Commits](https://github.com/psf/requests/compare/v2.32.2...v2.33.0)\n\n---\nupdated-dependencies:\n- dependency-name: requests\n  dependency-version: 2.33.0\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "e5a6f6b60ff99542191e8fca64e25f7007ff1fb2",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T18:34:23Z",
+      "message": "Fix potential race in KeyframePointCloudMap::icp_get_prepared_as_global()"
+    },
+    {
+      "sha": "eed854b5c91cc6c51d87f783c91a7cb7143df7a9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-24T22:18:50Z",
+      "message": "Merge pull request #117 from MOLAorg/add-cla\n\nAdd formal CLA"
+    },
+    {
+      "sha": "4ffe8a5765fdd423350c888c75decfebe4366d97",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-24T22:10:33Z",
+      "message": "Add formal CLA"
+    },
+    {
+      "sha": "dd9cc74b196cdeb5c81bfc8e63255e46304e3859",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T15:40:45Z",
+      "message": "Merge pull request #116 from MOLAorg/update-rds-gui\n\nUpdate RDS gui creation to new backend agnostic API"
+    },
+    {
+      "sha": "533e3918636d8018c1ae547a1d8e14b6e057a55d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T15:32:51Z",
+      "message": "RDS: Fix parsing initial window pos and width"
+    },
+    {
+      "sha": "baf1096daf907c9378c6396dfd40d14522f522b1",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T15:20:26Z",
+      "message": "Add missing nanogui layout"
+    },
+    {
+      "sha": "436f2125f8c3b0039984bbafadd77ba463088d27",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T15:15:45Z",
+      "message": "Add an agents.md"
+    },
+    {
+      "sha": "a24f9061abb0cc642a6fd7c92e1927035b97f5df",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T12:47:43Z",
+      "message": "Update RDS gui creation to new backend agnostic API"
+    },
+    {
+      "sha": "ac7be8e2f82629f59ab362bfa34d7d664c47746f",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-12T21:04:31Z",
+      "message": "Merge pull request #114 from MOLAorg/feat/refactor-yaml-parser\n\nRefactor mola_yaml parser (faster, less memory usage, non recursive)"
+    },
+    {
+      "sha": "b0bf9b5a5d5a133eb98c1e49c22b7cc696343efc",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-12T19:10:26Z",
+      "message": "Refactor mola_yaml parser (faster, less memory usage, non recursive)"
+    },
+    {
+      "sha": "33e9cffaebcae356e9842d8788ca8a6aa15f0ac5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-12T14:44:05Z",
+      "message": "Fix MRPT version required for updated insertAnotherMap() API"
+    },
+    {
+      "sha": "a2b342aa3393f3fe5624f05c668372f505806d2a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-12T08:20:29Z",
+      "message": "2.6.0"
+    },
+    {
+      "sha": "3ee1554a8c50bea3e9b9914ec38a1a05b387de36",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-12T08:20:16Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "7acd6d51dba02ca0416c70bacc7cc23188e38386",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-12T00:17:21Z",
+      "message": "Merge pull request #113 from MOLAorg/feat/kf-map-view-vectors\n\nFeat:kf map view vectors filter for NN search"
+    },
+    {
+      "sha": "a673126519f29a29f08c26de3be70c405e2d5bc9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-12T00:09:59Z",
+      "message": "Honor the documented disable semantics for max_view_angle_deg"
+    },
+    {
+      "sha": "55e9b041be8b41faf654201457b6489256bcec59",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-11T16:10:14Z",
+      "message": "NDT tests: fix clang-tidy warnings"
+    },
+    {
+      "sha": "554d4b6259a87069baee218aa4d422a08ab2eec9",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-09T23:07:58Z",
+      "message": "view-direction NN filter; add KF map unit tests"
+    },
+    {
+      "sha": "b9c00c52f4c61c5e929b764b397d6c6ab7f2db60",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-09T23:04:20Z",
+      "message": "comments formatting"
+    },
+    {
+      "sha": "b64f94c623a885640783df92d52a37e06d65d0ac",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-11T23:13:11Z",
+      "message": "Support Zstd-compressed rawlog files too"
+    },
+    {
+      "sha": "5eeb7393be723c964de8069a29ac77af00769ec5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-05T21:48:56Z",
+      "message": "Remove now obsolete version check macro"
+    },
+    {
+      "sha": "d62de5ca2d4bd6962ef0580dfccaf132a3ddfbf6",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T18:13:37Z",
+      "message": "docs: add link to mm2grid app"
+    },
+    {
+      "sha": "be7b1504a60163bc744e66960d3ba831755a1815",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-01T00:44:56Z",
+      "message": "Merge pull request #109 from MOLAorg/feat/support-imgui\n\nFeature: GUI backend agnostic API in mola_kernel (Step towards supporting imgui)"
+    },
+    {
+      "sha": "496d2afcb6fb1a99df2dc3616cc65158b01b88fa",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-01T00:25:30Z",
+      "message": "safer multithread"
+    },
+    {
+      "sha": "bdd40afdbc4b5420e21905cc782db85559ddf2fd",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-01T00:07:40Z",
+      "message": "Several visual and safety fixes in the new GUI interface"
+    },
+    {
+      "sha": "3837f714fc6db8df92f428ba9db33141722d14e9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-02-28T23:14:25Z",
+      "message": "Use safer livestring registry"
+    },
+    {
+      "sha": "70761594d570a77b1adcd069f897410dc2793031",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-02-28T21:54:41Z",
+      "message": "minor fixes"
+    },
+    {
+      "sha": "775f73d85c4a0838c30dcdf71321d4d343af11c7",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-02-28T00:19:50Z",
+      "message": "Add support for menu bars"
+    },
+    {
+      "sha": "05c8aff6e61d19be088b31e4c2df01e3bcd33fbe",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-02-26T11:26:12Z",
+      "message": "MolaViz implements the new backend agnostic API"
+    },
+    {
+      "sha": "efe611ce1f39b48df076efe8128ab4a60a49838a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-02-26T11:09:27Z",
+      "message": "VizInterface made backend agnostic (ImGUI and Nanogui)"
+    },
     {
       "sha": "5a38762293ad2b4617aaf5b50364413125b75192",
       "author": "Jose Luis Blanco-Claraco",

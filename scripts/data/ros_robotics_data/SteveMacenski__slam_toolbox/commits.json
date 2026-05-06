@@ -1,12 +1,20 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T21:05:07Z",
+    "fetched_at": "2026-05-06T19:57:34Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "SteveMacenski",
-    "repo": "slam_toolbox"
+    "repo": "slam_toolbox",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "f6ae538864197a6d3f6dc41e12fd469610f784f4",
+      "author": "nxdefiant",
+      "author_login": "nxdefiant",
+      "date": "2026-04-06T21:01:56Z",
+      "message": "Fix map_start_at_dock & map_start_at_dock parsing (#843)\n\n* Fix map_start_at_dock & map_start_at_dock parsing\n\nDue to the default initialization with declare_parameter the type is\nnever PARAMETER_NOT_SET so change detection of unset map_start_pose by\nchecking for size=0\n\nFixes 842\n\n* drop src/slam_toolbox_common.cpp type check"
+    },
     {
       "sha": "3661355d9560cd086339d6cd4738915734c7b939",
       "author": "Fabrizio Bottarel",

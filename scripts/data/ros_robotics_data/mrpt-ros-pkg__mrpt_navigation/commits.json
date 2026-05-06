@@ -1,12 +1,125 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:57:26Z",
+    "fetched_at": "2026-05-06T18:55:14Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "mrpt-ros-pkg",
-    "repo": "mrpt_navigation"
+    "repo": "mrpt_navigation",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "c7d1f0f6ec2518a083cc97ba8c1308d6f9fecf35",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T09:45:21Z",
+      "message": "fix: remove deadcode on debug 3D window"
+    },
+    {
+      "sha": "51a88c2fbb21d9dfca6268aabaaef9d2147d1a38",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:46:41Z",
+      "message": "2.4.0"
+    },
+    {
+      "sha": "855ec25747de8799fc950e914ec744ecd998f5f9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:46:15Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "89858cdab451bccb068e2617d2eb7b9eec3331b1",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:43:41Z",
+      "message": "Merge pull request #158 from mrpt-ros-pkg/feat/parallel-planner\n\nImplement parallel A* planner; misc bug and style fixes"
+    },
+    {
+      "sha": "8feef35dbaad80b3777395fd121992e1bc7abf4b",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:32:35Z",
+      "message": "Fix QoS type usage"
+    },
+    {
+      "sha": "9434f8640366bf4d27e161e875a556856604594b",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:20:36Z",
+      "message": "fix(pf_localization): guard OnProcessExit handler with UnlessCondition(use_composable)\n\nWhen use_composable:=true, pf_localization_node is never launched (it has\nUnlessCondition), so the OnProcessExit handler was targeting a process that\nnever exists. While this did not crash at launch time, it left a dangling\nhandler and silently skipped the managed shutdown in composable mode.\n\nGuard the RegisterEventHandler with the same condition so it is only\nregistered when the standalone node is actually running.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "132ec4081cfcdde8ba7eabc28a42363a75f181b5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:19:55Z",
+      "message": "style(tutorials): normalize use_composable value to lowercase 'false'\n\nThree tutorial launch files passed 'False' (Python-cased) for use_composable.\nWhile this works at the launch level (ROS2 evaluates it case-insensitively),\nit is inconsistent with every other boolean launch argument in the repo and\nwith demo_composable_nodes.launch.py which already uses 'false'.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "3b5b8f28b1cb1bae9b5159e14b77d93e9e4a22f8",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:19:07Z",
+      "message": "fix(pointcloud_pipeline): declare use_composable launch arg with default 'false'\n\npointcloud_pipeline.launch.py consumed LaunchConfiguration('use_composable')\nwithout declaring it, causing InvalidConditionExpressionError when launched\ndirectly. Same bug as the one fixed in mrpt_pf_localization.\n\nAlso added a description to container_name arg.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "a6a87e71b1c8096af8978daa65f1cb78eda9417c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:18:41Z",
+      "message": "fix(pf_localization): declare use_composable launch arg with default 'false'\n\nlocalization.launch.py consumed LaunchConfiguration('use_composable') without\never declaring it. Launching the file directly (not via a parent that supplies\nthe argument) caused InvalidConditionExpressionError at runtime because\nIfCondition/UnlessCondition received an unresolved empty string.\n\nAlso added a description to container_name arg clarifying it is required when\nuse_composable:=true.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "b8d1d9658dbf5cf62cdafa16460b004be2980863",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:16:27Z",
+      "message": "astar planner: made reentrant for serving multiple service calls in multithread"
+    },
+    {
+      "sha": "4e779d5af2354255172d24c7b724b10eff24f522",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T22:16:02Z",
+      "message": "Improve readme"
+    },
+    {
+      "sha": "307ef8589177de3d1f01aaedbae243ef51bd3918",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T21:51:30Z",
+      "message": "clang-format"
+    },
+    {
+      "sha": "d4cd03d6c6dd55f220f737b25a1955906a73e3c5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T21:49:55Z",
+      "message": "fix(tps_astar_planner): fix crashes, null deref, and minor log bugs\n\n- Replace ASSERT_(robot_pose_ok) with graceful error+return in both\n  callback_goal and srv_make_plan_to, so a temporary TF outage does not\n  abort the node or throw inside a service callback.\n- Add null guards before using e.grid_obstacles / e.obstacle_points in\n  do_path_plan() and init_3d_debug() — both can be nullptr if the\n  respective topic callback has not fired yet.\n- Call init_3d_debug() from do_path_plan() when gui_mrpt_ is true, so\n  the 3D window is actually opened (was dead code).\n- Protect pub_costmaps_ resize and lazy publisher creation with\n  pub_costmaps_cs_ mutex.\n- Fix copy-paste error: srv_make_plan_from_to catch block logged wrong\n  function name.\n- Fix log format string: \"topic_wp_seq_pub%s\" -> \"topic_wp_seq_pub: %s\".\n- Launch file: lowercase 'false' for problem_world_bbox_ignore_obstacles\n  and astar_skip_refine boolean args (was Python-cased 'False')."
+    },
+    {
+      "sha": "a6126a331b1d9efd46a0f7e8743f69548263cf26",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T22:38:27Z",
+      "message": "2.3.1"
+    },
+    {
+      "sha": "bde67d793e257758773e359baf6a14d3facb5a13",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T22:38:20Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "81535077596439fb1f8502adf293a828fbd19ca3",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-17T09:57:13Z",
+      "message": "FIX: astar demo should use PF for localization"
+    },
     {
       "sha": "a65022af241d4d01653e90a6f9ea8726a879f12f",
       "author": "Jose Luis Blanco-Claraco",

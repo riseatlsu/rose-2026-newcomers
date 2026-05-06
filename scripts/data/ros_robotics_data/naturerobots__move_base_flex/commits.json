@@ -1,12 +1,293 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T21:04:43Z",
+    "fetched_at": "2026-05-06T18:55:02Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "naturerobots",
-    "repo": "move_base_flex"
+    "repo": "move_base_flex",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "4841e12affd552e111cdce925faed8b92648b850",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-04-10T20:12:40Z",
+      "message": "Merge pull request #381 from naturerobots/feature/rviz-set-planner-controller\n\nRViz MBF Plugin Update"
+    },
+    {
+      "sha": "ced56145a21643dd11fe96fd014d9579ab9da011",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-04-10T15:01:01Z",
+      "message": "bug fixes and cleanup"
+    },
+    {
+      "sha": "b77b3bdd387f551a572e608ad9038a31310d605d",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-04-10T14:47:47Z",
+      "message": "used own ros node instead of the RViz node as we need full control over the spinning mechanism when using action clients"
+    },
+    {
+      "sha": "6a27a740105921cebfefccfa0b26043690506cc4",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-04-09T23:45:50Z",
+      "message": "fixed action server update functions. Added TODOs"
+    },
+    {
+      "sha": "5353270355ccfaa20844800c365099c960593343",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-04-09T22:42:18Z",
+      "message": "added asnyc cancel call"
+    },
+    {
+      "sha": "10b52d18e2375c326cde74e34a718a57acbe3806",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-04-09T22:39:00Z",
+      "message": "Merge branch 'ros2' into feature/rviz-set-planner-controller"
+    },
+    {
+      "sha": "621cb8f0fa3fafa1ce930451a02380622716306d",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-04-09T14:53:33Z",
+      "message": "added clearOptions"
+    },
+    {
+      "sha": "6a85066964b9511891fce97fa8fceb0db8e83e4e",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-04-09T14:35:28Z",
+      "message": "added buttons to call cancel() on GetPath and ExePath action clients"
+    },
+    {
+      "sha": "be5b2e919c21185174ebc2e95e5935f5c8f8b7ba",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-04-09T14:17:44Z",
+      "message": "added status colors"
+    },
+    {
+      "sha": "f88d5db781d14db5867db5ab3bf931fe652c0f1d",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-04-09T13:51:53Z",
+      "message": "added threads for checking if action client connection is still valid"
+    },
+    {
+      "sha": "b5bd90ecf093048ca4092ada149e8db1ba68b305",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-04-09T13:06:55Z",
+      "message": "auto reconnect to actions when connection was lost"
+    },
+    {
+      "sha": "9f2f165b607b39c9172052c994fe4e3045ad8047",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-18T11:12:42Z",
+      "message": "Merge pull request #380 from naturerobots/feature/rviz-set-planner-controller\n\nrviz_mbf_plugins: Select planners and controllers from dropdown menu"
+    },
+    {
+      "sha": "12c85cb2169d04bad7eed7c173d2754d0964ec87",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-17T16:38:32Z",
+      "message": "removed unused function"
+    },
+    {
+      "sha": "7726217f2f9fec972fafd114e290dc44d80c4404",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-17T16:32:39Z",
+      "message": "added mechanism to automatically fetch all set planners and controllers from the selected MBF action"
+    },
+    {
+      "sha": "54ee28fe1981ca51842b9decb18e89bd7d74e892",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-17T13:03:22Z",
+      "message": "added string property so that the user can manually change the planner and controller that is used in the MBFGoalActionPanel"
+    },
+    {
+      "sha": "cb9fb30b118c1f14dc5a6e30abfca0cd46efbc10",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-06T09:12:18Z",
+      "message": "Merge pull request #379 from naturerobots/fix/jenkins-mbf-rviz-mbf-plugins\n\nJenkins rviz_mbf_plugins"
+    },
+    {
+      "sha": "d5653bf66c8732a8655619d3210d45b851103331",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-06T09:07:18Z",
+      "message": "1.0.5"
+    },
+    {
+      "sha": "9f9ee52419f1672a991e74e346c520071ade2fc8",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-06T09:07:01Z",
+      "message": "generated changelog"
+    },
+    {
+      "sha": "166f94ded37f1b52f2b6df723f655ae8ee045a02",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-06T09:00:42Z",
+      "message": "removed linter tests as the code, as is, is not prepared for them. We can re-add them after unifying the codestyle"
+    },
+    {
+      "sha": "b31bc96d17c1fee2355b14be97f8955fbaf0a793",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-06T08:49:05Z",
+      "message": "added missing dependency to ament_lint_auto"
+    },
+    {
+      "sha": "7284c41f5db1e15efacd6ae373a2f1010f6cfd32",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T19:08:06Z",
+      "message": "Merge pull request #377 from naturerobots/version-upgrade-1.0.4\n\nVersion upgrade 1.0.4"
+    },
+    {
+      "sha": "2c3ccd28713d87a9dcc0f1d44983e5adc8f29d76",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T19:03:36Z",
+      "message": "1.0.4"
+    },
+    {
+      "sha": "b318b3f541a54f12aa141d04ad94cccb6f1a5966",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T19:03:16Z",
+      "message": "generated changelogs"
+    },
+    {
+      "sha": "d9e2bdf0af36ce20a2cbcc54971efd6a4dd054aa",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T18:58:50Z",
+      "message": "Merge pull request #376 from naturerobots/fix/jenkins-rviz-mbf-plugins\n\nFix: Jenkins Error rviz_mbf_plugins"
+    },
+    {
+      "sha": "b28883765fd69b8ce1ad7192df00305ddd6b6991",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T16:48:19Z",
+      "message": "changed destructor"
+    },
+    {
+      "sha": "2d75952818ce156acaa0c2f4560509e8db388d31",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T16:41:59Z",
+      "message": "readded explicit moc generation instead of auto"
+    },
+    {
+      "sha": "b120a043fc600a3cd739700178f8fbdb8bd9c489",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T15:51:09Z",
+      "message": "added missing dependencies to rviz_mbf_plugins"
+    },
+    {
+      "sha": "e302cb5356e8e606466080ccde8230f7fd7cbeb2",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T11:39:42Z",
+      "message": "Merge pull request #374 from naturerobots/version-upgrade-1.0.3\n\nVersion upgrade to 1.0.3"
+    },
+    {
+      "sha": "c6f195f5a0ee58364e094968c76370f65f2d04bf",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T11:31:15Z",
+      "message": "1.0.3"
+    },
+    {
+      "sha": "fe6806bfed2b1e5b3d35751148a5ea9afef70a5e",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T11:29:30Z",
+      "message": "generated changelogs"
+    },
+    {
+      "sha": "0687b5825e00ac905be9eb56da9ec4cde5a56331",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T10:59:04Z",
+      "message": "Merge pull request #373 from naturerobots/fix/jenkins-missing-cmake\n\nJenkins: move_base_flex meta package depends on ament_cmake build tool"
+    },
+    {
+      "sha": "18b63936223840b74915f4eb15ded9a9dafe7102",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T10:34:42Z",
+      "message": "added ament_cmake as build tool dependeny for move_base_flex meta package"
+    },
+    {
+      "sha": "265207b725cc0bc2f994b68c45e6f414707aca89",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T10:25:26Z",
+      "message": "Merge pull request #371 from naturerobots/fix-jenkins-action-msgs\n\nAdded action msgs for humble"
+    },
+    {
+      "sha": "fa31f5992b373d3304fbcf13529abfa3dcac4492",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T10:21:16Z",
+      "message": "C++14 and cleanup"
+    },
+    {
+      "sha": "9640efec625203196d8d95d85aa78fc20cdd625d",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-03-05T10:05:59Z",
+      "message": "added action msgs. It can be removed when humble goes EOL"
+    },
+    {
+      "sha": "7c9bd2f5579c4c245e46c35e723376196c39ac3d",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-02-27T15:43:29Z",
+      "message": "Merge pull request #369 from naturerobots/368-buildfarm-error\n\nBuildfarm Error"
+    },
+    {
+      "sha": "e5b748a9f344b3b1ac932d6f4694fcc85b9cf77b",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-02-27T15:15:40Z",
+      "message": "fixed changelog format"
+    },
+    {
+      "sha": "f3bfde7cbc1351c40f7464eaf3eabb3f15141d86",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-02-27T15:14:33Z",
+      "message": "1.0.2"
+    },
+    {
+      "sha": "5af3b1121f83cdf7824e55555389ebeabfd8bd0e",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-02-27T15:14:21Z",
+      "message": "added changelog for 1.0.2"
+    },
+    {
+      "sha": "bfd98b5d97775742e69f47d70f68acb8f7e4b7de",
+      "author": "Alexander Mock",
+      "author_login": "amock",
+      "date": "2026-02-27T15:05:53Z",
+      "message": "cleanup dependencies and added ament_cmake as required build tool"
+    },
     {
       "sha": "55a1b8df21933f031a7a2ed0bc2a7807e9a94349",
       "author": "Alexander Mock",

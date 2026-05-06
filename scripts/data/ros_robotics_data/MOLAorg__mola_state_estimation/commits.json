@@ -1,12 +1,475 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T05:01:25Z",
+    "fetched_at": "2026-05-06T19:00:52Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "MOLAorg",
-    "repo": "mola_state_estimation"
+    "repo": "mola_state_estimation",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "68899cffa15ac5cbbda88675822f4141d09de298",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-06T11:57:09Z",
+      "message": "Merge pull request #29 from MOLAorg/fix/odometry-fuse-pose-twist-corruption\n\nfix(state_estimation_simple): correct twist and initial-guess corruption when wheel odometry is active"
+    },
+    {
+      "sha": "c6516a1e7096c58b4978d49d4a9506df463c6ba9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-06T11:45:47Z",
+      "message": "Add more unit test cases"
+    },
+    {
+      "sha": "061844fc56027bf64baf2685c525f34860d5fccd",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-06T11:33:34Z",
+      "message": "fix: odom twist does not overwrite IMU wx/wy"
+    },
+    {
+      "sha": "6d29bae68692c27662d2358130d4ea2a70190602",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-06T11:17:15Z",
+      "message": "fix(state_estimation_simple): correct twist and initial-guess corruption when wheel odometry is active\n\nThree inter-related bugs caused the LiDAR adaptive threshold sigma to grow\ntoward maximum_sigma whenever wheel odometry was fused:\n\n1. Wrong twist from fuse_pose() when odometry is active.\n   fuse_pose() computed incrPose = new_ICP - last_pose, but last_pose had\n   been modified by fuse_odometry() / fuse_odometry_3d_pose() between scans.\n   The result was the odometry residual / dt instead of the true robot velocity,\n   corrupting de-skewing and the rot_error term in the adaptive threshold.\n   Fix: per-source SourceState in State tracks each source's own last absolute\n   pose and timestamp. fuse_pose() now computes incrPose = new_ICP - src.last_pose,\n   which is always the true ICP-to-ICP motion regardless of intervening odom updates.\n\n2. CObservationRobotPose (3D odom path) overwrote last_pose_obs_tim.\n   When BridgeROS2 forwards wheel odometry as CObservationRobotPose\n   (odometry_as_robot_pose_observation=true), onNewObservation() routed it\n   to fuse_pose(), which updated last_pose_obs_tim to the odom timestamp.\n   If the next LiDAR ICP fuse_pose() arrived with a slightly earlier timestamp,\n   dt < 0 and the call was silently rejected. last_pose was then the absolute\n   wheel odometry pose (in the odom frame), producing ~90-degree initial-guess\n   errors for ICP (confirmed by debug traces showing motionModelError with\n   yaw ~ -1.56 rad and pitch ~ 0.51 rad on a stationary ground robot).\n   Fix: route CObservationRobotPose matching do_process_odometry_labels_re to a\n   new fuse_odometry_3d_pose() method that applies an incremental delta to\n   last_pose (keeping it in the SLAM frame) and never touches last_pose_obs_tim.\n\n3. fuse_odometry() ignored the velocity carried in CObservationOdometry.\n   BridgeROS2 always populates hasVelocities / velocityLocal from the ROS\n   /odom twist. Those values were discarded, leaving last_twist stale.\n   Fix: when hasVelocities is true, update last_twist from velocityLocal.\n   IMU angular rates (fuse_imu) still override wx/wy/wz when available.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "19ae7c280fbe5ea442bf3d3be3b61d0b5764087f",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-06T09:47:40Z",
+      "message": "chore: reduce fuse_pose() backwards in time warning rate"
+    },
+    {
+      "sha": "c45fe9cd1d5b64c960bfb10a7741c9b79da3e4ad",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T20:52:03Z",
+      "message": "2.3.1"
+    },
+    {
+      "sha": "45ca97f7ad3876b236c5766edb0a7975ba0603fb",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T20:51:51Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "6be2d9f1ef43ec778b69390c80a2ddd8a7a1948d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T15:24:03Z",
+      "message": "Comment out non-testing ROS distribution configurations\n\nComment out configurations for ROS distributions without testing."
+    },
+    {
+      "sha": "0cabcc58e22f7cd5a11685d0260f1ae23619c157",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T11:31:54Z",
+      "message": "Merge pull request #28 from Zeal-Robotics/fix/simple-fuse-imu-preserve-linear-twist\n\nfix(state_estimation_simple): preserve linear twist across fuse_imu()"
+    },
+    {
+      "sha": "456e803c8b4092aeffa295c5465f7711723fa2f3",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-05-04T10:49:53Z",
+      "message": "fix(state_estimation_simple): preserve linear twist across fuse_imu()\n\nfuse_imu() always called state_.last_twist.emplace() and\nstate_.last_twist_cov.emplace(), default-constructing both. That zeroed\nthe linear (vx, vy, vz) components and clobbered their covariance entries\nthat fuse_pose() had just produced from the LiDAR-odometry pose delta.\n\nAfter every IMU sample the estimator therefore treated the platform as\nhaving zero linear velocity, even at highway speeds. The downstream\neffect that surfaced this was a LidarOdometry motion-model gate firing\nbecause the resulting velocity-extrapolated pose covariance violates\nmin_motion_model_xyz_cov_inv, so the local map stops growing and\nestimated_navstate() returns nullopt.\n\nOnly re-emplace last_twist / last_twist_cov when they are not yet set.\nAlways overwrite the angular (wx, wy, wz) components and the rotational\ndiagonal of the covariance from the IMU reading; leave the linear\ncomponents and their covariance untouched so they keep coming from\nfuse_pose() / fuse_twist(). The fall-back wide linear prior (sigma = 5\nm/s) is only applied when no prior twist exists yet.\n\nRegression introduced in 15a1fce (\"Add tests for simple estimator\")."
+    },
+    {
+      "sha": "261da60b5d2f1679a2886bd872621d33baa29b6b",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T22:19:28Z",
+      "message": "Merge pull request #27 from MOLAorg/feature/ros2-integration-tests\n\nAdd ROS 2 launch-testing integration tests for StateEstimationSmoother"
+    },
+    {
+      "sha": "b45cb624685a53584a08d4f851a7fda11329be62",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T22:06:11Z",
+      "message": "fix missing test dep"
+    },
+    {
+      "sha": "772cb26cd51566114601dc67c0803c13c3a587fa",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T21:58:50Z",
+      "message": "fix badge URIs"
+    },
+    {
+      "sha": "ccaf21ebb9367b37250aea61e84a5539b0a14563",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T21:54:24Z",
+      "message": "workaround for older mola_yaml"
+    },
+    {
+      "sha": "12824fbc458952f7a25cd32fa8cacc646ce532e2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T21:35:51Z",
+      "message": "docs: update badges"
+    },
+    {
+      "sha": "1a3c6836e252a0d05cf0e02a28a4d610ba8fcea4",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T21:27:09Z",
+      "message": "Fix frames of reference for the test checker"
+    },
+    {
+      "sha": "97cac3121a3bd4025afdac2ac5794e1805fdf8b9",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T18:29:46Z",
+      "message": "CI: fix new ROS2 rolling ubuntu OS"
+    },
+    {
+      "sha": "957eccb89f113089efa910e94449458d1bb3cc8d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T17:48:57Z",
+      "message": "Progress fixing integration test"
+    },
+    {
+      "sha": "9a6b370f82cb6f6545bf18000825b7b32827ee22",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T16:41:33Z",
+      "message": "mock test code clean up"
+    },
+    {
+      "sha": "b59601ff1b18015e71c049e38fc19cf558cec6b3",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T16:38:30Z",
+      "message": "More debug traces in python mock integration test"
+    },
+    {
+      "sha": "42af84a623c32edf000022b7a2bc10ee66377448",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T07:56:20Z",
+      "message": "Add ROS 2 launch-testing integration tests for StateEstimationSmoother\n\nTwo end-to-end test scenarios driven by a Python sensor mock node:\n  A. Static vehicle with fixed geo-reference (timeout 90 s, convergence\n     threshold 0.5 m / 5 deg).\n  B. Moving sinusoidal trajectory with self-estimated geo-reference\n     (timeout 180 s, threshold 1.5 m / 10 deg after 20 s warm-up).\n\nNew files under test/integration/:\n  common.py            -- GT trajectories, flat-Earth geodetic helpers,\n                          IMU quaternion convention, wait_for_convergence()\n  sensor_mock_node.py  -- rclpy node publishing /wheel_odom, /gps, /imu,\n                          /ground_truth/pose with configurable noise/seed\n  test_static_convergence.py  -- launch_testing test for Scenario A\n  test_moving_georef.py       -- launch_testing test for Scenario B\n  data/static_test_smoother_params.yaml\n  data/moving_test_smoother_params.yaml\n\nCMakeLists.txt: add_launch_test() calls + install data YAML files.\npackage.xml: add test_depend entries (launch_testing, rclpy, nav_msgs, etc.).\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "23d9adf90b5701b652c3618b8b16c80e60d888a7",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T06:58:50Z",
+      "message": "Merge pull request #26 from MOLAorg/fix/smoother-issues\n\nFix misc smoother issues"
+    },
+    {
+      "sha": "d222aa0df662334f615bc051b0f53545fcd56120",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T06:57:24Z",
+      "message": "Clarify docs and fix test noise thresholds"
+    },
+    {
+      "sha": "94157cb93e2c62704e21fcaeee223ca1442b0b4e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T06:40:39Z",
+      "message": "Remove copies of RegexCache.h and use the shared version in mola_kernel"
+    },
+    {
+      "sha": "ba3daee01bcce2bbcf35086bf58b7994bbbd4c45",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T21:27:36Z",
+      "message": "fix: make RegexCache move-assignable after adding std::mutex\n\nstd::mutex deletes the implicit move-assignment operator, breaking\nstate_ = State() in reset_locked().  Provide an explicit operator=\nthat moves the cached data fields while leaving each object's own\nmutex in place.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "a1da157cd4bc38bf919932ab918d7278325ce1b6",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T21:20:20Z",
+      "message": "fix: guard IMU quaternion path against NaN components in fuse_imu\n\nA quaternion with NaN in any component passes the norm-check guard\n(NaN arithmetic returns NaN, not a large number), letting a corrupt\nvalue reach gtsam::Rot3::Quaternion.  Check for NaN first.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "739851da1b27b5bfa0daa225663058795b5e5285",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T21:19:59Z",
+      "message": "fix: make RegexCache::get_regex thread-safe\n\nonNewObservation is called from multiple sensor threads before taking\nstateMutex_, so concurrent calls to get_regex on the same RegexCache\nwere a data race.  Add a mutex and return by value (std::regex is\ncopyable) to make it safe.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "d7e13c1d0e8c3b35ac764753a0d5cd1e63e7148b",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T21:19:43Z",
+      "message": "fix: replace ASSERT_ with descriptive exception in get_latest_state_and_covariance\n\nA degenerate marginal covariance (det <= 0) now throws a std::exception\nwith context rather than hitting an opaque ASSERT_ abort.  Callers that\nwrap this in a try-catch can handle numerical degeneracy gracefully.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "19900dbea5d4ed422ed71e695bc005444a5c8bbc",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T21:19:25Z",
+      "message": "fix: use monotonic counter for odometry frame IDs\n\nReplacing size()+1 with a dedicated next_odom_frame_id counter prevents\nID collisions if entries are ever removed from known_odom_frames.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "f90d2b0b1b6891ca226e2994a7822aa0173e3251",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T21:19:09Z",
+      "message": "fix: check both link sets before inserting in add_kinematic_factor_between\n\nThe previous code inserted fromKf->to before checking toKf->from, so if\nthe second set already had the link the first insert was silently applied\nand the sets could drift out of sync.  Check both sets atomically first,\nthen insert both.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "ebeb870e59b52950e83a6f88e8af166cd4e21d9e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T21:18:54Z",
+      "message": "fix: make GNSS Huber threshold a configurable parameter\n\nReplace the hardcoded 1.5 m threshold with gnss_huber_threshold.\nDefault keeps 1.5 (good for cm-level RTK); set larger (e.g. 5-10 m)\nfor noisy single-band GPS.  Set to 0 to use a plain Gaussian cost.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "40260059932433dbb39c842287a3afed93dfadb1",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T21:18:10Z",
+      "message": "fix: skip BetweenFactor on first fuse_odometry call\n\nOn the first call, the increment is odom - odom = zero, which creates a\nstiff near-zero BetweenFactor that rigidly anchors the odom-frame symbol\nto its first reading.  Store the pose and return early instead.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "62863b0f2e05879b0dfd5911014e02f7327032dd",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T13:22:23Z",
+      "message": "Merge pull request #25 from MOLAorg/feat/simple-also-process-robot-pose-obs\n\nfeat: Simple estimator now also processes CObservationsRobotPose"
+    },
+    {
+      "sha": "67f365aa68a016f949d915098ed73d6cd7af2128",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T11:38:01Z",
+      "message": "add regex filtering"
+    },
+    {
+      "sha": "976a915b855f452276afb59bc0cdd8a60d62fd5b",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T11:24:27Z",
+      "message": "feat: Simple estimator now also processes CObservationsRobotPose"
+    },
+    {
+      "sha": "5b0328c37277eaf055cd8b98ede39097d9bfce14",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T18:31:31Z",
+      "message": "CI: fail fast on rosdep errors; re-enable non-testing distros"
+    },
+    {
+      "sha": "9071ebd5bfe7c9e0cc4679c39ada00dba9a44fc0",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T17:51:03Z",
+      "message": "feat: Print number of active factors in DEBUG log level"
+    },
+    {
+      "sha": "c32d168ff0621f818b40bce36bb7173aae25452b",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T09:54:34Z",
+      "message": "2.3.0"
+    },
+    {
+      "sha": "373541bab2a81cfa1df4756bc9652deace0d2330",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T09:54:18Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "8d257bc01530b2851c166954b9bbecb5ec21551e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T16:25:49Z",
+      "message": "Merge pull request #24 from MOLAorg/fix/bugs-in-simple-estimator-cov\n\nFix: Avoid double covariance increment"
+    },
+    {
+      "sha": "e7e3c868839a77d1b6e639f36e74d42c92e593d1",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T16:19:50Z",
+      "message": "fix: don't use twist cov in propagating pose uncertainty in this simple mode"
+    },
+    {
+      "sha": "d6554301f5d0efece482e1c2e16dd63f47709b0d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T15:58:05Z",
+      "message": "Fix: Avoid double covariance increment"
+    },
+    {
+      "sha": "ebfb4ff8082785d2457c7cd6d01e5cd28a3c0cf1",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T13:57:36Z",
+      "message": "fix clang-format"
+    },
+    {
+      "sha": "f7d0b983d7f43c053872db933096e057dab051ed",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T13:57:10Z",
+      "message": "FIX: Filter out invalid geodetic coordinates (0,0,0)"
+    },
+    {
+      "sha": "7b3680df3f4a075ae78204e539ce9d3d07d7f11c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-07T16:14:34Z",
+      "message": "Merge pull request #23 from MOLAorg/feat/fuse-ros2-demos\n\nAdd ros2 launch demo files to fuse 2 odometries"
+    },
+    {
+      "sha": "d421c576ede08770ce0e70394674f9f494ea3f32",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-07T15:02:44Z",
+      "message": "mola cli launch file: made generic for multiple odometry sources"
+    },
+    {
+      "sha": "ad4f0f7aa2b57ced25908ff8126ba4cab60374b2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-06T20:49:00Z",
+      "message": "harden frame name usage"
+    },
+    {
+      "sha": "f3ed30e2b5cb3ba46a46ac2ef37ed141cadd7317",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-06T20:40:07Z",
+      "message": "Odometry sources: use CObservationRobotPose::sensorLabel as 'tf' frame name"
+    },
+    {
+      "sha": "b4178a40f14c4c5b7ed3971836052ccc8b35bb21",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-06T20:08:31Z",
+      "message": "Add ros2 launch demo files to fuse 2 odometries"
+    },
+    {
+      "sha": "f0a3f75843454779782d93385506dbc06957c1ad",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T23:21:27Z",
+      "message": "Merge pull request #22 from MOLAorg/feat/refactor-mutexes\n\nFeat/refactor mutexes"
+    },
+    {
+      "sha": "1a3c6d93c3cc76b72fbee3546f774bfecb4fb487",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T23:15:06Z",
+      "message": "Refactor to use regular mutex instead of recursive_mutex"
+    },
+    {
+      "sha": "42dab09ee6c0fb673e669fa300515285c435479a",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T23:05:16Z",
+      "message": "Add AGENTS.md"
+    },
+    {
+      "sha": "7334a499607b4358d11661c3b5d8b409bc15b223",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T22:46:41Z",
+      "message": "Merge pull request #21 from MOLAorg/fix-misc\n\nFixes for 2D motion"
+    },
+    {
+      "sha": "f79f1eb6280a4165cac8f27cd786b2ad40fca4d3",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T22:26:38Z",
+      "message": "FIX: Planar constraints didn't constraint roll / pitch, only tz"
+    },
+    {
+      "sha": "fe2fe96b4499b48b936bd8b5ec1c9499ff3f7de3",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T22:25:33Z",
+      "message": "FIX: 2D probabilistic model used wrong XY uncertainty"
+    },
+    {
+      "sha": "fc51525a7e907dee0a74a44fcb440396919c0dee",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-24T22:18:05Z",
+      "message": "Add formal CLA"
+    },
+    {
+      "sha": "a4532e56427da17c5b772eac3410825af01ea167",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-17T19:25:39Z",
+      "message": "Merge pull request #20 from MOLAorg/fix/wrong-enu-map-transform\n\nFIX: Wrong transformation applied to ENU-MAP"
+    },
+    {
+      "sha": "bf7cc8c4a5a622d5cbcf877bf0d2b867cd716335",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-17T19:10:32Z",
+      "message": "FIX: Wrong transformation applied to ENU-MAP"
+    },
+    {
+      "sha": "921dd9e321924b71c8e20ecf0c2c7fcf079701d2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-04T20:42:33Z",
+      "message": "Merge pull request #19 from MOLAorg/feat/georef-output-yaml\n\nmola-sm-georeferencing: support yaml output format"
+    },
+    {
+      "sha": "444ce27dc15df57917d4648b745000350ff562ff",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-04T20:28:16Z",
+      "message": "mola-sm-georeferencing: support yaml output format"
+    },
+    {
+      "sha": "b5871d1cb0f0ce6cb02044a2554eb72506834e66",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T18:22:51Z",
+      "message": "2.2.0"
+    },
+    {
+      "sha": "ed06d60c3aa7ff51d47dcbeda221a85d36333966",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T18:22:38Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "c67993264cd4c0ab870c89c8daffbb4f0568b0b9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T16:06:50Z",
+      "message": "Merge pull request #18 from MOLAorg/fix/should-fail-on-missing-mm\n\nAdd guards against failures for missing input .mm files"
+    },
+    {
+      "sha": "03d4bdef51f9d74a9026bed726f7a09747d7db53",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T15:57:41Z",
+      "message": "Add guards against failures for missing input .mm files"
+    },
+    {
+      "sha": "eb31c1e5f8371ba547928f98876cc24a03d86704",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-02-26T22:36:11Z",
+      "message": "Merge pull request #17 from MOLAorg/feat/mm-add-geodetic-handle-null-geodetics\n\nmola-mm-add-geodetic: Don't create output map if input geodetics are …"
+    },
+    {
+      "sha": "6e854b2475030109532fb26c1eec805778b2ace1",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-02-26T22:29:52Z",
+      "message": "mola-mm-add-geodetic: Don't create output map if input geodetics are missing.\n\nWe may still have a valid input .georef, obtained from IMU only, but without geodetics coordinates"
+    },
     {
       "sha": "e17191045f0dbcd39bffbfd49739787caa484685",
       "author": "Jose Luis Blanco-Claraco",

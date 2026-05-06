@@ -1,12 +1,20 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:19:51Z",
+    "fetched_at": "2026-05-06T18:58:58Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "open-rmf",
-    "repo": "rmf_simulation"
+    "repo": "rmf_simulation",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "dd32b1a7b8504108185a5e2a8d7c0f0535fe5c2d",
+      "author": "kj",
+      "author_login": "kjchee",
+      "date": "2026-05-01T14:17:05Z",
+      "message": "Fix heading check in compute_change_in_rotation for slotcar (#162)\n\nSigned-off-by: kjchee <keai_jiang_chee@cgh.com.sg>"
+    },
     {
       "sha": "9c9462a942552dddcbe07f341ca4da3383bdf0dd",
       "author": "Luca Della Vedova",
@@ -108,7 +116,7 @@
     {
       "sha": "97d120d6dd25cbf901828109e49ef230043ff920",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-09-24T02:56:26Z",
       "message": "Miscellaneous fixes for Ionic (#134)\n\n* Miscellaneous fixes for Ionic\r\n\r\n* `Pose3::operator+` has been removed. Replaced with `Pose3::operator*`.\r\n  Note that order is reversed\r\n* `ignerr` and similar console logging macros use the `gz` prefix now\r\n* The enum `SphericalCoordinatesType` in the protobuf message `SphericalCoordinates` has a deprecation.\r\nQt5's moc doesn't seem to handle this well. Two solutions:\r\n    * Only include the needed message file header to avoid `SphericalCoordinates`\r\n    * This is not possible for `LightTuning`, so I moved the `Q_OBJECT` classes into a header file\r\n    that does not include any protobuf message headers.\r\n\r\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>\r\n\r\n* Style\r\n\r\nSigned-off-by: Luca Della Vedova <lucadv@intrinsic.ai>\r\n\r\n---------\r\n\r\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>\r\nSigned-off-by: Luca Della Vedova <lucadv@intrinsic.ai>\r\nCo-authored-by: Xiyu <ohxiyu@gmail.com>\r\nCo-authored-by: Luca Della Vedova <lucadv@intrinsic.ai>"
     },

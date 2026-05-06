@@ -1,12 +1,27 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T15:57:58Z",
+    "fetched_at": "2026-05-06T19:31:36Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros",
-    "repo": "kdl_parser"
+    "repo": "kdl_parser",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "5a5c1b9b70d4a21740a42f4a47157ebcbbe6e850",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:57:37Z",
+      "message": "3.1.0"
+    },
+    {
+      "sha": "6da4d4fe50e82a241a6c59d9233f218c8a29ef4a",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-06T18:57:30Z",
+      "message": "Changelog.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
     {
       "sha": "92cbd6e5d6b2d41dc360e102bc71b00a0f20e3f2",
       "author": "Alejandro Hernandez Cordero",
@@ -318,7 +333,7 @@
     {
       "sha": "ed3f071c6ba1d1e5fbfe32dc0def40bf551ce869",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-07-21T17:58:34Z",
       "message": "Remove unused find_library call (#40)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -591,7 +606,7 @@
     {
       "sha": "fc71f00e337090a1358fcabd35498470a04d597e",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2017-02-01T21:27:31Z",
       "message": "remove divide by 2 when writing boxes to collada format (#133)"
     },
@@ -752,28 +767,28 @@
     {
       "sha": "2dfb8a26062836fd447947e21f51c8a891efa7f2",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-10T16:39:12Z",
       "message": "1.12.3"
     },
     {
       "sha": "b8525cb3a3afb93fba327e2350d89d23dba7042a",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-10T16:38:46Z",
       "message": "Changelog"
     },
     {
       "sha": "3cee2ec0e2be2bdd05005d335bebc0ac55fe7d0f",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-09T07:22:02Z",
       "message": "Fix circular logic in joint state publisher events (#140)"
     },
     {
       "sha": "7fcfc19115169a2f19cd9ef5f6f5c8766304dabf",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-09T07:21:41Z",
       "message": "Use signal and sys.exit to fix shutdown in joint_state_publisher (#139)"
     },
@@ -801,21 +816,21 @@
     {
       "sha": "8c6cf9841cbdab76192de01b5e40b716478bde07",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-12T21:59:29Z",
       "message": "Migrate qt (#128)\n\n* Update JointStatePublisher to qt5\r\n\r\n* Implement joint states\r\n\r\n* Move comment\r\n\r\n* Update joint_state_publisher\r\n\r\n* Fix randomization problem"
     },
     {
       "sha": "bd8490c6c746a71589f19977751dcf36cfd29650",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-10T17:06:12Z",
       "message": "1.12.1"
     },
     {
       "sha": "ba2695bb7fecf224c0bf7346055aeb50dcd6c5c6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-10T17:01:49Z",
       "message": "changelog"
     },
@@ -843,7 +858,7 @@
     {
       "sha": "ca3497c7036072e03bf732d7fcad4c22e3104929",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-10T19:09:12Z",
       "message": "Merge pull request #122 from ros/add_maintainer\n\nadd maintainer"
     },
@@ -857,7 +872,7 @@
     {
       "sha": "2057b2b31383b3d562a8051d3dd47bf75d576136",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-01-15T00:56:09Z",
       "message": "Merge pull request #117 from ros/fix-com-import\n\nFix com import"
     },
@@ -885,7 +900,7 @@
     {
       "sha": "1e74e643e86eaac49f1de65c936679188d6e8b7e",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-01-15T00:39:26Z",
       "message": "Merge pull request #116 from ros/fix_tests\n\nOverhaul tests in urdf and kdl_parser"
     },
@@ -948,7 +963,7 @@
     {
       "sha": "fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-09T19:09:17Z",
       "message": "Merge pull request #114 from ros/kdl_parser_py\n\nCreate new package from kdl_parser_py"
     },

@@ -1,234 +1,382 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T10:31:38Z",
+    "fetched_at": "2026-05-06T19:17:41Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "LOEWE-emergenCITY",
-    "repo": "ros2_babel_fish"
+    "repo": "ros2_babel_fish",
+    "per_page": 100
   },
   "data": [
     {
-      "sha": "0ffe45ec78d4716be17bb6d61260a6118ebb6460",
+      "sha": "9256f1b3793533c8edeefad19ff65fd9f4346f42",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2025-11-30T19:39:16Z",
-      "message": "2.25.111"
+      "date": "2026-04-23T09:00:19Z",
+      "message": "4.26.43"
     },
     {
-      "sha": "73453902e9f3b81babfb1ef889179594fa47b248",
+      "sha": "5ff254391a159d9d9fad547520adbf372b88d047",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2025-11-30T19:38:22Z",
+      "date": "2026-04-23T09:00:10Z",
       "message": "Updated changelogs."
     },
     {
-      "sha": "7ff79471e2380fb548c4f93fb322bf2551053c81",
+      "sha": "b510abec49722cf84197047c9570467c77a3fc08",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-23T08:59:35Z",
+      "message": "C++20 compatibility."
+    },
+    {
+      "sha": "d0689dea29934499e93c3e176d398b9215526378",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-22T09:48:29Z",
+      "message": "4.26.42"
+    },
+    {
+      "sha": "2454e0bf02a56970d9d4d8c697a8746f502a1ef7",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-22T09:48:24Z",
+      "message": "Updated changelogs."
+    },
+    {
+      "sha": "fd6465266bee9bf6677223d7164ac7ae49e0c480",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-22T09:47:59Z",
+      "message": "ActionClient: Added enable_feedback_msg_optimization option to conform to new rolling interface."
+    },
+    {
+      "sha": "e6ebcf599e5646912c260c5511429c4703d69a4e",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-17T15:44:30Z",
+      "message": "4.26.41"
+    },
+    {
+      "sha": "3fa687158d063341f89246fb7196020bb90ee5ce",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-17T15:43:45Z",
+      "message": "Updated changelogs."
+    },
+    {
+      "sha": "69f8faa469efbb8bda7d45ad6b6c482c65dd87fb",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-17T14:37:30Z",
+      "message": "Reduce array size to prevent compile errors on MSVC."
+    },
+    {
+      "sha": "c408257b67383024be1691870639e8c129d076ac",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-17T12:29:25Z",
+      "message": "Added conversion to YAML, JSON and an echo node as example. (#16)\n\n* Added conversion to YAML, JSON and an echo node as example."
+    },
+    {
+      "sha": "8fbbefc47ea389c7a5c7fbd0b2f7759d19bd65bf",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-16T16:25:17Z",
+      "message": "Add a deserialize method to Subscription (#19)\n\n* Add a deserialize method to Subscription to enable users to use a SerializedMessage and deserialize later.\n\n* Catch exceptions when deserializing."
+    },
+    {
+      "sha": "2e6a9ec15720b7c9a170d79573d8dd0187af5085",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-16T15:39:47Z",
+      "message": "Added backport workflow."
+    },
+    {
+      "sha": "81d95cac3894deed669f3e03e9d441d8e22fa88b",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-08T08:12:20Z",
+      "message": "4.26.40"
+    },
+    {
+      "sha": "1394ac8b1506d493b1b77e3e695e97a88d08bbca",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-08T08:11:09Z",
+      "message": "Updated changelog."
+    },
+    {
+      "sha": "744a53f63d1bb6effec09421e650ced6dbc493c5",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-04-08T07:54:50Z",
+      "message": "Sync with rolling before Lyrical release. (#18)\n\n* Synced with rolling implementation of communication interfaces to preserve full compatibility and fix latest breaking change.\n\n* Updated CI, added pre-commit config and formatting.\n\n* Fix clang-format version used to 20.\n\n* Use testing sources in CI."
+    },
+    {
+      "sha": "a4204f871e391cf6b37c419269b11a6ef5a6a1fd",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-03-09T22:12:46Z",
+      "message": "3.26.30"
+    },
+    {
+      "sha": "8fc8d0d30e4626651f654ec7999ec7838f27129f",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-03-09T21:24:56Z",
+      "message": "Updated changelogs."
+    },
+    {
+      "sha": "8a48d30d3817bc50aabb471cc133413e779d8d8a",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-03-09T21:24:02Z",
+      "message": "Updated rolling deprecated get_package_prefix."
+    },
+    {
+      "sha": "820e0786962e11f18a68cd6b39043ae0f3815f96",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2025-12-05T19:53:32Z",
+      "message": "Fixed rolling deprecation warnings."
+    },
+    {
+      "sha": "2210c4290296cd35ffc717d4e7007b675717e055",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2025-11-30T19:44:30Z",
+      "message": "3.25.111"
+    },
+    {
+      "sha": "a710b84de632b3a0cade005e674ff19fb33b6ba4",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2025-11-30T19:44:26Z",
+      "message": "Updated changelogs."
+    },
+    {
+      "sha": "1aa5dd4666e83d8e7959e814ed0098007c5faba6",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-11-18T09:19:48Z",
       "message": "Wrap exceptions when creating service or action client with invalid topic as BabelFishException."
     },
     {
-      "sha": "877c14995cf4d4767e1f05f03e6ce0f396b70da0",
+      "sha": "7434a8e160ad42a53b3906eb98428d5eb0f8ec8e",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-11-17T14:18:13Z",
       "message": "Fixed ament package not found error not being caught and wrapped as TypeSupportException / BabelFishException."
     },
     {
-      "sha": "94d83f68050cab4a6e44bcd9f99106b7f19c7320",
+      "sha": "6b9f41432d178326505b1f8a3ffabcebe59ff3e0",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-11-12T18:58:40Z",
       "message": "Added a get method for CompoundArrayMessage to obtain element as shared_ptr."
     },
     {
-      "sha": "cf98a0a6f13482d298d5db5c18f0563729bd6265",
+      "sha": "b7d2543b48495b10d3acc9b6880d3f0c7127d66d",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2025-11-11T15:19:44Z",
-      "message": "2.25.11"
+      "date": "2025-11-11T15:26:45Z",
+      "message": "3.25.11"
     },
     {
-      "sha": "0b0b57d597dc6a858925b9dace8467cb511ede35",
+      "sha": "3a4dd2da4ef862ceb05d736c7bdaff093c8369bf",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2025-11-11T15:19:32Z",
+      "date": "2025-11-11T15:26:27Z",
       "message": "Updated changelogs."
     },
     {
-      "sha": "d5d71cc980385efb4b10e7da4ec8dddfe5700c20",
+      "sha": "c47b9975cd7cbab2c5bba58abbdc34fe62b627e1",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-25T19:39:03Z",
       "message": "Added documentation and fixed tiny memory leak."
     },
     {
-      "sha": "51731e86ed806069b7e873087acb88f1338276be",
+      "sha": "0eb8ef05ed07bf05c2878ca45bd8d553f1144371",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-25T19:18:13Z",
       "message": "Added convenience methods to message introspection wrapper."
     },
     {
-      "sha": "00767dbdf0ff64bc25ed7698d361e494fbbe3dd0",
+      "sha": "8450ca2fbd8ec545ac08a044754370951c5dac60",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-05-07T11:57:22Z",
-      "message": "Fixed waiting indefinitely if topic is namespaced and added test case.\n\n(cherry picked from commit 8450ca2fbd8ec545ac08a044754370951c5dac60)"
+      "message": "Fixed waiting indefinitely if topic is namespaced and added test case."
     },
     {
-      "sha": "7dfb709b6dd92bc75eda2ecaa0867132723b8bc6",
+      "sha": "e18ac4209806e1c79d98d3513da95bd3e680f37c",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-05-06T13:03:06Z",
-      "message": "Print warning when waiting for more than 3 seconds for topic.\n\n(cherry picked from commit e18ac4209806e1c79d98d3513da95bd3e680f37c)"
+      "message": "Print warning when waiting for more than 3 seconds for topic."
     },
     {
-      "sha": "c4050ce00179bd3172ea30b800d5901977daac4b",
+      "sha": "9bab548b377458778383c84f387d023b81513197",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2025-03-31T11:29:24Z",
+      "date": "2025-03-31T11:30:02Z",
       "message": "Updated CMake project version."
     },
     {
-      "sha": "0dd53031ec3842181e4dc00c7f9502e8ba81cafd",
+      "sha": "3b3a0af048cc7d32a9b6881181359369746a0222",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2025-02-07T16:26:00Z",
-      "message": "2.25.2"
+      "date": "2025-02-07T16:39:27Z",
+      "message": "3.25.2"
     },
     {
-      "sha": "dfb6b458fbff2e93265675163dd9d2d077816563",
+      "sha": "00f4a4a562097486a01a5000ff3f35e74546054f",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2025-01-29T12:35:33Z",
+      "date": "2025-01-29T12:36:04Z",
       "message": "Added SonarQube badges."
     },
     {
-      "sha": "866e2f42fb20a25dec99413c7307189dffe8ac8b",
+      "sha": "93b1fd057eb303807983362ded987d98f123beda",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2025-01-29T11:34:00Z",
-      "message": "Updated docs on template call array bounded / fixed length."
+      "date": "2025-01-29T11:20:54Z",
+      "message": "Refactored array size templating and improved compile time checks by moving checks to constexpr.\nFixes (#11).\n\nThis reduces the potential for errors and allows easier compile time checking.\nMany checks are also moved to constexpr and static assertions catching common errors at compile time instead of run time."
     },
     {
-      "sha": "2b4f834f59c9c5d27bcfb5392de59b79edfe998c",
+      "sha": "719505a7c5ae2289fa8f739c0a4f5ca52c3920ec",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2025-01-27T17:41:24Z",
-      "message": "Fixed FixedLengthArray assigns in CompoundMessages (#11)."
+      "date": "2025-01-27T08:55:45Z",
+      "message": "Added small fixed length test case."
     },
     {
-      "sha": "35ef7d3bf30574860cb8e134415188fdca70eeb0",
+      "sha": "73b3d40c7404439cc9c5984e84e379e02d522a2c",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-01-06T11:30:48Z",
-      "message": "Use no declaration instead of static assert for compilers that evaluate it even when not used.\n\n(cherry picked from commit 73b3d40c7404439cc9c5984e84e379e02d522a2c)"
+      "message": "Use no declaration instead of static assert for compilers that evaluate it even when not used."
     },
     {
-      "sha": "f28d4f3edab73862b396d751ade84172d86ee8d8",
+      "sha": "b89cce16cf38356ab327985ba6cd48d566f5db92",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-01-06T10:48:50Z",
-      "message": "Added a method to get the actual underlying message from a compound message.\n\nUsage:\nusing geometry_msgs::msg::Point;\nPoint point = compound[\"position\"].as<CompoundMessage>().message<Point>();\n\n(cherry picked from commit b89cce16cf38356ab327985ba6cd48d566f5db92)"
+      "message": "Added a method to get the actual underlying message from a compound message.\n\nUsage:\nusing geometry_msgs::msg::Point;\nPoint point = compound[\"position\"].as<CompoundMessage>().message<Point>();"
     },
     {
-      "sha": "4d64100a32bdd7691dc0509a327010cb72174ff6",
+      "sha": "be6d17063e9360a17f11e6673ea1749f338ac489",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2024-12-03T11:59:48Z",
-      "message": "Replaced action_tutorials_interfaces by example_interfaces."
+      "date": "2024-12-03T10:19:52Z",
+      "message": "0.10.2"
     },
     {
-      "sha": "e0ef78796a0ef0c4549fb20160824e5138a1d2ef",
-      "author": "Stefan Fabian",
-      "author_login": "StefanFabian",
-      "date": "2024-12-03T10:24:13Z",
-      "message": "0.10.3"
-    },
-    {
-      "sha": "9c4ee99ca7f9b157ccbead463596b00cc93c30e0",
+      "sha": "e46eb1e40cd258b5026cd561af6dae56753047b2",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2024-12-03T10:13:05Z",
-      "message": "Fixes service server segfaulting (#10) and adds a new test to cover this."
+      "message": "Fixes service server segfaulting (#10) and adds a new test to cover this.\n\n(cherry picked from commit 9c4ee99ca7f9b157ccbead463596b00cc93c30e0)"
     },
     {
-      "sha": "6562ad22dbd9284598c695af3affbc51ca6f97e9",
+      "sha": "69699c74b0c99b4c776aee1905a128d6bae5270a",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2024-12-03T10:03:04Z",
-      "message": "Added convenience methods to get and set values of compound messages."
+      "message": "Added convenience methods to get and set values of compound messages.\n\n(cherry picked from commit 6562ad22dbd9284598c695af3affbc51ca6f97e9)"
     },
     {
-      "sha": "dfbd6ba777fb0ccf21d6edf89fea39e2d9d97d5f",
+      "sha": "a954372ddef217026afd5dc5833ee6fbd811f7d4",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2024-11-19T17:08:01Z",
-      "message": "Updated export of cmake variables."
+      "message": "Updated export of cmake variables.\n\n(cherry picked from commit dfbd6ba777fb0ccf21d6edf89fea39e2d9d97d5f)"
     },
     {
-      "sha": "56c3fd5f255abd93c6b3cacba997f4bf3e6ab333",
+      "sha": "f8b2ddda80959112064c1fecf25c155c4096e003",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2024-10-25T13:34:25Z",
-      "message": "0.10.0"
+      "date": "2024-10-25T13:40:48Z",
+      "message": "0.10.1"
     },
     {
-      "sha": "f1b7db9f90417e7e61c845e7e10b096fa82a5958",
+      "sha": "fbe824acfccb46982e2ce76f46e1fe2a8a476216",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2024-10-25T13:32:13Z",
+      "date": "2024-10-25T13:40:20Z",
       "message": "Updated changelogs."
     },
     {
-      "sha": "2203d671580d761a5f277e2354150b3850759aaa",
+      "sha": "0d65c2dfd7b1c402970b0512c530ceaee71fd8b1",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2024-10-25T13:26:39Z",
-      "message": "Add ActionServer (#9)\n\n* More verbose error message when trying to assign a value to a CompoundMessage.\n\n* Moved BabelFishAction definition to separate header in preparation for BabelFishActionServer.\n\n* Added BabelFishActionServer with tests.\n\n* Suppress false positive in cppcheck.\n\n* Enable inline suppression in cppcheck.\n\n(cherry picked from commit 0d65c2dfd7b1c402970b0512c530ceaee71fd8b1)"
+      "message": "Add ActionServer (#9)\n\n* More verbose error message when trying to assign a value to a CompoundMessage.\r\n\r\n* Moved BabelFishAction definition to separate header in preparation for BabelFishActionServer.\r\n\r\n* Added BabelFishActionServer with tests.\r\n\r\n* Suppress false positive in cppcheck.\r\n\r\n* Enable inline suppression in cppcheck."
     },
     {
-      "sha": "d466ba4bc3e2b5bb6eea9fe2d37cda520bd9b9a0",
+      "sha": "0a4a6197f6b09f2a51b8d44214a1fae7ec3c4208",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2024-10-25T12:55:17Z",
-      "message": "Updated test message and added goal rejected and cancel rejected tests for client.\n\n(cherry picked from commit 0a4a6197f6b09f2a51b8d44214a1fae7ec3c4208)"
+      "message": "Updated test message and added goal rejected and cancel rejected tests for client."
     },
     {
-      "sha": "39a3792f8eb5ad36c29506bd2ced8c5e2b391e33",
+      "sha": "1f86a81d8cbafd2312e46e49e2cc63494a49b88b",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2024-10-24T10:40:38Z",
-      "message": "Refactored action client and added new tests.\n\n(cherry picked from commit 1f86a81d8cbafd2312e46e49e2cc63494a49b88b)"
+      "message": "Refactored action client and added new tests."
     },
     {
-      "sha": "2a2ba8922c716fc4898b628d718c33d7cd10fe4f",
+      "sha": "47e992b7f50ca3626cae695b65547ee6a7463829",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2024-10-24T10:38:07Z",
-      "message": "Added more method documentation.\n\n(cherry picked from commit 47e992b7f50ca3626cae695b65547ee6a7463829)"
+      "message": "Added more method documentation."
     },
     {
-      "sha": "5d472cc3e3e01c14787ed5337642cf7d5fbe7072",
+      "sha": "dcf793048f586ca7cc1dd015d800d6ee2caba995",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2024-10-23T10:18:28Z",
-      "message": "Added convenience methods to create empty action goals with BabelFish.\n\n(cherry picked from commit dcf793048f586ca7cc1dd015d800d6ee2caba995)"
+      "message": "Added convenience methods to create empty action goals with BabelFish."
     },
     {
-      "sha": "3cbbb71b9196bc4e31375474431f8420d71fcb93",
+      "sha": "619f5afdb0ff2064747e0b1eeca5bd0c1571f0fa",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2024-10-23T07:39:38Z",
-      "message": "Improved exceptions in type support loading.\n\n(cherry picked from commit 619f5afdb0ff2064747e0b1eeca5bd0c1571f0fa)"
+      "message": "Improved exceptions in type support loading."
     },
     {
-      "sha": "53fdaaaf8cff1bb75d1e2bb6c056ca30f34f96d0",
+      "sha": "01bcf56203a2f37fcd55c5c5a2da741efc82dc2e",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2024-10-10T07:33:13Z",
+      "date": "2024-10-11T12:07:40Z",
+      "message": "0.9.5"
+    },
+    {
+      "sha": "39aba8f67f2b6a4ec6da2d5560824edc5652582e",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2024-10-11T12:05:18Z",
+      "message": "Updated changelog."
+    },
+    {
+      "sha": "86c4db8b52d9c3d1f216cb99f327c23c1f88b850",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2024-10-10T07:55:43Z",
+      "message": "Fixes to compile on Rolling. (#8)\n\n* Fixes to compile on Rolling.\r\n\r\nROS 2 Rolling has made two changes that cause this package\r\nto not build in its current form:\r\n\r\n1. The TRACEPOINT macro has been renamed to TRACETOOLS_TRACEPOINT.\r\n2. The action_tutorials_interface package has been removed,\r\n   since it was duplicating an action that was already available\r\n   in example_interfaces.\r\n\r\nThis commit fixes both of these issues.\r\n\r\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\r\n---------\r\n\r\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\r\nCo-authored-by: Stefan Fabian <fabian@sim.tu-darmstadt.de>"
+    },
+    {
+      "sha": "6fe8529b0325f02646e2ddbfe5b5655de3c77248",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2024-10-10T07:34:24Z",
       "message": "Separating CI for rolling."
     },
     {

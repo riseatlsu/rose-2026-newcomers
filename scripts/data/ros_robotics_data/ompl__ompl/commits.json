@@ -1,12 +1,944 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-04T03:25:48Z",
+    "fetched_at": "2026-05-06T20:03:31Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ompl",
-    "repo": "ompl"
+    "repo": "ompl",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "bc291c3a289f3b46647947659cdb84fa3fac1620",
+      "author": "Yuri Rocha",
+      "author_login": "yurirocha15",
+      "date": "2024-10-31T10:23:39Z",
+      "message": "chore: formating"
+    },
+    {
+      "sha": "39e0e4912708fd2e55e1ebd47429a6bb8e95d716",
+      "author": "Yuri Rocha",
+      "author_login": "yurirocha15",
+      "date": "2024-10-31T10:21:13Z",
+      "message": "fix: update maximum number of sampling iters for EITstar"
+    },
+    {
+      "sha": "317999220e36a3892e169cb44f3ef2edf15b06b2",
+      "author": "Yuri Rocha",
+      "author_login": "yurirocha15",
+      "date": "2024-10-31T10:20:06Z",
+      "message": "fix: update maximum sampling iters for AITstar"
+    },
+    {
+      "sha": "5133403508424a106e48fda01ae4d744b175294e",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-04-25T03:01:52Z",
+      "message": "Turn off VAMP integration on unsupported platforms"
+    },
+    {
+      "sha": "275a750dd32e88f034d2aebe12e885c9d64a7df2",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-04-23T21:13:34Z",
+      "message": "Python bindings: Add dubins, owen, vana, reeds&shepp, trochoid state spaces"
+    },
+    {
+      "sha": "bb29d254750d684a443bc21dc62a913baaba8d79",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-04-09T14:35:25Z",
+      "message": "website: fix typo"
+    },
+    {
+      "sha": "d3cdca986f2e15c0aae016fbe18ce9dcded0bc3c",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-04-09T14:30:56Z",
+      "message": "website: change link for the wheel from github to PyPI"
+    },
+    {
+      "sha": "aa9c80f91514d5da67cdeca0dc812b2fd566ebcc",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-04-09T14:25:12Z",
+      "message": "update news, developers, and fundings (#1414)"
+    },
+    {
+      "sha": "ba28dd1b954ffe23872101b01d51974f104ce67c",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-04-06T21:56:35Z",
+      "message": "GH pipelines: add permission to read other actions to PyPI upload action"
+    },
+    {
+      "sha": "9ea2c33dcda7ac554c5d473736d84bd575db8443",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-04-06T21:47:59Z",
+      "message": "gh pipelines: publish to PyPI"
+    },
+    {
+      "sha": "96b7b9c2c62f80570b5b93e03a95d56dea8410d9",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-04-06T19:55:53Z",
+      "message": "Formalize 2.0.0 release date"
+    },
+    {
+      "sha": "73bd861b15dd7d39129ceecf66b74387d3d84884",
+      "author": "WeihangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-04-06T19:42:42Z",
+      "message": "format codebase"
+    },
+    {
+      "sha": "a101d2fd0a1d10125475172436c51fda5f8fbc0a",
+      "author": "WeiahangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-04-06T16:48:04Z",
+      "message": "correctly unpack SIMD vectors for state bounds to prevent out-of-bounds on ARM"
+    },
+    {
+      "sha": "27fc22cf4afc5b5bdd4aeec6032f2ea14ce3b1ce",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-04-04T16:49:55Z",
+      "message": "Up VAMP version (NEON bug fix)"
+    },
+    {
+      "sha": "065ca56252ff35b5ddc970a35b4171ce2c81433e",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-04-06T19:05:59Z",
+      "message": "update vamp README"
+    },
+    {
+      "sha": "6b20d155f675efc3211ee632bba69cae2d4bee51",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-04-03T16:48:08Z",
+      "message": "add env representation to log file"
+    },
+    {
+      "sha": "7fca8aa9cdc95b4259eba7b019b5b48335b128be",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-04-03T01:42:00Z",
+      "message": "write each benchmark log/db to a separate file, add RRT"
+    },
+    {
+      "sha": "c25be792e36a2e114a8eba84a470ff523c46fd84",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-04-02T03:30:52Z",
+      "message": "make motion_benchmaker_demo benchmark parameterized"
+    },
+    {
+      "sha": "7bd580b9bff7223f922f2821cf1c57d8e78f216c",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-04-02T00:39:42Z",
+      "message": "Change interpolate to depend on path length"
+    },
+    {
+      "sha": "0f97c0cc86f473e0878109812c922051a5ec036b",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-30T23:08:06Z",
+      "message": "delete demo-specific code"
+    },
+    {
+      "sha": "5fe9c96e7f63ae30572bec43077fb3224177e927",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-30T22:59:22Z",
+      "message": "Nicer pointcloud visualization"
+    },
+    {
+      "sha": "ea4f04f3049130b4f3d81fed9896bfff6fe0026e",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-30T21:23:16Z",
+      "message": "add pointcloud support for motionbenchmaker"
+    },
+    {
+      "sha": "53b4c6f02773c8fed18221700e0bbae2a97f10d9",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-04-01T20:26:38Z",
+      "message": "Relax test runtime requirements"
+    },
+    {
+      "sha": "f594b827318a681ea8608911a338396a58128369",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-04-01T23:31:58Z",
+      "message": "Add minimal VAMP integration test"
+    },
+    {
+      "sha": "bc847b12867e3ed70eb54284d953b64a79856d65",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-04-02T03:29:22Z",
+      "message": "fix compilation error and warnings"
+    },
+    {
+      "sha": "e0df9ea29ef028f26aa1de301876cd032fbc8529",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-04-02T00:35:08Z",
+      "message": "Match Python MBM scriPT"
+    },
+    {
+      "sha": "591de5f60b62a7a390f0d605d5ebf32e5269f307",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-04-02T00:24:45Z",
+      "message": "modify benchmark planners"
+    },
+    {
+      "sha": "293feca8f7f573be5bbc8effee388be553c9e1fb",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-04-02T00:23:53Z",
+      "message": "Delete old VampCagePlannning script (now included in vamp_planning.py)"
+    },
+    {
+      "sha": "5550a3e6d89315bd7d03843750f239cf301f42a6",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-31T17:07:54Z",
+      "message": "Deleted unused loadFromYAML function"
+    },
+    {
+      "sha": "0c6891893cd30d11d28483b1ed5b0da367495815",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-27T22:26:51Z",
+      "message": "fix conflicting benchmark names"
+    },
+    {
+      "sha": "300b59ce29c819884a7491c8659955561b65fcc2",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-27T22:03:58Z",
+      "message": "Remove duplicate code"
+    },
+    {
+      "sha": "420b86619f5b1cdecd78591379a9f34322bdfede",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-27T22:02:43Z",
+      "message": "Get planning times with OMPL methods"
+    },
+    {
+      "sha": "cac049fa71908a671c3183b1069c3e9e5912212d",
+      "author": "Emiliano Flores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-20T17:11:54Z",
+      "message": "Remove RRTConnect planner on SimpleSetup for Benchmark (unnecesary)"
+    },
+    {
+      "sha": "782afacf4b01f854cfc260bf28ccbb209fd629bf",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-19T20:55:59Z",
+      "message": "README for benchmarks and C++ VAMP demos"
+    },
+    {
+      "sha": "2cdb9c1d74257e216bac8a6f692ed05362656f9c",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-19T20:36:33Z",
+      "message": "missing include"
+    },
+    {
+      "sha": "84af51dde0c9bb58b2feef4099e45ebc5ad86e9d",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-19T20:31:51Z",
+      "message": "remove reference to old file no longer existing"
+    },
+    {
+      "sha": "ee3687e2382dd86d7d0113587dc18ba558d88875",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-19T20:14:27Z",
+      "message": "Fixed dangling pointer env"
+    },
+    {
+      "sha": "872bcc92d20bb60009b1d29a2e831c3e4323e0cd",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-18T22:13:21Z",
+      "message": "Working benchmarking but gets stuck often"
+    },
+    {
+      "sha": "2d20780140bdc8b45d7797d14c35fb3ed3d29e22",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-18T21:52:51Z",
+      "message": "Working motionbenchmaker all-problems run"
+    },
+    {
+      "sha": "a630d3d4bdd068da41705459f71c3cc0b509c630",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-18T18:50:15Z",
+      "message": "Deleted benchmark demo .cpp"
+    },
+    {
+      "sha": "c1df58dd4853ebfe72e8b4a55c997fad81aa4e56",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-18T18:49:46Z",
+      "message": "Benchmark and single planning on a single demo"
+    },
+    {
+      "sha": "35c7295a3c2661722e74fdec0b8cff72c18aa43d",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-16T20:01:17Z",
+      "message": "Now uses VampStateSpace"
+    },
+    {
+      "sha": "31cbc8e265c53aa7f3fe872c87f99bfc0e4c4a78",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-16T19:59:38Z",
+      "message": "Added some comments for VAMP methods"
+    },
+    {
+      "sha": "91d7eb1d5a7d2f535ee86a8fe1b67f82ec3d490b",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-13T22:56:37Z",
+      "message": "VAMP Cage Planning Benchmark on C++"
+    },
+    {
+      "sha": "6dbddab0a7d5a88039b399c8ecc443249df2c9d1",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-13T22:56:13Z",
+      "message": "comment"
+    },
+    {
+      "sha": "0ca5f37ec2d0d1ed01a2fb2de0aa634b87c28c99",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-13T22:56:04Z",
+      "message": "VAMP motion validator now also returns last valid as the first state (VAMP does not support this yet)"
+    },
+    {
+      "sha": "1281975b87b6648bf0221f0367c55f07d035776c",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-13T18:39:40Z",
+      "message": "Moved python vamp example to demos/vamp"
+    },
+    {
+      "sha": "c4a8833f71cb29f20a0c4a0670377b11f875e5b1",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-13T15:11:16Z",
+      "message": "Demo with VAMP-OMPL integration, clean"
+    },
+    {
+      "sha": "51410ad94b5bae8782e0519a8c2a40992e173ef7",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-04-01T18:37:59Z",
+      "message": "replace dead vamp-ompl.html with actual source references (#1402)"
+    },
+    {
+      "sha": "4b7e49f9dfc9087b2cb523ac44353494b868fd56",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-04-01T14:38:00Z",
+      "message": "remove import of deleted function"
+    },
+    {
+      "sha": "99e6f86a63a77d5be7e6a65f9d25d2e615fdf0f8",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-31T21:36:49Z",
+      "message": "Add point cloud obstacle support to VampPlanning (#1386)\n\n* Add point cloud obstacle support to VampPlanning\n\n* add comments explaining point cloud setup in create_environment"
+    },
+    {
+      "sha": "ce767d47d8c44e1ef9c4cc14e94da21e9d8a2930",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-31T16:46:32Z",
+      "message": "Update readme (#1387)\n\n* fix yaml-cpp dependency classification and CMake guard scope\n\n* remove inline comments from submodule update commands in README\n\n* use placeholder for core count and correct py-bindings directory name\n\n* remove deprecated CI status badges from README\n\n* update README intro with feature highlights\n\n* add badges to README\n\n* add paper badges and style PyPI badge in README\n\n* add OMPL Python bindings paper to CITATION.cff\n\n* fix a typo in CITATION.cff\n\n* update README.md to mention custom state spaces (C++ only)"
+    },
+    {
+      "sha": "b11c1c22c4f917b73547bac9718c19ffa8c41af0",
+      "author": "WeiahangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-31T14:41:01Z",
+      "message": "update vamp tutorial: rename, move to beginner, add type annotations"
+    },
+    {
+      "sha": "5a62413543e1ed69e41e1288385f26a7c2eb2ec0",
+      "author": "WeihangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-31T03:25:25Z",
+      "message": "add vamp sphere cage tutorial"
+    },
+    {
+      "sha": "5547ca4aad6d8379e1a861e301778df8d1056b77",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-31T13:01:25Z",
+      "message": "remove the last refs in the docs to ompl.app"
+    },
+    {
+      "sha": "46ebe36eec65287f83263e8839f2770b47001b56",
+      "author": "WeiahangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-31T14:14:46Z",
+      "message": "pre-commit hooks will skip *.ppm files"
+    },
+    {
+      "sha": "7f4bbbe8c6ca13dedf8fcab3f8e89bd6cd71bddc",
+      "author": "WeihangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-30T15:06:15Z",
+      "message": "allow format check to fail for now"
+    },
+    {
+      "sha": "f40fc1efe12c89f92868255dee33d98b488e1fd7",
+      "author": "WeihangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-30T15:03:56Z",
+      "message": "remove actions/setup-python, use runner's pre-installed Python"
+    },
+    {
+      "sha": "72c94e1494f72a70984e97ffad310877f7957517",
+      "author": "WeihangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-28T02:37:19Z",
+      "message": "set up pre-commit framework with hooks and add GitHub Actions workflow using pre-commit/action to enforce formatting on PRs and pushes to main"
+    },
+    {
+      "sha": "f8a62559fce74166260d460983c3f1ea8a224ae3",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-30T23:03:26Z",
+      "message": "Added pointcloud Motionbenchmaker image"
+    },
+    {
+      "sha": "cefd6aecd407b9b94bc69b5c2a7f382d517db923",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-30T22:29:44Z",
+      "message": "Placeholder add Planning with Point Clouds"
+    },
+    {
+      "sha": "2f380a89b2699b0be34809b4c58a4f8aa20d1d3d",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-30T22:20:01Z",
+      "message": "Add MotionBenchmaker gif to gallery"
+    },
+    {
+      "sha": "c09794f79db7dd6dac17485541301bc5a71a628c",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-31T00:38:24Z",
+      "message": "Another pass of documentation synchronization"
+    },
+    {
+      "sha": "d0abd22c4045cf974baf78f2c74f62dc9ab799b9",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-30T18:43:28Z",
+      "message": "add release checklist"
+    },
+    {
+      "sha": "689bb3219066fe718aeb402eaaa5cef3fbfdd816",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-30T19:26:56Z",
+      "message": "Pin VAMP to v0.6.2"
+    },
+    {
+      "sha": "be32980ce1617a0d8ae2dff32af6f8abb4c1dec9",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-28T20:35:34Z",
+      "message": "css fix"
+    },
+    {
+      "sha": "cc496b547d27e531575a0cda1dcf0da36b205a57",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-28T02:29:40Z",
+      "message": "remove erroneous setting of OMPL_PYTHON_INSTALL_PREFIX at top-level, which interferes with settings in py-bindings dir"
+    },
+    {
+      "sha": "6ceccd9ae79070a454fdf2fd6acf532be6e4e308",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-28T02:27:12Z",
+      "message": "remove git command that breaks build"
+    },
+    {
+      "sha": "8e9310aa46ba8be216b994e1fb6c0f4ea33c8862",
+      "author": "Emiliano Flores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-27T21:48:39Z",
+      "message": "VAMP-OMPL Python MotionBenchmaker (#1385)\n\n* Opacity modifier\n\n* fix playing button and trajectory slider\n\n* fix panda gripper visualization\n\n* Added benchmarking code\n\n* vamp-planner on Pypi now compatible\n\n* added n-trials argument\n\n* Added motionbenchmaker README\n\n* figures colors\n\n* simplified planner constructors for benchmarking"
+    },
+    {
+      "sha": "6a5e7225241f30dbd168a625a9ef3f891f7168b3",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-27T15:37:43Z",
+      "message": "address review comments"
+    },
+    {
+      "sha": "1e8bbbae6916cef9fab076bee8305896e59a9d72",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-27T01:07:54Z",
+      "message": "remove bogus command"
+    },
+    {
+      "sha": "fc6bb2357492973c64998ea0df79d7ebc1cf3c04",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-26T22:47:29Z",
+      "message": "fix python executable refs"
+    },
+    {
+      "sha": "d92a1d08f18fb94380354af9f680b26781cca1f7",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-26T22:47:11Z",
+      "message": "fix yaml-cpp target"
+    },
+    {
+      "sha": "b288171f8e2f33e5d36dc2b6c628421f22dd0121",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-26T22:46:30Z",
+      "message": "fix Dockerfile"
+    },
+    {
+      "sha": "eaeaa579cafcc463b57f4b8b3f0bd51e7e280ccc",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-26T22:45:43Z",
+      "message": "fix python installation instructions"
+    },
+    {
+      "sha": "3fe21451b61a1d4cc68b29ef8b7069a481dfc321",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-26T16:26:50Z",
+      "message": "Remove stale files"
+    },
+    {
+      "sha": "291e36a5f70234788baed65ae971cea7d05fd98f",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-26T20:06:10Z",
+      "message": "doc: improve python binding wording"
+    },
+    {
+      "sha": "f4d520e3426a820d639b2ca17f1240782a493f8c",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-26T15:39:20Z",
+      "message": "Rename nanobinds directory to py-bindings"
+    },
+    {
+      "sha": "00fd19d2f1a015924c4444d9cf7c2f94f40f48aa",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-25T22:13:10Z",
+      "message": "Update deprecated documentation"
+    },
+    {
+      "sha": "7960e3dbbcf387d3753c94b614b9342ed2bffe04",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-26T03:52:29Z",
+      "message": "GH pipeline: update pytest path"
+    },
+    {
+      "sha": "6a2619c6e11ba85e1624ffaabd944bcae4864074",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-26T03:16:21Z",
+      "message": "update version number in package.xml"
+    },
+    {
+      "sha": "ebea3d3193d41dbdb47c7fc92250baa18a9ad356",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-23T01:59:46Z",
+      "message": "update release notes and list of developers, remove 'beta' from version number"
+    },
+    {
+      "sha": "9bb0c184a1350292a578ca14da204593552ce24c",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-24T21:45:39Z",
+      "message": "build pipeline: Move python dep installation before ctest; minor build step wording"
+    },
+    {
+      "sha": "f8f3cabfce8800cc49df9b72a367e02274eae68d",
+      "author": "WeihangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-24T04:20:12Z",
+      "message": "set RPATH to `@loader_path` for macOS and `$ORIGIN` for other Unix systems."
+    },
+    {
+      "sha": "fa3f3bc36daba0df4d4d613b186f1c109298db63",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-24T16:48:00Z",
+      "message": "build pipeline: remove unnecessary python installation (thanks weihang!)"
+    },
+    {
+      "sha": "44fb32418b274c5c7810d0c1440219686d967e68",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-19T18:48:22Z",
+      "message": "Test python bindings on build pipeline; make wheels building pipeline manually triggered"
+    },
+    {
+      "sha": "eae101885970b469ccbfc702b69a1572835dbf1d",
+      "author": "WeihangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-24T21:55:56Z",
+      "message": "remove references to deprecated legacy Python binding docs"
+    },
+    {
+      "sha": "2425f7d1f0daf7b95f9ad6620185667305f2c941",
+      "author": "WeihangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-24T21:35:22Z",
+      "message": "exclude deprecated directories from Doxygen documentation generation."
+    },
+    {
+      "sha": "6ffb447b84f7922c4d777986fc56410a5c631d2d",
+      "author": "WeihangGuo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-23T14:31:53Z",
+      "message": "clean up deprecated legacy Python bindings"
+    },
+    {
+      "sha": "3f5dee247afe7f4c3c5f88006e0f84515ee9b38d",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-19T15:48:41Z",
+      "message": "Remove deprecated installation script and update source build instructions"
+    },
+    {
+      "sha": "3ad82f94e6541de50c624a3cf80ce30f09f0b793",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-24T20:14:25Z",
+      "message": "renamed simple planning script"
+    },
+    {
+      "sha": "0b209a338fac6b81a1eacb7e7af47efb14a9a4aa",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-24T20:14:09Z",
+      "message": "Fixed progress bar"
+    },
+    {
+      "sha": "b46bbe557f4fabfac3cdee7f2ddfec1869239851",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-24T20:14:00Z",
+      "message": "Demo solving benchmaker 700 problems"
+    },
+    {
+      "sha": "d8e2fc5c269d57bc04d621f0a4093dcc06e75928",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-24T20:10:44Z",
+      "message": "Update for fetch"
+    },
+    {
+      "sha": "487e4d5e222f86b86cac3295eb6e9f4064263e96",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-18T18:22:27Z",
+      "message": "Removed visualize argument from planBenchmark()"
+    },
+    {
+      "sha": "1de85639fdebaa32a620fa271c87a3dd1aa9a849",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-18T18:21:15Z",
+      "message": "Added plannerarena as pip requirement.  Since the latest version of VAMP is required, added manual install from repo (will remove once VAMP updates Pypi)"
+    },
+    {
+      "sha": "7c2645386db4f0fdf0fa83ba4b481257f30c93e3",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-17T21:39:10Z",
+      "message": "README"
+    },
+    {
+      "sha": "b4bd7b5dc58378d366100f57b50b35e33a1ce1fb",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-17T21:36:58Z",
+      "message": "visualizer no longer dependent on VAMP"
+    },
+    {
+      "sha": "f16a5de149e6afc33900da53dc1928ccf19dacf2",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-17T21:29:02Z",
+      "message": "Add color to visualization"
+    },
+    {
+      "sha": "ae22274bdfca6ed0bc8de18bc15cb5fa3900d699",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-17T21:27:19Z",
+      "message": "requirements and README"
+    },
+    {
+      "sha": "ddffecf6381098f7b317e4ca6b50991c14046896",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-17T21:27:04Z",
+      "message": "Refactored VampCagePlanningBenchmark, now uses classes from vamp state space and includes visualization"
+    },
+    {
+      "sha": "6f1703455c07f4db3adcb247403875fe4acb27b6",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-17T21:26:05Z",
+      "message": "Viser visualization (includes code tested to work with Panda, fetch, ur5)"
+    },
+    {
+      "sha": "07821d3c110085b85e80cb7d96a3fad9646d3093",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-17T21:22:14Z",
+      "message": "Vamp helper classes similar to c++ equivalents at ompl/src/vamp"
+    },
+    {
+      "sha": "3810ce1b50668a535725bb2418a69fa27062e0e2",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-19T15:17:15Z",
+      "message": "remove nonexisting plotting functions from ompl.tools"
+    },
+    {
+      "sha": "2ca4330feba6c3f90923f4240246b0c7feb6533b",
+      "author": "Mark Moll",
+      "author_login": "mamoll",
+      "date": "2026-03-19T14:45:48Z",
+      "message": "remove R version of plannerarena, point to Python version"
+    },
+    {
+      "sha": "da10acef8bf7a4afa147b894fb1698c498c28a6b",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-19T02:30:59Z",
+      "message": "Build VAMP with portable flags for distributed wheel builds; Remove unused OMPL_REGISTRATION build flag"
+    },
+    {
+      "sha": "eec2b6ec742390585c0673df0d1553d93f18d46e",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-19T14:04:44Z",
+      "message": "Remove plot generation in benchmark script and update its documentation"
+    },
+    {
+      "sha": "8cf1436cfe63a9f9586f7f2fafeeb39b9ac08495",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-16T19:56:05Z",
+      "message": "Fix comments for VAMPPlanning demo"
+    },
+    {
+      "sha": "4f9d5dd3399d421d036afcabbbe40594acfd1b00",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-16T19:52:02Z",
+      "message": "Created a new VampStateSpace.h. Creates state space configured with bounds for vamp::Robot"
+    },
+    {
+      "sha": "2c1b38ab69f4b9bfbdb454c532bf3583f63af736",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-13T17:56:53Z",
+      "message": "Use SimpleSetup in VAMP demo,"
+    },
+    {
+      "sha": "0868717f8ceeca968e778cf2e981cf476aa45cc8",
+      "author": "EmilianoHFlores",
+      "author_login": "EmilianoHFlores",
+      "date": "2026-03-13T15:11:16Z",
+      "message": "Demo with VAMP-OMPL integration, clean"
+    },
+    {
+      "sha": "4dadee3d80d11d133f4b21273d9da9368c561fa8",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-13T17:58:48Z",
+      "message": "pytest: add `sleep()` call to `is_valid()`"
+    },
+    {
+      "sha": "046a390e64204dd1d354c31642340e56da1cdf3b",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-14T01:13:54Z",
+      "message": "Correct library installation for python module"
+    },
+    {
+      "sha": "d61dc96031a006834a93f8a039987a581ea93bb8",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-14T00:39:37Z",
+      "message": "Turn on building python bindings by default; remove unneeded renaming of installed scripts"
+    },
+    {
+      "sha": "b365c3c8fc94e0fdce416480615b27daa23958dc",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-13T06:25:03Z",
+      "message": "Expose ompl_benchmark_statistics as executable in the wheel + clean up more installs"
+    },
+    {
+      "sha": "23a3680abb46e1567f70d18c5e31f1fdb241526f",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-13T05:26:21Z",
+      "message": "Fix typo in _benchmark_statistics.py"
+    },
+    {
+      "sha": "0415c6ca949871b98a15b773c599fb45bf0b369f",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-12T18:46:48Z",
+      "message": "Offer OMPL_PYTHON_INSTALL_PREFIX for controlling python module install path. Also, clean up installls that should not be executed for scikit-build builds"
+    },
+    {
+      "sha": "f2e2ec3de7698063fa18d9c5f676bc9dcefc0344",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-03-08T00:51:25Z",
+      "message": "nanobind: do not set module RPATH on apple"
+    },
+    {
+      "sha": "1b146624b6b705110b3f25cbe8818958998084cd",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-02-20T22:03:23Z",
+      "message": "Ensure libompl.a is position independent when building python bindings"
+    },
+    {
+      "sha": "95c7f47eaf0c3c2fbb39c3a7843227f007c14b00",
+      "author": "Theodoros Tyrovouzis",
+      "author_login": "Thodoris1999",
+      "date": "2026-02-13T22:50:04Z",
+      "message": "github-actions: Fix wheels_test pipeline"
+    },
+    {
+      "sha": "8336ecb84e79f4c875a3e261b7d7b5c616e8b994",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-02-13T18:55:35Z",
+      "message": "github-action: remove the old python binding dependencies\n\ngithub-action: create a new `wheels_test.yaml` workflow for building and testing wheels.\n\ngithub-action: remove installing `boost` function that is added in the previous clean up, as it is installed in `before_build.sh`\n\ngithub-action: remove llvm and clang dependencies. They were only used by the old python bindings.\n\ngithub-action: remove castxml dependencies.\n\ngithub-action: run both `before_all.sh` and `before_build.sh` in wheel_test.yaml\n\ngithub-action: remove the boost.python dependencies.\n\ngithub-action: fix a type in `before_build.sh`"
+    },
+    {
+      "sha": "6e0c39a36101a0a03a9bfcebc3d9ddf43276fedf",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-08T16:52:02Z",
+      "message": "Refactor the benchmark_statistics script into two parts"
+    },
+    {
+      "sha": "ad181662a12a0d0f24b398d8464cec2efef3f249",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-08T02:14:53Z",
+      "message": "Move benchmark example out of `demos/nanobind`"
+    },
+    {
+      "sha": "da40750406b320f32367417a017d4935daece07b",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-08T02:08:28Z",
+      "message": "Remove installation of the `ompl_benchmark_statistics.py` script."
+    },
+    {
+      "sha": "9db6b1ebbfec24962a1693a2599048305d55e7a8",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-01-19T22:22:47Z",
+      "message": "Import plannererena.app instead of subprocess"
+    },
+    {
+      "sha": "42a01d1e2269506ecdb618a5766945f5caa3f336",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-01-18T05:31:03Z",
+      "message": "Connect to PlannerArena"
+    },
+    {
+      "sha": "ddfc6159671f7323a07bb13da87c0a8afa80c322",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-01-18T05:00:15Z",
+      "message": "Integrate ompl_benchmark_statistics.py into Python binding"
+    },
+    {
+      "sha": "ba1dbef61fb7fccf78b93275ef248a555d31f49f",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-01-18T04:34:30Z",
+      "message": "Vamp robot planning in cage"
+    },
+    {
+      "sha": "c8f2bc172f935f7953d687cb4ff03dc998ff2557",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-01-18T04:34:12Z",
+      "message": "Delete the toy example"
+    },
+    {
+      "sha": "6a5bd74566be54fb1a33199810b6e6c830215067",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-01-16T22:46:50Z",
+      "message": "Benchmark demo"
+    },
+    {
+      "sha": "1573475e6b70a1cfce6f7df4f1e05ddb89aad975",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-01-16T22:35:55Z",
+      "message": "Add pytests for benchmarking"
+    },
+    {
+      "sha": "19eac0c067ade395dd62fc2488e5ab9541c9a585",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-01-16T22:35:20Z",
+      "message": "Vibe code benchmark binding"
+    },
+    {
+      "sha": "5764f578aeee5da6a1b49b491ceaf2693dfcd526",
+      "author": "Weihang Guo",
+      "author_login": "WeihangGuo",
+      "date": "2026-03-08T02:44:23Z",
+      "message": "docs: Add citation for OMPL Python bindings."
+    },
     {
       "sha": "27773ae8ba7a42d87accca1f926f2f536d6f35de",
       "author": "Theodoros Tyrovouzis",

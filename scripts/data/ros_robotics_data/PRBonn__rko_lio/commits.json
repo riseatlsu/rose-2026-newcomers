@@ -1,12 +1,167 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:23:20Z",
+    "fetched_at": "2026-05-06T19:51:51Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "PRBonn",
-    "repo": "rko_lio"
+    "repo": "rko_lio",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "668de45aa125d4b6e1f4bdd5aaa705f7fa1d8aa6",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-05-06T16:06:33Z",
+      "message": "ros (+ core): Installable and therefore reusable libs (#131)\n\n* make core/ros/ros::utils libs ament-installable + exportable\n\n* install only on no fetch content. and prevent install on humble"
+    },
+    {
+      "sha": "221c1bb26b4eb6b6f5439465359aa9ce4addcb26",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-05-06T15:22:12Z",
+      "message": "core: drop Bonxai for tsl::robin_map (#130)\n\n* switch to tsl robin map instead of bonxai\n\n* change method names to snake case for the hash map"
+    },
+    {
+      "sha": "b31236594f305569c8c8bd9b92f9f99d2a0fb8e5",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-05-04T15:43:56Z",
+      "message": "readme: add pip install all version\n\nAdded installation instructions for optional dependencies and clarified usage."
+    },
+    {
+      "sha": "82b1cbc3535fb7ed44301fda98fa8ba1d0fe7d03",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-05-04T15:38:31Z",
+      "message": "readme: pin rerun-sdk version for pip install\n\nUpdated rerun-sdk installation to specify version constraint."
+    },
+    {
+      "sha": "bfb03f8af4378def13df76d817c8cd9c1831acf2",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-05-01T07:03:03Z",
+      "message": "chore: bump FetchContent dependencies (#128)"
+    },
+    {
+      "sha": "83f5a4a329556228f6652ad8e7d48b67242eacbe",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-04-30T19:16:15Z",
+      "message": "ros: offline node exits once lidar buffer has been emptied (#127)\n\n* fix a potential bug that i thought i fixed on imu msgs being leftover\n\n* catch the potential race with the node dying before reg exits"
+    },
+    {
+      "sha": "44620b1901cc34a3a85d5591782e8dc801cc1890",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-04-26T11:01:41Z",
+      "message": "docs: custom css to prevent ugly links in pages"
+    },
+    {
+      "sha": "c8c57b3d60c4689ac409d0e47ebc68cabef081ed",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-04-26T10:52:05Z",
+      "message": "docs: overhaul (#126)"
+    },
+    {
+      "sha": "e2f678f59ab61215bcda0883b31ebe1c9ba7bc6c",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-04-26T01:15:06Z",
+      "message": "ros, feat: odometry at imu rate (#125)\n\n* feat: publish odometry at imu freq, when running sequentially\n\n* add a part for the imu rate odom to the docs"
+    },
+    {
+      "sha": "56614a839a587f4174d48a908f2699ca8842204f",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-04-26T00:43:57Z",
+      "message": "core: simplifications and clean up to core (#124)"
+    },
+    {
+      "sha": "f2d381f3d66b7b3519a95f5026f62c197df680b2",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-04-25T17:31:34Z",
+      "message": "Add Catch2 tests for core functionalities and related updates (#123)\n\n* add catch2 based tests to cover important core functionalities.\n\n* then related file updates\n\n* consolidate workflows"
+    },
+    {
+      "sha": "f60f611696a7d9027a09744be53977829d5f7035",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-04-15T12:02:15Z",
+      "message": "docs: move the ral supplementary docs file to shorten the url link"
+    },
+    {
+      "sha": "af81cc290cdf0c34c77e09a5aaacb73ddac1eb2b",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-02T05:50:09Z",
+      "message": "Bump pypa/cibuildwheel from 3.3.1 to 3.4.0 (#120)"
+    },
+    {
+      "sha": "87acd9f8bb76bc5e0a97951811eb55e2b7e945c6",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-03-30T15:41:57Z",
+      "message": "Python/simplifications (#119)\n\n* add some imports to the main package path\n\n* minor reordering and cleanup of dataloaders\n\n* add a profiler decorator for entire functions we want to profile\n\n* minor simplification to reduce indenting\n\n* reorganise util functions from pipeline into util. use profile decs\n\n* use sequenced dataloader immediately with the factory\n\n* fix default config dumping\n\n* fix helipr, and then fix the sequencer for working with iterators\n\n* fix helipr when trying to run ouster"
+    },
+    {
+      "sha": "02ac46a1fdf3de8cc63d9299132f6ed27eb13ad4",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-03-18T12:25:22Z",
+      "message": "Update badge links in README for ROS versions"
+    },
+    {
+      "sha": "6bfaecaa15bacd1ea27422b7bc9d36695a6ec4d8",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-03-17T12:25:49Z",
+      "message": "Docs/minor readme update (#118)"
+    },
+    {
+      "sha": "f09dc8ae0e65103173c9015336a116ac3e9772fa",
+      "author": "muvahhid kılıç",
+      "author_login": "ExpectedArgument",
+      "date": "2026-03-17T07:17:07Z",
+      "message": "Fix rosbag typestore initialization (#117)"
+    },
+    {
+      "sha": "7a37c8e3947345c68d61d12e94b32d08d036af58",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-03-03T09:45:21Z",
+      "message": "Make dependabot updates quarterly"
+    },
+    {
+      "sha": "52c60f2abf2a008ecbdcb5f23da8f1af5853e28d",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-01T20:11:51Z",
+      "message": "Bump actions/upload-artifact from 6 to 7 (#115)\n\nBumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 6 to 7.\n- [Release notes](https://github.com/actions/upload-artifact/releases)\n- [Commits](https://github.com/actions/upload-artifact/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: actions/upload-artifact\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "119db720c5d99902bc67a3a9bc71d7bff48e5332",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-01T20:11:40Z",
+      "message": "Bump actions/download-artifact from 7 to 8 (#114)\n\nBumps [actions/download-artifact](https://github.com/actions/download-artifact) from 7 to 8.\n- [Release notes](https://github.com/actions/download-artifact/releases)\n- [Commits](https://github.com/actions/download-artifact/compare/v7...v8)\n\n---\nupdated-dependencies:\n- dependency-name: actions/download-artifact\n  dependency-version: '8'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "bdbc8405f7f6a2571791c674e8a32799ef2cfb29",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-02-27T04:02:38Z",
+      "message": "py: fix potential bug in skip viz if there was an error"
+    },
+    {
+      "sha": "96b13b9385e07661f17e6ab1f70b58edafd3b06d",
+      "author": "Meher Malladi",
+      "author_login": "mehermvr",
+      "date": "2026-02-26T10:14:31Z",
+      "message": "Python: Simplify pipeline, config, add a sequencer class (#113)\n\n* add a lidar imu sequencer class that handles the out of alignment on the dataloading side itself. makes that functionality reusable elsewhere\n\n* dataloaders now return dicts instead of tuples so that the pipeline can be simplified\n\n* simplify configs to be dataclasses instead of the madness before\n\n* lio pipeline is now simplified because the IMU lidar alignment is no longer part of it \n\n* brute fix the tests because the structure has changed. tests need to be redone later"
+    },
     {
       "sha": "3298cd5481f249cfa365754bb72d0b56333aac76",
       "author": "dependabot[bot]",

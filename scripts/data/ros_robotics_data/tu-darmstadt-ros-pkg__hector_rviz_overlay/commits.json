@@ -1,12 +1,27 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-04T03:42:10Z",
+    "fetched_at": "2026-05-06T20:02:06Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "tu-darmstadt-ros-pkg",
-    "repo": "hector_rviz_overlay"
+    "repo": "hector_rviz_overlay",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "8257b2db67e0d380c31d5831d6b220662fbf4b09",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-05-01T11:02:18Z",
+      "message": "TextureOverlayRenderer uses overlay again and only renders on main viewport.\nThis is done by using viewport events in the RenderTargetListener that attaches only to the main RenderPanel and only shows the overlay during render of this viewport.\nThis fixes mouse clicks not working on interactive markers and the overlay rendering into Camera displays."
+    },
+    {
+      "sha": "e3112c3a41fd07fa4e5c953271dea72ecd3823bd",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-03-26T16:47:53Z",
+      "message": "Recreate singletons when live reloading as well."
+    },
     {
       "sha": "dd2bb60ca497c730e778085e02a49f490f66eb90",
       "author": "Stefan Fabian",

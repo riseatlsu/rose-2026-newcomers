@@ -1,12 +1,1091 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T20:19:38Z",
+    "fetched_at": "2026-05-06T19:38:24Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "IntelRealSense",
-    "repo": "librealsense"
+    "repo": "librealsense",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "9a0dd70db1a2c180b69c6c257cd2ee6120505499",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-03-24T14:35:49Z",
+      "message": "PR #14857 from Nir-Az: Push release 2.57.7 Beta to master"
+    },
+    {
+      "sha": "f15ebc5907f78278be5379cf336f9eaa8b54fec3",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-03-24T12:39:16Z",
+      "message": "Update readme.md about new APT key"
+    },
+    {
+      "sha": "fec2d156e531f417c927262818f3440cfbcde4e9",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-03-18T10:22:27Z",
+      "message": "PR #14832 from remibettan: d401_gmsl device min fw updated to 5.17.2.2"
+    },
+    {
+      "sha": "15c54d7ab6178718fb7412ebed0a286da7bb92dd",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-03-18T10:18:28Z",
+      "message": "PR #14831 from remibettan: d401_gmsl device min fw updated to 5.17.2.2\n\n(cherry picked from commit 51d7ad78e93db49f5a9145f862d8a51dad223577)"
+    },
+    {
+      "sha": "7a661f9c01a0a697f989f75efbc0b227cfd2676d",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-23T13:33:18Z",
+      "message": "Update package.xml to version 2.57.7.0"
+    },
+    {
+      "sha": "75c208ccc54e7cc527c35f4b01702be63ffe5be6",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-23T13:32:20Z",
+      "message": "Update rs.h to version 2.57.7.0"
+    },
+    {
+      "sha": "d1505a744cfb4195eb4ee8466f1b39074bef3db8",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-23T13:29:03Z",
+      "message": "PR #14756 from remibettan: correcting neon_pointcloud"
+    },
+    {
+      "sha": "f7ca396aaeecf9ecf48b50d50f799e344aff7db8",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-23T13:20:25Z",
+      "message": "PR #14755 from OhadMeir: CI initial query not in loop, remove some CI logs"
+    },
+    {
+      "sha": "9529ac6d6988e8dceca6da6af319b84fe8987da8",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-23T12:02:34Z",
+      "message": "Handle PR#14755 comment"
+    },
+    {
+      "sha": "47937d80c1ae4de86b4cad89724bb7440d221971",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-23T11:05:11Z",
+      "message": "PR #14753 from AviaAv: Stablize depth test"
+    },
+    {
+      "sha": "af42f7a2f176e8f11872204a93952e139cb69494",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-23T09:22:04Z",
+      "message": "CI initial query not in loop, remove some CI logs"
+    },
+    {
+      "sha": "1c20bd25ecaface5bbe6b80713d496922c8a3e54",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-23T10:20:22Z",
+      "message": "correcting neon_pointcloud"
+    },
+    {
+      "sha": "fb06117a333f4f50b9bd04789746d83821552cff",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-23T08:29:56Z",
+      "message": "PR #14752 from OhadMeir: Fix t2ff UT timing"
+    },
+    {
+      "sha": "ebc0f3d7de856f333788c6ebef1f5cc74c566e89",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-22T09:56:32Z",
+      "message": "Fix t2ff UT timing"
+    },
+    {
+      "sha": "5635884afb206de67e871dae92d5b7a7a3a5fcfe",
+      "author": "Avia Avraham",
+      "author_login": "AviaAv",
+      "date": "2026-02-22T13:40:13Z",
+      "message": "remove hole filling, fix prints"
+    },
+    {
+      "sha": "4897c8ded414d9fc185fb159daa3d802e6b1f406",
+      "author": "Avia Avraham",
+      "author_login": "AviaAv",
+      "date": "2026-02-22T10:27:14Z",
+      "message": "increase sampled region, remove hole filling"
+    },
+    {
+      "sha": "683f32b27dc8d97a0a1f78b609f2125926cea234",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-22T09:39:16Z",
+      "message": "PR #14747 from Nir-Az: Add agent instructions + skills"
+    },
+    {
+      "sha": "8ea6242f99301011da79c8047e0a4c82e83d9139",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-22T09:36:29Z",
+      "message": "replace more places of py -3 to pytohn 3"
+    },
+    {
+      "sha": "4fb23e38bcbbdf71ac2c13d562c119e1725fc333",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-22T09:33:55Z",
+      "message": "update python command to work on Linux and Windows"
+    },
+    {
+      "sha": "ea8dbe4b55ef5a14bc178d67ceab587ecad93596",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T18:50:20Z",
+      "message": "PR #14746 from OhadMeir: Fix unit test reading config on Linux"
+    },
+    {
+      "sha": "f4c095e6cc4aa58c2a215ec8df967a8e9d9724f3",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T15:52:33Z",
+      "message": "CR fixes"
+    },
+    {
+      "sha": "f1ed56187ed9bb917169ce29a3234ba686075feb",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T15:34:24Z",
+      "message": "PR #14748 from Nir-Az: New GH issue templates#14742"
+    },
+    {
+      "sha": "16105078f87bd48e4e48bbce985461e97e544fd0",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T15:16:40Z",
+      "message": "add skills and instructions"
+    },
+    {
+      "sha": "29a219dfcc41eec7233c604108c7d0b475d95938",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T13:53:20Z",
+      "message": "PR #14711 from GeorgeFkd: fixed exporting to textual .ply file, now interops with PCL properly"
+    },
+    {
+      "sha": "2b116118a22240f5f6bd4f5907fdf65c85414935",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-19T13:19:13Z",
+      "message": "Fix unit test reading config on linux"
+    },
+    {
+      "sha": "6d239d6522076cfe0f4c0f59e87fd1eaad236b34",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T11:43:50Z",
+      "message": "align fields"
+    },
+    {
+      "sha": "2437a552147ee047a838009d18ed3f860354c5d1",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T11:34:54Z",
+      "message": "fix co pilot comments"
+    },
+    {
+      "sha": "7feef7930cb088a344b2da0ca0751061c76bc508",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T11:33:00Z",
+      "message": "CR comments fix"
+    },
+    {
+      "sha": "1041a42210e2d1d2bad76894b37e6769a695530c",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T11:04:09Z",
+      "message": "PR #14744 from remibettan: avoid recommendation acc to pid"
+    },
+    {
+      "sha": "2695050c9aba66e2abc6048894953b4161b26660",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-19T10:24:47Z",
+      "message": "extract recommending fw logic to private method"
+    },
+    {
+      "sha": "bbebde7243f8e10581a7a02fd3aba43e4ce09c60",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T09:56:28Z",
+      "message": "PR #14737 from OhadMeir: Restore CI D555 domain if needed"
+    },
+    {
+      "sha": "6a64d2153f5c09cfd8202c4dfe0f47df192c0e2e",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-19T09:55:16Z",
+      "message": "avoiding to recommend bundle fw for mipi devices if below current fw"
+    },
+    {
+      "sha": "e50c4cc0dab496aa46c8eeb49504546b43355e40",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T09:54:37Z",
+      "message": "drop EOL and add connection type"
+    },
+    {
+      "sha": "a4d0e416e2df8baf22c26390c10985f5379c98d3",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T08:41:03Z",
+      "message": "PR #14698 from Nir-Az: Fix LibCI fail to recover MIPI device"
+    },
+    {
+      "sha": "51fa25763c2aa276ff1feb1beb2aceb913e5f8a1",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-19T08:12:50Z",
+      "message": "avoid recommendatioon acc to pid"
+    },
+    {
+      "sha": "97fddb1c21c4d4e7a08fc3a0143132649f60e048",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-19T07:46:40Z",
+      "message": "PR #14738 from remibettan: d401 gmsl inheriting from nonmonochrome commented out"
+    },
+    {
+      "sha": "122a415a0571587ccff8ef8c00a7780c3816fd0f",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-18T13:42:46Z",
+      "message": "handle PR#14737 comments"
+    },
+    {
+      "sha": "ad6d06ec484af9d76e2526eee56e5870b9d2b65a",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-18T21:04:08Z",
+      "message": "PR #14740 from Nir-Az: Stabilize ci"
+    },
+    {
+      "sha": "97d763fcd6c008f8787ec9021347a32c48f6b492",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-18T20:51:57Z",
+      "message": "new GH template"
+    },
+    {
+      "sha": "34ab6bec49f8bb9047fcc17a2d7926f4526eae28",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-18T20:11:04Z",
+      "message": "PR #14741 from alexkunin-gh: added sleep in advanced calib tests after applying calibration table"
+    },
+    {
+      "sha": "276e19f51dcd6b99436e9da9958d945d343e25ce",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-02-18T19:53:16Z",
+      "message": "added timeout in calib tests"
+    },
+    {
+      "sha": "6789490f31e68898b91869e7125322ae25b4e218",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-18T19:36:37Z",
+      "message": "allow time ufter flashing a new FW"
+    },
+    {
+      "sha": "1922ddee03de7ffe151a5287c38c6bc684dc694a",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-18T19:27:14Z",
+      "message": "allow a small delay from test end until reseting the camera"
+    },
+    {
+      "sha": "15a51727e11f31fde9a1d93940b15b50c716a4ec",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-18T14:37:03Z",
+      "message": "d401 gmsl inheriting from nonmonochrome commented out"
+    },
+    {
+      "sha": "0098696593bc8d3dabfb9e58ea07db3c27667270",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-18T13:31:26Z",
+      "message": "PR #14728 from alexkunin-gh: bigger pixel modification in advanced calibration tests"
+    },
+    {
+      "sha": "c9e34013366d62bd7e41d8ac282d7ed7e5b69352",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-18T13:09:51Z",
+      "message": "Restore CI D555 domain if needed"
+    },
+    {
+      "sha": "fde89c6bcc02837600567629ce23831db4e9e229",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-17T17:41:57Z",
+      "message": "PR #14734 from Nir-Az: Add support for python3.14 and remove EOL python 3.9"
+    },
+    {
+      "sha": "2b22a88f574e35cb9eb593c6d5ba110b88d8e625",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-17T16:16:11Z",
+      "message": "Remove redundant space"
+    },
+    {
+      "sha": "c2770f4c35b581660511c9fba63872956a143445",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-17T16:13:56Z",
+      "message": "Replace tab with spaces\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "fb0a9bc19859a97aae50af8050fba01b22b00f48",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-17T15:24:50Z",
+      "message": "update python support"
+    },
+    {
+      "sha": "c558237c1984f9ea5657eceea1b205e35cae689f",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-02-17T14:40:50Z",
+      "message": "code review fixes"
+    },
+    {
+      "sha": "f85dbc395a62f58fcb574f4e716fd51dc2a913f0",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-17T11:12:27Z",
+      "message": "PR #14731 from remibettan: is_extendable checking only extension, error handled in error handler"
+    },
+    {
+      "sha": "9edc3b445eb8592ec3c4266373c4410845530bf3",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-17T10:02:48Z",
+      "message": "PR #14733 from OhadMeir: Fix DDS devices global time stamp"
+    },
+    {
+      "sha": "4348de7e8a11fcf967bc9cca3439c08ad89bdfcd",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-17T08:35:45Z",
+      "message": "PR #14699 from OhadMeir: fix compilation of python wrapper when librs is a cmake subproject"
+    },
+    {
+      "sha": "839d88995e6153bce96ff730c45f906e6b1a3f1d",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-17T07:43:01Z",
+      "message": "Fix PR#14733 comments"
+    },
+    {
+      "sha": "76eb2e9f1b3dc82f68ded494c19cd779926f9ad8",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-17T07:15:28Z",
+      "message": "DDS devices don't truncate timestamp if time keeper not ready"
+    },
+    {
+      "sha": "54c298c0fde40ec6c7084df27f2ce3dd9e03a234",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-16T20:11:05Z",
+      "message": "Fix DDS last timestamp"
+    },
+    {
+      "sha": "53a3db5b3a881f5572d1add50d599b524dcaa728",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-16T19:27:01Z",
+      "message": "DDS devices truncate input to global time keeper"
+    },
+    {
+      "sha": "d7331a93060f0355991c604ab711d4fff5b6de8c",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-02-16T18:42:19Z",
+      "message": "bigger modification also for tare calib"
+    },
+    {
+      "sha": "04a38b09b28caf47533c5bc954ea52891b5e6bc4",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-16T12:48:44Z",
+      "message": "is_extendable checking only extension, error handled in the error handler"
+    },
+    {
+      "sha": "df12b5300407b8dde0e0172a3c21ffe3a38b997f",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-02-16T12:11:03Z",
+      "message": "increased threshold"
+    },
+    {
+      "sha": "2f60402fbd585c839aba8f12ec65f6364c29f7ad",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-02-16T11:47:50Z",
+      "message": "PR #14729 from remibettan: test-hdr-long using pipe start api instead of removed safe_start_pipe"
+    },
+    {
+      "sha": "7487e308b516159ea3ee9cf64ffa15435e5580d5",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-16T08:31:10Z",
+      "message": "using pipe start api instead of removed safe_start_pipe"
+    },
+    {
+      "sha": "3b3f95a5e598495cfd7068e3198de1a615004454",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-16T08:07:33Z",
+      "message": "PR from AviaAv: fix silenced warning"
+    },
+    {
+      "sha": "eb4197c76c053efce605d06e010e66604e3f2db5",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-02-16T08:07:07Z",
+      "message": "bigger modification"
+    },
+    {
+      "sha": "3ecfed77caeb028030fe3f592d6115daf639a046",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-16T08:02:25Z",
+      "message": "PR  #14727 from Nir-Az: handle - timed out waiting for devices to be removed"
+    },
+    {
+      "sha": "c40c1df20e73e77db9e07d5e2e8c8e9ed3011522",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-15T18:06:55Z",
+      "message": "ignore device that change it's connection ype"
+    },
+    {
+      "sha": "3895af000bdb7b259158d0a9fb5ca48073f4b491",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-15T18:01:40Z",
+      "message": "save device connection type"
+    },
+    {
+      "sha": "722e48c50fa48ff0cb47f24ddcfaa786d7b985be",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-15T17:44:44Z",
+      "message": "handle - timed out waiting for devices to be removed"
+    },
+    {
+      "sha": "468ad00972abebfa4126ae1ebf392f5f6654211c",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-11T14:39:26Z",
+      "message": "handle CR comments"
+    },
+    {
+      "sha": "5f498a8a7168cc3ffb73972ef0e08f46945ec8a4",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-08T20:08:14Z",
+      "message": "check return code"
+    },
+    {
+      "sha": "d5c7a3ecd57776496af6f54a25e6626cefa01723",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-08T14:47:55Z",
+      "message": "handle recovery"
+    },
+    {
+      "sha": "19a0bf0bdd0d1753fc8ca22748c879b9d4fb4878",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-08T13:52:18Z",
+      "message": "print version only if supported"
+    },
+    {
+      "sha": "0ff82237b0f173f51c49ea0d632b8f85917089c0",
+      "author": "Avia Avraham",
+      "author_login": "AviaAv",
+      "date": "2026-02-15T14:27:38Z",
+      "message": "fix silenced warning"
+    },
+    {
+      "sha": "f890c6513d3aebbb0599b3fc6c87bdc199fb8131",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-15T12:18:42Z",
+      "message": "PR #14723 from Nir-Az: [LibCI] Fix handling None ports"
+    },
+    {
+      "sha": "21e5e2c865a32b1c4ea09f0d3af3212d573ccef6",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-15T12:00:12Z",
+      "message": "do not accept new devices durin run"
+    },
+    {
+      "sha": "780ba6de03311ff52d69cde30d837f5598e432e5",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-15T10:25:04Z",
+      "message": "PR #14722 from Nir-Az: DDS adapter force kill - fix indent"
+    },
+    {
+      "sha": "cf57a41e0e43c27c51358dd4eb2420b4d3d0cfed",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-15T10:19:48Z",
+      "message": "indent"
+    },
+    {
+      "sha": "fd92980339ba9bf02bc1aa32b40ac18b5cfd2518",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-15T07:20:07Z",
+      "message": "PR #14713 from Nir-Az: [LibCI] Force kill rs-dds-adapter if stay alive"
+    },
+    {
+      "sha": "2f18d7c8a267cc8a0cb30ff45d746a7147777ce4",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-15T07:19:32Z",
+      "message": "PR #14717 from Nir-Az: Wait for device at end of fw update process"
+    },
+    {
+      "sha": "2eb551053e95d78d1238187cf79b1c44bcb0e11f",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-12T19:15:25Z",
+      "message": "revert to 15 sec"
+    },
+    {
+      "sha": "6f4f7f4707a46306258e109b64c5f24d191e5072",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-12T15:46:08Z",
+      "message": "CR fixes"
+    },
+    {
+      "sha": "2119f826987ae8ef8e4c041ffdf19396f298925f",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-11T14:34:03Z",
+      "message": "force kill rs-dds-adapter if stay alive"
+    },
+    {
+      "sha": "76d11b6941a71230dc4f9f49f615db7d55f5350a",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-02-12T19:06:12Z",
+      "message": "PR #14707 from remibettan: domain 123 replaced in all not live dds tests to domain in config file"
+    },
+    {
+      "sha": "c7583467b01266bfdfdfdbe28e2a44db545d76e1",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-12T14:53:36Z",
+      "message": "PR #14716 from AviaAv: Fix error on recording load"
+    },
+    {
+      "sha": "66e1c30fa3e327bbfd3b9cafcd7ae330bfc7d8fa",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-12T14:15:36Z",
+      "message": "wait for device at end of fw update process"
+    },
+    {
+      "sha": "0c43846cd703fbd7c18f449d44f18e19dd2dd8e1",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-12T12:53:49Z",
+      "message": "PR #14715 from OhadMeir: Flexible topic support up to 32KB"
+    },
+    {
+      "sha": "5b291413916d98366db5acd3abaa907167de0721",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-02-12T08:14:42Z",
+      "message": "PR #14709 from remibettan: avoid toggling adv mode via adv controls when streaming"
+    },
+    {
+      "sha": "397a0b8f7643d2760ebb91c433108fe15a345050",
+      "author": "Avia Avraham",
+      "author_login": "AviaAv",
+      "date": "2026-02-12T07:56:17Z",
+      "message": "Fix error on recording load"
+    },
+    {
+      "sha": "3862c185a39bdb4842c6b0942e512666f9af8e18",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-12T07:16:28Z",
+      "message": "Fix typos in doc\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "0707aea72dde3e7bc4c74f9ca7e7d78db8b9faf6",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-11T18:20:43Z",
+      "message": "PR #14710 from Nir-Az: Default preset enable + emitter freq remove for  d401"
+    },
+    {
+      "sha": "e16da08bd61ca4960eb5b72a06946613941f7dcd",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-10T19:52:38Z",
+      "message": "Allow modifying DDS device initialization timeout from config"
+    },
+    {
+      "sha": "2e8819eb0839222e9a61c2560759ef242b97ee66",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-11T13:04:22Z",
+      "message": "Close notification reader on initialization timeout"
+    },
+    {
+      "sha": "2f2ff3fa2c791133996b9b1c61400b21a54c032e",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-10T16:36:04Z",
+      "message": "Update flexible topic to size 32KB"
+    },
+    {
+      "sha": "e416a199a9011bc298b4f3a328b9f0fdb318b751",
+      "author": "GeorgeFkd",
+      "author_login": "GeorgeFkd",
+      "date": "2026-02-11T12:40:42Z",
+      "message": "fixed exporting to textual .ply file, now interops with PCL properly"
+    },
+    {
+      "sha": "04d084136de7f44a714981b352c82fa4a9303bc9",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-11T09:45:36Z",
+      "message": "add a test that check supported SKUs for emitter freq"
+    },
+    {
+      "sha": "9fc969810ccc1a88ce90c32e5db457b242d6b6f6",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-11T09:30:49Z",
+      "message": "removing useless const"
+    },
+    {
+      "sha": "498e3c223db9a548db515bfa31c418aeeb0ef39d",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-11T09:15:04Z",
+      "message": "avoid toggling adv mode via adv controls when streaming"
+    },
+    {
+      "sha": "4acf76651cd3e323e4080b377bd24d1317db42d7",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-11T08:23:43Z",
+      "message": "fix default preset for D401"
+    },
+    {
+      "sha": "978c1a745aa32d0063e882527ba0893d797b1932",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-11T08:22:48Z",
+      "message": "handle color intrinsic special case for D401"
+    },
+    {
+      "sha": "a1506eda8f3231ed1ee14d21cde9fa5bdb034cd5",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-11T08:21:56Z",
+      "message": "disable emitter freq for D401"
+    },
+    {
+      "sha": "3372853006af57de37da8658b2fe33ccbb565094",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-11T07:28:50Z",
+      "message": "PR #14704 from remibettan: .github/agents/ path added to gitignore file"
+    },
+    {
+      "sha": "7853f7c564a837f44eb139078a57a265df238e94",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-10T15:22:03Z",
+      "message": "PR #14705 from ashrafk93: d555 test fw"
+    },
+    {
+      "sha": "5777aae85ef31919e0d44b9fad34052e61fb718d",
+      "author": "Ashraf Kattoura",
+      "author_login": "ashrafk93",
+      "date": "2026-02-10T11:40:21Z",
+      "message": "d555 test fw"
+    },
+    {
+      "sha": "e49249d53fa4232831085179e895b3e3a0275e8b",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-10T10:14:56Z",
+      "message": ".github/agents/ path added to gitignore file"
+    },
+    {
+      "sha": "c353f4271d6fa3d43d802f92a861823d73f1ca46",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-02-09T10:55:03Z",
+      "message": "PR #14665 from remibettan: viewer advanced mode toggling during stream fix"
+    },
+    {
+      "sha": "86a4448e7d49e77df7b8fa239409c6c0ccefa51a",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-09T08:33:50Z",
+      "message": "PR #14700 from AviaAv: Increase depth test timeout"
+    },
+    {
+      "sha": "2958645cb0c5434cb19e22b9907fbee6217a3077",
+      "author": "Avia Avraham",
+      "author_login": "AviaAv",
+      "date": "2026-02-09T07:31:32Z",
+      "message": "increase depth test timeout"
+    },
+    {
+      "sha": "828b454790974c05e41f53f8180c2a8791dae8c0",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-08T20:42:21Z",
+      "message": "viewer - disabling advanced mode toggling while streaming"
+    },
+    {
+      "sha": "87a25b83d45fd40a804ce6dc37214ff34b3c9083",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-04T14:12:13Z",
+      "message": "aikido comment"
+    },
+    {
+      "sha": "d2f42ae6828ac17559bc47565e3eac043eefe28c",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-04T12:47:07Z",
+      "message": "code review fixes"
+    },
+    {
+      "sha": "41e9cc55f92a93d3b22146ee140828a37aa4977b",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-03T12:12:48Z",
+      "message": "exception thrown when hw monitor has null data"
+    },
+    {
+      "sha": "ea4ec7682b83ff36febf14fc53964a4654043e1d",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-02T14:39:54Z",
+      "message": "using hw reset function instead of calling directly to hwm cmd"
+    },
+    {
+      "sha": "bcfb8d21db4cba0b86f22066f2f64b7e497c5409",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-02T12:55:27Z",
+      "message": "repopulate options for depth sensor after advanced mode toggled"
+    },
+    {
+      "sha": "ee47a63feecce66e1e3df5f6abfd8da33b40d6d6",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-27T13:45:41Z",
+      "message": "depth_units register action passed to adv mode class"
+    },
+    {
+      "sha": "209ac498cd4f63c396f835dbf9dc83d7f992d0b7",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-08T15:29:06Z",
+      "message": "fix compilation of python wrapper when librs is a cmake subproject"
+    },
+    {
+      "sha": "c9eb97ea787ff54193a8d49e1802a1c518157453",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-02-08T09:41:46Z",
+      "message": "PR #14691 from remibettan: Removing YUYV to Y8 in mapping to color"
+    },
+    {
+      "sha": "3b9d391ad738554ba687004e93dc8eb88453ea61",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-08T07:47:58Z",
+      "message": "PR #14690 from OhadMeir: Add global timestamp handling to DDS devices"
+    },
+    {
+      "sha": "e0c384135971ee8057be53195f7fd4d2dad6a845",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-05T14:06:17Z",
+      "message": "empty commit"
+    },
+    {
+      "sha": "62a6af2369e4adf901fe5cb1135a6d910d6a1ea9",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-04T13:45:50Z",
+      "message": "Minimal FW version for D436 update (#14688)"
+    },
+    {
+      "sha": "d2a42ccb653d5f6f2b35aaaa8e30528ce86a2314",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-05T12:59:05Z",
+      "message": "Handle PR#14690 comments"
+    },
+    {
+      "sha": "20f6f72a1113b487523fc939ab5482655660d5cc",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-05T09:13:10Z",
+      "message": "Fix unit test"
+    },
+    {
+      "sha": "4bba0d51c7fe89eac1239359b55bb31779acd537",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-05T08:28:37Z",
+      "message": "Add global timestamp handling to DDS devices"
+    },
+    {
+      "sha": "bd7ff0e96f3f1bc59ffedb9888c77e07cab59ff3",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-04T13:45:50Z",
+      "message": "Minimal FW version for D436 update (#14688)"
+    },
+    {
+      "sha": "02298578ad13bbf2345d34cc1f0402905da1a5cc",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-04T12:39:35Z",
+      "message": "PR #14684 from Nir-Az: Increase enumeration time in LibCI and add more logs info\n\n* increase enumeration time in LibCI and add more logs info\n\n* rslog condition\n\n* always enable rslog at discovery for now\n\n* fix wrong indent\n\n* condition debug logs with --debug flag\n\n* remove redundent inner loop"
+    },
+    {
+      "sha": "fba49b73586d8cbfcb6b6adc024b29b0e3ae36d2",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-04T09:32:30Z",
+      "message": "PR #14663 from AviaAv: Enable basic depth test"
+    },
+    {
+      "sha": "0baea380e5841923dd25709dcd2422747599fde1",
+      "author": "Avia Avraham",
+      "author_login": "AviaAv",
+      "date": "2026-02-04T09:27:08Z",
+      "message": "Update comments, adjust timeout"
+    },
+    {
+      "sha": "021d60d1bc2ef08dcdfdce7d929892a628c03bbc",
+      "author": "Avia Avraham",
+      "author_login": "AviaAv",
+      "date": "2026-02-04T09:26:46Z",
+      "message": "Enable depth test"
+    },
+    {
+      "sha": "01cc6c4f670ff8c2d0a7d6103c6aa3ce5deda994",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-02-04T08:39:15Z",
+      "message": "PR #14686 from remibettan: avoid from discarding the whole device because motion sensor failure"
+    },
+    {
+      "sha": "ce28f84ac2fabc2cb1ab75b701328ecb8ff50742",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-02-04T08:38:36Z",
+      "message": "PR #14683 from remibettan: D400 mipi improvement wrapper for options watcher pause unpause"
+    },
+    {
+      "sha": "61bdbb5dad079514cb413f004d92dd501d7d1f95",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-03T14:19:44Z",
+      "message": "register_gyro_sensitivity method added in d400-motion"
+    },
+    {
+      "sha": "e14bf7aa956092f976f4606e7d928032a1264dc7",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-03T12:32:35Z",
+      "message": "creating profiles matcher without motion streams if motion failed"
+    },
+    {
+      "sha": "321200158e75522f529a3d7f283e67d50aba66fe",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-03T12:09:06Z",
+      "message": "avoid from discarding the whole device because motion sensor failure"
+    },
+    {
+      "sha": "9b87389ac1b5e544853e99c929fec0a44a54d0db",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-02-03T06:58:26Z",
+      "message": "adding options watcher pause guard"
+    },
+    {
+      "sha": "26ce6dac15a6fe09f977c4bda6d8d46fe74c3405",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-02T12:41:17Z",
+      "message": "PR #14677 from OhadMeir: Add sdk-domain-id flag to rs-dds-config\n\n* Add --sdk-domain-id flag to rs-dds-config tool\n\n* Add test-dds-config"
+    },
+    {
+      "sha": "e9c2afd4037ddfebe4987be9211198e373b3641c",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-02-02T12:30:06Z",
+      "message": "PR #14664 from remibettan: Mipi fixing fw update\n\n* linux backend - get device capabilities only once\n\n* update signed fw for mipi via unsigned fw api\n\n* pausing options watcher of each mipi sensor during FW update\n\n* update signed fw via d400_mipi_device\n\n* improving viewer logs, adjusting process for mipi recovery\n\n* rs-fw-update tool refactor and using api for mipi\n\n* mipi unsigned fw - also pausing options watcher\n\n* Update typo tools/fw-update/rs-fw-update.cpp\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>\n\n* few semantic corrections\n\n* include added\n\n* code review corrections\n\n---------\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "3dc9be12a25f3833b57ef72d37ac18b72d0f262b",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-02-01T15:32:12Z",
+      "message": "PR #14678 from AviaAv: Check is streaming on viewer close"
+    },
+    {
+      "sha": "4d02754fb13b840ad05bb530f426591369f448cc",
+      "author": "Avia Avraham",
+      "author_login": "AviaAv",
+      "date": "2026-02-01T13:06:28Z",
+      "message": "add is streaming condition"
+    },
+    {
+      "sha": "de0a09a280f76c030e3312a4a4796eea77160b12",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-02-01T10:39:09Z",
+      "message": "PR #14672 from akunin: enable calib for D457 and advanced tests"
+    },
+    {
+      "sha": "f93e1cf5a2354deae0ab1d99f93b383de7e005e2",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-02-01T10:27:53Z",
+      "message": "PR #14676 from remibettan: D401 gmsl color formats to left ir"
+    },
+    {
+      "sha": "4318101e35c928105ff6b936a7d73d10e923342f",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-02-01T09:59:53Z",
+      "message": "code review fixes"
+    },
+    {
+      "sha": "25a9e8e8d8d304a1c396cd2097cd3c0b4f448d0f",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-02-01T09:41:28Z",
+      "message": "PR #14671 from Nir-Az: Align development to master"
+    },
+    {
+      "sha": "e2c0b27f7cfb91500e2159a7ea876d8fa73ef78e",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-01-31T20:33:11Z",
+      "message": "Apply typo suggestion from @Copilot\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "38f28ccc149c8a6f7a6c7dc39c3965d85c6f7df1",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-31T20:16:58Z",
+      "message": "adjusting stream in mipi w/a for nonmonochrome"
+    },
+    {
+      "sha": "8c381e2fc7222d6494e335ee407a94f1ce7cf172",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-31T17:33:20Z",
+      "message": "PR #14673 from OhadMeir: Enable hw-reset tests for D555"
+    },
+    {
+      "sha": "f18a52ff855fc8515b16c4b4713769b121bdb3b5",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-30T13:17:44Z",
+      "message": "increased calib timeout back"
+    },
+    {
+      "sha": "a8cf92f565c62555866e4a8997fd683ba26273ea",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-30T11:01:37Z",
+      "message": "added timeout checks for occ and tare"
+    },
+    {
+      "sha": "5ac4356de09ee59e8d1ac6203f75f0452fb2f3b1",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-30T07:17:46Z",
+      "message": "higher threshold"
+    },
+    {
+      "sha": "b87b0fcd12a7f680f1eb6af378693891692fe1f0",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-29T16:55:58Z",
+      "message": "enable calib for D457 and advanced tests"
+    },
+    {
+      "sha": "acf21844095789a0962bf92ef7003752b761c7f6",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-29T14:04:42Z",
+      "message": "making the mipi uyvy to yuyv hack in d400-monochrome, as done in d400-color"
+    },
+    {
+      "sha": "08e40299d97d696b250cb2db9590734ddbc017d7",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-01-12T09:47:10Z",
+      "message": "Enable hw reset tests for D555"
+    },
+    {
+      "sha": "57b270dd3d34323bfc35f7434ed707d115f879cb",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-29T10:06:14Z",
+      "message": "reset patch number on dev"
+    },
+    {
+      "sha": "7f9fbc6ccac907a5e3a6a78848fae32a9c417c82",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-29T10:05:06Z",
+      "message": "reset patch number on dev"
+    },
+    {
+      "sha": "603bccc951d83e8244461a9411fd2a949dae1b3c",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-29T10:03:00Z",
+      "message": "Merge remote-tracking branch 'origin/master' into align-development-to-master\n\n# Conflicts:\n#\tdoc/support-matrix.md"
+    },
     {
       "sha": "78cb605b11f5ba80176e7b8d70292f76ba625565",
       "author": "Nir Azkiel",
@@ -64,11 +1143,144 @@
       "message": "Merge remote-tracking branch 'origin/r/257_6'"
     },
     {
+      "sha": "3c2b70960fa152c08581f10135bc47dbb629dd97",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-01-28T09:35:46Z",
+      "message": "PR #14658 from remibettan: make d401 usb device appear as D401 instead of D405"
+    },
+    {
+      "sha": "a5c00ddaf281fb4c993c391e827993315ba590ea",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-01-28T09:13:10Z",
+      "message": "PR #14657 from remibettan: DDS imu_type new field from device_info notification"
+    },
+    {
+      "sha": "c8bd4d38ceaf074cb3f5dd68172a07be043d801d",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-27T10:51:10Z",
+      "message": "cr"
+    },
+    {
+      "sha": "f0c0a7be280ff5146bd68a965e78cbe1449732c7",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-27T10:27:22Z",
+      "message": "semantic changes"
+    },
+    {
+      "sha": "00a25687b4b25c9e337067a0d993c6e7de459fef",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-27T10:18:32Z",
+      "message": "adjusting D401 name in USB"
+    },
+    {
+      "sha": "0c301651083a0d028b14eaf095ad8ce726268efd",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-01-28T07:28:50Z",
+      "message": "PR #14655 from Nir-Az: Reduce LibCI Hub Sleep on change time"
+    },
+    {
+      "sha": "c9cf47dbde111650fbed4c9ebc6b47632ee189bf",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-27T14:11:30Z",
+      "message": "Merge branch 'development' into sleep-on-change"
+    },
+    {
+      "sha": "f85a7becd48a667c348ac701668c46170bb9a224",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-01-27T14:10:43Z",
+      "message": "PR #14656 from OhadMeir: Stop notification reader when DDS device goes offline"
+    },
+    {
+      "sha": "896fc58ef716f9d0d22be2c5b8afcd828528f9cf",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-27T09:47:02Z",
+      "message": "using new field from device_info - when available"
+    },
+    {
+      "sha": "0f4f6c32df5e5b8aaf4f4ce55b8b2964ea59314d",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-01-27T10:52:03Z",
+      "message": "PR #14605 from remibettan: matching d401_gmsl defaults to d405 defaults\n\nCo-authored-by: Nir Azkiel <nir.azkiel@intel.com>"
+    },
+    {
+      "sha": "c54975d4e540a053c6df74bcf09b633b1ba2923f",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-27T08:54:51Z",
+      "message": "Merge branch 'development' into sleep-on-change"
+    },
+    {
       "sha": "9a22c6001db6dc23d5e2c9098e9536a0b1bb4536",
       "author": "Nir Azkiel",
       "author_login": "Nir-Az",
       "date": "2026-01-27T05:02:48Z",
       "message": "Update support-matrix.md"
+    },
+    {
+      "sha": "da049ef18220258a8c396ee7ecb243877de99e04",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-27T05:02:07Z",
+      "message": "Update support-matrix.md"
+    },
+    {
+      "sha": "405b5f4b731b298a003cd6902adbae56f6bc5fbc",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-01-26T14:28:18Z",
+      "message": "PR #14650 from remibettan: Enabling failing sensors (#14650)\n\n* enabling partial devices by default - except for dds\n\n* enabling failed sensors\n\n* adding exception details to log message\n\n* semantic change\n\n* log error added in case IMU type not recognized\n\n* failing motion sensor if IMU type is unknown\n\n* cr"
+    },
+    {
+      "sha": "7f6e0942a0bc751a6268994f8e8321e50ad2111a",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-26T12:24:58Z",
+      "message": "sleep once for all hubs change"
+    },
+    {
+      "sha": "a24e77cca65abb0b4a6c251deddf69c0dbdb22cf",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-25T13:12:53Z",
+      "message": "PR# 14612 from Nir-Az : rs-terminal can now handle Integer type and some enhancements\n\n* add Integer handling\n\n* add size check\n\n* fix backspace\n\n* add verbose flag\n\n* add new flag and missing flags to readme\n\n* handle backspace on SSH terminal\n\n* fix security comments\n\n* moved shared code to a helper func"
+    },
+    {
+      "sha": "1ef4cc53acf832a15b3d219aaad8a6e83b7aab0e",
+      "author": "김민규",
+      "author_login": "ludwig7959",
+      "date": "2026-01-25T13:01:15Z",
+      "message": "PR#14596 from ludwig7959 : Add L4T 36.4.7 to JetPack 6 branch (#14596)\n\n* Add L4T 36.4.7 to JetPack 6 branch\n\n* Add L4T 36.4.7 in the description\n\n---------\n\nCo-authored-by: Nir Azkiel <nir.azkiel@intel.com>"
+    },
+    {
+      "sha": "1646ac9103b0fe04672360f1d53ab52d9c780196",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-25T11:19:30Z",
+      "message": "PR #14647 from ipilchin1: Skip all 60FPS configurations."
+    },
+    {
+      "sha": "8590cc99943c11d3f38ef2b72333479c8332e222",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-25T11:19:08Z",
+      "message": "Merge branch 'development' into intra-camera-sync-test-v2"
+    },
+    {
+      "sha": "3b07c5d6a5643889ef44fa90fe32d786178be6e9",
+      "author": "ipilchin1",
+      "author_login": "ipilchin1",
+      "date": "2026-01-25T10:34:21Z",
+      "message": "Skip all 60FPS configurations."
     },
     {
       "sha": "3d264cad1da6503364e214613eaa01d6ab92b62e",
@@ -85,6 +1297,20 @@
       "message": "PR #14639 from Nir-Az/ Update installation_jetson.md key\n\n(cherry picked from commit dcf7475724aa09fbea6513c42d5d601ce51eb1b7)"
     },
     {
+      "sha": "dcf7475724aa09fbea6513c42d5d601ce51eb1b7",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-22T14:53:51Z",
+      "message": "PR #14639 from Nir-Az/ Update installation_jetson.md key"
+    },
+    {
+      "sha": "7963100bff9c01b8ebf2fa75e156c7fb64f52e56",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-22T14:53:12Z",
+      "message": "Update installation_jetson.md key"
+    },
+    {
       "sha": "6c9df8292a03def593114b759fa5f5be54a9868d",
       "author": "Nir Azkiel",
       "author_login": "Nir-Az",
@@ -99,6 +1325,510 @@
       "message": "PR #14618 from ashrafk93: update public key instructions\n\n(cherry picked from commit 2c6e93259dc04d3292be78f08d21fcec249e4992)"
     },
     {
+      "sha": "ac59dc7077403a04e5d3607a0d2dd74d91ed69a4",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-22T13:48:53Z",
+      "message": "PR #14637 from ipilchin1: Fix AE convergence test conditions"
+    },
+    {
+      "sha": "95b5d095d59a6427f5cea97469f226276e4a9102",
+      "author": "ipilchin1",
+      "author_login": "ipilchin1",
+      "date": "2026-01-22T12:54:13Z",
+      "message": "Re-enabled test-intra-camera-sync for D455 only and re-enabled depth_ae_convergence with a 90% pass threshold."
+    },
+    {
+      "sha": "9adc52c21cca29471f9584778c2eb3775ca689ce",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-22T10:45:12Z",
+      "message": "PR #14630 from ipilchin1: Enabled test-intra-camera-sync and test-depth_ae_convergance"
+    },
+    {
+      "sha": "2c6e93259dc04d3292be78f08d21fcec249e4992",
+      "author": "ashrafk93",
+      "author_login": "ashrafk93",
+      "date": "2026-01-22T09:12:10Z",
+      "message": "PR #14618 from ashrafk93: update public key instructions"
+    },
+    {
+      "sha": "cce20af32913cc7d6d186071593abad9f05a8281",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-22T07:37:47Z",
+      "message": "PR #14631 from Nir-Az: Update Doxyfile - Remove Intel"
+    },
+    {
+      "sha": "e324c5eb574ecb8c8f679c9b6478cd0616bf20af",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-21T18:21:14Z",
+      "message": "Update doxyfile"
+    },
+    {
+      "sha": "9265b5564683d2d22bef776c869ed0308facc2b2",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-21T18:16:22Z",
+      "message": "Update doxyfile - Remove Intel"
+    },
+    {
+      "sha": "21901cc6282b401e9ab371fdd7c8ba2b7a59ea6b",
+      "author": "ipilchin1",
+      "author_login": "ipilchin1",
+      "date": "2026-01-21T14:44:18Z",
+      "message": "Enabled test-intra-camera-sync for D455 only and re-enabled depth_ae_convergence with a 90% pass threshold."
+    },
+    {
+      "sha": "84e031091ffc22b0468b3e2a238a64806dae32d1",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-21T14:11:56Z",
+      "message": "Update lrs_options-to-html.py - remove Intel"
+    },
+    {
+      "sha": "0a61068bd0e299581af7c6c4b21697e1ab147ab9",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-21T10:32:01Z",
+      "message": "PR #14591 from Nir-Az: Docs refinements"
+    },
+    {
+      "sha": "4bcc9ec5c058f44f7ae84649e631ae50d139a3c4",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-21T10:28:00Z",
+      "message": "Update minimal Visual Studio version to 2019"
+    },
+    {
+      "sha": "d38d1ead8eae93feb66caa0ee11a6fc5e264af2c",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-20T20:47:30Z",
+      "message": "PR #14627 from alexkunin-gh/akunin: disable advanced calib tests"
+    },
+    {
+      "sha": "d6cbdd2b47c912929bcabb14fd7bd64fbbd92bba",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-20T20:09:39Z",
+      "message": "disable advanced calib tests"
+    },
+    {
+      "sha": "cdddd3e20e1319fbd70aa5eeda68a38082103c53",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-20T19:14:13Z",
+      "message": "PR #14626 from Nir-Az: Disable test-intra-camera-sync.py until stabilized"
+    },
+    {
+      "sha": "eeeccfad1528b799bfa9a16fe143f171e0edbb7c",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-20T19:12:56Z",
+      "message": "disable test-intra-camera-sync.py"
+    },
+    {
+      "sha": "9de4714f05eb02d7b23fcb816ff2375f6110fa34",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-20T19:10:40Z",
+      "message": "PR #14625 from Nir-Az: disable test-depth_ae_convergence.py until stabilized"
+    },
+    {
+      "sha": "f09fcc13edb47d409efb6545725b3eae726e2e58",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-20T19:08:14Z",
+      "message": "disable test-depth_ae_convergence.py"
+    },
+    {
+      "sha": "6bdc088cfed5a52a7c8cf3d4cb1436b155f3322b",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-20T13:47:10Z",
+      "message": "PR #14621 from ipilchin1: Enable Depth AE Convergence Test with Firmware Version Check"
+    },
+    {
+      "sha": "2a00bfb7460e2cba4fea0f40c61c6e00a8dbe9c2",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-20T13:46:20Z",
+      "message": "PR #14620 from ipilchin1: Add intra-camera depth-color synchronization test"
+    },
+    {
+      "sha": "3411902cadf2178afaaa3267f73c3ed0db9aa4ae",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-20T09:08:07Z",
+      "message": "PR #14611 from alexkunin-gh: added back test.fail() in occ calib tests"
+    },
+    {
+      "sha": "baf29ad72c3f70726466ab41f20157c7c7c04abb",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-20T06:55:56Z",
+      "message": "revert test fail"
+    },
+    {
+      "sha": "fbd7a4b3ab8351d4c4716b3eaef0ed7366dadb08",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-20T05:35:49Z",
+      "message": "PR #14622 from remibettan: Fix imu issue"
+    },
+    {
+      "sha": "cd394336388933d5b4b76f0a98a8a5a2a8dc9e57",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-19T21:07:55Z",
+      "message": "typo"
+    },
+    {
+      "sha": "3b85c3103b829154bee8ae8184a5f3b91af7e763",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-19T20:15:22Z",
+      "message": "updating d500 device_capabilities with imu type"
+    },
+    {
+      "sha": "6dd4f70829f84779c8edde9192e579706f508d8d",
+      "author": "ipilchin1",
+      "author_login": "ipilchin1",
+      "date": "2026-01-19T12:27:02Z",
+      "message": "Add intra-camera depth-color synchronization test"
+    },
+    {
+      "sha": "1a82a2eb01d6c6b3245d5aec10f73f040c5cbd90",
+      "author": "ipilchin1",
+      "author_login": "ipilchin1",
+      "date": "2026-01-19T14:40:05Z",
+      "message": "Enable AE convergence test with firmware version check for FW > 5.17.0.10 and D457 support"
+    },
+    {
+      "sha": "d0c8b13d33bd14cd903e54f5e7d144c480ba5847",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-19T11:23:42Z",
+      "message": "PR #14616 from remibettan: moving d400 data from ds common to d400 scope"
+    },
+    {
+      "sha": "9685a76b6aa3a1c82c34573eb938dbe99102fe68",
+      "author": "remibettan",
+      "author_login": "remibettan",
+      "date": "2026-01-19T10:10:22Z",
+      "message": "Update src/ds/d400/d400-device.cpp\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "737a34070763e7554a0735cbc0a877c9618c8372",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-19T10:07:02Z",
+      "message": "moving d400 data from ds common to d400 scope"
+    },
+    {
+      "sha": "7b4e5f958bc41f3dc1bfe698996b9ec12cf98223",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-19T10:04:55Z",
+      "message": "PR #14602 from remibettan: Add imu to cam info"
+    },
+    {
+      "sha": "8c74825c20bd803ab0b5cd23566af73d53a579c1",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-19T10:02:19Z",
+      "message": "enum replaced by constexpr"
+    },
+    {
+      "sha": "6036905571c443c814c49f10e81facf326b490d4",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-19T09:47:43Z",
+      "message": "print to log.d"
+    },
+    {
+      "sha": "27c51b65b06f6fe75c74298b1029abcaddf62637",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-19T09:45:37Z",
+      "message": "PR #14598 from OhadMeir: Better handling of DFU errors for DDS devices"
+    },
+    {
+      "sha": "5bd8c1e9616d87cb0eac038e075bab4ae07d7504",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-19T09:44:59Z",
+      "message": "PR #14613 from OhadMeir: Add test to detect DDS camera on CI runs"
+    },
+    {
+      "sha": "8eefc851d9c9839e338e60ebb9597361e66402f1",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-18T18:10:04Z",
+      "message": "revert test fail"
+    },
+    {
+      "sha": "aac71321592b778bcbf56990b675cb412a8ec505",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-18T13:29:05Z",
+      "message": "2 iterations for D457 occ"
+    },
+    {
+      "sha": "b814c740f96c80ad2a4b5a044a31640cef3e3f6f",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-18T12:19:41Z",
+      "message": "update copyright year"
+    },
+    {
+      "sha": "d1843c57d6dfd141a3164edc8716b8ec8ccb2a4d",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-01-18T12:11:12Z",
+      "message": "Add test to detect DDS camera on CI runs"
+    },
+    {
+      "sha": "5a1704fc469f1416ba770f65966a0efe8e5bcaf7",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-01-18T09:00:56Z",
+      "message": "handle PR comments"
+    },
+    {
+      "sha": "8bc5fa11a426159f78b2aafb45acbe0f5e4033b5",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-18T07:17:34Z",
+      "message": "making the gvd offsets enum both for d400 and d500, with respective namespace to avoid ambiguities"
+    },
+    {
+      "sha": "8b229f71fd0f2c05238487c5602dd861535ad265",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-18T06:53:44Z",
+      "message": "imu type print added in unit test"
+    },
+    {
+      "sha": "ac9793ba2ac9aa8f3d8cc36ba24f19b7e40371ec",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-17T19:04:52Z",
+      "message": "D457 calib w/o host assistance"
+    },
+    {
+      "sha": "d69176d0e18881fef8e6bd5f0f63ae0ca7810fb9",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-17T17:25:40Z",
+      "message": "try to enable D457"
+    },
+    {
+      "sha": "410999bae64e2efb2b00af3fa84b1734f586fe6d",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-14T14:46:47Z",
+      "message": "removing ambiguity and cr"
+    },
+    {
+      "sha": "03613376214906e9aa0dd711a5a97a58536ca779",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-15T07:24:54Z",
+      "message": "PR #14599 from remibettan: correcting system call in linux and ios open_url"
+    },
+    {
+      "sha": "8f9e01fb0ad445eb623f8a28b3108fbc89a39613",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-14T14:41:48Z",
+      "message": "PR #14603 from OhadMeir: Disable d400-emitter-on-off test till fixed"
+    },
+    {
+      "sha": "275981285e785776262f844a81692a6fb111bcf9",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-01-14T14:35:53Z",
+      "message": "Disable d400-emitter-on-off test till fixed"
+    },
+    {
+      "sha": "f0b1bc1af7f055f7a93ade24cc96471703e82487",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-14T14:12:48Z",
+      "message": "adding imu type to enum to_string api"
+    },
+    {
+      "sha": "0a4c309d6e0e7b8df5312690c661a8c40f145bbf",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-14T13:41:38Z",
+      "message": "PR #14597 from AviaAv: Update fastapi version for REST API"
+    },
+    {
+      "sha": "0bcee8185e2c7dc0059928e9515cbe3168bb422f",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-14T13:37:08Z",
+      "message": "adding imu type in camera info api"
+    },
+    {
+      "sha": "fdb50aceff05d28cfd2c15837e8026d5ec36b861",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-14T13:28:03Z",
+      "message": "avoid nullptr segfault"
+    },
+    {
+      "sha": "620c77998bf68cad84d0d31c17a4b4f4772459b9",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-14T10:53:08Z",
+      "message": "checking url valid before system call"
+    },
+    {
+      "sha": "fec5997b28900ae09f216c26be6ab5b1834c4a65",
+      "author": "Ohad Meir",
+      "author_login": "OhadMeir",
+      "date": "2026-01-14T13:19:30Z",
+      "message": "PR #14496 from ttkhuong: Add D400 emitter-on-off test"
+    },
+    {
+      "sha": "ad275a3224e7e1adddd85a61c76b93d41972f8ed",
+      "author": "OhadMeir",
+      "author_login": "OhadMeir",
+      "date": "2026-01-14T09:01:56Z",
+      "message": "Better handling of DFU errors for DDS devices"
+    },
+    {
+      "sha": "e0cbb4a3d101c2a8e820e821015a390348e58f92",
+      "author": "Avia Avraham",
+      "author_login": "AviaAv",
+      "date": "2026-01-14T07:57:27Z",
+      "message": "update fastapi version"
+    },
+    {
+      "sha": "c6cd2148efe964f9303493dcf259eea56f6f03c5",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-13T18:29:43Z",
+      "message": "Update dlib readme.md"
+    },
+    {
+      "sha": "3d3792a68607be5d82e98532296684610702ef34",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-13T17:40:58Z",
+      "message": "Update open vino readme.md"
+    },
+    {
+      "sha": "3222d8168149d6af4a0f07ebcedf03fcd370cd6f",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-13T17:33:36Z",
+      "message": "Add NodeJS reference"
+    },
+    {
+      "sha": "c307eb65e519fa16fbde840d00488f751b57e422",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-13T17:12:12Z",
+      "message": "Update openCV readme.md"
+    },
+    {
+      "sha": "4df1e1ba7084de7b930fa320cec379b67e4c42f7",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-13T14:31:47Z",
+      "message": "PR #14593 from AviaAv: Pause playback device as part of subdevice model"
+    },
+    {
+      "sha": "aefb398046480a0b257df6fc48652500c09191f0",
+      "author": "Avia Avraham",
+      "author_login": "AviaAv",
+      "date": "2026-01-13T13:05:28Z",
+      "message": "store dev as playback on variable"
+    },
+    {
+      "sha": "e1a3fc1d88e1b208d23a2edc1fa12024cc5aff86",
+      "author": "Avia Avraham",
+      "author_login": "AviaAv",
+      "date": "2026-01-13T12:45:37Z",
+      "message": "make pause as part of subdevice model"
+    },
+    {
+      "sha": "6082d05542a2e35161b0fcdad0a6de898d6c7c4a",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-13T08:36:36Z",
+      "message": "Update installation_win7.md"
+    },
+    {
+      "sha": "0c8b16081777193bf2d392a89fd455fa6948712d",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-13T08:34:27Z",
+      "message": "Update installation_windows.md"
+    },
+    {
+      "sha": "bcb7921eb1dcd91f04017631d24502c082cf0dbb",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-13T06:52:45Z",
+      "message": "PR #14527 from johnnynunez: Update CUDA NVCC flags for newer architectures"
+    },
+    {
+      "sha": "1b1b12b0c0d10a41b0128a1289c4002cdaf7b4af",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-12T19:13:06Z",
+      "message": "Merge branch 'development' into patch-1"
+    },
+    {
+      "sha": "70cb9de1f7a59f5b1f4b96de955abea388e2f0fc",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-12T19:12:14Z",
+      "message": "Update cuda_config.cmake info log"
+    },
+    {
+      "sha": "bd1123e03d3bf41e08725f45dfa215139b3099be",
+      "author": "Johnny",
+      "author_login": "johnnynunez",
+      "date": "2026-01-12T18:35:34Z",
+      "message": "Update CMake minimum version and CUDA architecture settings\n\nUpdated minimum CMake version and added CUDA architecture support based on CUDA version."
+    },
+    {
+      "sha": "7e91c58148f762eb039ae1151dfdcb72b2e8d141",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-12T17:18:12Z",
+      "message": "PR #14580 from alexkunin-gh: enable occ tests"
+    },
+    {
+      "sha": "c996fe68305811136cd16709aba4713c030926ee",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-12T15:14:37Z",
+      "message": "removed test.fail"
+    },
+    {
+      "sha": "37e4d0dd78b85600594d99f3fbfefdece35a5667",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-12T13:09:24Z",
+      "message": "removed redudant param"
+    },
+    {
+      "sha": "730c390edb346c434ab3f672f6220abe4f2c224d",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-12T11:46:48Z",
+      "message": "added refactory reset"
+    },
+    {
       "sha": "e23dcea27efc3bf561395c00fb6779c31122ce7d",
       "author": "Nir Azkiel",
       "author_login": "Nir-Az",
@@ -111,6 +1841,41 @@
       "author_login": "Nir-Az",
       "date": "2026-01-12T08:17:12Z",
       "message": "PR #14584 from remibettan: rs-enum adjusted to support both single and multi cameras"
+    },
+    {
+      "sha": "470e662ac7eac0b99c805f6cc8c12f0250d761e3",
+      "author": "Nir Azkiel",
+      "author_login": "Nir-Az",
+      "date": "2026-01-12T08:17:12Z",
+      "message": "PR #14584 from remibettan: rs-enum adjusted to support both single and multi cameras"
+    },
+    {
+      "sha": "d99ca14596ec3cdd2aee4ada8be212c596a0c5af",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-12T08:08:28Z",
+      "message": "adding comments to helper functions"
+    },
+    {
+      "sha": "21ea978017bcef569782107e8d70e434d1aa65e4",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-11T19:51:48Z",
+      "message": "refactored to use small helper functions"
+    },
+    {
+      "sha": "6e737cf65a2b624b7088d91ad0fe241d43e23ec0",
+      "author": "Remi Bettan",
+      "author_login": "remibettan",
+      "date": "2026-01-11T19:10:23Z",
+      "message": "rs-enum adjusted to support both single and multi cameras"
+    },
+    {
+      "sha": "a258564290524f2074cee7e98c7449543d619b5b",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-11T15:48:23Z",
+      "message": "code review fixes"
     },
     {
       "sha": "77fcd1604f8e0de52f71ee10350c816f2f890fbd",
@@ -188,6 +1953,13 @@
       "author_login": "remibettan",
       "date": "2026-01-11T09:52:34Z",
       "message": "enabling color stream"
+    },
+    {
+      "sha": "4692c1bd68e99d0da4ac466b407f979a57c74d5c",
+      "author": "Alex Kunin",
+      "author_login": "alexkunin-gh",
+      "date": "2026-01-10T12:11:11Z",
+      "message": "enable occ tests"
     },
     {
       "sha": "5a2b79ad1152ad7207843c8089b4f1e45b3d997c",
@@ -715,6 +2487,13 @@
       "message": "PR #14539 from remibettan: ae tests disabled until issue resolved in fw"
     },
     {
+      "sha": "f1197356de3b884c0f5c6d24d73e21ff95f2ff4a",
+      "author": "Tri Khuong",
+      "author_login": "ttkhuong",
+      "date": "2025-12-06T00:25:13Z",
+      "message": "Add test-emitter-on-off.py"
+    },
+    {
       "sha": "4aaa5f10d507d29cfdbfdadd1cbf370fd08734a6",
       "author": "Remi Bettan",
       "author_login": "remibettan",
@@ -783,6 +2562,13 @@
       "author_login": "remibettan",
       "date": "2025-12-17T08:14:01Z",
       "message": "flag for skipping d457 in test removed"
+    },
+    {
+      "sha": "59144c88ecb4ce287adc5a2461c788ebc3e9b7fb",
+      "author": "Johnny",
+      "author_login": "johnnynunez",
+      "date": "2025-12-16T13:29:07Z",
+      "message": "Update CUDA NVCC flags for newer architectures"
     },
     {
       "sha": "c3babcead4efdde7872c3af13bcd6b0e3358824d",

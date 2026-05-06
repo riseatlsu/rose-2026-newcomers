@@ -1,12 +1,76 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T22:05:01Z",
+    "fetched_at": "2026-05-06T20:00:04Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros",
-    "repo": "urdfdom"
+    "repo": "urdfdom",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "6d8d623326a503bd22558b9f4080d4a7c69abedb",
+      "author": "Steve Peters",
+      "author_login": "scpeters",
+      "date": "2026-04-20T22:21:30Z",
+      "message": "6.0.0\n\nSigned-off-by: Steve Peters <scpeters@intrinsic.ai>"
+    },
+    {
+      "sha": "be6a05bc2cdc07277625123ccb27d9271ef7f3e8",
+      "author": "Steve Peters",
+      "author_login": "scpeters",
+      "date": "2026-04-20T22:17:10Z",
+      "message": "Require urdfdom_headers 3.0.0 (#257)\n\nSigned-off-by: Steve Peters <scpeters@intrinsic.ai>"
+    },
+    {
+      "sha": "217aa89130062e516e128da270f2a5b72cea21c4",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-04-20T21:32:37Z",
+      "message": "Update default limits for the joint limits and safety limits (#249)\n\n* Change the XSD defaults of position, velocity and effort limits\n* Change the XSD defaults of the soft upper and lower limit\n* verify the parsed limits based on URDF version\n\nSigned-off-by: Sai Kishor Kothakota <sai.kishor@pal-robotics.com>\nCo-authored-by: Steve Peters <scpeters@intrinsic.ai>"
+    },
+    {
+      "sha": "345f551df80098246f2ed9446214126692cc9505",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-04-20T21:00:34Z",
+      "message": "Add invalid data checks to the Geometry data (#242)\n\n* Add invalid data checks\n* Extend invalid data checks to other geometry entities\n* Add conditioning based on the URDF version\n\nSigned-off-by: Sai Kishor Kothakota <sai.kishor@pal-robotics.com>\nCo-authored-by: Steve Peters <scpeters@openrobotics.org>"
+    },
+    {
+      "sha": "7eba5cc33ecb528a9a1bcc0707ac995a4307526c",
+      "author": "Jose Luis Rivero",
+      "author_login": "j-rivero",
+      "date": "2026-04-20T20:54:51Z",
+      "message": "Use URDF_MAJOR_VERSION for SOVERSION (#248)\n\nSigned-off-by: Jose Luis Rivero <jrivero@honurobotics.com>\nSigned-off-by: Steve Peters <scpeters@intrinsic.ai>\nCo-authored-by: Steve Peters <scpeters@intrinsic.ai>"
+    },
+    {
+      "sha": "aff4ad83350e414e6557647a97026adddd8255a0",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-15T01:44:30Z",
+      "message": "5.1.1 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "1438ebbf7b020b9ea6a765893b4a5f6221419002",
+      "author": "Steve Peters",
+      "author_login": "scpeters",
+      "date": "2026-04-11T19:49:11Z",
+      "message": "ros2 CI: don't fail fast (#254)\n\nSet fail-fast=false to allow both types of builds to complete\r\neven if one fails first.\n\nSigned-off-by: Steve Peters <scpeters@intrinsic.ai>"
+    },
+    {
+      "sha": "3cd0cc726f8cb42e890974b1d6f5602a87ac3ee4",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-07T17:21:54Z",
+      "message": "removed urdf_world/types.h deprecation (#251)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "bd4d6956d90df4ec7be91bf1ed035481efb7e14c",
+      "author": "Sai Kishor Kothakota",
+      "author_login": "saikishor",
+      "date": "2026-03-25T01:19:45Z",
+      "message": "Extend parsing of acceleration, deceleration and jerk limits from `limit` tag (#212)\n\nThis adds acceleration, deceleration, and jerk attributes\nto the joint limits element in URDF version 1.2.\n\nSigned-off-by: Sai Kishor Kothakota <sai.kishor@pal-robotics.com>\nCo-authored-by: Jasper van Brakel <36795178+SuperJappie08@users.noreply.github.com>\nCo-authored-by: Steve Peters <scpeters@openrobotics.org>"
+    },
     {
       "sha": "993634950674d0e11f254d6e200c7b16908f61dd",
       "author": "Steve Peters",
@@ -353,14 +417,14 @@
     {
       "sha": "1d1fb3482240a3c603ccb82f2acf6a098d263fb2",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-10-06T16:45:49Z",
       "message": "Bump version to 3.0.0 (#162)\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "70c018e21d4a85c6385f06d6572369ecc88aacd8",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-24T19:26:32Z",
       "message": "Update gtest to 1.10.0 version (#161)\n\n* Update gtest to 1.10.0 version\r\n\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -374,28 +438,28 @@
     {
       "sha": "85fc714045219e81749b1eb21ccffac6f777645f",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-20T22:34:11Z",
       "message": "Fix cast warnings for MSVC in test\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "4dc8cf634b384dfc9b64638075ae09ed73e4ee00",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-20T18:17:25Z",
       "message": "remove duplicate header"
     },
     {
       "sha": "4827d072084506de1e970ea1506bfed9529ad4a5",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-20T18:01:34Z",
       "message": "Update .github/workflows/ros2.yaml\n\nCo-authored-by: Silvio Traversaro <silvio.traversaro@iit.it>"
     },
     {
       "sha": "d7b09ee9f3941c058fe67b074b599a61f67ce99c",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-20T17:43:59Z",
       "message": "Merge branch 'jrivero/ros2-merge' of github.com:j-rivero/urdfdom into jrivero/ros2-merge"
     },
@@ -409,133 +473,133 @@
     {
       "sha": "f5567907fbd8a6d44aa708188de684eddc47b684",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-20T17:09:27Z",
       "message": "Missing API functions\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "e90a6e309962e36cc5c10a023f503b698a484438",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-20T15:48:52Z",
       "message": "Missing M_PI definition\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "c81dd7d5ea867f5e8412d8853f0c5def79099769",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-20T15:13:58Z",
       "message": "Missing linking for sensor library\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "7b5fe9ac4015337ec810992c7f7f246b9551f914",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-17T18:40:01Z",
       "message": "Remove include_directories for GTEST_INCLUDE_DIR\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "0386d49d4086e5f23a0aa14f9b7ce477ce75432f",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-17T18:29:20Z",
       "message": "Install graphiz executable\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "7fa83d884c86e592d0ababc6346657fff3abf305",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-17T16:00:58Z",
       "message": "Use target_compile_features for c++14 default standard\n\nSuggested by Shane Loretz:\nhttps://github.com/ros/urdfdom/pull/157/files#r664959533\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "f070fbaeb4f3c7b69e6267d1f320581d288f6578",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-17T15:57:04Z",
       "message": "Use DEFINE_SYMBOL for URDFDOM_EXPORTS\n\nSuggested by Silvio Traversaro\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "bab00d9081eba321db0399069b9e53b1dfec8e30",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-17T15:55:52Z",
       "message": "Refactor the code common to all libraries into a macro\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "98e773eeaddcfb31daf9924a4f2574ea0ff3b04c",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-17T14:45:09Z",
       "message": "Do not exclude the deprecated executable\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "316bc74d4db3201af5f6900ed0d5d6f753ad335d",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-17T14:44:00Z",
       "message": "Include the uninstall command\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "33a19eb3a379259f90be3063c71dfbde6fd0466e",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-17T14:42:14Z",
       "message": "Include compiler flags on UNIX\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "d6d03030d20560477024a454bcdc25152ed5ad92",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-17T14:39:55Z",
       "message": "Revert change on urdf_unit_test.cpp. Prefer master branch version\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "557b0079c3930f5fa72016f352ac124ba1f5272f",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-15T17:03:48Z",
       "message": "Add ROS2 CI"
     },
     {
       "sha": "682ddd77baef0b5842de0229488cc26eb7bcb6cb",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-15T17:00:20Z",
       "message": "Add ROS1 CI"
     },
     {
       "sha": "203a1b248d292631f46c50723b4b753cd980dae6",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-15T16:31:57Z",
       "message": "Workaround for TinyXML on Bionic"
     },
     {
       "sha": "e577e818b1556ee4bec0516eebe514a6b4e8ff8e",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-15T16:00:52Z",
       "message": "Modify console_bridge/urdfdom_headers target to work with old style CMake"
     },
     {
       "sha": "5a729c11a6b647947ed156a7582cff59049057c1",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-15T16:00:00Z",
       "message": "Fix merge\n\nMissing gtest files"
     },
     {
       "sha": "4213a410125f1d3187ced0403dc9b204edcf1f9a",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-15T14:32:09Z",
       "message": "Add system CI on Ubuntu Focal and Bionic"
     },
     {
       "sha": "ae6b61d9ab22399828f1048cdc68605684dfa95e",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2021-09-15T14:31:46Z",
       "message": "Merge branch 'ros2' into jrivero/ros2-merge"
     },
@@ -1053,35 +1117,35 @@
     {
       "sha": "1ac193c2b94d23372adbbb956c8f7f13022e09e0",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-12T22:58:56Z",
       "message": "Merge pull request #87 from j-rivero/install_config_multiarch\n\nInstall cmake modules into arch dependent path"
     },
     {
       "sha": "d5c2fa0813a8619d68405d32de4861f7a66b852c",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2016-04-12T22:21:07Z",
       "message": "Install cmake modules into arch dependent path\n\nRemove a previous hack that set the library path to /usr. Delegate the path to ${CMAKE_INSTALL_FULL_LIBDIR} which should know where to put it in the different distributions."
     },
     {
       "sha": "17588e4507fff4294d69f8b7281d0a094060d06e",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-12T18:13:38Z",
       "message": "Merge pull request #86 from j-rivero/fix_version\n\nFix version: current is 0.4.1"
     },
     {
       "sha": "244eef8d940639d749f2bd56269b320cf891ae5e",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2016-04-12T18:08:29Z",
       "message": "Fix version. Current is 0.4.1"
     },
     {
       "sha": "6438edd5e4d317f4f370076fb6eff30f27be8d2d",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-25T20:44:29Z",
       "message": "Merge pull request #80 from ros/remove_parser_py\n\nRemove urdf_parser_py subdirectory"
     },
@@ -1109,7 +1173,7 @@
     {
       "sha": "579199fc68aad23044d9a466a1b486c3a8adb57a",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-08T22:01:42Z",
       "message": "Merge pull request #77 from traversaro/patch-1\n\n[urdf_parser_py] Add missing newline"
     },
@@ -1130,21 +1194,21 @@
     {
       "sha": "d3385879da7154f55e77966a5118891e151cf069",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2016-02-05T00:02:47Z",
       "message": "Update CMakeLists.txt\n\nfix spacing"
     },
     {
       "sha": "1292ae92f7cf0f995be0d1a520fe89974f357893",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2016-02-05T00:01:01Z",
       "message": "Use cmake variables to set SOVERSION"
     },
     {
       "sha": "0d809e868cf9608e8e149143a25ead94cea15f1d",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-04T19:02:30Z",
       "message": "Merge pull request #72 from otamachan/color-and-texture-are-optional\n\nColor and texture in link material are optional"
     },
@@ -1228,7 +1292,7 @@
     {
       "sha": "7cbdd683e59dbee5f28ed2096b1a8aeabb132365",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-09T18:40:17Z",
       "message": "Merge pull request #67 from robotology-dependencies/extendedTestGetSetRPY\n\n[test] add extended tests for pose::get/setRPY"
     },
@@ -1445,7 +1509,7 @@
     {
       "sha": "e35d6f6156c6aa04ab6639ec57f49616b12b731a",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2014-03-24T20:34:46Z",
       "message": "Fix soname versions"
     },

@@ -1,12 +1,587 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T09:25:05Z",
+    "fetched_at": "2026-05-06T19:15:48Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "automatika-robotics",
-    "repo": "kompass"
+    "repo": "kompass",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "93938541be5fa2c672f40645ae94391fb633cb62",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-02T13:45:22Z",
+      "message": "0.5.0"
+    },
+    {
+      "sha": "86b7cd02cead1787e313a2da0f9ee5fa0e3663a0",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-02T13:43:30Z",
+      "message": "(chore) Adds CHANGELOG"
+    },
+    {
+      "sha": "3eb5c185bc8f5b17808f2906416de8c31022eef2",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-05-02T09:16:51Z",
+      "message": "(docs) Updates README"
+    },
+    {
+      "sha": "e106163dfa76641cfe6ae5caa153ea5ea12f2e1f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-02T09:11:23Z",
+      "message": "Merge pull request #46 from automatika-robotics/feature/planner_vision_targets"
+    },
+    {
+      "sha": "89a72adcdea2d0d94b6fab6ae51ff74acba4b218",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T20:59:37Z",
+      "message": "(fix) Fixes test mock stub for humble"
+    },
+    {
+      "sha": "a8d1262ebabc561009c0e321f783673d4ae918b9",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T20:58:14Z",
+      "message": "(fix) Removes type hint from map server to fix for rolling api change"
+    },
+    {
+      "sha": "6cf1316aea90668b41c98aed8f197d15ae9dd6a8",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T16:09:35Z",
+      "message": "(chore) Removes docs paths from test CI"
+    },
+    {
+      "sha": "b5ec2087cdb26d2d2270335b6863772c25d67649",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T16:08:06Z",
+      "message": "(chore) Adds type hints and formatting"
+    },
+    {
+      "sha": "973fb6447d05b760412912860a36bc93265f67a6",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T16:03:12Z",
+      "message": "(fix) Fixes sending algorithm name error in health status"
+    },
+    {
+      "sha": "459e679adc8fe3f39f2f19a08ef96c1170181ef9",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T15:57:35Z",
+      "message": "(refactor) Updates tests and removes tests for deleted methods"
+    },
+    {
+      "sha": "d4b6b8513f1b18cbb52e15abb086abcda9d12c1b",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T15:57:07Z",
+      "message": "(fix) Returns robot state regardless of the TF since it will be blocked in the main update_state if required and not available"
+    },
+    {
+      "sha": "260c89bc408c336fc1ca319f09a5ba7a7ec83e77",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T15:51:52Z",
+      "message": "(fix) Fixes type and removes duplicate variable"
+    },
+    {
+      "sha": "515b92f557325f3446b50928fff6fa3dbad00bab",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T15:41:29Z",
+      "message": "(fix) Fixes unbounded local variable error"
+    },
+    {
+      "sha": "6111e308cd688cd5a73a5b2a195c7ad6925bfe86",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T15:37:51Z",
+      "message": "(fix) Fixes reading robot state in update state"
+    },
+    {
+      "sha": "428c5bec03f3023c7b494f83c0f9930f48dcab3a",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T15:14:23Z",
+      "message": "(chore) Updates kompaass-core and sugarcoat minimum versions"
+    },
+    {
+      "sha": "64bb3a208ad83de814979483d5d8773e16d11b27",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T15:05:39Z",
+      "message": "(chore) Update turtlebot test recipe"
+    },
+    {
+      "sha": "1787a3946b795fda075be6af6b902b0fbf2f4dcf",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T13:49:05Z",
+      "message": "(fix) Fixes staate update in path control"
+    },
+    {
+      "sha": "63e8c1a80c94695a8686f175d242b97ba8682fbe",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T13:29:10Z",
+      "message": "(fix) Minor fix for state update in path control"
+    },
+    {
+      "sha": "38396c911c6bce0c447a62e6f50331d69a213a00",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T08:23:45Z",
+      "message": "(fix) Fixes setup check"
+    },
+    {
+      "sha": "ab48429bb3ca902c75e02a6261069ffb09c1f019",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T07:48:54Z",
+      "message": "(refactor) Fixes vision follower execution using rgb images"
+    },
+    {
+      "sha": "305e24d0fc4b32ecf29e2fadeebd51ef73effede",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T07:48:18Z",
+      "message": "(refactor) Removes sensor data from vision follower loop step"
+    },
+    {
+      "sha": "3d5bfb4880e4009c953031ee8cc43963c6c13adc",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T07:47:33Z",
+      "message": "(refactor) Splits update_state into two methods for updating sensor data and updating robot state"
+    },
+    {
+      "sha": "3dae1cb73e0e036fe96baee98b0df0d17a129721",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-30T07:46:52Z",
+      "message": "(refactor) Removes gather_local_obstacles from utils as it is not required by the vision_follower anymore"
+    },
+    {
+      "sha": "c26aa62783c5644f25642cf1080314abc89737e0",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-29T10:56:11Z",
+      "message": "(fix) Reduces default value for topic subscription timeout and timestep"
+    },
+    {
+      "sha": "b3b4c46ee96ab8f46e90a57b7722013a8a0b147c",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-29T10:55:46Z",
+      "message": "(chore) Adds info logging"
+    },
+    {
+      "sha": "44076d9a0749548bec1b889aa0da75900c73f603",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-29T07:49:52Z",
+      "message": "(refactor) Updates tests to use new controller helper modules"
+    },
+    {
+      "sha": "8af9d06b24e524e2b77327c07fafdf6e7d1cf166",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-29T07:47:57Z",
+      "message": "(refactor) Cleans-up the controller component and uses new helper modules"
+    },
+    {
+      "sha": "cc6d3ad1f96be93681c2769ffde66aae5d843237",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-29T07:47:38Z",
+      "message": "(refactor) Moves all vision following lifecycle methods to a helper module"
+    },
+    {
+      "sha": "35e9aa35dfcd761ec0c6806b11daf623cdcf14fd",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-29T06:59:03Z",
+      "message": "(refactor) Moves gathering obstacles method into utils"
+    },
+    {
+      "sha": "edb8d745db3edab1e175786464889c5d6e0a87ff",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-29T06:56:06Z",
+      "message": "(refactor) Moves Controller status/mode enums into a helper module"
+    },
+    {
+      "sha": "dcf41371b12b95de80d2677d68fbd4c596254e00",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-29T06:52:42Z",
+      "message": "(fix) Fixes method name typo"
+    },
+    {
+      "sha": "81fa69ce7f374eb4ceb5ea2005970398c608660e",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-29T06:52:10Z",
+      "message": "(chore) Adds a user warning when providing a camera frame that seems like an 'optical' frame instead of the physical link"
+    },
+    {
+      "sha": "4630eddf6d2df68cd3b5f1479093d4cdd80f9799",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-28T07:39:31Z",
+      "message": "(fix) Fixes setting the local map frame based on the available transformation data"
+    },
+    {
+      "sha": "5ff4e3ccde34a241bd43dea582632361b96510fb",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-22T12:10:03Z",
+      "message": "(refactor) Adds utility method to lookup and wait for a TF in component and uses it in the Controller"
+    },
+    {
+      "sha": "0134ae7d081a750c0bd84e6b59c475af567cd066",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-22T07:31:41Z",
+      "message": "(fix) Fixes mock planner publisher test"
+    },
+    {
+      "sha": "a493fa8ee4a745bd5bf9827a6ccfc878d104484f",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-22T05:53:56Z",
+      "message": "(fix) Fixes all return paths for set_algorithm and adds tests for it"
+    },
+    {
+      "sha": "d19cf6df978fbd78d652f066be11f8b9841de7f8",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T18:04:53Z",
+      "message": "(chore) Adds testing CI and updates install instructions"
+    },
+    {
+      "sha": "66da89d94a08594025a45103216505d5df520506",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T17:39:12Z",
+      "message": "(chore) Adds tests for planner and path controller"
+    },
+    {
+      "sha": "54df9dc58da262494bfb17a27b3e169073dc50ca",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T17:38:49Z",
+      "message": "(fix) Removes stale interface calls in controller"
+    },
+    {
+      "sha": "9c7d897243e31775369b43406048db724fc72f3d",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T16:17:13Z",
+      "message": "(refactor) Adds path controller status enum to track status uniformly during control loops"
+    },
+    {
+      "sha": "67a1e8c8b2e6d92e5f81bf0fadb89480ce202a13",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T15:50:44Z",
+      "message": "(fix) Fixes handling of detection and point of interest use in planning callback for EVENT mode"
+    },
+    {
+      "sha": "e648457d7d4a4f24965771fffd5dab701494572f",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T15:38:33Z",
+      "message": "(fix) Adds error logging for exceptions"
+    },
+    {
+      "sha": "53ae731270cdb9059b3023ef9413a5ec288ba092",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T15:34:02Z",
+      "message": "(refactor) Removes blocking wait for odom world tf to not starve the callbacks"
+    },
+    {
+      "sha": "9966d0ae877192775138b04806b6cb8f06e6ed45",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T15:28:00Z",
+      "message": "(fix) Removes reached_end topic spamming from reached_point function in planner"
+    },
+    {
+      "sha": "b4d18ba8b6d45a01b5a8769e23b506871be783bb",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T15:26:26Z",
+      "message": "(refactor) Makes robot state wait loop non blocking with timeout in controller"
+    },
+    {
+      "sha": "8d0c0aa4e1466a89143a44f8b0cf28c9e5de09f7",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T15:05:35Z",
+      "message": "(fix) Fixes quaternion construction in planner for goal orientation\n\n- Fixes typos in planner and controller"
+    },
+    {
+      "sha": "b0f3ed96877c39ecc6214eb94bc0795c16f88d56",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T14:56:57Z",
+      "message": "(fix) Fixes path deviation error assignment in controller action feedback msg"
+    },
+    {
+      "sha": "ff178fa94c0e529497163f32415c29732e24e168",
+      "author": "aleph-ra",
+      "author_login": "aleph-ra",
+      "date": "2026-04-21T14:54:51Z",
+      "message": "(fix) Fixes path tracking callback feedback construction"
+    },
+    {
+      "sha": "3c4ed1008e19f0e3e58be3f55a3665732274dbeb",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-21T07:18:16Z",
+      "message": "(feature) Adds correctness pytests for controller vision tracking server"
+    },
+    {
+      "sha": "1788b9c54235aafe4226d21110fe85047b2ca0c4",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-21T07:16:49Z",
+      "message": "(refactor) Reduces vision_tracking_callback complexity by refactoring steps into helper methods"
+    },
+    {
+      "sha": "919537f36e07907a1410ff98fac284c1f835172a",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-21T07:16:01Z",
+      "message": "(feature) Adds block attribute to update_state to block on controller init and prevent blocking inside control loops"
+    },
+    {
+      "sha": "4d1e69d3a3329a002ee3ec21391d410a0ce8a416",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-20T10:45:39Z",
+      "message": "(fix) Adds missing sleep to wait for incoming data"
+    },
+    {
+      "sha": "88b0a1e4c372bcd84d5b971b69451b412fcaac8d",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-20T10:41:00Z",
+      "message": "(fix) Adds wait and timeout for incoming data on vision tracking setup"
+    },
+    {
+      "sha": "eaeb2f91fd74123b6995ace9a75f9cda6ee84cb0",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-20T10:15:34Z",
+      "message": "(fix) Fixes state update in vision follower server callback"
+    },
+    {
+      "sha": "f28a8db544b956cdac8c346ce68a0accb5bf6997",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-20T07:09:58Z",
+      "message": "(fix) Uses launcher 'add_pkg' in recipe and updates params"
+    },
+    {
+      "sha": "d67449a209333358ed6b8c7797e8508517b51a23",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-20T06:59:36Z",
+      "message": "(fix) Checks for available robot location in global frame to auto-select local/global mode in vision follower"
+    },
+    {
+      "sha": "0b4257ca24cb2ba04fbbc665af95927d9d028ee5",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-20T06:58:45Z",
+      "message": "(fix) Sets detection search default value to None in callback to avoid `next` exceptions"
+    },
+    {
+      "sha": "c0f10f02eb1c0fdd54c84e34a4bf9548024f8242",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-15T09:16:46Z",
+      "message": "(chore) Uses 'warning' instead of 'warn' in loggings for Rolling compatibility"
+    },
+    {
+      "sha": "498aadf5e7bb1fc8ba201c4afbe5b5b3d3d84a2c",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-14T16:38:42Z",
+      "message": "(fix) Fixes Detections2D and PointsOfInterest callbacks handeling of depth data"
+    },
+    {
+      "sha": "61c8d559391a5b1a6345f4650e47d11b4aca6152",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-14T16:33:49Z",
+      "message": "(fix) Marks static transforms to reduce TF search overhead"
+    },
+    {
+      "sha": "93d5e27c1e1100abcdef4f2dddfdd208d777926c",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-13T09:58:11Z",
+      "message": "(fix) Fixes planner action feedback initialization"
+    },
+    {
+      "sha": "50065074f8a97c45531b1060be4451b71f83c373",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-08T08:25:54Z",
+      "message": "(feature) Adds Trackings to Planner supported goal_point input types"
+    },
+    {
+      "sha": "a2849fb5d8280395c4dc9610fb26f3fc34425feb",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-08T08:25:25Z",
+      "message": "(fix) Adds action description to set_algorithm action"
+    },
+    {
+      "sha": "eb70ceca61e2cba83921d388a91c81e88f47a81e",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-05T13:09:08Z",
+      "message": "(feature) Adds support for Detections as Planner goal_point input"
+    },
+    {
+      "sha": "a96a7e342702004cf39cb993015dc2a0ddfc0ef5",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-05T12:46:37Z",
+      "message": "(fix) Changes PlanPath feedback to send the current robot pose and reached_end flag"
+    },
+    {
+      "sha": "c3470e96008745b7559b068b586eca4cb03182fb",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-05T12:46:07Z",
+      "message": "(fix) Updates Twist pubisher to match parent in sugarcoat"
+    },
+    {
+      "sha": "720cd5f3ebb7e202d74de9ec68e1e97acfd56f11",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-05T12:45:32Z",
+      "message": "(feature) Adds components introspection and component actions description"
+    },
+    {
+      "sha": "d6ffa8319bd967144b83c4fadbea7aec6bd4ce9d",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-05T12:40:51Z",
+      "message": "(feature) Implements set_input and set_output method in component to be used by the base Launcher"
+    },
+    {
+      "sha": "50b6f9c3608efddacc3ea17279bee4608d49594f",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-03T14:17:01Z",
+      "message": "(fix) Removes launcher module from kompass and migrates methods to base launcher in sugarcoat"
+    },
+    {
+      "sha": "c475b222ac7b1c5352a1237d76d78f0a7b2f1139",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T10:59:05Z",
+      "message": "(fix) fixes planner config class definition"
+    },
+    {
+      "sha": "53b0eaa767777a31ebc15ee0d858bc5f0a478fa7",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T10:34:59Z",
+      "message": "(fix) Removes unused imports"
+    },
+    {
+      "sha": "9a7b88a7c2a4356e185f1059951ec216cd232bcd",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T10:32:23Z",
+      "message": "(fix) Uses _update_param method in controller algorithm change action"
+    },
+    {
+      "sha": "373d88a7686826c8b590ed1d87d2f202ace78b82",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T10:31:30Z",
+      "message": "(feature) Adds PointsOfInterest to supported external data types"
+    },
+    {
+      "sha": "55b331ebcff27437ea42ba2672def00e77690638",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T10:30:43Z",
+      "message": "(feature) Allows multiple topics for Planner goal_point input"
+    },
+    {
+      "sha": "f9638f72064bb70d1c337d255c05e3f2b8962834",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T11:52:56Z",
+      "message": "(fix) Adds check for reaching the target goal in timed planner execution"
+    },
+    {
+      "sha": "4d797222ed56498358fd03dd6c8b7b0fe84480bb",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-20T18:32:14Z",
+      "message": "(docs) Updates readme"
+    },
+    {
+      "sha": "5c2a558b452a112fdb2314b12c8345db6fc18c45",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-19T10:47:07Z",
+      "message": "Merge pull request #43 from automatika-robotics/docs/developer_docs"
+    },
+    {
+      "sha": "804afd8453fbef92dca549fc941b61e44c517702",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-19T10:30:00Z",
+      "message": "(dos) Removes duplicate pages and links targets in EMOS docs"
+    },
+    {
+      "sha": "c21dcbac09a12653a55daf6aaedba4eb07462f3b",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-19T09:36:02Z",
+      "message": "(docs) Updates readme"
+    },
+    {
+      "sha": "accf2997846ebedeec75bcbce7fc9d358141a5aa",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-18T11:07:57Z",
+      "message": "(docs) Moves documentation to developer-style docs"
+    },
+    {
+      "sha": "451848ad892dbcc17c79623a9e1d0fa828a350ca",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-02-26T17:03:51Z",
+      "message": "(fix) Fixes typo in docs"
+    },
+    {
+      "sha": "7f161912298e30b41496672355e53a1b0c8fab6a",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-02-25T12:03:59Z",
+      "message": "(fix) Adds new tutorials to AI-assisted coding selection"
+    },
     {
       "sha": "6252a2b418eca6b909ba84c2b28248b28c4edb44",
       "author": "ahr",

@@ -1,12 +1,335 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T08:40:37Z",
+    "fetched_at": "2026-05-06T19:10:34Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "facontidavide",
-    "repo": "cloudini"
+    "repo": "cloudini",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "b7c835d4f69b8b60d3385133d9c8222e2996baa9",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-05-05T19:52:15Z",
+      "message": "updated plots"
+    },
+    {
+      "sha": "8d6685d16df9d93ffc13164d637b276681ab6231",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-05-05T19:06:46Z",
+      "message": "1.2.0"
+    },
+    {
+      "sha": "180c416722aa452e214f373e419ed3e504f7c419",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-05-05T19:06:29Z",
+      "message": "chore(foxglove): bump cloudini_foxglove to 1.2.0\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "60b8f854128e9bd2f066798844c3eb3adc7853e6",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-05-05T18:56:53Z",
+      "message": "Merge pull request #100 from facontidavide/feat/viz-lossy-preprocessing\n\nfeat: add cloudini v5 adaptive codec"
+    },
+    {
+      "sha": "a7b9859ecab26147468783431e5664a26a2d904d",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-05-05T18:53:46Z",
+      "message": "prepare release"
+    },
+    {
+      "sha": "3cdebfc79e57faf798387147f9446c14676e5628",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-05-05T17:15:44Z",
+      "message": "ci(rolling): allow ROS2 Rolling job to fail (upstream package missing)\n\nros-rolling-point-cloud-interfaces was dropped from the apt sync circa\n2026-04-25; the last green Rolling run on main was 2026-04-20. The\npackage is still required by cloudini_ros (CompressedPointCloud2 message\ntype used by the publisher/subscriber plugins), and is present on\nHumble/Jazzy/Kilted. Mark Rolling continue-on-error so PR checks don't\nblock on this upstream regression. Revert once the deb is restored or\nwe migrate off point_cloud_interfaces.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "7632f3ed1cede871c46d835b58396d45224a74c1",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-05-05T17:01:49Z",
+      "message": "fix(cmake): vendor ankerl::unordered_dense to fix ROS buildfarm\n\nROS buildfarm sets FETCHCONTENT_FULLY_DISCONNECTED=ON, so the prior\nCPMAddPackage(unordered_dense) silently no-op'd and left\nunordered_dense::unordered_dense undefined, breaking all four ROS2\ndistro builds on PR #100. unordered_dense is a single-header library\nwith exactly one consumer (applyVizLossyPreprocessing in\nros_msg_utils.cpp), and Ubuntu 22.04 (humble) has no apt package, so\nvendoring is the most reliable fix and matches the existing pattern\nunder cloudini_lib/include/cloudini_lib/contrib/ (span.hpp, nanocdr.hpp).\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "e3a06b45279a437975c79190343f7aa37891e415",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-05-05T16:03:39Z",
+      "message": "chore: clean up v5 codec review notes"
+    },
+    {
+      "sha": "41fac980655932ca3d98605259eb1e3f56a9eb20",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-05-05T15:48:31Z",
+      "message": "fix: harden cloudini decode error handling"
+    },
+    {
+      "sha": "cf505c4ff4c7a866f296d479ea28a19e6ac22dd5",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-05-05T15:33:23Z",
+      "message": "feat: add cloudini v5 adaptive codec"
+    },
+    {
+      "sha": "9d192978c38c77904139bf00aee353b13efe6e28",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-20T21:10:31Z",
+      "message": "build: drop pre-built cloudini_wasm.wasm from the repo\n\nThe 615 KB binary isn't imported anywhere — PointCloudConverter.tsx\nloads ./cloudini_wasm_single.js (injected by the release workflow),\nnot the .wasm. Removing it cuts the checked-in blob and eliminates a\npath where a stale build artifact could quietly drift out of sync.\n\n.gitignore now covers both generated wasm files under src/ so they\ncan't be re-committed by accident during local dev.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "5b787fe6a8cbc1c41b3e5fe89454821932ba9bac",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-20T20:56:23Z",
+      "message": "deps(foxglove): bump to latest compatible versions, align react-dom\n\nPatch/minor bumps:\n  @foxglove/eslint-plugin 2.1.0 → 2.1.2\n  @foxglove/extension     ^2.47  → ^2.50\n  create-foxglove-extension 1.3.0 → 1.3.1\n  prettier               3.8.1  → 3.8.3\n  react                  19.2.4 → 19.2.5\n  typescript             5.8.3  → 5.9.3\n  css-loader             ^7.1.2 → ^7.1.4\n\nMajor bumps with alignment fixes:\n  @types/react-dom  18.3.7 → 19.2.3  (align with react 19)\n  react-dom         18.3.1 → 19.2.5  (align with react 19)\n  @foxglove/schemas ^1.11  → ^2.0    (not imported in src/, safe to major-bump)\n\nHeld back:\n  eslint stays at ^9.27 — @foxglove/eslint-plugin@2.1.2 still peers ^9.27,\n  so bumping to eslint 10 would re-break npm ci.\n  typescript held at 5.9.3, not 6.0.3 — TS6 hard-deprecates\n  moduleResolution=node and tightens Uint8Array() zero-arg constructor,\n  both of which would require code + tsconfig changes.\n\nDropped: .npmrc. The legacy-peer-deps workaround was only needed because\nreact@19 + react-dom@18 were mismatched; now that both are 19 the peer\ngraph resolves strictly and npm ci works without the flag.\n\n`npm run build` completes cleanly (verified with a wasm placeholder\nsince the real cloudini_wasm_single.js is produced by a prior CI job).\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "58bdf573f8535759bc93b887d9ef031771f6aecb",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-20T20:49:05Z",
+      "message": "ci(foxglove): unbreak npm ci by pinning eslint ^9.27 + legacy-peer-deps\n\n@foxglove/eslint-plugin@2.1.0 peer-depends on eslint ^9.27, but\npackage.json had eslint 10.0.2, so npm ci in the release workflow\nhit ERESOLVE and failed before building the Foxglove extension.\n\n- package.json: eslint 10.0.2 → ^9.27.0 (satisfies the plugin's peer).\n- package-lock.json: regenerated (resolves eslint@9.39.4).\n- .npmrc (new): legacy-peer-deps=true. Needed because the lockfile's\n  existing react@19 + react-dom@18 mismatch would also block npm ci;\n  matches the resolution mode the original lockfile was produced under.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "9964f4c3815c4fb7f9d68fdf71b20c5dd2ea2151",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-20T20:37:09Z",
+      "message": "1.1.0"
+    },
+    {
+      "sha": "08b77772b0fa7370c4d82124f9aad5942734e9c0",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-20T20:36:36Z",
+      "message": "preprare release"
+    },
+    {
+      "sha": "37b8256b09fd8c6aae23fd346710496e43279435",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-20T20:19:52Z",
+      "message": "feat(gorilla): Gorilla bit-packed XOR for FLOAT64 lossless (backward compatible) (#93)\n\n* exp(gorilla): add Gorilla bit-packed XOR for lossless float fields\n\n- Bump kEncodingVersion to 4; v3 keeps raw-XOR, v4 uses Gorilla.\n- New FieldEncoderFloat_Gorilla / FieldDecoderFloat_Gorilla for FLOAT32/64.\n- decodeChunk takes expected_points since bit-level decoders consume bytes\n  non-uniformly; legacy v2 path keeps byte-based termination.\n- Per-encode() byte-alignment keeps the encoder composable with other\n  byte-oriented field encoders in the shared per-point output buffer.\n- Register the previously-defined lossless benchmarks and add matching\n  decode and v3-XOR baseline variants.\n- New round-trip tests including multi-chunk coverage for both XOR and\n  Gorilla, FLOAT32 and FLOAT64.\n\nMeasurement on lidar.pcd (115k PointXYZI):\n- Lossless XOR v3 + ZSTD: 36.28% ratio, 4.13 ms encode\n- Lossless Gorilla v4 + ZSTD: 37.56% ratio, 6.63 ms encode (+60%)\n\nGorilla fails the headline PCD success criterion (ratio did NOT drop 30%),\nbut delivers a large side-effect win on LOSSY rosbags where FLOAT64\ntimestamps route through Gorilla (bount: 0.585 -> 0.316 ratio; north1:\n0.569 -> 0.300). See exp_summary.md.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\n\n* feat(gorilla): gate Gorilla to FLOAT64 lossless, fix v3 backward compat\n\nOn top of the cherry-picked exp/gorilla commit:\n\n- Narrow Gorilla dispatch: only FLOAT64 fields without a resolution AND\n  version >= 4 use FieldEncoderFloat_Gorilla / FieldDecoderFloat_Gorilla.\n  FLOAT32 lossless reverts to plain FieldEncoderFloat_XOR on every\n  version (exp/gorilla's FLOAT32 Gorilla path was a ratio regression\n  and a 60% encode slowdown on typical LiDAR FLOAT32 data).\n\n- Fix two latent bugs that broke the \"new reader decodes old file\"\n  contract:\n\n  1. EncodeHeader now honors info.version when writing the magic-header\n     ASCII version, instead of always writing the compile-time\n     kEncodingVersion. Callers can now request v3-compatible output.\n\n  2. DecodeHeader, on the YAML path, overrides the YAML-parsed version\n     with the authoritative magic-byte version. YAML's parseScalar with\n     T=uint8_t uses istream>> and reads a single char ('3' -> 51), so\n     the YAML-parsed info.version was unusable for dispatch. Without\n     this fix, the v4 Gorilla dispatch (info.version >= 4) would\n     silently trigger on v3 YAML files.\n\n- Add two regression tests:\n\n  * DecodeV3_FromLegacyEncoder (test_header.cpp): encode a multi-chunk\n    cloud with info.version = 3, verify the magic reads CLOUDINI_V03,\n    round-trip the data (including a FLOAT64 lossless timestamp field\n    that takes the XOR path), bit-exact on the FLOAT64 and within\n    tolerance on the quantized FLOAT32 xyz.\n\n  * Gorilla_DoesNotActivateForV3 (test_field_encoders.cpp): encode the\n    same FLOAT64 stream at v3 and v4 with CompressionOption::NONE,\n    assert the magic headers differ, the byte streams differ, the v4\n    output is strictly smaller (Gorilla beats XOR on monotonic\n    timestamps), and both round-trip bit-exactly.\n\nMeasured against baseline_results.md (commit 5605b61, i7-13700H):\n\n  pcd Lossy+ZSTD encode : 1.629 ms -> 1.663 ms (within noise)\n  pcd Lossy+ZSTD ratio  : 12.44 % -> 12.44 %   (unchanged)\n  pcd Lossles_ZST ratio : 36.28 % (v4) == 36.28 % (v3)  - parity\n  bount rosbag ratio    : 0.585  -> 0.316      (-46 %)\n  north1 rosbag ratio   : 0.569  -> 0.300      (-47 %)\n  dexory rosbag ratio   : 0.170  -> 0.170      (no FLOAT64 field)\n\n* fix(ros): use target_link_libraries instead of ament_target_dependencies\n\nament_target_dependencies was removed from ament_cmake in ROS Rolling,\nbreaking the Rolling CI since April. The macro was introduced in 9df1d5f\nto work around a pcl_conversions 2.8.0 export change on Kilted.\n\nThe modern replacement is target_link_libraries with the exported\nTARGETS variable (same pattern used for point_cloud_interfaces_TARGETS\non the same target and documented in CLAUDE.md).\n\nVerified: Humble, Jazzy, Kilted CI still pass (they already use the\nmodern variable). Rolling should now pass.\n\n---------\n\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "a99d8a89d07c35bb5e0e95aee2c205dbe40e6946",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-20T20:05:55Z",
+      "message": "build(deps): Bump softprops/action-gh-release from 2 to 3 (#92)\n\nBumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 2 to 3.\n- [Release notes](https://github.com/softprops/action-gh-release/releases)\n- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/softprops/action-gh-release/compare/v2...v3)\n\n---\nupdated-dependencies:\n- dependency-name: softprops/action-gh-release\n  dependency-version: '3'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: Davide Faconti <davide.faconti@gmail.com>"
+    },
+    {
+      "sha": "f5599b8253de7b42207713773999b0b697b494fe",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-20T20:05:07Z",
+      "message": "build(deps): Bump @foxglove/schemas in /cloudini_foxglove (#84)\n\nBumps [@foxglove/schemas](https://github.com/foxglove/foxglove-sdk/tree/HEAD/typescript/schemas) from 1.10.2 to 1.11.0.\n- [Release notes](https://github.com/foxglove/foxglove-sdk/releases)\n- [Commits](https://github.com/foxglove/foxglove-sdk/commits/typescript/schemas/v1.11.0/typescript/schemas)\n\n---\nupdated-dependencies:\n- dependency-name: \"@foxglove/schemas\"\n  dependency-version: 1.11.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "a99f076a82c1345702496c11f6e98a987685e80e",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-20T20:04:51Z",
+      "message": "build(deps-dev): Bump create-foxglove-extension in /cloudini_foxglove (#87)\n\nBumps [create-foxglove-extension](https://github.com/foxglove/create-foxglove-extension) from 1.1.2 to 1.3.0.\n- [Release notes](https://github.com/foxglove/create-foxglove-extension/releases)\n- [Commits](https://github.com/foxglove/create-foxglove-extension/compare/v1.1.2...v1.3.0)\n\n---\nupdated-dependencies:\n- dependency-name: create-foxglove-extension\n  dependency-version: 1.3.0\n  dependency-type: direct:development\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "5605b61059be47bc0ae3fb68d03ab5d26eb7b74c",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-06T10:01:02Z",
+      "message": "1.0.4"
+    },
+    {
+      "sha": "16a99ba3875a51a6d038fd29e41b36506d7cad64",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-06T10:00:21Z",
+      "message": "prepare release"
+    },
+    {
+      "sha": "9df1d5f24e6563faa2b6180e7ec31b0ba42be19f",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-06T09:54:00Z",
+      "message": "fix(ros): use ament_target_dependencies for pcl_conversions\n\npcl_conversions 2.8.0 on Kilted switched from\nament_export_include_directories to ament_export_targets, making\n${pcl_conversions_INCLUDE_DIRS} empty and breaking the buildfarm.\n\nUse ament_target_dependencies which handles both old-style\n(INCLUDE_DIRS) and new-style (TARGETS) exports idiomatically.\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "83a468dbb1feb119a95a069047c239ad555d9d32",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-06T09:35:13Z",
+      "message": "ci(kilted): upgrade all ros-kilted packages before build\n\nThe Docker base image can ship stale packages. When upstream\npcl_conversions changed its cmake export style, our CI passed\n(old image) but the ROS buildfarm failed. Upgrade all installed\nros-kilted-* packages atomically, mirroring the Rolling workflow.\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "5c35e8a8f3c0268a91c724ca6312a2c6c3a1f9a3",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-09T23:13:14Z",
+      "message": "build(deps-dev): Bump @foxglove/extension in /cloudini_foxglove (#81)\n\nBumps [@foxglove/extension](https://foxglove.dev/) from 2.46.0 to 2.47.0.\n\n---\nupdated-dependencies:\n- dependency-name: \"@foxglove/extension\"\n  dependency-version: 2.47.0\n  dependency-type: direct:development\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "f57eb20d195dc241b2b16a92c7c1a2449995728b",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-09T23:13:01Z",
+      "message": "build(deps): Bump @foxglove/schemas in /cloudini_foxglove (#83)\n\nBumps [@foxglove/schemas](https://github.com/foxglove/foxglove-sdk/tree/HEAD/typescript/schemas) from 1.9.0 to 1.10.2.\n- [Release notes](https://github.com/foxglove/foxglove-sdk/releases)\n- [Commits](https://github.com/foxglove/foxglove-sdk/commits/typescript/schemas/v1.10.2/typescript/schemas)\n\n---\nupdated-dependencies:\n- dependency-name: \"@foxglove/schemas\"\n  dependency-version: 1.10.2\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "82535d9379140101dbe7d683859d6c2cd3dd9030",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-05T11:00:35Z",
+      "message": "ci(rolling): upgrade ALL ros-rolling packages before build\n\nUpgrading only rclcpp caused a secondary ABI mismatch with rcl/rmw\n(rcl_service_endpoint_info_t / RMW_ENDPOINT_SERVER missing). Must\nupgrade ALL installed ros-rolling-* packages atomically so that the\nentire ROS stack is consistent before building.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "f48d86309ce0cb8dca0f0d37f3115e45fe54d345",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-05T10:54:35Z",
+      "message": "ci(rolling): upgrade rclcpp before build to fix ABI mismatch\n\nRolling Docker base image can have a stale rclcpp while newly installed\npoint_cloud_transport (5.3.3) is compiled against a newer rclcpp that\nadds enable_callbacks()/disable_callbacks() to SubscriptionBase.\nForce-upgrade the core packages to ensure ABI consistency.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "f185ae3716ca788afe3b1b806c1341886910dbac",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-04T20:07:08Z",
+      "message": "1.0.3"
+    },
+    {
+      "sha": "41d0a904edc23e6ba28625c3d770092f281053be",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-04T19:57:58Z",
+      "message": "ci: cancel in-progress runs on new pushes to same branch\n\nAdd concurrency groups to all workflows so that a new push cancels\nthe still-running jobs from the previous commit, saving CI minutes.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "dda734b3a101fdfd86c2f28ba42a205f945ec529",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-04T19:54:59Z",
+      "message": "Bump react and @types/react in /cloudini_foxglove (#78)\n\nBumps [react](https://github.com/facebook/react/tree/HEAD/packages/react) and [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react). These dependencies needed to be updated together.\n\nUpdates `react` from 18.3.1 to 19.2.4\n- [Release notes](https://github.com/facebook/react/releases)\n- [Changelog](https://github.com/facebook/react/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/facebook/react/commits/v19.2.4/packages/react)\n\nUpdates `@types/react` from 18.3.23 to 19.2.14\n- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)\n- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/react)\n\n---\nupdated-dependencies:\n- dependency-name: react\n  dependency-version: 19.2.4\n  dependency-type: direct:development\n  update-type: version-update:semver-major\n- dependency-name: \"@types/react\"\n  dependency-version: 19.2.14\n  dependency-type: direct:development\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "5a0d76349fa0fe4a2afebc36b84a07bc0972fff5",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-04T19:54:30Z",
+      "message": "Bump actions/upload-artifact from 6 to 7 (#74)\n\nBumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 6 to 7.\n- [Release notes](https://github.com/actions/upload-artifact/releases)\n- [Commits](https://github.com/actions/upload-artifact/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: actions/upload-artifact\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "bbb7002d595b1d95d93f3590179423868cd86e42",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-04T19:54:19Z",
+      "message": "Bump actions/download-artifact from 7 to 8 (#75)\n\nBumps [actions/download-artifact](https://github.com/actions/download-artifact) from 7 to 8.\n- [Release notes](https://github.com/actions/download-artifact/releases)\n- [Commits](https://github.com/actions/download-artifact/compare/v7...v8)\n\n---\nupdated-dependencies:\n- dependency-name: actions/download-artifact\n  dependency-version: '8'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "213b3ad4e916e6bb43891ac1689038a202547705",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-04T19:54:00Z",
+      "message": "Bump eslint from 9.28.0 to 10.0.2 in /cloudini_foxglove (#80)\n\nBumps [eslint](https://github.com/eslint/eslint) from 9.28.0 to 10.0.2.\n- [Release notes](https://github.com/eslint/eslint/releases)\n- [Commits](https://github.com/eslint/eslint/compare/v9.28.0...v10.0.2)\n\n---\nupdated-dependencies:\n- dependency-name: eslint\n  dependency-version: 10.0.2\n  dependency-type: direct:development\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "019500fe8ad642726f83942f8b06479075ca4e08",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-04T19:52:55Z",
+      "message": "fix(cmake): support pcl_conversions on all ROS distros\n\nHumble/Jazzy export pcl_conversions_INCLUDE_DIRS (ament_export_include_directories);\nKilted/Rolling dropped that and only export cmake targets (pcl_conversions_TARGETS).\nUse both so the include path is found on all distros.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "60d0b1e0de5305664445c256fec42b1388a345b8",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-04T19:43:34Z",
+      "message": "fix(cmake): use pcl_conversions target instead of INCLUDE_DIRS for Kilted/Rolling\n\npcl_conversions dropped ament_export_include_directories in newer distros\n(Kilted, Rolling), so pcl_conversions_INCLUDE_DIRS is empty there.\nLink against ${pcl_conversions_TARGETS} which propagates include dirs\nvia the cmake target on all distros.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "169ed78b33ea174fbc34d249a98146acfaa90dd2",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-04T19:30:56Z",
+      "message": "try fix"
+    },
+    {
+      "sha": "2d7ac54561eb645a5941f62a44e81d8c51a44c67",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-04T15:00:07Z",
+      "message": "1.0.2"
+    },
+    {
+      "sha": "113d568d5fe2e831717b4135dddd026dd27fb3df",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-04T14:59:54Z",
+      "message": "prepae release"
+    },
+    {
+      "sha": "1d8e6256eb8214e93ca0c061b4c172342da8d395",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-04T14:58:44Z",
+      "message": "ci: add ROS2 Rolling and Kilted CI workflows with badges\n\nAdds ros-rolling.yaml and ros-kilted.yaml to catch buildfarm failures\n(like the Kilted Noble ARM64 build) before they reach build.ros2.org.\nBoth use FETCHCONTENT_FULLY_DISCONNECTED=ON to mirror the buildfarm environment.\nUpdates README with corresponding status badges.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "f12ac5423f99472a6d8b5ab9399512c9f0b842bb",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-03T18:04:26Z",
+      "message": "fix(cmake): link libzstd.so in ROS builds instead of non-PIC libzstd.a\n\nThe IMPORTED_LOCATION set_property hack on STATIC IMPORTED targets is ignored\nby CMake at link time. The correct fix: explicitly select zstd::libzstd_shared\n(always PIC) over zstd::libzstd_static (system libzstd.a, not PIC) when\nbuilding in ament context where cloudini_lib is compiled as a shared library.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "013572919ecfb26baf07949f5f137ebf3f814f1f",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-03T17:58:58Z",
+      "message": "fix(cmake): override all IMPORTED_LOCATION variants for system zstd to use shared lib\n\nThe zstd cmake config sets IMPORTED_LOCATION_RELEASE in addition to\nIMPORTED_LOCATION; CMake checks config-specific properties first so overriding\nonly IMPORTED_LOCATION was insufficient. Override all four config variants so\ncloudini_lib.so links against libzstd.so (PIC) instead of libzstd.a (non-PIC).\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "e1b282a6efb3742ddd65695b12bf54974cceebef",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-03T17:51:53Z",
+      "message": "fix(cmake): fix two more buildfarm failures exposed by FETCHCONTENT_FULLY_DISCONNECTED\n\nJazzy (Noble) - libzstd.a not compiled with -fPIC:\nSystem libzstd.a from libzstd-dev cannot be embedded in libcloudini_lib.so\n(shared library). Redirect zstd::libzstd_static to point to libzstd.so when\nboth static and shared targets are available from the system package.\n\nHumble - mcap_vendor types.inl missing:\nros-humble-mcap-vendor installs types.hpp that #include \"types.inl\" but\ntypes.inl is absent from the installed headers. The mcap rosbag/cutter tools\nare standalone utilities, not ROS nodes; skip building them when ament_cmake\nis found. Move find_or_download_mcap() inside the tools block so mcap is only\nfetched/linked in standalone builds where CPM downloads work.\n\nAlso remove mcap_vendor and libcxxopts-dev from package.xml build_depends\nsince neither is needed when tools are not built in ROS context.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "f1c3265337c2cf8f14a1ce2c97b2c89ae91b50c0",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-03T17:40:43Z",
+      "message": "fix(cmake): use system LZ4/ZSTD packages in ROS builds instead of CPM\n\nThree bugs prevented the find_package fallbacks in find_or_download_zstd/lz4\nfrom ever running:\n\n1. set(CLOUDINI_FORCE_VENDORED_DEPS OFF FORCE) without CACHE created the\n   value \"OFF;FORCE\" (truthy) instead of \"OFF\"\n2. find_or_download_zstd/lz4 called with the literal string\n   \"CLOUDINI_FORCE_VENDORED_DEPS\" instead of ${CLOUDINI_FORCE_VENDORED_DEPS},\n   so FORCE_VENDORED was always a truthy non-empty string and if(NOT\n   FORCE_VENDORED) was permanently false\n3. Ubuntu Jammy liblz4-dev has no cmake config file, so find_package(lz4\n   CONFIG) and find_package(LZ4) both fail; add find_library fallback\n\nTogether these caused CPM to always attempt GitHub downloads — blocked on the\nROS buildfarm and now caught locally by FETCHCONTENT_FULLY_DISCONNECTED=ON.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "739c0742317078608b70fa4a4abf8f53cdd6c05c",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-03T17:31:03Z",
+      "message": "fix(ci): add FETCHCONTENT_FULLY_DISCONNECTED=ON to match ROS buildfarm behavior\n\nPass -DFETCHCONTENT_FULLY_DISCONNECTED=ON through colcon-defaults in both\nJazzy and Humble workflows so CPM/FetchContent download attempts fail in CI\nbefore reaching build.ros2.org.\n\nAlso include the cmake fixes that triggered this investigation:\n- find_or_download_mcap: prefer system mcap_vendor before CPM download\n- tools/CMakeLists.txt: prefer system cxxopts before CPM download\n- package.xml: add libcxxopts-dev build_depend for buildfarm rosdep install\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "8f496a31162c4004bb4351d655a4d216a01082f1",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-01T18:31:31Z",
+      "message": "1.0.1"
+    },
+    {
+      "sha": "523d3fb9d2b12ba35fcbd4e33a50dbfcfe1035df",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-01T18:31:20Z",
+      "message": "prepare release"
+    },
     {
       "sha": "711d2ea9e54a1e13fe136f3002a74f5e06ff33ac",
       "author": "Davide Faconti",

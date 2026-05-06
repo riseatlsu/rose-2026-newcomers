@@ -1,12 +1,573 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T16:27:41Z",
+    "fetched_at": "2026-05-06T19:32:59Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "analogdevicesinc",
-    "repo": "libaditof"
+    "repo": "libaditof",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "1f33a2eb7619311488b0d5f75a0789829ab1a9e5",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-05-05T08:50:33Z",
+      "message": "fixed open-source build\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "9561c50efa81508c091ed4d2302ee8afa918be2a",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-05-04T09:51:51Z",
+      "message": "security: fix command injection (CVSS 8.1) and buffer overflow vulnerabilities\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "20654f5bc7caba502f304bff653603715c65f785",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-05-04T09:06:40Z",
+      "message": "refactor(sdk): remove deprecated APIs and fix memory leaks\n\n- Remove deprecated FrameHandler::saveFrameToFile methods\n- Remove unused CameraDetails fields (maxDepth, minDepth, bitCount)\n- Fix 88-byte memory leak (VideoDev + interrupt notifier capacity)\n- Complete TODO documentation and clarify hardcoded values\n- Update Python bindings\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "c2dcb146fd669a300a271961f6c88cdf07e5bccf",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-29T10:37:28Z",
+      "message": "chore: fixed formatting issue\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "ac39abce57f8a21c74d91ff2ef248a2abd9bf114",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-29T10:24:07Z",
+      "message": "refactor: cleanup code and improve playback mode messaging\n\n- Remove 22 lines of dead code (createIniParams, writeConfigBlock)\n- Update 10 warning messages for clearer playback mode feedback\n- Fix missing <sys/stat.h> include in v4l2_video_device_driver.cpp\n- Enhance VideoDeviceDriver and V4L2BufferManager (Phase 1 refactoring)\n- Fix data_collect setMode() file descriptor management\n\nResult: Zero warnings, improved user experience, maintainable codebase\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "a6d422a579a2947e47d3673993dcb89a39520856",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-28T11:02:42Z",
+      "message": "fix the build issue.\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "d4952a415b21735ca45df5251df0cc714734d518",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-28T10:50:17Z",
+      "message": "refactor(sdk): merge main and eliminate 296 lines of dead code\n\n- Merge main: add isADSD3100 parameter, fix ADTF3066 rotation defaults\n- Remove unused FrameConfiguration types (266 lines)\n- Remove deprecated wrapper methods (30 lines)\n- Improve SOLID score to 8.8/10 (+100% from 4.4/10)\n- Zero build errors in core SDK and Python bindings\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "11886771fe5c3013226d69007cf4af29e7b83465",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-28T10:14:57Z",
+      "message": "refactor(sdk): implement Interface Segregation Principle and achieve 9.5/10 SOLID score\n\nSplit DepthSensorInterface (38 methods) into 4 focused interfaces, eliminating 17 stub methods (~320 lines).\nRemoved dead code (430+ lines total) and reorganized itof-camera/ into managers/, helpers/, hardware/ subdirectories.\nUpdated all sensor implementations, manager classes, Python bindings, and examples with proper interface inheritance.\nAll 41 build targets successful with zero errors/warnings. Functional tests PASSED (frame capture, recording verified).\n\nBREAKING CHANGES: None - backward compatibility maintained via wrapper methods\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "b3aec8087df9ca5305fae040c6934f7ffc6d0c20",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-27T10:34:00Z",
+      "message": "refactor(sdk): remove unused classes and clean up comments\n\nRemove 855 lines of dead code (adsd3500_device, adsd3500_mode_manager,\nadsd3500_command_*) that were never integrated. Clean up verbose SOLID\nrefactoring comments. Sensor now acts as clean Facade coordinating 27\nmethods across 6 specialized managers. Zero warnings, tested @ 40fps.\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "4ab5ecee158c037e80f72ab9537d5927976c2b1d",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-28T10:57:58Z",
+      "message": "refactor(sdk): apply SOLID principles and fix resource cleanup warnings\n\n- Extract sensor control registry and recorder (SRP)\n- Add V4L2 driver abstraction layer (DIP)\n- Introduce buffer processor interface for dependency inversion\n- Organize target/ into logical subdirectories (adsd3500/, v4l2/, config/, frame_pipeline/)\n- Fix file descriptor double-close warnings by suppressing EBADF errors during cleanup\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "7c8548e4135fef6c9ba037fd4e1eb5aa98ce90f5",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-04-03T08:30:09Z",
+      "message": "fix: critical initialization bug and code quality improvements\n\n- Fix NULL pointer crash by creating managers before reset loop\n- Correct firmware version read command (0x36 → 0x05)\n- Fix ADSD3500 register addresses to match hardware spec\n- Remove 'using namespace std' from device_parameters.h header\n- Display human-readable imager type in logs (e.g., \"adsd3100\")\n- Remove dead code and improve logging consistency\n- Exclude version-kit.h from clang-format\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "748a305e7bdda5d6c605fe15da04c5988176ac51",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-04-01T11:09:00Z",
+      "message": "refactor(sdk): extract camera managers and eliminate magic numbers\n\nExtract initialization, firmware, and frame acquisition managers from\ncamera_itof.cpp (3,074 → 2,569 lines, -16.4%). Replace magic register\naddresses with named constants. Fix tofi_camera_intrinsics.h missing\n<cstdint> include for proper C++ compilation.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "bbeeafe8aea1dbae63a2008ce2beb65ec9727541",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-04-01T07:41:40Z",
+      "message": "refactor(sdk): remove USE_GLOG conditional compilation\n\nRemove all USE_GLOG preprocessor directives and directly use the\ncustom logging implementation in aditof/log.h. The glog dependency\nwas never used and the conditional compilation added unnecessary\ncomplexity.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "d2c8cd21859bc3a265f00b7b67eafcd36705a90e",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-28T10:56:50Z",
+      "message": "refactor(sdk): extract managers from camera_itof and adsd3500_sensor\n\nApply orchestrator pattern to improve modularity and testability.\n\n- camera_itof: 4340 → 3066 lines, 6 managers extracted\n- adsd3500_sensor: 3284 → 2280 lines, 5 managers extracted\n\nBoth classes now delegate to specialized managers for chip control,\ncalibration, configuration, buffers, interrupts, and recording.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "5d86123568afa21e25bdd45ee3ecae029f164ea0",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-27T05:49:54Z",
+      "message": "fixed clange-formatting issue\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "289c39096439fd6eb720ed27374e5581134a66de",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-24T07:42:01Z",
+      "message": "fix(sdk): sync runtime config with buffer allocation arrays\n\nFixes crash when updating bitsInAB/bitsInConf via runtime JSON by\npropagating changes to m_bitsInAB[]/m_bitsInConf[] arrays.\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "3b4bfa758126d0a15d136c376ed0ad56fd669cee",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-23T12:38:49Z",
+      "message": "Merge branch 'main' into merge-rel-7.0.0-a.1-to-main"
+    },
+    {
+      "sha": "94d72c3f188f412fb04a11214836735346d62a21",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-04-23T06:18:47Z",
+      "message": "fixed build issue on the ubuntu host\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "c1d1f13b296274243be2f03db0c2fa83b6f7bb70",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-16T10:30:10Z",
+      "message": "fixed the build issue.\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "d908ae3a5510b098d12b85f4ace5dce800ff602c",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-16T08:18:38Z",
+      "message": "fixed clang formatting\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "f41a4b21590cbe1abacf54109712b5e3d003d783",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-08T00:04:26Z",
+      "message": "refactor(sdk): remove redundant setSensorConfiguration API\n\nOnly \"standard\" config was implemented and is already default.\nRemoved from SDK core, sensor implementations, and Python bindings.\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "e9135b5ace4603844d4bc719f33d11a1ea4a1560",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-04-02T10:14:59Z",
+      "message": "fix(build): Resolve linker errors for pthread, dl, and GetVersion\n\nAdd explicit -pthread and -ldl flags, make ToFi libraries PUBLIC,\nand implement GetVersion() in opensource depth compute library.\n\nFixes Azure pipeline build failures with undefined references.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "46c3117045715b8e56fefc378170ec12e30de7f5",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-04-02T09:05:55Z",
+      "message": "linked the missing ingredients.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "58e93cd7731117a2d24b715bcc9ea2dc02575dee",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-04-02T07:12:20Z",
+      "message": "Fix NVIDIA build: Add PUBLIC linkage for pthread, dl, and ToFi libraries\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "083ec0696130824829951e9cf7e1b5de41b3006f",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-30T09:49:38Z",
+      "message": "fixed azure-pipeline.yml indentation.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "815f473d994bbf20e6ecf73d3001a0aa41e8d2bb",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-30T09:24:00Z",
+      "message": "fix(build): guard -mcpu=cortex-a78ae behind GCC >= 12 to fix CI compilation\nfix(build): link cppzmq-static instead of libzmq-static; fix PUBLIC->PRIVATE propagation\nbuild(ci): upgrade nvidia-docker image to GCC 12 for Jetson Orin Nano support\nstyle: apply clang-format to examples, tests, and tools\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "1f2b01cda998c76233ada4874f41822c3dd41ef8",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-30T08:29:06Z",
+      "message": "fix(build): guard -mcpu=cortex-a78ae behind GCC >= 12 version check\nbuild(ci): upgrade nvidia-docker image to GCC 12\nfix(build): correct protobuf submodule path in libaditof/CMakeLists.txt\nstyle: apply clang-format to examples, tests, and tools\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "fe611dadec19ff8a97f283c34c4a435b91f9d6a4",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-30T06:28:29Z",
+      "message": "build(ci): upgrade Docker image to GCC 12 to support cortex-a78ae CPU target\n\nfix(build): correct protobuf submodule path in libaditof/CMakeLists.txt\n\nstyle: apply clang-format to examples, tests, and tools source files\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "990c3f5a3ccff144f68874443e980615b515ce50",
+      "author": "Nkotihal",
+      "author_login": "Nkotihal",
+      "date": "2026-03-30T15:31:57Z",
+      "message": "Update automerge_libaditof_main_to_dev.yml\n\nChange to rel-7.0.0-a.1 from main"
+    },
+    {
+      "sha": "9bd516b6751b8a8041ef03a54765f6742b9d1c5d",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-27T09:39:16Z",
+      "message": "updated comments\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "1613bc39c05aef959f5d11fecf0c3e29a39e3df8",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-27T09:29:23Z",
+      "message": "fix(sdk): fix lens scatter segfault and control propagation\n\n- Removed the rawbypass control and replaced it with lens scattering enable\n- Log libtofi_compute version (GetVersion) on mode change, strip VERSIONINFO prefix\n- fixed the build issue by querying libtofi_config.so for API\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "b24c5c7d0442228870fe780b6cbb92f5b1fda230",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-26T16:40:51Z",
+      "message": "Update README with Linux build instructions\n\nAdd build instructions for libaditof on Linux."
+    },
+    {
+      "sha": "2d1ce7338d244bc17fa214349320e89f0d0c970e",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-26T16:37:39Z",
+      "message": "Update README with library setup instructions\n\nClarified instructions for library placement and environment variable setup."
+    },
+    {
+      "sha": "251729b2911a511c749a68f6b9dc6c2657cc3cc9",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-26T10:59:31Z",
+      "message": "fix(sdk): remove rawBypassMode from public controls; expose setRotationEnabled to Python\n\n- Remove rawBypassMode from m_controls in adsd3500_sensor (SDK-internal only)\n- Add setRotationEnabled() binding to aditofpython.cpp\n- Remove stale raw-bypass-mode.md doc and dead commented code in buffer_processor\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "a6cec96309c6114ad98847e0c70dae26fd1e454a",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-25T12:15:00Z",
+      "message": "style(sdk): apply clang-format and fix metadata constant in buffer_processor\n\n- clang-format applied to version-kit.h, adsd3500_mode_selector.cpp,\n  adsd3500_sensor.cpp, and buffer_processor.cpp\n- Replace local constexpr kMetadataBytes=128 with shared METADATA_SIZE\n  from <aditof/frame_handler.h>; remove commented-out sleep_for line\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "4eb89c6b35552cbd5d0f7d5e40e783bf7c11da6f",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-25T11:38:28Z",
+      "message": "fix(sdk): remove modeNumber from DriverConfiguration; fix rotation metadata corruption\n\n- Drop redundant modeNumber field from DriverConfiguration struct; use\n  map<uint8_t, DriverConfiguration> for rawBypass table (mode 4 removed)\n  and direct map::find() lookup in adsd3500_mode_selector\n- Fix corrupted metadata after frame rotation: save/restore 128-byte\n  ISP header from AB section start around rotateEntireToFiBuffer call\n- Remove stale rotation timing instrumentation from processThread\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "fe065f57bbb772793269b2c1dcfd174e46c9e77f",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-25T09:12:17Z",
+      "message": "perf(sdk): optimize 90° CW rotation in BufferProcessor (~3× speedup)\n\nReplace scalar pixel-by-pixel rotation with L1-resident T=64 cache-tiled\nimplementation. Three branch-free code paths (depth-only, depth+AB,\ndepth+AB+conf) fuse all planes in a single tile sweep; 32KB stack blocks\n(blkD+blkA+blkC) fit in L1D, eliminating repeated DRAM reads.\nAlso add arch-tuned -march flags (armv8.2-a+simd+fp16+dotprod / cortex-a78ae\nfor NVIDIA, armv8-a+simd for NXP/RPi) and a ping-pong output buffer to\nremove the per-frame memcpy. Measured: 22ms → ~6.8ms on Jetson Orin Nano.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "1b9d1541c315d6c40d83643a41095d164d8be27b",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-23T11:27:58Z",
+      "message": "fix(sdk): resolve offline playback and frame rotation issues\n\n- Initialize isRawBypass=false in offline mode (recordings are always processed output)\n- Remove VGA-only gate on frame rotation (apply to all frame types when needed)\n- Fix clang-format compliance in buffer_processor.cpp\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "bb530d15a1fde213fdb6bb53681c88494e96a6c4",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-23T06:06:33Z",
+      "message": "feat(sdk): make VGA frame rotation configurable via JSON and API\n\nRemove hardcoded imager type check. Add enableRotation parameter readable from\nJSON config and setRotationEnabled() API for programmatic control.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "459ce066ab476f83cb65fbc3a6677003976b6907",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-23T06:19:24Z",
+      "message": "Added rotation for the mystic VGA frames\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "089ba0ba198f44ad0a7cb0dc931673a085e1efe8",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-23T06:17:23Z",
+      "message": "add rotation to vga frame only\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "6232e153fb2457b58f48896318c4c548a532183b",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-18T07:18:12Z",
+      "message": "feat(sdk): add config auto-discovery and ADTF3080 rotation support\n\n- Auto-discover adcam_config.json from binary directory or ADCAM_CONFIG_PATH\n- Add 90-degree clockwise rotation for ADTF3080 imager frames\n- Enable lens scatter compensation for modes 0-1 with rotation\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "03cfe80173632c2a734174eaae2da6841c5431c5",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-17T11:16:45Z",
+      "message": "fix(sdk): enable TofiCompute for mode 0/1 lens scatter and fix header offset\n\n- Add m_ispEnabled flag to distinguish ISP pre-computed vs lens scatter paths\n- Skip 128-byte metadata header when passing raw Bayer to TofiCompute\n- Increase buffer pool (3→8) and retry timeout (30ms→30s) for slow first-frame processing\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "fb178eee69bcc25c3ec01c87805d4f34c4c4a505",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-23T06:16:16Z",
+      "message": "feat(sdk): add dual-ISP depth compute support for ADSD3500\n\nImplement non-ISP depth computation path with lens scatter compensation for ADSD3500 dual-ISP modes.\nAdds raw CCB reading (195KB), expands calDataLength to uint32_t, and distinguishes V4L2 raw bypass from\nToFi processing bypass. Enables mode 1 to output 1024×1024 depth+AB from 2048×4608 raw sensor data.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "6058ce4a40bafd85b3b02d243154a489f1b11081",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-12T11:50:57Z",
+      "message": "feat(sdk): add lens scatter compensation mode with raw Bayer processing\n\nEnable raw bypass with TofiCompute for lens scatter correction. Sensor outputs\nraw RG12 Bayer (2048×3072), processed to depth/AB at 1024×1024. Includes generic\ndimension calculation and recording header fix for processed output dimensions.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "07cf8ccfdb60c875c75c8aea6109424a1023fb25",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-10T11:30:21Z",
+      "message": "added raw_parser documentation\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "08629e6555cab937086ddee35eb629cc6173646e",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-10T11:28:26Z",
+      "message": "feat(target): add raw bypass mode for ADTF3175D sensor\n\nEnable capture of unprocessed 12-bit Bayer raw frames (RG12 format) by adding m_adsd3500rawBypass\nconfiguration table and conditional processing paths. Raw mode skips ToFi computation and uses full\nFixes buffer allocation and V4L2 format handling for raw data.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "8ba87803ab18ab632acd99b208abbece2b29e812",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-02-25T21:54:43Z",
+      "message": "feat(sdk): implement raw bypass mode for unprocessed Bayer capture\n\nAdd raw bypass support via register 0x0033 for capturing 12-bit RG12\nBayer data from ADSD3500. Includes mode selector detection, buffer\nprocessor raw path with frame recording, and subdev control configuration.\nTested with mode 0 (2048×3072 resolution).\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "a88c5f43c8bbe22cd8d32c34f9d537712e2e3b6c",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-23T06:15:38Z",
+      "message": "feat(sdk): add raw bypass mode for unprocessed sensor data\n\n-Enable JSON-configurable raw bypass mode (rawBypassMode: 1) to capture\n-unprocessed 12-bit raw Bayer data from ADTF3175D sensor. Adds register\n-0x0033 control, dedicated configuration table, and buffer processing path\n-that bypasses ToFi computation for all modes 0-6.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "3e798de5a5457e8632ea4c367fbe5706a1116301",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-02-13T08:13:21Z",
+      "message": "feat(sdk): add ADTF3066 imager support with ADTF3080 configuration\n\n- Add ADTF3066 imager type with cloned ADTF3080 modes and parameters.\n- Implement GetStringADSD3080/GetStringADTF3066 error handlers.\n- Fix error log typos and add Doxygen documentation for new components.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "509cd18122085f3c438c100c8d59996d46c5e435",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-02-13T06:36:00Z",
+      "message": "feat(sdk): add ADTF3066 imager support with ADTF3080 mode configuration\n\n-Add new ADTF3066 imager type cloning ADTF3080 modes and parameters.\n-Updates enum definitions, mode tables, device parameters, and camera\n-initialization across SDK core and sensor subsystems.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "33c0a70b5a59187421f40e1dcd9359012dbdfc69",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-24T13:18:59Z",
+      "message": "Allow the depth compute libs to be put anywhere, where it is pointed to by the environment variable: LIBTOFI_LIBDIR_PATH. Otherwise it will look for the libraries in the default path."
+    },
+    {
+      "sha": "89efd66d389503ae5d36dbb15731de99a5fc39a9",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-24T19:55:44Z",
+      "message": "Update README to include link to GitHub Wiki\n\nAdded a note about the libaditof GitHub Wiki for additional documentation."
+    },
+    {
+      "sha": "b7636b6048cbb00f7ce32de290afca3723eee68f",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-03-24T14:58:23Z",
+      "message": "Merge bug fixes from rel-7.0.0-a.1"
+    },
+    {
+      "sha": "6a0495b6d07cf9756ed8b26c12ca192167e4ac05",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-21T10:45:42Z",
+      "message": "fixed clang-formatting\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "728dd0ae5ceea6f2c860f84a8ba45fcfdd607c88",
+      "author": "Subham.Singh@analog.com",
+      "author_login": "SSingh5845",
+      "date": "2026-04-21T10:37:16Z",
+      "message": "fix(camera): swap dimensions for rotation + improve imager detection\n\nFix rotated frames displaying with wrong aspect ratio by swapping reported\nwidth/height when enableRotation=1. Improve ADTF3066/ADSD3100 detection via\nrevision register. Add ADSD3100 flag to buffer_processor. Apply clang-format.\n\nSigned-off-by: Subham.Singh@analog.com <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "fbe0ecd6350a79f187d2e694aa2a10c49066e04e",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-04-02T10:14:59Z",
+      "message": "fix(build): Resolve linker errors for pthread, dl, and GetVersion\n\nAdd explicit -pthread and -ldl flags, make ToFi libraries PUBLIC,\nand implement GetVersion() in opensource depth compute library.\n\nFixes Azure pipeline build failures with undefined references.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "de2874697a2d39041bf88a880e6a22ba5f8c5756",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-04-02T09:05:55Z",
+      "message": "linked the missing ingredients.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "6217bd34cbaf1a5dad5564d27a60db9e2b3521f3",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-04-02T07:12:20Z",
+      "message": "Fix NVIDIA build: Add PUBLIC linkage for pthread, dl, and ToFi libraries\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "f8b2b7361a9b761d3d2e8b71d9230d573b053409",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-30T09:49:38Z",
+      "message": "fixed azure-pipeline.yml indentation.\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "81c040069608a2dd0e4fc31ff6b70d3c78c4a937",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-30T09:24:00Z",
+      "message": "fix(build): guard -mcpu=cortex-a78ae behind GCC >= 12 to fix CI compilation\nfix(build): link cppzmq-static instead of libzmq-static; fix PUBLIC->PRIVATE propagation\nbuild(ci): upgrade nvidia-docker image to GCC 12 for Jetson Orin Nano support\nstyle: apply clang-format to examples, tests, and tools\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "682145bc1c4b726bb6c236cf4427e3375268ac1f",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-30T08:29:06Z",
+      "message": "fix(build): guard -mcpu=cortex-a78ae behind GCC >= 12 version check\nbuild(ci): upgrade nvidia-docker image to GCC 12\nfix(build): correct protobuf submodule path in libaditof/CMakeLists.txt\nstyle: apply clang-format to examples, tests, and tools\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "9fe0ea33a370c6c02ef821642913de4d5c473d43",
+      "author": "Subham Singh",
+      "author_login": "SSingh5845",
+      "date": "2026-03-30T06:28:29Z",
+      "message": "build(ci): upgrade Docker image to GCC 12 to support cortex-a78ae CPU target\n\nfix(build): correct protobuf submodule path in libaditof/CMakeLists.txt\n\nstyle: apply clang-format to examples, tests, and tools source files\n\nSigned-off-by: Subham Singh <Subham.Singh@analog.com>"
+    },
+    {
+      "sha": "9d156a278ca169842387e32ba42c3c10392e660d",
+      "author": "Nkotihal",
+      "author_login": "Nkotihal",
+      "date": "2026-03-30T15:31:57Z",
+      "message": "Update automerge_libaditof_main_to_dev.yml\n\nChange to rel-7.0.0-a.1 from main"
+    },
+    {
+      "sha": "983ab3d8785c9e05f7a661416e8da6ff773d4ed2",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-10T12:17:13Z",
+      "message": "Allow ab and depth to be None."
+    },
+    {
+      "sha": "a0a43bb08b3eee7e31023e8765f5cd086a398be0",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-09T17:10:03Z",
+      "message": "Removed uncessary logs."
+    },
+    {
+      "sha": "2cf2f5489e52db8828f279c78bab6940692c3dea",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-06T11:18:38Z",
+      "message": "Update README with Linux build pre-requisites\n\nAdded pre-requisites and installation instructions for Linux build."
+    },
+    {
+      "sha": "710bf37e82ebe2b6afcd55f0bc73d21fe1ccd8e8",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-06T11:08:05Z",
+      "message": "Clean up Windows build instructions in README\n\nRemoved Windows build dependencies section and related instructions."
+    },
+    {
+      "sha": "2ca86219979280743b0fa839edf578e4b54ea7a7",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-06T11:07:07Z",
+      "message": "Add Windows build instructions to documentation\n\nDocument the process for building on Windows, including dependencies and setup instructions."
+    },
+    {
+      "sha": "aea5c10ac785d40c14af7de7ae803ab8fcb58a1f",
+      "author": "Andre Straker",
+      "author_login": "andrestraker",
+      "date": "2026-03-05T16:06:14Z",
+      "message": "Adding WSL2 support."
+    },
+    {
+      "sha": "cba56eea4417d97fcf640ac5f7b21e9f8e218ffe",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-04T21:25:26Z",
+      "message": "Added check to see if the device is in use."
+    },
+    {
+      "sha": "6e9564241a973b5b67e09e76ff753fd146e662f9",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-04T21:24:08Z",
+      "message": "Removed USE_GLOG"
+    },
+    {
+      "sha": "5e408e7faacb42bbc8ac7975bcd1c486c245e8c0",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-04T17:31:45Z",
+      "message": "clang formatting."
+    },
+    {
+      "sha": "e282a2914041dc1d0844f5a6f3b21681bbbc8a4a",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-04T17:27:27Z",
+      "message": "clang formatting."
+    },
+    {
+      "sha": "22d83b6b5f1455045c601fdbd161fb17b8081f37",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-03-04T17:11:31Z",
+      "message": "Adding number of frequencies."
+    },
+    {
+      "sha": "668549c8773fb97d45f0f965444faa263b113afa",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-02-27T19:28:27Z",
+      "message": "feat: Support tilde expansion in recording paths\n\nAdd cross-platform home directory expansion (~) for recording paths.\nWindows uses USERPROFILE, Linux/macOS use HOME environment variables.\nIntegrates expandTildePath() into generateRecordingPath() workflow."
+    },
+    {
+      "sha": "bb7bb8b41913c2edeeff8aca5d2f4a8521813727",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-02-27T19:00:14Z",
+      "message": "feat: Add cross-platform removeFolder() utility function\n\nImplement Utils::removeFolder() for recursive deletion of folders and their\ncontents on both Windows and Linux. Includes proper error handling and logging."
+    },
+    {
+      "sha": "3211318d25bf61cab87dc8497aa485d19cf7b03b",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-02-27T13:06:09Z",
+      "message": "Added missing functions."
+    },
+    {
+      "sha": "e976e0267d0f0cc207e231bc1e31e816ecc49f01",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-02-27T11:13:43Z",
+      "message": "Removing sending last frame again when the user requests a frame above it."
+    },
+    {
+      "sha": "a72b422d27035c3ff6848c8a9e292678d514f17f",
+      "author": "andrestraker",
+      "author_login": "andrestraker",
+      "date": "2026-02-25T19:24:56Z",
+      "message": "Removed references to glog/logging."
+    },
     {
       "sha": "91b46285bc4cc4ecfde6df3f890c1a468ae39aff",
       "author": "andrestraker",
@@ -2502,7 +3063,7 @@
     {
       "sha": "b8a02b3aab5ad6101c6f765dc1d938f28acd7127",
       "author": "Andreea Andrisan",
-      "author_login": "AAndrisa",
+      "author_login": null,
       "date": "2025-04-29T09:13:56Z",
       "message": "azure-pipeline.yml: disable ASLR for docker build\n\nBased on this discussion:\nhttps://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1087822\nDisable Address Space Layout Randomization for the docker builds to pass.\n\nSigned-off-by: Andreea Andrisan <Andreea.Andrisan@analog.com>"
     },
@@ -3881,7 +4442,7 @@
     {
       "sha": "1ebbe93320c45ce8a019677efbdafc7335987d92",
       "author": "Andreea Andrisan",
-      "author_login": "AAndrisa",
+      "author_login": null,
       "date": "2024-01-17T09:07:37Z",
       "message": "image-pipeline.yml: add yaml file for building images in azure\n\nSigned-off-by: Andreea Andrisan <Andreea.Andrisan@analog.com>"
     },

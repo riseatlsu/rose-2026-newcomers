@@ -1,12 +1,76 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T08:36:33Z",
+    "fetched_at": "2026-05-06T19:10:23Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "FraunhoferIOSB",
-    "repo": "camera_aravis2"
+    "repo": "camera_aravis2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "a4fb0c1312095e90d798e839e0a22a0a6d71204b",
+      "author": "Miguel Granero",
+      "author_login": "migranram",
+      "date": "2026-03-09T12:43:19Z",
+      "message": "1.2.0"
+    },
+    {
+      "sha": "8496de5169ff484134c278083138d60cabe69d15",
+      "author": "Miguel Granero",
+      "author_login": "migranram",
+      "date": "2026-03-09T12:42:57Z",
+      "message": "docs: update changelog for forthcoming release"
+    },
+    {
+      "sha": "128a541f789a4aa41cbe0c359c7bba47874e3a1b",
+      "author": "Miguel Granero",
+      "author_login": "migranram",
+      "date": "2026-02-19T09:59:21Z",
+      "message": "other: add miguel as maintainer"
+    },
+    {
+      "sha": "129ebc586b461f46b6219b131df2873419edd6aa",
+      "author": "Miguel Granero",
+      "author_login": "migranram",
+      "date": "2026-02-18T10:41:24Z",
+      "message": "refactor: apply format"
+    },
+    {
+      "sha": "375d1c3913f756bfd24454fa3e0fae4b8f31a41a",
+      "author": "Miguel Granero",
+      "author_login": "migranram",
+      "date": "2026-02-18T10:28:21Z",
+      "message": "docs: update README"
+    },
+    {
+      "sha": "de46235d29cd1038493876ba71ac7481833fdc2b",
+      "author": "Miguel Granero",
+      "author_login": "migranram",
+      "date": "2026-02-18T10:15:48Z",
+      "message": "ci: update deprecated cache to v4"
+    },
+    {
+      "sha": "93c8b75d49b3bc9063803dc638f9df089e2ac31f",
+      "author": "Miguel Granero",
+      "author_login": "migranram",
+      "date": "2026-02-18T10:11:14Z",
+      "message": "feat: enable manual param order in BEGIN and END\n\nUse the prefix #NN_ to preserve the order. For example:\n  #1_FirstParam\n  #2_SecondParam\n  OtherParamsThatAreAlphabeticallyOrdered"
+    },
+    {
+      "sha": "c8c8507dde615c8c81ef8d773340a7c15b1cbd56",
+      "author": "Miguel Granero",
+      "author_login": "migranram",
+      "date": "2026-02-18T09:55:13Z",
+      "message": "feat: add function to filter custom params' names\n\nExample:\n  #1_ImportantParameter --> ImportantParameter\n  AnotherImportantParameters --> AnotherImportantParameters\n  #_ParamName --> #_ParamName"
+    },
+    {
+      "sha": "a129bebd42ac1fded4fd6077761867c1e5a28e5d",
+      "author": "Miguel Granero",
+      "author_login": "migranram",
+      "date": "2026-02-18T09:46:54Z",
+      "message": "fix: add empty line at the end of .clang-format"
+    },
     {
       "sha": "9136c835cd1ff6483260d6d6775022ba4b40f019",
       "author": "Boitumelo Ruf",

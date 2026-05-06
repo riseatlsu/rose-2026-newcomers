@@ -1,319 +1,285 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T01:56:30Z",
+    "fetched_at": "2026-05-06T19:50:40Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "StefanFabian",
-    "repo": "qml_ros2_plugin"
+    "repo": "qml_ros2_plugin",
+    "per_page": 100
   },
   "data": [
     {
-      "sha": "dd5cbada4098f3b2052ac4e94b38e6c8822b31a7",
+      "sha": "9817d6c3fef12b420598109429a8db1758752ebd",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2026-02-13T19:45:19Z",
-      "message": "Backport improvements from qml6_ros2_plugin."
+      "date": "2026-03-30T13:36:55Z",
+      "message": "Small documentation fixes. (#15)\n\n* Small documentation fixes.\n\n* Switch to ros2 testing sources for CI to get newest packages."
     },
     {
-      "sha": "67aec915447a02369c3cbb897bc33c35d6998c55",
+      "sha": "bd945cb8ac0fa0831e5f841d7d55cec432f228ac",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2026-02-13T19:36:07Z",
-      "message": "Added backport workflow."
+      "date": "2026-03-10T09:52:14Z",
+      "message": "3.26.30"
     },
     {
-      "sha": "416cb3e413c96eec4830fd6467d077a9aeabc8f6",
+      "sha": "2e1ee44ec34845589b44fea67cb5f9ce2d1d3e63",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2026-02-02T14:49:23Z",
-      "message": "Updated name of DESTDIR to avoid confusion with cmake variable and fixed code to not use generator expressions in final code where they are not evaluated."
+      "date": "2026-03-10T09:52:00Z",
+      "message": "Updated changelog."
     },
     {
-      "sha": "c80a0c9aaad9669249d73167079ab1a4306d1d19",
+      "sha": "d644b07c5885854f0652f73300c5cff5321e902a",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2026-02-02T14:23:42Z",
-      "message": "Use a symlink instead of installing twice.\nThis fixes issues where an application may link against both files through plugins which separates the singletons as they exist per inode and creates complex issues."
+      "date": "2026-03-09T23:33:03Z",
+      "message": "Fixed yaml conversion not handling QJSValue correctly."
     },
     {
-      "sha": "5187c97a03bff0b2fff6e491f2301d6de26a7205",
+      "sha": "bac250fad3c62f056f28fc55baf3d6cccdee33b9",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-02-13T19:48:52Z",
+      "message": "More control over time to be in line with qml6_ros2_plugin."
+    },
+    {
+      "sha": "703fef2ca82aa536e0f09c41775e296515653ee2",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2026-02-13T19:28:27Z",
+      "message": "Feature/backport qml6 fixes (#14)\n\n* Backported fixes from qml6_ros2_plugin.\n\n* Add backport workflow.\n\n* Backport fixes."
+    },
+    {
+      "sha": "e35e9dc020789cc3479520249366e83d00cef2cf",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2026-02-02T12:50:28Z",
       "message": "Also install to lib to enable other packages to use this as a library."
     },
     {
-      "sha": "25bd8c8ba3f5f6735d73d633d74a85a6ef173b98",
-      "author": "Stefan Fabian",
-      "author_login": "StefanFabian",
-      "date": "2026-01-09T11:02:56Z",
-      "message": "Add funding information to FUNDING.yml"
-    },
-    {
-      "sha": "e27f44c70be2d98cd39d013f8e43e5c6175239db",
-      "author": "Stefan Fabian",
-      "author_login": "StefanFabian",
-      "date": "2025-12-23T18:07:22Z",
-      "message": "Feature/backport qt6 improvements (#13)\n\n* Improved reliability of tests.\n\n* Docs and examples updated.\n\n* Moved logging helper to private src folder.\n\n* Fixed rare crash when queuing service calls.\n\n* Improved service robustness and recovery when service becomes temporarily unavailable.\n\n* Added isActive property to GoalHandle.\n\n* Updated message conversion to be more flexible and include message type name.\n\n* Fixed queryTopics also finding hidden action topics.\n\n* Allow getting array elements as reference.\n\n* Add MessageItemModel as implementation of QAbstractItemModel for the visualization and editing of messages.\n\n* Added append and replace method for Array.\nAdded conversion flags to allow disabling of lazy array evaluation.\n\n* Fixed ServiceClient pendingRequests property decremented after callback is invoked and missing change signal if service not ready.\n\n* Fixed high spinning CPU load when using Zenoh.\n\n* Added isValidTopic to Ros2 singleton.\n\n* Fixed documentation.\n\n* Fixed ImageTransportSubscription ignoring enabled when topic is changed.\n\n* Update README.md\n\n* Update README.\n\n* Catch some more exceptions just in case.\n\n* Improved test reliability.\n\n* Improved test reliability for FastDDS.\n\n* Fixed test which was broken during cherry picking.\n\n* Formatting.\n\n* Small fixes.\n\n* Fixed length distribution mistake in tests.\n\n* Use replace instead of spliceList.\n\n* Fixed min array length in test cases and some compile warnings."
-    },
-    {
-      "sha": "8e1c80e788d18e89b5bb239d1d3d166214de9d8a",
-      "author": "Stefan Fabian",
-      "author_login": "StefanFabian",
-      "date": "2025-10-15T12:30:45Z",
-      "message": "Try to improve test robustness involving ROS communication."
-    },
-    {
-      "sha": "de9db00184b5bf8c2faf9c87205109e9b12c2d8c",
+      "sha": "a7cb862d435cab384809f0da4f4478853270efe9",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-24T13:46:22Z",
       "message": "Fixed a weird threading bug with the wait mechanism in ServiceClient when the Service was not ready.\nAdded pendingRequests property."
     },
     {
-      "sha": "7231474913f0e9727f0753b615d6ea1a7fe02f70",
+      "sha": "5e0fa8bff19a7a0a6c2a882bcb77f83e56519353",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2025-10-15T12:30:45Z",
+      "message": "Try to improve test robustness involving ROS communication."
+    },
+    {
+      "sha": "dbf959137805861638267b84d58910f5b8768807",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-15T08:06:10Z",
       "message": "Renamed aboutToShutdown signal in wrapper in accordance with Ros2Qml singleton.\nFixed test after change of how cleanup is done."
     },
     {
-      "sha": "565acc8c696d12ec828b8e882c42d4d6dfbb9d2b",
+      "sha": "719f7feb673e5ceda39bab786f9888dfac9bbca8",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-14T19:16:15Z",
       "message": "Wait in service request until service is ready."
     },
     {
-      "sha": "15e70f61b2a249161790b7fe84de181188663f61",
+      "sha": "0d702b3f9ccc426ca615169775de0d7c4452c5a7",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-14T07:33:57Z",
       "message": "Updated logging docs."
     },
     {
-      "sha": "46a4fb5e0eaaeaa26167f6416c3be0cf628f0c3a",
+      "sha": "d4b5d5b2cb4775312ba60e1dcf3436caca6c8f53",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-14T07:33:49Z",
       "message": "Added more clean shutdown method to avoid middleware crashes due to destruction order of static singletons."
     },
     {
-      "sha": "6a24cd5e413c15a3daca990457aa9f898b26e02c",
+      "sha": "5601be07e10a3c4ffe0cd7a9b6743040232e25d3",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-13T08:17:46Z",
       "message": "Added name and type property to ActionClient."
     },
     {
-      "sha": "d165bb07cfbc823da53bd2c9cf5d6154e1fc4a40",
+      "sha": "c26f362d6bb4d7c46f018fce67fd72a77132afe8",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-10T21:23:25Z",
       "message": "Added query methods for services and actions."
     },
     {
-      "sha": "19b9f6de690f3a34a917afde3e498dad5a883a42",
+      "sha": "b4f224070c1ffe628a317d17ab97a9489e2053fd",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-10T21:22:14Z",
       "message": "Hopefully fixed a weird crash in service client destructor."
     },
     {
-      "sha": "feab1bcaa6a69ade4d9bc50b1ca5b9d80b21484d",
+      "sha": "6b8e2107e902f319b3210ea943bcce7ccdb25d28",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-10T21:21:55Z",
       "message": "Fixed QJSValue not assigned to CompoundArrayMessage element."
     },
     {
-      "sha": "207d436fc15d9205ed7bb6cc6a7f2f05c6f3ca72",
+      "sha": "addea7a1dd70fb7252d61db16a548c899a1694d4",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-10-10T21:21:18Z",
       "message": "Fixed crash in action client when trying to extract callback and updated docs."
     },
     {
-      "sha": "1353738661e8ffa969b14119e7a69338a0d2a00b",
+      "sha": "162416cf665de5d2b4443765a92e9d19deb79bf8",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-08-04T15:42:19Z",
       "message": "Formatting."
     },
     {
-      "sha": "5013c8e38624b0e13208098419ccb664a9e0a492",
+      "sha": "aa997d4bd8ae22d09e7100ce0edf88bff3c61888",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-08-04T15:41:34Z",
       "message": "Added pre-commit hook."
     },
     {
-      "sha": "a838ea65f928bfdfea857b94ed605b70e95d11b4",
+      "sha": "b5cc729ab28015341a32c6d7abc960df46c5845d",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-08-04T15:37:56Z",
       "message": "Wait for service client to connect when sending request instead of failing. This enables use right after creation without having to wait until the service is connected."
     },
     {
-      "sha": "c1419c2e3e10b5a34f32e12a06d25f1888d33ab5",
+      "sha": "fcc378e74fdac16cea51773e9ed724586e6cb3dc",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-07-07T08:55:04Z",
       "message": "Added update watcher to fire status changed events for GoalHandle."
     },
     {
-      "sha": "72e90a48915adf7c2d51f2da414d96fc0acb8117",
+      "sha": "3272c656156eaaae6b93ff08d55cfea09bb161e8",
+      "author": "Stefan Fabian",
+      "author_login": "StefanFabian",
+      "date": "2025-06-20T10:33:49Z",
+      "message": "Updated CI for rolling."
+    },
+    {
+      "sha": "cd106e2576f376ca22421f9e90f03903448df153",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-06-20T10:03:40Z",
-      "message": "QoS wrapper to set Quality of Service settings for Publishers, Subscriptions and Services (#12)\n\n* Added QoS settings to configure publishers, subscriptions and service clients.\n* Improved throttle rate logic and allow to set it to 0 to receive all message.\nThis is especially useful if you want to use a keep_last policy >1, maybe even with transient_local.\n* Updated docs.\n* Fixed sendGoalSync not actually returning a GoalHandle ever.\nWill now return one with the future and a status of Unknown until it the future is done.\n* Improved test wait logic.\n* Improved subscribe logic."
+      "message": "QoS wrapper to set Quality of Service settings for Publishers, Subscriptions and Services (#12)\n\n* Added QoS settings to configure publishers, subscriptions and service clients.\n* Improved throttle rate logic and allow to set it to 0 to receive all message.\nThis is especially useful if you want to use a keep_last policy >1, maybe even with transient_local.\n* Updated docs.\n* Fixed sendGoalSync not actually returning a GoalHandle ever.\nWill now return one with the future and a status of Unknown until it the future is done.\n* Improved test wait logic.\n* Improved subscribe logic.\n\n(cherry picked from commit 72e90a48915adf7c2d51f2da414d96fc0acb8117)"
     },
     {
-      "sha": "d8c055aa33bf06197299e4991f962d7312d39b7c",
+      "sha": "5ef025b46fc70a05bc0679d4fa1ebc7c8d7ad755",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-05-15T14:23:41Z",
-      "message": "Added init options to set namespace or domain id."
+      "message": "Added init options to set namespace or domain id.\n\n(cherry picked from commit d8c055aa33bf06197299e4991f962d7312d39b7c)"
     },
     {
-      "sha": "34c70f5b6fb8138e41cb3d8f6aef717c2299afb6",
+      "sha": "99767beb71c1f28a3dea575725b1175f6b4eaadd",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-05-15T14:22:19Z",
-      "message": "Add getter for hostname."
+      "message": "Add getter for hostname.\n\n(cherry picked from commit 34c70f5b6fb8138e41cb3d8f6aef717c2299afb6)"
     },
     {
-      "sha": "03f91c6f0c8db341b04da0542e16b41c4110c737",
+      "sha": "81ce8c76ff95bd0852455376b6bfd7b73fc15fbc",
       "author": "Tomohiko Sashimura",
       "author_login": "heysappy",
       "date": "2025-04-25T00:12:08Z",
-      "message": "Fix Subscription Full example code"
+      "message": "Fix Subscription Full example code\n\n(cherry picked from commit 03f91c6f0c8db341b04da0542e16b41c4110c737)"
     },
     {
-      "sha": "0ea23264b043f1a0708f84cce722bd60254d4df5",
-      "author": "Stefan Fabian",
-      "author_login": "StefanFabian",
-      "date": "2025-04-28T12:20:07Z",
-      "message": "Catch exceptions when creating subscripts, service or action clients.\nNow prints a warning on the console instead."
-    },
-    {
-      "sha": "845d896730db33aaa6829e14d4c2023f460de532",
-      "author": "Stefan Fabian",
-      "author_login": "StefanFabian",
-      "date": "2025-04-28T12:19:20Z",
-      "message": "Fixed topic return when not subscribed."
-    },
-    {
-      "sha": "eddea3750ec429526bff4939663bab85f7449a6a",
-      "author": "Stefan Fabian",
-      "author_login": "StefanFabian",
-      "date": "2025-04-02T12:51:31Z",
-      "message": "Updated publisher documentation."
-    },
-    {
-      "sha": "38d1de6ec91e18543b90498be9fbf6bad9441e03",
-      "author": "Stefan Fabian",
-      "author_login": "StefanFabian",
-      "date": "2025-03-26T21:23:27Z",
-      "message": "Enable logger service only from jazzy upwards since it is not available in humble."
-    },
-    {
-      "sha": "cefc3dd3c8b1f3d2e2fa9c5860555af611e33728",
-      "author": "Stefan Fabian",
-      "author_login": "StefanFabian",
-      "date": "2025-03-26T18:44:11Z",
-      "message": "Only use new image encoding if at least jazzy."
-    },
-    {
-      "sha": "e014ae92702adb5faad4084f58f561612bc71160",
+      "sha": "40a4b067d26aa44635ff6bca5f116224bb914e2a",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-03-26T18:00:11Z",
-      "message": "Change example transport to raw."
+      "message": "Change example transport to raw.\n\n(cherry picked from commit e014ae92702adb5faad4084f58f561612bc71160)"
     },
     {
-      "sha": "50aeba8eb938d62286c0cda6e18dd7770a27cb01",
+      "sha": "a8b9876d8686fee7745768ad533620cbd27566f7",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-03-26T17:52:08Z",
-      "message": "Renamed test image topics so I don't accidentally troll myself."
+      "message": "Renamed test image topics so I don't accidentally troll myself.\n\n(cherry picked from commit 50aeba8eb938d62286c0cda6e18dd7770a27cb01)"
     },
     {
-      "sha": "7c6ea450c770cbde814dcb2b9a973137628e9067",
+      "sha": "325360d62c4f23bc1964ac074308c25a0ee73f59",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-03-25T16:11:10Z",
-      "message": "Fix standard library operator = of thread calling terminate if the previous thread is joinable which causes the process to die."
+      "message": "Fix standard library operator = of thread calling terminate if the previous thread is joinable which causes the process to die.\n\n(cherry picked from commit 7c6ea450c770cbde814dcb2b9a973137628e9067)"
     },
     {
-      "sha": "d751d189edcf6d2f83273ad2fd48e2e2254f2886",
+      "sha": "30b42ed117ec41649ae8431e44fde0036a124e0b",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-03-25T15:50:19Z",
-      "message": "Fixed handling of transport load exception broken by move of subscription to background thread."
+      "message": "Fixed handling of transport load exception broken by move of subscription to background thread.\n\n(cherry picked from commit d751d189edcf6d2f83273ad2fd48e2e2254f2886)"
     },
     {
-      "sha": "79c968050622118c1486eeb802302d18a3712836",
-      "author": "Stefan Fabian",
-      "author_login": "StefanFabian",
-      "date": "2025-03-25T14:52:43Z",
-      "message": "Remove rolling from CI for master."
-    },
-    {
-      "sha": "33b7d4fcd9dce4cae6ca685f89db608e327b0202",
+      "sha": "acbad89701df3115e3ac2c36daad380275b46a6b",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-03-25T14:47:13Z",
-      "message": "Formatting."
+      "message": "Formatting.\n\n(cherry picked from commit 33b7d4fcd9dce4cae6ca685f89db608e327b0202)"
     },
     {
-      "sha": "28195f03256e3d8fef0c03bab8fd1f1536f3ee32",
+      "sha": "9cd4069793020246aef1df94dadd2d1f1c6e359a",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-03-25T14:45:09Z",
-      "message": "Enable logger service for qml Node."
+      "message": "Enable logger service for qml Node.\n\n(cherry picked from commit 28195f03256e3d8fef0c03bab8fd1f1536f3ee32)"
     },
     {
-      "sha": "5852172894b82eb6fd86ffb7236419783d5e8b85",
+      "sha": "af978f98b5d3d7d80ec17c641dd1b37d3cf1fa73",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-03-25T14:44:49Z",
-      "message": "Don't list hidden _action services in getServiceNames methods."
+      "message": "Don't list hidden _action services in getServiceNames methods.\n\n(cherry picked from commit 5852172894b82eb6fd86ffb7236419783d5e8b85)"
     },
     {
-      "sha": "d2f532d2d700f8becc8ebe11fda73af2cd47bc5b",
+      "sha": "49f0dadee6fabba4c203ca380aaa07e1849fced2",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-03-25T14:43:48Z",
-      "message": "Install include dirs and export properly to enable use as library."
+      "message": "Install include dirs and export properly to enable use as library.\n\n(cherry picked from commit d2f532d2d700f8becc8ebe11fda73af2cd47bc5b)"
     },
     {
-      "sha": "ba0d51dc9e2a0fc4b37fe6eb3664d27ad644bb25",
+      "sha": "e22bd747114d5e05653b94366e655b0226d5b39b",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-03-25T14:43:17Z",
-      "message": "Changed ImageTransportManager to only require supported pixel formats instead of surface so it can be used in abstractions."
+      "message": "Changed ImageTransportManager to only require supported pixel formats instead of surface so it can be used in abstractions.\n\n(cherry picked from commit ba0d51dc9e2a0fc4b37fe6eb3664d27ad644bb25)"
     },
     {
-      "sha": "7937a26ed9a9c341ffbba5d5edda95cfeda3c6e4",
+      "sha": "068cf13a4b8eb5db633fdfcb3179fefb6b7077c1",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
       "date": "2025-03-25T14:40:16Z",
-      "message": "Added support yuyv and uyvy if no conversion necessary."
+      "message": "Added support yuyv and uyvy if no conversion necessary.\n\n(cherry picked from commit 7937a26ed9a9c341ffbba5d5edda95cfeda3c6e4)"
     },
     {
-      "sha": "617ecd63adc36c6ebd97837114214099304cc6fe",
+      "sha": "669dca00de8da33b25a45b7939775e263e964af5",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2025-02-07T16:37:24Z",
-      "message": "1.25.2"
+      "date": "2025-02-07T16:44:45Z",
+      "message": "2.25.2"
     },
     {
-      "sha": "0f35c53cf98a9ae7791b6a52793d0fece35b9aac",
+      "sha": "dd34a1a5fa0bc04bb967f9fa645288edc296c191",
       "author": "Stefan Fabian",
       "author_login": "StefanFabian",
-      "date": "2025-01-29T11:32:39Z",
-      "message": "Apply required changes due to change of array template parameters in ros_babel_fish."
+      "date": "2025-01-29T11:21:56Z",
+      "message": "Apply required changes due to refactoring of array size in ros_babel_fish."
     },
     {
       "sha": "756fd3a798da6f4a4d204215a82cb5cce90a0ad7",

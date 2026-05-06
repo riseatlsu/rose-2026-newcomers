@@ -1,12 +1,69 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T09:57:15Z",
+    "fetched_at": "2026-05-06T19:16:34Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ouster-lidar",
-    "repo": "ouster-ros"
+    "repo": "ouster-ros",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "56e64c8991f28ee3318431d94c99e6ad0d7f0389",
+      "author": "Ussama Naal",
+      "author_login": "Samahu",
+      "date": "2026-04-21T17:59:08Z",
+      "message": "Fix flags field order and other typos and other minor code refactor (#531)\n\n* fix flags field order and other typos and other minor code refactor\n* Update CHANGELOG\n* Enable varying columns per packet\n* Update package version\n* Move file methods to a sepearate module"
+    },
+    {
+      "sha": "a58526729f2b61154f838a26cd0db4151f3b0c54",
+      "author": "alexc-ouster",
+      "author_login": "alexc-ouster",
+      "date": "2026-04-13T18:44:41Z",
+      "message": "Add ROS launch support for sensor time-sync and min_distance parameters (#529)\n\n* Added sensor time_param to config sensor\n* Modified launch file to include doc for minimum reported range for different FW version\n* Modified ouster sensor config param in launch and sensor_nodelet.cpp\n* Set parse_min_distance to sentinel -1\n* Modified minor doc grammar issue in launch file\n\nCo-authored-by: Alex Chua Zhi Hao <alexchua0108@outlook.com>"
+    },
+    {
+      "sha": "ace71c5695f1e8034e89452175a804db67366779",
+      "author": "Ola Chr. Våge",
+      "author_login": "ovaag",
+      "date": "2026-03-13T15:30:06Z",
+      "message": "os_sensor_nodelet: Fix sensor fw version check (#526)\n\n'fw_rev' just gives a hash, while 'image_rev' has the version string expected by ouster::sdk::core::version_from_string"
+    },
+    {
+      "sha": "24f89d10425edd0b6422397ad4bb734810e63648",
+      "author": "Ussama Naal",
+      "author_login": "Samahu",
+      "date": "2026-03-12T17:24:33Z",
+      "message": "Restore whole-archive and use modern add compile definitions (#521)\n\n* Restore whole-archive and use modern add compile definitions\n* More build refinements\n* Make sure the code is portable\n* Fix macOS linker flag and link OpenCV into ouster_ros_nodelets (#523)\n* Put back catkin_LIBRARIES for  the nodelets\n\n---------\n\nCo-authored-by: alexc-ouster <alex.chua@ouster.io>"
+    },
+    {
+      "sha": "b715d7511f4a4b3cf4cf268266cf48b7ccd9804b",
+      "author": "Ussama Naal",
+      "author_login": "Samahu",
+      "date": "2026-03-12T16:57:07Z",
+      "message": "Drop the leading const from point types getters (#524)"
+    },
+    {
+      "sha": "ddc6f5f2b5bba5211bd245de6d2e02ec5f496540",
+      "author": "Ola Chr. Våge",
+      "author_login": "ovaag",
+      "date": "2026-03-10T18:20:38Z",
+      "message": "ouser_client include (#517)\n\n* Move client.h include from public os_ros.h to private os_sensor_nodelet.h\n* Add ouster-sdk/ouster_client/include to _ouster_ros_INCLUDE_DIRS"
+    },
+    {
+      "sha": "4fda20e2bc45b1c10734bc3adb037211e5cb8636",
+      "author": "Ola Chr. Våge",
+      "author_login": "ovaag",
+      "date": "2026-03-10T18:14:39Z",
+      "message": "Add missing nodelet include in lidar_packet_handler.h (#516)"
+    },
+    {
+      "sha": "1413b6ad1d022495d9fe1d2e2131e2a61b639e27",
+      "author": "Ussama Naal",
+      "author_login": "Samahu",
+      "date": "2026-02-26T19:34:03Z",
+      "message": "Upgrade to OusterSDK 0.16.x and support FW 3.2 (ROS1) (#512)\n\n* Back port the fw 3.2 support from ros2 branch\n* Update package.xml information\n* Fix type in package.xml\n* Update unit tests\n* Correct the test\n* Update launch files and CHANGELOG.txt\n* Improve imu message handling and other fixes\n* fix: include <optional> in headers to resolve std::optional build errors (#513)\n* add one missing header\n* Bump ouster-sdk to remove the gitmodules dependenices\n* Bump ouster-sdk\n* Update the minimum FW hints on return_order and FullScaleRange settings + Update the network configuration.\n* Utilize MIN_AZW nad MAX_AZW when checking phase_lock_offset\n\n---------\n\nCo-authored-by: Alex chua <42921125+alexchua0108@users.noreply.github.com>"
+    },
     {
       "sha": "10f6c3f5ba7c78672e836c830f345179be981db1",
       "author": "TobinHall",

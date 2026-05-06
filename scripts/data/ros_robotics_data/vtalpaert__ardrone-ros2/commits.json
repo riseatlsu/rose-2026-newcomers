@@ -1,12 +1,27 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T08:25:03Z",
+    "fetched_at": "2026-05-06T19:10:04Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "vtalpaert",
-    "repo": "ardrone-ros2"
+    "repo": "ardrone-ros2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "a91f86c600a7c0db394e63388f80266111accdef",
+      "author": "vtalpaert",
+      "author_login": "vtalpaert",
+      "date": "2026-03-10T13:18:24Z",
+      "message": "Merge pull request #2 from wentasah/add-pkgconfig\n\nAdd missing pkg-config to package.xml"
+    },
+    {
+      "sha": "4d5a608277ca1c6e731aae0b617a060b10fecc01",
+      "author": "Michal Sojka",
+      "author_login": "wentasah",
+      "date": "2026-03-07T06:47:08Z",
+      "message": "Add missing pkg-config to package.xml\n\nCMakeLists.txt needs pkg-config, but it's not declared as dependency\nin package.xml. Without this, the package fails to build under the Nix\npackage manager, which compiles packages independently in a sandbox."
+    },
     {
       "sha": "eed53d905c451723af1b9934fc5c475b02a332d7",
       "author": "vtalpaert",

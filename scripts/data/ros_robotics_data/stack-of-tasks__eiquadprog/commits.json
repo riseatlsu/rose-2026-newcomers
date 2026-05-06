@@ -1,12 +1,237 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T14:03:50Z",
+    "fetched_at": "2026-05-06T19:25:27Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "stack-of-tasks",
-    "repo": "eiquadprog"
+    "repo": "eiquadprog",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "09abdd088ff3e79c2f8332bc43e8d14d72850f55",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-05-01T15:10:27Z",
+      "message": "Merge pull request #97 from stack-of-tasks/dependabot/github_actions/ros-industrial/industrial_ci-f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d\n\nbuild(deps): bump ros-industrial/industrial_ci from 0f4bd2d1b926eac95fd6bc5bd1fcb3051a6e927d to f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d"
+    },
+    {
+      "sha": "d6192cb77282be69e5097965d05bb432012ec733",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-05-01T15:07:40Z",
+      "message": "build(deps): bump ros-industrial/industrial_ci\n\nBumps [ros-industrial/industrial_ci](https://github.com/ros-industrial/industrial_ci) from 0f4bd2d1b926eac95fd6bc5bd1fcb3051a6e927d to f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d.\n- [Commits](https://github.com/ros-industrial/industrial_ci/compare/0f4bd2d1b926eac95fd6bc5bd1fcb3051a6e927d...f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d)\n\n---\nupdated-dependencies:\n- dependency-name: ros-industrial/industrial_ci\n  dependency-version: f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "3ee796052862deebc384d1ac490a40482a7fe6a5",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-04-27T06:11:16Z",
+      "message": "Merge pull request #96 from stack-of-tasks/update-gepetto\n\nUpdate flake input: gepetto"
+    },
+    {
+      "sha": "d3d1fa4a5a7c6ca52965c422e8b3261a69a65233",
+      "author": "hrp2-14",
+      "author_login": "hrp2-14",
+      "date": "2026-04-27T06:08:09Z",
+      "message": "Update flake input: gepetto\n\n• Updated input 'gepetto':\n    'github:gepetto/nix/20b24c29f89877ff627e1a3e1c9cede1d5febcb4?narHash=sha256-7mrCYnNjgnB5wVjL2Mk6ND0mgrkgSM3A%2BdbjqbXp31s%3D' (2026-04-14)\n  → 'github:gepetto/nix/ebaa7b983e0a2a951e5ae32b6882fec63af2c0e2?narHash=sha256-7hkG1vydt%2BGY4AFi4L1YETxB2N8ug/jhkfho51APyBg%3D' (2026-04-26)\n• Updated input 'gepetto/gazebros2nix':\n    'github:gepetto/gazebros2nix/43783392a112e894b857bdb56ede7044437069f4?narHash=sha256-VtzAiez4xLmUY/TrQ31ECKjnOFDrnorQcu6WfsAF2nk%3D' (2026-04-13)\n  → 'github:gepetto/gazebros2nix/03c3edd8f78619100adeafb92041c168cfd54994?narHash=sha256-isDE7E0qeMYIp53/hZSVD8kcKtkodeysx0nkk2bzrdA%3D' (2026-04-25)\n• Updated input 'gepetto/gazebros2nix/pyproject-build-systems':\n    'github:pyproject-nix/build-system-pkgs/b6e74f433b02fa4b8a7965ee24680f4867e2926f?narHash=sha256-ZoTdqZP03DcdoyxvpFHCAek4bkPUTUPUF3oCCgc3dP4%3D' (2026-03-18)\n  → 'github:pyproject-nix/build-system-pkgs/ffaa2161dd5d63e0e94591f86b54fc239660fb2e?narHash=sha256-qapCOQmR%2B%2ByZSY43dzrp3wCrkOTLpod%2BONtJWBk6iKU%3D' (2026-04-20)\n• Updated input 'gepetto/gazebros2nix/pyproject-nix':\n    'github:pyproject-nix/pyproject.nix/fb6b728260f3f32761367e9fd1e1a25b4245bcd0?narHash=sha256-NHY9SJNU019n%2B8NCabBDtmuzRFeE2gZlYKHowp9bV24%3D' (2026-04-06)\n  → 'github:pyproject-nix/pyproject.nix/69f57f27e52a87c54e28138a75ec741cd46663c9?narHash=sha256-Gs1VnEkCkkRZxJQAC/Dhz0Jbfi22mFXChbtNg9w/Ybg%3D' (2026-04-20)\n• Updated input 'gepetto/gazebros2nix/uv2nix':\n    'github:pyproject-nix/uv2nix/5707df99097375896a3dda811d492a2fabe63500?narHash=sha256-BTb4sydzX2B5/oNbvCdQFeSbk97xEnbb8bk84CiKCOs%3D' (2026-04-09)\n  → 'github:pyproject-nix/uv2nix/60982c30e16db3e0cba6c0ed13f0894b06ab2bf1?narHash=sha256-XeGmo/BhkFXd8vVyendr3X4mQmw7CEkeQcpy7AHbVcg%3D' (2026-04-20)\n• Updated input 'gepetto/system-manager':\n    'github:numtide/system-manager/e028253c2f1ea1b3eba2ce84ae8f770d823fe4ac?narHash=sha256-QDa17vvigUyEAk/kTkDHOBFqmbWIe7aZDCjSgl9BG2c%3D' (2026-04-13)\n  → 'github:numtide/system-manager/6e8da9de4c937d5f8c2211406e2790c2cd219bb7?narHash=sha256-reaI3djQIIbTFRbnVVdvmOO7dwUN9PoboJIsIe12HY0%3D' (2026-04-23)\n\nSigned-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "ec402b4dbcce32fd936fd39a3c6fc32f08b35a54",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T15:16:17Z",
+      "message": "release: Update CHANGELOG.md for 1.3.2"
+    },
+    {
+      "sha": "792947acfd085bdd33ad352c1ff32e7a860a7790",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T15:16:17Z",
+      "message": "release: Update package.xml version to 1.3.2"
+    },
+    {
+      "sha": "fc9e7e5dc58a61644a8e4430b719936c0e14213a",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T15:15:26Z",
+      "message": "flake.lock: Update\n\nFlake lock file updates:\n\n• Updated input 'gepetto':\n    'github:gepetto/nix/6f91e7137bd26dd218518ff609ca3633b6735043?narHash=sha256-%2BY3hgzrqhNdtowq/IA6EOUxnOemVRWAgfmnWSD0eYx8%3D' (2026-04-14)\n  → 'github:gepetto/nix/20b24c29f89877ff627e1a3e1c9cede1d5febcb4?narHash=sha256-7mrCYnNjgnB5wVjL2Mk6ND0mgrkgSM3A%2BdbjqbXp31s%3D' (2026-04-14)"
+    },
+    {
+      "sha": "a9870dc1f3c723a68e2164312dffdafab6b5717a",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T14:41:51Z",
+      "message": "fix cron"
+    },
+    {
+      "sha": "5e6538e9f017e350453984fb62c162afbffbb261",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T14:38:35Z",
+      "message": "drop submodule"
+    },
+    {
+      "sha": "91d29c45f36cc6d74f0738230f2f0ddcdbf0a533",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-04-14T13:40:20Z",
+      "message": "[pre-commit.ci] auto fixes from pre-commit.com hooks\n\nfor more information, see https://pre-commit.ci"
+    },
+    {
+      "sha": "5446f72c53db39a2c3f4e04438f041e3e6324a65",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T13:39:33Z",
+      "message": "add missing include"
+    },
+    {
+      "sha": "e1afce7418249b708696d8f80d2fc90516ed114c",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T13:37:15Z",
+      "message": "ros ci"
+    },
+    {
+      "sha": "f4055d846d04bbf763f9a080073f5eb2036645e0",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-14T13:36:18Z",
+      "message": "sync with gepetto/nix template"
+    },
+    {
+      "sha": "b27a8772412f7e23e83057b8a228669ecaf9713c",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-04-13T19:33:27Z",
+      "message": "Merge pull request #94 from stack-of-tasks/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "4718e22f83ac1c957605a11d21732501a7cbe702",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-04-13T19:30:35Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/pre-commit/mirrors-clang-format: v22.1.2 → v22.1.3](https://github.com/pre-commit/mirrors-clang-format/compare/v22.1.2...v22.1.3)"
+    },
+    {
+      "sha": "9e1c8a723f259bd50ebecfdd1f37f6417b1b2afb",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-03-30T19:31:12Z",
+      "message": "Merge pull request #93 from stack-of-tasks/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "25af982a9dcad9a3498119a08e38d422e2a58511",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-03-30T19:27:06Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/pre-commit/mirrors-clang-format: v22.1.1 → v22.1.2](https://github.com/pre-commit/mirrors-clang-format/compare/v22.1.1...v22.1.2)"
+    },
+    {
+      "sha": "cd5ea4b09ced7d91bf372e2ac1e339ff3c61f081",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-03-23T13:04:20Z",
+      "message": "Merge pull request #92 from stack-of-tasks/dependabot/github_actions/cachix/cachix-action-17\n\nbuild(deps): bump cachix/cachix-action from 16 to 17"
+    },
+    {
+      "sha": "4fb8d0b0e4581072a9929ef84324eea9447d29cc",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-23T13:01:08Z",
+      "message": "build(deps): bump cachix/cachix-action from 16 to 17\n\nBumps [cachix/cachix-action](https://github.com/cachix/cachix-action) from 16 to 17.\n- [Release notes](https://github.com/cachix/cachix-action/releases)\n- [Commits](https://github.com/cachix/cachix-action/compare/v16...v17)\n\n---\nupdated-dependencies:\n- dependency-name: cachix/cachix-action\n  dependency-version: '17'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "e1166b5db853cd05126c81d1c66625b88f27821e",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-03-18T17:28:39Z",
+      "message": "Merge pull request #91 from stack-of-tasks/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "5870c9842c0cdd3afb94f8618fa675680c0e0544",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-03-18T17:24:29Z",
+      "message": "ci: no need for macos for now"
+    },
+    {
+      "sha": "e1cee59731fb96ba2084dc5c22210250e8597784",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-03-16T19:42:42Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/pre-commit/mirrors-clang-format: v22.1.0 → v22.1.1](https://github.com/pre-commit/mirrors-clang-format/compare/v22.1.0...v22.1.1)"
+    },
+    {
+      "sha": "ae71864ee4408388af9676c80ef0df8ed958e8cd",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-03-09T15:28:58Z",
+      "message": "Merge pull request #90 from stack-of-tasks/dependabot/github_actions/docker/login-action-4\n\nbuild(deps): bump docker/login-action from 3 to 4"
+    },
+    {
+      "sha": "7f644e428048bff92f06beb964f85ebc388b51bb",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-03-09T14:11:29Z",
+      "message": "Merge pull request #88 from stack-of-tasks/dependabot/github_actions/docker/metadata-action-6\n\nbuild(deps): bump docker/metadata-action from 5 to 6"
+    },
+    {
+      "sha": "134c7c91c84bfb8f3958b9aa55788e8ca3f8d574",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-03-09T14:10:58Z",
+      "message": "Merge pull request #89 from stack-of-tasks/dependabot/github_actions/docker/build-push-action-7\n\nbuild(deps): bump docker/build-push-action from 6 to 7"
+    },
+    {
+      "sha": "d589aacdc403f991e2ed00f9f5b09f3900d4e391",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-09T13:21:01Z",
+      "message": "build(deps): bump docker/login-action from 3 to 4\n\nBumps [docker/login-action](https://github.com/docker/login-action) from 3 to 4.\n- [Release notes](https://github.com/docker/login-action/releases)\n- [Commits](https://github.com/docker/login-action/compare/v3...v4)\n\n---\nupdated-dependencies:\n- dependency-name: docker/login-action\n  dependency-version: '4'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "6ecb9a826d42ed0be9b79abf20751a69bf3914dd",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-09T13:20:58Z",
+      "message": "build(deps): bump docker/build-push-action from 6 to 7\n\nBumps [docker/build-push-action](https://github.com/docker/build-push-action) from 6 to 7.\n- [Release notes](https://github.com/docker/build-push-action/releases)\n- [Commits](https://github.com/docker/build-push-action/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: docker/build-push-action\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "1b4875ffb250765366e8550b7664a900fba851d6",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-09T13:20:54Z",
+      "message": "build(deps): bump docker/metadata-action from 5 to 6\n\nBumps [docker/metadata-action](https://github.com/docker/metadata-action) from 5 to 6.\n- [Release notes](https://github.com/docker/metadata-action/releases)\n- [Commits](https://github.com/docker/metadata-action/compare/v5...v6)\n\n---\nupdated-dependencies:\n- dependency-name: docker/metadata-action\n  dependency-version: '6'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "914f3fa7dd1e39ff6fa5255b115a485539ebf42f",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-03-02T19:56:35Z",
+      "message": "Merge pull request #87 from stack-of-tasks/pre-commit-ci-update-config\n\n[pre-commit.ci] pre-commit autoupdate"
+    },
+    {
+      "sha": "cd678a527666c77b298c01ad43f0ff6c57407ad5",
+      "author": "pre-commit-ci[bot]",
+      "author_login": "pre-commit-ci[bot]",
+      "date": "2026-03-02T19:53:11Z",
+      "message": "[pre-commit.ci] pre-commit autoupdate\n\nupdates:\n- [github.com/pre-commit/mirrors-clang-format: v21.1.8 → v22.1.0](https://github.com/pre-commit/mirrors-clang-format/compare/v21.1.8...v22.1.0)"
+    },
+    {
+      "sha": "4a9f1d657e79b9e520404c5d0505950855be11b4",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-03-02T13:43:58Z",
+      "message": "Merge pull request #86 from stack-of-tasks/dependabot/github_actions/actions/attest-build-provenance-4\n\nbuild(deps): bump actions/attest-build-provenance from 3 to 4"
+    },
+    {
+      "sha": "b5527d4ddc3a4ab7c9eb9377e2ef1534a118ba6e",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-02T13:39:27Z",
+      "message": "build(deps): bump actions/attest-build-provenance from 3 to 4\n\nBumps [actions/attest-build-provenance](https://github.com/actions/attest-build-provenance) from 3 to 4.\n- [Release notes](https://github.com/actions/attest-build-provenance/releases)\n- [Changelog](https://github.com/actions/attest-build-provenance/blob/main/RELEASE.md)\n- [Commits](https://github.com/actions/attest-build-provenance/compare/v3...v4)\n\n---\nupdated-dependencies:\n- dependency-name: actions/attest-build-provenance\n  dependency-version: '4'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
     {
       "sha": "dd3111520cfaa47866615d9d36749314b5dfb6ac",
       "author": "mergify[bot]",

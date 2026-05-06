@@ -1,12 +1,76 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T20:56:59Z",
+    "fetched_at": "2026-05-06T19:41:03Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "MOLAorg",
-    "repo": "mola_imu_preintegration"
+    "repo": "mola_imu_preintegration",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "bcea3425d590000cc2e880ab4e23cc53ce9719d5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T21:00:17Z",
+      "message": "Merge pull request #4 from MOLAorg/feat/window_since2\n\nfeat(mola_imu_preintegration): MOLA_IMU_PREINTEGRATION_HAS_WINDOW_SINCE macro + tests"
+    },
+    {
+      "sha": "fc850dfa25d507a376575180cfb1ec266fa11891",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T20:54:57Z",
+      "message": "feat(mola_imu_preintegration): MOLA_IMU_PREINTEGRATION_HAS_WINDOW_SINCE macro + tests\n\nExpose MOLA_IMU_PREINTEGRATION_HAS_WINDOW_SINCE at the end of the\nLocalVelocityBuffer header so downstream packages in separate repos\n(mola_lidar_odometry's online gravity rebake) can guard usage with\n__has_include + this macro and stay buildable against older\nmola_imu_preintegration checkouts.\n\nAdd unit tests for window_since covering open-ended and bounded\nwindows, the (from, to] boundary semantics, and the empty-result\ncase.\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "7ddaa2724f8f681d8cc1ae42d43c3d854d191c80",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-25T07:17:21Z",
+      "message": "Merge pull request #3 from MOLAorg/feat/window_since\n\nfeat: Add API entry window_since()"
+    },
+    {
+      "sha": "40434f365bfc5c1e94346181b2ec6438ff24420f",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-24T22:52:46Z",
+      "message": "feat: Add API entry window_since()"
+    },
+    {
+      "sha": "56ba74bedacea2e269f213913472ea1608b2659f",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T10:27:35Z",
+      "message": "1.16.0"
+    },
+    {
+      "sha": "11a5394245f1d0134831ceb61d4595ea8d87da94",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T10:27:23Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "6c38d1e2df85717f63ca077495885c77ebfa731e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T10:00:26Z",
+      "message": "Merge pull request #2 from MOLAorg/feat/implement-low-pass-filters\n\nImplement low-pass filtering for acc/omega (more stable transformed IMU vectors)"
+    },
+    {
+      "sha": "7637348e433153df3bf2265383b67a8f13222f49",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T09:36:07Z",
+      "message": "Implement low-pass filtering for acc/omega (more stable transformed IMU vectors)"
+    },
+    {
+      "sha": "7085cd2ba1ce82da67c84372ae64e49b472238cf",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-24T22:17:07Z",
+      "message": "Add formal CLA"
+    },
     {
       "sha": "690889240155592beb037c128b9e629a625c5b6d",
       "author": "Jose Luis Blanco-Claraco",

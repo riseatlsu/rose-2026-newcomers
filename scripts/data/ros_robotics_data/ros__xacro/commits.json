@@ -1,12 +1,41 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T22:24:08Z",
+    "fetched_at": "2026-05-06T20:00:58Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros",
-    "repo": "xacro"
+    "repo": "xacro",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "da4b3849f8320903d625250089f67f0632be86f2",
+      "author": "Robert Haschke",
+      "author_login": "rhaschke",
+      "date": "2026-04-07T10:04:38Z",
+      "message": "Merge branch 'noetic-devel' into ros2"
+    },
+    {
+      "sha": "699482b0f1d48c2d6d3d1bd265342ce0178a97cd",
+      "author": "Robert Haschke",
+      "author_login": "rhaschke",
+      "date": "2026-04-07T09:53:16Z",
+      "message": "CI: Update github actions"
+    },
+    {
+      "sha": "5dccc59cec04e44ac0124ca6d1e2b86959e31698",
+      "author": "Martin Pecka",
+      "author_login": "peci1",
+      "date": "2026-03-30T15:42:47Z",
+      "message": "feat: Allow dynamic arg names\n\nAllow evaluation of properties with arg names:\n- `<xacro:arg name=\"${name}_arg\" default=\"none\"/>`\n- $(arg ${name}_arg)"
+    },
+    {
+      "sha": "38726b3d7ae6771e84484589ba5daeaee2ba6c88",
+      "author": "Aarav Gupta",
+      "author_login": "Amronos",
+      "date": "2026-03-17T20:13:36Z",
+      "message": "Fix substitution args: split command on any whitespace (#380)"
+    },
     {
       "sha": "1f24172cbe9af4ebd7fcb820d06f071f92fff65b",
       "author": "Marcel",
@@ -150,14 +179,14 @@
     {
       "sha": "35e3c2ebc737ef3a0c2866101c08c90304d008bd",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-02-15T15:08:15Z",
       "message": "bazel: Correct path logic for input files in third-party modules (#358)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
     {
       "sha": "ae90987938b2e8cf90a7136f7d37a33fcb88f94c",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-02-13T20:50:48Z",
       "message": "bazel: remove version number from MODULE.bazel (#357)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },

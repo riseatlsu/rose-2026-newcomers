@@ -1,12 +1,132 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T03:34:51Z",
+    "fetched_at": "2026-05-06T18:57:01Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "RobotWebTools",
-    "repo": "rosbridge_suite"
+    "repo": "rosbridge_suite",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "8461d3dc1d5f9dc530aba268357ba4e1d3e90552",
+      "author": "Roald Schaum",
+      "author_login": "Roald-Schaum",
+      "date": "2026-04-21T20:50:51Z",
+      "message": "feat: Add QoS Profile support for advertise, publish and subscribe operations (#1150)\n\nCo-authored-by: Błażej Sowa <bsowa123@gmail.com>"
+    },
+    {
+      "sha": "42ce05559a662a1069dc501f39b2bb662b92eb35",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-04-14T01:36:30Z",
+      "message": "fix: Auto-populate header.stamp when header omitted (#1220)\n\n* docs: Clarify special handling of time fields\n\n* Add tests for header and time fields population\n\n* fix: Auto-populate header.stamp when header omitted\n\n* fix: Validate header type in populate_instance function"
+    },
+    {
+      "sha": "58b663c995ae16ab3b66589148677e6f41b32fb8",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-04-02T11:37:17Z",
+      "message": "Release 4.1.0 (#1216)"
+    },
+    {
+      "sha": "03858b2351162666c671d96d9dda81ef247d12d1",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-04-02T08:49:44Z",
+      "message": "docs: Update protocol specification document (#1193)"
+    },
+    {
+      "sha": "a62b886472f168c42c69fe774f6b5f022aba2edb",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-04-01T01:04:13Z",
+      "message": "feat: Cache rosapi get/set parameter clients (#1201)\n\n* feat: Implement client caching for parameter services with cleanup mechanism\n\n* Fix spelling\n\n* Ignore mypy error\n\n* fix: Enhance type hinting for parameter service clients\n\n* Increase the cleanup timer period\n\n* Use node.destroy_client\n\n* Use counter instead of bool flag\n\n* Fix mypy error\n\n* Reformat\n\n* Add docstring for _CachedClient\n\n* fix: Improve client retrieval logic in _get_client function"
+    },
+    {
+      "sha": "7a02d345903f77c8b2fe66c3d5b19f488d335eab",
+      "author": "FieldSwan",
+      "author_login": "FieldSwan",
+      "date": "2026-03-31T19:22:14Z",
+      "message": "fix: Race condition in subscription destruction (#1194)\n\n* Fix subscription creation and destruction race conditions\n\n* Send fewer messages to closed websocket.\n\n* Update rosbridge_library/src/rosbridge_library/internal/subscribers.py\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>\n\n---------\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "54598c273a9913995e6bf8f5b5d9fa234acb30cb",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-29T16:52:47Z",
+      "message": "feat: Create topic registrations in publish when topic not previously advertised (#1203)\n\n* fix: Ensure reactor stops after websocket test execution\n\n* fix: Ensure exceptions in websocket tests are reported correctly\n\n* feat: Add test for advertise and publish publisher creation\n\n* fix: Prevent duplicate publisher registration for existing topics\n\n* Store topic registration in protocol class\n\n* feat: Create topic registrations in publish when topic not previously advertised\n\n* Remove redundant comment\n\n* refactor: Simplify PublisherManager publish\n\n* fix: Change log level from warn to info for unregistered topic publishing\n\n* Update rosbridge_library/src/rosbridge_library/internal/publishers.py\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>\n\n* fix: Rename variable from aid to adv_id for clarity in advertisement handling\n\n* fix: Improve error message formatting for unregistered topic exception\n\n---------\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "5b20a2eddf1a5556ea905739d32c01fc7e37560a",
+      "author": "FieldSwan",
+      "author_login": "FieldSwan",
+      "date": "2026-03-17T10:41:04Z",
+      "message": "fix: Prevent client destruction race condition (#1183)\n\n* Client creation/destruction race condition stress test\n\n* Fix race condition with client destruction\n\n* Use ros isolated pytest (#4)\n\n---------\n\nCo-authored-by: Błażej Sowa <bsowa123@gmail.com>"
+    },
+    {
+      "sha": "85ff1cd291731c170bfffc8a9fd7b0f6db0de8f4",
+      "author": "FieldSwan",
+      "author_login": "FieldSwan",
+      "date": "2026-03-17T03:22:55Z",
+      "message": "fix: Race condition in websocket test (#1185)\n\n* Integration test instrumentation fix\n\n* Revert unnecessary startup fix and remove corresponding always passing test"
+    },
+    {
+      "sha": "80ca469178c04f5974a9228a4731811f739fdedc",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-12T14:48:44Z",
+      "message": "feat: Add pep8-naming checks (#1177)"
+    },
+    {
+      "sha": "ee32e27acab111c0bdc4b54a47fd14a85d40f4ee",
+      "author": "FieldSwan",
+      "author_login": "FieldSwan",
+      "date": "2026-03-11T12:43:17Z",
+      "message": "fix: Deadlock in concurrent module import in ros_loader (#1173)\n\n* Fix deadlock issue on init\n\n* Add initialization race condition and deadlock tests."
+    },
+    {
+      "sha": "4479ca4cc984f535aea3ad41e88c5d0cea6e5d6a",
+      "author": "FieldSwan",
+      "author_login": "FieldSwan",
+      "date": "2026-03-10T13:48:53Z",
+      "message": "feat: Add timeout parameters to launch (#1174)"
+    },
+    {
+      "sha": "4acdc99ec49f4fe49c5b8bdf553ef38ab63ade8c",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-09T19:14:12Z",
+      "message": "feat: Drop support for BSON (#1172)"
+    },
+    {
+      "sha": "1901c15a462417f1cf4c7e13cd019d7ca301a8ee",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-02T08:47:19Z",
+      "message": "Release 4.0.0 (#1170)"
+    },
+    {
+      "sha": "612d42edf0f700d95017d93708e60379d75a3b92",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-02T06:05:23Z",
+      "message": "chore: Bump actions/upload-artifact from 6 to 7 (#1165)\n\nBumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 6 to 7.\n- [Release notes](https://github.com/actions/upload-artifact/releases)\n- [Commits](https://github.com/actions/upload-artifact/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: actions/upload-artifact\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: Błażej Sowa <bsowa123@gmail.com>"
+    },
+    {
+      "sha": "6dc71441a93840ea660a3a8131a9c5fab664065a",
+      "author": "Błażej Sowa",
+      "author_login": "bjsowa",
+      "date": "2026-03-02T05:56:12Z",
+      "message": "fix: Use new interface base classes for type checking, drop Kilted support (#1164)"
+    },
+    {
+      "sha": "61860bf4c091fcac33cb64e5b313f5a7f65b038e",
+      "author": "atofetti-botbot",
+      "author_login": "atofetti-botbot",
+      "date": "2026-02-26T15:43:30Z",
+      "message": "fix: numpy.ndarray not handled in CBOR serialization (#1161)\n\n* Fix numpy.ndarray not handled in CBOR serialization\n\n* Add test for numpy.ndarray handling in CBOR conversion"
+    },
     {
       "sha": "abada43955cc0e9a1423bbca929f778a351d77b6",
       "author": "Błażej Sowa",

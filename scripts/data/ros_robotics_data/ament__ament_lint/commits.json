@@ -1,16 +1,80 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T00:46:35Z",
+    "fetched_at": "2026-05-06T18:48:21Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ament",
-    "repo": "ament_lint"
+    "repo": "ament_lint",
+    "per_page": 100
   },
   "data": [
     {
+      "sha": "c9fa6344e8ccc6556a0ac6144087fb57717cfec5",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-05-05T17:01:32Z",
+      "message": "0.21.0"
+    },
+    {
+      "sha": "90cc95608f6ad5741dbec167f369cd862822f549",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-05-05T17:00:49Z",
+      "message": "changelogs\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "a6e5d530ca425d593b270d7878e64a7739a0917b",
+      "author": "Scott K Logan",
+      "author_login": "cottsay",
+      "date": "2026-04-23T20:08:57Z",
+      "message": "0.20.5"
+    },
+    {
+      "sha": "2b2ec7cc37aa11be22726fcd6a709be4cfe31c92",
+      "author": "Scott K Logan",
+      "author_login": "cottsay",
+      "date": "2026-04-23T18:29:21Z",
+      "message": "Skip pydocstyle tests if it can't be imported (#579)\n\nThis change is modeled after ament_cppcheck, which is also skipped on\nsome platforms. Unlike that change, however, we need to handle\ninvocation of ament_pep257 from downstream pytests, so I implemented\nthat using a SkipTest exception and an additional wrapper around\n`main()` so that direct ament_pep257 command line invocations still look\nokay.\n\nThe changes to `get_xunit_output` and addition of `write_xunit_output`\nwere taken from ament_cppcheck.\n\nSigned-off-by: Scott K Logan <logans@cottsay.net>"
+    },
+    {
+      "sha": "58ac64dd5ccd658c188c2c563bc1e7627ac55ff6",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-08T10:49:42Z",
+      "message": "0.20.4"
+    },
+    {
+      "sha": "b4d02c2ac9b1466a678877c2b092c0c804b3491c",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-08T10:49:36Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "b254247082be8f8bbf1d115bad0fc5120a60b24a",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-24T22:24:59Z",
+      "message": "Allow unused ignores (#575)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "cdcfb0190800f6b5a728906f51096f8e18c38fa8",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-09T08:32:23Z",
+      "message": "[ament_mypy] Fix config for ament_cmake packages and type entrypoints (#574)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "12958c5ff9e30a98a837e12f3c68ca6c4f8b003b",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-07T19:34:30Z",
+      "message": "[ament_mypy] Add `--ament-strict` flag for more strict type checking. (#573)\n\n* Init --ament-strict\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* add AMENT_STRICT to ament_cmake_mypy\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* disable setup.py\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Fix path on pytest<7.0.0\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Fix pytest import\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Use MagicMock typehint\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Update ament_mypy/setup.py\n\nCo-authored-by: Michael Carroll <carroll.michael@gmail.com>\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Make option rather than an arg\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* fix whitespace\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n---------\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\nCo-authored-by: Michael Carroll <carroll.michael@gmail.com>"
+    },
+    {
       "sha": "8632e23baad94519b7e5a41b319cd01498e0314c",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2026-02-18T08:47:24Z",
       "message": "xmllint: fetch external schemas via Python (#570)\n\nBuilt-in support for fetching network-based schemas via the native http\nclient in xmllint was removed in 2.15.0.\n\nRef: https://discourse.gnome.org/t/libxml2-2-15-0-released/31397\n\nSigned-off-by: Michael Carroll <carroll.michael@gmail.com>"
     },
@@ -444,7 +508,7 @@
     {
       "sha": "fc0243214e50ad7de30be0ffb589f23b951841b4",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-12-06T19:55:26Z",
       "message": "Changes to make ament_flake8 work with v6+ (#459)\n\n* Changes to make ament_flake8 work with v6+\r\n\r\n* Correct make_file_checker_manager call\r\n\r\n* Fix compatibility with flake8 5.\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
     },
@@ -584,14 +648,14 @@
     {
       "sha": "ecaf9ab8d03ebedb2cdfcb45ce89b5416a26c4bd",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-02-14T14:21:27Z",
       "message": "0.14.0"
     },
     {
       "sha": "b78e8b45615f55ee8ffe78916f7b2ce496d3b5d3",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-02-14T14:20:50Z",
       "message": "Changelog.\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1529,7 +1593,7 @@
     {
       "sha": "c7de932757406ad3f0aceba00d8c76b69039b754",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2020-03-11T18:07:41Z",
       "message": "Generate xunit files valid for the junit10.xsd (#220)\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -2166,7 +2230,7 @@
     {
       "sha": "d1430474d20194c74399eaec579596ae0b612b65",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-06-18T16:11:32Z",
       "message": "Add ament_pclint and ament_cmake_pclint packages (#101)\n\n* Add ament_pclint and ament_cmake_pclint packages\r\n\r\n* Skip pclint creation if pclint executable not found\r\n\r\n* Update license to Apache 2.0\r\n\r\n- Use config file with permissive license:\r\n http://www.gimpel.com/html/pub90/au-misra3.lnt\r\n\r\n* Fixing copyright and formatting issues.\r\n\r\n* Add test dependencies\r\n\r\n* Fix remaining copyright/license notices.\r\n\r\n* Version Bump to 0.5.1 for pclint packages."
     },
@@ -2194,14 +2258,14 @@
     {
       "sha": "f46782872f0b84028ca02ddea9d0c0fa9fb341a0",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-06-15T00:16:55Z",
       "message": "Revert \"Add ament package for pclint\" (#100)"
     },
     {
       "sha": "33f30bed0b59068e2d916e5854df1bbb95a33d5d",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-06-14T17:21:27Z",
       "message": "Merge pull request #98 from jpsamper2009/ament_pclint\n\nAdd ament package for pclint"
     },

@@ -1,12 +1,55 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T05:47:27Z",
+    "fetched_at": "2026-05-06T19:03:50Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "CCNYRoboticsLab",
-    "repo": "imu_tools"
+    "repo": "imu_tools",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "921dd4188b56c16fd2de4ff394eff53df1f5a0e2",
+      "author": "Manan Kharwar",
+      "author_login": "manankharwar",
+      "date": "2026-05-04T15:19:16Z",
+      "message": "docs: add next-steps section for state estimation after IMU filtering (#232)\n\nRefs #231 (suggested and approved by maintainer mintar)\n\nCo-authored-by: Manan Kharwar <manan.kharwar@ansys.com>"
+    },
+    {
+      "sha": "da75cecdd9ee422f0d5634b5c05bb5c7c109e5e1",
+      "author": "Martin Günther",
+      "author_login": "mintar",
+      "date": "2026-04-30T12:59:54Z",
+      "message": "2.2.3"
+    },
+    {
+      "sha": "3fed489e4f65893a0fcff8f4c051cfe4d639b03f",
+      "author": "Martin Günther",
+      "author_login": "mintar",
+      "date": "2026-04-30T12:59:00Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "51ab4589e2c99808f7071b0e1d052d27284d3d0d",
+      "author": "yadunund",
+      "author_login": "Yadunund",
+      "date": "2026-04-28T20:31:15Z",
+      "message": "Changes to build with qt6 (#230)\n\nSigned-off-by: Yadunund <yadunund@intrinsic.ai>"
+    },
+    {
+      "sha": "9fcfc314e755fa43ac0b96d87d75c97fa355e776",
+      "author": "Martin Günther",
+      "author_login": "mintar",
+      "date": "2026-04-27T14:04:31Z",
+      "message": "CI: Update checkout action to v5 (#227)\n\nThis fixes the deprecation warning for Node v20."
+    },
+    {
+      "sha": "7e007595345775e31a22193ecd8b9f180a3ad9d7",
+      "author": "Kris",
+      "author_login": "kristkis",
+      "date": "2026-04-27T13:50:30Z",
+      "message": "rviz_imu_plugin: fix invisible-arrow and stale-direction bugs in ImuAccVisual (#226)\n\nBugs fixed in this commit:\n  * Invisible acceleration arrow for raw-IMU publishers that don't\n    estimate orientation (issues #86, #219 likely root cause).\n  * \"Derotate Acceleration\" checkbox didn't visibly change the arrow\n    until a new message arrived.\n\n , Aliensense\n\nSigned-off-by: kristkis <kisyuk.kristina@gmail.com> , Aliensense\nSigned-off-by: Claude <noreply@anthropic.com>\nCo-authored-by: Claude <noreply@anthropic.com>"
+    },
     {
       "sha": "00cc74b0b71ff448265c137ffa0ab8b625f22325",
       "author": "Martin Günther",

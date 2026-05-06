@@ -1,12 +1,216 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T22:04:29Z",
+    "fetched_at": "2026-05-06T19:41:52Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "MRPT",
-    "repo": "mrpt_path_planning"
+    "repo": "mrpt_path_planning",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "bf51a3dacac6ce2da30d8c0eb3d83bdd1e7e32a0",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T22:26:15Z",
+      "message": "CI: actually do run unit tests"
+    },
+    {
+      "sha": "6bcf52272232e8708a09a68b9b45c5062fe02b37",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T22:17:09Z",
+      "message": "Merge pull request #18 from SRai22/feat/nonzero-goal-speed\n\nfeat(TPS_Astar): wire stateGoal.vel into goal-cell exit speed"
+    },
+    {
+      "sha": "b341c328aa44d953f06a18849e4b28caa15544c2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T22:07:09Z",
+      "message": "Merge branch 'develop' into feat/nonzero-goal-speed"
+    },
+    {
+      "sha": "7f8a87cd73d18b194e932885218c4bf32756edf2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T22:05:28Z",
+      "message": "Merge pull request #17 from SRai22/fix/edge-interp-throw-todo\n\nfix: remove dead THROW_EXCEPTION branches in edge_interpolated_path"
+    },
+    {
+      "sha": "025ad5ff1a956b0874c7c8634d53fe7b31aa59ac",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T22:03:44Z",
+      "message": "Merge pull request #16 from SRai22/fix/heuristic-time-units\n\nfix: restore A* admissibility by converting heuristic to seconds"
+    },
+    {
+      "sha": "697a45f83faa126824d3967f88538102280ac58d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T22:02:26Z",
+      "message": "Merge pull request #15 from SRai22/fix/best-path-trimspeed\n\nfix: store ptgTrimmableSpeed in best-path replacement block"
+    },
+    {
+      "sha": "702530d83c1c9fb2b5ca4d3ce9f553f760f0bf0e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T22:01:27Z",
+      "message": "Merge pull request #14 from SRai22/fix/transform-pc-obs-ref-copy\n\nfix: bind obs_xs/obs_ys by const ref in transform_pc_square_clipping"
+    },
+    {
+      "sha": "766d51d5a34ff04d69b1af440f007a2134eff78b",
+      "author": "SRai22",
+      "author_login": "SRai22",
+      "date": "2026-04-30T00:59:37Z",
+      "message": "feat(TPS_Astar): wire stateGoal.vel into goal-cell exit speed"
+    },
+    {
+      "sha": "58760c1ada955359a661b8c84864d6ff5cc4d4ce",
+      "author": "SRai22",
+      "author_login": "SRai22",
+      "date": "2026-04-30T00:04:44Z",
+      "message": "fix: remove dead THROW_EXCEPTION branches in edge_interpolated_path"
+    },
+    {
+      "sha": "0532dcdba41cf48dcd89dd22ca8a1207d8f679ab",
+      "author": "SRai22",
+      "author_login": "SRai22",
+      "date": "2026-04-29T22:36:09Z",
+      "message": "fix: restore A* admissibility by converting heuristic to seconds\n\nCo-authored-by: Copilot <copilot@github.com>"
+    },
+    {
+      "sha": "379ffec9363726fe6efc0b13b2ff3ca2570996c6",
+      "author": "SRai22",
+      "author_login": "SRai22",
+      "date": "2026-04-29T22:08:39Z",
+      "message": "fix: store ptgTrimmableSpeed in best-path replacement block"
+    },
+    {
+      "sha": "e624bbfcd8471566e5434fde1dafdc8f0b22235c",
+      "author": "SRai22",
+      "author_login": "SRai22",
+      "date": "2026-04-29T21:49:51Z",
+      "message": "Code Review Suggestion Impl\n\nCo-authored-by: Copilot <copilot@github.com>"
+    },
+    {
+      "sha": "9c9efd2522471904262d44d4d1c67ac1c2cea626",
+      "author": "SRai22",
+      "author_login": "SRai22",
+      "date": "2026-04-29T21:32:01Z",
+      "message": "fix: bind obs_xs/obs_ys by const ref in transform_pc_square_clipping\n\ngetPointsBufferRef_x/y() return const std::vector<float>&, but were\ncaptured by value (const auto), causing a full O(N) copy on every call.\nFixes I3."
+    },
+    {
+      "sha": "87c1857f57c38ebfb8f6df7b6dbab6d0658139f9",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T22:36:21Z",
+      "message": "0.3.0"
+    },
+    {
+      "sha": "1766b55693013451a546cbac28a8cc53d9c5bd34",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T22:36:08Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "a1b6916810293a54e9e7badc5f656caf961b6291",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T22:00:19Z",
+      "message": "fix tests"
+    },
+    {
+      "sha": "64fcb30ecd06a8bdb450b8289d5c85f8a1572bcc",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T15:12:32Z",
+      "message": "Fix test compilation"
+    },
+    {
+      "sha": "ebb7ec46705e78494293fd3716ccd020a6508ba0",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T15:09:14Z",
+      "message": "copyright year bump"
+    },
+    {
+      "sha": "f701082fe06cfaf8fbe67e6e8a215076cc1a1c30",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T15:09:05Z",
+      "message": "Integrate vscode config to build with colcon"
+    },
+    {
+      "sha": "5f78de68cdbdc1f79ad4fe8399e1b4aca8e00cfc",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T13:37:09Z",
+      "message": "Add basic unit tests"
+    },
+    {
+      "sha": "69083f606d21540f01aace50a586ff895726f136",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T10:00:44Z",
+      "message": "add params for ackermann"
+    },
+    {
+      "sha": "5f7923e411bb9264f998a28b418f6889fc3f5ac6",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T09:29:51Z",
+      "message": "Fix potential wrong lattice coordinates due to bad rounding"
+    },
+    {
+      "sha": "3e42859fa1ab7f93271eae3ecd097de48ef0f45d",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T09:24:28Z",
+      "message": "Fix: use smooth quadratic cost"
+    },
+    {
+      "sha": "fda3c9f40c7087d05d76a434b0824fc63c76f048",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T09:21:48Z",
+      "message": "Fix potential phi angle comparison wraps"
+    },
+    {
+      "sha": "e32013d0c8531756bc8006fe601058039e47e863",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T09:18:09Z",
+      "message": "Docs: explain optimality criterion"
+    },
+    {
+      "sha": "0c70618dcf6284f64238355a2ff02dfef8b6781f",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T09:03:05Z",
+      "message": "tune params and add more examples in readme"
+    },
+    {
+      "sha": "2d109688ce1ff2c121f85286ee6477923d994a35",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T08:54:00Z",
+      "message": "fix potential non-optimal path search"
+    },
+    {
+      "sha": "a42b7981dd57364c5ef761baaf818686adc5929f",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T08:53:39Z",
+      "message": "fix build against modern mvsim"
+    },
+    {
+      "sha": "787a2399d5aeadd4c37a7723fb5e6d23ee8674c9",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T08:53:26Z",
+      "message": "Add ARQUITECTURE.md"
+    },
     {
       "sha": "7d504e232e95d0acf9f82264a82302ed496cd1bc",
       "author": "Jose Luis Blanco-Claraco",

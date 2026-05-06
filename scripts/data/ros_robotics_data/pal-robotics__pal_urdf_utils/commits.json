@@ -1,12 +1,153 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T01:05:13Z",
+    "fetched_at": "2026-05-06T19:45:27Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "pal-robotics",
-    "repo": "pal_urdf_utils"
+    "repo": "pal_urdf_utils",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "0c732ac5699f777754740bfec46cc618873766fe",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-04-28T10:00:06Z",
+      "message": "2.6.2"
+    },
+    {
+      "sha": "862d25b2cc08752c89a6620d49e0ae831f140e35",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-04-28T10:00:06Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "99315e40580276f9d0d821009a3b1423bcb24c30",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-04-28T09:52:29Z",
+      "message": "Merge branch 'fix/realsense_dependencies' into 'humble-devel'\n\nUpdate dependencies\n\nSee merge request robots/pal_urdf_utils!30"
+    },
+    {
+      "sha": "e342fe1a10364028017e4e6e87e6586133ab362f",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-01-23T10:03:59Z",
+      "message": "Fix dependencies on realsense2"
+    },
+    {
+      "sha": "09fb03b5d58a73f15a94b0b2b306234cfc74bc93",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-04-07T07:18:16Z",
+      "message": "2.6.1"
+    },
+    {
+      "sha": "858316fff3b9544e3147503648abaa20ac7188ef",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-04-07T07:18:16Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "880ed3a4f6b9eac1e4fef870ed25ab180bf60ca5",
+      "author": "ileniaperrella",
+      "author_login": "ileniaperrella",
+      "date": "2026-04-07T07:17:15Z",
+      "message": "Merge branch 'fix/mesh_realsense' into 'humble-devel'\n\nTemporary fix for realsense mesh\n\nSee merge request robots/pal_urdf_utils!36"
+    },
+    {
+      "sha": "095c30e26f4af97aa01f571b77e86e2524fbd346",
+      "author": "Aina",
+      "author_login": "ainairisarri",
+      "date": "2026-04-02T10:35:25Z",
+      "message": "Temporary fix for realsense mesh"
+    },
+    {
+      "sha": "4320a981a75c2eef17b5615aadfde8c1c949e504",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-30T07:39:54Z",
+      "message": "2.6.0"
+    },
+    {
+      "sha": "f35fc9db8635faea409d1632469ab59bad8c603c",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-30T07:39:54Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "c88fe5e4a24f3ad22ea16d3f6d6a053dc8c95477",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-30T07:12:30Z",
+      "message": "Merge branch 'tpe/feat/new_gazebo' into 'humble-devel'\n\nNew gazebo\n\nSee merge request robots/pal_urdf_utils!35"
+    },
+    {
+      "sha": "d77c259628dadbfcb3e201975ade5052759975d4",
+      "author": "thomaspeyrucain",
+      "author_login": "thomaspeyrucain",
+      "date": "2026-03-25T16:43:13Z",
+      "message": "Port realsense D435 and D455 to new Gazebo"
+    },
+    {
+      "sha": "5eaf86ea0f711e3dc78733c7f19b076c965c403f",
+      "author": "thomas.peyrucain",
+      "author_login": "thomaspeyrucain",
+      "date": "2026-03-20T14:35:41Z",
+      "message": "update depth camera"
+    },
+    {
+      "sha": "4a7ffada5b63ea79a230b902b8d468d18b8adac1",
+      "author": "thomaspeyrucain",
+      "author_login": "thomaspeyrucain",
+      "date": "2026-03-12T14:30:56Z",
+      "message": "New gazebo"
+    },
+    {
+      "sha": "7d7766e9abd905ea4890ba3cba7bfd6b1092a521",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-11T09:33:05Z",
+      "message": "2.5.5"
+    },
+    {
+      "sha": "5b7968c6f356e819dccf35243d40fc5845a57978",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-11T09:33:05Z",
+      "message": "Update changelogs"
+    },
+    {
+      "sha": "cfa039d956be23b3ad8e569a254d50dd2d77b099",
+      "author": "Noel Jimenez",
+      "author_login": "Noel215",
+      "date": "2026-03-11T09:20:29Z",
+      "message": "Merge branch 'fix/tun/world-plugins-in-model' into 'humble-devel'\n\nremove sensors system plugin from model declaration\n\nSee merge request robots/pal_urdf_utils!33"
+    },
+    {
+      "sha": "3b83d6bc03bdcfa14f63bef4263087deccc54057",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-03-10T09:37:01Z",
+      "message": "remove system plugin from talos imu"
+    },
+    {
+      "sha": "abc37e67e04bb6ec00d293422c5fc4783759e85b",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-02-19T13:23:22Z",
+      "message": "remove sensor plugin from all laser xacro gazebo"
+    },
+    {
+      "sha": "4471e7eb7476b0eecc775c39aa8c34b2dd92d1f2",
+      "author": "thomasung",
+      "author_login": "tomkimsour",
+      "date": "2026-02-19T12:02:16Z",
+      "message": "remove sensors system plugin from model declaration"
+    },
     {
       "sha": "ebe2c6a6cce5c88b384b23f6a85061fd50d8c0ff",
       "author": "Noel Jimenez",

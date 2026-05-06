@@ -1,12 +1,55 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:05:45Z",
+    "fetched_at": "2026-05-06T18:49:20Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ament",
-    "repo": "ament_cmake"
+    "repo": "ament_cmake",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "0f9a38681ef12c59673cad9b1303c16de5277b03",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-05-05T16:20:57Z",
+      "message": "2.9.0"
+    },
+    {
+      "sha": "ccc8545fbae3f6aa04e73e827c84f2139ccb630d",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-05-05T16:20:21Z",
+      "message": "changelogs\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "00fedf00148f51eff626cc92a55eae3acca89d59",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-08T10:44:01Z",
+      "message": "2.8.7"
+    },
+    {
+      "sha": "80b7bcb8a32db6585fdbbb4b723b404dbdcb78f6",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-08T10:43:54Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "7c6d3c843f9f472f71251f734fe5695d89298072",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-08T07:33:10Z",
+      "message": "Use libgtest-dev and libgmock-dev (#622)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "abd86f5a12eb085cd975ad9e02ff6b66cc372170",
+      "author": "Nadav Elkabets",
+      "author_login": "nadavelkabets",
+      "date": "2026-03-31T19:11:52Z",
+      "message": "feature: allow extending a python package in `ament_python_install_package` (#587)\n\nSigned-off-by: Nadav Elkabets <elnadav12@gmail.com>\nSigned-off-by: = <elnadav12@gmail.com>"
+    },
     {
       "sha": "d4781cd07fd083c202feeaf1bfa5ddec860d5120",
       "author": "Alejandro Hernandez Cordero",
@@ -731,14 +774,14 @@
     {
       "sha": "3f305a3e1e51f2bd4bd4bf5525a1981c34ff5d08",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-02-13T22:04:12Z",
       "message": "1.5.3\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "b773f2f9485242248b7b1d111b9d1158516b1ace",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-02-13T22:03:57Z",
       "message": "Changelog.\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1410,14 +1453,14 @@
     {
       "sha": "b817874d59b4adf5ee85ea00d7dd073a918c5190",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2020-05-29T15:10:29Z",
       "message": "Merge pull request #253 from ament/use_errors_tag2\n\nUse errors attribute for problems when testing code (take II)"
     },
     {
       "sha": "e6276ef58b27d4fb661d6fbbb1ea1fff972adb7c",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2020-05-27T21:04:57Z",
       "message": "Error message needs to be inside its own XML tag according to XSD\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -1473,7 +1516,7 @@
     {
       "sha": "b1d0eae401565f81390ab82963fdc3415d9b6215",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2020-04-27T14:29:58Z",
       "message": "Use DEPRECATION instead of WARNING for package deprecation messages\n\nThis makes it possible to treat the warnings differently in downstream packages.\nRefer to the CMake documentation for more info: https://cmake.org/cmake/help/v3.0/command/message.html\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -1627,14 +1670,14 @@
     {
       "sha": "a866aacfc516857bfa528f2fce9fd12f012fab82",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2020-03-11T18:39:17Z",
       "message": "Merge pull request #225 from ament/junit10_xsd\n\nGenerate xunit files valid for the junit10.xsd"
     },
     {
       "sha": "53b9ac3f1f931bc7e8db696a70e9919741b17adc",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2020-03-11T17:57:48Z",
       "message": "Generate xunit files valid for the junit10.xsd\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },

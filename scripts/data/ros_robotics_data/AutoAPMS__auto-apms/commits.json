@@ -1,12 +1,349 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T03:46:56Z",
+    "fetched_at": "2026-05-06T18:57:31Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "AutoAPMS",
-    "repo": "auto-apms"
+    "repo": "auto-apms",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "73b999e7e2a8949697eb8b24141c73252ec265e8",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-28T08:51:30Z",
+      "message": "executor: make generic executor node more accessible when using composition"
+    },
+    {
+      "sha": "cf180c07f0e8ac1f2c689f31bdcbe8b3ea354199",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-26T15:38:33Z",
+      "message": "add remove_whitespace when serializing trees\n\nCo-authored-by: Copilot <copilot@github.com>"
+    },
+    {
+      "sha": "5405700500e9bba1e6fee58864b0cdd1d85a1ea0",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-26T14:12:46Z",
+      "message": "feature: add auto_register_nodes argument for the TreeDocument API\n\nCo-authored-by: Copilot <copilot@github.com>"
+    },
+    {
+      "sha": "508f94d1be5d77fbda5c1e2b71c22e90cbc54902",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-26T11:51:48Z",
+      "message": "cli: assume a default tick rate if no parameter is defined by the executor node"
+    },
+    {
+      "sha": "c9d98bf2707ebf73527b5cbef9f8ca8de50dd828",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-26T11:28:12Z",
+      "message": "fix: properly escape pipes in generated node reference markdown\n\nCo-authored-by: Copilot <copilot@github.com>"
+    },
+    {
+      "sha": "cd266c5752a450eff3775cd28cd3ca5b0443e0c3",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-26T11:23:36Z",
+      "message": "cli: Replace keep_blackboard with clear_blackboard arg\n\nCo-authored-by: Copilot <copilot@github.com>"
+    },
+    {
+      "sha": "822bf584d0a29b9fd8077f9ff34fe4247a40a69e",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-25T23:43:44Z",
+      "message": "fix: custom string conversion methods not included in node plugins translation unit"
+    },
+    {
+      "sha": "702f94d956445b1b37f77ebf0e980541051b30a9",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-25T23:07:12Z",
+      "message": "cli: add namespace argument to behavior run and behavior node call commands"
+    },
+    {
+      "sha": "45b41d41ab8b2d7003df3730e9264bd0e31f59da",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-24T16:48:04Z",
+      "message": "fix: accumulating node manifests from identical metadata ids results in file name collision\n\nCo-authored-by: Copilot <copilot@github.com>"
+    },
+    {
+      "sha": "468a60b339d0a63307d7d8af11471978f29aed0e",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-24T16:11:25Z",
+      "message": "Add PublishTwist standard node"
+    },
+    {
+      "sha": "19ac8d558e35f657b8464694c5ddc524c6c31861",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-07T07:10:08Z",
+      "message": "1.5.1"
+    },
+    {
+      "sha": "1a5a90efce8d6a272faccc82819cbeb49a9f469b",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-07T07:09:41Z",
+      "message": "Update changlog"
+    },
+    {
+      "sha": "2e330a7b0c1b6a76d86d3692c33098955ee4345d",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-06T21:32:17Z",
+      "message": "feature: add executor ctor accepting a shared node pointer"
+    },
+    {
+      "sha": "6f4d4736e695c7c2da2ef8e1dfd9f47d14bb42e5",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-04T12:12:58Z",
+      "message": "Add tests for alias-only behavior resource lookup"
+    },
+    {
+      "sha": "6af3b26877f789ad47dcb683b25373501d2c50be",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-04T11:52:39Z",
+      "message": "Fix linting"
+    },
+    {
+      "sha": "7b00ae9bea05b87c1afcc6711a335551ed4e664d",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-04-04T11:49:57Z",
+      "message": "Fix resource aliasing/lookup and shorthanding formats"
+    },
+    {
+      "sha": "56998596636ed827a748b7bbddbd500300af4ee4",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-20T22:26:43Z",
+      "message": "fix: add namespaces to cmake macros to prevent variable leaking"
+    },
+    {
+      "sha": "d6bd41b50b7dfee7e5daa767f4ab172bc8fbc64e",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-20T22:15:52Z",
+      "message": "fix: allow for mixing node manifest identities and absolute paths also in register_nodes macro"
+    },
+    {
+      "sha": "413e1cbdb754ae40175281a7139fd5c749f75958",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-14T21:16:28Z",
+      "message": "Add convenience function for getting native node model"
+    },
+    {
+      "sha": "070c875da261f84f2765d8c9d773d5566df615fb",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-12T22:41:49Z",
+      "message": "feature: allow encoding inital blackboard in entry point"
+    },
+    {
+      "sha": "a0718be95fff9060fe8455fe9b8d51e83b65bcce",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-09T19:51:43Z",
+      "message": "Update logo"
+    },
+    {
+      "sha": "0542dc164f0b92f86803f4d19e34ebc7409e3152",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T13:46:45Z",
+      "message": "1.5.0"
+    },
+    {
+      "sha": "821bcb456c4e01abe33c2f497d32a1a57da73585",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T13:46:07Z",
+      "message": "Update changelog"
+    },
+    {
+      "sha": "3fa2a4b5e362d1c5775f40d74d3bed9d6376d6bf",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T13:44:48Z",
+      "message": "Merge pull request #18 from AutoAPMS/feature/event-based-executor\n\nRefactor: Tree executor modularity"
+    },
+    {
+      "sha": "fc5d2969abd705ef119d48ce925d15f2d52f7222",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T13:34:27Z",
+      "message": "fix linting"
+    },
+    {
+      "sha": "1a65a6be0188c1ac4571187277a55367566aa204",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T13:30:22Z",
+      "message": "Merge branch 'feature/event-based-executor' of https://github.com/AutoAPMS/auto-apms into feature/event-based-executor"
+    },
+    {
+      "sha": "abeaa7990a1e282afd57e1e91b9f42890bb9b2e1",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T13:30:01Z",
+      "message": "Merge pull request #19 from AutoAPMS/copilot/sub-pr-18\n\nFix race condition in ActionBasedTreeExecutorNode: per-goal TreeConstructor storage via UUID map"
+    },
+    {
+      "sha": "4c80d11c784729018a5dba38ff755ec5e2025c71",
+      "author": "copilot-swe-agent[bot]",
+      "author_login": "Copilot",
+      "date": "2026-03-06T13:28:00Z",
+      "message": "Replace pending_tree_constructor_ with UUID-keyed map to fix race condition\n\nCo-authored-by: robin-mueller <83639955+robin-mueller@users.noreply.github.com>"
+    },
+    {
+      "sha": "e43784ab6ab70403624355aaca4e3a5f413ee97a",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T13:25:06Z",
+      "message": "Fix typos"
+    },
+    {
+      "sha": "1dc3929c9803a795cec8bd586ea12fcfc553f412",
+      "author": "copilot-swe-agent[bot]",
+      "author_login": "Copilot",
+      "date": "2026-03-06T13:24:13Z",
+      "message": "Initial plan"
+    },
+    {
+      "sha": "b8463ff2bfd381b4a19b437c72d5b86615368348",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T13:19:21Z",
+      "message": "Merge branch 'feature/event-based-executor' of https://github.com/AutoAPMS/auto-apms into feature/event-based-executor"
+    },
+    {
+      "sha": "66ee4b055ddcf94b2972c6b6b56d50b926e15d54",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T13:19:16Z",
+      "message": "Fix typo"
+    },
+    {
+      "sha": "7551a68446e6ea85332f5f3a8e9f952060fc1869",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T13:17:29Z",
+      "message": "remove unused includes\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "225d35f8075cb160b379fa22e329c05d9dd2f495",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T13:00:06Z",
+      "message": "Fix linting"
+    },
+    {
+      "sha": "4f4625607cec607eabda6e6dd73cc00e53221736",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T12:56:56Z",
+      "message": "Make executor names more concise"
+    },
+    {
+      "sha": "6bd664ce4b4e9412c3008be4a0899ce949271455",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T12:33:43Z",
+      "message": "Merge branch 'master' of https://github.com/AutoAPMS/auto-apms into feature/event-based-executor"
+    },
+    {
+      "sha": "714df33a54bcecb9a991b36ee8549f17c8676789",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T12:27:44Z",
+      "message": "Merge pull request #17 from AutoAPMS/feature/allow-custom-node-registration-plugins\n\nAllow customizing node registration classes"
+    },
+    {
+      "sha": "5ba2c7e5a2f3b51f09e5aafc6bc4d8bc650b7737",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T08:49:11Z",
+      "message": "Remove vector include"
+    },
+    {
+      "sha": "f532aa2dacba516cbd24cd592ce48b272b580309",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T08:46:28Z",
+      "message": "Add pragma once"
+    },
+    {
+      "sha": "e72663aa43dcd6f1e59269b1aec378c65da59d2b",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T08:42:44Z",
+      "message": "Fix typo\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "e684ede654f692b9ff3d3fe7d0c61b325687b6c7",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-03-06T08:42:21Z",
+      "message": "Fix typo\n\nCo-authored-by: Copilot <175728472+Copilot@users.noreply.github.com>"
+    },
+    {
+      "sha": "a2fadf47b36be2b90659ada4885e94a68517a6c8",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-02-26T19:02:02Z",
+      "message": "Update ros release badges"
+    },
+    {
+      "sha": "94b667fbac90ec13adf3671c6eb9e3fe5a8d3aa7",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-02-22T21:16:15Z",
+      "message": "Add convenience methods for custom tree constructor callbacks"
+    },
+    {
+      "sha": "7959465b65f63646e7502406c806add2d92f80d8",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-02-21T14:12:00Z",
+      "message": "Unify executor options"
+    },
+    {
+      "sha": "98a5db54f54c0f12a6a13e72f7a9f72fdcf5de2c",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-02-20T15:09:45Z",
+      "message": "Add event based executors"
+    },
+    {
+      "sha": "29546c79b59fc7185eba787b689fcaba0c333afa",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-02-17T22:24:28Z",
+      "message": "Update docs for NodeRegistrationFromLibraryAdapter"
+    },
+    {
+      "sha": "45db4b4f4c5f275750bbd7a5fb2a47d5b89fc0e8",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-02-17T21:58:18Z",
+      "message": "Add helper for registering nodes from plain libraries"
+    },
+    {
+      "sha": "a48afe38f56d3d2f964e8358229556a84a4922a6",
+      "author": "Robin Müller",
+      "author_login": "robin-mueller",
+      "date": "2026-02-17T21:56:40Z",
+      "message": "Add support for customizing the node registration class using pluginlib"
+    },
     {
       "sha": "70bda43305c4bef50bfcf345de75780a5ac3f2f7",
       "author": "Robin Müller",

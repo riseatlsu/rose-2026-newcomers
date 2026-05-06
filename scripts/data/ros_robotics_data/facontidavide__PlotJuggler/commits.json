@@ -1,12 +1,1238 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T01:28:27Z",
+    "fetched_at": "2026-05-06T19:49:00Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "facontidavide",
-    "repo": "PlotJuggler"
+    "repo": "PlotJuggler",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "12f2d5bac9152fa4699479e9ede19d8abfc57c1b",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-05-06T14:12:13Z",
+      "message": "Fix #1362"
+    },
+    {
+      "sha": "527bc140450de164390f1fb9e865fe2c5fbf5ad6",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-05-06T12:40:48Z",
+      "message": "Add alert for plotjuggler.com phishing site\n\nAdded warning about potential malware/phishing site."
+    },
+    {
+      "sha": "ddcbd05be05f9a8e90da624828b36ec795383fb4",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T22:59:52Z",
+      "message": "fix(windows-installer): flatten embeddable Python next to plotjuggler.exe\n\nThe installer was extracting Python into data/python/ but plotjuggler.exe\nloads pythonXY.dll from the EXE directory (data/) via static import. CPython\nlocates pythonXY._pth — the file that puts it in isolated mode and tells it\nwhere the stdlib zip lives — by looking next to the LOADED DLL. With the\nold layout there was no _pth at data/python.dll's location, so Python\nfell back to default lookup, didn't find Lib/os.py, and our probe (or\ninit_fs_encoding) failed → 'Python Disabled' dialog.\n\nFix: extract the embeddable distribution directly into data/ so the loaded\nDLL and python._pth are colocated. Drop the duplicate dll copy step (now\nredundant) and the _WIN32 PyConfig.home block (ignored under _pth mode).\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "b764802756b6743cf30de78258af0c5c7eb9358f",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T20:59:39Z",
+      "message": "ci(windows): walk VC redist tree instead of guessing layout\n\nGitHub's VS install nests the CRT folder differently than a typical\ndeveloper install (v143/<...>/Microsoft.VC*.CRT vs <ver>/x64/...).\nRecursive search for Microsoft.VC*.CRT folders containing x64 is\nrobust to either layout.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "86f01e0a167988ede7faa118d3043fe215eb093d",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T20:45:24Z",
+      "message": "ci(windows): bundle MSVC C++ runtime DLLs in installer\n\nwindeployqt only deploys Qt DLLs; the embeddable Python ships only the\nC runtime (vcruntime140.dll). Without MSVCP140.dll the app refuses to\nstart on any clean Windows machine. Copy the latest VC redist set\n(MSVCP140.dll, VCRUNTIME140.dll, MSVCP140_1/2.dll, CONCRT140.dll) from\nthe VS install's freely-redistributable folder into the installer payload.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "40c7407ea94a5ceffdff80e2591b6052337502a1",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T17:42:37Z",
+      "message": "ci(windows): also sanitize ref_name in upload step (was only sanitized in installer create)\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "cdff9eea9c42387a035e2d30bf9c9d5bab7a3333",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T17:41:46Z",
+      "message": "ci: sanitize branch ref_name for filenames so feature-branch builds work\n\nref_name contains '/' on feature branches (e.g. fix/python-...). The DMG /\nAppImage / artifact-upload steps treat it as a path, so the file move /\nupload fails with \"No such file or directory\". Compute SAFE_REF once\n(replace '/' with '-') and use it everywhere a filename is constructed.\nWindows already did this inline; ubuntu and macos didn't.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "36c79be2694f98b926c9082e96daae1ccf629d21",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T17:29:09Z",
+      "message": "ci(installers): make AppImage / Windows / Debian artifacts portable across hosts\n\nBundles the matching Python runtime into the AppImage and Windows installer\nso they work regardless of the user's system Python version, declares the\ncorrect libpython3.X dependency in each Debian control file, and adds a\nDocker-based reproducible AppImage builder.\n\nAlso adds workflow_dispatch + branch-targeted artifact upload to ubuntu /\nwindows / debian workflows so this branch (and future test branches) can\ngenerate installers on demand without a tag push, while keeping the\n\"Upload to Release\" step tag-only so manual runs never publish.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "696cb73a9820f3743a8b80ee17676fcca9be00bd",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T16:07:30Z",
+      "message": "be resilient to issues with Python"
+    },
+    {
+      "sha": "296db1c0b0af21c545ebcebdba45db381842cff1",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T15:03:48Z",
+      "message": "ci: grant contents:write so release uploads work on tag pushes\n\nThe permissions: block added in #1355 (ghcr.io conan cache) replaced\nthe default broad token scope with explicit contents:read +\npackages:write. softprops/action-gh-release needs contents:write to\nupdate releases — without it tag-triggered Upload to Release fails\nwith HTTP 403 \"Resource not accessible by integration\" (saw this on\n3.17.0 run 25058337404).\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "1c81250c35535d5a50e5e8ccf6d00890c28997a3",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T14:18:29Z",
+      "message": "update"
+    },
+    {
+      "sha": "a0a3a2994ccfa2e5ae3761335a202b84a499c879",
+      "author": "Gor",
+      "author_login": "GNERSIS",
+      "date": "2026-04-28T14:16:52Z",
+      "message": "fix(mosaico): preserve sequence selection on lazy load (#1359)\n\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "1f2f61ccb8468d266a2493aac21c512c01a2edc0",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-28T13:10:46Z",
+      "message": "ci: expose ROS Python packages in CI (#1358)\n\nCo-authored-by: Davide Faconti <dfaconti@aurynrobotics.com>"
+    },
+    {
+      "sha": "32ee427358628498b5d7cb025a0f2f36f2a154aa",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T13:09:27Z",
+      "message": "remove comments"
+    },
+    {
+      "sha": "405a6de28ecf7204cd5235dbee3d82c49a5a54d6",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T13:02:06Z",
+      "message": "Merge branch 'codex/fix-parserros-span'"
+    },
+    {
+      "sha": "31986cd3dad12d5411e2d66e47da5b12de5fb253",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T12:58:34Z",
+      "message": "fix: pass ROS parser data as span"
+    },
+    {
+      "sha": "c351347f7457b9be4396799875f243fb18dfb2f0",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T12:45:26Z",
+      "message": "potential CI improvements"
+    },
+    {
+      "sha": "4d8f4f4d9875bfc1b3a3470bba08ee8393794642",
+      "author": "Gor",
+      "author_login": "GNERSIS",
+      "date": "2026-04-28T12:43:05Z",
+      "message": "fix(mosaico): explicitly link gRPC++ so AppImage plugin load works (#1356)\n\nWith static Arrow Flight, Flight's object code is embedded into the\nplugin .so but libgrpc++ does NOT end up in the .so's NEEDED list —\nstatic archives don't carry NEEDED records and Arrow's CMake target\ndoesn't expose gRPC as a usage requirement. At dlopen time the dynamic\nlinker can't resolve gRPC symbols and PlotJuggler fails the plugin load:\n\n  Cannot load library .../libToolboxMosaico.so:\n  (undefined symbol: _ZN4grpc6g_glipE)\n\nFind gRPC++ explicitly (CMake config first, pkg-config fallback) and\nlink it to ToolboxMosaico so libgrpc++.so ends up in NEEDED on apt /\nAppImage builds, or a static gRPC archive is pulled in under Conan.\n\nVerified locally: readelf -d on libToolboxMosaico.so now lists\nlibgrpc++.so.1.51 in NEEDED; ldd -r reports no unresolved symbols.\n\nThe Windows MSVC ARROW_STATIC / ARROW_FLIGHT_STATIC piece this branch\npreviously carried is now redundant — the conan-windows-cache PR (#1355)\nlanded on main first with the same direction (defines pinned directly\non mosaico_sdk PUBLIC), so this commit is reduced to just the gRPC++\nlink fix.\n\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "c0c610ae72fbe6c0a6c85dd26572aeb50da3f1f3",
+      "author": "Pablo Iñigo Blasco",
+      "author_login": "pabloinigoblasco",
+      "date": "2026-04-28T12:38:07Z",
+      "message": "new meme (#1357)"
+    },
+    {
+      "sha": "05ab064daa8c66d2a7da4f662a8d3536c8c17638",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-28T11:00:48Z",
+      "message": "conan windows cache (#1355)\n\n* fix(mosaico): force static Arrow/Flight linkage to fix Windows build\n\nThe Conan-provided ArrowFlight::arrow_flight_static target does not\npropagate ARROW_STATIC / ARROW_FLIGHT_STATIC to consumers, so on MSVC\nthe Arrow headers default ARROW_FLIGHT_EXPORT to __declspec(dllimport).\nThis produced 12 LNK2019 errors (missing implicit/inline ctors, dtors,\ncopy ctors) plus a stream of LNK4217 warnings when linking\nToolboxMosaico.dll, since MSVC declines to synthesize implicit members\nfor dllimport-marked classes and the static archive has no __imp_*\nsymbols.\n\nPer project policy, plugins must link Arrow/Flight statically, so:\n- Drop the *_shared fallbacks in candidate target lists.\n- Add ARROW_STATIC / ARROW_FLIGHT_STATIC to the arrow_combined\n  INTERFACE library so the defines propagate via mosaico_sdk PUBLIC\n  through to ToolboxMosaico.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\n\n* ci: trim Conan cache before save to fit under 10GB cap\n\nAfter 'conan install', drop build trees, extracted sources and tempdirs\nfrom ~/.conan2 — consumers only need the packaged binaries (p/<id>/p).\nWithout this, actions/cache silently skips the save when the directory\nexceeds 10 GB, which is what makes Arrow appear to rebuild every run.\n\nApplied to both windows and macos workflows (the only Conan-using ones).\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\n\n* fix(mosaico): pin ARROW_FLIGHT_STATIC directly on mosaico_sdk\n\nThe previous attempt added ARROW_STATIC / ARROW_FLIGHT_STATIC to an\narrow_combined INTERFACE library, gated by `if(NOT TARGET arrow::arrow)`.\nBut Conan's CMakeDeps generator already creates a lowercase `arrow::arrow`\ncomponent target, so the guard is always false under Conan and the\nentire block (including the defines) was dead code. Linux builds passed\nbecause dllimport doesn't apply there; Windows CI continued to fail\nwith the same 12 LNK2019 errors plus 27 LNK4217 warnings on\narrow::flight::* symbols.\n\nARROW_STATIC was reaching mosaico_sdk via Conan's Arrow::arrow_static\nINTERFACE_COMPILE_DEFINITIONS, but ARROW_FLIGHT_STATIC was not\npropagated by Conan's ArrowFlight::arrow_flight_static — and the two\nmacros gate independent header sets in Arrow.\n\nPin both defines directly on mosaico_sdk PUBLIC. They reach the SDK's\n.cpp files and propagate to ToolboxMosaico via the link chain.\n\nVerified locally by inspecting flags.make: both mosaico_sdk and\nToolboxMosaico now have -DARROW_FLIGHT_STATIC -DARROW_STATIC at compile\ntime. Linux build still clean.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Davide Faconti <dfaconti@aurynrobotics.com>\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "81b61bd8b2d3fd18284e8f8831d0cb52d5116254",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T00:17:43Z",
+      "message": "fix formattinng"
+    },
+    {
+      "sha": "8b61001f24df2199952c1d0d8e2762992cbbac2c",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T00:09:06Z",
+      "message": "release 3.17.0"
+    },
+    {
+      "sha": "fc110806c0d00ddb57f01e933c57080386404474",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T00:08:54Z",
+      "message": "special Cloud menu"
+    },
+    {
+      "sha": "9cb6507b6cbde9e28a517540a5b3a0a67ce3dcc2",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-28T00:01:49Z",
+      "message": "simplify statistics in Mosaico Dialog"
+    },
+    {
+      "sha": "2bce987a50dab9122d1d8581068cac1994da4a6a",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-27T23:46:07Z",
+      "message": "fix: show mosaico sequences incrementally"
+    },
+    {
+      "sha": "ba4fe1a129674f8596811156caa05570be4796e2",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-27T23:29:43Z",
+      "message": "fix: stabilize mosaico download statistics"
+    },
+    {
+      "sha": "bfc87c4c12fbcd2b04afae552be1126999c82441",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-27T20:26:56Z",
+      "message": "try to make MCAP reading more resilient to corrupted files"
+    },
+    {
+      "sha": "2c3d9d17831e603b0672bbecbbc719e7a9899979",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-27T20:25:43Z",
+      "message": "Mosaico fixes"
+    },
+    {
+      "sha": "04297ed95db9eafab56427754a5f7eb44d08a6a7",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-27T19:23:48Z",
+      "message": "fix: address mosaico ci portability"
+    },
+    {
+      "sha": "dc46154ce723e4cf9cf47b219cded298f5fdfa88",
+      "author": "GNERSIS",
+      "author_login": "GNERSIS",
+      "date": "2026-04-27T13:42:48Z",
+      "message": "feat(mosaico): DownloadStatsDialog — per-topic fetch progress UI\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "0228935dfae6c683de29e625456c230daa828408",
+      "author": "GNERSIS",
+      "author_login": "GNERSIS",
+      "date": "2026-04-27T13:41:12Z",
+      "message": "feat(mosaico): streaming pullTopics — drop result.batches retention\n\nAdds optional BatchCallback / SchemaCallback parameters to\nMosaicoClient::pullTopics with a retain_batches flag (defaults to\ntrue for backward compat). When the plugin opts in with retain=false,\nthe SDK no longer accumulates every RecordBatch in result.batches —\npeak working set drops from O(stream) to O(one batch) per topic.\n\nPlugin side: per-topic topicStreamStarted/topicBatchReady/\ntopicStreamFinished signals replace the one-shot dataReady, and\ntopicErrorOccurred(topic, msg) replaces the broadcast errorOccurred\nso individual topics can fail without poisoning the whole batch.\n\nNo cache, no stats dialog — those land in follow-up commits.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "1ea72daa59b76abe5fb4a1bae6c4b8d99788303a",
+      "author": "Davide Faconti",
+      "author_login": null,
+      "date": "2026-04-26T21:39:44Z",
+      "message": "update QAD and fix wayland issue"
+    },
+    {
+      "sha": "0fed62de4ccad93c3a28776ba14ac73165940ec5",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-24T23:40:47Z",
+      "message": "update rosx_introspection"
+    },
+    {
+      "sha": "4a3c4075cb41e5fbc9fd7e8cf8910a1979283638",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-24T20:46:53Z",
+      "message": "parser_protobuf + datastream_udp: review fixes for #1347\n\n- protobuf_factory: onRemoveInclude now re-validates loaded files so\n  broken imports surface immediately instead of going stale.\n- protobuf_factory: extract rebuildImporter() / refreshLoadedFilesList()\n  helpers; importFile and onRemoveFile share them. Compiler error\n  messages are preserved via an optional out-param.\n- protobuf_factory: topic completer is now seeded from other rows in\n  the same table instead of scraping arbitrary QListWidgets from the\n  whole widget tree.\n- protobuf_factory: mapping lineEdit uses editingFinished (project\n  convention) instead of textChanged — no more per-keystroke saves.\n- protobuf_factory: drop dead settings.remove(\"seenTopics\") migration.\n- udp_server: drop redundant eager parser creation in start(); lazy\n  creation in processMessage() handles both dispatch modes uniformly\n  and routes errors through the existing try/catch."
+    },
+    {
+      "sha": "40b5409f31d04a33d3fcd9466ec5e5873a490904",
+      "author": "Gor",
+      "author_login": "GNERSIS",
+      "date": "2026-04-24T20:28:38Z",
+      "message": "Add ToolboxMosaico plugin for Mosaico Flight datasets (#1340)\n\n* Add ToolboxMosaico plugin\n\nRead-only browser for Mosaico Flight datasets. Lift RangeSlider to\nplotjuggler_base so both ToolboxMosaico and ToolboxCSV share it.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\n\n* integrate meme_104 into splash rotation\n\n* mosaico_sdk: drop redundant find_package() — targets come from parent\n\n* engine: fix try_number reading past string_view bounds\n\n* add meme_104.jpg to splash assets\n\n---------\n\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\nCo-authored-by: Davide Faconti <davide.faconti@gmail.com>"
+    },
+    {
+      "sha": "ce6ba5f9dd1828c539b32b7fdcff8ce739981203",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-24T20:22:16Z",
+      "message": "Revert \"Add ToolboxMosaico plugin\"\n\nThis reverts commit e765a7b84b465e24312ddd88263cd5ab7fe81d76."
+    },
+    {
+      "sha": "dfdc92c69a92898bf6c97e8ef5c6bdc45ab1b38f",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-24T20:01:38Z",
+      "message": "Merge pull request #1347 from Alvvalencia/fix/protobuf-multi-type\n\nParserProtobuf + DataStreamUDP: support multi-type streams (#1144)"
+    },
+    {
+      "sha": "fb09f78a1046620ebcb6a8820b688a6d75ecc4d1",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-24T19:59:07Z",
+      "message": "Merge branch 'main' of github.com:PlotJuggler/PlotJuggler"
+    },
+    {
+      "sha": "c1f7150681e70e967ce01106179f8a072dd923eb",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-24T19:58:49Z",
+      "message": "file restored"
+    },
+    {
+      "sha": "9df75dcc91609d9792019d2a0cc6ccd6176e4784",
+      "author": "Alvvalencia",
+      "author_login": "Alvvalencia",
+      "date": "2026-04-24T19:25:52Z",
+      "message": "rosx_introspection: parse bounded sequence syntax `[<=N]` (#881) (#1349)\n\nBounded sequences (`int32[<=5]` style) were silently dropped by the\nfield-definition regex and parsed as plain scalars. The deserializer\nthen read no CDR length prefix where the wire carried one, propagating\na misalignment that surfaced as `NotEnoughMemoryException` in FastCDR\nand aborted the process.\n\nExtend the type and array regexes to recognise `<=N`, store the upper\nbound on `ROSField`, and reuse the existing dynamic-array path\n(`_array_size = -1`) so the deserializer reads the length prefix\nexactly as it does for unbounded sequences. Stock `[]` and `[N]`\nforms are unaffected.\n\nAdd `tests/test_ros_field.cpp` (9 cases including a malformed `[<5]`\nregression guard), wired behind the standard `BUILD_TESTING` flag.\n\nVerified end-to-end on @kdhansen's reproducer\n(https://github.com/kdhansen/bounded-juggle): the recorded MCAP loads\ncleanly and `int64[<=10] numbers` plots correctly. Pre-patch the same\nfile aborts on load.\n\nCo-authored-by: avalen2022 <a.valencia.2022@alumnos.urjc.es>\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\nCo-authored-by: Davide Faconti <davide.faconti@gmail.com>"
+    },
+    {
+      "sha": "e765a7b84b465e24312ddd88263cd5ab7fe81d76",
+      "author": "GNERSIS",
+      "author_login": "GNERSIS",
+      "date": "2026-04-24T10:19:17Z",
+      "message": "Add ToolboxMosaico plugin\n\nA Toolbox plugin that browses Mosaico Flight datasets, streams selected\ntopics over Arrow Flight, and imports them as PlotJuggler timeseries.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "19214746edf85baad912ce9558220aa8563c513b",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-24T12:37:03Z",
+      "message": "remove rclcpp dependency"
+    },
+    {
+      "sha": "1c82ac51052ffd6f3dc95041d7da3b4851b0e7ce",
+      "author": "Alvvalencia",
+      "author_login": "Alvvalencia",
+      "date": "2026-04-24T11:49:20Z",
+      "message": "dataload_ulog: fix 2+ GB file loading (#672) (#1346)\n\nQByteArray::readAll() on Qt 5 returns empty above the ~2 GB\nallocation ceiling, so large .ulg files failed with \"wrong\nheader\" before the parser could even see the magic bytes. The\nDataStream constructor's int-typed length parameter would also\ntruncate any file_size > INT_MAX even if readAll() had succeeded.\n\nReplace readAll() with QFile::map() so the kernel demand-pages\nthe file instead of attempting one upfront heap allocation.\nWiden DataStream(char*, int) and DataStream::read(char*, int)\nto size_t; _length was already size_t, only the entry point\nwas narrowing. QFile's destructor releases the mapping when the\nlocal file object falls out of scope.\n\nVerified on plugin_issues with a 2.6 GB truncated .ulg: 778\ntimeseries parsed successfully where previously the header\nread failed.\n\nCo-authored-by: avalen2022 <a.valencia.2022@alumnos.urjc.es>\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "8024586bf36e603da914a935cca45ce3ed050c75",
+      "author": "Alvvalencia",
+      "author_login": "Alvvalencia",
+      "date": "2026-04-24T11:44:38Z",
+      "message": "parser_ros: emit Header fields per the schema, drop double-prefix (#1350)\n\nTwo bugs in ParserROS's hand-written parsers for allowlist types\n(Imu, Odometry, PoseStamped, TransformStamped, DiagnosticArray,\nJointState) produced a Header tree that did not match the message\ndefinition:\n\n- parseHeader() collapsed `stamp.sec` + `stamp.nanosec` into a single\n  synthesized `stamp` double. The generic introspection parser,\n  by contrast, respects the schema and emits both fields separately.\n  Users could not apply the Derivative filter on timestamp deltas\n  because the combined Unix-epoch double is too coarse.\n\n- Five callers passed `prefix + \"/header\"` while parseHeader()\n  internally re-added `/header/...`. The resulting series paths had\n  a double prefix (e.g. `/odometry/header/header/stamp`), showing\n  two nested `header` nodes in the tree. JointState alone used the\n  convention parseHeader() expected.\n\nFix: parseHeader() now emits `/stamp/sec`, `/stamp/nanosec`,\n`/frame_id` (and `/seq` on ROS1) — each path is whatever its caller\nsupplies. JointState's call site is updated to pass the `/header`\nsuffix like the other callers, keeping all parsers consistent.\n\nAllowlist and generic messages now produce identical Header trees.\n\nCloses #1204, #1262.\n\nCo-authored-by: avalen2022 <a.valencia.2022@alumnos.urjc.es>\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "f6f08b3f49d1b98e4c9f358e7d68cbcfb21cac74",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-04-24T09:41:07Z",
+      "message": "parser_protobuf + datastream_udp: trim verbose / ticket-referencing comments\n\nPure comment cleanup; no logic touched. Removes internal triage-ticket\nreferences and compresses long descriptive blocks to short one-liners.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "4430d5d75a3f15a722d15c947873ffe7d4b8c105",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-04-22T11:24:36Z",
+      "message": "parser_protobuf: give .proto preview a minimum height\n\nQTextBrowser has no implicit minimumSize, so when the embedded\nfactory widget is hosted in a space-constrained dialog (UDP\nSubscriber with the new Multi-type dispatch group, for example)\nthe preview was collapsing to ~40px — too short to show anything\nuseful.\n\nMinimum height 120px means it always displays a readable chunk of\nthe selected .proto file.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "3dffb271c3042a9cf91214e7e5d63d39c0daf23c",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-04-22T11:21:34Z",
+      "message": "datastream_udp: bump dialog default size for multi-type dispatch UI\n\nThe original 298x312 geometry was sized for the pre-change layout\n(address, port, protocol, embedded parser options). Adding the\nMulti-type dispatch group box plus the now-bigger protobuf options\ntab makes the dialog feel cramped on first open.\n\nDefault geometry 420x520; minimum 360x460 so Qt won't shrink below\nthe point where the dispatch controls clip.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "10902fe4a4b8a0023e2c927506a59c5836b065ea",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-04-22T11:15:13Z",
+      "message": "datastream_udp: header-byte dispatch for multi-type payloads (#1144)\n\nUDP datagrams carry no transport-level labels, so the existing\nfactory-side topic→descriptor mapping (6b1b32e5) didn't cover the\nUDP half of #1144 — DataStreamUDP was forced to pass an empty\ntopic_name, which meant every packet used the factory's default\ntype regardless of its contents.\n\nAdd an optional header-byte dispatcher to the UDP Server dialog:\noffset, ID length (1/2/4/8), endianness, and decimal/hex display\nformat. When enabled:\n\n- processMessage() decodes the ID from the declared slice of each\n  datagram, formats it as a string, strips the header region, and\n  uses the ID string as the topic_name argument to createParser().\n- A std::map<std::string, MessageParserPtr> is maintained so\n  distinct IDs get distinct parser instances, lazily, mirroring the\n  MQTT/ZMQ per-topic pattern.\n- With the checkbox off, behaviour is unchanged: one parser for\n  the stream, empty topic_name, legacy path.\n\nPublishers prepending a uint8/16/32/64 type discriminator can now\nmultiplex arbitrary protobuf / JSON / CBOR / Line types onto a\nsingle UDP port, with each ID routed through the ProtobufParser's\nTopic Mapping table. Packets shorter than offset+length are\ndropped rather than mis-decoded.\n\nSettings persist under the existing UDP_Server:: namespace\n(dispatch_enabled, dispatch_offset, dispatch_length,\ndispatch_little_endian, dispatch_display_hex).\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "2a2da8e1cf5dc969217697959b70eb5d878aed93",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-04-22T11:14:41Z",
+      "message": "parser_protobuf: source topic autocomplete live from host dialog\n\nThe previous helper persisted seen topic names to QSettings\n(ProtobufParserCreator.seenTopics) and additionally seeded the\nTopic column's completer from that cache. Side effects:\n\n- Topics from a past MQTT session leaked into the UDP Subscriber's\n  autocomplete (where they don't apply and never did).\n- No way to tell whether a suggestion reflected the current session\n  or stale history, so users couldn't trust the dropdown.\n\nSuggestions now come exclusively from QListWidgets currently live\nin the parent dialog's widget tree — typically the MQTT / ZMQ\n\"Select a specific topic\" list, populated by each streamer's own\npolling. loadSettings() purges the legacy seenTopics key on every\nlaunch. UDP (no topic list in its dialog) gets an empty completer,\nwhich is correct: the user types header-byte IDs directly (1, 2,\n...) and has no live topic set to match against.\n\nAlso drops the createParser() tracking block, the std::mutex\naround _seen_topics, and the <mutex> / <set> includes.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "01f91d600923b92679e52186ede1c2754dbf19bb",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-04-22T10:37:54Z",
+      "message": "parser_protobuf: topic→descriptor mapping for multi-type streams (#1144)\n\nThe factory used to hold one FileInfo and pick a single descriptor\nfrom a combo-box, so every parser instance it created — even when\nstreamers (MQTT, ZMQ) already pass a distinct topic_name per\ntopic — got the same type. Any second message type on the stream\nsilently decoded to zero-valued fields because wire tags didn't\nmatch the active descriptor.\n\nFactory now:\n- loads multiple .proto files, keyed by basename (map<QString,FileInfo>).\n- exposes every loaded type qualified as \"<basename>::<Type>\" in a\n  combined default combo for unmapped topics.\n- adds a Topic Mapping tab: per-row (topic, qualified type) pairs\n  dispatched at createParser() time before falling back to the\n  default combo.\n- tracks topic strings seen via createParser() into _seen_topics\n  (thread-safe, persisted) so the Topic column's QCompleter\n  auto-suggests past topics plus any visible in sibling\n  QListWidgets of the host dialog (MQTT/ZMQ discovered-topics list).\n\nUDP is not addressed here — DataStreamUDP passes an empty\ntopic_name, so topic-based dispatch has no key for it. Follow-up\nwill add a transport-level discriminator to DataStreamUDP.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "cfcb915c9fc1c205d93939428cdfcaa4997ad44a",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-23T15:34:54Z",
+      "message": "renamed plugin"
+    },
+    {
+      "sha": "bca8ea5840b08bc1c6a6e2ec0d59d8c937884d33",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-22T23:20:29Z",
+      "message": "fix(omgidl): enable /Zc:__cplusplus for MSVC to satisfy peglib's C++17 check\n\nMSVC keeps __cplusplus at 199711L for ABI back-compat unless the flag is\npassed explicitly, which tripped peglib.h's '#error \"Requires complete\nC++17 support\"' gate on the Windows CI build. Added PRIVATE because\npeglib.h is only included from src/idl_parser.cpp."
+    },
+    {
+      "sha": "dbbd43bf6636c88077545f109357b7807cd8a34e",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-22T23:14:02Z",
+      "message": "update URL"
+    },
+    {
+      "sha": "d6f0150eb643cc03d5bd9dc3c90aa0f51e5a2b43",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-22T23:07:17Z",
+      "message": "Merge branch 'main' of github.com:PlotJuggler/PlotJuggler"
+    },
+    {
+      "sha": "be6ca923c34d2fea56ecda230a3375ecd085762d",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-22T22:48:01Z",
+      "message": "Feature/omgidl support (#1345)\n\n* chore: add .worktrees/ to .gitignore\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>\n\n* apply original formatting\n\n---------\n\nCo-authored-by: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "ca81972056bfdc9db9850c606deacdc99e476964",
+      "author": "Gor",
+      "author_login": "GNERSIS",
+      "date": "2026-04-22T22:41:35Z",
+      "message": "fix(appimage): HiDPI scaling + theme isolation on GNOME (#1344)\n\nOn HiDPI GNOME hosts the AppImage rendered with mixed widget sizes\n(Fusion scales by DPI, QSS px values don't) and mixed-theme colors\n(linuxdeploy-plugin-qt injects QT_QPA_PLATFORMTHEME=gtk2 but the gtk2\nplugin isn't bundled, so Qt silently falls back and loses fonts/icons).\n\n- main.cpp: AA_EnableHighDpiScaling + AA_UseHighDpiPixmaps before\n  QApplication; pin Fusion style so QSS paints on a known palette.\n- appimage/AppImage.sh: split linuxdeploy into two passes and sed the\n  QT_QPA_PLATFORMTHEME line out of the auto-generated Qt hook between\n  them. Exit-code checks on each stage.\n\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "6bf3ca4dc2c07502e5195c73719c7961eed9c0c5",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-21T23:18:27Z",
+      "message": "Merge branch 'main' of github.com:facontidavide/PlotJuggler"
+    },
+    {
+      "sha": "8704e4529a0102c5c8c4bbac4bb50312e2adfc4d",
+      "author": "Thies Oelerich",
+      "author_login": "Thieso",
+      "date": "2026-04-21T23:05:05Z",
+      "message": "Fixed curve reading from layout xml file such that all curves are not found correctly (#1339)\n\nCo-authored-by: Davide Faconti <davide.faconti@gmail.com>"
+    },
+    {
+      "sha": "e486a96f65718a025b1c0909b84bba828075f9ff",
+      "author": "Alvvalencia",
+      "author_login": "Alvvalencia",
+      "date": "2026-04-21T22:43:42Z",
+      "message": "Title: Fix CSV loading issues (#850, #987, #1000) (#1338)\n\n* Fix #850: wire skip_rows to CSV load dialog\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>\n\n* Fix #1000: add --auto-prefix CLI flag for data file loading\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>\n\n* Fix #987: allow -d to accept directories and drag-and-drop folders\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>\n\n* Fix #850: rename label to 'Skip lines before header'\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>\n\n* Feature: StringsSeries allowed (#1337)\n\nCo-authored-by: avalen2022 <a.valencia.2022@alumnos.urjc.es>\n\n* 3rdparty(sol2): support Lua 5.5 in bundled sol.hpp\n\nSame idea as sol2 PR #1723 (still open upstream), applied to the\nconcatenated single-header vendored in PlotJuggler:\n\n- widen the unsupported-version guard so LUA_VERSION_NUM == 505 is\n  accepted (compat-5.3 section)\n- extend the LUA_ERRGCMM shim to Lua >= 5.4 instead of == 504, so the\n  fallback define also covers 5.5 (compat-5.4 section)\n- wrap lua_newstate in sol_lua_newstate to pass the extra seed\n  argument Lua 5.5 requires, while keeping the 2-arg call for older\n  versions (state section)\n\nFixes #1328.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\n\n* snippets(lua): fix quat_to_roll / quat_to_yaw for Lua >= 5.4\n\nPR #1164 swapped math.atan(y, x) for math.atan2(y, x) to restore\ncompatibility with Lua 5.1/5.2, but math.atan2 was removed in Lua\n5.4, so the snippets now fail on the default bundled Lua 5.4.7\n(and on Lua 5.5, cf. #1328).\n\nUse a local alias that picks whichever name the running Lua\nversion exposes:\n\n    local atan2 = math.atan2 or math.atan\n\nThis keeps the PR #1164 support for Lua 5.1/5.2 while also covering\n5.3, 5.4 and 5.5.\n\nFixes #1312.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\n\n* reactive_function: expose getIndexAtTime to reactive-script Lua\n\nTimeseriesRef::atTime(t) silently returns a clamped value when t\nfalls past the series' end (getIndexFromX clamps to size()-1 / 0\nin timeseries.h:152-175). Reactive Lua scripts (ToolboxLuaEditor /\nReactiveLuaFunction) correlating series of different lengths\ncannot distinguish real samples from phantom tails -- issue #968.\n\nThe Feb 2026 storage refactor (48497feb, 9493434e) rewrote the\nchunked timestamp/value storage but did not change atTime\nclamping semantics, so the bug survived it.\n\nExpose the internal index via getIndexAtTime(t) on TimeseriesRef\nso reactive scripts can compare the retrieved sample's x against\ntheir query time:\n\n    local i = series:getIndexAtTime(t)\n    local x, y = series:at(i)\n    if math.abs(x - t) < tolerance then\n        -- real sample\n    end\n\nScope note: this only reaches the reactive-script Lua environment\n(ReactiveLuaFunction). LuaCustomFunction and PythonCustomFunction\nare separate engines that receive pre-computed positional args\nfrom the C++ host and share the same underlying clamping bug at\nlua_custom_function.cpp / python_custom_function.cpp:483,490 --\nfixing that surface requires a host-level range check and is\ndeliberately out of scope here.\n\nPurely additive; no existing reactive-script snippet breaks.\nMatches firemark's suggestion on the closed PR #969.\n\nRefs #968.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\n\n* reactive_function: disable script after first error to prevent dialog spam\n\nReactiveLuaFunction::calculate() showed a modal QMessageBox::warning\ninside its catch block on every failure. Under streaming sources\n(e.g. UDP at 20-100 Hz) a script that errors every tick accumulates\ndialogs faster than the user can dismiss them, eventually exhausting\nQt USER32 handles on Windows and crashing PlotJuggler -- issue #800\n(filed 2023-03-01, untouched since).\n\nAdd a _disabled_after_error flag set BEFORE the dialog is shown (so\nre-entrant streaming timer firings during the modal event loop see\nit and short-circuit). Subsequent calculate() calls short-circuit\nuntil the flag is cleared. The flag is cleared implicitly every\ntime the user saves the script in the Script Editor, because the\nsave path (lua_editor.cpp:271) constructs a fresh\nReactiveLuaFunction via make_shared -- no explicit resume API\nneeded.\n\nScope: reactive scripts only. CustomFunction errors during\nstreaming go to stderr via qWarning, not to a dialog, so they\nhave no parallel spam pathology.\n\nRefs #800.\n\nCo-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\n\n* dataload_parquet: load BYTE_ARRAY/STRING columns as StringSeries (#863)\n\nParquet BYTE_ARRAY columns (Arrow STRING / LARGE_STRING / BINARY) were\nsilently filtered out before the timestamp-picker dialog was shown, so\nusers never saw their string columns and got no warning.\n\nSplit the column whitelist into is_numeric + is_string and route string\ncolumns through PlotDataMapRef::getOrCreateStringSeries(), mirroring the\nCSV pattern introduced by 44118575 \"Feature: StringsSeries allowed\".\nColumnInfo carries both PlotData* and StringSeries* (exactly one set per\ncolumn); the per-row batch loop dispatches on whichever is populated.\nStringArray / LargeStringArray / BinaryArray all share GetView(i64),\nwhich feeds PJ::StringRef directly; StringSeries::pushBack handles the\ninterning.\n\nString columns are deliberately not offered as a timestamp-axis\ncandidate. FIXED_SIZE_BINARY is not covered (would need a separate\nFixedSizeBinaryArray branch); add it if a user requests it.\n\nThe TIMESTAMP_MILLIS half of the ticket was already addressed by\n900557e0 (Feb 2026); this commit closes the BYTE_ARRAY half.\n\n* docs: ISSUES.md — Parquet plugin category complete (2/2)\n\nPlugin scoreboard after this pass: CSV 8/8, MCAP 5/5, Lua 4/4,\nParquet 2/2 — four categories fully closed, 19/49 plugin bugs done.\n\n#863 closed by 4080e0eb (BYTE_ARRAY → StringSeries) plus the earlier\n900557e0 (TIMESTAMP_MILLIS). Manually verified on 2026-04-21 with a\npyarrow fixture and a Python Custom Function reading the string column.\n\n#862 closed administratively — commit 00b94253 already added Conan and\nfixed Windows CI, and FindArrow.cmake covers MSVC toolchain / static\nlibs / .dll lookup. Not independently verified on Windows; revisit\nif re-reported with specific MSVC / vcpkg / mingw repro steps.\n\nTotals now: 33 fixed / 123 waiting of 156. Next suggested targets:\nULog (2), single-issue plugins (4), then the ROS/ROS2 pile (18).\n\n* docs: ISSUES.md — administratively close UDP #839 (no sense to fix in isolation)\n\n#839 \"UDP JSON stream timestamp setting not saved with layout\" is one\nsymptom of a design shared by all five \"simple\" streamers (UDP, MQTT,\nZMQ, Websocket, SerialPort): none override xmlSaveState / xmlLoadState,\nall rely on QSettings for cross-run memory. The complex bridges\n(FoxgloveBridge, PlotJugglerBridge, Zcm) and every DataLoader already\npersist state to the layout XML, so the inconsistency is real but not\nUDP-specific.\n\nFixing UDP alone would desync one plugin from its four siblings without\nsolving the reporter's underlying workflow; broadening to all five is a\nrefactor out of scope for a single ticket. Reopen if the reporter\ndescribes a use-case QSettings defaults cannot cover, or fold into a\nfuture base-class feature on PJ::DataStreamer.\n\nTotals: plugin bugs 19/30 → 20/29; overall 33/123 → 34/122.\n\n* docs: ISSUES.md — mark ZMQ #705 as COMPLETED (already merged upstream)\n\n#705 \"ZeroMQ Subscriber filter\" was merged upstream as PR #730 on\n2022-12-18 (commit db90f70a \"ZMQ: Add topics filtering\"). That commit\nis already on plugin_issues and main, and the artifact — parseTopicFilters\nat datastream_zmq.cpp:355-372 plus the test publisher at\nutilities/start_test_publisher.py — is present in the tree.\n\nSafe administrative close: Davide merged this himself, he can close the\nGitHub issue in one click.\n\nTotals: plugin bugs 20/29 → 21/28; overall 34/122 → 35/121. ZMQ category\nscoreboard: 0/3 → 1/3.\n\n* datastream_zmq: drop bogus \":port\" suffix on ipc:// endpoints (#941)\n\nZMQ socket addresses were built unconditionally as\n\n    <protocol><address>:<port>\n\nwhich is correct for tcp:// (\"tcp://host:1234\") but corrupts ipc://\nendpoints — IPC uses filesystem paths and has no port, so an address\nlike /tmp/zmq_socket became \"ipc:///tmp/zmq_socket:1234\" and either\nfailed to bind or silently produced a wrong filesystem path.\n\nGuard the \":port\" concatenation on the selected protocol. Also disable\nthe lineEditPort field when ipc:// is selected so the user does not\ntype a port value that gets silently ignored; re-enable it for tcp://.\n\nManually verified with a pyzmq PUB on both tcp://*:9872 and\nipc:///tmp/pj_zmq_test against PlotJuggler's ZMQ Subscriber. Both\npaths plot as expected; the IPC case no longer appends the port.\n\nTwo sibling bugs are left untouched because they are distinct symptoms\nwith their own triage value: the radioBind toggle unconditionally sets\nthe address to \"0.0.0.0\" (TCP-specific), and the default stored address\nis \"localhost\" (also TCP-centric). Neither is the subject of #941.\n\n* docs: ISSUES.md — record ZMQ #941 fix and #705 administrative close\n\n#941 \"Extraneous suffixes added to ZMQ IPC endpoints\" closed by 752e1773\n(datastream_zmq.cpp: guard \":port\" suffix on protocol, disable lineEditPort\nfor ipc://). Manually verified with pyzmq PUB on both tcp://*:9872 and\nipc:///tmp/pj_zmq_test.\n\nZMQ category now 2/3 closed; only #1126 (Protobuf paths) remains.\n\nTotals: plugin bugs 21/28 → 22/27; overall 35/121 → 36/120.\n\n---------\n\nCo-authored-by: avalen2022 <a.valencia.2022@alumnos.urjc.es>\nCo-authored-by: Claude Opus 4.6 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "40b46767e96cd548f3edd90f8ffe300b0eb45f93",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-21T22:43:01Z",
+      "message": "🛠️ Bump apple-actions/import-codesign-certs from 6 to 7 (#1343)\n\nBumps [apple-actions/import-codesign-certs](https://github.com/apple-actions/import-codesign-certs) from 6 to 7.\n- [Release notes](https://github.com/apple-actions/import-codesign-certs/releases)\n- [Commits](https://github.com/apple-actions/import-codesign-certs/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: apple-actions/import-codesign-certs\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "b1cf1e5c3e18ca1422935dd6e9640fbeadfe224f",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T17:00:29Z",
+      "message": "chore: add .worktrees/ to .gitignore\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "44eaa55382d07268190d7246e1a0e69d094291e8",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T15:49:28Z",
+      "message": "docs: fix CI badges in README\n\nReplace stale ros1/ros2 workflow-name badges with correct file-based\nbadge URLs for ros2-humble, ros2-jazzy, and ros2-rolling. Drop the\ndead ROS1 badge (no such workflow exists anymore).\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "d00d8a6fb1d4ac07da6467c444eb5b047c141606",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T14:24:42Z",
+      "message": "CI: install missing rolling typesupport implementations\n\nros-rolling-ros-base does not guarantee that rosidl typesupport\nimplementations are pulled in, causing CMake to fail with\n\"No 'rosidl_typesupport_c' found\" when configuring rclcpp.\nExplicitly install introspection-based typesupports as a fix.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "24887d7bb340471e18b0d78d690f023c36106db4",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T14:00:21Z",
+      "message": "CI: fix ros2-rolling Python path with PYTHONPATH instead of pip hack\n\nUbuntu 24.04 apt-installs ROS Python packages to /usr/lib/python3/dist-packages\nbut CMake may invoke a hosted toolchain Python that doesn't see that path.\nSet PYTHONPATH explicitly rather than pip-installing a duplicate package.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "0fff5c02ecd8d3da6187dad79a45055850709bbd",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T13:21:12Z",
+      "message": "Fix CI: revert nlohmann_json to v3.12.0 and fix ros2-rolling ament_package\n\nv3.13.0 does not exist (404), breaking macOS, Windows, and CodeQL builds.\nv3.12.0 is the latest release and already includes the clang 19 char_traits\nfix. Also work around ros2-rolling ament_package import failure by falling\nback to pip install.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "29f8b6cb88ded609e13075da231d29a742554434",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T12:25:04Z",
+      "message": "Move QSplitter to UI file, fix drag & drop on timeseries table\n\nMove the vertical QSplitter between preview/terminal and editor areas\nfrom programmatic C++ code into function_editor.ui for easier visual\nediting in Qt Designer.\n\nFix drag & drop bug: install event filter on the QTableWidget's\nviewport (where QAbstractItemView delivers drag events) and handle\nQEvent::DragMove in addition to DragEnter/Drop.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "ea9635e63a681bbfcdb63c79568d2fdafa6da83b",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T10:13:37Z",
+      "message": "Function editor UX: red background on empty name field, add vertical splitter\n\nHighlight the nameLineEdit with a red-ish background when the new time\nseries name is empty, making the validation error more visually obvious.\nAdd a QSplitter between the preview/terminal area and the editor area\nin the Single Function tab so users can resize the two sections.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "c04e376e9b7fe6c3351282fbcd981d8aefd2f695",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-04-15T11:08:12Z",
+      "message": "New: Python custom functions, UI refactor, and library dialog\n\nAdd Python scripting support alongside Lua for custom functions:\n- Embedded CPython with GIL management, thread safety, and traceback error reporting\n- Flexible return types (single value, tuple, list of tuples)\n- Import validation (restricted to math) and nanobind C++ bindings\n- CI workflows updated to build with Python support\n\nRefactor the function editor UI:\n- Two-tab layout (Single Function / Batch Functions) with QCodeEditor\n- Language radio buttons (Lua/Python) with live preview\n- Functions library dialog with search filter, multi-select, and modal overlay\n- Resizable library dialog centered on the main window\n\nAdapt custom function base to support mixed data types:\n- MixedSource struct for numeric (PlotData) and string (StringSeries) inputs\n- Lua and Python engines handle both numeric and string series\n- XML snippet persistence includes language tag for multi-engine support\n\nCo-Authored-By: Claude Opus 4.6 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "f3a557d398dcb3cd5ae6d714b81f819786ca6216",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:47:29Z",
+      "message": "Merge fix/core-app-issues: 12 core app bug fixes\n\nFixes: #994, #1151, #1326, #1014, #1291, #967, #528, #1080, #1062, #1052, #464, #749\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "b827b3e7c7bc85fee431deabd628a22af55dccc6",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:44:13Z",
+      "message": "Fix #749: wrap multi-file prefix dialog content in QScrollArea\n\nWhen opening many files, the prefix entries overflow the dialog and\npush the OK/Cancel buttons off-screen. Wrap the file list frame in\na QScrollArea so the dialog remains usable with any number of files.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "abb6a86608aa4ad70bac1d6f805db9a4b6fb8a4d",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:44:08Z",
+      "message": "Fix #464: -d flag data not overwritten when layout also specified via -l\n\nWhen both -d and -l flags were used, loadLayoutFromFile() would reload\nthe old datafiles embedded in the layout, overwriting the -d data.\nAdd load_datafiles parameter to skip re-loading embedded datafiles\nwhen data was already provided via the command line.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "ef5495f086f861ecf09573abfb744270aeba4804",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:44:01Z",
+      "message": "Fix #1052: prevent segfault when dock area is destroyed during mouse events\n\nDockToolbar::mouse*Event() forwarded events to dockAreaWidget()->titleBar()\nwithout null-checking. After the close button destroys the dock area,\npending mouse events would dereference a null pointer. Add null guards.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "57fa83a63a21c9a85816911168e6ce3b1f395746",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:35:36Z",
+      "message": "Fix #1062: update nlohmann_json to v3.13.0 for clang >= 19 compat\n\nv3.12.0 fails to build with clang 19+ due to removed base template\nfor std::char_traits. v3.13.0 includes the upstream fix.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "e4ee628805d39fb7f5674b4b3ab78ec0d8c0fa6e",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:35:23Z",
+      "message": "Fix #1080: vertical zoom no longer stuck on max 0.1\n\nWhen no data was visible, the Y-range defaulted to [-0.1, 0.1] due to\na hardcoded margin, which became the zoom limit. Now defaults to [-1, 1]\nwith a proportional margin, giving a more usable zoom range.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "8317c42c1463cb5e7b1a8f6c91848c2a8b3d5f59",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:34:45Z",
+      "message": "Fix #967, #528: --buffer_size sets value and time slider updates on offset toggle\n\nTwo fixes in mainwindow.cpp:\n- --buffer_size CLI flag now sets the spinbox value, not just the maximum\n- Toggling \"Remove Time Offset\" now calls updateTimeSlider() so the\n  cursor limits reflect the new offset-adjusted range\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "c0707de5522a7127724f28a0b614f648ebbe9657",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:34:36Z",
+      "message": "Fix #1291: use UTC when formatting epoch-based time axis labels\n\nQDateTime::fromMSecsSinceEpoch() defaults to local timezone, causing\ntime to display as 01:00:00 instead of 00:00:00 on UTC+1 systems\nwhen a time offset is applied. Explicitly specify Qt::UTC.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "c3c33c2899bb953a3185de4dc1bce9bd652cb20c",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:28:24Z",
+      "message": "Fix #1014: deterministic attribute order in layout XML\n\nQt's QDomDocument::toString() serializes attributes from an internal\nhash map, producing non-deterministic ordering that causes noisy diffs.\nReplace with a custom WriteSortedXml() serializer that sorts attributes\nalphabetically, making layout files stable across saves.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "6806a3204db2494434c6b22c9b8f8586682d62f4",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:27:14Z",
+      "message": "Fix #1326: standalone time-like columns kept as strings\n\nFields like \"17:03:22\" were auto-detected as TIME_ONLY and silently\nconverted to seconds (61402), losing the human-readable form. Now\nstandalone TIME_ONLY columns (not part of a date+time pair) are\ntreated as strings. Combined date+time column detection still works.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "19d06903d9fce7e6355e7e28a7dfadafe1d043d4",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:24:04Z",
+      "message": "Fix #1151: always save colormaps in layout XML\n\nColormap definitions were only saved when the \"Save Scripts\" checkbox\nwas checked, but plot elements always reference colormaps by name.\nMove colormap serialization outside the conditional so they are always\nincluded in the layout file.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "09d7f6b96c1d8e04aac0112e66b90af4c633a748",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T09:23:15Z",
+      "message": "Fix #994: save/restore streaming buffer size in layout XML\n\nThe streaming buffer value was only persisted in QSettings (global),\nnot in the per-layout XML file. Add streaming_buffer_size element to\nxmlSaveState/xmlLoadState so buffer size is restored when loading layouts.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "393eb16e091f9ba02645e9cadae9d4f49ebd7fd6",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T08:48:28Z",
+      "message": "Merge branch 'main' of github.com:facontidavide/PlotJuggler"
+    },
+    {
+      "sha": "e4e8d5f7d9c0d845f674e43d9750a35d0bee57dc",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T08:48:22Z",
+      "message": "Fix: run Conan install before Homebrew qt@5 to avoid thrift build failure\n\nthrift/0.21.0 (Arrow dependency) calls find_package(Qt5) during its Conan\nbuild and was picking up the broken cached Homebrew Qt5 installation\n(missing mkspecs/macx-clang), causing the macOS CI to fail. Moving the\nHomebrew install step after Conan install prevents thrift from finding Qt5.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "8ba0c1a36ce63ae9b4843bddf9bb6d31b2b7f710",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-16T08:46:56Z",
+      "message": "🛠️ bump softprops/action-gh-release from 2 to 3 (#1335)\n\nBumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 2 to 3.\n- [Release notes](https://github.com/softprops/action-gh-release/releases)\n- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/softprops/action-gh-release/compare/v2...v3)\n\n---\nupdated-dependencies:\n- dependency-name: softprops/action-gh-release\n  dependency-version: '3'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "fc03485c9fb347a8c534efd0cec92a14d593377c",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-16T08:26:48Z",
+      "message": "refine CSV export plugin and remove old one"
+    },
+    {
+      "sha": "2dde41cb63f906c02bcf91ca2e8bdb69fcf712c2",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-15T13:38:14Z",
+      "message": "Simplify and fix ToolboxCSV plugin\n\n- Fix bug: save dialog default filename was a QSettings key string\n- Fix bug: multifile export preference was not persisted across sessions\n- Fix bug: drop handler did not re-apply active filter to inserted rows\n- Extract insertTopics() helper, eliminating duplicate dedup+insert logic\n  in setTopics() and the eventFilter drop handler\n- Remove redundant setLowerValue/setUpperValue calls in setTimeRange()\n  (setRangeReal already sets them via setMinimum/setMaximum)\n- Remove unused PascalCase wrapper methods from RangeSlider (GetMinimun,\n  GetMaximun, SetMinimum, SetMaximum, SetLowerValue, SetUpperValue, SetRange)\n- Fix O(d²) power-of-10 loop in RangeSlider::setRangeReal to O(d)\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "75c3926d7f227fef08163593e37a38d15943b4d1",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-04-15T13:31:01Z",
+      "message": "Fix: remove stale ui-> references in onShowWidget left by rebase\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "01d8149b9c8f67026b36e1f12c8838a8407a7da2",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-07T09:32:43Z",
+      "message": "refine toolboxCSV"
+    },
+    {
+      "sha": "47b0a967e00b5cc7e1548e6588f8219d4206bfc8",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-03-02T11:46:10Z",
+      "message": "Fix: ~ToolBoxUI defined"
+    },
+    {
+      "sha": "9c1b091acf869da5f2520237d6310537f394f050",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-03-02T10:16:18Z",
+      "message": "New: Topics filter added"
+    },
+    {
+      "sha": "b2b334627a35fd773df031b1823e155dc9d948ae",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-03-02T10:00:29Z",
+      "message": "New: Alfabetic sorter"
+    },
+    {
+      "sha": "663839b4fbd6801c3b16582d1305a9218b8f53a5",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-03-02T09:05:26Z",
+      "message": "New: Add all files button working"
+    },
+    {
+      "sha": "700a2211790f3b8b992907d845e592652082014b",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-01T17:06:46Z",
+      "message": "Simplify and clean up ToolboxCSV export code\n\nMove getAbsoluteTimeRange to ToolBoxUI (where time state lives), return\nPJ::Range instead of out-params. Hoist guard clauses into serializeTable,\nremove unused accessors, strip group prefix from column names in\nmulti-file mode, and rename all single-character variables for clarity.\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "28f057e8b97c9b743ed3b70a6b3f2af8c32d416d",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-01T16:49:30Z",
+      "message": "Restructure CSV/Parquet export into single-file and multi-file modes\n\nReplace the generic saveRequested/pickFileRequested signals with two\nintent-specific signals: exportSingleFile and exportMultipleFiles.\nThe UI now handles file dialogs directly (save-file vs directory picker)\nbased on the checkBoxMultifile state. Multi-file export groups topics\nby their PlotDataMapRef group, writing {prefix}_{group}.{ext} per group.\n\nAlso adds a monotonic time guarantee in buildExportTable, extracts\nshared helpers (getAbsoluteTimeRange, serializeTable) to reduce\nduplication, and removes dead code (gap-splitting, addPartSuffix,\non_toolButton_clicked).\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "40bf0143f684012df851f435a27d7d7ef533ccc4",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-01T15:18:22Z",
+      "message": "WIP changes"
+    },
+    {
+      "sha": "510a5ff1ca7e9fa1f84022da98da7b17310521e4",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-17T09:12:17Z",
+      "message": "New: Clear all button and Remove button working"
+    },
+    {
+      "sha": "bcdba73a0d0c2b0f934b9864087bb164cf2eaeeb",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-25T13:36:44Z",
+      "message": "UI+Logic Restructuring"
+    },
+    {
+      "sha": "eaf30a2b5cc69490d5a91da29b597f6fc10cc79b",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-25T10:55:18Z",
+      "message": "UI+Logic Restructuring"
+    },
+    {
+      "sha": "3a64270cde890aa69b4a4113f2bf537d1c8051bb",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-25T10:50:49Z",
+      "message": "UI+Logic Restructuring"
+    },
+    {
+      "sha": "c4df59b6173b070a0dfc1de58492cf547dabe42a",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-25T10:48:43Z",
+      "message": "UI+Logic Restructuring"
+    },
+    {
+      "sha": "62ea5c5af4306a4d8b9f9836e271ff393b145b61",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-25T10:38:37Z",
+      "message": "UI+Logic Restructuring"
+    },
+    {
+      "sha": "0229b6b91cb4d2618c9ee7893612db2d5cb72fa1",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-23T15:31:24Z",
+      "message": "Fixing: Implicity convert"
+    },
+    {
+      "sha": "86e40090d5e79106586d37a884fdd3a200e9fe1d",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-23T14:32:07Z",
+      "message": "Fix: Corrected format"
+    },
+    {
+      "sha": "4216cd460d298162ce4e9f990f7e41d9b964e5d3",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-23T14:12:12Z",
+      "message": "Fix: Deleted no used func"
+    },
+    {
+      "sha": "c2e119c4bde6ecf7edca2ff9b24fe368e809a68a",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-22T12:28:11Z",
+      "message": "Fix: Corrected UI names"
+    },
+    {
+      "sha": "4263eaa168a3f8fd4fcd1be2a0cd064010fa2184",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-19T13:56:38Z",
+      "message": "Fix: Corrected code's comments"
+    },
+    {
+      "sha": "fd543358d8253bf8536766beb234d15cd2371e62",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-19T13:54:04Z",
+      "message": "Fix: Corrected code's comments"
+    },
+    {
+      "sha": "4b1b3b572d5c34e8750cbd7ddb341b6dd5cce20b",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-19T12:52:18Z",
+      "message": "Fix: Fixed file_names bug"
+    },
+    {
+      "sha": "14b9da18035be08202f0f1c559ed7577127160c6",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-19T12:38:54Z",
+      "message": "Fix: Inconsistent Slider-bar"
+    },
+    {
+      "sha": "27479887e3866e01ff187a213a3ca0aeec312e98",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-19T11:26:11Z",
+      "message": "Fix: Changed gap value"
+    },
+    {
+      "sha": "da9dbaee8e5e5357b0f4966417991752aafeacd7",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-19T11:18:37Z",
+      "message": "New: Check timeStamp done, if the gap is more than 10000 new file"
+    },
+    {
+      "sha": "eaea3f0696910ad08b711aff07ae348cef4baa0c",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-19T09:45:14Z",
+      "message": "Fix: Corner cases | New: Parquet Null/Nan/inf identification"
+    },
+    {
+      "sha": "5b7750a99a156b4fe0bcb7ddb16ae9f3792b623d",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-19T09:32:51Z",
+      "message": "New: Nan/Null/No_value identifiers"
+    },
+    {
+      "sha": "6437f0079d0d650b913f7ebb340a9082a25ffe82",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-18T11:04:04Z",
+      "message": "Fix: Posible O(n2) topic analize"
+    },
+    {
+      "sha": "8e134c4c90b5d187b665df7963f567aa8d2423bd",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-18T10:59:27Z",
+      "message": "Fix: New Warnings and errors controls"
+    },
+    {
+      "sha": "50d33d66b2f8e1ceaad0b8236b1b815158716cdd",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-18T10:47:21Z",
+      "message": "Fix: Fixing code comments"
+    },
+    {
+      "sha": "c4b27e8cd1ad7e87163e170e0b7ffae6667b3053",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-18T10:41:22Z",
+      "message": "New: Added Arrow+Parquet generator"
+    },
+    {
+      "sha": "66157d36f34fc34328515a44d7e477f8deca68a6",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-18T09:19:34Z",
+      "message": "Fix: Added comments"
+    },
+    {
+      "sha": "4cc1026877b6601d9c7d5db0ebae034830784815",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-18T09:16:33Z",
+      "message": "Fix: Added comments"
+    },
+    {
+      "sha": "77fa9704cea28ff7d0bea34037ef01426c9e0868",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-18T09:08:17Z",
+      "message": "New: Added CSV file generator"
+    },
+    {
+      "sha": "6d351bfaaf435d3642fa2e8f37504c401c3c2a09",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-18T08:51:03Z",
+      "message": "New: A new common Exportable structure is added to facilitate future implementations"
+    },
+    {
+      "sha": "36674d40429e4c759ca44a40e00a8b18fbc02927",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-17T11:53:16Z",
+      "message": "Fix: Multiple connect callbacks"
+    },
+    {
+      "sha": "c0aeb30b91f749ccd5cba8b7c8301a0b37d39159",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-17T11:05:55Z",
+      "message": "Fix: UI Relative/Absolute button reconfigured"
+    },
+    {
+      "sha": "f73c62569a621411541278b6e6f49888edb0320e",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-17T11:01:48Z",
+      "message": "New: Adaptative timestamp slider with realtive/absolute checkbox selector added"
+    },
+    {
+      "sha": "c688762ab77829b080c3e7e1d53fcfd7e33a8d34",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-17T10:05:31Z",
+      "message": "New: Folder/file explorer done"
+    },
+    {
+      "sha": "6970a5cbea66af9aeee1088fe26315b968c835d7",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-17T09:12:17Z",
+      "message": "New: Clear all button and Remove button working"
+    },
+    {
+      "sha": "1d1b23bf86fdef891b3261ec3770190d3c9fafba",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-17T09:05:39Z",
+      "message": "New: Connected timesLabels with slider and vice versa"
+    },
+    {
+      "sha": "8086409335d757d25e9071f3006ca98619218447",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-17T08:54:43Z",
+      "message": "New: New decimal/int slider behavior and added slider enable/disable"
+    },
+    {
+      "sha": "d8b06ad46fbd555084efc159b889cc6b26473760",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-16T16:19:19Z",
+      "message": "New: NumberSelector snippet added into slider"
+    },
+    {
+      "sha": "e69dcca5e63130c1e19fff782134f13f5424fc3a",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-16T16:10:52Z",
+      "message": "New: User friendly UI version"
+    },
+    {
+      "sha": "4c5368b16d22e9f2212cbe00f24772b5d0a1919a",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-16T13:24:31Z",
+      "message": "New: Adjust the interface"
+    },
+    {
+      "sha": "74852115f42f7c597bf80a52f4dec1b0fde1c7ea",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-16T12:45:19Z",
+      "message": "Fix: Fixed layout inconsistency"
+    },
+    {
+      "sha": "2c7adf470bf812a9ee60a5ba2c44c783b8e17848",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-16T12:32:35Z",
+      "message": "Fix: Fixing Qt::Style effect on button"
+    },
+    {
+      "sha": "ceaf78289e3f33d3d874f2ac68878759ac3bbf0d",
+      "author": "avalen2022",
+      "author_login": "avalen2022",
+      "date": "2026-02-16T12:27:58Z",
+      "message": "New: Adding new CSV toolbox to improve the export csv files"
+    },
+    {
+      "sha": "59cbb82f4eb1d688b30a92844b66392449da2ea9",
+      "author": "Timo Stienstra",
+      "author_login": "tstienstra",
+      "date": "2026-03-18T15:05:40Z",
+      "message": "Fix: keep internal series names aligned after prefix remap (#1324)"
+    },
+    {
+      "sha": "8f97a72a12ffbbb2252e8670b7fd0aed6f57845f",
+      "author": "Lanove",
+      "author_login": "Lanove",
+      "date": "2026-03-18T15:05:19Z",
+      "message": "Added another common statistics metrics, rms, mav, stddev, peak to peak (#1325)"
+    },
+    {
+      "sha": "4d657dab7bbeb16e8717261405e8c716bf1e9f9d",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-15T12:19:39Z",
+      "message": "update Qt Advanced Docking to 4.5"
+    },
+    {
+      "sha": "1af870d2c35e0f5b0e8dbedee42edb2093629156",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-12T12:29:42Z",
+      "message": "Add README for Serial Port plugin\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "746740a34dd49b38a3bbcfeca08d075c0d1d5eb5",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-12T12:28:47Z",
+      "message": "Fix Serial Port plugin: optional dependency, nested JSON, port parsing, error handling\n\n- Make Qt5SerialPort optional (skip plugin if not found, like ZMQ/MQTT)\n- Fix JSONSplitter to handle nested objects via brace depth tracking\n- Store port system name in Qt::UserRole instead of splitting on \" - \"\n- Use std::unique_ptr for MsgSplitter ownership\n- Replace blocking QMessageBox on parse error with notification pattern\n- Batch mutex lock and error notifications per chunk\n- Replace #defines with static constexpr, Q_FOREACH with range-for\n- Move settings save to after dialog acceptance\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "9a201fa708f220ad3b4b0ee91a4bf17b907893f4",
+      "author": "Valentin Platzgummer",
+      "author_login": "Valle125",
+      "date": "2026-03-12T11:57:53Z",
+      "message": "Feature: Serial Port (#1314)\n\n* add DatastreamSerialPort plugin\n\n* add libqt5serialport dependency\n\n---------\n\nCo-authored-by: Davide Faconti <davide.faconti@gmail.com>"
+    },
+    {
+      "sha": "a0dfc24281183ded3e7bc5814519b517a347e15c",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-12T11:33:53Z",
+      "message": "formatting"
+    },
+    {
+      "sha": "57087973a427f5455fd51623c4250c00feadee5f",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-12T11:33:35Z",
+      "message": "minor improvement"
+    },
+    {
+      "sha": "adc23c1ae2662fb26ab48d298758af8745669bd5",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-12T11:32:47Z",
+      "message": "Merge pull request #1320 from phfix/fix/tree-leaf-parent-collision\n\nAllow curve tree nodes to be both channels and parents"
+    },
+    {
+      "sha": "e438c266711cf860f61a3419e971b2c7a7ab4521",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-12T11:29:00Z",
+      "message": "Merge branch 'main' into fix/tree-leaf-parent-collision"
+    },
+    {
+      "sha": "1688984fb2388b8af3ea0562ec111f09b65ae3ca",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-12T11:27:48Z",
+      "message": "Merge pull request #1318 from phfix/fix/xaxis-history-ordering\n\nPrioritize previously used X-axis columns in CSV and Parquet import dialogs"
+    },
+    {
+      "sha": "3fdfd38d082df241da3187fd0a319eab788104a0",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-12T11:19:16Z",
+      "message": "Merge pull request #1317 from phfix/fix/parquet-clear-xaxis-list\n\nClear stale Parquet X-axis column list"
+    },
+    {
+      "sha": "b0a26bb3366d9f1a2a9dcb75a3f9d7ac3b95bf80",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-12T11:18:42Z",
+      "message": "Merge branch 'main' into fix/parquet-clear-xaxis-list"
+    },
+    {
+      "sha": "679c4978f00c5c5de9ab24457d5ddd9c81bf6dee",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-11T21:24:34Z",
+      "message": "Bump PlotJuggler version to 3.16\n\nUpdated version number from 3.15 to 3.16 in README."
+    },
+    {
+      "sha": "77b20c6b7e99981e72c69c7e20bf71e3d00b6764",
+      "author": "Per Hedblom",
+      "author_login": "phfix",
+      "date": "2026-03-11T16:08:48Z",
+      "message": "Fix tree view collisions when a curve path is also a parent node"
+    },
+    {
+      "sha": "7dd9dcf74e4138355c8a1fcb6b29a63d32998662",
+      "author": "Per Hedblom",
+      "author_login": "phfix",
+      "date": "2026-03-10T11:09:31Z",
+      "message": "Fix X-axis selection history ordering\n\nFixes #1"
+    },
+    {
+      "sha": "5a0f01bcd5f8df7fd20923017b0dc3b72581337f",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-10T16:59:32Z",
+      "message": "fix issue when swappingdata from streaming plugins"
+    },
+    {
+      "sha": "bbe5298fd7198548c5a3d7ffcfaf23e3a251175a",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-10T16:53:01Z",
+      "message": "work around reported issue in Curve list"
+    },
+    {
+      "sha": "f2855df411c1e526610735fd5b4055f21555e621",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-10T16:52:42Z",
+      "message": "change default port"
+    },
+    {
+      "sha": "793f25a332d30404f41a7b5142cc4a0a7154eb05",
+      "author": "Per Hedblom",
+      "author_login": "phfix",
+      "date": "2026-03-10T14:08:11Z",
+      "message": "Clear stale Parquet X-axis column list"
+    },
+    {
+      "sha": "065d8d3fcec430f76b94f5dfb7ab6682687ffd62",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-10T10:33:23Z",
+      "message": "prepare release 3.16"
+    },
+    {
+      "sha": "6857f235875aea297903985e4d544918bcc1811b",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-09T17:03:56Z",
+      "message": "add plotjuggler and foxglove bridge plugins"
+    },
+    {
+      "sha": "884a48de76162092a785a3d26698858dce4cc3c3",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-07T10:43:32Z",
+      "message": "Fix: use wasmer.dll.lib (not wasmer.lib) as MSVC import library\n\nThe archive contains both wasmer.lib and wasmer.dll.lib. The correct\nimport library for wasmer.dll is wasmer.dll.lib — wasmer.lib does not\nexport the __imp_ symbols needed for dllimport linkage.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "5008e15a8f3001c194471cd67a070d153bcaa382",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-07T10:26:49Z",
+      "message": "Fix Windows MSVC wasmer: DLL is in lib/, not bin/\n\nThe wasmer-windows-amd64.tar.gz archive layout:\n  lib/wasmer.dll      <- DLL (NOT in bin/)\n  lib/wasmer.lib      <- import library\n  lib/wasmer.dll.lib  <- alternate import lib name\n  bin/wasmer.exe      <- CLI only\n\nUse SHARED IMPORTED GLOBAL with IMPORTED_LOCATION=lib/wasmer.dll and\nIMPORTED_IMPLIB=lib/wasmer.lib. Do NOT override WASM_API_EXTERN so\nheaders use __declspec(dllimport) correctly.\n\nRestore add_custom_command to copy wasmer.dll next to the executable.\n$<TARGET_FILE:wasmer::wasmer> resolves correctly for SHARED IMPORTED.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "98b9c565f57b9745f8caeef7c84fbc8c3a7072a4",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-07T10:08:47Z",
+      "message": "debug: print wasmer archive contents to diagnose linker issue\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "f4f0a3dcb40ab725b7af32edde95d5935b964dca",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-07T09:50:08Z",
+      "message": "Fix: use UNKNOWN IMPORTED GLOBAL with IMPORTED_LOCATION for wasmer\n\nINTERFACE IMPORTED with path in INTERFACE_LINK_LIBRARIES does not\nreliably link the static library on MSVC. Use UNKNOWN IMPORTED GLOBAL\nwith IMPORTED_LOCATION so CMake passes the .lib file directly to the\nlinker, and INTERFACE_LINK_LIBRARIES only for additional system libs.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "5d096eaf581a21048df2037888e8453a2646b66d",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-07T09:33:17Z",
+      "message": "Fix: remove DLL copy step for wasmer on Windows MSVC\n\nwasmer ships lib/wasmer.lib as a static library on Windows — there is\nno wasmer.dll to copy. The add_custom_command using $<TARGET_FILE:wasmer::wasmer>\nwas also incompatible with INTERFACE IMPORTED targets.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "6dc62e14230df14515f4707396c4f4485ccb99c0",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-07T09:16:39Z",
+      "message": "ci: add workflow_dispatch to windows job for manual triggering\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "fff969f88dd5f6fe91a99f53d730c17ac13cff2e",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-07T09:15:08Z",
+      "message": "Fix Windows CI: revert DLL-based wasmer linking to static library\n\nwasmer-windows-amd64.tar.gz ships lib/wasmer.lib as a static library,\nnot as a DLL import library. There is no bin/wasmer.dll in the archive.\nThe SHARED IMPORTED approach from fb6a76bf breaks Windows CI with:\n\n  wasmer DLL not found: .../wasmer-src/bin/wasmer.dll\n\nRevert to INTERFACE IMPORTED using wasmer.lib directly as a static\nlibrary. Use WASM_API_EXTERN= / WASI_API_EXTERN= to suppress\n__declspec(dllimport) annotations in the wasmer headers.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "41a484f5574de520c9b18553414f501878f59f8f",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-07T08:40:41Z",
+      "message": "style: fix clang-format in ulog_parser.cpp"
+    },
+    {
+      "sha": "fb6a76bfbdceeef8dca20a28e330681b8f549522",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-07T08:38:45Z",
+      "message": "fix: Windows MSVC wasmer linking - use DLL import library correctly\n\nThe wasmer Windows MSVC package ships as a DLL + import library, not a\nstatic library. Defining WASM_API_EXTERN= removed __declspec(dllimport)\nfrom the headers, causing 49 LNK2019 unresolved external symbols.\n\n- MSVC: use SHARED IMPORTED target with IMPORTED_LOCATION/IMPORTED_IMPLIB\n- MSVC: add post-build copy of wasmer.dll to the exe output directory\n- MinGW: keep static lib approach with WASM_API_EXTERN= override\n- Change message(ERROR) to FATAL_ERROR so missing libs stop the build\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "81943c4bd162dc8f0a6fcf990a19475617226243",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-01T18:09:23Z",
+      "message": "Merge branch 'main' of github.com:facontidavide/PlotJuggler"
+    },
+    {
+      "sha": "ad3f85c11fc85eaaedf120a577366ff9093a7768",
+      "author": "Tobias Büchli",
+      "author_login": "tobias-auterion",
+      "date": "2026-03-01T18:08:27Z",
+      "message": "fix: timestamp detection with array fields (#1310)\n\nCo-authored-by: Davide Faconti <davide.faconti@gmail.com>"
+    },
+    {
+      "sha": "fe721ce5a2ae046ecf5b0a850fb7f8a78f575e2d",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-01T18:04:23Z",
+      "message": "Fix Windows CI build: don't link pthread/dl/m on MSVC\n\nThese are Unix-only libraries that cause LNK1181 on Windows.\nGuard them behind platform checks in both wasmer cmake files.\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "d835f8bbbb9eab183988679373b2691bcc667a84",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-01T18:03:08Z",
+      "message": "🛠️ Bump actions/upload-artifact from 6 to 7 (#1308)\n\nBumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 6 to 7.\n- [Release notes](https://github.com/actions/upload-artifact/releases)\n- [Commits](https://github.com/actions/upload-artifact/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: actions/upload-artifact\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "f41bb948c97794b7b25df17df86b81c6b105411e",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-01T18:02:59Z",
+      "message": "🛠️ Bump actions/download-artifact from 7 to 8 (#1309)\n\nBumps [actions/download-artifact](https://github.com/actions/download-artifact) from 7 to 8.\n- [Release notes](https://github.com/actions/download-artifact/releases)\n- [Commits](https://github.com/actions/download-artifact/compare/v7...v8)\n\n---\nupdated-dependencies:\n- dependency-name: actions/download-artifact\n  dependency-version: '8'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "9f156274b67e80af9860637cf2a7a2bd95f44f63",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-01T16:13:57Z",
+      "message": "Merge branch 'feature/plotgroup-support-in-parsers'"
+    },
+    {
+      "sha": "919aef5b195d5fe7e28dae25298cf798545b6cf5",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-03-01T16:13:09Z",
+      "message": "fix series with groups"
+    },
+    {
+      "sha": "1fa8bc4e45828be12faecf927c5b39440f3e2507",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-02-27T22:48:35Z",
+      "message": "Add PlotGroup support to parsing plugins (topic/channel as group)\n\nWire up PlotGroup in MessageParser base class so all parser-based plugins\nautomatically associate series with their topic name as a group. Fix\nParserDataTamer and ParserLineInflux to use getSeries()/getStringSeries()\ninstead of bypassing the base class. Add per-subscription groups in\nDataLoadULog, per-channel groups in both ZCM plugins, and fix the broken\ngroup usage in DataStreamSample.\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "4b82218ddf40ab36f9276a32a509d3410a7fab8b",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-02-26T00:24:41Z",
+      "message": "Refactor WebSocket dialog: dedicated Connect button, sorting, and UI polish\n\nSeparate the connect/disconnect action into its own toggle button, keeping\nthe OK button purely for subscribing to topics.  Add topic list sorting\n(disabled during bulk updates for performance), persist dialog geometry\nacross sessions, and add debug stats infrastructure for message throughput.\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "ace18141b38941f8290265622a562f0a2824b1a4",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-02-25T13:58:34Z",
+      "message": "Merge branch 'main' of github.com:facontidavide/PlotJuggler"
+    },
+    {
+      "sha": "afebcb945b92d64e6495f3e867b77ad76200b412",
+      "author": "Davide Faconti",
+      "author_login": "facontidavide",
+      "date": "2026-02-25T13:58:27Z",
+      "message": "move to wasmer"
+    },
     {
       "sha": "da72858549b1e69b7e82b2d9b88b76ba0e40113a",
       "author": "Alvvalencia",
@@ -500,7 +1726,7 @@
     {
       "sha": "4e46144ebe85d7f916fc4233157b2e3e947b44b2",
       "author": "viktor-av",
-      "author_login": "vict-v",
+      "author_login": "viktor-av",
       "date": "2025-12-27T11:14:13Z",
       "message": "Feature: add option to swap pan/zoom mouse actions (#1235)\n\n* add option to swap pan/zoom actions\n\n* handle cursor updates in panner/zoomer\n\n* add swap pan/zoom to preferences dialog\n\n---------\n\nCo-authored-by: Davide Faconti <davide.faconti@gmail.com>"
     },
@@ -5785,7 +7011,7 @@
     {
       "sha": "f9377628cb54efc0f9fd6976f0cde4ce9d3d0a17",
       "author": "GerardoPardo",
-      "author_login": "GerardoPardo",
+      "author_login": "gerardo-rti",
       "date": "2021-09-07T09:07:08Z",
       "message": "Merge branch 'main' of https://github.com/rticommunity/PlotJuggler into macos"
     },
@@ -5799,14 +7025,14 @@
     {
       "sha": "c9c25fc53a984485fdf6b7dd5bb198b6279f77cf",
       "author": "GerardoPardo",
-      "author_login": "GerardoPardo",
+      "author_login": "gerardo-rti",
       "date": "2021-09-06T23:59:27Z",
       "message": "MacOS compilation and improvements to dark mode"
     },
     {
       "sha": "218e0f4be6e5c3f2143d653a3901d6c3b13c565b",
       "author": "GerardoPardo",
-      "author_login": "GerardoPardo",
+      "author_login": "gerardo-rti",
       "date": "2021-09-06T08:59:10Z",
       "message": "Support MacOS and Dark Mode"
     },
@@ -5904,21 +7130,21 @@
     {
       "sha": "95409d92a4a621bf27b10c405343f69654dfb5be",
       "author": "GerardoPardo",
-      "author_login": "GerardoPardo",
+      "author_login": "gerardo-rti",
       "date": "2021-09-02T08:50:15Z",
       "message": "Enhanced processing of default commandline arguments"
     },
     {
       "sha": "02f986ea39fdb9862565a06c5e11e378bd04eac7",
       "author": "GerardoPardo",
-      "author_login": "GerardoPardo",
+      "author_login": "gerardo-rti",
       "date": "2021-09-02T08:41:49Z",
       "message": "build plugin as submodule of PlotJuggler"
     },
     {
       "sha": "2c25dec0481024c6ccdc28726b0779bea55842fd",
       "author": "GerardoPardo",
-      "author_login": "GerardoPardo",
+      "author_login": "gerardo-rti",
       "date": "2021-09-02T08:34:36Z",
       "message": "improved merging of default args and command-line args"
     },
@@ -5932,7 +7158,7 @@
     {
       "sha": "735c7750cc127683cbb202fb0624039b9ad0effd",
       "author": "GerardoPardo",
-      "author_login": "GerardoPardo",
+      "author_login": "gerardo-rti",
       "date": "2021-09-01T12:00:42Z",
       "message": "Fixed wrong slot name on PreferecesDialog and moved skin-based setting of MainWindowTitle after the setupUi() call"
     },

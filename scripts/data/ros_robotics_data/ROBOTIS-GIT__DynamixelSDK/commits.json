@@ -1,12 +1,104 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T07:16:33Z",
+    "fetched_at": "2026-05-06T19:07:36Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ROBOTIS-GIT",
-    "repo": "DynamixelSDK"
+    "repo": "DynamixelSDK",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "2ded684dff05a40ac78d6a16105c6ddc1b3b9930",
+      "author": "Gyu",
+      "author_login": "GyuH13",
+      "date": "2026-05-06T02:05:26Z",
+      "message": "Merge pull request #682 from ROBOTIS-GIT/feature-fix-python-porthandler-bug\n\nfix python porthandler bug"
+    },
+    {
+      "sha": "557cfa94f21e75ea6328626568740d3e03e23e86",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-05-06T01:49:33Z",
+      "message": "bump"
+    },
+    {
+      "sha": "593df0d2d86a2ab5ca449164215de2591f0564ae",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-05-06T01:42:48Z",
+      "message": "Refactor clearPort method to use reset_input_buffer instead of flush in PortHandler class"
+    },
+    {
+      "sha": "aaed3b58243e53b64503106ad42691c9022e951a",
+      "author": "Gyu",
+      "author_login": "GyuH13",
+      "date": "2026-04-02T06:27:44Z",
+      "message": "Merge pull request #677 from ROBOTIS-GIT/feature-use-cmake\n\nFix build issues in C and add CMake support."
+    },
+    {
+      "sha": "e3e1cc783983deacd623e7e04c28ecda06b08a85",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-30T04:07:00Z",
+      "message": "Update version to 4.0.4 in pyproject.toml for dynamixel-sdk"
+    },
+    {
+      "sha": "6a44b9917af9c97b373325aeb42609e08f97e52e",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-30T04:04:59Z",
+      "message": "Remove conditional ARM architecture handling from CMakeLists.txt for dynamixel_sdk"
+    },
+    {
+      "sha": "08abf4aadc1dd5904d57a10c018268daf760ca8e",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-30T02:08:11Z",
+      "message": "Update CMake configuration for dynamixel_sdk and examples"
+    },
+    {
+      "sha": "a7d8263dd9666df77358ea5ae8c296e21d4c4864",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-27T09:02:36Z",
+      "message": "reflect review"
+    },
+    {
+      "sha": "a6d97c9c8a003bddff3547cebda846e400170412",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-27T08:48:34Z",
+      "message": "add colcon ignore in standalone source file"
+    },
+    {
+      "sha": "f3c6f046b8909799b596a0678e9acff6e0113c3e",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-27T08:11:28Z",
+      "message": "bump"
+    },
+    {
+      "sha": "78ef8e8302f766c790ea752486fc2b491e8b5974",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-26T02:00:58Z",
+      "message": "Rename CMake project to 'dynamixel_sdk_c' and add global variables for port handling in port_handler.c"
+    },
+    {
+      "sha": "a646c227feb771361bc80fcadca7b4c3c4e117e5",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-25T08:41:56Z",
+      "message": "remove p1 , p2 in cmake prefix"
+    },
+    {
+      "sha": "8cdd7873e8f3f5f644dc5353bf51d7f3040b0a0a",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-25T08:14:07Z",
+      "message": "use cmake in c and cpp"
+    },
     {
       "sha": "f03fbcf9618313a06170ca3aa89d096810f225f1",
       "author": "Gyu",

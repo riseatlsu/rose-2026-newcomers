@@ -1,12 +1,293 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T06:17:50Z",
+    "fetched_at": "2026-05-06T19:05:26Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "rclcpp"
+    "repo": "rclcpp",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "4b6c362db17b62e5b3b0c1340a6d83c19905bf1c",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-05-04T09:36:04Z",
+      "message": "Deprecate memory strategy (#3136)\n\n* feat: Deprecate AllocatorMemoryStrategy\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* feat: Deprecate MemoryStrategy as well\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* Apply suggestions from code review\n\nCo-authored-by: Michael Carroll <mjcarroll.oss@gmail.com>\nSigned-off-by: Janosch Machowinski <jmachowinski@users.noreply.github.com>\n\n* chore: Added comments on when to remove\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* Add RCLCPP_PUBLIC to deprecated MemoryStrategy class\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n---------\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\nSigned-off-by: Janosch Machowinski <jmachowinski@users.noreply.github.com>\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\nCo-authored-by: Janosch Machowinski <j.machowinski@cellumation.com>\nCo-authored-by: Michael Carroll <mjcarroll.oss@gmail.com>"
+    },
+    {
+      "sha": "2d5f65d9c54c211c989ed19898825e2f46e22d75",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-30T23:49:14Z",
+      "message": "Cleanups headers and fix wording (#3138)\n\n* Cleanups headers and fix wording\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\n\n* Use nullptr instead of NULL\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\n\n---------\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "c80310e420185110bb8876a67223c14a02feee59",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-04-30T15:54:49Z",
+      "message": "32.0.0\n\nSigned-off-by: Christophe Bedard <christophe.bedard@kuka.ai>"
+    },
+    {
+      "sha": "480845179dabf2a0f102849c57a7dc15fc3c4d6d",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-04-30T15:54:08Z",
+      "message": "Update changelogs\n\nSigned-off-by: Christophe Bedard <christophe.bedard@kuka.ai>"
+    },
+    {
+      "sha": "0a7e23fe2f363f9506dea22c0ce08c3b3e0c17c0",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-04-24T17:06:22Z",
+      "message": "Include EventsCBGExecutor (#3137)\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "72c5209bfe59cb9fba52e0befb3b1e72f265d391",
+      "author": "Skyler Medeiros",
+      "author_login": "skyegalaxy",
+      "date": "2026-04-20T20:14:01Z",
+      "message": "Refactor component containers + Add option for CBG Executor (#3134)\n\n* Refactor component containers\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n* Format\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n* add new constructor, node_options_ and thread_num_ to component_manager_isolated\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* make linter happy\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* replace experimental with EventsCBG\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* add make_executor helper\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* add num_threads as a cli arg\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* refactor main to use executor helper func. preserve thread_num ros param for backwards compatibility\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* update help msg\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* unused include\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* update deprecation warning\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* remove --num-threads CLI arg and use the ROS param\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* remove redundant warning\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* lint\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* update help msg\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* use regular node constructor for single-threaded\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* match param name in warning msg\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* lint again\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* check for != default instead of < default\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n* nullify node before reassignment if isolated\n\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\n\n---------\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\nSigned-off-by: Skyler Medeiros <skye@polymathrobotics.com>\nCo-authored-by: mini-1235 <mauricepurnawan@gmail.com>\nCo-authored-by: Skyler Medeiros <skye@polymathrobotics.com>"
+    },
+    {
+      "sha": "59b7c5fc8021a2af83254f23f7223e715b122cf3",
+      "author": "jay",
+      "author_login": "jayyoung",
+      "date": "2026-04-20T19:41:13Z",
+      "message": "Fix topic statistics for IPC subscriptions (#3130)\n\n* Fix topic statistics for IPC subscriptions\n\nIf use_intra_process_comms is enabled, messages are delivered via\nSubscriptionIntraProcess::execute_impl() which previously never called\nthe topic statistics handler, this causes all statistics to report NaN values.\n\nThe fix here puts a type-erased StatsHandlerFn in SubscriptionIntraProcess\nand wires it up from the Subscription via a  lambda. Using std::function avoids\na circular include chain that would occur if subscription_topic_statistics.hpp\nwere included directly from subscription_intra_process.hpp via\npublisher.hpp/callback_group.hpp.\n\nThe source_timestamp is set to the receive time so that message_age reports\n0ms rather than an un-initialised value. IPC delivery has little/no expected transport\nlatency, by definition so near-zero age is expected.\n\nFixes #2911\n\nSigned-off-by: jayyoung <jay.young@gmail.com>\n\n* Address comment: declare nanos once outside stats_handler_ block and drop now variable.\n\nSigned-off-by: jayyoung <jay.young@gmail.com>\n\n* Address comment: add missing include for chrono\n\nSigned-off-by: jayyoung <jay.young@gmail.com>\n\n* Adds test_stats_with_intra_process_comms to verify that statistics are\ncollected when use_intra_process_comms=true.\n\nSigned-off-by: jayyoung <jay.young@gmail.com>\n\n* Fix trailing whitespace in subscription.hpp\n\nSigned-off-by: jayyoung <jay.young@gmail.com>\n\n---------\n\nSigned-off-by: jayyoung <jay.young@gmail.com>"
+    },
+    {
+      "sha": "45aef033d432e6a66e5c84dd99a391fcbef0d567",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-04-20T17:37:45Z",
+      "message": "fix: Fixed MSVC compile errors (#3135)\n\nSigned-off-by: Janosch Machowinski <JMachowinski@cellumation.com>\nCo-authored-by: Janosch Machowinski <JMachowinski@cellumation.com>"
+    },
+    {
+      "sha": "5ecf85ab99621f74eb5efc786a8c67d01681bcf2",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-04-19T19:20:54Z",
+      "message": "feat: Added callback group events executor (#3097)\n\n* feat: Added callback group events executor\n\nThis commit adds the callback group events executor.\nIt features:\n - multithreading support\n - correct handling of sim time\n - usage of the events subsystem\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* fix: Moved implementation into own namespace cbg_executor\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* chore: Moved out of experimental\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* chore: cleanup\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* feat: Refactored and extended executor benchmarks\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* tests: Added EventsCBGExecutor to executor tests\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* fix: Call timer->call() from the execution context, not the timer manager\n\nThis code was copied straight from the executor and seems to be a\nworkaround for the multithreaded executor, that breaks in this use case.\n\nThe correct solution for us is to do the timer->call() from within the\nworker thread. This fixes a deadlock due to double acquisition of an\ninternal lock within the timer manager.\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* perf: Don't wake the timer thread if not needed\n\nIn case the next timer wakeup time is not changed by an insertion of a\ntimer, don't wake up the timer thread.\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* test: Added test if service works as expected with executor\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* chore: cpplint fix\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* chore: fixed typos\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* fix: Removed hack for getting clock from timer\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* chore: more typos\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* chore: Minor cleanups\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* chore: fix compiler warning\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* fix: Implemented get_xyz_callback_groups functions properly\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Don't use moved function\n\nThis introduced a subtle bug, were the guard condition of the callback\ngroup would not trigger a resync of the callback groups.\n\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Wake executor if node needs resync\n\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Unified resync code\n\nThis also fixes bugs were the executor would not wake up.\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Don't sync if in shutdown\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Clear callbacks in RegisteredEntityCache\n\nThis is the same place as were they are set, so this makes the\nlogic easier.\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Don't sync in sync callback, only signal that a sync is needed\n\nThis fixes a segfault, as the callbackgroup was deleted were\nthe logic did not explect it.\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Resync in collect_and_execute_ready_events during execution\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Clear node guard condition cb on removal\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Clear guard condition callback even if cbg was already deleted\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Don't wake more threads on sync event\n\nThis fixes a performance regression as we would wake threads for\nno reason in single cbg processing.\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n---------\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\nCo-authored-by: Janosch Machowinski <J.Machowinski@cellumation.com>"
+    },
+    {
+      "sha": "6572239941a5571e261c4625eae2796a2bad9bff",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-04-18T22:54:32Z",
+      "message": "Fix wrong dependency (#3133)\n\nSigned-off-by: Maurice <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "fb06f568fee9541949356966e0c569206bb21106",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-04-17T21:35:31Z",
+      "message": "feat: Switch to c++20 and remove resulting compile warnings (#3124)\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\nCo-authored-by: Janosch Machowinski <J.Machowinski@cellumation.com>"
+    },
+    {
+      "sha": "e0e357425b0e4385dc15e5df7e970c4e6dd5af91",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-04-15T19:32:06Z",
+      "message": "fix: Compile fix for MSVC 2022 (#3131)\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>"
+    },
+    {
+      "sha": "8369e04562212367696ee109f052199cfc7431c3",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-14T21:02:45Z",
+      "message": "31.0.3 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "63cd1e0bc9fb25c691233e4347f8f8f578391a3d",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T19:16:16Z",
+      "message": "Removed warnings on tests (#3125)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "41d3ff39b0e895499d33fcad9889327c283428c1",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:28:11Z",
+      "message": "31.0.2"
+    },
+    {
+      "sha": "3a287b1f7771a4e9142347f039ce5ddc0db6d648",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:28:06Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "5db3f1173fd7ca551d5c588e27b5b9703405de15",
+      "author": "Peng Wang",
+      "author_login": "penww",
+      "date": "2026-04-07T09:12:28Z",
+      "message": "feat: Add per-node log level support via NodeOptions (#3092)\n\nAdd a log_level option to NodeOptions that allows setting the\ninitial log severity for a node at construction time, enabling\nper-component log level customization in component containers.\n\nSigned-off-by: Peng Wang <penwang@qti.qualcomm.com>"
+    },
+    {
+      "sha": "487eee15dcad03c3e5a0ad5cf0ce57ab4f19fdc3",
+      "author": "Yadnyeshwar Amol Sakhare",
+      "author_login": "yadnyeshwar",
+      "date": "2026-04-06T15:29:06Z",
+      "message": "Improve error message when parameter value is missing (#3093)\n\nSigned-off-by: yadnyeshwar <yadnyeshwarasakhare@gmail.com>"
+    },
+    {
+      "sha": "a525a2439d0fd91041f3a125d549e6abf8a0a46f",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-04-02T01:38:00Z",
+      "message": "Fix incorrect internal clear inside `RingBufferImplementation` (#3116)\n\n* Don't call clear on backing data structure\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Add destructive test\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Add default\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Add default\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Lint\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Change check for msvc\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n---------\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "c516367c5904202cb9595a7b0c4a2d37e13761b8",
+      "author": "CY Chen",
+      "author_login": "nvcyc",
+      "date": "2026-04-01T16:08:18Z",
+      "message": "Add acceptable_buffer_backends field in SubscriptionOptionsBase (#3098)\n\nSigned-off-by: CY Chen <cyc@nvidia.com>"
+    },
+    {
+      "sha": "efd870ffcfe80164700f9e6dcda937a9075f9146",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-04-01T14:22:31Z",
+      "message": "Remove comment about removed StaticSingleThreadedExecutor (#3121)\n\nSigned-off-by: Maurice <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "b731eb2310c7c769bfa460f4630fff253b9b94a1",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-04-01T07:37:40Z",
+      "message": "publish_feedback should effect only on executing state. (#3118)\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "099d71e4b0b14d728fa995439c66a920e363fab9",
+      "author": "Oren Bell",
+      "author_login": "nightduck",
+      "date": "2026-04-01T07:31:38Z",
+      "message": "Added tracepoint (#3103)\n\nSigned-off-by: Oren Bell <oren.bell@autonomous-teaming.ai>"
+    },
+    {
+      "sha": "1e0704597067713be552112ef300788583788fcb",
+      "author": "Barry Xu",
+      "author_login": "Barry-Xu-2018",
+      "date": "2026-03-27T09:53:13Z",
+      "message": "Support to configure feedback subscription content filter for action client (#3034)\n\n* Support to configure feedback subscription content filter for action client\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n* Enhance documentation and add test for action generic client\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n* Optimize the code\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n* Update description and add test cases for multiple goals\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n* Improve documentation for action client feedback message optimization\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n* Clarify feedback message optimization behavior when content filter is unsupported\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n* Correct an error in the function description.\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n* Describe ConnextDDS limitations and update tests\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n* Add RCLCPP_ACTION_PUBLIC visibility to feedback subscription filter methods\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>\n\n---------\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>"
+    },
+    {
+      "sha": "474c10f5899dc31cb96413a68b5b87f6904bc581",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-03-26T20:02:25Z",
+      "message": "Add ConstRefCallback in take_shared_method (#3066)\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "014d564eeb2347f362ecbf953073882014357252",
+      "author": "Alexis Tsogias",
+      "author_login": "Zyrin",
+      "date": "2026-03-25T23:49:30Z",
+      "message": "Replace mispelled \"${rcl_interfaces_TARGES}\" by rcl_interfaces::rcl_interfaces (#3112)\n\nSigned-off-by: Alexis Tsogias <a.tsogias@cellumation.com>\nCo-authored-by: Alexis Tsogias <a.tsogias@cellumation.com>"
+    },
+    {
+      "sha": "18abab3e64537ffd608c0dfc8188291313e74e7d",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-24T22:23:30Z",
+      "message": "31.0.1"
+    },
+    {
+      "sha": "06c8a1e906c25eb14317a2a35bcbafb97a90976c",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-24T22:23:24Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "dc7bfe58768fe196de3ed631840a6795bbe8b0de",
+      "author": "Emerson Knapp",
+      "author_login": "emersonknapp",
+      "date": "2026-03-24T08:58:57Z",
+      "message": "Use new ROSIDL aggregate CMake target (#3105)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>"
+    },
+    {
+      "sha": "af78e01bd63933aaa255677277581f069dc9f0d6",
+      "author": "Alexis Tsogias",
+      "author_login": "Zyrin",
+      "date": "2026-03-21T04:06:30Z",
+      "message": "remove duplicate test cases in TestAnySubscriptionCallback::is_serialized_message_callback (#3104)\n\nSigned-off-by: Ubuntu <ubuntu@ubuntu-2404-ros-rolling.lxd>\nCo-authored-by: Ubuntu <ubuntu@ubuntu-2404-ros-rolling.lxd>"
+    },
+    {
+      "sha": "048e47ec105e34def37770ef1dba33955e3a6999",
+      "author": "Michael Carroll",
+      "author_login": null,
+      "date": "2026-03-20T14:02:38Z",
+      "message": "31.0.0"
+    },
+    {
+      "sha": "0b5c11892b039fb54f8d9f2a55eccd13c7d53f0b",
+      "author": "Michael Carroll",
+      "author_login": "mjcarroll",
+      "date": "2026-03-20T14:02:00Z",
+      "message": "Changelogs\n\nSigned-off-by: Michael Carroll <michael.carroll@kuka.ai>"
+    },
+    {
+      "sha": "e83c6f25e62acbd852d37c6b48a9a3bc6e8494b4",
+      "author": "Skyler Medeiros",
+      "author_login": "skyegalaxy",
+      "date": "2026-03-18T15:36:56Z",
+      "message": "Fix expiration of action goals when EventsExecutors are used (#3018)\n\n* call execute_check_expired_goals from the timer callback\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* Add get_number_of_goal_handles\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* Add a test for goal expiration when using the events executor\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* error handling\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* cancel the timer in the destructor\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* cpplint\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* cleanup tests\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* spin until timeout or goal handles are cleared\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* use new rcl set expire callback API\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* typo\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n---------\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>"
+    },
+    {
+      "sha": "aadcb3b285b49b986a068725e781395eb2f833c9",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-03-17T13:21:46Z",
+      "message": "keep the event alive throught the assertion, preveiting the race. (#3099)\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "df2ac887ed518e704a3c4150a6041e16542a6d7a",
+      "author": "Barry Xu",
+      "author_login": "Barry-Xu-2018",
+      "date": "2026-03-17T01:49:53Z",
+      "message": "Add support check for content filter feature in subscription (#3089)\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>"
+    },
+    {
+      "sha": "b6e9b4c9b48c48eae09ab79d7b2d4ef95e6c4653",
+      "author": "Danil",
+      "author_login": "SayHey",
+      "date": "2026-03-12T16:53:26Z",
+      "message": "Expose ServiceType in Service public API (#3088)\n\nSigned-off-by: Danil <danil.nev@gmail.com>"
+    },
+    {
+      "sha": "8cd4d47ec5c6bfba39002b05a57d026a5455ebd9",
+      "author": "solo",
+      "author_login": "solonovamax",
+      "date": "2026-03-12T14:59:22Z",
+      "message": "Avoid unecessary creation of MultiThreadedExecutor (#3090)\n\nSigned-off-by: solonovamax <solonovamax@12oclockpoint.com>"
+    },
+    {
+      "sha": "f145c9ee04fbaa34f70b6f5cbbe095a6342f97c9",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-03-03T12:43:55Z",
+      "message": "perf: Optimized out shared_ptr copies (#3079)\n\n* perf: Optimized out shared_ptr copies\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n* chore: indentation\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\n\n---------\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\nCo-authored-by: Janosch Machowinski <j.machowinski@cellumation.com>"
+    },
+    {
+      "sha": "dea57660b56e8f3859b861609ceb53b5c6332d9f",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-03-03T00:00:58Z",
+      "message": "avoid stale parameter events in content filter tests. (#3085)\n\n* avoid stale parameter events in content filter tests.\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n* honor the test purpose to call add_parameter_callback().\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n* make cpplint happy.\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n---------\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
+    {
+      "sha": "aea98d665a2937243891f6d9ca075d497fd04db5",
+      "author": "Tomoya Fujita",
+      "author_login": "fujitatomoya",
+      "date": "2026-02-26T23:01:28Z",
+      "message": "improve lookup time for matches_any_publishers() (#3084)\n\n* Reapply \"improve lookup time for matches_any_publishers(). (#3068)\" (#3077)\n\nThis reverts commit 1bf4e6a810fe58a8c4cbe37f057cdd9f042c94e3.\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n* a few extra fixes to harden the hash map lookup.\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n* add missing include.\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\n\n---------\n\nSigned-off-by: Tomoya Fujita <Tomoya.Fujita@sony.com>"
+    },
     {
       "sha": "87be5fbfd40deb0329c8e296fc41b6631358734f",
       "author": "Julien Enoch",
@@ -129,7 +410,7 @@
     {
       "sha": "841a4632a4759ab24422639ae9d94be9387ff949",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2026-01-21T22:41:27Z",
       "message": "Revert \"construct wait set with passed in context (#3021)\" (#3028)\n\nThis reverts commit cd86362f75c730b5ec077befda108019c2bdff35."
     },
@@ -745,14 +1026,14 @@
     {
       "sha": "892cae99159597b85d3e569953ed67652a0c9eed",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-04-04T13:42:38Z",
       "message": "29.4.0"
     },
     {
       "sha": "14c8dd1072944aa6d39fb284b17c0caf4301486d",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2025-04-04T13:42:12Z",
       "message": "Changelog.\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -1767,7 +2048,7 @@
     {
       "sha": "5632a09af212c624c24c3820c765ac4bab5a8ddc",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2024-03-29T03:21:57Z",
       "message": "Utilize rclcpp::WaitSet as part of the executors (#2142)\n\n* Deprecate callback_group call taking context\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Add base executor objects that can be used by implementors\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Template common operations\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Address reviewer feedback:\r\n\r\n* Add callback to EntitiesCollector constructor\r\n* Make function to check automatically added callback groups take a list\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Lint\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Address reviewer feedback and fix templates\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Lint and docs\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Make executor own the notify waitable\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Add pending queue to collector, remove from waitable\r\n\r\nAlso change node's get_guard_condition to return shared_ptr\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Change interrupt guard condition to shared_ptr\r\n\r\nCheck if guard condition is valid before adding it to the waitable\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Lint and docs\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Utilize rclcpp::WaitSet as part of the executors\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Don't exchange atomic twice\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Fix add_node and add more tests\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Make get_notify_guard_condition follow API tick-tock\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Improve callback group tick-tocking\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Don't lock twice\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Address reviewer feedback\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Add thread safety annotations and make locks consistent\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* @wip\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Reset callback groups for multithreaded executor\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Avoid many small function calls when building executables\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Re-trigger guard condition if buffer has data\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Address reviewer feedback\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Trace points\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Remove tracepoints\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Reducing diff\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Reduce diff\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Uncrustify\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Restore tests\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Back to weak_ptr and reduce test time\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* reduce diff and lint\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Restore static single threaded tests that weren't working before\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Restore more tests\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Fix multithreaded test\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Fix assert\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Fix constructor test\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Change ready_executables signature back\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Don't enforce removing callback groups before nodes\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Remove the \"add_valid_node\" API\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Only notify if the trigger condition is valid\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Only trigger if valid and needed\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Fix spin_some/spin_all implementation\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Restore single threaded executor\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Picking ABI-incompatible executor changes\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Add PIMPL\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Additional waitset prune\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Fix bad merge\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Expand test timeout\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Introduce method to clear expired entities from a collection\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Make sure to call remove_expired_entities().\r\n\r\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\r\n\r\n* Prune queued work when callback group is removed\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Prune subscriptions from dynamic storage\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Styles fixes.\r\n\r\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\r\n\r\n* Re-trigger guard conditions\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Condense to just use watiable.take_data\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Lint\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Address reviewer comments (nits)\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Lock mutex when copying\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Refactors to static single threaded based on reviewers\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* More small refactoring\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Lint\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Lint\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Add ready executable accessors to WaitResult\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Make use of accessors from wait_set\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Fix tests\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Fix more tests\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Tidy up single threaded executor implementation\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Don't null out timer, rely on call\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* change how timers are checked from wait result in executors\r\n\r\nSigned-off-by: William Woodall <william@osrfoundation.org>\r\n\r\n* peak -> peek\r\n\r\nSigned-off-by: William Woodall <william@osrfoundation.org>\r\n\r\n* fix bug in next_waitable logic\r\n\r\nSigned-off-by: William Woodall <william@osrfoundation.org>\r\n\r\n* fix bug in StaticSTE that broke the add callback groups to executor tests\r\n\r\nSigned-off-by: William Woodall <william@osrfoundation.org>\r\n\r\n* style\r\n\r\nSigned-off-by: William Woodall <william@osrfoundation.org>\r\n\r\n---------\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\r\nSigned-off-by: William Woodall <william@osrfoundation.org>\r\nCo-authored-by: Chris Lalancette <clalancette@gmail.com>\r\nCo-authored-by: William Woodall <william@osrfoundation.org>"
     },
@@ -2124,7 +2405,7 @@
     {
       "sha": "4691063a61d39357d2c8ea08359e21bd3da42a29",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-11-03T12:59:06Z",
       "message": "Add a custom deleter when constructing rcl_service_t (#2351)\n\n* Add a custom deleter when constructing rcl_service_t\r\n\r\nIn the type description service construction, we were previously passing\r\nthe shared_ptr to the rcl_service_t with the assumption that\r\nrclcpp::Service would do the clean up.  This was an incorrect\r\nassumption, and so I have added a custom deleter to fini the service and\r\ndelete when the shared_ptr is cleaned up.\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -2152,7 +2433,7 @@
     {
       "sha": "2204e44305636a3603a4c4b41ed625d7a90193a1",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-10-30T19:24:24Z",
       "message": "Adjust rclcpp usage of type description service (#2344)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -2586,7 +2867,7 @@
     {
       "sha": "b3518d12ca2a123174384a740a6430f3c1660448",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-06-09T16:18:04Z",
       "message": "Remove flaky stressAddRemoveNode test (#2206)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -2712,7 +2993,7 @@
     {
       "sha": "9c03a463c15a3c1e741db0413f08609f8f904857",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-04-18T15:29:30Z",
       "message": "Picking ABI-incompatible executor changes (#2170)\n\n* Picking ABI-incompatible executor changes\r\n\r\n* Add PIMPL\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -2726,7 +3007,7 @@
     {
       "sha": "e3d9d819af09d3aced7f887b5c9add75f5eaa514",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-04-14T18:56:41Z",
       "message": "Create common structures for executors to use (#2143)\n\n* Deprecate callback_group call taking context\r\n\r\n* Add base executor objects that can be used by implementors\r\n\r\n* Template common operations\r\n\r\n* Add callback to EntitiesCollector constructor\r\n* Make function to check automatically added callback groups take a list\r\n\r\n* Make executor own the notify waitable\r\n\r\n* Add pending queue to collector, remove from waitable\r\n\r\nAlso change node's get_guard_condition to return shared_ptr\r\n\r\n* Change interrupt guard condition to shared_ptr\r\n\r\nCheck if guard condition is valid before adding it to the waitable\r\n\r\n* Make get_notify_guard_condition follow API tick-tock\r\n\r\n* Improve callback group tick-tocking\r\n\r\n* Add thread safety annotations and make locks consistent\r\n\r\n* Remove the \"add_valid_node\" API\r\n\r\n* Only notify if the trigger condition is valid\r\n\r\n* Only trigger if valid and needed\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2782,7 +3063,7 @@
     {
       "sha": "5f9695afb02f178ec739fa1591bb018a9f9b2be0",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-04-12T00:20:21Z",
       "message": "Trigger the intraprocess guard condition with data (#2164)\n\nIf the intraprocess buffer still has data after taking, re-trigger the\r\nguard condition to ensure that the executor will continue to service it,\r\neven if incoming publications stop.\r\n\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2845,7 +3126,7 @@
     {
       "sha": "18dd05fba59179da1144477ecc7e31af73e53599",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-03-13T22:23:43Z",
       "message": "Documentation improvements on the executor (#2125)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -3034,7 +3315,7 @@
     {
       "sha": "ab71df3ce1d8993e8424e7d0934b2e205284c682",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-01-23T15:46:50Z",
       "message": "Improve component_manager_isolated shutdown (#2085)\n\nThis eliminates a potential hang when the isolated container is being\r\nshutdown via the rclcpp SignalHandler.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\nCo-authored-by: Chris Lalancette <clalancette@openrobotics.org>"
     },
@@ -3433,7 +3714,7 @@
     {
       "sha": "86a9d5882ed31d1fa6197a1f5d4b388f167bd23e",
       "author": "Nikolai Morin",
-      "author_login": "nnmm",
+      "author_login": null,
       "date": "2022-06-14T16:22:53Z",
       "message": "Remove unused on_parameters_set_callback_ (#1945)\n\nSigned-off-by: Nikolai Morin <nikolai.morin@apex.ai>"
     },
@@ -4063,7 +4344,7 @@
     {
       "sha": "0fd866d201fd63e21a84e4c78857217fd884eecc",
       "author": "Nikolai Morin",
-      "author_login": "nnmm",
+      "author_login": null,
       "date": "2021-10-19T15:49:54Z",
       "message": "Fix unused QoS profile for clock subscription and make ClockQoS the default (#1801)\n\nSigned-off-by: Nikolai Morin <nikolai.morin@apex.ai>"
     },
@@ -7115,7 +7396,7 @@
     {
       "sha": "6c7d662333a9a8b6afb3f889f564174dcafa3439",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-04-17T00:34:42Z",
       "message": "Install the component_manager library (#1068)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -7591,7 +7872,7 @@
     {
       "sha": "20143856714ff766a1352205e58fa19202123afd",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-20T05:15:47Z",
       "message": "0.8.3\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -7661,7 +7942,7 @@
     {
       "sha": "2716d3e81ed1bfd8b1afe8d07bdeda7d3a4ea61b",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-10-23T15:14:47Z",
       "message": "De-flake tests for rmw_connext (#899)\n\n* Remove duplicate tests\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Expand test timeout to 240 seconds for Connext\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -7717,7 +7998,7 @@
     {
       "sha": "231b991098d685ff019c44edb80a8ff170d65e4a",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-10-15T18:51:57Z",
       "message": "Trait tests for generated actions (#853)\n\n* Trait tests for generated actions\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Address reviewer feedback\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -7773,7 +8054,7 @@
     {
       "sha": "b178c47134bd3387c11eae5470dcd7f10cd1109e",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-09-26T19:11:02Z",
       "message": "0.8.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -8137,7 +8418,7 @@
     {
       "sha": "347f8d0b1dea3c3ac24d86b56a4249647a6256ca",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-29T23:52:29Z",
       "message": "0.7.4\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -8319,7 +8600,7 @@
     {
       "sha": "59d59b0c1821636d798be419336a7ac7fe477f5f",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-02T16:32:35Z",
       "message": "API updates for rmw preallocation work (#711)\n\n* API updates for rmw preallocation work.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Adjust for allocation in serialized message method.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Fix extra take call.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -8487,7 +8768,7 @@
     {
       "sha": "0f25f714fe278f2ac6e70c426cdc176158c35d6f",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-04-04T16:16:32Z",
       "message": "Introduce rclcpp_components to implement composition (#665)\n\n* Introduce rclcpp_components package\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Keep pointer to NodeWrapper vs NodeInterface.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Remove component registration from rclcpp\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Make topics names private-prefix.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Handle name and namespace with remap rules.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Linting.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Address reviewer feedback.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Change to smart pointers for managing memory.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Update to use rcpputils filesystem/split.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Address reviewer feedback and add docs.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Add tests around ComponentManager.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Lint.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Address reviewer feedback and add overflow check.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Fix CI.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -8550,7 +8831,7 @@
     {
       "sha": "d8d64e1efc562e40e87f7bb357303ca79aeb07b0",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-03-19T18:50:01Z",
       "message": "Expose get_fully_qualified_name in NodeBase API. (#662)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -8655,7 +8936,7 @@
     {
       "sha": "0f9098e9b65169c9c4902a3b504733144f4bcab2",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-02-06T07:10:43Z",
       "message": "Replace node constructor arguments with NodeOptions (#622)\n\n* Start work on creaating NodeOptions structure.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Continue work on NodeOptions.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Update tests for NodeOptions impl.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Update documentation and copy/assignment.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Update rclcpp_lifecycle to conform to new API.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Use builder pattern with NodeOptions.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Documentation updates.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Update rclcpp_lifecycle to use NodeOptions.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* change to parameter idiom only, from builder pattern\r\n\r\nSigned-off-by: William Woodall <william@osrfoundation.org>\r\n\r\n* Update rclcpp/include/rclcpp/node_options.hpp\r\n\r\nCo-Authored-By: wjwwood <william+github@osrfoundation.org>\r\n\r\nSigned-off-by: William Woodall <william@osrfoundation.org>\r\n\r\n* follow up with more resets of the rcl_node_options_t\r\n\r\nSigned-off-by: William Woodall <william@osrfoundation.org>\r\n\r\n* todo about get env\r\n\r\nSigned-off-by: William Woodall <william@osrfoundation.org>"
     },
@@ -8970,7 +9251,7 @@
     {
       "sha": "8c6f38a0fa91749f1896b0ac462e9e90b5a31b17",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-09-06T13:02:44Z",
       "message": "Get node names and namespaces (#545)\n\n* Rework to account for new get_node_names signiture.\r\n\r\n* cpplint.\r\n\r\n* Address reviewer feedback."
     },
@@ -9145,7 +9426,7 @@
     {
       "sha": "bf89dc0797fa967e801688c2e80573902dc74ebf",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-06-19T18:06:30Z",
       "message": "Further expand test tolerance to address flakiness. (#501)\n\n* Further expand test tolerance to address flakiness.\r\n\r\n* Remove newline."
     },
@@ -9285,7 +9566,7 @@
     {
       "sha": "1be4d2d91491509a692ae46bafc6968cb9b94bb8",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-05-04T18:10:47Z",
       "message": "Fix bug when mixing shared_ptr and bind. (#470)"
     },
@@ -9320,7 +9601,7 @@
     {
       "sha": "07e5be76218bd830c787b1d5c4af12e9eb6d5f6e",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-04-11T17:43:18Z",
       "message": "Correctly clean up arguments structure. (#459)\n\n* Correctly clean up arguments structure.\r\n* Use zero-initialized structure."
     },
@@ -9341,7 +9622,7 @@
     {
       "sha": "ef17ec624849d269429166fc4b7dca4d93d15895",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-03-27T21:57:23Z",
       "message": "Remove ros arguments (#454)\n\n* Mark arguments vector as const.\r\n\r\n* Add C++ version of rcl_remove_ros_arguments"
     },
@@ -10594,28 +10875,28 @@
     {
       "sha": "6adfb917a9ddf44e240c44955accd60c68ec3802",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-25T23:31:03Z",
       "message": "Virtual destructors (#212)"
     },
     {
       "sha": "e961189be84c4d873dd88301c06483d971b62d51",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-24T21:25:19Z",
       "message": "Refactor to use rcl (#207)"
     },
     {
       "sha": "6bcd9db4d62c128f6d9ca60011c1cc4a43971a0f",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-01T21:07:07Z",
       "message": "Remove fixed guard conditions, add notify guard conditions\n\n* No more fixed guard conditions.\r\n\r\n* Add notify guard condition to nodes"
     },
     {
       "sha": "2be9568498a82c3c28805039c1037c0427cea1ae",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-16T01:20:33Z",
       "message": "Merge pull request #208 from ros2/timer_specialization\n\nOnly enable Timer if clock type is steady"
     },
@@ -10657,7 +10938,7 @@
     {
       "sha": "249b7d80d8f677edcda05052f598de84f4c2181c",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-01T00:59:08Z",
       "message": "Merge pull request #199 from ros2/request_header\n\nDon't type-erase request header"
     },
@@ -10685,21 +10966,21 @@
     {
       "sha": "6fbf3f8c5f993dd17b8fcf5bdce97b542dd5830a",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-11T23:07:29Z",
       "message": "Merge pull request #194 from ros2/get_rclcpp_info_cleanup\n\nCleanup in get_rclcpp_information"
     },
     {
       "sha": "9f84273467f0e5665cc10f122b32a08eb842c7b8",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-02-11T16:24:30Z",
       "message": "Cleanup in get_rclcpp_information"
     },
     {
       "sha": "9d754a70a24d10cbb30ce2efd18f06c42c0286f5",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-01-13T01:46:35Z",
       "message": "Merge pull request #166 from ros2/waitset_handle\n\nStore handle of rmw_waitset_t in Executor"
     },
@@ -10797,7 +11078,7 @@
     {
       "sha": "1fe47b717f2993fea42ca1708207a8d96f9f38ce",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-18T00:10:43Z",
       "message": "Merge pull request #187 from ros2/set_allocations\n\nAvoid reinitializing allocator"
     },
@@ -10832,7 +11113,7 @@
     {
       "sha": "bcbdd00212b08bb8c8a3580a1ad005191fb1515e",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-17T18:32:37Z",
       "message": "Merge pull request #169 from ros2/multithreaded_idle_thread\n\nGet rid of idle thread in MultiThreadedExecutor"
     },
@@ -10916,7 +11197,7 @@
     {
       "sha": "3688bb321508bd75a5c5de36f71cf73c1d792ebb",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-10T21:55:09Z",
       "message": "Merge pull request #171 from ros2/add_additional_mutex\n\nLock mapped_ring_buffer"
     },
@@ -10930,7 +11211,7 @@
     {
       "sha": "c2554d61bc22df3a2d4a78cbf016f296b9e5dcac",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-08T01:36:57Z",
       "message": "Merge pull request #170 from ros2/remove_extraneous_mutex\n\nRemove extraneous mutex"
     },
@@ -10972,7 +11253,7 @@
     {
       "sha": "f73ebcb8d785a1d60dc239478a58711474866e27",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-03T17:34:06Z",
       "message": "Merge pull request #165 from ros2/intra_process_lock\n\nMake intra-process manager thread safe, rename IPMState to IPMImpl"
     },
@@ -10993,7 +11274,7 @@
     {
       "sha": "f5e5acd06eeb02be2425f3e2a76c936539b7cd2f",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-30T23:42:43Z",
       "message": "Merge pull request #163 from ros2/export_scope_exit\n\nMove scope exit to include folder"
     },
@@ -11035,14 +11316,14 @@
     {
       "sha": "481d58bb6e4c74b7462042ae0aab8f96ec4e8aae",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-24T18:04:26Z",
       "message": "Fix cpplint and windows build"
     },
     {
       "sha": "2f6fc44d43564f97ee72dfbd4fb0b65ad853f327",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-24T00:31:17Z",
       "message": "Merge pull request #159 from ros2/finite_timer\n\nAdd alternative callback signature to timer for accepting a Timer reference"
     },
@@ -11077,7 +11358,7 @@
     {
       "sha": "6e596336dfbda6bdd4a1c4ba1229b06ba7a63282",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-19T18:52:51Z",
       "message": "Merge pull request #158 from ros2/redundant_allocator_constructions\n\nRemove redundant vector initializations in allocator_memory_strategy"
     },
@@ -11154,7 +11435,7 @@
     {
       "sha": "eb3a793eb71bf52fb70f3c326e8e4e105c899cec",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-13T17:28:26Z",
       "message": "Merge pull request #155 from ros2/cancel_wjwwood\n\nrefactor executor::cancel to use a spinning state"
     },
@@ -11175,7 +11456,7 @@
     {
       "sha": "fabea6b4b63fd007d210ae7b0657a08a0b376314",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-12T17:38:18Z",
       "message": "Merge pull request #151 from ros2/qos_services\n\nExpose QoS profile in create_service and create_client"
     },
@@ -11189,7 +11470,7 @@
     {
       "sha": "24f9df610295b7d17c430c4689b4f0d2a990dfc7",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-07T00:21:09Z",
       "message": "Merge pull request #149 from ros2/executor_spin_future\n\nAdd spin_once and spin_until_future_complete to Executor"
     },
@@ -11231,7 +11512,7 @@
     {
       "sha": "361faf650da9a7a7b346a1616e6dca6b19f0f958",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-06T17:29:06Z",
       "message": "Merge pull request #146 from ros2/fix_timer\n\nChange behavior of timer on construction"
     },
@@ -11301,7 +11582,7 @@
     {
       "sha": "26aab4fceb6e0353d11cc4fe10544586f64b7118",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-11-04T00:39:36Z",
       "message": "Merge pull request #144 from ros2/fix_sleep_for_windows\n\naccount for spurious wake ups from std::condition_variable::wait_for"
     },
@@ -11364,7 +11645,7 @@
     {
       "sha": "010fa3d078cabf3b423824715a85549fa01495cb",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-30T00:14:58Z",
       "message": "Merge pull request #137 from ros2/allocator_template\n\nAllocator template for publish/subscribe pipeline"
     },
@@ -11469,7 +11750,7 @@
     {
       "sha": "dbe0f9e501cb7c37f21672b29c9054c912a44bc8",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-27T00:02:45Z",
       "message": "Merge pull request #138 from ros2/remove_friends\n\nRemove declaration of friendship for Executor"
     },
@@ -11609,7 +11890,7 @@
     {
       "sha": "a0f1db1187cc19225aa4f4e1ba40bec61eb0c726",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-15T16:37:47Z",
       "message": "Merge pull request #129 from ros2/redundant_allocs\n\nAvoid redundant allocation in wait_for_work"
     },
@@ -11665,7 +11946,7 @@
     {
       "sha": "c8e127b3127aa1bc1f0088ae1395e3a4b7dd91d6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-14T18:47:46Z",
       "message": "Merge pull request #126 from ros2/fix_build\n\nAdd const to do_inter_process_publish"
     },
@@ -11686,7 +11967,7 @@
     {
       "sha": "36e0dcd8baf055e3b05bc606d18cf334eb810a05",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-14T17:25:23Z",
       "message": "Merge pull request #121 from ros2/publisher_template\n\nAdd template parameter to publisher"
     },
@@ -11700,7 +11981,7 @@
     {
       "sha": "89541ea10fea021b0245ff08c9702d307e393c77",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-13T23:16:45Z",
       "message": "Merge pull request #123 from ros2/publish_const_shared_ptr\n\nadd publish specialization for shared_ptr<const MessageT>"
     },
@@ -11749,7 +12030,7 @@
     {
       "sha": "57958610090e53fcc693b22e4925a7a54bf5095a",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-13T18:08:01Z",
       "message": "Merge pull request #119 from ros2/const_shared_ptr\n\nAdd any subscription callback types for shared_ptr<const T>"
     },
@@ -11763,7 +12044,7 @@
     {
       "sha": "8e4cc7c626b3dd6f02414761a747da668bb910ad",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-10T00:44:48Z",
       "message": "Merge pull request #120 from ros2/use_variadic_macros\n\nUse variadic macros"
     },
@@ -11777,14 +12058,14 @@
     {
       "sha": "b84caa8e45a6f6d5a9b0268200cc7c9aa42e6283",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-10-07T21:38:23Z",
       "message": "Merge pull request #116 from ros2/fix_uninitialized_vectors\n\nmove vectors instantiated in wait_for_work to MemoryStrategy"
     },
     {
       "sha": "af9d64106b28e15ccb769652454424aca0914053",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-09-28T19:51:13Z",
       "message": "Add vectors to memory strategy and reserve space"
     },
@@ -11812,7 +12093,7 @@
     {
       "sha": "6f075175d2b071c47f8765323a6dc285631f5ffc",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-09-16T16:34:49Z",
       "message": "Merge pull request #113 from ros2/spin_until_future_complete\n\nPass timeout to spin_until_future_complete"
     },
@@ -11833,7 +12114,7 @@
     {
       "sha": "70288cab469c6ba397ec4c01e36964376ce28ab4",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-09-15T20:52:28Z",
       "message": "Merge pull request #106 from ros2/rt_memory_strategy\n\nStaticMemoryStrategy -> HeapPoolMemoryStrategy, create StackPoolMemoryStrategy"
     },
@@ -11861,7 +12142,7 @@
     {
       "sha": "e2841c91bb4189d61b000711e320556a097c1676",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-09-14T17:26:12Z",
       "message": "Merge pull request #107 from ros2/fix_future\n\nReturn result of future from spin_node_until_future_complete"
     },
@@ -11973,7 +12254,7 @@
     {
       "sha": "5a225941748dc5a1b4e68d4cdf616b0b67ef0cb2",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-08-25T23:43:06Z",
       "message": "Merge pull request #93 from ros2/malloc_experiment\n\nPrevent malloc(0) in memory strategy"
     },
@@ -11987,7 +12268,7 @@
     {
       "sha": "953e0b6467b22de2cde07e076ebea35cd7b24e7e",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-08-25T20:00:36Z",
       "message": "Merge pull request #96 from ros2/intra_process_segfault\n\ncheck intra-process subscription handle before dereference"
     },
@@ -12113,7 +12394,7 @@
     {
       "sha": "28175f458d8787ecfc6351995d4cbac3ba0634da",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-08-13T22:07:55Z",
       "message": "Merge pull request #84 from ros2/spin_some\n\nAdd Executor::spin_some"
     },
@@ -12134,7 +12415,7 @@
     {
       "sha": "e57b049aeb66e63ca14a4c40cb18dac3acf5bcdb",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-08-10T22:56:20Z",
       "message": "Merge pull request #81 from ros2/realtime_cleanup\n\nConfigure StaticMemoryStrategy, pointer/reference correctness"
     },
@@ -12197,7 +12478,7 @@
     {
       "sha": "2418947a3e158a0b3896c9ace3de471bed58dd4e",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-08-05T02:24:41Z",
       "message": "Merge pull request #66 from ros2/wait_timeout\n\nPass timeout duration to invocation of rmw_wait"
     },
@@ -12288,7 +12569,7 @@
     {
       "sha": "b1db8a81969fe7d83d13ea7e2658e86483438a75",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-07-25T01:10:28Z",
       "message": "Merge pull request #67 from ros2/fix_windows_bad_token\n\nworkaround for Windows build"
     },
@@ -12302,7 +12583,7 @@
     {
       "sha": "e16cef54ccfe830ef003fb65f38c13719dd8dc19",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-07-24T22:06:45Z",
       "message": "Merge pull request #64 from ros2/msg_memory_strategy\n\nCreate MessageMemoryStrategy for subscribers"
     },
@@ -12337,7 +12618,7 @@
     {
       "sha": "3bc43653d18d49c053e11a888dde2cef7797580e",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-07-21T22:10:57Z",
       "message": "Merge pull request #62 from ros2/fix_static_memory_strategy\n\nFix static memory strategy"
     },
@@ -12351,7 +12632,7 @@
     {
       "sha": "76963dd24d7f0be4d12bea771e6320d8541f4518",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-07-21T20:33:55Z",
       "message": "Merge pull request #60 from ros2/executor_inherit_constructor\n\nPass memory strategy to Executor constructor in child classes"
     },
@@ -12491,7 +12772,7 @@
     {
       "sha": "5a426d3064c020804e133f0ac1c4c7b0c28d4388",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-07-15T16:47:24Z",
       "message": "Merge pull request #56 from ros2/memory_dependency_injection\n\nAdd \"MemoryStrategy\" to Executor with dep. injection"
     },

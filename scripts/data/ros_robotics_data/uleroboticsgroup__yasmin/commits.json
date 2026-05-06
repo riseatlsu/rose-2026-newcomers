@@ -1,12 +1,377 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T03:45:28Z",
+    "fetched_at": "2026-05-06T18:57:26Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "uleroboticsgroup",
-    "repo": "yasmin"
+    "repo": "yasmin",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "8f64f794dd6520b88302baf85f1a7471198ae7ab",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-05-01T08:09:24Z",
+      "message": "new version 5.1.0"
+    },
+    {
+      "sha": "6514fdf3745fd2d27d11bc50f74e4ae105022b19",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-25T19:26:09Z",
+      "message": "fix nested state machine transition scope in editor XML roundtrip (#117)\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "01f1b8ec3526bb9367ff9af8bb248268a9322915",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-24T20:03:35Z",
+      "message": "fix: store Python CallbackSignal as native shared_ptr across blackboard (#116)\n\n* fix: store Python CallbackSignal as native shared_ptr across blackboard boundary\n\n* formatter\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "2f7f151fa7a12dd4dbbf8b3d8ec70ae3b1d4f910",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-24T20:02:56Z",
+      "message": "Blackboard python copy constructor (#115)\n\n* add Blackboard copy bindings and remapping isolation tests\n\n* use blackboard copy for shell and stop clearing remappings on transitions\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "965bfce846d615ef859452e5b79b52609228b268",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-24T20:02:00Z",
+      "message": "fix plugin cache serialization for non-primitive defaults (#114)\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "df86660336892062ab9f41897ad9bce948dc9690",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-21T21:01:41Z",
+      "message": "add callback signal (#113)\n\n* add callback signal\n\n* docs(readme): add CallbackSignal chapter with Python and C++ examples\n\n* docs(web): add Callback Signal page and sidebar links across docs\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "dc67ba42a6c974fc630fc03689aba61fd7f8eb1f",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-21T11:40:13Z",
+      "message": "fix(editor): add resource cleanup on application exit\n\nAdd cleanup logic to destroy the YasminNode singleton and delete the plugin manager after the editor application exits, preventing potential resource leaks in ROS 2 nodes and improving application shutdown reliability."
+    },
+    {
+      "sha": "2a1d6d1c3977fe8eb7fc8e0c1e6befdf0580512a",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-21T11:40:10Z",
+      "message": "refactor(build): extract tf_buffer_state into separate plugin library\n\nMove tf_buffer_state.cpp from main library sources to a dedicated shared library target to avoid namespace collisions, update plugin configuration accordingly, and adjust test linkages."
+    },
+    {
+      "sha": "ed8975257792213a2835cff8c5118909f74982b7",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-20T15:25:27Z",
+      "message": "fix: create TfBufferState node during configure instead of constructor (#112)\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "85b686ae7a24e83e19de4f5d9344ec467f07590e",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-18T07:44:12Z",
+      "message": "fix segfault in factory node (#111)\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "a9f30cabb37b0839bc06e440d0cc4c011bb35c34",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-15T19:23:20Z",
+      "message": "Editor enhancements (#110)\n\n* minor changes\n\n* add pytest-based unit tests and colcon test integration\n\n* add model and layout regression coverage\n\n* formatter\n\n* allow add-final-outcome button to create outcome aliases\n\n* rewrite editor help pag\n\n* fix editor crash when dragging concurrence transition to final outcome\n\n* Add searchable transition outcome picker for drag connections\n\n* fix: preserve multiple concurrence outcomes per final outcome\n\n* add start_indicator\n\n* add start indicator palette colors and improve light mode styling\n\n* add gui tests\n\n* add more tests\n\n* add dialog interaction coverage for overwrite and state properties\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "7a7b277753773e5f65e87c47c913fb6251a36e2b",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-13T11:35:48Z",
+      "message": "new version 5.0.0"
+    },
+    {
+      "sha": "b9636e77f639a68cac918a44de30051453317f27",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-09T08:36:58Z",
+      "message": "Interactive shell improvements and runtime breakpoints (#109)\n\n* add keys, items, values and __iter__ to blackboard proxy\n\n* fix qtconsole shell theme and completion popup selection\n\n* add break points for runtime mode\n\n* fix runtime breakpoints for container state machine nodes\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "9aca969bdb05cdb674a459f289834ab97ae39328",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-08T22:18:50Z",
+      "message": "normalize cpp metadata types in editor and plugin cache path (#108)\n\n* normalize cpp metadata types in editor and plugin cache path\n\n* fix metadata type normalization for python-loaded plugins and nested cpp templates\n\n* always normalize metadata\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "1a295e62737319518b0ea638712628edc68c41b3",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-08T11:52:03Z",
+      "message": "docs: enhance tutorials with state descriptions and blackboard keys\n\nAdd set_description and add_input_key/add_output_key calls to state and state machine classes in C++ and Python tutorial examples for improved clarity. Include API Reference links in navigation menus across documentation pages."
+    },
+    {
+      "sha": "bb35918b2541392f41c80af2eba2f3428bc87139",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-08T10:50:02Z",
+      "message": "docs: add documentation for ROS serialization and TF states\n\nAdd new documentation pages for ROS serialization states (RosSerializeCppState, RosDeserializeCppState, RosSerializePyState, RosDeserializePyState) and TF states (TfBufferState), including usage examples and integration details. Update README.md with new sections on cross-language serialization and TF integration, and revise navigation menus across all doc pages."
+    },
+    {
+      "sha": "345cf7dc020c752d2709d6acffb0e71117bd6c02",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-08T08:33:12Z",
+      "message": "Fix YasminNode shutdown lifecycle and stabilize yasmin_ros teardown (#107)\n\n* Fix YasminNode lifecycle and ROS client cache teardown in yasmin_ros\n\n* formatter\n\n* add missing includes\n\n* switch back to shared_ptr\n\n* Fix incomplete shared_ptr revert in ROS client cache\n\n* formatter\n\n* revert chagnes in cache\n\n* trigger tests for flaky check\n\n* revert last commit for third test run\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "77a9fde70b98bed5dd97ec37e14364ea2b145597",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-08T08:31:35Z",
+      "message": "Fix state machine cancel propagation and add hard cancel API (#105)\n\n* Fix state machine cancel propagation and add hard cancel API\n\n* Update editor to use direct state-machine cancel API\n\n* formatter\n\n* dont cancel state machine in cancel_state\n\n* use new cancel_state_machine API in sigint_handler\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "b566bcb0ba036b0e2453bad8b16b85e87354f61f",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-07T15:51:57Z",
+      "message": "fix: correct tf2_ros-py and tf2-py dependencies to tf2_ros_py and tf2_py in package.xml"
+    },
+    {
+      "sha": "bea658444502e6c10206436f114728520c3ce6a0",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-07T15:47:32Z",
+      "message": "fix: add missing tf2_ros-py and tf2-py dependencies in package.xml"
+    },
+    {
+      "sha": "c781e5f06d35d4d6427fb2d58468608e43450b54",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-07T12:26:38Z",
+      "message": "add tf_buffer_state (#104)\n\n* add tf_buffer_state\n\n* Use Foxy-compatible tf2_ros::Buffer constructor\n\n* wrong variable\n\n* revert to original yasmin node\n\n* remove buffer and listener from blackboard\n\n* Revert \"remove buffer and listener from blackboard\"\n\nThis reverts commit 4c3b0138e3d09bb8a1a189733f7c859979653220.\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "a4c56cf776a68ad29723916a5252e64a1b78243c",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-07T12:02:18Z",
+      "message": "refactor: update package share path retrieval for compatibility with rclcpp version checks"
+    },
+    {
+      "sha": "0236ee98077153ff36757f045f272ba17422e6cb",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-07T11:55:02Z",
+      "message": "refactor: replace get_package_share_path with get_package_share_directory for compatibility"
+    },
+    {
+      "sha": "1922f3a96042d0d43b814f872ddc3ab7e55fa155",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-07T11:41:08Z",
+      "message": "refactor: update includes to support conditional package share path retrieval"
+    },
+    {
+      "sha": "82452e6696c732be190d4f5794721e44be94bcd7",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T19:51:38Z",
+      "message": "build: update setup.py to exclude test packages and add pytest, remove linter tests\n\nRemove placeholder linter test files for copyright, flake8, and pep257\nin yasmin_cli and yasmin_plugins_manager. Update package configurations\nto use pytest as a test extra and exclude test directories from packages."
+    },
+    {
+      "sha": "a2577ebf20bd56efe00e86d586793bb63862767d",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-06T19:43:25Z",
+      "message": "Refactor blackboard storage to isolate remappings in concurrent execution (#101)\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "2d6938beace767bfdb73460caa978535832a62f7",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-06T18:50:05Z",
+      "message": "Fix renaming states inside entered nested containers (#103)\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "8cd2b3d6f9857ae3edb096693dc7487ccedf87ab",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T15:12:40Z",
+      "message": "refactor(yasmin_ros): extract serialization states into separate plugin libraries\n\nMove RosSerializeCppState and RosDeserializeCppState into individual shared libraries (ros_serialize_cpp_state and ros_deserialize_cpp_state) to avoid namespace collisions, updating CMakeLists.txt and plugins.xml accordingly. Adjust test linking to include the new libraries."
+    },
+    {
+      "sha": "56fbe4d1450b499f5886f02fd9135995b5e5f406",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T15:03:13Z",
+      "message": "test: replace placeholder tests with linter tests for copyright, flake8, and pep257 in yasmin_cli and yasmin_plugins_manager\n\nRemove placeholder test files and __init__.py from yasmin_cli and yasmin_plugins_manager test directories.\nAdd actual linter test files for copyright, flake8, and pep257 compliance checks."
+    },
+    {
+      "sha": "12e995c8b451fc81f4f521c1ef9b47343e44fde6",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T14:17:51Z",
+      "message": "feat(yasmin_ros): add outcome descriptions and output keys to GetParametersState\n\n- Add descriptions for SUCCEED and ABORT outcomes\n- Add output keys for each parameter to facilitate state transitions"
+    },
+    {
+      "sha": "28cc73cd16bdaf8a3798c97d16d5a72c8f7ca8c4",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T14:00:26Z",
+      "message": "test: add placeholder tests to yasmin_cli and yasmin_plugins_manager\n\nRemove tests_require from yasmin_cli setup.py to adjust testing dependencies."
+    },
+    {
+      "sha": "54a4aaec6d4d89ebef9c458bb44566a587a527a4",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T12:58:39Z",
+      "message": "feat(yasmin_ros): add outcome descriptions and documentation to state classes\n\nIntroduce descriptive text for state outcomes in action, monitor, publisher, and service states to clarify their meanings. Enhance Doxygen documentation for serialization state classes and interface handlers to improve code readability and API usability.\n\nThese additions provide better context for developers using the states, aiding in debugging and state machine design."
+    },
+    {
+      "sha": "205ef5cc9398bd2c13b281c7349c338cb3884b65",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T12:58:12Z",
+      "message": "refactor(yasmin_pcl): downgrade log levels from error to warning in point cloud states\n\nChange YASMIN_LOG_ERROR calls to YASMIN_LOG_WARN in execute methods across filters and io modules to reduce severity of null pointer and missing key reports, allowing processes to continue with warnings instead of aborting on recoverable issues.\n\nThis adjustment improves robustness in development environments by treating input validation failures as warnings rather than fatal errors."
+    },
+    {
+      "sha": "782d70ac8a6bdee4e1e6e28d3ecbe580c8834784",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T12:06:50Z",
+      "message": "refactor: reorder include directives in headers and remove trailing blank lines in sources\n\nAffected files in yasmin_pcl and yasmin_ros packages to improve code organization and consistency."
+    },
+    {
+      "sha": "f2b5f0de99dac69e0c7ebb665a51a13065652a70",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T11:28:22Z",
+      "message": "docs: enhance documentation with extension guides and structure updates\n\nAdd comprehensive documentation for new YASMIN PCL and Plugins Manager extensions, including usage details, tutorials, and integration examples. Update sidebar navigation across all HTML pages to include an \"Extensions\" section, standardize DOCTYPE declarations to lowercase, and refine content structure for improved readability. Minor fixes include typo corrections in README.md, CLI flag updates, and navigation link adjustments."
+    },
+    {
+      "sha": "d85e17e4df1a5679f5f063c31840b4a28146b876",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T11:13:23Z",
+      "message": "refactor: reorganize include directives and refine code structure across packages\n\nReorganize include statements by grouping system and third-party headers at the top with angle brackets, relocate project headers appropriately, and eliminate redundant or unused includes. Additionally, streamline source files by repositioning self-include statements, adjust comment formatting, correct minor typos, and remove superfluous whitespace or blank lines for improved readability and consistency without altering functionality."
+    },
+    {
+      "sha": "e924abefc3edee025014858e6bed42c420b1572e",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T10:25:27Z",
+      "message": "build(yasmin_factory): incorporate ament_index_cpp dependency and eliminate redundant include\n\nIntroduce ament_index_cpp as a required package in CMakeLists.txt, link it to the target, and export it as a dependency. Concurrently remove the unused include from yasmin_factory_node.cpp to clean up the codebase."
+    },
+    {
+      "sha": "313254c1c4692e21c66250e6a62f26e658f34277",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-06T10:21:14Z",
+      "message": "feat(discovery): add env, package.xml and XML-file ignore rules with cache invalidation (#97)\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "247860ea8b2878b200e8228d13d9030c2747bcef",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T10:12:43Z",
+      "message": "refactor(yasmin_pcl): streamline pcl_conversions usage by removing compat header\n\nEliminate the custom pcl_conversions_compat.hpp header and directly include pcl_conversions.h in source files, while updating CMakeLists.txt to conditionally use target-based or variable-based dependencies for better ROS version support. This simplifies the codebase without altering functionality."
+    },
+    {
+      "sha": "4bcb397fc9d491b95e5b8e0e3e0bbb3b9917cae0",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T09:48:46Z",
+      "message": "feat(yasmin_pcl): add compatibility header for pcl_conversions and update includes"
+    },
+    {
+      "sha": "2b55d1e70f6728b42cd73d80585cb2ade718de61",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T09:32:20Z",
+      "message": "build(yasmin_pcl): conditionalize gtest dependencies on BUILD_TESTING\n\nMove ament_cmake_gtest find_package and test additions inside BUILD_TESTING check to allow building without tests."
+    },
+    {
+      "sha": "d73e48c30aaf175f86284f800227623ef786c3dc",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T09:27:05Z",
+      "message": "feat(yasmin_pcl): add PCL compatibility header for versions prior to 1.12\n\nAdd pcl_compat.hpp to provide type aliases for pcl::Indices and related types in PCL versions older than 1.12. Update includes in cloud_types.hpp and filter_state_utils.hpp to use the new header. Refactor CMakeLists.txt to use direct linking for dependencies. Add new test files and fix use-after-free in factory cleanup test."
+    },
+    {
+      "sha": "e95e6fbc6b77165d273395f37f55d34db8ae8309",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T09:05:09Z",
+      "message": "Update build configurations and README to include yasmin_pcl package"
+    },
+    {
+      "sha": "c246cc099618cd27d1a0f56f4da344fad70d2c29",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-06T09:05:04Z",
+      "message": "Add ament_index_cpp dependency and update state creation in yasmin_factory"
+    },
+    {
+      "sha": "fe17671b7e524cacaa6229a0a21351ed936fab52",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-05T20:46:39Z",
+      "message": "add remapping-aware blackboard iteration (#100)\n\n* add remapping-aware blackboard iteration API with tests\n\n* return None for non-python blackboard values instead of unsafe casting\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "2d19a1c57c092d504f323b83f180a156e2a978f7",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-05T20:45:09Z",
+      "message": "Improve interactive shell in editor (#99)\n\n* Keep runtime shell open and add debugger-like shell commands\n\n* Theme embedded shell and enable maximize/fullscreen window state\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "c2b5c5897a71d66129421e1ffa4e489fef89cd3c",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-05T20:44:19Z",
+      "message": "Hide dot-prefixed blackboard keys and add toggle button (#98)\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "e1a2920a0671ce22c4feb844bbf9b9bd3adff736",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-04-05T20:42:37Z",
+      "message": "Yasmin pcl (#96)\n\n* add yasmin_pcl\n\n* add more tests and add license\n\n* fix tests\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "7ff184138e5d956b23438f3579d7f39f07d8d65b",
+      "author": "Miguel Ángel González Santamarta",
+      "author_login": "mgonzs13",
+      "date": "2026-04-03T13:43:11Z",
+      "message": "Adding state metadata (#95)\n\n* feat(state): add metadata support with default value injection for blackboard keys\n\nAdd StateMetadata and BlackboardKeyInfo structures to enable states to declare\ninput and output keys with optional default values. When a state is executed,\ndefault values are automatically injected into the blackboard for any missing\ninput keys that have defaults defined. This allows states to declare their\ndependencies and provide sensible defaults without requiring the blackboard to\nbe pre-populated. Includes Python bindings and comprehensive unit tests.\n\n* feat: add metadata and defaults support to editor and factory\n\nAdd description and default value support to the state machine editor GUI and factory. This includes:\n- New DefaultsDialog for editing default blackboard values in the editor\n- Updated dialogs to support description and defaults for states and state machines\n- XML parsing and serialization for description attribute and Default elements\n- Plugin info now exposes description and input/output keys from states\n- Python bindings simplified to support arbitrary types for default values\n- External metadata storage preserves ABI compatibility with existing plugins\n\n* feat: add default value injection for Python blackboard keys\n\nEnables storing Python objects as default values for blackboard keys by using\nshared_ptr to maintain object lifetime, with a lambda that properly injects\nthe default value using GIL acquisition when the key is accessed.\n\n* State metadata demos (#77)\n\n* add state metadata across all python demo files\n\n* add description-aware constructors to BlackboardKeyInfo\n\nThrows an segfault currently.\n\n* add state metadata to all cpp demos\n\n* guard unsupported metadata default conversion in pybind\n\n* add cli tool for inspecting states\n\nros2 yasmin inspect --show-all --search PublishIntState\nLoading plugins:\n100%|█████████████████████████████████████████████████████████████|\n192/192 [00:00<00:00, 382.33it/s]\nPlugin:      yasmin_demos.publisher_demo.PublishIntState\nType:        python\nDescription: Publishes an incrementing integer to the 'count' topic\nusing values stored in the blackboard.\nOutcomes:    succeeded\nInput keys:\n  - counter [default=0, type=int]\n      Current counter value stored in the blackboard.\nOutput keys:\n  - counter\n\n* use keyword description in python demos to avoid pybind overload ambiguity\n\n* remove defaults for output_keys in python demos\n\noutput_keys shouldn't have default values\n\n* only print keys if they exist\n\n* disambiguate string default metadata in state tests\n\n* make cpp_formatter happy\n\n* make cpp_formatter happy 2\n\n* make python_formatter happy\n\n* fix(pybind): make input key description keyword-only and remove default values for output keys\n\nThis affects only python atm\n\n* remove add_output_key overload with default_value\n\n* remove py::kw_only\n\n* fix test\n\n* remove default value for output keys in tests\n\n* remove default values for output_keys in demos\n\n* fix demos\n\n* fix rosdep issue\n\n* fix metadata bindings and restore BlackboardKeyInfo description constructors\n\n* changing argument order of add_input_key to (key_name, description, default_value)\n\nmaking decription mandatory if you want to supply a defaut_value\n\n* fix python formatting\n\n* remove copy paste error\n\n* typo\n\n* add description\n\n* update state.pyi\n\n* fix(pybind): fix string defaults\n\n* fix factory\n\n* refactor(metadata): unify BlackboardKeyInfo constructor API and fix default handling\n\n- enforce constructor order: (key_name, description, default_value)\n- remove ambiguous 2-argument default constructors\n- use std::decay_t for safe default value storage\n- fix const char* handling to store as std::string\n- update pybind layer to use explicit description argument\n- update factory to pass description before default value\n- simplify string handling by removing manual py::str special case\n\n* fix argument order\n\n* add default for cpp demo\n\n* add ros2 yasmin factory verb with recursive xml completion\n\n* filter factory xml completion by StateMachine root tag\n\n* add test verb to test a single state in an isolated state machine\n\n# ros2 yasmin test yasmin_demos/BarState --print-xml --input\nfoo_str=\"This is a test\"\nLoading plugins:\n100%|█████████████████████████████████████████████████████████████|\n192/192 [00:00<00:00, 365.71it/s]\n<StateMachine name=\"TestStateMachine\" outcomes=\"outcome3\">\n    <Default key=\"foo_str\" value=\"This is a test\" type=\"str\"\ndescription=\"String produced by FooState and printed by this state.\" />\n    <State name=\"TestState\" class=\"yasmin_demos/BarState\" type=\"cpp\">\n        <Remap old=\"foo_str\" new=\"foo_str\" />\n        <Transition from=\"outcome3\" to=\"outcome3\" />\n    </State>\n</StateMachine>\nInputs:\n  - foo_str = 'This is a test'\n      String produced by FooState and printed by this state.\n[INFO] [1773744587.264941589] [yasmin_1ffbe49570534906_node]:\n[yasmin_factory_node.cpp:main:34] yasmin_factory_node\n[INFO] [1773744587.279302060] [yasmin_1ffbe49570534906_node]:\n[state_machine.cpp:execute:313] Executing state machine with initial\nstate 'TestState'\n[INFO] [1773744587.279356933] [yasmin_1ffbe49570534906_node]:\n[bar_state.cpp:execute:37] Executing state BAR\n[INFO] [1773744590.279545690] [yasmin_1ffbe49570534906_node]:\n[bar_state.cpp:execute:40] This is a test\n[INFO] [1773744590.279700371] [yasmin_1ffbe49570534906_node]:\n[state_machine.cpp:execute:349] State machine transitioning 'TestState'\n: 'outcome3' --> 'outcome3'\n[INFO] [1773744590.279725247] [yasmin_1ffbe49570534906_node]:\n[state_machine.cpp:execute:357] State machine ends with outcome\n'outcome3'\n[INFO] [1773744590.279753440] [yasmin_1ffbe49570534906_node]:\n[yasmin_factory_node.cpp:main:65] outcome3\n\n* move shared completers to package-level helper\n\n* fix formatter\n\n* fix formatter\n\n* add license\n\n* rename factory verb to run\n\n* split inspect into list and info\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n* fix(cli): standardize CLI argument naming to kebab-case\n\nStandardize the `--disable_viewer_pub` argument to `--disable-viewer-pub` in run and test verbs to follow kebab-case convention for CLI arguments. Also add progress hiding support to plugin loading and use os._exit() for proper exit code propagation.\n\n* refactor(plugins): replace find_plugin with build_plugin_info for faster lookup\n\nIntroduce build_plugin_info function to directly create PluginInfo objects\nfrom plugin names, avoiding XML file parsing overhead. Updated CLI components\nin completer.py and test.py to use the new function for improved performance.\n\n* Cli edit/viewer verb (#78)\n\n* add startup CLI arg for opening XML file\n\n* add edit verb to open XML files in yasmin_editor\n\n* load startup xml only after canvas viewport is ready\n\n* make edit verb accept optional xml file and validate xml file\n\n* add viewer verb that starts yasmin_viewer_node\n\nros2 yasmin viewer -h\nusage: ros2 yasmin viewer [-h] [--host HOST] [--port PORT]\n[--msg-per-second MSG_PER_SECOND]\n\nStart the YASMIN viewer web server\n\noptions:\n  -h, --help            show this help message and exit\n  --host HOST           Viewer host address\n  --port PORT           Viewer port\n  --msg-per-second MSG_PER_SECOND\n                        Viewer update rate\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n* store and restore node positions from xml (#81)\n\n* store and restore node positions from xml\n\n* python formatting\n\n* python formatting\n\n* python formatting\n\n* fix nested outcome xml restore by loading container outcomes after child layout\n\n* add positions to demo state machines\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n* Faster plugin discovery (#84)\n\n* add cached yasmin plugins manager package\n\n* formatter\n\n* use new plugin manager\n\n* add relative path for xml plugins\n\nbefor we only stored package and file name but not the relative path\ninside the package\n\n* cleanup: remove leftover preload metadata parameter\n\n* improve doc strings\n\n* refactor: use ament plugin resources for yasmin cpp discovery\n\n* improve doc string\n\n* fix: load plugin metadata fields independently\n\n* add verbose plugin dump option to discovery node\n\n* formatter\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n* Cleaner default value dialog in editor (#83)\n\n* move key descriptions into the description box to have a cleaner default dialog\n\n* python formating\n\n* only show supported types in the defaults dialog\n\n* don't assume default type is string\n\n* merge outcomes and description box\n\n* formatter\n\n* add metadata support for outcome descriptions\n\n* switch -> to .\n\n* cpp formatter\n\n* add some desc to demos\n\n* print outcome description in cli info\n\n* add outcome_descriptions to state_properties_dialog\n\n* remove empty spaces\n\n* python formatter\n\n* add editable final outcome descriptions with xml persistence\n\n* formatter\n\n* load outcome description from xml\n\n* formatting\n\n* remove trailing white space\n\n* add outcome description to demo state machines\n\n* fix: load nested xml plugin states from StateMachine tags\n\n* formatter\n\n* feat: add blackboard key management ui and xml key support\n\n* copy paste issue\n\n* formatting\n\n* formatting\n\n* replace old syntax with new one in demo state machine\n\n* update to new key syntax\n\n* formatting\n\n* support explicit no-default type and empty string defaults for blackboard keys\n\n* formatter\n\n* apply nested container blackboard remappings to child states\n\n* compose parent and child blackboard remappings in nested state machines\n\n* formatting\n\n* show blackboard key default value and type in sidebar\n\n* Allow nested state machines to parse blackboard keys\n\n* remove old arg\n\n* remove old arg\n\n* remove old arg\n\n* auto derive the blackboard keys from all states\n\n* formatter\n\n* formatter\n\n* formatter\n\n* use correct keys\n\n* remove old arg\n\n* remove unused blackboard keys after graph sync\n\n* rename button to highlight\n\n* formatter\n\n* add keys to demos\n\n* restore blackboard remappings after state machine execution\n\n* formatter\n\n* show blackboard key default value\n\n* Add XML input overrides and completion for yasmin run\n\n* formatter\n\n* make types of key lower case\n\n* convert uppercase types to lowercase\n\n* convert type to lower\n\n* remove composing of remapping since its already handled by the factory\n\n* remove test\n\n* formatter\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n* add validate CLI verb (#88)\n\n* add validate CLI verb using factory create_sm_from_file and validate(strict_mode)\n\n* fix: isolate batch XML validation in subprocesses to avoid segfaults\n\n* dont print path twice\n\n* dont print file twice\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n* fix(validate): destroy state machine explicitly before returning (#89)\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n* Editor refactoring (#86)\n\n* move key descriptions into the description box to have a cleaner default dialog\n\n* python formating\n\n* only show supported types in the defaults dialog\n\n* don't assume default type is string\n\n* merge outcomes and description box\n\n* formatter\n\n* add metadata support for outcome descriptions\n\n* switch -> to .\n\n* cpp formatter\n\n* add some desc to demos\n\n* print outcome description in cli info\n\n* add outcome_descriptions to state_properties_dialog\n\n* remove empty spaces\n\n* python formatter\n\n* add editable final outcome descriptions with xml persistence\n\n* formatter\n\n* load outcome description from xml\n\n* formatting\n\n* remove trailing white space\n\n* add outcome description to demo state machines\n\n* fix: load nested xml plugin states from StateMachine tags\n\n* formatter\n\n* feat: add blackboard key management ui and xml key support\n\n* copy paste issue\n\n* formatting\n\n* formatting\n\n* replace old syntax with new one in demo state machine\n\n* update to new key syntax\n\n* formatting\n\n* support explicit no-default type and empty string defaults for blackboard keys\n\n* formatter\n\n* apply nested container blackboard remappings to child states\n\n* compose parent and child blackboard remappings in nested state machines\n\n* formatting\n\n* show blackboard key default value and type in sidebar\n\n* Allow nested state machines to parse blackboard keys\n\n* remove old arg\n\n* remove old arg\n\n* remove old arg\n\n* auto derive the blackboard keys from all states\n\n* formatter\n\n* formatter\n\n* formatter\n\n* use correct keys\n\n* remove old arg\n\n* remove unused blackboard keys after graph sync\n\n* rename button to highlight\n\n* formatter\n\n* add keys to demos\n\n* restore blackboard remappings after state machine execution\n\n* formatter\n\n* show blackboard key default value\n\n* Add XML input overrides and completion for yasmin run\n\n* formatter\n\n* make types of key lower case\n\n* convert uppercase types to lowercase\n\n* convert type to lower\n\n* remove composing of remapping since its already handled by the factory\n\n* remove test\n\n* formatter\n\n* add editor model layer, XML IO, and CLI print command\n\n* add recursive validation for state machines and concurrences\n\n* add license\n\n* require outcomes on state machines and concurrences\n\n* sync GUI backend through new model layer\n\n* remove xml_manager and clean duplicated model/io wiring\n\n* reduce gui/model duplication and move graph mutations into model\n\n* add container navigation view and render one level at a time\n\n* deduplicate nested transitions and scope blackboard view to current container\n\n* estore nested container transitions and persist nested keys\n\n* remove zip\n\n* restore loaded outcomes and improve transition editing/navigation\n\n* update container transition owners on rename and tighten fit margin\n\n* add readonly external xml viewer and render xml states as boxes\n\n* remove shadowed duplicate methods\n\n* foramtting\n\n* Fix leaked nested remap keys in parent blackboard view\n\n* Fix stale blackboard keys after remap changes\n\n* add test sm for quicker debuging\n\n* added some transitions\n\n* fix self-loop anchors and hide fully-assigned ports\n\n* group duplicate transitions and make labels selectable\n\n* add label double-click transition rewiring\n\n* fix transition z-order so arrows stay behind boxes\n\n* remove transparency from container node brushes\n\n* Add color palette support and a dark mode\n\n* add first draft of a runtime mode\n\n* add improvements\n\n* improve runtime\n\n* remove blackboard remappings during pause\n\n* Improve runtime status/log styling and document runtime backend\n\n* Fix runtime log colors for light mode\n\n* add runtime test fsm\n\n* add description\n\n* fix runtime play-once pause handling\n\n* move test into test dir\n\n* refactor runtime logging bridge\n\n* remove some docs\n\n* fix and improve logger\n\n* remove print\n\n* add logs for start and end cb and rename transition color to system color\n\n* add log tree for nested state machines\n\n* fix transitions\n\n* copy paste issue\n\n* removed unused dialog\n\n* Use Add State dialog for sidebar state insertion with preselected plugin\n\n* Add cursor-based pending placement for new nodes\n\n* Refactor runtime logging into dedicated logging module\n\n* Refactor YasminEditor into focused mixin modules\n\n* collect mixin in another dir\n\n* group nodes in a dir\n\n* fix imports\n\n* remove stubs\n\n* split create_ui into focused helper methods\n\n* refactor: extract UI builder helpers into focused modules\n\n* refactor: split colors.py into theme modules and keep compatibility wrapper\n\n* refactor: extract shared container dialog base for state machine and concurrence dialogs\n\n* remove \"optional\" in dialogs because it took to much space\n\n* refactor: extract connection line geometry and label helpers into dedicated modules\n\n* add final outcome renaming with transition/reference updates\n\n* add runtime auto-follow for active nested states\n\n* highlight final root transition\n\n* add paused-transition interactive runtime shell\n\n* rename env var from YASMIN_EDITOR_COLOR to YASMIN_EDITOR_THEME\n\n* add concurrence to runtime test\n\n* expose current_state and last_state in interactive shell\n\n* factory: fix concurrence parsing in python\n\n* change runtime test order\n\n* stop expanding concurrence containers in runtime view\n\n* scope toolbar styling to editor toolbar to fix file dialog icons\n\n* refactor runtime controls and lock runtime mode during active execution\n\n* make interactive shell available after completion\n\n* fix: use editor XML state name in breadcrumb navigation\n\n* black formatter\n\n* Keep persistent runtime blackboard and enable shell only when not running\n\n* keep terminal active path instead of recomputing it on finish\n\n* remove dead functions\n\n* forbid state/final-outcome name collisions\n\n* add text blocks so devs can write documentation inside state machines\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n* Nested remappings (#90)\n\n* compose nested blackboard remappings across state machines\n\n* improve test\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n* add configure and local state parameters (#91)\n\n* add state configure hook and local parameter blackboard\n\n* add parameter to plugin_info\n\n* add recursive configure and child parameter mappings\n\n* add parameters to xml plugin info\n\n* formatting\n\n* add editor support for parameter declarations and child parameter overwrites\n\n* factory: parse Param and ParamRemap from XML\n\n* formatter\n\n* fix: replace Python 3.9+ type annotation with typing.Dict for Foxy/Galactic\n\n* add state parameters and parameter remapping examples\n\n* fix: preserve Python state parameter metadata in C++ factory wrapper\n\n* add generic ROS serialization/deserialization states and fsm's\n\n* formatter\n\n* formatter\n\n* formatter\n\n* skip python states that require constructor arguments\n\n* test: add source dir to PYTHONPATH for yasmin_factory C++ gtests\n\n* remove ament_target_dependencies and keep plain target linking\n\n* ui: normalize displayed C++ metadata types for plugin info\n\n* cli: add parameter overrides to run/test and print params with param remaps\n\n* test: add ROS serialization state coverage and fix C++ interface type validation\n\n* preserve bytes and bytearray in Python blackboard wrapper\n\n* formatter\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n* Update docs (#94)\n\n* docs: update main_concepts\n\ndocument blackboard key metadata and default input values\nadd correct parameters section for state-local parameter storage\n\n* docs: add state metadata section to main concepts\n\n* docs: update xml state types chapter with list and dict blackboard support\n\n* docs: document configure lifecycle in state concept section\n\n* remove link\n\n* copy paste issue\n\n* docs: add YASMIN CLI documentation page\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n* Blackboard pywrapper support for homogeneous lists and dictionaries (#93)\n\n* add state configure hook and local parameter blackboard\n\n* add parameter to plugin_info\n\n* add recursive configure and child parameter mappings\n\n* add parameters to xml plugin info\n\n* formatting\n\n* add editor support for parameter declarations and child parameter overwrites\n\n* factory: parse Param and ParamRemap from XML\n\n* formatter\n\n* fix: replace Python 3.9+ type annotation with typing.Dict for Foxy/Galactic\n\n* add state parameters and parameter remapping examples\n\n* fix: preserve Python state parameter metadata in C++ factory wrapper\n\n* add generic ROS serialization/deserialization states and fsm's\n\n* formatter\n\n* formatter\n\n* formatter\n\n* skip python states that require constructor arguments\n\n* test: add source dir to PYTHONPATH for yasmin_factory C++ gtests\n\n* remove ament_target_dependencies and keep plain target linking\n\n* ui: normalize displayed C++ metadata types for plugin info\n\n* cli: add parameter overrides to run/test and print params with param remaps\n\n* test: add ROS serialization state coverage and fix C++ interface type validation\n\n* preserve bytes and bytearray in Python blackboard wrapper\n\n* formatter\n\n* blackboard: add typed list/dict pywrapper conversions with documented dispatch\n\n* test: add blackboard coverage for typed lists, tuples and dicts\n\n* blackboard: add typed list/dict metadata conversion\n\n* factory: parse list/dict defaults from XML JSON values\n\n* cli: support list/dict input and parameter overrides\n\n* editor: add list/dict default type options and JSON hints\n\n* plugins: normalize vector/map metadata to list/dict types\n\n* formatteer\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>\n\n---------\n\nCo-authored-by: Maik <67489355+Maik13579@users.noreply.github.com>\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "2cbbfd100b173691c2852534c44126d831e85141",
+      "author": "Michal Sojka",
+      "author_login": "wentasah",
+      "date": "2026-04-03T11:21:01Z",
+      "message": "Add missing include (#92)\n\nWhen building this in rolling, compilation fails with:\n\n    src/yasmin_factory.cpp: In member function 'yasmin::StateMachine::SharedPtr yasmin_factory::YasminFactory::create_sm(tinyxml2::XMLElement*)':\n    src/yasmin_factory.cpp:254:41: error: 'get_package_share_directory' is not a member of 'ament_index_cpp'\n      254 |         package_path = ament_index_cpp::get_package_share_directory(package);\n          |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nAdd the missing include file to fix the error."
+    },
+    {
+      "sha": "d65e0f327de2fa9e929de3780def20497d899b12",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-03-28T21:05:06Z",
+      "message": "C++ Viewer (#82)\n\n* replace python web backend with C++ static viewer server and Mermaid FSM frontend\n\n- add C++ HTTP server for yasmin_viewer using Boost.Beast\n- serve static frontend assets from package share directory\n- keep Python YasminViewerPub support in mixed C++/Python package\n- restore browser-based FSM visualization with Mermaid state diagrams\n- add active-state highlighting and outcome node rendering\n- support FSM selection, nested FSM hiding, and active-only filtering\n- reduce redraw flicker by rendering only on data/view changes\n- smooth diagram updates with offscreen render and fade swap\n- remove Mermaid init pseudo-state artifacts after render\n- update CMake and package.xml for mixed package installation\n- replace old list-style fallback viewer with graph-style web UI\n\n* replace Mermaid viewer with static Cytoscape-based FSM frontend\n\n* Revert \"replace Mermaid viewer with static Cytoscape-based FSM frontend\"\n\nThis reverts commit bbf77da46ed5a0fd8c19c28d3bacddf585ec164a.\n\n* cache mermaid diagrams and add persistent pan/zoom interaction\n\n* vendor offline mermaid\n\n* add fit/center/zoom controls and remove edge label backgrounds\n\n* add FSM grid layout and improve centered viewport controls\n\n* add ament_cmake_target_dependencies for ROS 2 Rolling\n\n* replace ament_target_dependencies with direct target linking\n\n* add comments to yasmin_viewer_node header\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
+    {
+      "sha": "d7a638134deb4212613c3e438fac646fa7e32da8",
+      "author": "Maik",
+      "author_login": "Maik13579",
+      "date": "2026-03-14T08:45:17Z",
+      "message": "Add bytes support to Python blackboard wrapper for cross-language ROS interface exchange (#76)\n\n* Add Python bytes support to blackboard wrapper\n\nThis adds binary data exchange between Python and C++ via\n`bytes` and `std::vector<uint8_t>`.\n\nPlan (enable ROS interface exchange between Pyhton and C++):\n- serialize ROS interfaces\n- store them as byte arrays in the blackboard\n- deserialize them again in Python or C++\n\n* add demo for testing\n\n* add Copyright\n\n* add Copyright\n\n* move interface serialization to yasmin_ros (C++)\n\n* Document byte-array support for cross-language blackboard communication\n\n* Extend README with cross-language ROS interface serialization\n\n* add type\n\n* remove section and change format\n\n* update TOC\n\n* fix link\n\n* change format\n\n* add empty space to demo code\n\n---------\n\nCo-authored-by: Maik Knof <knofm@hs-weingarten.de>"
+    },
     {
       "sha": "e58af98f4133087f319ad872aa4ea3ce3308001f",
       "author": "Andreas Kohler",

@@ -1,12 +1,83 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:17:56Z",
+    "fetched_at": "2026-05-06T18:53:22Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "gazebosim",
-    "repo": "ros_gz"
+    "repo": "ros_gz",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "fb0399298e1eed95ebdab938c7deb6a4b50e8930",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-26T10:44:22Z",
+      "message": "3.0.8"
+    },
+    {
+      "sha": "7ce381ba18ac2f0033234e53778d16b61f0dc041",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-26T10:44:17Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "a57f1d948185ec0620b471f83005dd000424a337",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-03-26T10:24:08Z",
+      "message": "Bridge DVL messages (backport #789) (#868)\n\n* Bridge DVL messages (#789)\n\nSigned-off-by: Carlos Agüero <caguero@osrfoundation.org>\nSigned-off-by: Carlos Agüero <caguero@openrobotics.org>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>\n(cherry picked from commit f5caef34ffde7a71cf2bca90a45cdb4251b30aab)\n\nSigned-off-by: Carlos Agüero <caguero@osrfoundation.org>\nSigned-off-by: Carlos Agüero <caguero@openrobotics.org>\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\nCo-authored-by: Carlos Agüero <caguero@openrobotics.org>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "e2b1dbd6385bd92e6e83ad9f96042cc9979a4655",
+      "author": "Martin Pecka",
+      "author_login": "peci1",
+      "date": "2026-03-24T11:28:42Z",
+      "message": "fix(ros_gz_bridge)!: Fixed BridgeConfig initializer args (#866)\n\nSigned-off-by: Martin Pecka <peckama2@fel.cvut.cz>"
+    },
+    {
+      "sha": "f93f6c7a0b9ed2208d805af1ef2b03e9b377eecb",
+      "author": "Martin Pecka",
+      "author_login": "peci1",
+      "date": "2026-03-24T09:46:34Z",
+      "message": "test(ros_gz_bridge): Added tests for per-bridge frame_id setting from launch action. (#864)\n\nSigned-off-by: Martin Pecka <peckama2@fel.cvut.cz>"
+    },
+    {
+      "sha": "e9fc599a082ff8bcbe6b63da299aed42a7a3cf9e",
+      "author": "Martin Pecka",
+      "author_login": "peci1",
+      "date": "2026-03-19T08:00:19Z",
+      "message": "Pass frame_id per-bridge as ROS parameter. (#854)\n\nSigned-off-by: Martin Pecka <peci1@seznam.cz>\nSigned-off-by: Martin Pecka <peckama2@fel.cvut.cz>"
+    },
+    {
+      "sha": "2cfb842044aceb4770d4ed19f4eda7137018d241",
+      "author": "Gilbert Tanner",
+      "author_login": "TannerGilbert",
+      "date": "2026-03-18T14:39:00Z",
+      "message": "feat: Added lazy subscribe support for GZ image bridge (#851)\n\nSigned-off-by: Tanner, Gilbert <gilbertta@edu.aau.at>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "3611d5eb91476eb193abfade711bc20ff5acbb79",
+      "author": "Gilbert Tanner",
+      "author_login": "TannerGilbert",
+      "date": "2026-03-16T11:54:17Z",
+      "message": "fix: Node level lazy parameter fix (#852)\n\nSigned-off-by: Tanner, Gilbert <gilbertta@edu.aau.at>\nSigned-off-by: Alejandro Hernández Cordero <ahcorde@gmail.com>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "4175b875a6627f9ebe1b5f46300efa98da943131",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-13T16:08:19Z",
+      "message": "Added package build status (#853)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "cfc9403e60e0b8824425a753dc8f6d0b41631f8d",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-13T14:48:07Z",
+      "message": "ros_gz_bridge improvements (#850)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
     {
       "sha": "78957e5292d986ef74e3f0151187e8d5d1faebe2",
       "author": "Alejandro Hernandez Cordero",
@@ -129,7 +200,7 @@
     {
       "sha": "7f192a758bdba3259d8ced98205ca50157081382",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2025-10-17T15:21:12Z",
       "message": "Update README to Gazebo Jetty (#799)\n\nSigned-off-by: Jose Luis Rivero <jrivero@honurobotics.com>\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -157,21 +228,21 @@
     {
       "sha": "ae92d970891015530ed392cd5676bfd133b4eaeb",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2025-09-30T04:59:35Z",
       "message": "Implement ROS standard simulation interfaces (#790)\n\n---------\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>\nSigned-off-by: Saurabh Kamat <kamatsaurabh01@gmail.com>\nCo-authored-by: Saurabh Kamat <kamatsaurabh01@gmail.com>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>"
     },
     {
       "sha": "64a87d5ee9bc06780ad7b0daa8b0f0ee50e94d30",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2025-08-20T08:13:57Z",
       "message": "Remove `GZ_VERSION` from README (#794)\n\n`GZ_VERSION` is no longer needed when building ros_gz since the version\nof Gazebo paired with the ROS version is installed via the vendor\npackage dependencies.\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>"
     },
     {
       "sha": "e0eba4c5c1c1e73dec27ef2df97dc7c060f8deec",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2025-08-20T07:43:56Z",
       "message": "Remove GZ_VERSION from CI (#793)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -241,7 +312,7 @@
     {
       "sha": "7f19b09e40ee05cc81c12390d4462aad9eaf6887",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2025-06-12T08:02:35Z",
       "message": "Update README: remove EOLs and add Kilted (#766)\n\nSigned-off-by: Jose Luis Rivero <jrivero@honurobotics.com>"
     },
@@ -423,7 +494,7 @@
     {
       "sha": "f646d5cade730166f8cb408d483c24b6d382ca0e",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2025-02-11T11:15:16Z",
       "message": "Minor optimization to avoid dynamic casting in Gazebo callbacks (#692)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -437,7 +508,7 @@
     {
       "sha": "6156b3ece5064fd9b567496013a7476e2f195cf4",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2025-01-15T16:11:10Z",
       "message": "Use PIMPL pattern in gzserver (#683)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -472,7 +543,7 @@
     {
       "sha": "ab81585cca5f59fb8eee360ac37a6001f7833d00",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2025-01-06T10:18:12Z",
       "message": "Citadel EOL (#678)\n\nPart of https://github.com/gazebo-tooling/release-tools/issues/1223\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>"
     },
@@ -521,7 +592,7 @@
     {
       "sha": "b7021077098c590272f745daeaccd6dfe346cc67",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-12-17T23:35:20Z",
       "message": "Update README.md to include Ionic (#677)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -598,28 +669,28 @@
     {
       "sha": "819c943dbd040b2d78555eb135ddefa334828d6a",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-12-10T21:01:15Z",
       "message": "Improve parameter handling for RosGzBridge\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "ff96f9762452360621b627e55d984e718e7523ee",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-12-10T19:38:43Z",
       "message": "Fix linter errors\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "a0c04de1c0479222ad21f07a4640e3b79f5e6c6c",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-12-10T17:05:43Z",
       "message": "Improve argument parsing in Actions\n\nThe `RosGzBridge` and `GzServer` now support different spellings for\nboolean arguments (`True`, `true`). This also simplifies how\nconditionals are used to create composable nodes by evaluating the\nconditionals and using them as regular Python booleans instead of\nrelying on `PythonExpression`. It was actually the `PythonExpression`\nthat was preventing support of boolean arguments spelled `true`/`false`.\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "63b651a53e30c53474e9e2bf429e417147827b64",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-12-06T23:01:04Z",
       "message": "Garden EOL (#662)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -864,7 +935,7 @@
     {
       "sha": "e5967a9a0a88fed1eb9c582dad01918d3b2a1178",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-07-18T23:40:02Z",
       "message": "Making use_composition true by default (#578)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -899,7 +970,7 @@
     {
       "sha": "cc9eb906494b6ed30f22bcda940d27cf1ae12226",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-06-27T15:50:32Z",
       "message": "Merge branch 'ros2' into jazzy_to_ros2"
     },
@@ -913,21 +984,21 @@
     {
       "sha": "9167809b7c9dbdad3692353dd3f37c6e2debc408",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-06-25T15:30:25Z",
       "message": "Merge jazzy into ros2\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "5482f8cc9028400fb08a2e5151046192127fefcd",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-06-25T15:24:49Z",
       "message": "Merge pull request #569 from azeey/iron_to_jazzy\n\nMerge iron ➡️  jazzy"
     },
     {
       "sha": "13f238a034c7bd30bba6fa93a4fe5998d80ea715",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-06-25T15:10:37Z",
       "message": "Merge remote-tracking branch 'origin/jazzy' into iron_to_jazzy"
     },
@@ -948,7 +1019,7 @@
     {
       "sha": "81755300bb886722aa91ad34c9556d3f8de85b47",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-06-25T03:59:45Z",
       "message": "Merge iron into jazzy\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -962,14 +1033,14 @@
     {
       "sha": "02ea7f635f0fc774335e0ae0bbcbccb5badeca44",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-06-24T14:53:31Z",
       "message": "Merge pull request #564 from azeey/humble_to_iron\n\nHumble ➡️ Iron"
     },
     {
       "sha": "6abafade13b09686c04e4ab2c5fd03198863d08a",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-06-21T16:51:57Z",
       "message": "Merge humble -> iron\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -990,7 +1061,7 @@
     {
       "sha": "ae790793925e05cb39553247b95cc62e3b309b4a",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-05-31T15:10:23Z",
       "message": "Ensure the same container is used for the bridge and gz_server (#553)\n\nThis also adds a required `name` parameter for the bridge so that\r\nmultiple different bridges can be created without name collision\r\n\r\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1018,7 +1089,7 @@
     {
       "sha": "92a2891f4adf35e4a4119aca2447dee93e22a06a",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-05-22T21:12:06Z",
       "message": "Add a ROS node that runs Gazebo (#500)\n\n* Add gzserver with ability to load an SDF file or string\r\n\r\n---------\r\n\r\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1046,14 +1117,14 @@
     {
       "sha": "98b9d13d230d68f931c54b774e0afe7f99823d9c",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-04-24T20:41:28Z",
       "message": "Prepare for 1.0.0 Release (#495)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "e6e6b4584bbf7611d1f043b8ce1ff49e0ff2fd00",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-04-24T16:07:01Z",
       "message": "Use gz_vendor packages (#531)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1137,7 +1208,7 @@
     {
       "sha": "230adc581d538a8a817d843e0316f1b5df5ce08e",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-03-29T17:37:58Z",
       "message": "Keep rolling on Jammy and apply a temporary fix for rosdep (#522)\n\nPins rosdep to a known good version based on https://wiki.ros.org/SnapshotRepository\r\n\r\n---------\r\n\r\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1179,21 +1250,21 @@
     {
       "sha": "13e5592c3c05cd160903b52c23fd45c10ecaccd7",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-03-11T17:10:38Z",
       "message": "Support `<gazebo_ros>` in `package.xml` exports (#492)\n\nThis copies the implementation from `gazebo_ros_paths.py` to provide a\r\nway for packages to set resource paths from `package.xml`.\r\n\r\n```\r\ne.g.  <export>\r\n          <gazebo_ros gazebo_model_path=\"${prefix}/models\"/>\r\n          <gazebo_ros gazebo_media_path=\"${prefix}/models\"/>\r\n      </export>\r\n```\r\n\r\nThe value of `gazebo_model_path` and `gazebo_media_path` is appended to `GZ_SIM_RESOURCE_PATH`\r\nThe value of `plugin_path` appended to `GZ_SIM_SYSTEM_PLUGIN_PATH`\r\n\r\n---------\r\n\r\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "a6f58b69005654e759174ef549b4d7c37e8f0e13",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2024-02-23T16:11:39Z",
       "message": "Correctly export ros_gz_bridge for downstream targets (#503) (#506)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
     {
       "sha": "0367d9ad9042f76364ad4dad13e8774204e6a36b",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2024-02-23T15:51:35Z",
       "message": "Correctly export ros_gz_bridge for downstream targets (#503) (#507)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -1214,14 +1285,14 @@
     {
       "sha": "ef9cd5c189b8ed013a6b687a8db0b2146627b926",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2024-02-22T19:43:40Z",
       "message": "Correctly export ros_gz_bridge for downstream targets (#503)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
     {
       "sha": "db6053d6aff94eb3981ee25eaa4eed3c869ffad9",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2024-02-22T19:21:24Z",
       "message": "Add a virtual destructor to suppress compiler warning (#502)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -1242,7 +1313,7 @@
     {
       "sha": "2dca3580f7ac27f954fcdffbcff956aba963076f",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-01-30T20:31:11Z",
       "message": "Undeprecate use of commandline flags (#491)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1277,7 +1348,7 @@
     {
       "sha": "6810c209862fa32cc2285e445b8808800213811c",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-01-09T17:48:00Z",
       "message": "0.254.0 (#485)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1298,7 +1369,7 @@
     {
       "sha": "e348e3be89a871e3d8388e79682da173ff743dc3",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-01-03T18:23:32Z",
       "message": "Additional tip for limiting number of cpus (#480)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1319,7 +1390,7 @@
     {
       "sha": "490f4d5f79c08dfd7bb6a424024844d1c9b8f500",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2024-01-03T10:00:31Z",
       "message": "Add tip about non-parallel builds to README (#477)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1347,56 +1418,56 @@
     {
       "sha": "8fba3b4565c1e31947074854dea0730b1786bf80",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-12-20T23:02:53Z",
       "message": "Fix bug in `create` where command line arguments were truncated (#472)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "78d3398d5817c06d2bc0ecdaee77f3ab6735e4bf",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-12-13T21:06:02Z",
       "message": "0.244.12"
     },
     {
       "sha": "d598e13ce2e66061e38dd8dbcbd8854e6a030c02",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-12-13T21:04:51Z",
       "message": "Changelog\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "ced73879e1e559b2d06d0a6ce6208feaf4b251a9",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-12-13T20:05:43Z",
       "message": "Backport: Add conversion for geometry_msgs/msg/TwistStamped <-> gz.msgs.Twist (#468) (#471)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "c22e289a10defceafed07fb21cfb64b6f7d51f95",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-12-13T19:16:20Z",
       "message": "Merge pull request #467 from gazebosim/azeey/fwd_humble\n\nForward port humble->iron"
     },
     {
       "sha": "4b3ee9e7b5d57ab468f9e9a967ed50a19f7da0cc",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-12-12T21:51:24Z",
       "message": "Backport: Add conversion for geometry_msgs/msg/TwistStamped <-> gz.msgs.Twist (#468) (#470)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "1205938fd3dd1727600b29da731929a5a64c8017",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-12-01T05:12:03Z",
       "message": "Merge humble into iron\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "a982161db38058f3c3b6b69f660184930484f077",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-12-07T21:11:50Z",
       "message": "Add conversion for geometry_msgs/msg/TwistStamped <-> gz.msgs.Twist (#468)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1410,7 +1481,7 @@
     {
       "sha": "514d53c041e5b95c5e9a58275d12cd3a5ba9222a",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-11-15T17:09:06Z",
       "message": "Add support for Harmonic/Humble pairing (#462)\n\n* Add harmonic CI (#447)\r\n\r\n* Add harmonic CI\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Include garden options\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Add harmonic stanza\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Additional message headers\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n---------\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Use stable osrf repo for Garden and stable+prerelease for Harmonic (#448)\r\n\r\nHarmonic is now in the prerelease repository\r\n\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>\r\n\r\n* Add additional cmake/package.xml changes\r\n* Update headers\r\n* Update namespaces\r\n* Add ci for harmonic/humble\r\n* Update readme\r\n\r\n---------\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>\r\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>\r\nCo-authored-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\nCo-authored-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -1431,7 +1502,7 @@
     {
       "sha": "161cbcf11fb3f26e0522edd5351ae04c8a1cecb4",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-11-03T17:41:18Z",
       "message": "Filter ROS arguments before gflags parsing (#453)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -1459,14 +1530,14 @@
     {
       "sha": "bc4f777299a292e65511f8e79288f25780ae6fd1",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-09-21T13:01:57Z",
       "message": "set on_exit_shutdown argument for gz-sim ExecuteProcess (#355) (#452)\n\nSigned-off-by: Michael Anderson <anderson@mbari.org>\r\nCo-authored-by: andermi <anderson@mbari.org>"
     },
     {
       "sha": "058542931819a56db9b9e62d0a13f3c057f6646b",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-09-21T13:01:48Z",
       "message": "set on_exit_shutdown argument for gz-sim ExecuteProcess (#355) (#451)\n\nSigned-off-by: Michael Anderson <anderson@mbari.org>\r\nCo-authored-by: andermi <anderson@mbari.org>"
     },
@@ -1487,28 +1558,28 @@
     {
       "sha": "68acb72ce4cd7f79fd529233fa96abd37a165a0f",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2023-08-31T18:05:40Z",
       "message": "0.246.0"
     },
     {
       "sha": "f16f8a2f5040d939193df1f72b00700e17207bfb",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2023-08-31T18:03:45Z",
       "message": "Update changelogs\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "01f747adcdf3d52758fabfcc81ca00864df05c60",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2023-08-31T16:39:07Z",
       "message": "Use stable osrf repo for Garden and stable+prerelease for Harmonic (#448)\n\nHarmonic is now in the prerelease repository\r\n\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "e8e35442b7928e26d9115c40ab1968320b3faf01",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-08-29T00:41:21Z",
       "message": "Add harmonic CI (#447)\n\n* Add harmonic CI\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Include garden options\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Add harmonic stanza\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n* Additional message headers\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>\r\n\r\n---------\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
@@ -1529,14 +1600,14 @@
     {
       "sha": "8fd3769b1f641734aaecace8dd84f7b3a3bc89dc",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-08-02T20:50:35Z",
       "message": "Use `pull_request_target` for triage workflow (#442)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "146cbbd56268870debf769387f835c63d4378b0f",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-08-01T22:52:31Z",
       "message": "Fix Github project automation for new project board (#441)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1592,21 +1663,21 @@
     {
       "sha": "fc3d05fc5d412a0fe621679766125309aedc96c4",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-06-22T15:15:22Z",
       "message": "Add link to project template (#428)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "4a42e94f7349a438080b298577efa5f2bbf91b8a",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-06-22T15:15:22Z",
       "message": "Add link to project template (#428)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "abb9a8f9a371824036be8d6de772e656357fb7f0",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-06-22T15:15:22Z",
       "message": "Add link to project template (#428)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1753,28 +1824,28 @@
     {
       "sha": "f86cd788fc10d705f1e8962d09b26111cd43fa43",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-05-30T14:57:00Z",
       "message": "Update compatibility table in README (#403)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
     {
       "sha": "8aa41edc9b89c47a50af187c3ef097697c3b2fea",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-05-23T19:18:32Z",
       "message": "0.245.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "18b34037610d391d388e2640b7a715d4d2add308",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-05-23T18:37:15Z",
       "message": "Backport: Add missing rosidl_cmake dep to ros_gz_bridge (#391) (#396)\n\n* Add missing rosidl_cmake dep to ros_gz_bridge (#391)\r\n\r\nSigned-off-by: Yadunund <yadunund@openrobotics.org>\r\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\r\nCo-authored-by: Chris Lalancette <clalancette@gmail.com>\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Run fortress and garden against iron\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n---------\r\n\r\nSigned-off-by: Yadunund <yadunund@openrobotics.org>\r\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\nCo-authored-by: Yadu <yadunund@gmail.com>\r\nCo-authored-by: Chris Lalancette <clalancette@gmail.com>"
     },
     {
       "sha": "b64df31d2611ba4c51851f7270c3fb3096f94e9c",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-05-23T17:33:55Z",
       "message": "0.244.11\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1816,42 +1887,42 @@
     {
       "sha": "e427acc32628b15f2d592b5bbbc30235be35c14b",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-05-22T07:47:42Z",
       "message": "Update README.md (#390)\n\nUpdate the compatibility table to reflect iron release\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
     {
       "sha": "591b8b57e817b7714204e5938ca3a8bdf901307f",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-05-05T22:19:50Z",
       "message": "Fix humble branch names in humble branch (#388)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
     {
       "sha": "bb612b129c0fb415aa4456f958310301c6851452",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-05-05T22:19:35Z",
       "message": "Fix humble branch names in ros2 branch (#387)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
     {
       "sha": "41129d1d82d5147a537898833cc0cc81a9559d60",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-05-05T17:46:39Z",
       "message": "Port: humble to ros2 (#386)\n\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>"
     },
     {
       "sha": "a3c332bf2a06ced77eb85b6da10ad13da2261aee",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-05-04T14:49:49Z",
       "message": "Merge branch 'humble' into mjcarroll/humble_to_ros2\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "b55c574d6a3c1045e3c1ba9d60f848a91f5086fa",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-05-03T21:27:54Z",
       "message": "0.244.10\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1886,7 +1957,7 @@
     {
       "sha": "84e9f344cdc5bcb7a36125fdf4f727d5546d2b15",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2023-03-13T07:30:43Z",
       "message": "Fix linter error by reordering headers (#373)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -1900,14 +1971,14 @@
     {
       "sha": "27f20ffbb2331a5c87685c62053d7eb20544e09a",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2023-03-08T17:29:06Z",
       "message": "Update ROS 1 branch to be noetic (#370)\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "2e3d68cc9f8dc5da7de96c990b406d70a2b39704",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2023-02-16T08:43:19Z",
       "message": "Update README in humble branch (#364)\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -1928,7 +1999,7 @@
     {
       "sha": "34e01105c564b30ddd09d9f386aba577f6a15f61",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-01-25T08:46:35Z",
       "message": "Improve error messages around config loading (#356)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1956,7 +2027,7 @@
     {
       "sha": "fa2a1ab7277d61eb5387a6b789423fd5f9d8761b",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-01-11T08:22:53Z",
       "message": "Make the bridge aware of both gz and ignition msgs (#349)\n\nThis makes the bridge aware of gazebo message definition strings either\r\nstarting with gz or starting with ignition.  This will maximize the\r\ncompatibility on humble-supported systems.\r\n\r\nFixes #339.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -1991,7 +2062,7 @@
     {
       "sha": "bbbb3627513e12ac1adc3ab4f1b626e1202185e7",
       "author": "Addisu Z. Taddese",
-      "author_login": "azeey",
+      "author_login": null,
       "date": "2022-11-22T18:10:37Z",
       "message": "Fix typo in ROS version (#333)\n\nI think the link to the melodic branch refers to ROS, not ROS 2.\r\n\r\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>"
     },
@@ -2005,35 +2076,35 @@
     {
       "sha": "a2a87b94ae971ec880040960911d98ba40290739",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-11-03T12:50:42Z",
       "message": "0.244.9\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "21402103a593b2cd96c58eb660dcdc33b9ff4ab3",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-10-26T21:44:12Z",
       "message": "Export rcl_interfaces exec dependency (#317)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "ab64a5249fdac6b74bb33047b06b8cce0ebafe23",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-11-01T18:20:16Z",
       "message": "Humble ➡️ ROS2 (#323) \n\nHumble ➡️ ROS2\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "6256c843334357237e6e771c226c213e9f074b73",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-11-01T14:32:35Z",
       "message": "Merge branch 'humble' into ports/humble_to_ros2\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "cc639e9f7642d44c77e427d62aab431789fda217",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-11-01T14:15:35Z",
       "message": "Export ROS Stopwatch library (#299) (#322)\n\nNew Stopwatch library needs to be exported and built as shared\r\n\r\nSigned-off-by: Michael Anderson <anderson@mbari.org>\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\nCo-authored-by: Michael Anderson <anderson@mbari.org>"
     },
@@ -2068,7 +2139,7 @@
     {
       "sha": "68c626e7762babe2daaf3214d115a535b28b81c0",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-10-26T21:44:12Z",
       "message": "Export rcl_interfaces exec dependency (#317)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2103,7 +2174,7 @@
     {
       "sha": "82b935b9077606a3daba30babe0f8855b870eed3",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-10-12T18:50:19Z",
       "message": "Remove Humble+ deprecations (#312)\n\n* Remove Humble+ deprecations\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2131,14 +2202,14 @@
     {
       "sha": "f353bfb00c5223d77e564060e55eaa5e629fbf12",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-10-12T10:08:49Z",
       "message": "Fix launch substitutions for ign_args (#309)\n\n* Fix launch substitutions for ign_args"
     },
     {
       "sha": "3d0937a7eee10ea1ed9673e62ab52f9b1233756a",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-10-12T09:07:11Z",
       "message": "Make sure that ign_* yaml configs work as well (#310)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2159,7 +2230,7 @@
     {
       "sha": "4c4e65727d52a0dd452b6b21277b84e092ac59b3",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2022-10-03T18:22:15Z",
       "message": "Garden release is out today (#304)\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -2173,35 +2244,35 @@
     {
       "sha": "5bf7cb1069737a529fae3dfc5eb24a2634e96ee0",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-09-26T18:06:02Z",
       "message": "Remove all ignition references on ROS 2 branch (#302)\n\n* Remove all shims\r\n* Update CMakeLists and package.xml for garden\r\n* Complete garden gz renaming\r\n* Drop fortress CI\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "eeb3b03d82dd690d15167efcc7c132cc7035de94",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-09-23T12:58:59Z",
       "message": "Merge pull request #275 (Galactic to Humble)\n\nGalactic to Humble\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "f1765bc39a0be768189ebc20f8a4f5f51b5e5426",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-09-23T00:08:53Z",
       "message": "Fix merge\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "6146f4aee0e7f81b396d5a56a912ece3574f4dc0",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-09-22T23:57:15Z",
       "message": "Merge branch 'ros2' into ports/galactic_to_ros2"
     },
     {
       "sha": "e4f4072d0512ee96212327f6dc8b3a924ed47f20",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-09-21T16:47:05Z",
       "message": "Merge branch 'galactic' into ports/galactic_to_ros2"
     },
@@ -2229,7 +2300,7 @@
     {
       "sha": "45e69e78e6b36370b2570ff81d56f84579636355",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2022-09-14T07:40:14Z",
       "message": "Update supported versions to include Humble + Garden (#297)\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -2250,7 +2321,7 @@
     {
       "sha": "a774161f302c3d0a7b7393d22f0e85613bc0c9ca",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-09-09T13:31:20Z",
       "message": "Remove ROS versions from ros2 branch (#294)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2334,7 +2405,7 @@
     {
       "sha": "d94e7c7731b22bb5e0e2532312a881e0b49181cc",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-07-08T19:36:59Z",
       "message": "[rolling] Port test improvements from #272 (#273)\n\nPort test improvements from #272 on galactic to humble+.\r\nThis should clear up some of the CI issues that we have been facing.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\nSigned-off-by: Louise Poubel <louise@openrobotics.org>\r\nCo-authored-by: Louise Poubel <louise@openrobotics.org>"
     },
@@ -2348,49 +2419,49 @@
     {
       "sha": "94abe668a8e5ef8cfad9059f9e8ce125f12415c6",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-06-30T04:34:34Z",
       "message": "Make tests faster and more robust (#272)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "36e77248c73121f127e98c0b13eae29ac69c4572",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-06-29T17:22:21Z",
       "message": "Improve documentation around yaml configuration (#271)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "1114181df4c4c40e08339804bfe9d3d52597068e",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-06-29T16:41:36Z",
       "message": "Fix small typo in bridge README (#270)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "eb27eaa2800e946cc68a5a0735a9cfd194094ec8",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-06-28T22:04:36Z",
       "message": "Port NavSat (#224) from ROS 1 to ROS 2 (#268)\n\nCo-authored-by: Tyler Howell <76003804+TyHowellWork@users.noreply.github.com>\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "fda6daaaa931df4d2e4248b0ebb365a5207fa9f0",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-06-23T18:15:20Z",
       "message": "[galactic] Backport: Add std_msgs as dependency of ros_ign_gazebo (#264)\n\nSigned-off-by: Kenji Brameld <kenjibrameld@gmail.com>\r\nCo-authored-by: Kenji Brameld <kenjibrameld@gmail.com>"
     },
     {
       "sha": "7dbbdf13c18bf8f05d10091e9a5b1f8127ad2f96",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-06-22T22:53:52Z",
       "message": "Add ParamVec and bridge from Ignition (#261)\n\n* Introduces `ros_ign_interfaces::msg::ParamVec` for storing a list of Parameters that are int, bool, double, or string.\r\n* Introduces bridge for `ignition::msgs::param` to `ros_ign_interfaces::msg::ParamVec`\r\n* Introduces bridge for `ignition::msgs::param_v` to `ros_ign_interfaces::msg::ParamVec`\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "d25ae5529bcde8a3b0e2389c6a406e85397534e6",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-06-21T17:55:49Z",
       "message": "Add support for converting Any <-> ParamValue (#260)\n\n* Add support for converting Any <-> ParamValue\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2404,7 +2475,7 @@
     {
       "sha": "d00d74e85996859c3537618ed46f19227b57bf5d",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-06-16T20:23:35Z",
       "message": "Add node component and yaml-configured bridge node (#238)\n\n* Refactor in support of adding yaml-configured node\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2467,7 +2538,7 @@
     {
       "sha": "9db97fae2a709551a8098e691cd514d860aa7b46",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-05-02T17:44:42Z",
       "message": "Use the python generator for tests as well (#234)\n\n* Use the python generator for tests as well\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2544,21 +2615,21 @@
     {
       "sha": "66fef24b98c4e571f7caf5e17f1b32a1e7694ba2",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-04-20T14:22:22Z",
       "message": "Generate boilerplate files from Python scripts (#233)\n\nThe way that we add factories can be a bit error-prone, as there are a lot of strings that cannot be checked at compilation time. This changes several of the boilerplate files to be generated automatically by python scripts, in line with how ros1_bridge does it.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "315ac37441246ff385c6c17a61d48bff7508af55",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-04-12T17:39:34Z",
       "message": "[galactic] Backport GuiCamera, StringVec, TrackVisual, VideoRecord (#241)\n\n* [ros_ign_interfaces] Add more interface definitions.\r\n* Add converion functions for the added messages\r\n* Update the factory factory function with the new messages\r\n* Add new messages to docs\r\n* Add test cases for the new messages conversions\r\n\r\nSigned-off-by: Ivan Santiago Paunovic <ivanpauno@ekumenlabs.com>\r\nCo-authored-by: Ivan Santiago Paunovic <ivanpauno@ekumenlabs.com>"
     },
     {
       "sha": "f08c90b952cb3651e5144c10a0bbeb5dcbb6927e",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-04-12T15:17:42Z",
       "message": "Add Dataframe message and bridging (#239)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2572,14 +2643,14 @@
     {
       "sha": "629b9e89572e429ecac30e1cd7a913bd9a87a671",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-04-07T01:20:15Z",
       "message": "Factory interface needs virtual destructor (#232)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "174d32afcb975d51349a45776f0d25e9288b03a1",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-04-06T16:35:57Z",
       "message": "Optional \"lazy\" bridge subscribers (#225)\n\nThis allows for the bridge to be created in such a way that it is \"lazy\". In this case \"lazy\" means:\r\n* The publication (output) side of the bridge is always on and actively looking for subscriptions.\r\n* The subscription (input) side of the bridge is only turned on in the case that there are subscriptions on the output side.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2649,7 +2720,7 @@
     {
       "sha": "a5f4b643bcd54622b66b122f17c8c999fcac9bbe",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-02-16T22:25:24Z",
       "message": "Ignore pycache in case of colcon symlink-install (#217)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2670,28 +2741,28 @@
     {
       "sha": "c1c05455de97af310e828cdd9aaa7098de6d0075",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-02-07T18:43:25Z",
       "message": "0.233.4\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "331312418298e66c898106978af030d8fa7ba919",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-02-07T18:21:06Z",
       "message": "[galactic] backport test memory usage improvements (#215)\n\n* Improve modularity of ign/ros publisher tests (#194)\r\n* Break apart ros_subscriber test translation unit (#212)\r\n* Fix deprecated parameter declaration\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\nSigned-off-by: Louise Poubel <louise@openrobotics.org>\r\nCo-authored-by: Louise Poubel <louise@openrobotics.org>"
     },
     {
       "sha": "0d878e87e8383cd305ed14c8a7ff33b044f3f08b",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-01-28T20:14:12Z",
       "message": "Break apart ros_subscriber test translation unit (#212)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "05da9b7ef739c0c86d5e6396027ff3096ae6c092",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-01-28T18:56:27Z",
       "message": "Bring ros2 branch up-to-date with Rolling (#213)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2740,7 +2811,7 @@
     {
       "sha": "a4cc0f4ac312696e7acac2517a16a10a4aadcb2f",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2022-01-05T01:27:26Z",
       "message": "Improve modularity of ign/ros publisher tests (#194)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\nSigned-off-by: Louise Poubel <louise@openrobotics.org>\r\n\r\nCo-authored-by: Louise Poubel <louise@openrobotics.org>"
     },
@@ -2817,14 +2888,14 @@
     {
       "sha": "91b84efa8f2a841904317941848dad8e69c08e50",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2021-12-23T22:25:15Z",
       "message": "Statically link each translation unit (#193)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
     {
       "sha": "2995c1e0b234f72c90b453b99ec19b65bc610035",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2021-12-23T19:59:06Z",
       "message": "Break apart convert and factories translation unit (#192)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\nSigned-off-by: Louise Poubel <louise@openrobotics.org>\r\n\r\nCo-authored-by: Louise Poubel <louise@openrobotics.org>"
     },
@@ -2950,7 +3021,7 @@
     {
       "sha": "afa126234b43d64b72412013f0c7ab30bf9661d7",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2021-06-10T16:38:57Z",
       "message": "Merge pull request #159 from ignitionrobotics/travis_to_actions\n\nROS2: Remove travis in favor of github actions"
     },
@@ -3293,14 +3364,14 @@
     {
       "sha": "6454fff39fe4733532ddd608c89cb2427790cf5d",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-12-13T20:07:47Z",
       "message": "Update dependencies to Citadel (#57)\n\n* Update dependencies to Citadel\r\n\r\n* Update ros_ign_bridge\r\n\r\n* remove error from merge"
     },
     {
       "sha": "ee88cdd36a4124e0a039dbfcf32e2e3f1c369c41",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-12-11T22:32:45Z",
       "message": "[WIP] Port ign_ros_gazebo_demos to ROS2 (#58)\n\nPort ros_ign_image to ROS2\r\nPort ros_ign_gazebo_demos to ROS2\r\n\r\n* Some demos are blocked by ros_ign_point_cloud\r\n* Some demos are pending RViz displays\r\n* air_pressure is missing FluidPressure message bridge"
     },
@@ -3314,7 +3385,7 @@
     {
       "sha": "05502de7fb521bc4079642d5f2cfe201b53cd987",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-11-15T21:03:52Z",
       "message": "Add support for std_msgs/Bool (#50)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -3433,28 +3504,28 @@
     {
       "sha": "b81a8a37c540c51a72ede7c223ca448199619358",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-08-04T18:17:06Z",
       "message": "0.6.3"
     },
     {
       "sha": "b1760f8aa9d451981c31f47c7908623216b213d5",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-08-04T18:16:51Z",
       "message": "Update changelogs"
     },
     {
       "sha": "5733e49ccf622d325602c84e569528e733ac663c",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-08-04T18:10:23Z",
       "message": "Merge pull request #36 from osrf/restest_depen_image\n\nMissing rostest dependency in image package"
     },
     {
       "sha": "28ee6470833a4807bd2e0395398d30e79aa4da6f",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-08-04T17:57:48Z",
       "message": "Missing rostest dependency in image package"
     },
@@ -3643,28 +3714,28 @@
     {
       "sha": "361f41138352647334520a82480fe0af05ef6679",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-07-01T20:56:12Z",
       "message": "0.3.1"
     },
     {
       "sha": "0ea38b1d01cd198d37635b7b7f2828c3dab4b0a9",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-07-01T20:56:05Z",
       "message": "Added changelogs"
     },
     {
       "sha": "73223602adfb2c6d33d7f7679150f9f2a420a347",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-07-01T20:53:19Z",
       "message": "Merge pull request #24 from osrf/fix_dep\n\nignition-gazebo2 needed at build time"
     },
     {
       "sha": "5adf276226f41e6f10c505a9cf5447db80057300",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-07-01T20:39:47Z",
       "message": "ignition-gazebo2 needed at build time"
     },
@@ -3678,7 +3749,7 @@
     {
       "sha": "29ea046e6973a85144213e50a8718d1d2ea67540",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-07-01T15:25:43Z",
       "message": "Instructions to release ubuntu packages"
     },
@@ -3846,7 +3917,7 @@
     {
       "sha": "7fef104b13873d60beb6fb35d8e0e42f76691ace",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2019-03-20T17:16:13Z",
       "message": "Missing dependencies (#5)\n\n* Missing dependencies\r\n\r\n* Move rostest to test_depènd"
     },

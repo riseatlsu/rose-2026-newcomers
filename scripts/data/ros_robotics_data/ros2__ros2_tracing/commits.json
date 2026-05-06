@@ -1,12 +1,139 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T03:31:44Z",
+    "fetched_at": "2026-05-06T18:56:51Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "ros2_tracing"
+    "repo": "ros2_tracing",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "48f0acb0db4f306a898286f48d86383a874b2b62",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-05-06T17:51:33Z",
+      "message": "Add simple trace-reading tests to tracetools_read (#244)\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "af649c60fea99965676ce80c1d48efe16a2d706f",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-05-06T00:24:40Z",
+      "message": "9.0.0\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "064414e1edb3c8d653182ff0252d38371dc6d112",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-05-06T00:24:26Z",
+      "message": "Update changelogs\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "889dc508c1f12a1d4b2c0d921c96202b3b109fd5",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-05-06T00:05:48Z",
+      "message": "Bump GitHub CI to Ubuntu 26.04 Resolute (#249)\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "2e82829d476839665a7d6b568be9b0091815039a",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-05-05T16:20:01Z",
+      "message": "Ignore rti-connext-dds-7.7.0 in sanity check CI job (#247)\n\nConnext was bumped from 7.3.0 to 7.7.0, so update the ignored rosdep key.\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "24c3dea0fcee6f1fd0eb5244c6e1ea390dd479ac",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-04-30T15:12:30Z",
+      "message": "8.10.2\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "3cda5b302bbc254371c54b6d93f775e296f5d9f2",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-04-30T15:12:02Z",
+      "message": "Update changelogs\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "d19f8c559c61ecf6334f11dae98cc8a0d33e7f3c",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-04-30T04:37:30Z",
+      "message": "Work around segfault when reading trace with babeltrace1 Python API (#246)\n\nOn Python 3.14 / Ubuntu 26.04, the babeltrace1 Python bindings\n(python3-babeltrace 1.5.11) segfault when reading a trace.\n\nThe C helper `_bt_python_field_listcaller` in python-complements.c\nfails to initialize its `*len` OUTPUT parameter when the underlying\n`bt_ctf_get_field_list` returns an error -- which it does whenever\nan event has no fields in a given CTF scope (e.g. EVENT_CONTEXT).\nSWIG then hands Python `[NULL, garbage_count]`, and the wrapper\n`Event._field_list_with_scope` iterates `range(garbage_count)` and\ncalls `_bt_python_field_one_from_list(NULL, 0)`, which dereferences\nNULL.\n\nThis is undefined behavior, not a Python 3.14 bug. On Python 3.12\nthe uninitialized stack slot happened to be zero, so the loop was\na no-op; on 3.14 it contains garbage and we crash.\n\nWork around it by monkey-patching `Event._field_list_with_scope`\non import to bail out when the scope pointer is NULL (the actual\ntrigger), with a secondary guard for a NULL list pointer. The\nproper fix belongs upstream in babeltrace1's python-complements.c.\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "3541fb8a0131669fd482ccbf6174a11d0cb5547d",
+      "author": "Janosch Machowinski",
+      "author_login": "jmachowinski",
+      "date": "2026-04-17T16:17:57Z",
+      "message": "fix: Fixed compiation on MSVC 2022 (#243)\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>\nCo-authored-by: Janosch Machowinski <J.Machowinski@cellumation.com>"
+    },
+    {
+      "sha": "a069065a64de32a8d4b445d637fb0c9969e682bf",
+      "author": "Sarthak Bagga",
+      "author_login": "SarthakBagga",
+      "date": "2026-03-26T18:58:46Z",
+      "message": "Clarify sub-buffer configuration support in Trace action (#235)\n\nSigned-off-by: Sarthak Bagga <sarthak.bagga2005@gmail.com>"
+    },
+    {
+      "sha": "b63d38d4cb95c85261b7b676cc82fbf8309c1cfb",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-24T16:20:02Z",
+      "message": "8.10.1"
+    },
+    {
+      "sha": "72164850fc865f107797069531b01df0baf3caa7",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-24T16:19:58Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "5924bdbb1d0b78e1a92e4f1b2b5098582484a2b6",
+      "author": "Emerson Knapp",
+      "author_login": "emersonknapp",
+      "date": "2026-03-24T08:59:14Z",
+      "message": "Use new ROSIDL aggregate CMake target (#238)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>"
+    },
+    {
+      "sha": "7ebc8c9286dc20284b44fb6bd6d507456c30d0ff",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-03-04T17:08:18Z",
+      "message": "8.10.0\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "39ac35c7b35430b3310cac32af1223b4e26cea4e",
+      "author": "Christophe Bedard",
+      "author_login": "christophebedard",
+      "date": "2026-03-04T17:07:52Z",
+      "message": "Update changelogs\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "60e62613af16bd937dff313592feaebced078b44",
+      "author": "Raphael van Kempen",
+      "author_login": "RaphvK",
+      "date": "2026-03-04T17:05:17Z",
+      "message": "Support tracepoints for complex message flow annotation used by ROS 2 plugin of Eclipse Trace Compass (#233)\n\nSigned-off-by: Christophe Bedard <bedard.christophe@gmail.com>\nSigned-off-by: Christophe Bedard <christophe.bedard@apex.ai>\nSigned-off-by: Raphael van Kempen <raphael.vankempen@ika.rwth-aachen.de>\nCo-authored-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
+    {
+      "sha": "4eeebdbd8a3be866ccb97ddcbd326de45a0eaa85",
+      "author": "Michael Carlstrom",
+      "author_login": "InvincibleRMC",
+      "date": "2026-03-01T19:50:40Z",
+      "message": "Ignore A0005 (#237)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>"
+    },
+    {
+      "sha": "dc7b079c0717b73544f725c22325b4344a333c01",
+      "author": "Clara Berendsen",
+      "author_login": "claraberendsen",
+      "date": "2026-02-26T17:30:03Z",
+      "message": "Set default values on TraceTestCase to avoid errors on >=8.2.0 pytest (#236)\n\n* set default values to avoid errors during collection phase\n---\nIn pytest >=8.2.0 the unittest  logic has been reworked to work more like a Function/Class, (see pytest-dev/pytest/pull/12089). This has the side-effect that during the collection phase all test are instantiated and given that the __init__ func of TraceTestCase includes required keyword arguments not being fulfilled in the collection phase it errors.\n\nThis  is avoided by setting default values on the __init__ definition so a `TraceTestCase.__init__() ` run during collection phase won't error.\n\npytest changelog: https://docs.pytest.org/en/stable/changelog.html#pytest-8-2-0-2024-04-27\n\nSigned-off-by: claraberendsen <42071084+claraberendsen@users.noreply.github.com>\n\n* fix flake8 errors\n\nSigned-off-by: claraberendsen <42071084+claraberendsen@users.noreply.github.com>\n\n* use single quotes to please flake8\n\nSigned-off-by: claraberendsen <42071084+claraberendsen@users.noreply.github.com>\n\n* Use None as default instead of Lists\n\nCo-authored-by: Christophe Bedard <bedard.christophe@gmail.com>\nSigned-off-by: Clara Berendsen <42071084+claraberendsen@users.noreply.github.com>\n\n* Manage optional parameters on instantiation\n\nSigned-off-by: claraberendsen <42071084+claraberendsen@users.noreply.github.com>\n\n---------\n\nSigned-off-by: claraberendsen <42071084+claraberendsen@users.noreply.github.com>\nSigned-off-by: Clara Berendsen <42071084+claraberendsen@users.noreply.github.com>\nCo-authored-by: Christophe Bedard <bedard.christophe@gmail.com>"
+    },
     {
       "sha": "757d1a9649c3eb0115d22005e220399cf540c1af",
       "author": "Sarthak Bagga",

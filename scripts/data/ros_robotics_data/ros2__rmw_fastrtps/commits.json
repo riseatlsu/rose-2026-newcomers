@@ -1,12 +1,118 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T08:05:47Z",
+    "fetched_at": "2026-05-06T19:09:39Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros2",
-    "repo": "rmw_fastrtps"
+    "repo": "rmw_fastrtps",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "fa15754b0f9adcaf97271615b1ff0642f60da5da",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-05T19:39:08Z",
+      "message": "Fix rmw_take_serialized. (#881)\n\n* Fix rmw_take_serialized.\n\nrmw_take and rmw_take_with_info already check info->is_buffer_aware_\nto do special handling of buffer aware data.  However, the serialized\nversions (rmw_take_serialized_message and\nrmw_take_serialized_message_with_info) don't do that check.  That means\nthat there is no data delivered in the serialized path.\n\nThe fix is to add in a new helper for both functions which\nlooks for is_buffer_aware_ first.  If it is buffer aware, it\ncopies the data out, and if not, it continues on to the normal\n__rmw_take_serialized_message path.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\n\n* Feedback from review.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\n\n---------\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "35a62b8bbab6bc336c5351328be6313cade372ae",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-05T19:38:51Z",
+      "message": "Change the buffer-aware BUFBE: -> bufbe. (#880)\n\nThe buffer-aware work appends a BUFBE: sentinel to the\npublisher's user_data QoS field.  But parse_key_value\ndoes not support colons in keys, so all type hashes\nfor buffers using this would be INVALID.\n\nFix this by dropping the colon from the sentinel, which\nmakes it pass parse_key_value and keep type hashes working.\n\nAlso add in a regression test here.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "eb157786ab3346e8d4291bbf8b5eeb6a34f41ced",
+      "author": "Chris Lalancette",
+      "author_login": "clalancette",
+      "date": "2026-05-03T18:52:03Z",
+      "message": "Fix UB in accessing the keys (#879)\n\n* Make sure to do key.resize()\n\nDoing a key.reserve() allocates memory, but still\nleaves the size at 0.  Thus an access with the []\noperator is UB.  This came up on Ubuntu 26.04 because\nit is more strict about UB.\n\nFix it by using resize() instead, which does increase\nthe size and thus the [] operator is no longer UB.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\n\n* rmw_fastrtps_dynamic_cpp: Fix a UB in key support.\n\nThe problem here is that we were always accessing 16 bytes\nof data from the key buffer, even when it was shorter than\nthat.  What we do instead is to always set the ihandle->value\nto all zeros, then only copy in the number of key_buffer\nbytes we have.  This matches what rmw_fastrtps_cpp does,\nand fixes a crash in tests on Ubuntu 26.04\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>\n\n---------\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>"
+    },
+    {
+      "sha": "6c517c15daf5a48c3b481a1e33c6e8a9889400e2",
+      "author": "Shane Loretz",
+      "author_login": "sloretz",
+      "date": "2026-04-14T18:24:50Z",
+      "message": "9.4.7 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>"
+    },
+    {
+      "sha": "80fc0da1375b05649b0a43fd8227f1524578051d",
+      "author": "Alejandro Hernández Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-14T16:13:18Z",
+      "message": "Removed warning compiling with lcang (#876)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "5773a30332827e3323b5d27f1d563fe786dc85d8",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:37:17Z",
+      "message": "9.4.6"
+    },
+    {
+      "sha": "69fa7b3c1c0b516e463baac99376a6bb5eb1c750",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-04-09T09:37:13Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "359146c3e9fa9bf7831d08591ffae9da0bbdb5ec",
+      "author": "Daisuke Nishimatsu",
+      "author_login": "wep21",
+      "date": "2026-04-06T23:12:10Z",
+      "message": "feat: set collection header element_flags TryConstructFailAction::DISCARD instead of 0 (#875)\n\nSigned-off-by: wep21 <daisuke.nishimatsu1021@gmail.com>"
+    },
+    {
+      "sha": "d61278e24b5bf141fcc6177417f01ee5865b1ff1",
+      "author": "CY Chen",
+      "author_login": "nvcyc",
+      "date": "2026-04-06T23:01:46Z",
+      "message": "Add support for rosidl::Buffer-aware per-endpoint pub/sub (#867)\n\n* Add support for rosidl::Buffer-aware per-endpoint pub/sub\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Add buffer backend init/shutdown functions\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Fix lint error\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Rename backend aux info to backend metadata\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* defer buffer DataWriter/DataReader creation to publish/take path\n\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Replace global buffer functionality with buffer context hosted by RMW\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Update buffer descriptor op signatures\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Update from_descriptor_with_endpoint to return type-erased unique_ptr\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Adjust buffer-based message serialization allocation size\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Add CPU-only group data writer/reader\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Inherit main endpoint QoS for per-sub/per-pub buffer endpoints\n\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* address comments\n\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* address comments cont.\n\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Inherit topic QoS from main topic and add logs\n\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* extract gid_to_hex function\n\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Replace per-publisher DataReaders with a single shared accelerated\nDataReader per subscriber\n\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Fix conflict DDS topic creation from intra-process CPU grop endpoints\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* add notify_endpoint_discovered back to rmw_subscription\n\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Adjust log level\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Remap per-endpoint DataWriter GID to main publisher GID in buffer-aware take path\n\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* fix lint\n\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n* Update rmw_fastrtps_shared_cpp/include/rmw_fastrtps_shared_cpp/guid_utils.hpp\n\nCo-authored-by: Miguel Company <miguelcompany@eprosima.com>\nSigned-off-by: yuanknv <113960800+yuanknv@users.noreply.github.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\n\n---------\n\nSigned-off-by: CY Chen <cyc@nvidia.com>\nSigned-off-by: Yuankun Zhu <yuankunz@nvidia.com>\nSigned-off-by: yuanknv <113960800+yuanknv@users.noreply.github.com>\nCo-authored-by: Yuankun Zhu <yuankunz@nvidia.com>\nCo-authored-by: yuanknv <113960800+yuanknv@users.noreply.github.com>\nCo-authored-by: Miguel Company <miguelcompany@eprosima.com>"
+    },
+    {
+      "sha": "41514e5c16cacc6bdd6e763bad97ccb116ad1020",
+      "author": "Oren Bell",
+      "author_login": "nightduck",
+      "date": "2026-04-01T22:07:07Z",
+      "message": "Added rmw_take tracepoint, because it wasn't being triggered for successful takes (#871)\n\nSigned-off-by: Oren Bell <oren.bell@autonomous-teaming.ai>"
+    },
+    {
+      "sha": "aaa3f0381ebdb8f4348e3e5f00c743698c66440f",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-30T15:23:51Z",
+      "message": "9.4.5"
+    },
+    {
+      "sha": "0bb9cdf19a46f2b48cf70d1676f3aa936966c99e",
+      "author": "Alejandro Hernandez Cordero",
+      "author_login": "ahcorde",
+      "date": "2026-03-30T15:23:45Z",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>"
+    },
+    {
+      "sha": "51f102d4dea58e6713eda333cc9168857a4bca5c",
+      "author": "Alexis Tsogias",
+      "author_login": "Zyrin",
+      "date": "2026-03-30T15:22:19Z",
+      "message": "Use new aggregate rosidl target instead of _TARGETS (#870)\n\nSigned-off-by: Alexis Tsogias <a.tsogias@cellumation.com>\nCo-authored-by: Alexis Tsogias <a.tsogias@cellumation.com>"
+    },
+    {
+      "sha": "c76d80067b725ddc3553153fccaa9ea61826f7ec",
+      "author": "Oren Bell PhD",
+      "author_login": "nightduck",
+      "date": "2026-03-29T19:39:49Z",
+      "message": "Added tracepoint to loaned take (#868)\n\nSigned-off-by: Oren Bell <oren.bell@autonomous-teaming.ai>"
+    },
+    {
+      "sha": "e5c8a84386fd9059f99ed6710ad4d7ac80f089b0",
+      "author": "Barry Xu",
+      "author_login": "Barry-Xu-2018",
+      "date": "2026-03-23T16:38:51Z",
+      "message": "Enable content filtering flag (#869)\n\nSigned-off-by: Barry Xu <barry.xu@sony.com>"
+    },
     {
       "sha": "0fda8bbaa0d075222c8cdc5812c1c1fa94b1d83a",
       "author": "Jasper van Brakel",
@@ -871,7 +977,7 @@
     {
       "sha": "d93f41082f95e71b890ec44a2a9a5c0532521117",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2023-04-11T02:05:11Z",
       "message": "Check for triggered guard conditions before waiting (#685)\n\nIn the case that a condition is already triggered, skip attaching/detaching conditions as well as the actual wait call.  This reduces call time in many cases where work is already queued.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\nCo-authored-by: Miguel Company <miguelcompany@eprosima.com>"
     },
@@ -1081,28 +1187,28 @@
     {
       "sha": "12e514de0d2175b095d420596dc4b661839f570d",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2022-05-05T21:49:39Z",
       "message": "Allow null arguments in the EventsExecutor parameters (#602)\n\n* Revert \"Add RMW_CHECKS to  EventsExecutor implementation\"\r\n* Check the non callback values for nullptr\r\n\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "8e93400087e8ed0f637a5fae89d89877c02de724",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2022-05-03T17:57:19Z",
       "message": "Add RMW_CHECKS to rmw_fastrtps_cpp EventsExecutor implementation\n\nTo keep the both rmw_fastrtps_ implementations in sync with respect to\nargument checking.\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "78c204de055e2e93e5916405a3f5ef1b9eaedca4",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2022-05-03T17:56:03Z",
       "message": "Add EventExecutor to rmw_fastrtps_dynamic_cpp\n\nMostly a copy of the implementation done for rmw_fastrtps_cpp.\nFixes #599.\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
     {
       "sha": "87ac04730e46f52621150d151a80715a2dba0e25",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2022-05-04T15:16:33Z",
       "message": "Fix cpplint error (#601)\n\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -2145,7 +2251,7 @@
     {
       "sha": "d57967cd07434a361157c3ba558bbad3f999710c",
       "author": "Jose Luis Rivero",
-      "author_login": "j-rivero",
+      "author_login": null,
       "date": "2020-08-05T17:06:02Z",
       "message": "Use package path to TypeSupport.hpp headers in ServiceTypeSupport and MessageTypeSupport (#415)\n\nUse package in path to TypeSupport header for ServiceTypeSupport/MessageTypeSupport\r\n\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>"
     },
@@ -2481,7 +2587,7 @@
     {
       "sha": "19745ab1bd5177d32a1b0e034479215180afa384",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-04-24T20:56:25Z",
       "message": "Rename rosidl_message_bounds_t (#373)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2495,7 +2601,7 @@
     {
       "sha": "d1702b1ce0279fa0ce12acb382e14a9a611e4321",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2020-04-24T00:13:54Z",
       "message": "Add support for taking a sequence of messages (#366)\n\n* Add support for taking a sequence of messages\r\n\r\nFastRTPS doesn't have built-in support for taking multiple samples, so\r\nthis implementation utilizes a loop over the `take` function multiple\r\ntimes.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Add upper bound based on current unread messages\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Change return types to invalid argument\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Line length\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* std::min on macos\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Uncrustify\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2628,7 +2734,7 @@
     {
       "sha": "a16c45ef11a19361a15c585497bf373a7ed0bae6",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-10-24T02:39:20Z",
       "message": "0.8.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2677,7 +2783,7 @@
     {
       "sha": "0020b0f693f49272f7655f86f2eb216427363010",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-09-26T00:40:41Z",
       "message": "0.8.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -2880,7 +2986,7 @@
     {
       "sha": "b27c4a5b1e5b91c43eb90ce4e8d567a9e1e76bfa",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2019-05-02T16:33:11Z",
       "message": "Updates for preallocation API. (#274)\n\n* Updates for preallocation API.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Add allocation to serialized methods.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Stub for serialized message size.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>\r\n\r\n* Address reviewer feedback.\r\n\r\nSigned-off-by: Michael Carroll <michael@openrobotics.org>"
     },
@@ -3069,7 +3175,7 @@
     {
       "sha": "6c99127710060dd8197fb6ee8280be35e30ae55b",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-11-28T16:35:29Z",
       "message": "Methods to retrieve matched counts on pub/sub (#234)\n\n* Methods to retrieve matched counts on pub/sub.\r\n\r\n* Address reviewer feedback.\r\n\r\n* Fix missing publisher.\r\n\r\n* Fix some potential leaks.\r\n\r\n* Replace with CHECK_ARGUMENT_FOR_NULL\r\n\r\n* Apply suggestions from code review\r\n\r\nCo-Authored-By: mjcarroll <michael@openrobotics.org>\r\n\r\n* Address reviewer feedback."
     },
@@ -3146,7 +3252,7 @@
     {
       "sha": "95a8c4dc2849eeaee877250d726d098100dc2f03",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-09-06T13:03:43Z",
       "message": "Include node namespaces in get_node_names (#224)\n\n* Include node namespaces in get_node_names.\r\n\r\n* Remove debug printf.\r\n\r\n* Address reviewer feedback.\r\n\r\n* Better error handling on get_node_names.\r\n\r\n* Check snprintf output.\r\n\r\n* Fix compiler warning."
     },
@@ -3349,7 +3455,7 @@
     {
       "sha": "a48c21d3f43818bb7a6398bda9c00db79adb757e",
       "author": "Michael Carroll",
-      "author_login": "mjcarroll",
+      "author_login": null,
       "date": "2018-05-03T14:00:36Z",
       "message": "Fix deserialization segfault in bionic. (#199)\n\n* Fix deserialization segfault in bionic."
     },
@@ -4371,7 +4477,7 @@
     {
       "sha": "6a09beb7c7c419122da135782fd2e89dbaaf3ebb",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-07-06T17:19:59Z",
       "message": "Merge pull request #49 from esteve/avoid-str-copy-universal-reference\n\nUse a universal reference to avoid extra std::string copies"
     },
@@ -4441,14 +4547,14 @@
     {
       "sha": "880476e40195c3c370d6183df79ea5c9dd50d4ab",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-22T01:02:20Z",
       "message": "Merge pull request #27 from eProsima/typesupport_c\n\nAdded support for type support in C"
     },
     {
       "sha": "a779ca2d9052a1585920a817773cb76123728212",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-06-16T21:50:36Z",
       "message": "Use condition variable predicate"
     },
@@ -4539,7 +4645,7 @@
     {
       "sha": "d59e5cf5c069240bd0b8c3635c63a60b085380a5",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-29T22:33:37Z",
       "message": "Register language of typesupport packages (#25)\n\n* Register language of typesupport packages"
     },
@@ -4574,7 +4680,7 @@
     {
       "sha": "97c7a6be8d03f6a8519deff3a1854cbd6ff11ae6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-15T18:30:58Z",
       "message": "Make identifier consistent (#26)"
     },
@@ -4595,7 +4701,7 @@
     {
       "sha": "8e4586f68a1b983e8022bbeb8313d934fb830155",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-04-01T21:08:37Z",
       "message": "Remove fixed guard conditions\n\n* remove fixed guard conditions"
     },
@@ -4616,7 +4722,7 @@
     {
       "sha": "1cfbe2e9cf626d6f6f5def103fece97d195814f6",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-25T22:46:40Z",
       "message": "Merge pull request #21 from codebot/patch-1\n\nExplicit downcast of type size"
     },
@@ -4630,7 +4736,7 @@
     {
       "sha": "b19a0b470f916bb88ea511df1b6a294686aa1dfa",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-03-01T00:58:32Z",
       "message": "Merge pull request #17 from eProsima/request_header\n\nDon't type-erase request header"
     },
@@ -4693,14 +4799,14 @@
     {
       "sha": "7631ef13594cdd7badd40d3d5c4d5d478ec9bd48",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2016-01-13T01:48:12Z",
       "message": "Merge pull request #9 from eProsima/waitset_handle\n\nRefactor for rmw_wait/rmw_waitset changes"
     },
     {
       "sha": "c4ec13ae6debde157a9d6e7dd786b30ae7791739",
       "author": "Jackie Kay",
-      "author_login": "jacquelinekay",
+      "author_login": "jackieokay",
       "date": "2015-12-18T22:16:40Z",
       "message": "Refactor for rmw_wait/rmw_waitset changes"
     },

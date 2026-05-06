@@ -1,12 +1,440 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:51:16Z",
+    "fetched_at": "2026-05-06T19:00:32Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "mavlink",
-    "repo": "mavros"
+    "repo": "mavros",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "648196de2a7d1217c0c1d48925bc5e29da0c9b2c",
+      "author": "benjaminholdennearearth",
+      "author_login": "benjaminholdennearearth",
+      "date": "2026-04-02T17:09:49Z",
+      "message": "Update fake_gps.cpp to use libraries in tf2_eigen\n\nWithout this plugins will fail to load with an undefined symbol:\r\nSomething like:\r\n```\r\nload exception: Failed to load library /tmp/mavros/install/mavros_extras/lib/libmavros_extras_plugins.so. Make sure that you are calling the PLUGINLIB_EXPORT_CLASS macro in the library code, and that names are consistent between this macro and your XML. Error string: Could not load library dlopen error: /tmp/mavros/install/mavros_extras/lib/libmavros_extras_plugins.so: undefined symbol: _ZN3tf27fromMsgIN13geometry_msgs3msg10Transform_ISaIvEEEN5Eigen9TransformIdLi3ELi2ELi0EEEEEvRKT_RT0_\r\n```\r\n\r\nI am using ROS2 Jazzy on Ubuntu 24.04"
+    },
+    {
+      "sha": "0be72e21b1b55db9af343d9d91e8b7921a2b032e",
+      "author": "Luka Filipović",
+      "author_login": "Luka-Filipovic",
+      "date": "2026-04-17T15:04:26Z",
+      "message": "fix: use dedicated callback group for blocking services"
+    },
+    {
+      "sha": "39993c0933839f8bf0d3ec743ec604f700b1d5ad",
+      "author": "Your Name",
+      "author_login": "invalid-email-address",
+      "date": "2026-04-03T13:02:22Z",
+      "message": "fixed the bug"
+    },
+    {
+      "sha": "66c51cf7709dce1d44bd7cc1dcf0f3caa62698ef",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-27T03:45:32Z",
+      "message": "build(deps-dev): bump pytest-cov from 7.0.0 to 7.1.0 in /tools\n\nBumps [pytest-cov](https://github.com/pytest-dev/pytest-cov) from 7.0.0 to 7.1.0.\n- [Changelog](https://github.com/pytest-dev/pytest-cov/blob/master/CHANGELOG.rst)\n- [Commits](https://github.com/pytest-dev/pytest-cov/compare/v7.0.0...v7.1.0)\n\n---\nupdated-dependencies:\n- dependency-name: pytest-cov\n  dependency-version: 7.1.0\n  dependency-type: direct:development\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "238f09e56e9ba08ad134e5af0f75d8df90865cce",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-27T03:45:21Z",
+      "message": "build(deps-dev): bump ruff from 0.15.7 to 0.15.8 in /tools\n\nBumps [ruff](https://github.com/astral-sh/ruff) from 0.15.7 to 0.15.8.\n- [Release notes](https://github.com/astral-sh/ruff/releases)\n- [Changelog](https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/astral-sh/ruff/compare/0.15.7...0.15.8)\n\n---\nupdated-dependencies:\n- dependency-name: ruff\n  dependency-version: 0.15.8\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "ac5ac9bd6edbcf02aaf095d494ba2c906f7f9be5",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-27T03:45:19Z",
+      "message": "build(deps): bump ruff from 0.15.7 to 0.15.8 in /docs\n\nBumps [ruff](https://github.com/astral-sh/ruff) from 0.15.7 to 0.15.8.\n- [Release notes](https://github.com/astral-sh/ruff/releases)\n- [Changelog](https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/astral-sh/ruff/compare/0.15.7...0.15.8)\n\n---\nupdated-dependencies:\n- dependency-name: ruff\n  dependency-version: 0.15.8\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "cc2f1e9a5a8dc6d694df64bc9fdaa51b072a8011",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-27T03:45:08Z",
+      "message": "build(deps): bump pytest-cov from 7.0.0 to 7.1.0 in /docs\n\nBumps [pytest-cov](https://github.com/pytest-dev/pytest-cov) from 7.0.0 to 7.1.0.\n- [Changelog](https://github.com/pytest-dev/pytest-cov/blob/master/CHANGELOG.rst)\n- [Commits](https://github.com/pytest-dev/pytest-cov/compare/v7.0.0...v7.1.0)\n\n---\nupdated-dependencies:\n- dependency-name: pytest-cov\n  dependency-version: 7.1.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "6db76b9f0d2a23994f0979103ebbea4a7fe34b28",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-27T03:45:03Z",
+      "message": "build(deps): bump griffe-fieldz from 0.4.0 to 0.5.0 in /docs\n\nBumps [griffe-fieldz](https://github.com/pyapp-kit/griffe-fieldz) from 0.4.0 to 0.5.0.\n- [Release notes](https://github.com/pyapp-kit/griffe-fieldz/releases)\n- [Commits](https://github.com/pyapp-kit/griffe-fieldz/compare/v0.4.0...v0.5.0)\n\n---\nupdated-dependencies:\n- dependency-name: griffe-fieldz\n  dependency-version: 0.5.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "50c7c20b05d1ec7ab4e751387277311761893476",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-27T03:45:00Z",
+      "message": "build(deps): bump griffe from 2.0.0 to 2.0.1 in /docs\n\nBumps [griffe](https://github.com/mkdocstrings/griffe) from 2.0.0 to 2.0.1.\n- [Release notes](https://github.com/mkdocstrings/griffe/releases)\n- [Changelog](https://github.com/mkdocstrings/griffe/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/mkdocstrings/griffe/compare/2.0.0...2.0.1)\n\n---\nupdated-dependencies:\n- dependency-name: griffe\n  dependency-version: 2.0.1\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "1a80f7c554fa8bfcef58c13db54cade96eadf537",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-26T15:26:29Z",
+      "message": "build(deps): bump requests from 2.32.5 to 2.33.0 in /tools\n\nBumps [requests](https://github.com/psf/requests) from 2.32.5 to 2.33.0.\n- [Release notes](https://github.com/psf/requests/releases)\n- [Changelog](https://github.com/psf/requests/blob/main/HISTORY.md)\n- [Commits](https://github.com/psf/requests/compare/v2.32.5...v2.33.0)\n\n---\nupdated-dependencies:\n- dependency-name: requests\n  dependency-version: 2.33.0\n  dependency-type: indirect\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "88979ae27f92fba72f75479eba085513c1daa452",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-26T15:15:30Z",
+      "message": "build(deps): bump requests from 2.32.5 to 2.33.0 in /docs\n\nBumps [requests](https://github.com/psf/requests) from 2.32.5 to 2.33.0.\n- [Release notes](https://github.com/psf/requests/releases)\n- [Changelog](https://github.com/psf/requests/blob/main/HISTORY.md)\n- [Commits](https://github.com/psf/requests/compare/v2.32.5...v2.33.0)\n\n---\nupdated-dependencies:\n- dependency-name: requests\n  dependency-version: 2.33.0\n  dependency-type: direct:production\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "cd26bd44f4745930384c5968180db608b85eda77",
+      "author": "MathewHobson03",
+      "author_login": "MathewHobson03",
+      "date": "2026-03-26T03:37:44Z",
+      "message": "Fix missing semicolon in tools/plugin_doc_extract.cpp"
+    },
+    {
+      "sha": "97a14ae113916a872f660c01179ecf5eaaa3f24d",
+      "author": "Falah Naufal Zaki",
+      "author_login": "Lexciese",
+      "date": "2026-03-26T01:59:04Z",
+      "message": "fix: std::future_error in command.cpp when the set_value() promise called twice"
+    },
+    {
+      "sha": "efa3561c5f7b09e7804e0d6127fbed053a9aba90",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-20T03:45:25Z",
+      "message": "build(deps): bump attrs from 25.4.0 to 26.1.0 in /docs\n\nBumps [attrs](https://github.com/sponsors/hynek) from 25.4.0 to 26.1.0.\n- [Commits](https://github.com/sponsors/hynek/commits)\n\n---\nupdated-dependencies:\n- dependency-name: attrs\n  dependency-version: 26.1.0\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "829435b4c2db85ed827c4a7da80788897d348da9",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-20T03:45:18Z",
+      "message": "build(deps-dev): bump ruff from 0.15.6 to 0.15.7 in /tools\n\nBumps [ruff](https://github.com/astral-sh/ruff) from 0.15.6 to 0.15.7.\n- [Release notes](https://github.com/astral-sh/ruff/releases)\n- [Changelog](https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/astral-sh/ruff/compare/0.15.6...0.15.7)\n\n---\nupdated-dependencies:\n- dependency-name: ruff\n  dependency-version: 0.15.7\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "cb468c1713470b766d0b316594363fbeed0f88a0",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-20T03:45:17Z",
+      "message": "build(deps): bump charset-normalizer from 3.4.4 to 3.4.6 in /docs\n\nBumps [charset-normalizer](https://github.com/jawah/charset_normalizer) from 3.4.4 to 3.4.6.\n- [Release notes](https://github.com/jawah/charset_normalizer/releases)\n- [Changelog](https://github.com/jawah/charset_normalizer/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/jawah/charset_normalizer/compare/3.4.4...3.4.6)\n\n---\nupdated-dependencies:\n- dependency-name: charset-normalizer\n  dependency-version: 3.4.6\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "a20841b6f803edf3d7bbfa5005fd2c9de2902eea",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-20T03:45:11Z",
+      "message": "build(deps): bump griffe-typingdoc from 0.2.9 to 0.3.1 in /docs\n\nBumps [griffe-typingdoc](https://github.com/mkdocstrings/griffe-typingdoc) from 0.2.9 to 0.3.1.\n- [Release notes](https://github.com/mkdocstrings/griffe-typingdoc/releases)\n- [Changelog](https://github.com/mkdocstrings/griffe-typingdoc/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/mkdocstrings/griffe-typingdoc/compare/0.2.9...0.3.1)\n\n---\nupdated-dependencies:\n- dependency-name: griffe-typingdoc\n  dependency-version: 0.3.1\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "067eb4fbe3fd9cb61179317fd7bbca817dcd091a",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-20T03:45:07Z",
+      "message": "build(deps): bump attrs from 25.4.0 to 26.1.0 in /tools\n\nBumps [attrs](https://github.com/sponsors/hynek) from 25.4.0 to 26.1.0.\n- [Commits](https://github.com/sponsors/hynek/commits)\n\n---\nupdated-dependencies:\n- dependency-name: attrs\n  dependency-version: 26.1.0\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "91963bb57cc9ab0faded2add780f80192d0f2582",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-20T03:45:06Z",
+      "message": "build(deps): bump markdown-exec from 1.11.0 to 1.12.1 in /docs\n\nBumps [markdown-exec](https://github.com/pawamoy/markdown-exec) from 1.11.0 to 1.12.1.\n- [Release notes](https://github.com/pawamoy/markdown-exec/releases)\n- [Changelog](https://github.com/pawamoy/markdown-exec/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/pawamoy/markdown-exec/compare/1.11.0...1.12.1)\n\n---\nupdated-dependencies:\n- dependency-name: markdown-exec\n  dependency-version: 1.12.1\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "83d9e40e01cc4c08fbc28629c692deaffe76bd6f",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-20T03:45:01Z",
+      "message": "build(deps-dev): bump mkdocs-material from 9.7.5 to 9.7.6 in /tools\n\nBumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.7.5 to 9.7.6.\n- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)\n- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)\n- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.7.5...9.7.6)\n\n---\nupdated-dependencies:\n- dependency-name: mkdocs-material\n  dependency-version: 9.7.6\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "5d7a7cf347c1c92cc7ab8750501ee1149aede67b",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-20T03:45:00Z",
+      "message": "build(deps): bump ruff from 0.14.1 to 0.15.7 in /docs\n\nBumps [ruff](https://github.com/astral-sh/ruff) from 0.14.1 to 0.15.7.\n- [Release notes](https://github.com/astral-sh/ruff/releases)\n- [Changelog](https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/astral-sh/ruff/compare/0.14.1...0.15.7)\n\n---\nupdated-dependencies:\n- dependency-name: ruff\n  dependency-version: 0.15.7\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "99a823acb4863545b8294bf4bbff7094d10dac3c",
+      "author": "Vladimir Ermakov",
+      "author_login": "vooon",
+      "date": "2026-03-14T07:58:35Z",
+      "message": "tools: fix useless semgrep..."
+    },
+    {
+      "sha": "8dc1dd102225b38471655f55da5b9855b6be3c67",
+      "author": "Vladimir Ermakov",
+      "author_login": "vooon",
+      "date": "2026-03-14T07:55:57Z",
+      "message": "style - apply ament_uncrustify from kilted"
+    },
+    {
+      "sha": "bc019329a3d561cf1b8330cf5621e0b02da69732",
+      "author": "jonas",
+      "author_login": null,
+      "date": "2026-03-13T21:49:46Z",
+      "message": "Ensure map_point is init, early return if ECEF conversion fails and only update map_origin, ecef_origin is conversion ok"
+    },
+    {
+      "sha": "621320541c5416dfe4bfd53d024fd978ff48b539",
+      "author": "jonas",
+      "author_login": null,
+      "date": "2026-03-13T20:10:00Z",
+      "message": "Sys status: add mutex to M_VehicleInfo vehicles unordered map"
+    },
+    {
+      "sha": "b61ac7c4c8c4b9f73b33e216f5d7490294acd49c",
+      "author": "jonas",
+      "author_login": null,
+      "date": "2026-03-13T14:41:52Z",
+      "message": "when lookup_static_transform fails,  drop that odometry sample instead of calling .linear(), .inverse()"
+    },
+    {
+      "sha": "f614515dbd905b006c38bd7bce3c7a9acd4a8e28",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-13T03:45:17Z",
+      "message": "build(deps): bump platformdirs from 4.9.2 to 4.9.4 in /docs\n\nBumps [platformdirs](https://github.com/tox-dev/platformdirs) from 4.9.2 to 4.9.4.\n- [Release notes](https://github.com/tox-dev/platformdirs/releases)\n- [Changelog](https://github.com/tox-dev/platformdirs/blob/main/docs/changelog.rst)\n- [Commits](https://github.com/tox-dev/platformdirs/compare/4.9.2...4.9.4)\n\n---\nupdated-dependencies:\n- dependency-name: platformdirs\n  dependency-version: 4.9.4\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "2e6c3c7b6e6558707def4d51eb94a4b823990cc4",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-13T03:45:23Z",
+      "message": "build(deps): bump docutils from 0.21.2 to 0.22.4 in /docs\n\nBumps [docutils](https://github.com/rtfd/recommonmark) from 0.21.2 to 0.22.4.\n- [Changelog](https://github.com/readthedocs/recommonmark/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/rtfd/recommonmark/commits)\n\n---\nupdated-dependencies:\n- dependency-name: docutils\n  dependency-version: 0.22.4\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "af98b24e271c636f173d0297b33d744982f8170c",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-13T03:45:27Z",
+      "message": "build(deps-dev): bump ruff from 0.15.5 to 0.15.6 in /tools\n\nBumps [ruff](https://github.com/astral-sh/ruff) from 0.15.5 to 0.15.6.\n- [Release notes](https://github.com/astral-sh/ruff/releases)\n- [Changelog](https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/astral-sh/ruff/compare/0.15.5...0.15.6)\n\n---\nupdated-dependencies:\n- dependency-name: ruff\n  dependency-version: 0.15.6\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "8142fa1ba9f4be268df92fd6a56a6b2c0249b9e8",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-13T03:45:29Z",
+      "message": "build(deps): bump pytest from 8.4.2 to 9.0.2 in /docs\n\nBumps [pytest](https://github.com/pytest-dev/pytest) from 8.4.2 to 9.0.2.\n- [Release notes](https://github.com/pytest-dev/pytest/releases)\n- [Changelog](https://github.com/pytest-dev/pytest/blob/main/CHANGELOG.rst)\n- [Commits](https://github.com/pytest-dev/pytest/compare/8.4.2...9.0.2)\n\n---\nupdated-dependencies:\n- dependency-name: pytest\n  dependency-version: 9.0.2\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "c0736b472cb9d8168718188d6117acd6030adf7b",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-13T03:45:32Z",
+      "message": "build(deps): bump fieldz from 0.1.3 to 0.2.0 in /docs\n\nBumps [fieldz](https://github.com/pyapp-kit/fieldz) from 0.1.3 to 0.2.0.\n- [Release notes](https://github.com/pyapp-kit/fieldz/releases)\n- [Commits](https://github.com/pyapp-kit/fieldz/compare/v0.1.3...v0.2.0)\n\n---\nupdated-dependencies:\n- dependency-name: fieldz\n  dependency-version: 0.2.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "06f90fce85aad08d095c4412558fcec3984748b0",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-13T03:45:36Z",
+      "message": "build(deps): bump griffe-sphinx from 0.1.0 to 0.2.1 in /docs\n\nBumps [griffe-sphinx](https://github.com/mkdocstrings/griffe-sphinx) from 0.1.0 to 0.2.1.\n- [Release notes](https://github.com/mkdocstrings/griffe-sphinx/releases)\n- [Changelog](https://github.com/mkdocstrings/griffe-sphinx/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/mkdocstrings/griffe-sphinx/compare/0.1.0...0.2.1)\n\n---\nupdated-dependencies:\n- dependency-name: griffe-sphinx\n  dependency-version: 0.2.1\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "172cbdb0351f3787f31da3286e1b2b37b3ec1f0c",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-13T03:45:42Z",
+      "message": "build(deps-dev): bump mkdocs-material from 9.7.4 to 9.7.5 in /tools\n\nBumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.7.4 to 9.7.5.\n- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)\n- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)\n- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.7.4...9.7.5)\n\n---\nupdated-dependencies:\n- dependency-name: mkdocs-material\n  dependency-version: 9.7.5\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "7accf55fa9de4d2eaf80e65596f1539ee4ef7272",
+      "author": "jonas",
+      "author_login": null,
+      "date": "2026-03-10T19:10:13Z",
+      "message": "Stop the executor before plugin nodes and subscriptions begin tearing down"
+    },
+    {
+      "sha": "79fdc9141cb60646a6d661d86194fd17bbdf0ae2",
+      "author": "jonas",
+      "author_login": null,
+      "date": "2026-03-10T18:37:29Z",
+      "message": "check if thread joinable before joining"
+    },
+    {
+      "sha": "ffb801f83f0ce0ac3e2815b05d9a87ac830d68e5",
+      "author": "jonas",
+      "author_login": null,
+      "date": "2026-03-10T18:36:55Z",
+      "message": "mavros_uas change declaration order to ensure the destructor does not throw"
+    },
+    {
+      "sha": "9a831aec78ea9546dc40a9e9cfce2f450d3a69b9",
+      "author": "jonas",
+      "author_login": null,
+      "date": "2026-03-11T07:59:49Z",
+      "message": "do not call parameters_missing_idx.front() if list is empty"
+    },
+    {
+      "sha": "d07483ee0d9f0bb09fde56f40014ff3adc51a03d",
+      "author": "jonas",
+      "author_login": null,
+      "date": "2026-03-10T11:41:07Z",
+      "message": "use shared_lock in read-only paths"
+    },
+    {
+      "sha": "079442510f6a17d36fad7c9eeefdaca28a4f16d7",
+      "author": "jonas",
+      "author_login": null,
+      "date": "2026-03-10T08:16:22Z",
+      "message": "use shared_mutex instead of mutex"
+    },
+    {
+      "sha": "65cec4470c7e2a9ba1a4962cba6ba2dc7a2f5046",
+      "author": "jonas",
+      "author_login": null,
+      "date": "2026-03-09T19:29:52Z",
+      "message": "add missing mutex lock"
+    },
+    {
+      "sha": "bf464a2bad5d2442dd6ecb592fff202c3721ce88",
+      "author": "jonas",
+      "author_login": null,
+      "date": "2026-03-09T19:03:29Z",
+      "message": "Fix mavros_router segfault with mutex on remote_addrs"
+    },
+    {
+      "sha": "80e0611de8b004c7fcbb4b2506492ec45774e819",
+      "author": "roberthallers",
+      "author_login": null,
+      "date": "2026-03-08T16:11:54Z",
+      "message": "fix: Out-of-Bounds Write and Divide-by-Zero Bugs Found in...\n\nFixes #2115\n\nSigned-off-by: roberthallers <roberthallers@users.noreply.github.com>"
+    },
+    {
+      "sha": "240ffed7c3f044c5e76d7ad9c143890f594892bf",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-06T03:45:15Z",
+      "message": "build(deps): bump griffe from 1.14.0 to 2.0.0 in /docs\n\nBumps [griffe](https://github.com/mkdocstrings/griffe) from 1.14.0 to 2.0.0.\n- [Release notes](https://github.com/mkdocstrings/griffe/releases)\n- [Changelog](https://github.com/mkdocstrings/griffe/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/mkdocstrings/griffe/compare/1.14.0...2.0.0)\n\n---\nupdated-dependencies:\n- dependency-name: griffe\n  dependency-version: 2.0.0\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "c3597a29136500f899f499d2fa67a4edb3ad6113",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-06T03:45:19Z",
+      "message": "build(deps): bump imagesize from 1.4.1 to 2.0.0 in /docs\n\nBumps [imagesize](https://github.com/shibukawa/imagesize_py) from 1.4.1 to 2.0.0.\n- [Commits](https://github.com/shibukawa/imagesize_py/compare/1.4.1...2.0.0)\n\n---\nupdated-dependencies:\n- dependency-name: imagesize\n  dependency-version: 2.0.0\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "6b6316f4d8d46502072f8a4883b3c59bf23250c6",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-06T03:45:23Z",
+      "message": "build(deps): bump mypy from 1.18.2 to 1.19.1 in /docs\n\nBumps [mypy](https://github.com/python/mypy) from 1.18.2 to 1.19.1.\n- [Changelog](https://github.com/python/mypy/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/python/mypy/compare/v1.18.2...v1.19.1)\n\n---\nupdated-dependencies:\n- dependency-name: mypy\n  dependency-version: 1.19.1\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "d4549a091c442097a60bfa1687762830ac8955ba",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-06T03:45:26Z",
+      "message": "build(deps): bump babel from 2.17.0 to 2.18.0 in /docs\n\nBumps [babel](https://github.com/python-babel/babel) from 2.17.0 to 2.18.0.\n- [Release notes](https://github.com/python-babel/babel/releases)\n- [Changelog](https://github.com/python-babel/babel/blob/master/CHANGES.rst)\n- [Commits](https://github.com/python-babel/babel/compare/v2.17.0...v2.18.0)\n\n---\nupdated-dependencies:\n- dependency-name: babel\n  dependency-version: 2.18.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "abb24453ae47820470a86bb48cd223b2f51282e0",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-06T03:45:29Z",
+      "message": "build(deps): bump packaging from 25.0 to 26.0 in /docs\n\nBumps [packaging](https://github.com/pypa/packaging) from 25.0 to 26.0.\n- [Release notes](https://github.com/pypa/packaging/releases)\n- [Changelog](https://github.com/pypa/packaging/blob/main/CHANGELOG.rst)\n- [Commits](https://github.com/pypa/packaging/compare/25.0...26.0)\n\n---\nupdated-dependencies:\n- dependency-name: packaging\n  dependency-version: '26.0'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "18a3f995e409663330866bd66d78620202007678",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-06T03:45:35Z",
+      "message": "build(deps-dev): bump mkdocs-material from 9.7.2 to 9.7.4 in /tools\n\nBumps [mkdocs-material](https://github.com/squidfunk/mkdocs-material) from 9.7.2 to 9.7.4.\n- [Release notes](https://github.com/squidfunk/mkdocs-material/releases)\n- [Changelog](https://github.com/squidfunk/mkdocs-material/blob/master/CHANGELOG)\n- [Commits](https://github.com/squidfunk/mkdocs-material/compare/9.7.2...9.7.4)\n\n---\nupdated-dependencies:\n- dependency-name: mkdocs-material\n  dependency-version: 9.7.4\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "736bdcc7217080296ec605f0aeaaf12940879b75",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-06T03:45:45Z",
+      "message": "build(deps-dev): bump ruff from 0.15.4 to 0.15.5 in /tools\n\nBumps [ruff](https://github.com/astral-sh/ruff) from 0.15.4 to 0.15.5.\n- [Release notes](https://github.com/astral-sh/ruff/releases)\n- [Changelog](https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/astral-sh/ruff/compare/0.15.4...0.15.5)\n\n---\nupdated-dependencies:\n- dependency-name: ruff\n  dependency-version: 0.15.5\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "89f8cb29547a5be99058da8e9b2e74023ce0e926",
+      "author": "8to",
+      "author_login": "otooleat",
+      "date": "2026-02-26T20:41:50Z",
+      "message": "imu: fix missing hPa to Pa conversion in HIGHRES_IMU handler\n\nabs_pressure and diff_pressure in HIGHRES_IMU messages are in hPa,\nbut sensor_msgs/FluidPressure.fluid_pressure is in Pascals. MILLIBAR_TO_PASCAL  was already defined but not applied, resulting in pressure values 100 times too small.\n\nAlso adjusted the handle_scaled_pressure to use MILLIBAR_TO_PASCAL for consistency instead of 100 magic number."
+    },
+    {
+      "sha": "270c3abef0bb569b3ae3d3e538b10e2d19b304e4",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-02-27T03:44:00Z",
+      "message": "build(deps): bump actions/upload-artifact from 6 to 7\n\nBumps [actions/upload-artifact](https://github.com/actions/upload-artifact) from 6 to 7.\n- [Release notes](https://github.com/actions/upload-artifact/releases)\n- [Commits](https://github.com/actions/upload-artifact/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: actions/upload-artifact\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "b1028ff71aee7d8fa3ced7e873a2c7010a50177a",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-02-27T03:45:01Z",
+      "message": "build(deps): bump mkdocstrings-python from 1.18.2 to 2.0.3 in /docs\n\nBumps [mkdocstrings-python](https://github.com/mkdocstrings/python) from 1.18.2 to 2.0.3.\n- [Release notes](https://github.com/mkdocstrings/python/releases)\n- [Changelog](https://github.com/mkdocstrings/python/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/mkdocstrings/python/compare/1.18.2...2.0.3)\n\n---\nupdated-dependencies:\n- dependency-name: mkdocstrings-python\n  dependency-version: 2.0.3\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "6a969bdc25c74388069867a98bc191b36786106d",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-02-27T03:45:03Z",
+      "message": "build(deps): bump certifi from 2025.10.5 to 2026.2.25 in /docs\n\nBumps [certifi](https://github.com/certifi/python-certifi) from 2025.10.5 to 2026.2.25.\n- [Commits](https://github.com/certifi/python-certifi/compare/2025.10.05...2026.02.25)\n\n---\nupdated-dependencies:\n- dependency-name: certifi\n  dependency-version: 2026.2.25\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "c6198a1502bd1b275a814f1fbfdf15d3e8c427f3",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-02-27T03:45:07Z",
+      "message": "build(deps): bump coverage from 7.11.0 to 7.13.4 in /docs\n\nBumps [coverage](https://github.com/coveragepy/coveragepy) from 7.11.0 to 7.13.4.\n- [Release notes](https://github.com/coveragepy/coveragepy/releases)\n- [Changelog](https://github.com/coveragepy/coveragepy/blob/main/CHANGES.rst)\n- [Commits](https://github.com/coveragepy/coveragepy/compare/7.11.0...7.13.4)\n\n---\nupdated-dependencies:\n- dependency-name: coverage\n  dependency-version: 7.13.4\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "3f62dce28a53835e13f9693b4fe8332130b69fe7",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-02-27T03:45:10Z",
+      "message": "build(deps): bump pathspec from 0.12.1 to 1.0.4 in /docs\n\nBumps [pathspec](https://github.com/cpburnz/python-pathspec) from 0.12.1 to 1.0.4.\n- [Release notes](https://github.com/cpburnz/python-pathspec/releases)\n- [Changelog](https://github.com/cpburnz/python-pathspec/blob/master/CHANGES.rst)\n- [Commits](https://github.com/cpburnz/python-pathspec/compare/v0.12.1...v1.0.4)\n\n---\nupdated-dependencies:\n- dependency-name: pathspec\n  dependency-version: 1.0.4\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "e5185c276bb9682ccc7980e655af19a845a3caeb",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-02-27T03:45:11Z",
+      "message": "build(deps-dev): bump mkdocstrings-python from 2.0.2 to 2.0.3 in /tools\n\nBumps [mkdocstrings-python](https://github.com/mkdocstrings/python) from 2.0.2 to 2.0.3.\n- [Release notes](https://github.com/mkdocstrings/python/releases)\n- [Changelog](https://github.com/mkdocstrings/python/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/mkdocstrings/python/compare/2.0.2...2.0.3)\n\n---\nupdated-dependencies:\n- dependency-name: mkdocstrings-python\n  dependency-version: 2.0.3\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "37e06844778d4f0133e85c2654fa421b6b018f9f",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-02-27T03:45:14Z",
+      "message": "build(deps): bump platformdirs from 4.5.0 to 4.9.2 in /docs\n\nBumps [platformdirs](https://github.com/tox-dev/platformdirs) from 4.5.0 to 4.9.2.\n- [Release notes](https://github.com/tox-dev/platformdirs/releases)\n- [Changelog](https://github.com/tox-dev/platformdirs/blob/main/docs/changelog.rst)\n- [Commits](https://github.com/tox-dev/platformdirs/compare/4.5.0...4.9.2)\n\n---\nupdated-dependencies:\n- dependency-name: platformdirs\n  dependency-version: 4.9.2\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "42ae879d777933ce037475fec58c5ed70adb165e",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-02-27T03:45:16Z",
+      "message": "build(deps-dev): bump griffe-fieldz from 0.4.0 to 0.5.0 in /tools\n\nBumps [griffe-fieldz](https://github.com/pyapp-kit/griffe-fieldz) from 0.4.0 to 0.5.0.\n- [Release notes](https://github.com/pyapp-kit/griffe-fieldz/releases)\n- [Commits](https://github.com/pyapp-kit/griffe-fieldz/compare/v0.4.0...v0.5.0)\n\n---\nupdated-dependencies:\n- dependency-name: griffe-fieldz\n  dependency-version: 0.5.0\n  dependency-type: direct:development\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "4c4cdf71dc9d0e0c48d399d9f5de2fb702d78a04",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-02-27T03:45:21Z",
+      "message": "build(deps-dev): bump griffe-sphinx from 0.2.0 to 0.2.1 in /tools\n\nBumps [griffe-sphinx](https://github.com/mkdocstrings/griffe-sphinx) from 0.2.0 to 0.2.1.\n- [Release notes](https://github.com/mkdocstrings/griffe-sphinx/releases)\n- [Changelog](https://github.com/mkdocstrings/griffe-sphinx/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/mkdocstrings/griffe-sphinx/compare/0.2.0...0.2.1)\n\n---\nupdated-dependencies:\n- dependency-name: griffe-sphinx\n  dependency-version: 0.2.1\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "cd9c33c580dd5ccb42fb8db95aabc7d18c11388a",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-02-27T03:45:27Z",
+      "message": "build(deps-dev): bump griffe-typingdoc from 0.3.0 to 0.3.1 in /tools\n\nBumps [griffe-typingdoc](https://github.com/mkdocstrings/griffe-typingdoc) from 0.3.0 to 0.3.1.\n- [Release notes](https://github.com/mkdocstrings/griffe-typingdoc/releases)\n- [Changelog](https://github.com/mkdocstrings/griffe-typingdoc/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/mkdocstrings/griffe-typingdoc/compare/0.3.0...0.3.1)\n\n---\nupdated-dependencies:\n- dependency-name: griffe-typingdoc\n  dependency-version: 0.3.1\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
+    {
+      "sha": "33e62db10da732dc64c154879cbcbac8edb7451e",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-02-27T03:45:40Z",
+      "message": "build(deps-dev): bump ruff from 0.15.2 to 0.15.4 in /tools\n\nBumps [ruff](https://github.com/astral-sh/ruff) from 0.15.2 to 0.15.4.\n- [Release notes](https://github.com/astral-sh/ruff/releases)\n- [Changelog](https://github.com/astral-sh/ruff/blob/main/CHANGELOG.md)\n- [Commits](https://github.com/astral-sh/ruff/compare/0.15.2...0.15.4)\n\n---\nupdated-dependencies:\n- dependency-name: ruff\n  dependency-version: 0.15.4\n  dependency-type: direct:development\n  update-type: version-update:semver-patch\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>"
+    },
     {
       "sha": "be258eecd05cef1b526c2d9ad0282d34bde1ffa3",
       "author": "dependabot[bot]",
@@ -444,35 +872,35 @@
     {
       "sha": "07f497df9ba698996ee30c39ae9d9a1918ae2be0",
       "author": "Davide Iafrate",
-      "author_login": "Tuxliri",
+      "author_login": null,
       "date": "2025-12-19T03:25:07Z",
       "message": "fix import order in px4 offboard script"
     },
     {
       "sha": "42d26080d197f173947e8636abc6bbd295acb07a",
       "author": "Davide Iafrate",
-      "author_login": "Tuxliri",
+      "author_login": null,
       "date": "2025-12-19T03:15:16Z",
       "message": "fix: update GLOBAL_POSITION_INT message type to standard namespace"
     },
     {
       "sha": "32a702b3d6343fc7f80fbca4d019ff5cbdf3f611",
       "author": "Davide Iafrate",
-      "author_login": "Tuxliri",
+      "author_login": null,
       "date": "2025-12-19T03:01:03Z",
       "message": "fix: correct script path for installing GeographicLib datasets"
     },
     {
       "sha": "3cea6882657517bf4e59937ecadb75ca90f0495b",
       "author": "Davide Iafrate",
-      "author_login": "Tuxliri",
+      "author_login": null,
       "date": "2025-12-19T02:37:04Z",
       "message": "feat: add px4_offboard entry point to setup.cfg"
     },
     {
       "sha": "d86fffdeb99c7cd99af4ac2578b8e5ccf0170b70",
       "author": "Davide Iafrate",
-      "author_login": "Tuxliri",
+      "author_login": null,
       "date": "2025-12-19T02:21:50Z",
       "message": "refactor: improve docstring for timer_callback method, adhering to pep257"
     },
@@ -1025,7 +1453,7 @@
     {
       "sha": "aa534f1c57e2c6146372f8444fe17416e040c022",
       "author": "Mykhailo Kuznietsov",
-      "author_login": "mishmetall",
+      "author_login": null,
       "date": "2025-05-06T11:34:35Z",
       "message": "Fix incorrect macro usage\n\nRCLCPP_SMART_PTR_DEFINITIONS eventually is expanding to:\n\n\\#define __RCLCPP_MAKE_UNIQUE_DEFINITION(...) \\\n  template<typename ... Args> \\\n  static std::unique_ptr<__VA_ARGS__> \\\n  make_unique(Args && ... args) \\\n  { \\\n    return std::unique_ptr<__VA_ARGS__>(new __VA_ARGS__(std::forward<Args>(args) ...)); \\\n  }\n\nwhich is incorrect for abstract classes like Endpoint or Plugin\n\nRCLCPP_SMART_PTR_DEFINITIONS_NOT_COPYABLE is used instead excluding make_unique functionality"
     },
@@ -4910,7 +5338,7 @@
     {
       "sha": "7df029f76d90c44cd400cc4e804748fefa194a3b",
       "author": "BV-OpenSource",
-      "author_login": "BV-OpenSource",
+      "author_login": null,
       "date": "2021-07-29T09:10:40Z",
       "message": "Exclude changes to launch files."
     },
@@ -8781,14 +9209,14 @@
     {
       "sha": "e57e9da4b40efd52e64e2053868d681f5a734a88",
       "author": "angri",
-      "author_login": "angri",
+      "author_login": null,
       "date": "2019-01-14T16:50:36Z",
       "message": "plugin:param added logging regarding rerequests"
     },
     {
       "sha": "b7a27ec812a13b1f700a5930ecd3a311da519ded",
       "author": "angri",
-      "author_login": "angri",
+      "author_login": null,
       "date": "2019-01-14T15:03:26Z",
       "message": "plugin:param fixed second and consequent timeouts in requesting list"
     },
@@ -9117,7 +9545,7 @@
     {
       "sha": "cd8fc2d93530c09d35fe74f819f2b5ace3905895",
       "author": "angri",
-      "author_login": "angri",
+      "author_login": null,
       "date": "2018-12-12T15:07:10Z",
       "message": "plugin:param rerequest timed out parameters asap\n\nAvoid vaiting for the next timeout"
     },

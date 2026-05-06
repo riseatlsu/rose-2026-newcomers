@@ -1,12 +1,62 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:38:00Z",
+    "fetched_at": "2026-05-06T19:52:29Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "cra-ros-pkg",
-    "repo": "robot_localization"
+    "repo": "robot_localization",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "a63145ac904cc93ee553d0cfb8746406d1b4264d",
+      "author": "Tom Moore",
+      "author_login": "ayrton04",
+      "date": "2026-04-30T09:58:15Z",
+      "message": "Fixing rosdoc (#970)\n\n* Fixing rosdoc"
+    },
+    {
+      "sha": "edb8191dbafa76a65818f7e5bd8e88539653f7ae",
+      "author": "Manuel Wopfner",
+      "author_login": "mwopfner",
+      "date": "2026-04-28T12:35:05Z",
+      "message": "move conf.py to subfolder so that rosdoc2 works (#969)"
+    },
+    {
+      "sha": "d12dd0dd0e92f20c762c726a7f2a2b127cdf2567",
+      "author": "Jay Herpin",
+      "author_login": "JayHerpin",
+      "date": "2026-04-09T14:23:57Z",
+      "message": "Adding publishing of an REP-105 compliant ECEF transform (#948)\n\n* Adding publishing of an REP-105 compliant ECEF transform"
+    },
+    {
+      "sha": "0f89a0c4dd21e19ab977c1e44a18c75bb5ac92ed",
+      "author": "Jay Herpin",
+      "author_login": "JayHerpin",
+      "date": "2026-04-06T09:40:38Z",
+      "message": "Fix negative time crashes in Rolling (port of #954) (#964)\n\n* Fix additional negative time issues in ROS Kilted\n\nThe previous fix (e992754) addressed some Time constructor calls but\nmissed additional code paths:\n\n1. getFilteredAccelMessage(): Removed redundant rclcpp::Time() wrapper\n   around filter_.getLastMeasurementTime() which already returns an\n   rclcpp::Time with RCL_ROS_TIME clock type. Now matches the pattern\n   used in getFilteredOdometryMessage().\n\n2. preparePose(): Added RCL_ROS_TIME clock type to Time constructor\n   calls for lookupTransformSafe(), matching the pattern used in\n   navsat_transform.cpp from commit e992754.\n\nThese paths are only exercised with specific configurations (e.g.,\nacceleration output enabled, certain frame transform setups), which\nis why they weren't caught in the original fix.\n\n* Fix negative time crash in periodicUpdate clearExpiredHistory\n\nGuard against subtracting history_length_ from last_measurement_time\nwhen last_measurement_time is smaller, which results in negative time\nand throws an exception in rclcpp::Time.\n\nThis occurs during simulation startup when the filter has received\nmeasurements but hasn't been running long enough for history_length_\n(default 0.5s) to have elapsed.\n\n* Address PR review feedback\n\n- Revert unintentional removal of rclcpp::Time cast in getFilteredAccelMessage\n- Add clarifying comment for negative time point prevention check\n\n---------\n\nCo-authored-by: Jay Herpin <jherpin@metalsharkboats.com>"
+    },
+    {
+      "sha": "c17e3c7e2370216389c9ac51c4b929a6972422d0",
+      "author": "Boopesh",
+      "author_login": "BOOPESH-foxy",
+      "date": "2026-03-11T16:46:26Z",
+      "message": "Implement Lifecycle Node Support for EKF and UKF nodes (#959)\n\n* Implement Lifecycle Node Support for EKF and UKF nodes"
+    },
+    {
+      "sha": "c7e4b90cd1b9968db0cdd1a83c2afebd8b91c476",
+      "author": "Tom Moore",
+      "author_login": "ayrton04",
+      "date": "2026-03-06T10:58:28Z",
+      "message": "Ignoring vscode"
+    },
+    {
+      "sha": "4a3c7792f99f0f39a0a684d58f6d63e36642f3fd",
+      "author": "Sybren Kappert",
+      "author_login": "sybrenkappert",
+      "date": "2026-03-06T10:38:56Z",
+      "message": "Fix discrepancy between tf and odometry/filtered when world_frame is set to map_frame (#939)\n\n* Improve baselink odom transform lookup\n* New transform_timeout_odom_bl parameter and documentation (#939)"
+    },
     {
       "sha": "242342aa9e5b72aee5ce91f4d1ce700baac2d6b5",
       "author": "Jonas Otto",

@@ -1,12 +1,1112 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T12:07:41Z",
+    "fetched_at": "2026-05-06T19:20:30Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "automatika-robotics",
-    "repo": "ros-agents"
+    "repo": "ros-agents",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "3aa778cb5350593f96d7aea92727113c6968879f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-06T12:58:18Z",
+      "message": "0.7.2"
+    },
+    {
+      "sha": "b135f8dee2f695d195e90b0300dd4ee6ef173fad",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-06T12:58:10Z",
+      "message": "(chore) Adds CHANGELOG"
+    },
+    {
+      "sha": "26596fa10920817339523b09de127bb9d919b391",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-06T07:03:05Z",
+      "message": "(chore) Updates complete agent recipes"
+    },
+    {
+      "sha": "8751380494c7a5032abe9b404b709f24d06fb725",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-04T21:13:52Z",
+      "message": "(chore) Updates tool calling and go to x recipes to use memory"
+    },
+    {
+      "sha": "1560a9d07f5646faea70a8030a8f20a76393aeab",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-04T10:57:18Z",
+      "message": "(feature) Enables passing component actions as tools to the llm component\n\n- Executed through service calls"
+    },
+    {
+      "sha": "9517fc39569f4c3cc7b01337fba004ab99364958",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-04T10:55:43Z",
+      "message": "(refactor) Makes response handling from component action execution a utility"
+    },
+    {
+      "sha": "b2407531e8944e067022fdc9ba18577b33faa2a7",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-03T09:35:33Z",
+      "message": "(chore) Updates go to x recipe to use the memory component"
+    },
+    {
+      "sha": "3cd0668c6eb43a4483e677a40c91c969859ba7fe",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-03T09:35:01Z",
+      "message": "(fix) Fixes registering memory tools with llms before lifecycle configuration"
+    },
+    {
+      "sha": "36a687e4a1ee7ce64ee47897e35c7bc5361806e9",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-03T09:04:01Z",
+      "message": "(chore) Updates tool calling recipe to use the memory component"
+    },
+    {
+      "sha": "a52e3e1cb3c56a42bf73dfab15ae39c940d65995",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-03T08:57:49Z",
+      "message": "(chore) Updates semantic map recipes to use the memory component"
+    },
+    {
+      "sha": "9c47753b342b43f19e57bec702eb4a503f8bb432",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-02T13:36:11Z",
+      "message": "0.7.1"
+    },
+    {
+      "sha": "d68817df7bcef8b282dc2d25e1cec6e9559a6636",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-02T13:35:23Z",
+      "message": "(chore) Adds CHANGELOG"
+    },
+    {
+      "sha": "db1e2896128774b9e40bffc0ef94365f4ec40581",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-02T09:12:58Z",
+      "message": "Merge pull request #28 from automatika-robotics/feature/emem"
+    },
+    {
+      "sha": "6c134ad4be6ea871c89201025e61c3cd7f4954da",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-01T22:16:36Z",
+      "message": "(chore) Updates docstring and adds clarifying comments"
+    },
+    {
+      "sha": "30b93b3008d4f05d8d8e11c74b5dadce83abae63",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-05-01T22:05:45Z",
+      "message": "(fix) Removes unused memory config param"
+    },
+    {
+      "sha": "256b2e289fa4a7a4426fe2005ad68134ef20058c",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T13:18:22Z",
+      "message": "(fix) Fixes CI again"
+    },
+    {
+      "sha": "71d687fd4bea5e2a308b6c29c2741e25bc14f6fa",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T13:12:35Z",
+      "message": "(fix) Fixes CI tangle"
+    },
+    {
+      "sha": "b75dad5ce8070d6746ec6f2918729d6a2a171ff5",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T13:03:17Z",
+      "message": "(chore) Updates testing CI"
+    },
+    {
+      "sha": "89fdbc725a3a728bff79b5d9a2c79c925562f01d",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T12:53:00Z",
+      "message": "(fix) Fixes CI for new sugarcoat version"
+    },
+    {
+      "sha": "16dc75d422dd87008c6492f7560dcd30d9c50bd0",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T12:39:16Z",
+      "message": "(chore) Bumps minimum sugarcoat version"
+    },
+    {
+      "sha": "eb5f5d9b3c6b829d0e97e17bccfc47d92678e762",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-20T09:44:43Z",
+      "message": "(fix) Fixes CI for humble numpy version clash"
+    },
+    {
+      "sha": "5020bffdc65d4f253d14f62266ff2e11f5425aca",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-20T09:00:57Z",
+      "message": "(fix) Fixes cortex tests based on behavioral actions registration change"
+    },
+    {
+      "sha": "9890c486386e42d543759ddbe0d29c546d147dea",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-20T08:47:11Z",
+      "message": "(chore) Adds emem installation to the CI"
+    },
+    {
+      "sha": "cb7283a46d59a3b7a4e3b308f81a5edf93bf4f27",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-20T08:34:57Z",
+      "message": "(chore) Adds test for memory component"
+    },
+    {
+      "sha": "f74a397aab3483e4d7fbfa73df809a12cf511313",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-20T08:30:45Z",
+      "message": "(chore) Adds an example recipe for using cortex with memory"
+    },
+    {
+      "sha": "d07692573371be09d1f39406e43ef76ab3b65784",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-19T11:38:47Z",
+      "message": "(chore) Adds both component level and launcher level failure recovery in multiprocessing example"
+    },
+    {
+      "sha": "97cc257c1bbdf9425fccd7f2df61da2e9bb6ccc4",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-19T11:25:31Z",
+      "message": "(chore) Updates example recipe for upstream api change"
+    },
+    {
+      "sha": "aa8ea3b1cbab2eea51c68b7e5d26eb8cfa0389e8",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-18T16:23:32Z",
+      "message": "(chore) Updates docstrings. Adds deprecation for MapEncoding component in favour of memory component"
+    },
+    {
+      "sha": "8d7eb95048c0f77d0530fe75e3abe10b9fefe2e6",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-17T16:00:23Z",
+      "message": "(fix) Reorder registration of behavioral actions from the script in order to not be overridden in parent monitor"
+    },
+    {
+      "sha": "0d1b0bfce8bbd285cc76fd586fdf474415e3b7f3",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-16T05:58:52Z",
+      "message": "(feature) Augments memory prompt for interoception tools"
+    },
+    {
+      "sha": "0324b159dc394b00519c4bd818a618969f87a223",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-15T17:24:16Z",
+      "message": "(feature) Adds mem layer alias for map layers with internal state flag for interoception topics"
+    },
+    {
+      "sha": "eb35dff8e38570a335fb00033439ea0e90b263d4",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-15T14:26:50Z",
+      "message": "(feature) Adds memory specific planning prompt augmentation"
+    },
+    {
+      "sha": "a9114e2d19714af808707a1f746dc9a1d6d271cc",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-15T13:52:23Z",
+      "message": "(feature) Adds better failure handling in cortex for task summary"
+    },
+    {
+      "sha": "da3e3617986ae8ea436cb7307a7a6aedb5b7b4b0",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-15T11:10:38Z",
+      "message": "(feature) Adds serialization, deserialization of clients for memory component"
+    },
+    {
+      "sha": "afd13f7c2ceda37eea2dfe07ac0faf82d50c67c6",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-15T11:10:08Z",
+      "message": "(chore) Updates test for cortex"
+    },
+    {
+      "sha": "f317f0457f5089c8155de3edaa434f6530927b9a",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-15T11:08:04Z",
+      "message": "(fix) Fixes init/deinit of ollama based embedding models"
+    },
+    {
+      "sha": "ab79ac59ece95322d2b3aa541afba0cc3efc15c5",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-15T08:37:10Z",
+      "message": "(feature) Adds classification in memory component actions for planning and execution actions"
+    },
+    {
+      "sha": "993a199c09876d167ea571572d4a5526f3e943df",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-15T08:36:39Z",
+      "message": "(feature) Updates cortex to utilize executed component action outputs and replan if the plan has not fully executed"
+    },
+    {
+      "sha": "d69bcafb8c91933ce7b76f4a2c6598071c7b12c2",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-15T08:35:31Z",
+      "message": "(feature) Overrides component action decorator to differentiate between planning and execution actions in agents"
+    },
+    {
+      "sha": "2134d438a38f2db2d404654bb8abec1c5d9ed4d0",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-15T08:34:35Z",
+      "message": "(feautre) Changes component actions and fallbacks to raise errors and return meaningful responses on happy path"
+    },
+    {
+      "sha": "16dd5bd3ff2f72a5b4098ed8060049102f6d8f84",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-14T08:05:49Z",
+      "message": "(feature) Adds a store specific memory method for cortex to write arbitrary runtime memories"
+    },
+    {
+      "sha": "37be297209ca9c78a42c77c4c00097fd904903c4",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-14T08:05:16Z",
+      "message": "(feautre) Adds information about perception layers in the memory components inspect method"
+    },
+    {
+      "sha": "94d389c3344952e2986c5287ee5e0bbb59317c68",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-14T07:43:45Z",
+      "message": "(feature) Adds memory component using emem that exposes basic memory management tools as component actions"
+    },
+    {
+      "sha": "2cc22efaa7eeb5663c2c50d9d9b668dff6bd783b",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T19:46:01Z",
+      "message": "(fix) Removes unused imports"
+    },
+    {
+      "sha": "e8479c830802378080d13a7cabbb213bf8052a18",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T11:32:31Z",
+      "message": "(chore) Removes safe_restart from base component as it has been upstreamed in sugarcoat"
+    },
+    {
+      "sha": "c89ba61f6917110e2aa275d2f97982240f6a8bc0",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T20:42:09Z",
+      "message": "0.7.0"
+    },
+    {
+      "sha": "541a72a38fd14a3ba9c2a96676afab3a0d9932df",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T20:41:49Z",
+      "message": "(chore) Adds CHANGELOG"
+    },
+    {
+      "sha": "748cf4f7bbc4a88c1df7299079b55e4baf4eba4e",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T20:09:14Z",
+      "message": "(feature) Adds an optional output topic in cortex for capturing outputs when an action is not needed"
+    },
+    {
+      "sha": "6ef6f94e8b2153e2425db49880b440c94c9b60c6",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T19:26:35Z",
+      "message": "(docs) Updates docs for component actions setup"
+    },
+    {
+      "sha": "37e26d292d7f89ee0a8b7a18d85245c0de876ab5",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T19:12:32Z",
+      "message": "Merge pull request #25 from automatika-robotics/feature/cortex"
+    },
+    {
+      "sha": "0a4ce0bc0db613f7f1d76d4338b6f31f5b7f18cd",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T19:03:06Z",
+      "message": "(fix) Adds error handling for component action parsing in cortex"
+    },
+    {
+      "sha": "e6140a061518ccd12c993d2eb06bc14e166d2ce2",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T16:09:38Z",
+      "message": "(chore) Changes deb packaging workflow to run on main"
+    },
+    {
+      "sha": "38b06ca35e4f4ab69fead6a2d697bd9e4a822e2f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T16:04:58Z",
+      "message": "(chore) Bumps up required sugarcoat version"
+    },
+    {
+      "sha": "64da73125459d317375a95b407c13ba5e4f338db",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-10T15:26:26Z",
+      "message": "(fix) Fixes commented out model client name"
+    },
+    {
+      "sha": "fe0005fe43257349c2024d8eee752be29ceb13b5",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-08T19:12:55Z",
+      "message": "(fix) Fixes model class type check in roboml client"
+    },
+    {
+      "sha": "41e613efd5da61dcf09db01fe7baa515d9938717",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-08T16:59:50Z",
+      "message": "(refactor) Uses utility method from sugarcoat to get decorated methods in cortex"
+    },
+    {
+      "sha": "4a6fab671749e900cb398bcedb4706acec7406d4",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-08T14:46:18Z",
+      "message": "(fix) Stops any active action clients when component is deactivated"
+    },
+    {
+      "sha": "3bd01ae0bd9319ceffc99b1ad1c3c3c6f83961f9",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-07T16:24:39Z",
+      "message": "(feature) Adds Action goal final status to Cortex feedback lines"
+    },
+    {
+      "sha": "1786a355d825a951040ebe87fb4715f161685c34",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T14:47:04Z",
+      "message": "(fix) Adds goal cancellation in task when waiting for async action clients to finish"
+    },
+    {
+      "sha": "2821f6d850eb033bf9ab3c6c3657b081d2c7ce39",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T14:41:38Z",
+      "message": "(fix) Changes post execution async loop label"
+    },
+    {
+      "sha": "a14aedec8e01e04b4672a9e0307430f333fb3d68",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T14:28:22Z",
+      "message": "(refactor) Adds action name for cortex and refactors main action loop"
+    },
+    {
+      "sha": "6096ff8b389297d484e24a99914a56167077ee77",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T14:18:47Z",
+      "message": "(fix) Fixes converter for detections message to handle empty detections"
+    },
+    {
+      "sha": "11d3b048dfa74cf06c371023fc2c76cf7b00f52b",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T13:48:14Z",
+      "message": "(chore) Updates cortex agent example to use roboml"
+    },
+    {
+      "sha": "545e0836767d9784c15f7708b6d87b296348e7ba",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T13:44:46Z",
+      "message": "(feature) Adds tracking action to vision component"
+    },
+    {
+      "sha": "c9004547f95569eec1b36ad52e3bcfbd2cf9c705",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T13:44:27Z",
+      "message": "(fix) Fixes publishing to multiple output topics in model component"
+    },
+    {
+      "sha": "d58ddc22ffb7a56093cd05445abfccd8eee28a39",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T13:44:05Z",
+      "message": "(feature) Adds a safe restart context manager to base component"
+    },
+    {
+      "sha": "9045eef52ed34381412c3bd91b57c748098b9224",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T13:43:34Z",
+      "message": "(fix) Fixes sender for tracking based on new roboml api"
+    },
+    {
+      "sha": "834cd866fe85aff3317cf7170f1537439a9bef85",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T11:49:23Z",
+      "message": "(chore) Removes redundant tests for config params"
+    },
+    {
+      "sha": "7e4b1bb4188ddd41658ffc41249e9cf503936885",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T11:42:10Z",
+      "message": "(chore) Fixes CI for humble (python 3.10)"
+    },
+    {
+      "sha": "b93e0c2455699e61c6deddb54b268a27002e4439",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T11:36:10Z",
+      "message": "(chore) Adds CI workflow to run tests"
+    },
+    {
+      "sha": "8627c19a22e7adc68036429cf8cf6525ea0d2182",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-07T07:09:51Z",
+      "message": "(feature) Adds a describe action to the vlm component"
+    },
+    {
+      "sha": "52cda00574bb23ad44d8aed5d4cd0964f5e94c1c",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-05T20:32:54Z",
+      "message": "(chore) Updates minimal required sugarcoat version"
+    },
+    {
+      "sha": "39627b9d9660744fd7adc7506fcb44df9a4891da",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-04T19:26:59Z",
+      "message": "(fix) Standardizes param name in POI publishing"
+    },
+    {
+      "sha": "8f25283a435d8d43fadb9d29380fd3187b312b8e",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-03T14:12:42Z",
+      "message": "(fix) Increases default max token limits"
+    },
+    {
+      "sha": "4fd0aad90f1422ff27e1edc9ab73f6b0382b308f",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-03T14:11:45Z",
+      "message": "(feature) imports sugarcoat util for formatting ROS messages into strings"
+    },
+    {
+      "sha": "521ac7e313d900d6b3ebbbccce8665c892f6ba0f",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-03T14:10:49Z",
+      "message": "(fix) Fixes monitoring ongoing actions and feedback status update for step decision"
+    },
+    {
+      "sha": "cd021f1b9e1834a517b3cc006228f6c92cb65856",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-03T10:18:02Z",
+      "message": "(fix) Fixes return value when sending action goal to component"
+    },
+    {
+      "sha": "8ced885ef08fc3ac8441a12486c78b50288f91be",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-03T09:20:26Z",
+      "message": "(feature) Adds async execution of action clients and monitoring using the main action loop\n\n- Executor llm calls return a CONTINUE token for ongoing actions"
+    },
+    {
+      "sha": "19ca71546fef1022e4f4aadce79e300d73fd1104",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-03T08:17:02Z",
+      "message": "(feature) Adds helper methods to monitor ongoing action clients and cancel their goals"
+    },
+    {
+      "sha": "cfb5ded049c10b67114e017fedccf638174bdc1c",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-03T07:34:12Z",
+      "message": "(fix) Adds fixes for python3.8 compatibility"
+    },
+    {
+      "sha": "e79c9d52bd32783707b01a13dfaededc31287b49",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-02T13:00:02Z",
+      "message": "(refactor) Updates examples for new roboml api"
+    },
+    {
+      "sha": "646067da7a0d1f91888025b3a5fde0e122aa5739",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-02T12:44:40Z",
+      "message": "(refactor) Updates conversational agent recipes for new roboml api"
+    },
+    {
+      "sha": "1f1ca5cf2db963ef2b6cc86614cf96d4592ebdb7",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-02T14:11:44Z",
+      "message": "(fix) Fixes argument name typo"
+    },
+    {
+      "sha": "0d8d0f7a63af60793a7480d15b12bd54575fd7e3",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-02T12:19:01Z",
+      "message": "(refactor) Changes multiprocessing agent recipe for new roboml api"
+    },
+    {
+      "sha": "a4e4cb2a5071437628c69974ff8445b0bcbe61be",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-02T09:36:18Z",
+      "message": "(feature) Enables registering component additional ROS entrypoints as system tools\n\nRegisters any additional services and action servers in component.get_ros_entrypoints as additional system tools."
+    },
+    {
+      "sha": "dbff5d373476990967e24ecd6c921dcedd278314",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-02T07:22:25Z",
+      "message": "(feature) Updates model definitions and default checkpoints based on new version of RoboML"
+    },
+    {
+      "sha": "6908a494a01d848b2bdbfd86cada7f763fa61bd9",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-31T19:31:53Z",
+      "message": "(fix) Fixes inspect component when using the components inspect component\n\n- Writes inspect component for model components"
+    },
+    {
+      "sha": "7c936d27075ab1a926d702bec0787ab505817d1a",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T16:45:32Z",
+      "message": "(refactor) Uses inspect_component methods from sugarcoat"
+    },
+    {
+      "sha": "e56a0fa189b92f0cb36ae7252ad11853e0575f33",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-31T14:22:45Z",
+      "message": "(refactor) Avoids adding lifecycle methods from cortex execution tools"
+    },
+    {
+      "sha": "16681edcbb845771ed08676c67558f57eba2ce5e",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-31T13:53:55Z",
+      "message": "(refactor) Uses utility method from sugarcoat for parsing action msgs for cortex"
+    },
+    {
+      "sha": "5a49ec1b1139144a1ba4c8a7ab359f40dab2b040",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T13:26:33Z",
+      "message": "(fix) Fixes Cortex component name"
+    },
+    {
+      "sha": "03c33910fe53803b4ec6e54b829fd9957c065d59",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-31T12:32:45Z",
+      "message": "(fix) Removes unnecessary config validator for stt"
+    },
+    {
+      "sha": "8ebffea203c6b80457c8e5c669beaef32714bf3a",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-31T12:32:18Z",
+      "message": "(fix) Fixes empty buffer inference call in stt"
+    },
+    {
+      "sha": "12804520130c57cc9dc20703df832ef1d8088a11",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-31T09:19:10Z",
+      "message": "(refactor) Simplifies text to speech playback pipeline for less jitter"
+    },
+    {
+      "sha": "c00f45f563da7d97fc129b8db724614192b48934",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-31T09:17:51Z",
+      "message": "(refactor) Makes custom actions optional in cortex"
+    },
+    {
+      "sha": "3b5ddfe07c35d957d594d5b20e5a5732eb5623b9",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T15:51:58Z",
+      "message": "(fix) Calls setting up additiona internal actions in Launcher only if Cortex is used"
+    },
+    {
+      "sha": "bab9f60a6a3662e82b1950d61c60ad830b68d887",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T15:41:10Z",
+      "message": "(fix) Handles empty additional actions case in Cortex"
+    },
+    {
+      "sha": "dbc8b7a715be4163e2eb6125bece1c2294a13e4a",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T14:37:23Z",
+      "message": "(fix) Fixes error in assigning internal event actions"
+    },
+    {
+      "sha": "5dbf3c80c0552e9074daaf367ec0a408c0ff2a70",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T14:16:19Z",
+      "message": "(fix) Implements internal actions dispatch without using additional event topics"
+    },
+    {
+      "sha": "2fb08c26c7d61f6095e649f6505fe2e1d3f20f84",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T14:08:27Z",
+      "message": "Merge branch 'feature/cortex' of github.com:automatika-robotics/ros-agents into feature/cortex"
+    },
+    {
+      "sha": "05ca7abade1a57cef59b3e48abd9801da6f9b7dc",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T14:08:24Z",
+      "message": "(feature) Adds internal events setup to cortex launch"
+    },
+    {
+      "sha": "696d6f9b5c675ed523343a39f50f88af082830f8",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T14:07:39Z",
+      "message": "(fix) Fixes say action for abrupt stopping of play on device thread\n\n- Adds elaborate descriptions of optional params in component action description for vision"
+    },
+    {
+      "sha": "df09147eb156261d32743be212351c6093d3b36e",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T13:29:11Z",
+      "message": "(refactor) Removes unncessary output topics in cortex"
+    },
+    {
+      "sha": "2bd2fc716577a5f07db7caa13eb05e63455098a5",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T12:47:55Z",
+      "message": "(fix) Fixes actions in text to speech to correctly follow component action format"
+    },
+    {
+      "sha": "0057abe7d8a3d4b0aff9808e7882bbb8ed1ffe74",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T11:33:15Z",
+      "message": "(feature) Adds multistep planning loop\n\n- Separates planning and execution tools\n- inpection is used only in planning loop\n- execution handles failures when missed by llm"
+    },
+    {
+      "sha": "af799cd6dcb5e88347265da29fea96f0dd22b25f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T11:26:00Z",
+      "message": "(chore) Locks methods not implemented in VLA component"
+    },
+    {
+      "sha": "f9aa256ad24a3cd9ced4baa9c0892415ce8f7404",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T07:51:14Z",
+      "message": "(fix) Fixes tool calling for string args in llm component"
+    },
+    {
+      "sha": "8e5267976bef938468eb87af8cc2b2aab178d38f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T07:43:46Z",
+      "message": "(fix) Fixes json args parsing from llm tool calls"
+    },
+    {
+      "sha": "71bf5da5e433fe2e32f23e6ebc2bb746c249b3e5",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T07:41:31Z",
+      "message": "(fix) Fixes cortex init in launcher"
+    },
+    {
+      "sha": "0dd92ea624856d401c9cc57b9b8c1c2755ef9c8a",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T06:43:13Z",
+      "message": "(fix) Fixes local model download cache paths"
+    },
+    {
+      "sha": "a36b78e21e81136956b78bbba5bfbaabb7ed3168",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-29T13:36:52Z",
+      "message": "(fix) Fixes handling the update_parameter service response in cortex"
+    },
+    {
+      "sha": "dae983008399375102bd8c959ea002f51319c993",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-29T13:19:28Z",
+      "message": "(feature) Adds component config params inspection to _inspect_component"
+    },
+    {
+      "sha": "9c7374ed969c7a2e957aa29b2febdf7e995b2b91",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-29T13:11:59Z",
+      "message": "(feature) Registers tools in Cortex for sending Goals to any available component Action Server"
+    },
+    {
+      "sha": "7e1cc94041361c8132023ea0ed9f2a3a174a0ecf",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-29T10:34:43Z",
+      "message": "(refactor) Adds a meaninful action name to the VLA component"
+    },
+    {
+      "sha": "00d9b7153adbb48e43f7db5b3f1b34e504f46640",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-29T09:40:46Z",
+      "message": "(feature) Adds running component actions as service call and captures their output for subsequent steps"
+    },
+    {
+      "sha": "3acfbd95bdbc409c6da11f7012d0734f46ca6d4e",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-26T15:04:44Z",
+      "message": "(feature) Adds tool registration from component tools and adds inspect component tool to cortex"
+    },
+    {
+      "sha": "488399ba34177ec72f3ff1cfa7b1d9d5311efb2b",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-26T12:53:56Z",
+      "message": "(feature) Adds tool descriptions to available component actions"
+    },
+    {
+      "sha": "ba0dfb19e142f304411b405097893413310cbec4",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-24T09:33:00Z",
+      "message": "(chore) Adds tests for refactor of cortex"
+    },
+    {
+      "sha": "cd89924f696245de2732fda5711848cf7a1e0851",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-24T09:32:39Z",
+      "message": "(feature) Adds planning and execution phases to cortex"
+    },
+    {
+      "sha": "323477add5b399351483e85d6f53a508054732bc",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-23T14:38:21Z",
+      "message": "(fix) Fixes Cortex implementation of the internal system monitor"
+    },
+    {
+      "sha": "4e25c1c65824c4d5a5b44312af20d367657e425d",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-23T14:38:00Z",
+      "message": "(feature) Extends the base Launcher to use the Cortex component as a monitor"
+    },
+    {
+      "sha": "917078517bd74e2480bb2a98f5515dd12245e343",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-22T16:15:17Z",
+      "message": "(feature) Adds Cortex, the master planning and execution node"
+    },
+    {
+      "sha": "d45fc00bf927b396a75f469fab9d29251e5efef8",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-22T16:14:49Z",
+      "message": "(refactor) Moves strip think token to utilities"
+    },
+    {
+      "sha": "a4fbfebafb766bb238b2cbb66c839e04d0ab0d21",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-22T16:14:10Z",
+      "message": "(feature) Adds feedback to VisionLanguageAction feedback msg"
+    },
+    {
+      "sha": "e5524d4e0a9ecafad648156ebba1d540b49edabd",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-21T03:38:58Z",
+      "message": "0.6.0"
+    },
+    {
+      "sha": "c02481f5fcaa46505e1b995861fbcfabb1726d80",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-21T03:38:10Z",
+      "message": "(chore) Adds CHANGELOG"
+    },
+    {
+      "sha": "de952d7903b37d251126337e25a99b270be2098c",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-19T15:25:20Z",
+      "message": "Merge pull request #24 from automatika-robotics/feature/local_models"
+    },
+    {
+      "sha": "4f11dd88cbbfe5e1023cd745df6648fe2ec8004a",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-19T11:20:48Z",
+      "message": "(docs) Adds advanced guides"
+    },
+    {
+      "sha": "e5cd413741db51e3b1dc4fb4ef5b019ff201e214",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-19T09:01:09Z",
+      "message": "(fix) Removes unused imports"
+    },
+    {
+      "sha": "45f9ce5c9e0eb637502044e65f07a542d3da2035",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-19T08:58:18Z",
+      "message": "(fix) Fixes local stt test"
+    },
+    {
+      "sha": "e5ad8270126c2a28a652c5b968f58333347809f8",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-17T09:25:05Z",
+      "message": "(docs) Updates readme"
+    },
+    {
+      "sha": "dda5b5b53ec19ce71a16a20211dda5abab2ce57d",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-17T08:53:37Z",
+      "message": "(docs) Updates developer docs and readme"
+    },
+    {
+      "sha": "a87390a787335a822c90f8309670e2154113976d",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-17T06:59:06Z",
+      "message": "(docs) Adds developer docs"
+    },
+    {
+      "sha": "f76a603b48ed967e26e47493efe91db27de75d19",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-16T11:53:11Z",
+      "message": "(fix) Fixes local stt api for sherpa onnx"
+    },
+    {
+      "sha": "bd69f459e2175f613a2002de3a4b0aaddcd5931c",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-15T18:44:43Z",
+      "message": "(fix) Fixes local tts output"
+    },
+    {
+      "sha": "27af680035d97c25f0bcf23332a5323d7694000a",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-15T18:19:12Z",
+      "message": "(fix) Fixes passing params to local tts"
+    },
+    {
+      "sha": "8ddb1d0c39c108ba8441a87d4fc468ecf26a16cf",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-15T17:50:50Z",
+      "message": "(refactor) Adds sherpa-onnx for stt and tts local models"
+    },
+    {
+      "sha": "565b416da8aed58e3679dbd58748df023439d642",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-15T14:37:54Z",
+      "message": "(refactor) Adds ggml based local llm and vlm models with llama cpp"
+    },
+    {
+      "sha": "080df9e8f33a477933d9b1fef006dc16fa9e3ddb",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-15T12:33:09Z",
+      "message": "(feature) Adds config option to strip think tokens"
+    },
+    {
+      "sha": "ed5c01076f42e7eddb5b9748db00afdefae87c53",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-15T11:58:35Z",
+      "message": "(fix) Updates error message for onnxruntime_genai"
+    },
+    {
+      "sha": "a5578ae873f5faa876465b050f1899f935152aaa",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-15T11:55:37Z",
+      "message": "(refactor) Updates local llm to use the latest ort api"
+    },
+    {
+      "sha": "566a0ac58de7dbefae1e1eeece8e1cf57fb1f544",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-15T11:21:21Z",
+      "message": "(fix) Another fix to onnxruntime provider for local llm"
+    },
+    {
+      "sha": "9f91b55abf0cddd7b6ad330a99915ca9b43ad0be",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-15T10:58:58Z",
+      "message": "(fix) Fixes handling of error when loading onnxruntime-genai"
+    },
+    {
+      "sha": "85c0fac614efadb03c9833a698b371572fc60c95",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-15T10:53:51Z",
+      "message": "(fix) Fixes execution provider setup when executor is set to be cpu"
+    },
+    {
+      "sha": "164226bda67b3d4c88eacb84fa5b0386439b484b",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-15T10:08:40Z",
+      "message": "(fix) Changes default local llm model"
+    },
+    {
+      "sha": "64639842ec9c4a3f29d92f89f9942741027dbd3c",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-14T07:38:51Z",
+      "message": "(refactor) Standardizes local model handling in vision model"
+    },
+    {
+      "sha": "1e153d0052c74ac6f4c8a17e540abd487a03a7d1",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-14T07:10:45Z",
+      "message": "(docs) Updates fallback example and adds new local model fallback recipe"
+    },
+    {
+      "sha": "a189e7ddd2ead7af7755003ae97d117cfe993867",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-14T07:10:23Z",
+      "message": "(feature) Adds fallback_to_local as a model component action for switching to local model on the fly"
+    },
+    {
+      "sha": "16e8f7ec4f902fd478a9aff275cd6c26039c5de2",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-13T17:40:48Z",
+      "message": "(chore) Adds markers for running tests that require model serving"
+    },
+    {
+      "sha": "be5a0816c00b71d987f837c84192dd28ddd750e0",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-13T17:40:19Z",
+      "message": "(chore) Adds comprehensive test coverage for components"
+    },
+    {
+      "sha": "339c63002462a4847930360af3621de5286be84f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-13T17:40:00Z",
+      "message": "(fix) Fixes bug in model components"
+    },
+    {
+      "sha": "ebc5a2fae8db39dc5e43914c81998e81afde923f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-13T15:57:11Z",
+      "message": "(fix) Fixes init of local LLM in semantic router for multiprocessing setup"
+    },
+    {
+      "sha": "a1e6398cb0e64befcecb1c30648dcbcf74d19db9",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-13T15:53:31Z",
+      "message": "(feature) Adds local models for STT and TTS"
+    },
+    {
+      "sha": "bc415b4fa70bb4fde0626ab54097a52ead56d082",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-13T15:53:04Z",
+      "message": "(feature) Enables local llm in semantic router component"
+    },
+    {
+      "sha": "dbd8262ddc1977243dcf7debe8ad85dce7f46fd7",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-13T15:52:43Z",
+      "message": "(feature) Adds moondream as local vlm for VLM component"
+    },
+    {
+      "sha": "e0ca10eaf9988d457ba802fc26f1b14f5db6b8e0",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-13T15:51:31Z",
+      "message": "(feature) Adds local llm model for LLM component"
+    },
+    {
+      "sha": "489d75f60eeaafb4f54f2c15c80df614c4ed6eab",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-04T11:47:36Z",
+      "message": "(fix) Adds extra check in rgbd callback"
+    },
     {
       "sha": "a2a71c1845675d4a0fd8869cd5836109359e5cbe",
       "author": "ahr",

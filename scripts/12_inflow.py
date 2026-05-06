@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, date
 from collections import Counter
 
 REFERENCE_DATE = date(2026, 4, 30)   # hard study cutoff
-WINDOW_START   = date(2025, 4, 30)   # exactly one year prior
+WINDOW_START   = date(2025, 5, 1)    # start of first full month
 
 class NewcomersInflow():
     def __init__(self, dataset_folder, csv_folder, min_age_months, filtered_repos_csv):
@@ -231,6 +231,32 @@ class NewcomersInflow():
             print(f"Warning: Unexpected format in {commits_file_path}")
             return Counter()
         
+        # First pass: collect all authors who committed BEFORE the study window
+        pre_window_authors = set()
+        for commit in commits_list:
+            newcomer = None
+            commit_date = None
+
+            if 'author' in commit and 'date' in commit:
+                newcomer = commit['author']
+                commit_date = commit['date']
+            elif 'author_name' in commit and 'author_date' in commit:
+                newcomer = commit['author_name']
+                commit_date = commit['author_date']
+            elif 'commit' in commit and 'author' in commit['commit']:
+                newcomer = commit['commit']['author'].get('name')
+                commit_date = commit['commit']['author'].get('date')
+
+            if commit_date is not None and newcomer is not None:
+                try:
+                    d = datetime.strptime(commit_date, '%Y-%m-%dT%H:%M:%SZ').date()
+                    if d < self.start_date:
+                        pre_window_authors.add(newcomer)
+                except Exception:
+                    continue
+
+        # Second pass: count authors whose first-ever commit to this repo
+        # falls within the study window (i.e. not in pre_window_authors)
         newcomers_list = []
         entry_list = []
 
@@ -241,7 +267,7 @@ class NewcomersInflow():
             # 3. Alternative format: {author_name: "...", author_date: "..."}
             newcomer = None
             commit_date = None
-            
+
             if 'author' in commit and 'date' in commit:
                 newcomer = commit['author']
                 commit_date = commit['date']
@@ -255,17 +281,17 @@ class NewcomersInflow():
             if commit_date is not None and newcomer is not None:
                 try:
                     commit_date = datetime.strptime(commit_date, '%Y-%m-%dT%H:%M:%SZ').date()
-                    
+
                     # Track the latest commit date
                     if self.latest_commit_date is None or commit_date > self.latest_commit_date:
                         self.latest_commit_date = commit_date
-                    
-                    # Only count commits within the study window
+
+                    # Only count within window, and only if author never committed before it
                     if self.start_date <= commit_date <= REFERENCE_DATE:
-                        if newcomer not in newcomers_list:
+                        if newcomer not in pre_window_authors and newcomer not in newcomers_list:
                             newcomers_list.append(newcomer)
                             entry_list.append(commit_date)
-                except Exception as e:
+                except Exception:
                     continue
 
         ordered_entry_list = Counter(entry_list)

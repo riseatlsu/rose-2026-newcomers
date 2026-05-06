@@ -1,12 +1,909 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T12:09:31Z",
+    "fetched_at": "2026-05-06T19:20:40Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "automatika-robotics",
-    "repo": "ros-sugar"
+    "repo": "ros-sugar",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "ef52618fd5da569c1545788ff0b71549c0b6ad7b",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T13:14:54Z",
+      "message": "(chore) Removes rolling from deb package build"
+    },
+    {
+      "sha": "b85e5155ed06a9fe795444ff773200cdfb46e115",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T12:38:19Z",
+      "message": "0.7.0"
+    },
+    {
+      "sha": "f239c7a430d233a7360d5c00a3b538f1fda147f8",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-30T12:36:35Z",
+      "message": "(chore) Adds CHANGELOG"
+    },
+    {
+      "sha": "e1f6bc1fa968cd9d4e31fcdf2f10fd6b0fdde37e",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-22T11:54:39Z",
+      "message": "(chore) Adds tests for base attrs"
+    },
+    {
+      "sha": "cbaf8b1d6d152dc53142fe4ea796212d6fe97304",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-22T11:54:31Z",
+      "message": "(fix) Adds check for any type fields in base attrs"
+    },
+    {
+      "sha": "20658ebb6d86bc6f5344a1ecf7f6cac9d3b82c9c",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-22T09:34:35Z",
+      "message": "(fix) Removes unused code from base attrs serialization"
+    },
+    {
+      "sha": "e153501a68a256d1eacd3db0092a34d66ab6274f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-20T15:07:22Z",
+      "message": "Merge pull request #49 from automatika-robotics/feature/display-action-server-logs"
+    },
+    {
+      "sha": "62fdcb28879342c482f210b7aa7adeaa494594c2",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-20T14:57:33Z",
+      "message": "(chore) Minor update to toasting message"
+    },
+    {
+      "sha": "52afbcaa1c0936dd8226019a2538fa3024b4e9d0",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-20T07:29:27Z",
+      "message": "(feature) Adds display of action server logs in the main logging card (#46)"
+    },
+    {
+      "sha": "e242b5ffb29ac0002e1b37d5d9a44f0e736e553a",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-19T11:27:09Z",
+      "message": "Merge pull request #48 from automatika-robotics/feature/process-crash-recovery"
+    },
+    {
+      "sha": "9f4a8c172162638bb0f9a9d495a5a1e705dd7103",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-19T11:22:48Z",
+      "message": "(fix) Changes sleep time between probe service response checks to 1/loop_rate instead of arbitrary constant"
+    },
+    {
+      "sha": "88c00b2892b5a452c503952a883c44fa83843a7d",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-19T11:02:47Z",
+      "message": "(chore) Updates docstring for launcher"
+    },
+    {
+      "sha": "87f0ea11b3cb81eff5bde84cdde666d1d67be9b3",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-19T10:08:11Z",
+      "message": "Merge branch 'feature/process-crash-recovery' of github.com:automatika-robotics/ros-sugar into feature/process-crash-recovery"
+    },
+    {
+      "sha": "4fa05404c7f57a13b2828bafc867286c11027fae",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-17T16:25:57Z",
+      "message": "(feature) Adds on_process_fail method to launcher that respawns processes\n\n- Adds lifecycle service calling methods in monitor to respawn processes and handle lifecylce transitions\n- Creates unified timer for watching process start for initial launch and failed process launch\n- Uses internal launch actions for emitting the action to launch all components at init"
+    },
+    {
+      "sha": "f8490693688eafb50821caf25cf542ea4f9862db",
+      "author": "Maria Kabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-19T09:58:53Z",
+      "message": "Merge pull request #47 from automatika-robotics/fix/decouple-executor-spin-timeout"
+    },
+    {
+      "sha": "ecd04bd25f54d5548474d480ad18691cbd396af0",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-17T16:25:57Z",
+      "message": "(feature) Adds on_process_fail method to launcher that respawns processes\n\n- Adds lifecycle service calling methods in monitor to respawn processes and handle lifecylce transitions\n- Creates unified timer for watching process start for initial launch and failed process launch\n- Uses internal launch actions for emitting the action to launch all components at init"
+    },
+    {
+      "sha": "efa4420fca217badfc0ac0fe5ad7eafb9bf49679",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-16T17:15:53Z",
+      "message": "(fix) Adds a param to base config for executor spin timeout to decouple it from loop rate"
+    },
+    {
+      "sha": "ef97a1a008bd71480c105d7bb1b53acf548ad86c",
+      "author": "Maria Kabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-14T13:33:27Z",
+      "message": "Merge pull request #45 from automatika-robotics/feature/geometry_ui_element"
+    },
+    {
+      "sha": "5f01a64dd727405274e832378808d94f4d59de5f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-14T11:08:59Z",
+      "message": "(feature) Adds ui display for geometry types when no map element is present"
+    },
+    {
+      "sha": "33d974463d4f1a6f7cc25c3d3873f29fcb32f8ae",
+      "author": "Maria Kabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-14T10:02:11Z",
+      "message": "Merge pull request #44 from automatika-robotics/fix/tf_listerner_timer_callback"
+    },
+    {
+      "sha": "9510d84e288ee9d4b45187b57b5d53d777a1db68",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-14T07:48:13Z",
+      "message": "(fix) Specifies callback in tf listener timer (#43)"
+    },
+    {
+      "sha": "d359c63ebafd75915dc63c9a6cefb769e90a2fbd",
+      "author": "Maria Kabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-14T07:09:34Z",
+      "message": "Merge pull request #42 from automatika-robotics/feature/execute_component_action_with_return_value"
+    },
+    {
+      "sha": "f34e499184002ad96ab17d700fb40f75365fcaf2",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T18:39:32Z",
+      "message": "(chore) Adds testing for execute action service"
+    },
+    {
+      "sha": "46c67f404d25a5264880d78b7f712d1e2981b6b8",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T18:09:22Z",
+      "message": "(feature) Calling the execute method service for component actions now returns the method response"
+    },
+    {
+      "sha": "975bfda575692f5bfb09dfa78f7a589855cb6e47",
+      "author": "Maria Kabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-13T11:56:24Z",
+      "message": "Merge pull request #38 from automatika-robotics/feature/safe_restart"
+    },
+    {
+      "sha": "a5679e1945994e598552e525b591a076bcd9e4ef",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T11:25:05Z",
+      "message": "(fix) Fixes warning logging for rolling"
+    },
+    {
+      "sha": "ae050f277fe8a14ac512f69812efaa5fe09d9bda",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T11:12:03Z",
+      "message": "(chore) Fix CI again"
+    },
+    {
+      "sha": "2e227384a95fa9b2b5bf9bb35087c732c804ba57",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T11:07:48Z",
+      "message": "(chore) Removes numpy from dependancies for testing"
+    },
+    {
+      "sha": "d9cee176a291bd282f1dce7dd73d15535a1376eb",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T10:55:59Z",
+      "message": "(chore) Fixes CI with missing dependancies"
+    },
+    {
+      "sha": "a8db14f1638a04fae39e87a990f16d8e3ff6959d",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T10:51:22Z",
+      "message": "(chore) Fixes CI for tests"
+    },
+    {
+      "sha": "01458c72e531f99af6e95d421078c1a719e7c614",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T10:11:13Z",
+      "message": "(chore) Adds testing CI"
+    },
+    {
+      "sha": "3dc2ca08f75a950b63dc44f1f6efc62c120ed5b5",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T09:10:32Z",
+      "message": "(chore) Adds test for safe restart"
+    },
+    {
+      "sha": "6b59824672f81a5c26f68c2fa6921656db157bb6",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-13T09:10:20Z",
+      "message": "(feature) Adds the safe restart context manager in base component"
+    },
+    {
+      "sha": "e0d6b19da843d4a698fd23f3cb26a2430f469202",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T16:00:06Z",
+      "message": "0.6.1"
+    },
+    {
+      "sha": "9d5cfaa12dd28eb915eeff0a42d92cdb400d47bb",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T15:59:52Z",
+      "message": "(chore) Adds CHANGELOG"
+    },
+    {
+      "sha": "5409ff5c9e4a6338095ff164d30d4fcafd5e24a6",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T15:26:58Z",
+      "message": "Merge pull request #33 from automatika-robotics/feature/generic_condition_events"
+    },
+    {
+      "sha": "74eba462667f426f4ea7e9b155515635b66dc062",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-11T14:46:46Z",
+      "message": "(docs) Adds a more comprehensive guide for the internal events-actions system design"
+    },
+    {
+      "sha": "9acde2a0f891b1eb2ef4069dd46414c19a209fc2",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-11T08:13:11Z",
+      "message": "(chore) Fixes comments in test file"
+    },
+    {
+      "sha": "5f9f89273ebec6b91ff776d31acdd68e00f9157e",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-10T15:46:10Z",
+      "message": "(fix) Fixes setting previous trigger value on on_change events"
+    },
+    {
+      "sha": "098ba918d02ad2a30e3498749e495458d9f0492f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-10T14:17:08Z",
+      "message": "(fix) Adds guard to avoid redundant checks for handle once events"
+    },
+    {
+      "sha": "cbd8f6000e85436129fffb619e6f4070f6904061",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-10T14:16:44Z",
+      "message": "(chore) Adds todo for process fail recovery implementation"
+    },
+    {
+      "sha": "32c1738de60ded0f8490b348aaa147fc07d10f3e",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-10T12:50:21Z",
+      "message": "(feature) Adds tests for generic events with and without dynamic arguments for Actions"
+    },
+    {
+      "sha": "fa8c3880f947a719f1041fb257e856fe632a16b9",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-10T12:49:52Z",
+      "message": "(feature) Adds generic events management to Monitor"
+    },
+    {
+      "sha": "c81c493311cfbde7df8511619569bf30950b9d75",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-10T12:48:51Z",
+      "message": "(refactor) Removes overhead of serializing/deserializing events in Monitor"
+    },
+    {
+      "sha": "9f7c8377c53336213d9d57406d7da3d271867816",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-10T12:47:42Z",
+      "message": "(feature) Adds support for constructing event conditions using generic methods in the recipe polled at a given check_rate"
+    },
+    {
+      "sha": "1536b47cf9420b782520cf6796c08d8f75af5774",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-09T20:52:42Z",
+      "message": "Merge pull request #32 from automatika-robotics/feature/system_manifest"
+    },
+    {
+      "sha": "957d62dc548b0932ce22d9294ec7432684ec9129",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-09T18:55:08Z",
+      "message": "(chore) Removes unused commented code"
+    },
+    {
+      "sha": "10d4f2304db34e45ebe43c1aeb7abbef5bfed9f1",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-09T18:33:23Z",
+      "message": "(chore) Improves system graph colors in light theme"
+    },
+    {
+      "sha": "60087652e9c5ba20cc4f29270a577d21a02f29fe",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-09T15:08:57Z",
+      "message": "(feature) Makes system graph draggable and resizable"
+    },
+    {
+      "sha": "a9928df27613f17c01da9e815624d7943d0a8f69",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-09T14:50:08Z",
+      "message": "(fix) Fixes arrow heads pointing direction for input/output topics"
+    },
+    {
+      "sha": "f19c7b462ce52b2771cb6fb0aaad73ecb606006d",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-09T14:37:31Z",
+      "message": "(fix) Fixes multiple issues with input topics in node graph"
+    },
+    {
+      "sha": "9738caafc7615203d25d1275dc1cf4805b6d891d",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-09T13:44:43Z",
+      "message": "(feature) Adds events and actions to the graph and adds events detail card"
+    },
+    {
+      "sha": "94e971bdaafb6b7936abc027863d3bc808c58a42",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-09T09:35:11Z",
+      "message": "(refactor) Refactors building system info and adds condition serialization to events"
+    },
+    {
+      "sha": "a928872db30203097b37f5e856a0996a9458afd5",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-09T07:42:34Z",
+      "message": "(fix) Reverts fix for list type operator checks"
+    },
+    {
+      "sha": "ef6f5f60ac8a059c007236c452f0b0261e8a83ce",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-09T07:10:05Z",
+      "message": "(fix) Fixes checking event conditions for list type operators"
+    },
+    {
+      "sha": "f4c5bd6ea12623b99d417c46644671a6dbc05294",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-08T17:00:24Z",
+      "message": "(fix) Fixes fetching decorated methods in component"
+    },
+    {
+      "sha": "e8dda4670a900b532c7e0930926369ce44cb80f1",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-08T16:09:55Z",
+      "message": "(feature) Adds endpoints for system info graph"
+    },
+    {
+      "sha": "984419de2eddc79e3b1233db95309f92b7fcb1b2",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-08T16:09:44Z",
+      "message": "(feature) Adds front end elements for system info graph"
+    },
+    {
+      "sha": "47028975c4a4bbd79beff2389f5bc09b3ec6525b",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-08T15:20:03Z",
+      "message": "(feature) Adds serialized system info generation in the launcher"
+    },
+    {
+      "sha": "1bce96911000c726cd326e56e7a24dfa98fbd0b7",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-08T15:17:30Z",
+      "message": "(fix) Removes unused imports"
+    },
+    {
+      "sha": "264628980f0659e3cb0968b5b31cb92f6df855cc",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-07T16:26:49Z",
+      "message": "(fix) Sets destroyed publisher object to None to avoid rclpy errors during restart"
+    },
+    {
+      "sha": "a1d093d2ee7ccfc510484e7267024e2bd4478c44",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-05T10:14:39Z",
+      "message": "0.6.0"
+    },
+    {
+      "sha": "5cf55963d6ece4ac8e70856d7e28154f7bb4eebd",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-05T10:13:45Z",
+      "message": "(chore) Adds CHANGELOG"
+    },
+    {
+      "sha": "05f2406d393aad5bc47bd2aac9514b17e8224cd6",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-04T20:02:15Z",
+      "message": "Merge pull request #29 from automatika-robotics/feature/upgrade_monitor"
+    },
+    {
+      "sha": "b05495a650ae0575e34883c2b6e8534fd0e51398",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-04T19:40:14Z",
+      "message": "(docs) Updates docs for the publishing pre-processor consistency and action decorators with description"
+    },
+    {
+      "sha": "ea255c488ed6df1cc276bfca890bb72c56f274de",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-04T18:57:40Z",
+      "message": "(fix) Moves feedback update perios to UI node config"
+    },
+    {
+      "sha": "0d21b01287ffc18d2d4d3dacde34fc01326d6f08",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-04T18:56:12Z",
+      "message": "(fix) Uses wait_until_first_feedback in action client send_request"
+    },
+    {
+      "sha": "9ee67c6bb066a51d6c9f1677510164276edbf2f2",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-04T12:38:27Z",
+      "message": "(fix) Fixes a python3.8 compatibility error"
+    },
+    {
+      "sha": "91a8a1be3b7335402e687df2df17f2cfa4ee51f3",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-04T10:46:32Z",
+      "message": "(fix) Minor fix in onclick button behavior"
+    },
+    {
+      "sha": "e4d4a8da84ded596269d166624091af75a8ad57f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-04T10:25:24Z",
+      "message": "(feature) Adds persistent connection handling for map topics in UI"
+    },
+    {
+      "sha": "56bc336eed8512fa620b2c50e80114eada2987e9",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-03T14:13:57Z",
+      "message": "(fix) Updates Twist converter to use a single argument"
+    },
+    {
+      "sha": "a7f10341d647d793193ff79d957db8c7d18127a5",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-03T14:13:24Z",
+      "message": "(fix) Fixes base action client goal acceptance check"
+    },
+    {
+      "sha": "cd24bacf5e00f655a7a1755f96fcc796f6f551f1",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-03T11:16:38Z",
+      "message": "(feature) Extends the launcher to use robot, frames, inputs and outputs settings implemented in child packages"
+    },
+    {
+      "sha": "d43c92cfcfc8da7db93364f1532859cd4065b572",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-03T11:16:04Z",
+      "message": "(fix) Removes duplicate code"
+    },
+    {
+      "sha": "706517ffbe97bef8732808ac9506c305bedfb97f",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-03T11:11:21Z",
+      "message": "(fix) Adds fix for uvloop ssl protocol bug by passing it asynio event loop"
+    },
+    {
+      "sha": "45015ddd18f3cebd45da1a90fafee6ae92ca002d",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-03T07:33:39Z",
+      "message": "(fix) Adds fixes for python3.8 compatibility"
+    },
+    {
+      "sha": "c7636d248b46298e2098d61462c0c1b11aefce22",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-02T15:57:36Z",
+      "message": "(fix) Fixes null header values in HTMX websocket messages that crashes FastHTML"
+    },
+    {
+      "sha": "34e962cba5b19f641a495640818fbf3e58d5f5a4",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-02T12:17:34Z",
+      "message": "(fix) Fixes running external processors on output"
+    },
+    {
+      "sha": "612880bcf5d07341175a6c7b30274af99c6ca147",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-02T09:28:24Z",
+      "message": "(fix) changes methods names to use in child component"
+    },
+    {
+      "sha": "c5231947974b48aee1b3660bef44874bb7a1f41a",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-02T07:55:16Z",
+      "message": "(fix) Fix on_fail action validation in Launcher"
+    },
+    {
+      "sha": "f487d08616cb86049cbe060aa077493e9d9f1d2b",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T17:10:35Z",
+      "message": "(chore) Fixes feedback messages logging in Task UI"
+    },
+    {
+      "sha": "2043b4d0314f064bfdee153d4c0ac601d40bc7d6",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T17:10:12Z",
+      "message": "(feature) Adds helper method to format ros messages for logging"
+    },
+    {
+      "sha": "ce24a46fda2a0fed249ce245c976811e9e1cb28d",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T16:25:56Z",
+      "message": "(chore) Improves UI light theme colors"
+    },
+    {
+      "sha": "2e74236168a34daabfe9113cb16bf29dee4425d0",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T16:08:45Z",
+      "message": "(fix) Fixes feedback scroll to bottom"
+    },
+    {
+      "sha": "dde313c2bb51710ef7ba0cbe89234392a705145b",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T15:48:51Z",
+      "message": "(fix) Fixes feedback cleanup and scroll to bottom"
+    },
+    {
+      "sha": "4d4d79c8126ad9e3bcc43a3989fe0c15ac012c2f",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T15:48:33Z",
+      "message": "(feature) Adds css class for task feedback clear button"
+    },
+    {
+      "sha": "df3d60851fb3f8ce3972a51bebb72210ed7450ad",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T15:11:28Z",
+      "message": "(fix) Fixes action client cleanup in UI node after task completed"
+    },
+    {
+      "sha": "c1aabfc27887b0c8362d7d97bc863cd4bd77878c",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T14:58:07Z",
+      "message": "(fix) Fixes UI Task feedback ws sending in callback"
+    },
+    {
+      "sha": "374e0c589f9e887823eb145b2ca2039aee633733",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T14:52:49Z",
+      "message": "(chore) Adds comment"
+    },
+    {
+      "sha": "3500c3ebcc604a2090cf803618c204a434a1e44d",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T14:47:47Z",
+      "message": "(fix) Fixes UI page reload on form start error"
+    },
+    {
+      "sha": "bbfce92ef606d9a1fafb3e26dd6d7cc800368709",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T13:28:20Z",
+      "message": "(fix) Adds audio manager to UI only if an audio element is added"
+    },
+    {
+      "sha": "8bc9e76b3d483efeb47ee56fe694ea4129b2dbe2",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T12:58:20Z",
+      "message": "Merge branch 'feature/upgrade_monitor' of github.com:automatika-robotics/ros-sugar into feature/upgrade_monitor"
+    },
+    {
+      "sha": "76f3d5afabc7d51a1127e635924a201e8f57a743",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T12:58:13Z",
+      "message": "(fix) Kills the feedback timer after a task is cancelled"
+    },
+    {
+      "sha": "c696979db6739cac970f34a8ce9a506bf580f4ab",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-04-01T11:54:05Z",
+      "message": "(fix) Changes certificate missing logging in ui node to warning"
+    },
+    {
+      "sha": "2dccd3fe8f9961b9a807d76158aff335ef94820e",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T11:49:05Z",
+      "message": "(chore) Fixes formatting"
+    },
+    {
+      "sha": "53de9ec5f18f7220a993fe675ea29128f3f0cd5b",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T11:48:53Z",
+      "message": "(fix) Fixes feedback update in Task UI element"
+    },
+    {
+      "sha": "7cf7c27232c629e87565493b7a7c63ec19300660",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-04-01T11:47:31Z",
+      "message": "(chore) Fixes formatting"
+    },
+    {
+      "sha": "ac52feb156ac62c51bdbf4d597fc790e87fa1d96",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T16:42:20Z",
+      "message": "(feature) Adds method to inspect component and to get available ros entrypoints"
+    },
+    {
+      "sha": "7d9bc5c7570a4df8c8be7cd69dcbabf86ddb1e5a",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T16:41:33Z",
+      "message": "(feature) Adds summarize method to component base config"
+    },
+    {
+      "sha": "f41b7efaa14fef1d21711636bdd9d3bb1905da59",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T13:28:00Z",
+      "message": "(fix) Tracks each component package and executable names in a dictionary by the Launcher"
+    },
+    {
+      "sha": "6d5129a222b9c77b47ed2150c925054749feaad2",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T13:27:13Z",
+      "message": "(fix) Fixes setting the monitor name"
+    },
+    {
+      "sha": "db6dbdee5fd45007891d7d4dcc424dfa1ba57527",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T10:59:34Z",
+      "message": "(chore) reformatts new array_shape validator"
+    },
+    {
+      "sha": "661823d1672379886aa62581a9ae758a9ce42f05",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T10:33:04Z",
+      "message": "(feature) Adds array_shape validator to base validators"
+    },
+    {
+      "sha": "8109d93d58cbf84216c04d0f2902b80dc3f8bf1e",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-31T08:38:36Z",
+      "message": "(fix) Fixes elements setup order in launcher"
+    },
+    {
+      "sha": "c47481417248031115696a153b7f5cd158e5daff",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T16:55:40Z",
+      "message": "(fix) Makes ui main action input return an error if called on a component not an action server"
+    },
+    {
+      "sha": "9ad289c6635bee7d67bd15c2856e8ff3d85e077b",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T15:51:02Z",
+      "message": "(chore) Adds check for additional internal events in Monitor launch_action"
+    },
+    {
+      "sha": "3d57b4d84510e2d80c83f35d0569585810a9c335",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T15:40:40Z",
+      "message": "(fix) Moves initializing empty internal events/actions paris to helper method"
+    },
+    {
+      "sha": "cab4c18b31d929194cf73c3e2d1590cdf8ea2500",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T15:28:41Z",
+      "message": "(fix) Fixes pure internal events init in Monitor"
+    },
+    {
+      "sha": "a2ef750917ec918db8bdd942e0c15b9d9e76006d",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T14:43:48Z",
+      "message": "(fix) Adds more expressive response in execute_method service"
+    },
+    {
+      "sha": "4258de31cf859b824ca96c3a8e947756132e6cba",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T14:12:05Z",
+      "message": "(feature) Adds registration of pure internal events in Monitor"
+    },
+    {
+      "sha": "f201c1c5003cdaeb7d2d08b66121b53471d25e60",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T12:04:18Z",
+      "message": "(refactor) Moves parameter update code to a helper method to be used by childern components"
+    },
+    {
+      "sha": "46e837fdf1ebd38f8a8dc8d5061b409e9636124f",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-30T11:29:39Z",
+      "message": "(fix) Removes node spin fro service send_request"
+    },
+    {
+      "sha": "5794310f96b64db47c571bb01780804cacffb13a",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-30T09:13:28Z",
+      "message": "(fix) Fixes calling execute method client in monitor"
+    },
+    {
+      "sha": "1c0e714f55140d4859356697d765475cabaa3607",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-29T13:36:23Z",
+      "message": "(fix) Fixes type hint in the monitor"
+    },
+    {
+      "sha": "4c02e0340d5f212092de601d7e7629177dc6733a",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-29T10:30:30Z",
+      "message": "(feature) Adds setter methods for custom action/server names"
+    },
+    {
+      "sha": "fbc542f2e6a747b7c608e99f4628d9cd6c27d7bb",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-29T10:02:07Z",
+      "message": "(feature) Adds methods to execute action goals based on a component name"
+    },
+    {
+      "sha": "f9bc297b109436a2a6ef3997415d8fdf97b88a85",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-28T12:54:36Z",
+      "message": "(feature) Adds execute method service client to monitor and makes all service calls return results"
+    },
+    {
+      "sha": "92ec2aaa50ca36a172898a2b0bcba645b76ab5ca",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-26T14:27:23Z",
+      "message": "(fix) Fixes error in component fallback decorator"
+    },
+    {
+      "sha": "b971f689c5f91923a2d3cec3afc5a263dcd263cf",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-26T12:53:33Z",
+      "message": "(feature) Makes tool description a mapping thats stored as a json string"
+    },
+    {
+      "sha": "63ebcddae057b52a51938c18de63e67f3504f8c4",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-26T12:26:44Z",
+      "message": "(feature) Adds optional tool description to fallback decorators as well"
+    },
+    {
+      "sha": "ef0bc697801ec841496e10f6b664c70d565b2819",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-26T12:10:29Z",
+      "message": "(feature) Adds action description to component action decorator"
+    },
+    {
+      "sha": "0fc84f43f6799c24f1cf7eda2c3add6d41a600c2",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-23T14:36:44Z",
+      "message": "(feature) Adds description property to Action"
+    },
+    {
+      "sha": "ed03b63e7b83549dd04be1a7ea8c8db374fbe6b0",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-23T14:36:32Z",
+      "message": "(chore) Reverts Monitor back to regular Node"
+    },
+    {
+      "sha": "40fff1f791d7bf5cd19ea70e660b6340e9874ed1",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-23T09:53:52Z",
+      "message": "(feature) Adds description to the Action class"
+    },
+    {
+      "sha": "62d4aa06a47a333ed446e9ce41f9e2618e66b59c",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-22T14:25:55Z",
+      "message": "(feature) Turns the Monitor into a Lifecycle Node and activates on start"
+    },
+    {
+      "sha": "69ecd2ae03222e8aa86bd589ab4f8cb3af1d460d",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-21T15:06:09Z",
+      "message": "Merge pull request #27 from automatika-robotics/docs/developer_docs"
+    },
+    {
+      "sha": "d99521846091af27f3fe3500be184e84edb48dab",
+      "author": "ahr",
+      "author_login": "aleph-ra",
+      "date": "2026-03-21T14:20:27Z",
+      "message": "(docs) Updates README"
+    },
+    {
+      "sha": "11be20e3170a2f93f0aa1f242f90cf3b07b25785",
+      "author": "mkabtoul",
+      "author_login": "mkabtoul",
+      "date": "2026-03-21T14:02:06Z",
+      "message": "(docs) Moves all docs to developer style"
+    },
     {
       "sha": "3c7bcfc2ef2dba622ab3e115eacf73868b0cf4b9",
       "author": "ahr",

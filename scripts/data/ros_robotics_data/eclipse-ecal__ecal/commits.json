@@ -1,12 +1,209 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T13:55:05Z",
+    "fetched_at": "2026-05-06T19:24:51Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "eclipse-ecal",
-    "repo": "ecal"
+    "repo": "ecal",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "5824b2f1ce5f34357d0ea4496144e1c366e5545b",
+      "author": "Peguen",
+      "author_login": "Peguen",
+      "date": "2026-05-05T09:39:02Z",
+      "message": "[core] Refactor `ecal_path_processing.cpp` to C++17 `std::filesystem` (#2608)"
+    },
+    {
+      "sha": "0f82dba035b3640bae4456c3595914a9cb6d0cfa",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-04-28T15:59:35Z",
+      "message": "[mon_tui] Add resizable split and line wrapping for table details pane (#2614)"
+    },
+    {
+      "sha": "8a20586b155af0c77f69c098d7ff18a62bcce8a5",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-04-24T15:12:12Z",
+      "message": "Add process-wide lock and RAII umask restore for SHM creation (#2613)"
+    },
+    {
+      "sha": "78030bb9ce12153d6d2e0dc4ca51a833532d58d4",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-04-17T08:14:24Z",
+      "message": "[cmake] fix dl linking error\n\nDirectly let utils link to dl, and use ${CMAKE_DL_LIBS} variable for that usecase."
+    },
+    {
+      "sha": "966435b73865085cbab964b457ca171a603daca0",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-04-09T15:28:24Z",
+      "message": "[CMake] linke config generator against ecal_core_private (#2607)\n\nCo-authored-by: Kerstin Keller <13848742+KerstinKeller@users.noreply.github.com>"
+    },
+    {
+      "sha": "703188aab0f114a929601651cba7432fc806cd15",
+      "author": "Peguen",
+      "author_login": "Peguen",
+      "date": "2026-04-09T07:00:42Z",
+      "message": "[config] Update config generator (#2602)"
+    },
+    {
+      "sha": "b981a04eee476171a1b42275d56d2796d8c14f1f",
+      "author": "Peguen",
+      "author_login": "Peguen",
+      "date": "2026-04-09T06:58:10Z",
+      "message": "[config] Fix missing and inproper yaml encoding (#2603)"
+    },
+    {
+      "sha": "701d87aff31283432c6743ec371b83d15aa04e23",
+      "author": "Peguen",
+      "author_login": "Peguen",
+      "date": "2026-04-07T11:45:29Z",
+      "message": "[core] Added atomic linking for risc-v builds #2598"
+    },
+    {
+      "sha": "3e86db45120c434c62dcb3e3102365e9588f1845",
+      "author": "Peguen",
+      "author_login": "Peguen",
+      "date": "2026-04-01T08:32:55Z",
+      "message": "[config] Remove ecal.yaml detection option relative to library path (#2595)"
+    },
+    {
+      "sha": "bb1f48549f824dff37921ce3e589941ced47da2e",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-03-31T08:30:51Z",
+      "message": "[core] add unique id generation function (#2574)\n\nensures that all entities will have distinct id's which is substantial for ecal functioning correctly.\n\nCo-authored-by: Kerstin Keller <13848742+KerstinKeller@users.noreply.github.com>"
+    },
+    {
+      "sha": "466592aebc557b20ae50c57de1bd1732a5864632",
+      "author": "Peguen",
+      "author_login": "Peguen",
+      "date": "2026-03-31T08:22:45Z",
+      "message": "[python] Fix - Python: TypeError when accessing monitoring collections (#2590)\n\n* additionally added monitoring tests"
+    },
+    {
+      "sha": "2c34af8f4d67f80cc3781021e9e303ca0cf3d9c7",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-03-30T10:49:46Z",
+      "message": "[build] List dynamic_serializer.h in CMakeLists.txt (#2583)"
+    },
+    {
+      "sha": "9f10f59680f5736d6733358e6242d21bde08a865",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-03-30T08:22:18Z",
+      "message": "[python] Activate Python tests in CI (#2581)\n\nCo-authored-by: Kerstin Keller <13848742+KerstinKeller@users.noreply.github.com>\nCo-authored-by: Peter Guenschmann <73380451+Peguen@users.noreply.github.com>"
+    },
+    {
+      "sha": "e7b221cad9170e3c0e100a2a504982b5ebeb5286",
+      "author": "Florian Reimold",
+      "author_login": "FlorianReimold",
+      "date": "2026-03-27T09:24:45Z",
+      "message": "[GH Actions] Update More GH Actions to Node.js 24 (#2578)"
+    },
+    {
+      "sha": "9c6db8eb41c11a89b8371121610bd877a0d2bcfd",
+      "author": "Florian Reimold",
+      "author_login": "FlorianReimold",
+      "date": "2026-03-26T14:58:45Z",
+      "message": "Update GH Actions to Node.js 24 (#2575)"
+    },
+    {
+      "sha": "8c6239e6e4a73bd7385c665d2274bd5efc2cdb13",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-03-20T10:01:01Z",
+      "message": "[mon_tui] fixes nullpointer dereferencing. (#2566)"
+    },
+    {
+      "sha": "7df52dbd62947883f5db5e6a6f327a77a7713f8b",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-03-20T10:00:21Z",
+      "message": "mon_tui: migrate from protobuf to struct based monitoring / logging API (#2565)"
+    },
+    {
+      "sha": "f1caff91c3cae4497c6b06eeabbae671f003b3f9",
+      "author": "Peguen",
+      "author_login": "Peguen",
+      "date": "2026-03-19T17:33:01Z",
+      "message": "[mon_gui] Refactored mon gui to use monitoring struct instead of protobuf (#2562)"
+    },
+    {
+      "sha": "aec36707256639bb94227bf71fe9799258daf528",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-03-18T12:17:18Z",
+      "message": "Fix multiple GCC warnings. (#2561)"
+    },
+    {
+      "sha": "8512c0ca10a990d8ffe8a7c79e819fd849405247",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-03-16T15:46:09Z",
+      "message": "[mon] Mon GUI shows service encodings. (#2555)\n\nCo-authored-by: Kerstin Keller <13848742+KerstinKeller@users.noreply.github.com>"
+    },
+    {
+      "sha": "16209782016c8dc3d1e38eaf1d0acc070f222295",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-03-16T14:36:51Z",
+      "message": "[core] still serialize deprecated monitoring fields. (#2556)\n\nCo-authored-by: Kerstin Keller <13848742+KerstinKeller@users.noreply.github.com>"
+    },
+    {
+      "sha": "52852ca6e846f949cccfd3bc927d6364dd31fa90",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-03-16T14:20:39Z",
+      "message": "[protobuf] Fix incorrect setting of MethodInformation for Server. (#2554)\n\nCo-authored-by: Kerstin Keller <13848742+KerstinKeller@users.noreply.github.com>"
+    },
+    {
+      "sha": "ed1daa22833fec34c0d7f5376c63858c624abe08",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-03-13T11:40:03Z",
+      "message": "Fixes a few warnings. (#2548)\n\nCo-authored-by: Kerstin Keller <13848742+KerstinKeller@users.noreply.github.com>"
+    },
+    {
+      "sha": "78cafc1404f1850d9b0c5b5d28a2158a678242e0",
+      "author": "Peguen",
+      "author_login": "Peguen",
+      "date": "2026-03-13T10:40:54Z",
+      "message": "[core] Fix client call on closed server connections problem (#2550)"
+    },
+    {
+      "sha": "71fd26b1f2fee003566882c17f771d9ce1c0e5bf",
+      "author": "Peguen",
+      "author_login": "Peguen",
+      "date": "2026-03-12T13:17:40Z",
+      "message": "[logging] Moved logging outside of globals class. (#2530)"
+    },
+    {
+      "sha": "5a5d1ce5b12b49300b9aacb931b295e7ec16f0b7",
+      "author": "Peguen",
+      "author_login": "Peguen",
+      "date": "2026-03-11T09:22:53Z",
+      "message": "[logging] Fix log message in client impl (#2543)"
+    },
+    {
+      "sha": "1340b4715554fd93c36125ce778b1930b8b30902",
+      "author": "KerstinKeller",
+      "author_login": "KerstinKeller",
+      "date": "2026-03-10T15:11:57Z",
+      "message": "[core] Support systems where ipv6 is disabled (#2535)\n\n* Service: add IPv4 fallback when IPv6 listener setup fails\n* TCPubSub: Create publisher with appropriate any address (`::` or `0.0.0.0`)"
+    },
+    {
+      "sha": "c95d53a22330d69192f06396d5a1331398545954",
+      "author": "Kristof Hannemann",
+      "author_login": "hannemn",
+      "date": "2026-03-06T07:56:47Z",
+      "message": "[doc] Added architecture folder (#2541)"
+    },
     {
       "sha": "16d3909ead3ba2547d49163fa17d679ced8b01a3",
       "author": "KerstinKeller",
@@ -6135,7 +6332,7 @@
     {
       "sha": "fd4295852bfc09cb78d1f6c5db1c9f5a020a5242",
       "author": "aeon0",
-      "author_login": "aeon0",
+      "author_login": "johannes-do",
       "date": "2022-09-23T08:55:34Z",
       "message": "C++ API Doc: Fix type in example code (#798)"
     },

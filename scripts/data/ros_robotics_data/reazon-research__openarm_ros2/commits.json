@@ -1,12 +1,27 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T00:53:56Z",
+    "fetched_at": "2026-05-06T19:45:02Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "reazon-research",
-    "repo": "openarm_ros2"
+    "repo": "openarm_ros2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "39271ef167fb647bc51dc6da089bcd855476149c",
+      "author": "T Molnar",
+      "author_login": "TJMolnar",
+      "date": "2026-04-29T22:00:37Z",
+      "message": "enabled configuration of hand control gains (#88)\n\nMake hand gains configurable in the hardware interface"
+    },
+    {
+      "sha": "3dd52700b343a6ea88407322a1203bf8e8515111",
+      "author": "Abe Tomoaki",
+      "author_login": "abetomo",
+      "date": "2026-03-30T06:14:55Z",
+      "message": "Rename `rightcan_interface` to `right_can_interface` (#86)\n\nrightcan_interface ->\nright_can_interface\n\nInsert `_` just like with `left_can_interface.`"
+    },
     {
       "sha": "73ef89838763496b94da30ede38fc92218bea18e",
       "author": "Daijiro Fukuda",

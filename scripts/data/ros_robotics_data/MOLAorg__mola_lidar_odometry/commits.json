@@ -1,12 +1,699 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T20:58:30Z",
+    "fetched_at": "2026-05-06T19:41:13Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "MOLAorg",
-    "repo": "mola_lidar_odometry"
+    "repo": "mola_lidar_odometry",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "3d0d191391704fc5768097ab43ac5d2073461b1a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-06T09:59:51Z",
+      "message": "FIX: regression in last adaptive sigma PR"
+    },
+    {
+      "sha": "672a27c5587a26a30cc9bb8fae5cfea5d93919f2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-06T09:59:36Z",
+      "message": "chore: add minimal agents.md"
+    },
+    {
+      "sha": "2d0005a4fe4e44a5392b464dc1363ba819196202",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-05T17:03:19Z",
+      "message": "Merge pull request #76 from Zeal-Robotics/feat/sustained-failure-recovery\n\nfeat: optional adaptive-threshold recovery on sustained ICP failure"
+    },
+    {
+      "sha": "42e98981c61d846e66fe320671181eda938d346b",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-05-05T16:31:38Z",
+      "message": "feat: optional adaptive-threshold recovery on sustained ICP failure\n\nThe KISS-ICP adaptive threshold only updates sigma on a good ICP, which\nis correct for isolated bad scans but creates a deadlock under sustained\nfailure: once sigma is frozen at a small value, the matcher window\n(2*sigma) is too tight to find correspondences, ICP stays bad, sigma\nstays frozen, and the system cannot recover without an external\nrelocalize.\n\nAdd three opt-in fields to AdaptiveThreshold:\n\n  recover_on_sustained_failure (default false)\n  recover_after_n_bad          (default 5)\n  recover_growth_factor        (default 1.5)\n\nAfter N consecutive bad ICPs, sigma is grown multiplicatively (capped at\nmaximum_sigma) so the next attempt has a wider correspondence search\nradius. The counter resets on any good ICP, at which point the standard\nKISS-ICP rule resumes and re-tightens sigma. With the flag off, behavior\nis identical to before.\n\nThe four bundled pipeline YAMLs (lidar3d-gicp, -gicp-optimize-twist,\n-icp, -ndt) gain matching ${MOLA_ADAPT_THRESHOLD_RECOVER*|default} hooks\nso the feature can be toggled via env vars without forking the YAML."
+    },
+    {
+      "sha": "6de98da6c5d6acad9a1a869e8509170252696c46",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-05T10:11:43Z",
+      "message": "Fix CI escaping"
+    },
+    {
+      "sha": "aa59d21420af92b4270ca1e04245fa54e81d04bd",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-05T09:44:16Z",
+      "message": "fix: CI code coverage flags"
+    },
+    {
+      "sha": "7fde06e3bdda4a25d64a2924accf62d818d061d9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-05T06:45:32Z",
+      "message": "feat: Add new mola-lo-gui-ouster script"
+    },
+    {
+      "sha": "602e2ac8d9efc218226e4449f20a18f349c7a6f4",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T15:25:03Z",
+      "message": "Update build-ros.yml to disable known regression in current stable Humble\n\nComment out the configuration for non-testing ROS build."
+    },
+    {
+      "sha": "5f28f4fea2c104df9c3ee4a61e2da4634b67ba41",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T11:32:46Z",
+      "message": "Merge pull request #75 from Zeal-Robotics/fix/cli-warn-no-state-estimator-yaml\n\nfix(cli): warn when no --state-estimator-param-file is provided"
+    },
+    {
+      "sha": "3d3bbdfc3725108ac29cc8c0b22ac8d10f510ca0",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-05-04T10:51:47Z",
+      "message": "fix(cli): warn when no --state-estimator-param-file is provided\n\nWhen `mola-lidar-odometry-cli` is invoked without\n`--state-estimator-param-file`, the state estimator is constructed but\n`initialize()` is never called, so it silently runs with the built-in\nC++ defaults. These differ from the bundled\n`state-estimator-params/*.yaml` shipped with this package and used by\nthe corresponding `mola-cli-launchs/*.yaml` files, which makes the CLI\nand the GUI launcher behave noticeably differently for the same\nestimator.\n\nAdd an `else` branch that prints a clear warning naming the active\nestimator class and pointing at the bundled YAMLs, so users know to\npass `--state-estimator-param-file` (or accept the C++ defaults\ndeliberately). No behaviour change otherwise."
+    },
+    {
+      "sha": "4826ce4b52d2f53690949f2dc678f20f4df85d6c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T00:51:36Z",
+      "message": "fix: GUI update staled in some conditions"
+    },
+    {
+      "sha": "5b0a7e6954e11b35698751355b148c1246e93294",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T00:06:04Z",
+      "message": "fix: don't reduce adaptive threshold on bad ICPs"
+    },
+    {
+      "sha": "58ef51017db49856503b00fa04f07fe274a8cb35",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-04T00:02:18Z",
+      "message": "fix: UI text labels never updated if ICP was bad"
+    },
+    {
+      "sha": "a3a91a30cb0a45d54191d8dd0179a4a5d225f173",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-03T10:31:28Z",
+      "message": "fix: clearing gravity vector"
+    },
+    {
+      "sha": "080f87ec2c3094cdd84a5f0cd4fc7573839fe6a6",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T09:05:42Z",
+      "message": "IMU buffer for gravity alignment: increase max circular buffer size"
+    },
+    {
+      "sha": "b7bc582863e11e40f56c91be318a12cc76f7d5e4",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-02T08:42:42Z",
+      "message": "Merge pull request #62 from MOLAorg/wip/draw-gravity-align-as-arrow\n\nDraw arrow from IMU gravity alignment"
+    },
+    {
+      "sha": "f02e30f6916948d61e71be23b602b7a30879cc04",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T23:33:22Z",
+      "message": "CI: Fix for new ROS rolling"
+    },
+    {
+      "sha": "1cb158a1d1025e260228ef361d73c4f173731f5e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T15:36:15Z",
+      "message": "feat: Optional visualization of IMU gravity alignment vector"
+    },
+    {
+      "sha": "8d0b4812d7624f11c945b31fe43d211259e4e422",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-05-01T15:44:04Z",
+      "message": "tests: show error levels even if test pass"
+    },
+    {
+      "sha": "cb2c68cc6be82a92fdef98c71346b6656f1bba71",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T14:49:43Z",
+      "message": "gicp: lower covariance floors"
+    },
+    {
+      "sha": "5e0876114c1019654258a3ea24e49c68d58a4900",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T09:48:38Z",
+      "message": "fix: decaying clouds were not cleared if unchecked UI box"
+    },
+    {
+      "sha": "445813f68f646634cd3a4cc4bdd9c77bc5022e3b",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-30T08:51:06Z",
+      "message": "icp pipeline yaml: add new covariance selection method params"
+    },
+    {
+      "sha": "d2c753bcb2b1bc56908e7c6dd8bb625f70447660",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T21:53:14Z",
+      "message": "feat: ros2 launch file new \"use-sim-time:=true\" argument"
+    },
+    {
+      "sha": "d6e56854d311e48b3cda144aa80be9b25b200632",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T21:27:24Z",
+      "message": "feat: Localmap is now also rendered using 'intensity' or whatever color channel"
+    },
+    {
+      "sha": "f0fa46320e2acb9af678affc741368c9d01a49b7",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T20:34:37Z",
+      "message": "docs: clear README"
+    },
+    {
+      "sha": "defe696e44a6f274fc99dcb21b10eaca4a0c6b2a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T11:05:07Z",
+      "message": "Merge pull request #72 from manankharwar/patch-1\n\ndocs: add FusionCore to Related projects"
+    },
+    {
+      "sha": "099bec578786c3028bdc30b63f74e62b9b811334",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T09:50:38Z",
+      "message": "2.1.0"
+    },
+    {
+      "sha": "5a78d4bc02c0b027588b26c2bbe9ea45dce15877",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T09:50:09Z",
+      "message": "changelogs"
+    },
+    {
+      "sha": "d27c7cdd6fa827d1fadda83a0f87bd08d6318cda",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-29T09:50:04Z",
+      "message": "docs: comments clean ups"
+    },
+    {
+      "sha": "8cc07bd582ab60f299eb363db104e4bf71568e24",
+      "author": "Manan Kharwar",
+      "author_login": "manankharwar",
+      "date": "2026-04-29T02:48:33Z",
+      "message": "Update README.md"
+    },
+    {
+      "sha": "6ed20a60c4396a65929be352b9929e4ece45d17d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T16:39:36Z",
+      "message": "FIX: show_localmap was not loaded from YAML file; expose more pipeline env vars"
+    },
+    {
+      "sha": "fb15d7c3b817cc709a9b22930bb46c67b2a91e8c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T16:26:10Z",
+      "message": "Merge pull request #70 from MOLAorg/feat/multiple-scans-per-volume\n\nsimple estimator params file: expose all hardcoded values as env vars"
+    },
+    {
+      "sha": "7b59437e39e1f5a77ec6d3784b92ae1894aed1f5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T16:25:34Z",
+      "message": "simple estimator params file: expose all hardcoded values as env vars"
+    },
+    {
+      "sha": "9652d506bfbde99a5ab9a05e5ebfc86b6aebc82a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T15:38:06Z",
+      "message": "Merge pull request #69 from MOLAorg/feat/multiple-scans-per-volume\n\nfeat: new option to include multiple scans per space volume"
+    },
+    {
+      "sha": "9e976dcb89623f5531f30024bf78a05e0febeb20",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T13:57:15Z",
+      "message": "feat: new option to include multiple scans per space volume"
+    },
+    {
+      "sha": "0e1a384d0b62e05fb72285ce9ab055af9a48ecd7",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T10:06:17Z",
+      "message": "feat: Add IMU & LiDAR configurable QoS (requires latest mola_bridge_ros2)"
+    },
+    {
+      "sha": "6b0c64adec75b9f778830912ad83642c5370ed64",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-28T00:01:20Z",
+      "message": "Merge pull request #67 from Zeal-Robotics/fix/pose-timestamp-after-deskew\n\nfix: stamp published pose with deskew reference time, not raw obs stamp"
+    },
+    {
+      "sha": "b0b042ab975b082ecfa618ff8d696a4687c47312",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-04-27T12:13:12Z",
+      "message": "fix: stamp published pose with deskew reference time, not raw obs stamp\n\nThe ICP-derived pose corresponds to the vehicle at t=0 of the deskewed\ncloud. With the default `FilterAdjustTimestamps: MiddleIsZero`, t=0 is\nthe *middle* of the scan, while `obs->timestamp` (taken from the LiDAR\ndriver header) is the *start* of the scan. The published\n`LocalizationUpdate.timestamp` and the timestamp fed back into\n`navstate_fuse->fuse_pose()` were both using `obs->timestamp`, so\ndownstream consumers (and the internal fuser) saw a pose tagged with\na time roughly half a scan period (~50 ms at 10 Hz) before the moment\nthe pose actually holds.\n\nThe absolute reference time is already tracked inside\n`ParameterSource::localVelocityBuffer.get_reference_zero_time()`:\n- `Generator` seeds it with `obs->timestamp`\n- `FilterAdjustTimestamps` shifts it by the same offset it applies to\n  per-point timestamps\n- `FilterAbsoluteTimestamp` already uses it as the absolute reference\n  for per-point timestamps\n\nThis commit reads it back after the observation pipeline runs and\nthreads it through every pose-time use site:\n- ICP initial-guess query (`estimated_navstate`)\n- ICP result fusion (`fuse_pose`)\n- `estimated_trajectory` insertion\n- `past_simplemaps_observations` keyframe key\n- Published `LocalizationUpdate`, map, deskewed-scan, debug-trace\n  timestamps\n\nSensor-cadence uses (rate stats, drop-too-close logic, debug log\ncontext, `last_obs_timestamp`, per-label staleness tracking) keep the\nraw `obs->timestamp` since they are about *when the observation\narrived*, not *when the pose holds*.\n\nIf `FilterAdjustTimestamps` is not configured the buffer's reference\nequals `obs->timestamp` and behavior is unchanged. There is a fallback\nto `obs->timestamp` for safety if the buffer was never seeded."
+    },
+    {
+      "sha": "8c22a3aaa748d58f54337516f862d8b3b691c3cb",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T21:38:56Z",
+      "message": "Merge pull request #66 from MOLAorg/better-grav-aligner-tests\n\nreview: address gravity-aligner / rebaker review comments"
+    },
+    {
+      "sha": "db046d889b3f3212a2eef52e3a879eec4fa1c787",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T21:33:18Z",
+      "message": "review: address gravity-aligner / rebaker review comments\n\n- Fix stale Doxygen on onNewKeyframe (window param) and computePublishResidual\n  (drop tail_kf_id reference, document unconditional residual contract).\n- TrajectoryRebaker::rebake: slide anchor forward to lower_bound when no KF\n  >= anchor_id exists, so corrected_poses and reported anchor_id stay\n  consistent.\n- Remove redundant empty-input guard in two-arg rebake overload.\n- Replace composePoint+subtraction delta computation with rotateVector in\n  TrajectoryRebaker and the test helper.\n- Extract kDefaultAxisEps single source of truth used by Params and\n  rotationFromGravity.\n- Fix sign in test bodyGravity comment (a_body.z = +g*cos), clarify\n  accelerometer convention.\n- Wire maxGravityErrorDeg into KnownPitchTilt_converges as a sanity check.\n- Clarify LinearDrift_recoversHorizontalPath comment that R_grav per-KF\n  exactly cancels T_odom.R (scenario justifying the 5cm Z tolerance)."
+    },
+    {
+      "sha": "5f8f56d41ec4506c78d9329e91b1e54095524acc",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T19:14:55Z",
+      "message": "Merge pull request #65 from MOLAorg/feat/better-gravity-align\n\nfeat: add GravityMapAligner with per-KF IMU pool and robust gravity estimation"
+    },
+    {
+      "sha": "970d32e7989d1c93adad2b7167d78f39e66c76e2",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T19:09:20Z",
+      "message": "fix minimum accelerometer noise"
+    },
+    {
+      "sha": "7a72360b9b708ae177ce48fee7947d97ec371162",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-26T18:35:09Z",
+      "message": "feat: add TrajectoryRebaker for per-KF gravity-aware pose chain re-integration"
+    },
+    {
+      "sha": "8786d281016e0414984c8fa587034622c3fa9337",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-25T07:49:16Z",
+      "message": "feat: add GravityMapAligner with per-KF IMU pool and robust gravity estimation\n\nNew class GravityMapAligner stores one time-averaged body-frame\naccelerometer sample per keyframe and provides:\n- estimateGravityVector / estimatePerKFCorrection: IRLS/Huber-robust\n  weighted mean of R_i·a_body_i to estimate gravity direction in the\n  odom frame, with per-window support for the per-KF rebake path.\n- rotationFromGravity: pitch/roll-only correction (zero yaw by\n  construction) that sends the estimated gravity vector to +Z.\n- onNewKeyframe / onKeyframeDropped for pool lifecycle management.\n\nUnit tests cover: nullopt below threshold, zero-tilt identity correction,\n2° pitch convergence (<0.1°), Huber robustness with 20% outlier KFs,\npool eviction, yaw-free output, and per-KF windowed estimation.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "8bee4b99edc5908e0cfa44a99320109e9d288a1d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-24T05:19:26Z",
+      "message": "Merge pull request #64 from MOLAorg/fix/more-rational-use-mutexes\n\nFIX: More rational use of mutexes and shared opengl objects"
+    },
+    {
+      "sha": "e4deaa60fd34a842d90208edd8c47d3125935aa8",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T23:02:22Z",
+      "message": "FIX: More rational use of mutexes and shared opengl objects"
+    },
+    {
+      "sha": "5015fa912714c6f960b1c87d54dca4d52f91540d",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T22:52:33Z",
+      "message": "Merge pull request #63 from MOLAorg/fix/deadlock-load-map\n\nFIX: potential dead locks/long waits requesting relocalization"
+    },
+    {
+      "sha": "90a9ee94274c6c853635f67e2badeba9483aa722",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T18:04:33Z",
+      "message": "FIX: potential dead locks/long waits requesting relocalization"
+    },
+    {
+      "sha": "ba47f7552c5c23a25da5c1de2b6e3e2b80e9a2c0",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T22:27:23Z",
+      "message": "Merge pull request #60 from Zeal-Robotics/fix/sensor-frame-max-range-and-filter-anchors\n\nfix(mola_lidar_odometry): anchor ESTIMATED_SENSOR_MAX_RANGE and FilterByRange at the sensor"
+    },
+    {
+      "sha": "1e9eef3848402f45d4ef8629c263ac62484e5f75",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-04-23T20:59:01Z",
+      "message": "Rename pipeline *_sensor_* names to *_observation_radius_*, document base_link-anchored deadzone\n\nThe pipeline variables and YAML param keys historically called\n*_SENSOR_MAX_RANGE / *_sensor_range_* are actually the bounding-radius\nof the latest observation cloud measured from base_link, not anything\nsensor-anchored. This caused real-world confusion: users reading the\nname expected sensor-frame semantics and were puzzled when the\ncanonical FilterByRange deadzone removed points around base_link\ninstead of around the sensor.\n\nRename to make the semantics self-documenting:\n\n  - Dynamic vars (parameter source):\n      ESTIMATED_SENSOR_MAX_RANGE     -> ESTIMATED_OBSERVATION_RADIUS\n      INSTANTANEOUS_SENSOR_MAX_RANGE -> INSTANTANEOUS_OBSERVATION_RADIUS\n  - YAML param keys:\n      max_sensor_range_filter_coefficient -> observation_radius_filter_coefficient\n      absolute_minimum_sensor_range       -> absolute_minimum_observation_radius\n  - Mirroring C++ symbol renames in state_, params_, and methods\n    (doInitializeEstimatedObservationRadius etc.). GUI label tweaked.\n\nAll legacy names remain working as deprecated aliases (dynamic vars are\ndouble-published; YAML keys fall back via cfg.getOrDefault). A one-shot\nwarning is emitted at init when the loaded YAML still references any\nlegacy name; aliases can be removed in a future release.\n\nThe user-facing env var MOLA_ABS_MIN_SENSOR_RANGE is intentionally kept\nunchanged: the YAML \\${VAR|default} substitution is single-pass, so the\nelegant chained-default pattern doesn't aliasing it cleanly, and a\nsetenv shim has caveats for callers that load pipelines outside of the\ncanonical entry points. The misnomer survives at the env-var name only;\ndocs already point to the renamed concept.\n\nAlso clarify in lidar3d-gicp.yaml that the L\\u221E cube deadzone is\nintentionally vehicle-anchored (centered at base_link, not at the\nsensor) so it covers the vehicle body and a person standing next to the\nrobot regardless of where the sensor is mounted. Users who additionally\nwant a sensor-anchored cut can layer one on via observations_prefilter_file.\n\nNo behavioral change."
+    },
+    {
+      "sha": "3affdca87c09186b6ca08e1845762ec2739b4eb3",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-23T15:39:43Z",
+      "message": "Merge branch 'Zeal-Robotics-perf/prewarm-icp-search-on-startup' into develop"
+    },
+    {
+      "sha": "b09d0f7205bc1d56ef491d9b78b2f4c5d07f19c1",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-04-23T12:28:56Z",
+      "message": "perf(initialize): pre-warm ICP search structures for preloaded local maps\n\nWhen the local map is loaded from disk via `load_existing_local_map` (the\nmulti-session SLAM / localization-only path), each layer that implements\n`mp2p_icp::IcpPrepareCapable` defers building its ICP search structures\n(per-keyframe global-frame cloud materialization, merged submap\nconstruction, KD-tree build, ...) until the first call to\n`mp2p_icp::ICP::align()`. For a non-trivial preloaded map this is\nseconds of work that blocks the lidar worker on the very first scan,\nbacks the bag-feed up, and freezes the GUI.\n\nMove that cost to startup by walking `state_.local_map->layers` right\nafter `load_from_file` and calling `icp_get_prepared_as_global()` on\nevery IcpPrepareCapable layer, using the configured initial pose as the\nreference point. The total amount of work is unchanged; it just happens\nalongside `load_from_file` (where the user already expects a delay)\ninstead of during real-time playback.\n\nIf the actual first ICP estimate ends up far from the initial pose, the\nselected sub-keyframe set may be rebuilt then, but the per-keyframe\npoint-cloud and cache data is already materialized so that rebuild is\ncheap."
+    },
+    {
+      "sha": "e50d2b04c516a1e43dbd0cffb6808d78dba380e8",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T16:21:49Z",
+      "message": "Merge pull request #59 from Zeal-Robotics/feat/expose-transform-tolerance-env-vars\n\nfeat(launch): expose transform_tolerance and transform_publish_period"
+    },
+    {
+      "sha": "8529e4a07680ec4184672f724fd1cd18b1c10d0d",
+      "author": "Robin Van Cauwenbergh",
+      "author_login": "robin-zealrobotics",
+      "date": "2026-04-22T15:14:40Z",
+      "message": "feat(launch): expose transform_tolerance and transform_publish_period\n\nPlumbs the two new BridgeROS2 params through the standard\nMOLA_ROS2_* env-var convention so they can be overridden from\nros2 launch without editing YAML:\n\n  MOLA_ROS2_TRANSFORM_TOLERANCE       default 0.1\n  MOLA_ROS2_TRANSFORM_PUBLISH_PERIOD  default 0.05 (20 Hz; 0 disables)\n\nDefaults match BridgeROS2 and the AMCL / slam_toolbox / RTAB-Map\nconvention, so consumers can lookupTransform(map, base_link, now())\nwithout tf2 ExtrapolationException."
+    },
+    {
+      "sha": "a40f6df2128bf99cab90de9e792bede859328b9e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T10:35:11Z",
+      "message": "Add MOLA_DESKEW_IGNORE_ACCELEROMETER env var"
+    },
+    {
+      "sha": "f6c61f099cc49dd47c014018704bf4105de55846",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-22T08:52:34Z",
+      "message": "consistent ros2 topic name var MOLA_ODOMETRY_TOPIC for both offline/online"
+    },
+    {
+      "sha": "fe066832a16fa96cf305be9e42e08224afc0b9e6",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-19T17:03:14Z",
+      "message": "Merge pull request #58 from MOLAorg/feat/ros2-diagnostics\n\nImplement new mola_kernel diagnostics API"
+    },
+    {
+      "sha": "87aa50be8821701417a6395317c5b0ddb07ff89a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-19T16:57:55Z",
+      "message": "clang format"
+    },
+    {
+      "sha": "ff713b3d8959c7cfe41c732b05347175c4c29c4a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-19T13:17:34Z",
+      "message": "diagnostics: use wall-clock reception time for input-data staleness check\n\nlast_obs_timestamp stores the sensor hardware timestamp which may not be\nsynchronized to system time (GPS-disciplined lidars, unsync'd clocks, etc.).\nIntroduce last_obs_reception_time (set via mrpt::Clock::now() when each scan\narrives) and use it for the Input Data stale/error age computation so the check\nreflects actual data flow rather than sensor-vs-host clock drift.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "9972e7fb354e30453a8a135eb6dd653bf4706ac0",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-19T12:06:53Z",
+      "message": "docs/launch: alphabetical ordering for use_* args; drop spurious tf remap from aggregator\n\n- mola_lo_ros_node.rst: move use_diagnostic_aggregator before use_imu_for_lio\n- launch.py: remove remappings=tf_remaps from diagnostic_aggregator node (it\n  only needs diagnostics topics, not tf)\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "dd5f295624817843536aefb5c521efbafa0efeec",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-19T12:06:20Z",
+      "message": "diagnostics: fix ICP quality startup false-ERROR, timing period source, and overall scope\n\n- ICP Quality: treat as STALE (not ERROR) until state_.last_icp_timestamp is set\n- Timing: derive sensorPeriod from observed scan interval (last_observed_scan_period_sec)\n  rather than params_.min_time_between_scans throttle threshold\n- Overall Status: iterate only over entries added by this provider (startIndex..end)\n  so unrelated providers' diagnostics do not influence the overall level\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "a0aa31f779469cab8e5b292a07bc5df6508ac818",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-19T11:53:31Z",
+      "message": "diagnostics: validate threshold ordering in Parameters::Diagnostics::initialize\n\nAssert that warn < error for icp_quality, input_stale_sec, and dropped_ratio,\nand that all values are in their valid ranges, so misconfiguration cannot\nsilently invert severities at runtime.\n\nCo-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "dfc4ce3814c7b4314a770904c021da7adc3f68c9",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-19T06:55:26Z",
+      "message": "Add optional diagnostic_aggregator launch + sample config\n\nOff by default (use_diagnostic_aggregator:=True to enable). Intended for\nisolated bring-up/demos; in a larger stack a central aggregator should\ngroup LidarOdometry statuses instead.\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "63e59f816102c89a90d101943b7f7f7d3322dcd7",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-19T06:37:16Z",
+      "message": "docs: add REP-107 diagnostics page for MOLA-LO\n\nCo-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "dc4495ad3d61edbf7c77f748c6871eaf4567feb5",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T23:14:57Z",
+      "message": "Implement new mola_kernel diagnostics API (exported to ROS2 via BridgeROS2)"
+    },
+    {
+      "sha": "76b35b6e8ed0cd2466438f097b170714c20ef874",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T19:42:37Z",
+      "message": "ros2 launch: improved configuration validator"
+    },
+    {
+      "sha": "98a05c7201003b4a1800b460378a4dc30903a39f",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-18T18:17:49Z",
+      "message": "ros2 launch: Add missing mola_bridge_odometry_frame argument; fix broken behavior"
+    },
+    {
+      "sha": "51d933cd7544a81abde38d6f3139144f4147a8b0",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-17T16:23:15Z",
+      "message": "Merge pull request #57 from MOLAorg/feat/clarify-usage-modes\n\ndocs: clarify usage modes; cli: add /tf selection args"
+    },
+    {
+      "sha": "c23d2b7c20c55d2ac1cae3c8354079718c45e239",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-17T14:58:54Z",
+      "message": "ros2 launch: safe guard against importing duplicated odometry"
+    },
+    {
+      "sha": "0cf373c4eaeb6df540d38c21b7b8510ebb34da99",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-17T14:35:15Z",
+      "message": "ros2 launch: add wheels odometry arguments; fix opaque function must come last"
+    },
+    {
+      "sha": "ece2d68b2e2829f2e586de11582592a360282562",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-17T08:42:24Z",
+      "message": "docs: clarify usage modes; cli: add /tf selection args"
+    },
+    {
+      "sha": "90a84cf1873e5e68b6517897c1cfa54a95df115e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-16T14:13:58Z",
+      "message": "Auto-transition to active mode after state estimator convergence"
+    },
+    {
+      "sha": "7ae747446bab321ea3d49dba357f9db622382a93",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-16T11:53:27Z",
+      "message": "GUI: Add message when lidar stream starts"
+    },
+    {
+      "sha": "67079448e3ac210c724c7a136d178de54cc1578c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-14T15:35:58Z",
+      "message": "Merge pull request #55 from MOLAorg/feat/add-odom-frame-env-var\n\nros2 launch: export MOLA_TF_ESTIMATED_ODOMETRY"
+    },
+    {
+      "sha": "575d205f7b107ea77d8e67257f27b7b8ca6ee6bc",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-14T15:29:27Z",
+      "message": "ros2 launch: export MOLA_TF_ESTIMATED_ODOMETRY from mola_lo_reference_frame for consistency"
+    },
+    {
+      "sha": "10d18bda54e2dac03bd9ce76c0b514d9e37f0b75",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-13T18:07:23Z",
+      "message": "Merge pull request #54 from MOLAorg/fix-missing-ros2-launch-base-link\n\nBUGFIX: Changing base_link in ros2 launch didn't propagate to LO"
+    },
+    {
+      "sha": "e643c5729b7a94468371d0fcec412cb766b6c028",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-13T17:51:34Z",
+      "message": "BUGFIX: Changing base_link in ros2 launch didn't propagate to LO"
+    },
+    {
+      "sha": "f7fab16eb5f29738d0792f26db0c441f9758188e",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-07T21:43:22Z",
+      "message": "Merge pull request #45 from MOLAorg/fix/init-from-gps-imu\n\nSupport initialization from state estimator"
+    },
+    {
+      "sha": "16daab6edf24edd8e4eedfb70cfc5ad529a7a00c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-01-26T12:20:26Z",
+      "message": "Support initialization from state estimator"
+    },
+    {
+      "sha": "054944b2dbfca200ead5961d986f799e1232d759",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T21:09:43Z",
+      "message": "2.0.0"
+    },
+    {
+      "sha": "aa1f5e9078ada90585202b777674883361f95bd3",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T21:09:29Z",
+      "message": "changelog"
+    },
+    {
+      "sha": "097c073b83d52e30003ee828be70f5c12a6bbd43",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T18:20:43Z",
+      "message": "Merge pull request #53 from MOLAorg/feat/use-imu-grav-align\n\nUse IMU readings to estimate gravity up vector as ICP prior constraint"
+    },
+    {
+      "sha": "3c4f9eb342e7235f011e94b3c4676fef1d49a606",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T18:20:06Z",
+      "message": "docs: correct wrong defaults"
+    },
+    {
+      "sha": "09af50a597199e2d927031eb376c7d335e99a3c5",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T18:18:48Z",
+      "message": "ros2 launch: expose all gravity alignment args"
+    },
+    {
+      "sha": "fff008db0e23ee96da272bf3d0dfc05043ea48dc",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-02T05:39:19Z",
+      "message": "ros2 launch: expose new ros argument for imu_gravity_sigma_deg"
+    },
+    {
+      "sha": "23aaded3274675c3bb7a4b12d8f463d37a2fd5ea",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T07:01:42Z",
+      "message": "IMU correction: enable by default, and add ros2 launch arg"
+    },
+    {
+      "sha": "8a33107afd6f567b3253a1285b66ad6c3dfb16cd",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T05:37:30Z",
+      "message": "Fix covariance indices"
+    },
+    {
+      "sha": "af066e47a9b17d8c33c93c3dfa09e24c62655e85",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-04-01T05:15:03Z",
+      "message": "IMU gravity estimation: add timestamps to discard IMU stalls"
+    },
+    {
+      "sha": "d1a2b41b923602428c7e17d8dec88b6dd64489f2",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-31T21:35:56Z",
+      "message": "Use IMU readings to estimate gravity up vector as ICP prior constraint"
+    },
+    {
+      "sha": "569ff689c07f333c30e09bfd5cf94751680b83d5",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-24T22:17:18Z",
+      "message": "Add formal CLA"
+    },
+    {
+      "sha": "1dfd80a65b0569b6313a746e447803edd51d8052",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T15:41:17Z",
+      "message": "mola-cli-launch files: apply yaml format"
+    },
+    {
+      "sha": "f388501aa4766b00e1a5a736526e69d84bd983bb",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-18T11:50:39Z",
+      "message": "FIX: mola-lidar-odometry-cli now can handle the two types of GPS messages too"
+    },
+    {
+      "sha": "d3dd1666410083be7ff7b191b387efa48988e67c",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-16T23:15:34Z",
+      "message": "gui stats: more robust sensor rate estimation (include gnss now too)"
+    },
+    {
+      "sha": "73fd57e6d01f5a670d789834daefdd8cbb693131",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-16T17:36:31Z",
+      "message": "docs: add layer name to pipeline table"
+    },
+    {
+      "sha": "6d6a3d011c3b3ba0b20e4138a0093db4dd1cc81a",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-11T23:58:40Z",
+      "message": "gicp pipeline: expose new KF-metric map parameters as optional env vars"
+    },
+    {
+      "sha": "023e4cfcaa292b7a7b4d43ad6b6c2206ae993f59",
+      "author": "Jose Luis Blanco Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-05T22:46:15Z",
+      "message": "ros2 launch: add new argument 'gpsfix_topic_name' for GPSFix messages"
+    },
+    {
+      "sha": "04740cc2dff0dfe4ff9192b4731abd6de8963675",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T19:27:52Z",
+      "message": "Merge pull request #50 from MOLAorg/feat/refactor-gui\n\nPort to the new backend agnostic GUI API"
+    },
+    {
+      "sha": "30470383430be656c3ae13ea96671b21dae25e30",
+      "author": "Jose Luis Blanco-Claraco",
+      "author_login": "jlblancoc",
+      "date": "2026-03-03T19:09:14Z",
+      "message": "Port to the new backend agnostic GUI API"
+    },
     {
       "sha": "4ef75bcc9475ce276f6c9236628ac3160b6b3d50",
       "author": "Jose Luis Blanco-Claraco",

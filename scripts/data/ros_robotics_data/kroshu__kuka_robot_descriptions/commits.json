@@ -1,12 +1,55 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:43:39Z",
+    "fetched_at": "2026-05-06T18:51:26Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "kroshu",
-    "repo": "kuka_robot_descriptions"
+    "repo": "kuka_robot_descriptions",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "599c378cd5a1ed4d7ecbaa10db57744d7c9e7484",
+      "author": "Tamás Pepó",
+      "author_login": "Groebehavn",
+      "date": "2026-04-27T11:06:00Z",
+      "message": "KR360 R2830 Support (#191)\n\n* Add support for kr360_r2830\n\n* Error correction for IO control\n\n* MoveIt Config CMakeLists\n\n* Package name correction\n\n* Newline corrections\n\n* UTF\n\n* \"\"''\n\n* Add world-base link as fixed\n\n* wrong / end of line\n\n* Remove wrong origin tag\n\n* remove world + world-base_link from macro\n\n* URDF fix\n\n---------\n\nCo-authored-by: Kristof Pasztor <pasztor.kristof.kp@gmail.com>"
+    },
+    {
+      "sha": "cf9a9400d4d9cb59b17cb7a5c4053cd8fcf619f2",
+      "author": "Kristof Pasztor",
+      "author_login": "pasztork",
+      "date": "2026-04-16T09:15:27Z",
+      "message": "Add KR 210 R3300-2 support (#188)"
+    },
+    {
+      "sha": "11163e88dc9702fde516be7ab3f0e7cb939878b4",
+      "author": "Kristof Pasztor",
+      "author_login": "pasztork",
+      "date": "2026-04-01T11:51:13Z",
+      "message": "Add KR 210 R3100 ultra support w/o inertial values (#186)\n\n* Add KR 210 R3100 ultra support w/o inertial values\n\n* Align link6-tool0 orientation with convention"
+    },
+    {
+      "sha": "b2feb9dd7ec90b717830bb2de3fc9cc4eca11ed2",
+      "author": "Kristof Pasztor",
+      "author_login": "pasztork",
+      "date": "2026-03-31T12:16:34Z",
+      "message": "Add support for multiple robots (#184)\n\n* Add KR 800 R2800-2 support\n\n* Add KR 30 R2100 support\n\n* Add KR 500 R2800-2 support\n\n* Add KR 50 R2500 support\n\n* Add KR 20 R3100 support"
+    },
+    {
+      "sha": "c7acc4ecc624961c11f45657a6a8ff0df7c2fa58",
+      "author": "Áron Svastits",
+      "author_login": "Svastits",
+      "date": "2026-03-20T12:08:05Z",
+      "message": "Fix deprecated `on_init` in mock hardware (#177)\n\n* warnings\n\n* format\n\n* get_hardware_info\n\n* format"
+    },
+    {
+      "sha": "e312ad85c85b17526381b325d2b06ae10d441eab",
+      "author": "Kristof Pasztor",
+      "author_login": "pasztork",
+      "date": "2026-03-20T10:09:40Z",
+      "message": "Update KR 300 R2700-2 inertia values (#175)\n\n* Update KR 300 R2700-2 inertia values\n\n* Update limits\n\n* Fix upper limit"
+    },
     {
       "sha": "cd44975fd3a953d51177f71740941b38a284835b",
       "author": "Kristof Pasztor",
@@ -346,7 +389,7 @@
     {
       "sha": "ac4facc55148cbc4387acfe957cd6f0d113944d6",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2024-05-06T11:35:55Z",
       "message": "0.9.0"
     },
@@ -451,7 +494,7 @@
     {
       "sha": "93ae8ce9f4a037e6013eb972e9c1ad451ddd7b22",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-11-13T08:32:16Z",
       "message": "Fix moveit config files"
     },
@@ -514,7 +557,7 @@
     {
       "sha": "edd84a54d2a6380c5116b521f9609b34b1ef59f8",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-10-18T10:44:21Z",
       "message": "show planning scene instead of robot model"
     },
@@ -556,28 +599,28 @@
     {
       "sha": "542ad84bf7e8120c3dd95429f1b6886f57d6d952",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-07-14T09:17:22Z",
       "message": "remove rviz folder from cmake"
     },
     {
       "sha": "14e6185d4f5d52867b337f14f8b69fa65db9180c",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-07-14T08:50:44Z",
       "message": "fix kr6r900 xacro"
     },
     {
       "sha": "cca7676b572e8a2dbba9d6ecf0d7279bbb5e0e0d",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-07-14T08:31:20Z",
       "message": "include ros2_control in urdf"
     },
     {
       "sha": "6ddec74dd6f90e9983daaf6ae94becada3f433c2",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-07-14T08:15:16Z",
       "message": "restruct agilus support"
     },
@@ -591,7 +634,7 @@
     {
       "sha": "a9b477b013550a2c5af38a41b0fcf4852a00daf7",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-06-22T12:20:32Z",
       "message": "update rsi simulator"
     },
@@ -619,21 +662,21 @@
     {
       "sha": "73d83f5bfaa356e27ab4f1aa2fbd6b76654e982d",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-06-12T12:52:17Z",
       "message": "iisy11 limits"
     },
     {
       "sha": "4d40523cffb507bfd3ad727113260d64e2fc0e23",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-06-12T12:40:02Z",
       "message": "iisy15 limits"
     },
     {
       "sha": "b06e14690449f0483295a21376b184b1d05f5267",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-06-12T08:54:51Z",
       "message": "iisy3 limit fix"
     },
@@ -647,14 +690,14 @@
     {
       "sha": "c9cd047de0534335a7bfda988c7e5dd4a62be8e2",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-06-08T11:53:52Z",
       "message": "remove old rviz config"
     },
     {
       "sha": "1ef16e47ab7755a008177f5d0d0043af64071fa7",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-06-08T07:48:39Z",
       "message": "update rviz config and srdf"
     },
@@ -668,14 +711,14 @@
     {
       "sha": "8ac97bc11389e4d5dfea696fb1d7f958a53c4d14",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-31T11:21:48Z",
       "message": "fix iisy3 mass data"
     },
     {
       "sha": "4f45419a7f2aaf6873dcdc051e5646ae0a669770",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-31T11:17:42Z",
       "message": "fix iisy11 tool transform"
     },
@@ -689,42 +732,42 @@
     {
       "sha": "a1f51dd8449b1424051c056a2049a2f7bffcc8d1",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-31T07:50:49Z",
       "message": "install new srdf"
     },
     {
       "sha": "8a1dd813f7e743221e075153ec0b5eeda4e0352f",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-31T07:43:32Z",
       "message": "add srdf for 15"
     },
     {
       "sha": "9eedef4b4250166443ad73a8d1c22742f4d82188",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-31T07:28:43Z",
       "message": "fix tool transform"
     },
     {
       "sha": "bc896e372c98bc6c5ae8bedc172150ccdcc3c17b",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-31T06:58:22Z",
       "message": "fix mass properties"
     },
     {
       "sha": "55798c37141a9d517e7ae37c4dcfa82bab9f9c6f",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-31T06:57:25Z",
       "message": "add mesh files"
     },
     {
       "sha": "008c546fcbbb8bf31545a6f3bb8031011ba1f877",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-05-30T07:54:30Z",
       "message": "iisy15 urdf"
     },
@@ -745,28 +788,28 @@
     {
       "sha": "9e4446655cf8c14bef6af5e7921b01457a265bc5",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-04-26T12:36:04Z",
       "message": "srdf for iisy11"
     },
     {
       "sha": "cd84a903212a354d1027cea01d1554cdb5db8dec",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-04-26T07:14:53Z",
       "message": "add iisy urdf"
     },
     {
       "sha": "cbd847e03c65dff73402636844b90c8047a1694b",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-04-26T06:48:41Z",
       "message": "iisy 11 meshes"
     },
     {
       "sha": "0b657f144b6001a7d47dffff68a270cb8aa021f0",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-04-26T06:44:28Z",
       "message": "comment out xacro_add"
     },
@@ -780,105 +823,105 @@
     {
       "sha": "03ca303be0375e605bdd07ec1fb3d7feae5a5ad6",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T15:29:20Z",
       "message": "add prefix to srdf"
     },
     {
       "sha": "0a21dc87cf6ee587dda9b69e3368372c778ab357",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T14:59:51Z",
       "message": "rviz config frame tree firx"
     },
     {
       "sha": "72888a1307bf91064d466047b99f82e3be8cc195",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T14:57:54Z",
       "message": "fix collision disabling"
     },
     {
       "sha": "b44eaea5af43c034f3c7379298c39d9d882b5b70",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T14:26:33Z",
       "message": "fix tool0 parent frame"
     },
     {
       "sha": "b1c309f64ae3f8c8c4fc26665854236db36e5cd9",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T14:04:45Z",
       "message": "update planning rviz config"
     },
     {
       "sha": "dc2e00243ce89b18f00b1f2851386cf1be353920",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T13:53:05Z",
       "message": "add base_link_inertia"
     },
     {
       "sha": "7c90e534d18cbfb6787bbd51ecf2b0857abbac2c",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T13:05:06Z",
       "message": "fix macro name in cmake"
     },
     {
       "sha": "9d610c820a3fb6f8b94e20a4149928785b9009d7",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T13:02:47Z",
       "message": "moveit config package conventions"
     },
     {
       "sha": "3066c8004ada4c0bad2cbb2b981f945716c9a2af",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T12:50:04Z",
       "message": "add pi and color macros"
     },
     {
       "sha": "6f2c4122c49a7a4ec5e5bc570c63bb0d7e48dab1",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T12:30:28Z",
       "message": "link conventions"
     },
     {
       "sha": "2363f97f8fb16420cec593b471af138d91c6e3e1",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T11:58:01Z",
       "message": "syntax fix"
     },
     {
       "sha": "c8ba0be91912df2de65c5c00dec6180dcb31a2b5",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T11:47:37Z",
       "message": "mesh dir rename"
     },
     {
       "sha": "af0940ee9494d8b8c35e88b8c69dfb0561738c9d",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T10:56:42Z",
       "message": "package and macro renames"
     },
     {
       "sha": "268ee8fd363d3edcc33da8c887311a01889d4678",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T08:34:58Z",
       "message": "mesh file conventions"
     },
     {
       "sha": "d28e39988f5cf064ca26167baa6c14e9bca1cf0e",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-03-09T08:33:13Z",
       "message": "launch file convenctions"
     },
@@ -948,14 +991,14 @@
     {
       "sha": "73015f360edc1bd2d1b8736375b88269d4a6af33",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-24T14:51:52Z",
       "message": "add link6-flange tf"
     },
     {
       "sha": "9525e8463ffd74db68870feb2e976bc38eb5e45c",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-24T12:02:53Z",
       "message": "add qos params to xacro"
     },
@@ -969,21 +1012,21 @@
     {
       "sha": "9cb01372936402b4a09f61a663c4a59c9c0dbed0",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-22T14:18:02Z",
       "message": "clean up interfaces"
     },
     {
       "sha": "d4f13c4b90ebb7b260189b0d0319f851730668ac",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-22T14:09:57Z",
       "message": "add effort interface to iisy"
     },
     {
       "sha": "5c1480973616656390d656ec7a15fc31eee8c4ce",
       "author": "Aron Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-02-20T16:07:20Z",
       "message": "rviz config rename + move xacro file"
     },
@@ -1039,7 +1082,7 @@
     {
       "sha": "8bd7beead77dfc3118199b451353c1966b313d7c",
       "author": "Svastits",
-      "author_login": null,
+      "author_login": "svastits1-maker",
       "date": "2023-01-04T10:10:30Z",
       "message": "fix rsi simulator initial timeouts"
     },

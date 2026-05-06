@@ -1,12 +1,643 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:36:33Z",
+    "fetched_at": "2026-05-06T18:54:10Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ROBOTIS-GIT",
-    "repo": "ai_worker"
+    "repo": "ai_worker",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "2dd20316f60a96eb5799891ae0a4f65b9b30b7f1",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-05-06T07:04:20Z",
+      "message": "Merge pull request #97 from ROBOTIS-GIT/feature-swerve-3turn\n\nImproved 3-wheel swerve steering limit using flip logic"
+    },
+    {
+      "sha": "345b7318794a217cbeabadb0ca1988893e2ef721",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-05-06T04:24:16Z",
+      "message": "changed version to 1.3.0\n\nSigned-off-by: Sungho Woo <wsh@robotis.com>"
+    },
+    {
+      "sha": "9b673542466ec041c418101356f4fd210fbe9434",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-05-04T03:26:18Z",
+      "message": "fixed lint and param\n\nSigned-off-by: Sungho Woo <wsh@robotis.com>"
+    },
+    {
+      "sha": "2bfd74fc198fddde73e4bca5c87c794e35bebab4",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-05-04T03:23:13Z",
+      "message": "fixed lint\n\nSigned-off-by: Sungho Woo <wsh@robotis.com>"
+    },
+    {
+      "sha": "8816730769a2addbdcda02c77e00d26aa7b6ab1b",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-05-04T03:04:26Z",
+      "message": "modified degrees\n\nSigned-off-by: Sungho Woo <wsh@robotis.com>"
+    },
+    {
+      "sha": "326595f4aaca9b7f17a7c33d7c3890e4717b1291",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-05-04T02:08:11Z",
+      "message": "modified versions and neck range\n\nSigned-off-by: Sungho Woo <wsh@robotis.com>"
+    },
+    {
+      "sha": "4b9bcb1f6b618e0ccd45d7979c3005384b18d484",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-05-04T01:55:33Z",
+      "message": "Merge branch 'main' into feature-swerve-3turn"
+    },
+    {
+      "sha": "1472b7317aa420bc594713ca633882588b0121a4",
+      "author": "Gyu",
+      "author_login": "GyuH13",
+      "date": "2026-04-30T02:47:49Z",
+      "message": "Merge pull request #95 from ROBOTIS-GIT/feature-1.2.2-unified-s6-service\n\n1.2.2 unified s6 service"
+    },
+    {
+      "sha": "a9cd98b6c68147f5e0e81fefe90aa1277276e210",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-28T02:08:29Z",
+      "message": "Remove installation of ros-${ROS_DISTRO}-rmw-fastrtps from Dockerfile for arm64 to streamline package management."
+    },
+    {
+      "sha": "922a41f70c066120894fca974828a8c02f201d12",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-28T01:55:17Z",
+      "message": "change base image to v3"
+    },
+    {
+      "sha": "da6a3a4e77543b048e0c0a53066d6dd219ddb704",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-28T00:49:43Z",
+      "message": "change base image in arm"
+    },
+    {
+      "sha": "5ef3612f53b0ce07cbca307b717ea8f2cae556ac",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-27T02:38:57Z",
+      "message": "Remove apt-get upgrade command from Dockerfiles for amd64 and arm64 to streamline package installation process."
+    },
+    {
+      "sha": "142ba6f3aa01d8f0a8fe84f66d0921cd0a278705",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-27T02:36:12Z",
+      "message": "Fix Dockerfiles for amd64 and arm64: remove comment about PYTHONPATH to streamline configuration and ensure proper newline at the end of container.sh file."
+    },
+    {
+      "sha": "de6682a21f5bfea1f6daafc1ca51b5f38cb1d040",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-27T02:25:54Z",
+      "message": "bump"
+    },
+    {
+      "sha": "b747c2f74c81a5b6042166c6a49c3aaa9ea8a03f",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-17T07:06:11Z",
+      "message": "Refactor Docker container script: remove novnc-server support and simplify container management by consolidating commands for starting and stopping the container."
+    },
+    {
+      "sha": "f97ffef0d53584834d7de86b8f04a710cee58963",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-04-16T09:00:43Z",
+      "message": "eof\n\nSigned-off-by: Sungho Woo <wsh@robotis.com>"
+    },
+    {
+      "sha": "9a3e6181d3a4410a3df0ece2e6c52cc9f9a0fd1e",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-04-16T08:57:58Z",
+      "message": "fixed 3 turn limitation for swerve drive\n\nSigned-off-by: Sungho Woo <wsh@robotis.com>"
+    },
+    {
+      "sha": "12a5c891e6a038177dd7529148d327cea439dcb2",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-16T08:37:34Z",
+      "message": "Refactor Dockerfiles for amd64 and arm64: replace PYTHONPATH definition to avoid BuildKit UndefinedVar warning and ensure apt-get upgrade is executed before package installation."
+    },
+    {
+      "sha": "aec2fc97cc8c94a771be632c46ee2ccc9fec0166",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-16T04:06:49Z",
+      "message": "Enhance Dockerfiles for amd64 and arm64: add apt-get upgrade command to ensure packages are up-to-date before installation."
+    },
+    {
+      "sha": "aa8909962b16b6daecd75685074256b8c12a09a8",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-15T06:14:30Z",
+      "message": "Update Docker configuration: bump ai-worker image to 1.2.2-dev and remove branch specification from cyclo_manager git clone command."
+    },
+    {
+      "sha": "1fb496c0a86256950bdc2cdfe2f5439e0cb28c1b",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-15T03:10:23Z",
+      "message": "Update AI Worker Bringup script to support additional robot types (sh5, bh5) and improve error messaging for robot type validation."
+    },
+    {
+      "sha": "f0beed3ab3179d822f5da00036c0e03ec17d42b8",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-15T01:18:22Z",
+      "message": "Merge branch 'main' of https://github.com/ROBOTIS-GIT/ai_worker into feature-1.2.0"
+    },
+    {
+      "sha": "873a6ec6cac63b6183364772347f52a631151499",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-09T11:54:15Z",
+      "message": "Merge pull request #92 from ROBOTIS-GIT/hotfix-1.2.1\n\nHotfix 1.2.1"
+    },
+    {
+      "sha": "37d85690ee4f2bbeb2b702b2a06f99940d427dd1",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-04-09T11:31:32Z",
+      "message": "Updated version\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "e9e113833b3e72ff73652fba7d546249f4dae802",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-04-09T11:18:57Z",
+      "message": "Fixed palm joint name\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "4a8e54842a7051157ca7d41b2302d462bcbab407",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-04-09T02:32:04Z",
+      "message": "Merge pull request #89 from ROBOTIS-GIT/feature-sh5-release\n\nFeature sh5 release"
+    },
+    {
+      "sha": "b43f64daeb92bf69c89a0e9835489d89ffd5be1f",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-04-09T01:54:09Z",
+      "message": "Fixed numpy dependency for retargeting\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "99aa26dd4f69cf5569cf9fb7de9311d6c499ccc9",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-09T00:43:27Z",
+      "message": "Enhance Dockerfiles for amd64 and arm64: add new aliases for follower AI launch commands to streamline development and testing."
+    },
+    {
+      "sha": "10d13dc119f581a405c086592e4996a7d854570f",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-04-08T10:17:15Z",
+      "message": "Added end effector link to the palm of HX5-D20\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "b364841050ba3d29585655f3cfffa3379547f6e5",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-06T09:17:26Z",
+      "message": "Update Dockerfile for arm64: rename alias from 'control' to 'motion_controller' for clarity."
+    },
+    {
+      "sha": "4cb54ef6274a880d5571acf21ec68f634d345c51",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-06T07:36:13Z",
+      "message": "Update changelogs to include support for BH5 alongside SH5 and add newline at the end of the URDF xacro file for ffw_bh5_follower."
+    },
+    {
+      "sha": "f045cad67b667b7daf360628c25849d9abfe4b27",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-06T07:20:52Z",
+      "message": "Merge branch 'main' of github.com:ROBOTIS-GIT/ai_worker into feature-sh5-release"
+    },
+    {
+      "sha": "a24ed795c4134c4a9cf36cb130a2df4223efab3c",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-06T07:12:50Z",
+      "message": "Update Docker configurations: bump ai-worker image to 1.2.0 and add cyclo_control and robotis_interfaces repositories to Dockerfiles for amd64 and arm64 architectures."
+    },
+    {
+      "sha": "eedfd7fb0b1d5f7fb69f91e88651a4264149eece",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-06T05:07:18Z",
+      "message": "Merge branch 'main' of https://github.com/ROBOTIS-GIT/ai_worker into feature-1.2.0"
+    },
+    {
+      "sha": "7b5ba9990c8ca0e51bbe06737d3b2de051e6789d",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-06T02:49:20Z",
+      "message": "Merge pull request #87 from ROBOTIS-GIT/feature-novnc\n\nAdd novnc server"
+    },
+    {
+      "sha": "e975fd801943c695cfaab1d93385e3677cfd1de2",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-06T02:26:23Z",
+      "message": "Modified for lint"
+    },
+    {
+      "sha": "e72bb2a09c46767afdf42d95573e09a16a76daa5",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-06T02:23:51Z",
+      "message": "Remove obsolete STL mesh files for various follower components across multiple revisions."
+    },
+    {
+      "sha": "62d644d0ced30fb9c2d1f73dce6914ed5ff62ab7",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-06T01:38:38Z",
+      "message": "Add new STL mesh files for follower components and update URDF xacro files to reference new mesh directories"
+    },
+    {
+      "sha": "ff747d3faa810dc5309120093f252a6b79dfe28c",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-06T01:01:09Z",
+      "message": "change docker agent run command"
+    },
+    {
+      "sha": "662de1cc6516fb43a7102b7ee2c2bb9c3eb29925",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-06T00:14:44Z",
+      "message": "change talos to cyclo in dockerfile"
+    },
+    {
+      "sha": "dda79af8387f1213600645680e6e26de4cf5f7b8",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-05T23:24:45Z",
+      "message": "remove rmw zenoh\n\nSigned-off-by: Hyungyu Kim <kimhg@robotis.com>"
+    },
+    {
+      "sha": "ba99586b92e0d103d528a6e14ec05165423a5d7d",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-04-05T23:21:49Z",
+      "message": "Merge branch 'main' of https://github.com/ROBOTIS-GIT/ai_worker into feature-zenoh-updates"
+    },
+    {
+      "sha": "e21257fcc02fb24bd34001bc0d1336a50d1bb614",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-03T06:57:23Z",
+      "message": "Update sh5 type\n\nSigned-off-by: Wonho Yun <ywh@robotis.com>"
+    },
+    {
+      "sha": "de21b5cadbae5fbd3f8d930a57bfb3c474644edf",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-03T06:53:12Z",
+      "message": "Modified robot manager to spwan and params\n\nSigned-off-by: Wonho Yun <ywh@robotis.com>"
+    },
+    {
+      "sha": "f7f25cf2d9ad2426ba31d8b6ad2afd67a23554e1",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-03T05:38:10Z",
+      "message": "Add FfwRobotManager configuration and new robot type for ffw_sh5_rev1"
+    },
+    {
+      "sha": "9c2ff8f03c646fb00cbb37b732bd8a1fbe974aa9",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-03T05:35:10Z",
+      "message": "Renamed follower system in xacro file from ffw_sg2 to ffw_sh5 for consistency with new robot model"
+    },
+    {
+      "sha": "32b6c2227dfb8393005e9b221f6889286d001a25",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-03T05:17:37Z",
+      "message": "Updated ros2 control xacro files"
+    },
+    {
+      "sha": "bfa5f45c9fc572f1b4ef8356bec89affd041d8f2",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-04-03T04:42:14Z",
+      "message": "Fixed gazebo spawn argument for bh5\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "eb224067963eac886ab906bf1f659294f9c916c4",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-02T07:30:24Z",
+      "message": "Add configuration and launch files for ffw_bh5_rev1_follower"
+    },
+    {
+      "sha": "6dd4f777817f3bd7065a12753d4576f56a93ca48",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-04-01T12:08:31Z",
+      "message": "Removed commented block\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "4d0837f990959e3a4813ef08b92e1ef5d4b7b630",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-04-01T12:06:29Z",
+      "message": "Fixed typo\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "05b6935f1477b629bf36a4e1c4c7b2b42ce2b2d1",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-04-01T11:50:36Z",
+      "message": "Fixed lint\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "830c9328eb327be52c049d979c68d9ccd6132622",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-04-01T11:47:24Z",
+      "message": "Fixed lint\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "fb9f131503bbbcc9289711b907407e3e8cb9e49f",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-04-01T11:39:48Z",
+      "message": "Updated version and CHANGELOG\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "1a69b2478e915f94f8dceb9069030c8cdabfb22c",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-01T05:18:31Z",
+      "message": "Merge branch 'feature-novnc' of github.com:ROBOTIS-GIT/ai_worker into feature-novnc"
+    },
+    {
+      "sha": "73811cefcefbbffad18b2b37dc6dbfeef7c61614",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-01T05:18:24Z",
+      "message": "Enhance container.sh to support novnc-server management on ARM hosts and update docker-compose.novnc.yml to disable automatic restarts for novnc-server"
+    },
+    {
+      "sha": "f5e68ccfdfe740b2b82c10dc33eacd5658a585fc",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-04-01T03:46:31Z",
+      "message": "Update docker/container.sh\n\nCo-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>\nSigned-off-by: Wonho Yun <92098771+yun-goon@users.noreply.github.com>"
+    },
+    {
+      "sha": "7f200d28b0f5942202410f8d1c42d3a2e067bcee",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-03-26T03:12:55Z",
+      "message": "Refactor container.sh to dynamically include novnc support based on ARM architecture detection"
+    },
+    {
+      "sha": "b25ed5b1b84e314f93f7d84fb41fb3552a6a926d",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-03-26T03:08:29Z",
+      "message": "Update package versions to 1.1.21 and add novnc support in changelogs"
+    },
+    {
+      "sha": "0e268b0848e0c38b49c82841c5683ba133cf3d69",
+      "author": "Wonho Yun",
+      "author_login": "yun-goon",
+      "date": "2026-03-26T03:03:44Z",
+      "message": "Add novnc-server to Docker setup and refactor container.sh"
+    },
+    {
+      "sha": "c53492fbaec60179dff32c2de9f5d653a7352b4d",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-03-23T04:39:39Z",
+      "message": "Fixed swerve drive inertial values\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "87959043318ddac23dfcc43d49a0464e44024e5b",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-03-23T03:29:58Z",
+      "message": "Merge remote-tracking branch 'origin/main' into feature-sh5-release"
+    },
+    {
+      "sha": "c319f03ee1d58663ee33ca999aa8ec15e3fea656",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-12T11:14:35Z",
+      "message": "use interactive bash for bashrc"
+    },
+    {
+      "sha": "68a18df9987b4106cc64504c0c06fd80f28cd2cc",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-03-12T05:30:31Z",
+      "message": "Merge pull request #85 from ROBOTIS-GIT/feature-dockerfile-fix\n\nChange talos git name and url in Dockerfile"
+    },
+    {
+      "sha": "fd6599ecb3dee1d486cf3f2d790f797107240ce9",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-12T03:22:22Z",
+      "message": "bump"
+    },
+    {
+      "sha": "c1b7610fc2c362c4266dc393b60bfa97f9866923",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-12T03:15:22Z",
+      "message": "remove print notic in container.sh"
+    },
+    {
+      "sha": "6208584ce37908cf5606abc71adb2e10f4f16a17",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-12T03:01:24Z",
+      "message": "make version fixed"
+    },
+    {
+      "sha": "cfbfc6c2025883dcdf58b81686f6604049aaf0af",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-12T02:58:43Z",
+      "message": "docker file fix"
+    },
+    {
+      "sha": "b9637d80509c4c14fec43cb56843b822a712f579",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-03-12T00:39:33Z",
+      "message": "Merge pull request #83 from ROBOTIS-GIT/feature_gazebo_test\n\nAdded BT-driven MPPI navigation mode"
+    },
+    {
+      "sha": "afff18830baa466b294db43acbd9d90fffb65ab2",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-11T02:49:30Z",
+      "message": "change name of talos to talos system manger\n\nSigned-off-by: Hyungyu Kim <kimhg@robotis.com>"
+    },
+    {
+      "sha": "79042704b733d3a5fce64bae6f3debc7b23b7001",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-03-10T01:23:19Z",
+      "message": "add blank line in change log"
+    },
+    {
+      "sha": "dbdca6daeb55497705d6dbeb7735223bbc9de5c2",
+      "author": "Sungho Woo",
+      "author_login": "sunghowoo",
+      "date": "2026-03-06T00:04:26Z",
+      "message": "Added author\n\nSigned-off-by: Sungho Woo <wsh@robotis.com>"
+    },
+    {
+      "sha": "53ed9b4542275d55b779753026c692108edf5a29",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-02-26T09:07:26Z",
+      "message": "Refactor notice function in container.sh to improve clarity"
+    },
+    {
+      "sha": "be59074d7123c2973954f371cf54a32a56c125b4",
+      "author": "Yongjun Kwon",
+      "author_login": "kyj000425",
+      "date": "2026-02-26T08:17:47Z",
+      "message": "modified nav2\n\nSigned-off-by: Yongjun Kwon <kyj00425@gmail.com>"
+    },
+    {
+      "sha": "de73c06eba877824b83114b2888d114637b9bc5e",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-02-26T06:21:46Z",
+      "message": "set image version in docker compose file"
+    },
+    {
+      "sha": "88e727e32df14cbd424234330f9fad6e3d5a5463",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-02-26T05:52:38Z",
+      "message": "Add notice in container.sh"
+    },
+    {
+      "sha": "6671bf639ce23d809e8467e6cbc0d9460c681ff5",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-02-24T08:03:55Z",
+      "message": "Update ROS2 services in Dockerfiles for amd64 and arm64 architectures"
+    },
+    {
+      "sha": "a1261d8bf99a60ef2264dfe08cac06c98b4801a8",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-02-24T07:58:49Z",
+      "message": "unified  services"
+    },
+    {
+      "sha": "862e939ed7a1074348a603771315cb763589ed6b",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-02-24T06:05:47Z",
+      "message": "Add  feature that applying launch args"
+    },
+    {
+      "sha": "73c3e56da806e4a85b058ac1a104b8dfd909345a",
+      "author": "Hyungyu Kim",
+      "author_login": "GyuH13",
+      "date": "2026-02-24T02:23:01Z",
+      "message": "Make run script use interactive shell for sourcing bashrc and add log kill process in finish script"
+    },
+    {
+      "sha": "d6db5b00634592c1441093c60e56f778d96b03d4",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-02-19T08:20:45Z",
+      "message": "Fixed ros2 control xacro file for ffw_sh5\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "f13f30745e8dedfeb285db49085676dfbb5fa9d9",
+      "author": "Yongjun Kwon",
+      "author_login": "kyj000425",
+      "date": "2026-02-19T07:50:13Z",
+      "message": "solve lint\n\nSigned-off-by: Yongjun Kwon <kyj00425@gmail.com>"
+    },
+    {
+      "sha": "2aaeb6ddfd238e97befd25699b6e5394bc20318e",
+      "author": "Yongjun Kwon",
+      "author_login": "kyj000425",
+      "date": "2026-02-19T07:45:51Z",
+      "message": "solve lint\n\nSigned-off-by: Yongjun Kwon <kyj00425@gmail.com>"
+    },
+    {
+      "sha": "f648eca4ac43ec5d8b816881398279933286e4a5",
+      "author": "Yongjun Kwon",
+      "author_login": "kyj000425",
+      "date": "2026-02-19T07:28:51Z",
+      "message": "code cleanup\n\nSigned-off-by: Yongjun Kwon <kyj00425@gmail.com>"
+    },
+    {
+      "sha": "290f6c71f24726012710b5e7cd06240f08c36abf",
+      "author": "Yongjun Kwon",
+      "author_login": "kyj000425",
+      "date": "2026-02-19T07:04:04Z",
+      "message": "modified navigation\n\nSigned-off-by: Yongjun Kwon <kyj00425@gmail.com>"
+    },
+    {
+      "sha": "7cec0839d80f66b16da9a18c4fe02ad077ea813e",
+      "author": "Yongjun Kwon",
+      "author_login": "kyj000425",
+      "date": "2026-02-19T06:59:33Z",
+      "message": "bump\n\nSigned-off-by: Yongjun Kwon <kyj00425@gmail.com>"
+    },
+    {
+      "sha": "2a93fdd625d69be2caf60ea5dc2946c50af85bef",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-02-19T06:56:04Z",
+      "message": "Merge branch 'main' of github.com:ROBOTIS-GIT/ai_worker into feature-sh5-release"
+    },
+    {
+      "sha": "6231dfc9a4e4a1c7818dab12876a8df4cf935eda",
+      "author": "Yongjun Kwon",
+      "author_login": "kyj000425",
+      "date": "2026-02-19T03:02:46Z",
+      "message": "modified navigation\n\nSigned-off-by: Yongjun Kwon <kyj00425@gmail.com>"
+    },
+    {
+      "sha": "c63e5c3de6ac6214ca9645cb7ce87a7487ca1607",
+      "author": "Yongjun Kwon",
+      "author_login": "kyj000425",
+      "date": "2026-02-19T02:01:03Z",
+      "message": "modified ffw_navigation\n\nSigned-off-by: Yongjun Kwon <kyj00425@gmail.com>"
+    },
+    {
+      "sha": "3ea1fd3d1890092cd4d3a519cb0591415e955974",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-02-11T12:14:38Z",
+      "message": "Added hx5_d20 urdf\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
     {
       "sha": "b79d9dcc403eff3d1a7bae576793a34c9fa3e7db",
       "author": "Gyu",
@@ -48,6 +679,27 @@
       "author_login": "GyuH13",
       "date": "2026-02-09T13:11:01Z",
       "message": "Use sigint when service is down"
+    },
+    {
+      "sha": "35e2123894bebf7b18f090a8d09e4d8c9d4510d8",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-02-09T10:10:09Z",
+      "message": "Added ffw_sh5_rev1_follower bringup\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "8d65a70e3fc7bad6f3b523e26609646cbb8f5cbc",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-02-02T03:26:10Z",
+      "message": "Removed end_effector TF between arm and hand\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
+    },
+    {
+      "sha": "c34f900694fabefe41fff2fd767dc66e1ca78f8a",
+      "author": "Hyunwoo Nam",
+      "author_login": "nhw-robotis",
+      "date": "2026-02-02T02:37:26Z",
+      "message": "Added description files for SH5\n\nSigned-off-by: Hyunwoo Nam <nhw@robotis.com>"
     },
     {
       "sha": "fd337db4fad9d3d422cc993d295aaaf387fdc16e",

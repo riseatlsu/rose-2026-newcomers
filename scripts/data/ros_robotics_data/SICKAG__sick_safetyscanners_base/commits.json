@@ -1,12 +1,41 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T20:52:07Z",
+    "fetched_at": "2026-05-06T19:57:04Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "SICKAG",
-    "repo": "sick_safetyscanners_base"
+    "repo": "sick_safetyscanners_base",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "51b40f708e558d5d560d50443cf5e9047240f5bc",
+      "author": "Christian Eichmann",
+      "author_login": "chriseichmann",
+      "date": "2026-05-05T12:42:31Z",
+      "message": "Merge pull request #44 from SICKAG/cpp_14\n\nUpdate required C++ standard to 14"
+    },
+    {
+      "sha": "914a57d9da68391a4b123b2da0f039b65ae1cf44",
+      "author": "Christian Eichmann",
+      "author_login": "chriseichmann",
+      "date": "2026-04-29T15:05:32Z",
+      "message": "Fixing some warnings present when build with Wpedantic\n\nSigned-off-by: Christian Eichmann <eichmann@fzi.de>"
+    },
+    {
+      "sha": "0142977b67002a277cf2d88388202d52408d7154",
+      "author": "Christian Eichmann",
+      "author_login": "chriseichmann",
+      "date": "2026-04-29T14:53:31Z",
+      "message": "Setting C++14 as target property\n\nSigned-off-by: Christian Eichmann <eichmann@fzi.de>"
+    },
+    {
+      "sha": "8bdf071df8f54ac29715c9f57e640b323456ae1b",
+      "author": "Christian Eichmann",
+      "author_login": "chriseichmann",
+      "date": "2026-04-29T14:09:35Z",
+      "message": "Added clang-format file\n\nSigned-off-by: Christian Eichmann <eichmann@fzi.de>"
+    },
     {
       "sha": "54192fec0aa4bcf3a9c10f56f85bf9d5952102ad",
       "author": "Lennart Puck",
@@ -234,14 +263,14 @@
     {
       "sha": "3d5c7d1ae666207801b4f2edf7501f4cfb316848",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-24T08:44:09Z",
       "message": "Removed COLA2 open/close DEBUG/INFO logs"
     },
     {
       "sha": "55e05fead9f92ed60ce0ab187ed4bedbdfee8b9a",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-24T08:31:21Z",
       "message": "Each command execution will now open/close a cola2 session to work reliably in synchronous mode. Replaced LOG_ERROR with exceptions"
     },
@@ -255,7 +284,7 @@
     {
       "sha": "05e7b163a9cbe481c56cf34ac3e59f17a24233d8",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-21T19:52:40Z",
       "message": "Fixed TCP end of file error when  sending multiple commands sequentially."
     },
@@ -283,21 +312,21 @@
     {
       "sha": "e2befb062b98b52cce94bc846de8839fccda0551",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-19T13:03:04Z",
       "message": "Sensor settings are now transmitted on constructor call of the driver classes"
     },
     {
       "sha": "cb6ab0c1a613f8569cb364d1f950d8c0207ebe65",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-17T20:26:00Z",
       "message": "Added AsyncSickSafetyScanner to README"
     },
     {
       "sha": "4ed811ddec0f04e087f303c8269fd2976eb7be2c",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-17T18:43:03Z",
       "message": "Added SyncSafetyScanner section to README"
     },
@@ -311,231 +340,231 @@
     {
       "sha": "999db6cd56e37d03d476aeeb008d25ee2171a3a2",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-16T19:14:36Z",
       "message": "Removed virtual destructor"
     },
     {
       "sha": "24730b571e2a3df5b1993777214c6a0e8c44e912",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-16T18:11:58Z",
       "message": "Added LOG-macro guards"
     },
     {
       "sha": "d0242761573a273ef9e264ac0c69bbdeafbb6104",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-16T17:51:43Z",
       "message": "Cleaned up imports"
     },
     {
       "sha": "d6a1664960d971b70c3741dd9b2d43ece4d6a265",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-16T17:39:15Z",
       "message": "Removed imports of deleted files"
     },
     {
       "sha": "dec318d46947b92f62d2dc02c3d4c661f4755fcb",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-16T17:33:07Z",
       "message": "Applied Clang-Format (FZI-style)"
     },
     {
       "sha": "a8b00b29c3c6bd48bd02b772b1b087cbe0f0174f",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-16T17:01:33Z",
       "message": "Removed AsyncTCPClient"
     },
     {
       "sha": "381800233c811a4952c5377f8221837517347d0d",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-16T16:56:36Z",
       "message": "Compilation warnings will now result in build errors"
     },
     {
       "sha": "217278eb137769605cac9782f013fe8b85e8752c",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-16T16:54:41Z",
       "message": "Cleanup and changed import style for sick_Safetyscanners_base/ headers"
     },
     {
       "sha": "be4cf7b17ef757458c51332551cd0f820be1acf4",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-16T16:26:10Z",
       "message": "Added doxygen documentation for modified/new classes"
     },
     {
       "sha": "4175df18d150aadda8bea138f7574aea3a00daf5",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-15T14:14:54Z",
       "message": "Added Licence headers and cleanup of code"
     },
     {
       "sha": "712dd4b5a6888a337cc5fe2524cc4910a715f242",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-14T16:04:43Z",
       "message": "Cleanup"
     },
     {
       "sha": "316e926cde8f952bb648d4712afc0c27f9f3a87c",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-04-12T12:30:01Z",
       "message": "Added async asio deadline checks"
     },
     {
       "sha": "b0eaba4fff23e09f22c07b1b3022133721f15f74",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-29T22:03:43Z",
       "message": "API cleanup"
     },
     {
       "sha": "d17b1f522d3dfe3c86f1682603282d7958f39621",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-26T18:16:57Z",
       "message": "Added async receive of streaming data in the new udp client"
     },
     {
       "sha": "f04aa76a8514db3d0bb99f0727aa2e6f78b440ed",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-18T22:35:12Z",
       "message": "Changed import-style to relative for sick imports"
     },
     {
       "sha": "934a56ad9caf7e42dddab5e72672b41bc1f28e25",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-18T12:07:32Z",
       "message": "Added constructor to Async scanner class"
     },
     {
       "sha": "e92c6ee23c87e3776c457f35b7addca71bda5bfb",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-16T13:21:59Z",
       "message": "Fixed minor bugs"
     },
     {
       "sha": "f09910da5c0a294f2a395a1404e7aa07d83a9f41",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-09T17:44:50Z",
       "message": "Removed unused dummy implementations, added pure synchronous command execution in Cola2"
     },
     {
       "sha": "ff3900cbd13b5f40b5efbc20f64f375b78b0c2b7",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-05T13:37:44Z",
       "message": "Refactored Cola2Session"
     },
     {
       "sha": "1232aa3c2bb5c971cd73d49519719658a8212af9",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-05T13:36:55Z",
       "message": "Renamed Command->CommandMsg"
     },
     {
       "sha": "68ee3f86db80e1393acffc6a6bbd7f5ad6db6d78",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-05T13:35:57Z",
       "message": "Added generic TCP-Client which supports sync/async communication"
     },
     {
       "sha": "842796fcd197d434930d4429331302dd52e19693",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-05T13:34:00Z",
       "message": "Changed SafetyScannersBase constructors. Copying & deletion & assignment is now prohibited. An instance of boost::asio::io_service can now be passed to a constructor overload"
     },
     {
       "sha": "49b2bd3fc3a91a1e4b01484a32d4887718166a3b",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-05T13:32:23Z",
       "message": "Renamed generics,types and moved them into the common sick namespace (this might be temporarily only). Added make_unique since c++11 is lacking this function."
     },
     {
       "sha": "3529696fb065f387543a3d26a2f208825f6071ff",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-03-05T13:28:23Z",
       "message": "Renamed Command -> CommandMsg for less confusion with the Command-Pattern"
     },
     {
       "sha": "59ae2884bcca52c46aabe8c9af7a3e1e7304d1ce",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-02-25T17:20:34Z",
       "message": "Temporary refactoring"
     },
     {
       "sha": "4525222ee9985a83d940c9a36730dfb3963ed63e",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-02-21T15:26:07Z",
       "message": "Moved ip and port information from CommSettings to SickSafetyScannerBase"
     },
     {
       "sha": "8237753621b9d32acdf948204df3a3661604eddc",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-02-21T14:50:26Z",
       "message": "Added new CommSettings struct, added constants header and types header with generics (strongly typed flags and callbacks"
     },
     {
       "sha": "8392bf8267733b678ebc4e050cb444fb2895b892",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-02-20T22:10:56Z",
       "message": "Moved asynchronous streaming API into child-class of the SickSafetyscannersbase and removed corresponding member variables and constructor variables from the base class"
     },
     {
       "sha": "ae7647526f36ea13f7377c0d843e99fd8d77db02",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-02-20T16:52:59Z",
       "message": "Added log.h includes"
     },
     {
       "sha": "a125eec1a2e97011dfe74257719cd780f2a65cfd",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-02-20T16:26:01Z",
       "message": "Ported ROS_WARN to LOG_WARN and added USE_ROS_LOGGING option to cmakelist"
     },
     {
       "sha": "dd3ee49c4148da4866de063775ab44caae04b904",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-02-20T16:06:30Z",
       "message": "Merge branch 'feature_generic_logging' into feature_sync_async_api"
     },
     {
       "sha": "babb25f9f31b0d8d30810d33df4de759111d9aa1",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-02-20T16:06:17Z",
       "message": "Changed ROS_<LEVEL> logging calls to LOG_<LEVEL>"
     },
     {
       "sha": "4f2230a4d226d4d5eb0d759b4a4f8fe66a81ac18",
       "author": "schulze",
-      "author_login": "uahic",
+      "author_login": null,
       "date": "2020-02-20T14:45:03Z",
       "message": "Added some basic custom exceptions within the sick namespace"
     },

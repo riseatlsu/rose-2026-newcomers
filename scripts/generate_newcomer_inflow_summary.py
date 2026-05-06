@@ -9,7 +9,7 @@ import csv
 from collections import defaultdict, Counter
 
 INFLOW_CSV = "scripts/tables/inflow.csv"
-N_WEEKS = 28
+N_WEEKS = 52
 META_COLS = {'project', 'owner_type', 'distribution_type'}
 
 # Manual classification of top 20 package owners
@@ -106,12 +106,12 @@ def main():
         top20_rows.append({
             'rank': rank,
             'project': proj,
-            'newcomers_28w': count,
+            'newcomers_52w': count,
             'category': CLASSIFICATION.get(proj, 'Unknown')
         })
 
     with open('out/top20_packages_newcomers.csv', 'w', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=['rank', 'project', 'newcomers_28w', 'category'])
+        writer = csv.DictWriter(f, fieldnames=['rank', 'project', 'newcomers_52w', 'category'])
         writer.writeheader()
         writer.writerows(top20_rows)
     print("✅ Saved: out/top20_packages_newcomers.csv")

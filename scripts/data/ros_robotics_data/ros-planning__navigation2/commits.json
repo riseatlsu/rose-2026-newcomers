@@ -1,12 +1,391 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-04T23:04:21Z",
+    "fetched_at": "2026-05-06T18:46:07Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "ros-planning",
-    "repo": "navigation2"
+    "repo": "navigation2",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "dd6ff732bdb3df24c2cb2e8de98b33be85ce3384",
+      "author": "Leander Stephen D'Souza",
+      "author_login": "leander-dsouza",
+      "date": "2026-05-01T22:50:00Z",
+      "message": "Reduce runtime dependencies of packages (#6121)\n\n* Reduce runtime dependencies.\n\nSigned-off-by: Leander Stephen D'Souza <leanderdsouza1234@gmail.com>\nSigned-off-by: Leander Stephen Desouza <leanderdsouza1234@gmail.com>\n\n* Restructure message dependencies\n\nSigned-off-by: Leander Stephen Desouza <leanderdsouza1234@gmail.com>\n\n---------\n\nSigned-off-by: Leander Stephen D'Souza <leanderdsouza1234@gmail.com>\nSigned-off-by: Leander Stephen Desouza <leanderdsouza1234@gmail.com>"
+    },
+    {
+      "sha": "b791d0142a5047b2c218a0535a79e1824964c1ce",
+      "author": "Andrei Jedancov",
+      "author_login": "AJedancov",
+      "date": "2026-05-01T19:13:19Z",
+      "message": "docs: update nav2_tree_nodes.xml to align with current documentation and hpp files (#6122)\n\nSigned-off-by: AJedancov <andrei.jedancov@gmail.com>"
+    },
+    {
+      "sha": "168f81100659b100314a990730236239b7f63049",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-05-01T16:26:26Z",
+      "message": "Last rolling sync before Ubuntu Resolute (#6117)\n\n* Last rolling sync before Ubuntu Resolute\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n* Update\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n* Lint\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n* Only include get_package_share_path in Lyrical and newer\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n* Temporarily comment out rosdep update\n\nSigned-off-by: Maurice <mauricepurnawan@gmail.com>\n\n---------\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\nSigned-off-by: Maurice <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "67d3507543d0971f6382834301af66ee48efe001",
+      "author": "DavidG-Develop",
+      "author_login": "DavidG-Develop",
+      "date": "2026-04-30T22:30:47Z",
+      "message": "Add progress goal checker ( issue #6033 ) (#6052)\n\n* add progress goal checker #6033\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* rename params, fix comments\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* lint\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* move to velocity based check\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* rename to adaptive tolerance\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* rename counter\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* fix logging\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* move to velocity + position\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* fix accepted_at_fine\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* decouple stopped and improving distance\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* add finish line check\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* optimize variable use\n\nCo-authored-by: Steve Macenski <stevenmacenski@gmail.com>\nSigned-off-by: DavidG-Develop <147402604+DavidG-Develop@users.noreply.github.com>\n\n* Improve comment\n\nCo-authored-by: Steve Macenski <stevenmacenski@gmail.com>\nSigned-off-by: DavidG-Develop <147402604+DavidG-Develop@users.noreply.github.com>\n\n* clean up if checks\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n* warn when coarse < fine\n\nSigned-off-by: David G <david.randommail1@gmail.com>\n\n---------\n\nSigned-off-by: David G <david.randommail1@gmail.com>\nSigned-off-by: DavidG-Develop <147402604+DavidG-Develop@users.noreply.github.com>\nCo-authored-by: Steve Macenski <stevenmacenski@gmail.com>"
+    },
+    {
+      "sha": "e427671b0a9b75a319000d1025372397f9b2764f",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-04-30T21:15:19Z",
+      "message": "Comment out rosdep update and pin Rviz version to 15.2.1 (#6116)\n\n* Update BehaviorTree.CPP repository URL and version\n\nSigned-off-by: Maurice Alexander Purnawan <mauricepurnawan@gmail.com>\n\n* Update BehaviorTree.CPP version to latest commit\n\nSigned-off-by: Maurice Alexander Purnawan <mauricepurnawan@gmail.com>\n\n* Comment out rosdep update in Dockerfile\n\nTemporarily comment this out\n\nSigned-off-by: Maurice Alexander Purnawan <mauricepurnawan@gmail.com>\n\n* Update underlay.repos\n\nSigned-off-by: Maurice Alexander Purnawan <mauricepurnawan@gmail.com>\n\n* Add ros2/rviz with pinned version\n\nPin ros2/rviz to version 2cbba6bbeb32 to avoid Qt5 and Qt6 mismatch.\n\nSigned-off-by: Maurice Alexander Purnawan <mauricepurnawan@gmail.com>\n\n* Add jazzy.repos and kilted.repos to pass workflow\n\nSigned-off-by: Maurice <mauricepurnawan@gmail.com>\n\n* Apply suggestion from @SteveMacenski\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* Update Dockerfile\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* Apply suggestion from @SteveMacenski\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* Apply suggestion from @SteveMacenski\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* Apply suggestion from @SteveMacenski\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* Update ROS distribution index URL in Dockerfile\n\nUpdated ROS distribution index URL and modified rosdep sources.\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* Apply suggestion from @SteveMacenski\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* Update Dockerfile\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* Update Dockerfile\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* Update Dockerfile\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* Update Dockerfile\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n---------\n\nSigned-off-by: Maurice Alexander Purnawan <mauricepurnawan@gmail.com>\nSigned-off-by: Maurice <mauricepurnawan@gmail.com>\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\nCo-authored-by: Steve Macenski <stevenmacenski@gmail.com>"
+    },
+    {
+      "sha": "20a2fd1663cafa90f128fb13bd76446280a3e641",
+      "author": "Carlos Salvador Hernandez Munoz",
+      "author_login": "CarlosHdezM",
+      "date": "2026-04-30T17:48:44Z",
+      "message": "MPPI: add arc-length path progress to fix path skipping on curved paths (#6055)\n\n* MPPI: add arc-length path progress to fix path skipping on curved paths\n\nAdds use_arc_length_path_progress parameter to the MPPI controller.\nWhen enabled, the furthest-reached path point is bounded by the\ntrajectory's arc-length, preventing the Euclidean nearest-point\nmatch from jumping ahead on curved paths (e.g. U-turns).\n\nRelates to #5925\n\nSigned-off-by: Carlos Salvador Hernandez Munoz <carlos-salvador.hernandez-munoz@karcher.com>\n\n* Refactor findPathFurthestReachedPointArcLength()\n\nSigned-off-by: Carlos Salvador Hernandez Munoz <carlos-salvador.hernandez-munoz@karcher.com>\n\n* MPPI: remove use_arc_length_path_progress previously introduced\n\nSigned-off-by: Carlos Salvador Hernandez Munoz <carlos-salvador.hernandez-munoz@karcher.com>\n\n* MPPI: bound Euclidean search by arc-length in findPathFurthestReachedPoint\n\nSigned-off-by: Carlos Salvador Hernandez Munoz <carlos-salvador.hernandez-munoz@karcher.com>\n\n* MPPI: Add test to verify path progress doesn't exceed traj arc-length\n\nSigned-off-by: Carlos Salvador Hernandez Munoz <carlos-salvador.hernandez-munoz@karcher.com>\n\n* MPPI:  findPathFurthestReachedPoint - Rename variables\n\nSigned-off-by: Carlos Salvador Hernandez Munoz <carlos-salvador.hernandez-munoz@karcher.com>\n\n---------\n\nSigned-off-by: Carlos Salvador Hernandez Munoz <carlos-salvador.hernandez-munoz@karcher.com>"
+    },
+    {
+      "sha": "fdd29d3461abbf576dd017878ec7749a05fae2aa",
+      "author": "zuz-mej",
+      "author_login": "zuz-mej",
+      "date": "2026-04-29T18:08:23Z",
+      "message": "Change base class from nav2_waypoint_follower to nav2_core (#6094)\n\n* Change base class from nav2_waypoint_follower to nav2_core for waypoint follower task executor\n\nSigned-off-by: Zuza <zuzanna.mejer@husarion.com>\n\n* Update CMakeLists\n\nSigned-off-by: Zuza <zuzanna.mejer@husarion.com>\n\n* Update package xml\n\nSigned-off-by: Zuza <zuzanna.mejer@husarion.com>\n\n---------\n\nSigned-off-by: Zuza <zuzanna.mejer@husarion.com>"
+    },
+    {
+      "sha": "4e3133ccea08996e14b906c670ed38b6da7b73fd",
+      "author": "ElSayed ElSheikh",
+      "author_login": "elsayedelsheikh",
+      "date": "2026-04-27T20:12:20Z",
+      "message": "Fix compiler ambiguity error in Time type comparisons (#6113)\n\n* fix ambiguity error on comparisons between rclcpp::Time and builtin_interfaces::msg::Time\n\nSigned-off-by: ElSayed ElSheikh <elsayed.elsheikh97@gmail.com>\n\n* fix can't compare times with different time sources\n\nSigned-off-by: ElSayed ElSheikh <elsayed.elsheikh97@gmail.com>\n\n---------\n\nSigned-off-by: ElSayed ElSheikh <elsayed.elsheikh97@gmail.com>"
+    },
+    {
+      "sha": "ee3beb4127f269c783cd661bbda2e7add2b30114",
+      "author": "Sakshay Mahna",
+      "author_login": "SakshayMahna",
+      "date": "2026-04-27T19:10:34Z",
+      "message": "[Graceful Controller] Add deceleration limit (#5511)\n\n* Add max deceleration to graceful controller\n\nSigned-off-by: Sakshay Mahna <sakshum19@gmail.com>\n\n* Update default deceleration and update README\n\nSigned-off-by: Sakshay Mahna <sakshum19@gmail.com>\n\n---------\n\nSigned-off-by: Sakshay Mahna <sakshum19@gmail.com>"
+    },
+    {
+      "sha": "cd75eae6c9fd3b7629e2b5f53ed6ffcf80547dcb",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-04-25T00:03:26Z",
+      "message": "Change clocks to use sim-time aware ROS Time (#6063)\n\n* Refactor to use ROS clock for rate control in various components\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* lint\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix test\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix other test\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor LoopRate to accept a shared clock for sim-time awareness and update sleep mechanism for interruptibility\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* update underlay\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor timer creation to use member function for consistency\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor timer and rate handling across navigation2 components to use nav2::Rate and nav2::create_timer for improved simulation time support\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor timer usage across navigation2 components to utilize nav2::create_timer and nav2::Rate for improved simulation time handling\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix tests as well\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"fix tests as well\"\n\nThis reverts commit a1ac3e6c1db980edae10780a372abbd717be5b15.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"Refactor timer usage across navigation2 components to utilize nav2::create_timer and nav2::Rate for improved simulation time handling\"\n\nThis reverts commit e163c862ec6c95538aec8859d119b1a1c7b09a05.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"Refactor timer and rate handling across navigation2 components to use nav2::Rate and nav2::create_timer for improved simulation time support\"\n\nThis reverts commit 4c4e5243510e77dd4c612b220e0667612e780838.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* revert everything\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Add nav2::WallRate for improved time handling across components\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* remove unsude includes\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix build\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix date\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* pr review\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* more wallrate conversions\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* convert create_timer to create_wall_timer\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* refactor: replace create_wall_timer and WallRate with create_timer and Rate for consistency\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* store node\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* rename to rate\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* check node lock\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix loop rate and add test\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* refactor: replace selectClock with selectSteadyOrSimClock in behavior tree and lifecycle node\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix test\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix other test\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* use ros time\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* revert rate\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* remove dead code\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* use looprate for tests\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* use steady clock for real hardware and ROS time for simulation in loop rate\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* same pattern for costmap\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* use node clock for loop rate in FollowingServer and AssistedTeleopBehaviorTester\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* refactor LoopRate sleep to make it clearer\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* reduce wait time in LoopRate sleep to improve responsiveness\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* use steady clock for real hardware and ROS time for simulation in VelocitySmoother timer\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"use steady clock for real hardware and ROS time for simulation in VelocitySmoother timer\"\n\nThis reverts commit 891b7255cecce4ea8b00953f9c57982f014583b5.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"use node clock for loop rate in FollowingServer and AssistedTeleopBehaviorTester\"\n\nThis reverts commit 77501d10ec43219387447783ed91a7e06f1f5c6b.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"same pattern for costmap\"\n\nThis reverts commit 7f9bad44da174570e7bec2795ed2bd93b6ffb883.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"use steady clock for real hardware and ROS time for simulation in loop rate\"\n\nThis reverts commit f56ce620a0a4a7b16ce58858e47a5530a9ab1157.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"use looprate for tests\"\n\nThis reverts commit f6de7e55cc28ab20d74f8708520504959371a20d.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"revert rate\"\n\nThis reverts commit a0c3036c7f88cd3f40b2396abb7602e28a405bfd.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"use ros time\"\n\nThis reverts commit d50c80ec491a4db74d8c817c11cb73b25cc1d2b0.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Replace nav2::WallRate with rclcpp::WallRate in tests and lifecycle manager\n\nCo-authored-by: Copilot <copilot@github.com>\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* use correct overload\n\nCo-authored-by: Copilot <copilot@github.com>\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* move create_timer\n\nCo-authored-by: Copilot <copilot@github.com>\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix: update create_timer to use node interface methods directly\n\nCo-authored-by: Copilot <copilot@github.com>\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\nCo-authored-by: Copilot <copilot@github.com>"
+    },
+    {
+      "sha": "3973c1030cb7efd06ccf526c563cf79da4eba226",
+      "author": "Érico Meger",
+      "author_login": "EricoMeger",
+      "date": "2026-04-24T19:08:05Z",
+      "message": "check if a file was loaded before clearing the graph (#6103)\n\nSigned-off-by: EricoMeger <ericomeger9@gmail.com>"
+    },
+    {
+      "sha": "91d7096ef07ec67ef39254b7a30270b1f1682d94",
+      "author": "Andrei Jedancov",
+      "author_login": "AJedancov",
+      "date": "2026-04-22T19:00:44Z",
+      "message": "docs(doxygen): add XML usage examples for BT nodes  (#6101)\n\n* docs: add XML usage examples to BT plugin doxygen descriptions\n\nSigned-off-by: AJedancov <andrei.jedancov@gmail.com>\n\n* chore: add 'endcode' to codespell ignore words list\n\nSigned-off-by: AJedancov <andrei.jedancov@gmail.com>\n\n---------\n\nSigned-off-by: AJedancov <andrei.jedancov@gmail.com>"
+    },
+    {
+      "sha": "8b407960d5b0af4c0e04d06cfcac5358ed06e30e",
+      "author": "Alessio Parmeggiani",
+      "author_login": "Alessio-Parmeggiani",
+      "date": "2026-04-21T23:19:08Z",
+      "message": "[mppi] Add pluginized motion models (#6076)\n\n* first draft, compiles correctly\n\nSigned-off-by: Alessio Parmeggiani <parmeggiani.alessio1@gmail.com>\n\n* minor fixes, unit tests ok\n\nSigned-off-by: Alessio Parmeggiani <parmeggiani.alessio1@gmail.com>\n\n* minor doc update\n\nSigned-off-by: Alessio Parmeggiani <parmeggiani.alessio1@gmail.com>\n\n* addressing review comments, removing unnecessary changes\n\nSigned-off-by: Alessio Parmeggiani <parmeggiani.alessio1@gmail.com>\n\n* minor changes to pass tests, removed some descriptions\n\nSigned-off-by: Alessio Parmeggiani <parmeggiani.alessio1@gmail.com>\n\n* using casting to determine motion model type and using existing utils\n\nSigned-off-by: Alessio Parmeggiani <parmeggiani.alessio1@gmail.com>\n\n* minor changes\n\nSigned-off-by: Alessio Parmeggiani <parmeggiani.alessio1@gmail.com>\n\n* removed default diffDrive plugin\n\nSigned-off-by: Alessio Parmeggiani <parmeggiani.alessio1@gmail.com>\n\n* Update nav2_mppi_controller/src/optimizer.cpp\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* small change and add test for coverage\n\nSigned-off-by: Alessio Parmeggiani <parmeggiani.alessio1@gmail.com>\n\n* minor refactor\n\nSigned-off-by: Alessio Parmeggiani <parmeggiani.alessio1@gmail.com>\n\n---------\n\nSigned-off-by: Alessio Parmeggiani <parmeggiani.alessio1@gmail.com>\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\nCo-authored-by: Steve Macenski <stevenmacenski@gmail.com>"
+    },
+    {
+      "sha": "a58b04339ba7b5ce96a6c5a2253f89fb8cf0be29",
+      "author": "fabmene",
+      "author_login": "fabmene",
+      "date": "2026-04-21T16:51:47Z",
+      "message": "Remove default values for input ports on IsGoalNearby condition to behave in line with similar nodes (#6097)\n\n* Remove defaults for frame input ports, in order to fall back to ros params\n\nSigned-off-by: Fabian Menebröker <fabian.menebroeker@iml.fraunhofer.de>\n\n* Apply ament_clang_format\n\nSigned-off-by: Fabian Menebröker <fabian.menebroeker@iml.fraunhofer.de>\n\n* Update unit test to use parameters on ros node for frames\n\nSigned-off-by: Fabian Menebröker <fabian.menebroeker@iml.fraunhofer.de>\n\n* Update unit test to use parameters on ros node for frames\n\nSigned-off-by: Fabian Menebröker <fabian.menebroeker@iml.fraunhofer.de>\n\n* Remove redundant setting of parameter\n\nSigned-off-by: Fabian Menebröker <fabian.menebroeker@iml.fraunhofer.de>\n\n* Fix formatting\n\nSigned-off-by: Fabian Menebröker <fabian.menebroeker@iml.fraunhofer.de>\n\n---------\n\nSigned-off-by: Fabian Menebröker <fabian.menebroeker@iml.fraunhofer.de>"
+    },
+    {
+      "sha": "51e31256055b0e8952f1920c8f4e37391ef685ec",
+      "author": "Sanchit Badamikar",
+      "author_login": "sbadamikar-research",
+      "date": "2026-04-20T22:34:02Z",
+      "message": "feat(PlannerServer): BaseGlobalPlanner plugin accepts viapoints as part of API (#5995)\n\n* feat(PlannerServer): BaseGlobalPlanner plugin accepts viapoints as part of API\n\nThe ComputePlanToPose action now incorporates a list of stamped poses as intermediate viapoints that are forwarded to the planner plugin.\n\nSigned-off-by: Sanchit B <researchbadamikar@gmail.com>\n\n* fix(planners): Improved logging of skipped viapoints and cleaned imports\n\nSigned-off-by: Sanchit B <researchbadamikar@gmail.com>\n\n* test(planners): Add test coverage for viapoint warning logs\n\nPass non-empty viapoints vectors in planner unit tests to exercise\nthe RCLCPP_WARN branch in createPlan() for planners that ignore\nviapoints (smac_2d, smac_hybrid, smac_lattice, theta_star, navfn).\n\nSigned-off-by: Sanchit B <researchbadamikar@gmail.com>\n\n---------\n\nSigned-off-by: Sanchit B <researchbadamikar@gmail.com>"
+    },
+    {
+      "sha": "903feca70ed4f60acda7fa0be254ec88d7b6c8b6",
+      "author": "Steve Macenski",
+      "author_login": "SteveMacenski",
+      "date": "2026-04-20T20:08:34Z",
+      "message": "Revise citations for Smac Planner and related article (#6098)\n\nUpdated citation details for the Smac Planner and modified the bibtex entry.\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>"
+    },
+    {
+      "sha": "8917a13e2f08ba2688fb9fa8cf3fd91919edf289",
+      "author": "Ian",
+      "author_login": "Cheny5863",
+      "date": "2026-04-20T19:14:00Z",
+      "message": "fix: add world-distance pre-filter to ObstacleLayer (#6092)\n\n* fix: add world-distance pre-filter to ObstacleLayer\n\nFixes ros-navigation/navigation2#6084\n\nSigned-off-by: cheny <1426183440@qq.com>\n\n* test: adjust obstacle_layer test for world-distance filter\n\nSigned-off-by: cheny <1426183440@qq.com>\n\n---------\n\nSigned-off-by: cheny <1426183440@qq.com>"
+    },
+    {
+      "sha": "e22c8fe2393408e8332fce9988766bf916d3290f",
+      "author": "Prajwal Thakur",
+      "author_login": "prajwalthakur",
+      "date": "2026-04-20T19:06:03Z",
+      "message": "Fix ConstraintCritic to enforce axis-wise velocity bounds for holonomic robots (#6044)\n\n* Fix ConstraintCritic to use axis-wise velocity constraints instead of magnitude bounds for holonomic robots\n\nSigned-off-by: prajwalthakur <prajwalthakur98@gmail.com>\n\n* Fix ConstraintCritic to use axis-wise velocity constraints instead of magnitude bounds for holonomic robots\n\nSigned-off-by: prajwalthakur <prajwalthakur98@gmail.com>\n\n* Remove dead code and add code coverage\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n---------\n\nSigned-off-by: prajwalthakur <prajwalthakur98@gmail.com>\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\nCo-authored-by: mini-1235 <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "691af6e3bd1dfc4edf5ac805f165510697bcc26e",
+      "author": "Hsu Wen-Shuo",
+      "author_login": "MS06J",
+      "date": "2026-04-16T18:04:19Z",
+      "message": "feature/add fix_frame_id to vector object server (#6077)\n\n* add fix_frame_id to vector object server\n\nSigned-off-by: wen-shuo hsu <iamavery5417@gmail.com>\n\n* add unit test and init check when reading shapes as params\n\nSigned-off-by: wen-shuo hsu <iamavery5417@gmail.com>\n\n* add lambda\n\nSigned-off-by: wen-shuo hsu <iamavery5417@gmail.com>\n\n* remove unnecessary arguments in lambda\n\nSigned-off-by: wen-shuo hsu <iamavery5417@gmail.com>\n\n* remove lines as review comments\n\nSigned-off-by: wen-shuo hsu <iamavery5417@gmail.com>\n\n* update unit test\n\nSigned-off-by: wen-shuo hsu <iamavery5417@gmail.com>\n\n* update unit test\n\nSigned-off-by: wen-shuo hsu <iamavery5417@gmail.com>\n\n---------\n\nSigned-off-by: wen-shuo hsu <iamavery5417@gmail.com>"
+    },
+    {
+      "sha": "1872e62245de4a613a975efdfd1b0a48e99fd4b5",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-04-15T17:43:53Z",
+      "message": "Remove version check after BT.CPP 4.9.0 is available in all distros (#6090)\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "67355eadb4d644444767279fbbb11d2d0a929f00",
+      "author": "NicholasAChoi",
+      "author_login": "NicholasAChoi",
+      "date": "2026-04-14T19:51:53Z",
+      "message": "Replace nav2_msgs::msg::Trajectory with nav_msgs::msg::Trajectory (#5976)\n\n* Replace nav2_msgs::msg::Trajectory with nav_msgs::msg::Trajectory\n\nSigned-off-by: NicholasAChoi <nicholasalexchoi@gmail.com>\n\n* Remove Trajectory and TrajectoryPoint from nav2_msgs\n\nSigned-off-by: NicholasAChoi <nicholasalexchoi@gmail.com>\n\n* Bump CircleCI cache key from v45 to v46\n\nSigned-off-by: NicholasAChoi <nicholasalexchoi@gmail.com>\n\n* Update docker image\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n* Bump to v47\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n---------\n\nSigned-off-by: NicholasAChoi <nicholasalexchoi@gmail.com>\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\nCo-authored-by: mini-1235 <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "f5d893394e9400addcd4595d2c22a1c8e81f4505",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-04-13T18:49:21Z",
+      "message": "Convert nav2_loopback_sim to C++ (#6062)\n\n* Refactor nav2_loopback_sim package\n\n- Removed obsolete Python utility functions from utils.py.\n- Updated package.xml to reflect new dependencies and build system changes.\n- Deleted unused configuration files (pytest.ini, setup.cfg, setup.py).\n- Introduced new C++ components: ClockPublisher and LoopbackSimulator for improved simulation capabilities.\n- Implemented main entry points for the new C++ components.\n- Removed outdated test files related to copyright and style checks.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix copyright date\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fixes\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* more minor fixes\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* simplify getlaserscan\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Add Gaussian noise to laser scan measurements\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* lint\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor ClockPublisher to use resetTimer for timer management and remove publish_period parameter\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor publishLaserScan and publishOdometry to use unique_ptr for message management\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor ClockPublisher integration into LoopbackSimulator and remove standalone executable\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* add tests\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Update copyright notice to include \"Dexory\" in all relevant files\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix readme\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix typo in README for standalone simulator description\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Add validation for map response and ensure map is fetched before publishing laser scan\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Fix formatting of package selection and skip regex in CircleCI config\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Pr review\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* PR review\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Add autostart parameter to loopback simulator launch and remove unused z translation\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* PR review\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* remove initial publishing of t_map_to_odom_\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix CI\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* add nav2_core to algorithm_build\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* disable coverage-gcc for cache warm up\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"disable coverage-gcc for cache warm up\"\n\nThis reverts commit 6d392a90e8d530aa1e204bb33f34f073d77389d2.\n\n* add nav2_loopback_sim as an execution dependency in package.xml\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "a65638d58e95bb71ab33f5441ec7022c4c7f984b",
+      "author": "Nikolaos Drosinos",
+      "author_login": "nikolaos-drosinos",
+      "date": "2026-04-09T20:49:34Z",
+      "message": "fix: correct external detection rotation in opennav_docking (#6047)\n\n* replace tf2::Quaternion::setEuler() with tf2::Quaternion::setRPY()\n  - setEuler(p, r, y) rotation order: Rz(y) -> Rx(r) -> Ry(p)\n  - setRPY(r, p, y) rotation order: Rx(r) -> Ry(p) -> Rz(y)\n* the computed rotation remains the same in the following cases:\n  - when yaw rotation equals 0.0, or\n  - when roll and pitch rotations both equal 0.0\n* non-default rotation that differs from the above cases will break\n\nFixes #6045\n\nSigned-off-by: Nikolaos Drosinos <nikolaos.drosinos@ocado.com>"
+    },
+    {
+      "sha": "1cbe60e136dea3d98e77725ca46483766270c678",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-04-09T17:50:14Z",
+      "message": "Add max_lookahead_distance parameter to path validation (#6027)\n\n* Add max_lookahead_distance parameter to path validation\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Rename 'check_full_path' to 'stop_at_first_collision' and update related documentation and tests for clarity\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "8c4051dd2315631e9db680400802f58652afb1c5",
+      "author": "omjadhav9271",
+      "author_login": "omjadhav9271",
+      "date": "2026-04-08T17:59:07Z",
+      "message": "Fix SMAC Hybrid visualization offset from expansions to path (#6040)\n\nSigned-off-by: Om Jadhav <omjadhav9271@gmail.com>"
+    },
+    {
+      "sha": "826f1d527a46088e03215b0becbd9e6f659520c4",
+      "author": "Steve Macenski",
+      "author_login": "SteveMacenski",
+      "date": "2026-04-07T23:15:13Z",
+      "message": "Using underlay workspace in github actions build against existing distro jobs (#6069)\n\nSigned-off-by: SteveMacenski <stevenmacenski@gmail.com>"
+    },
+    {
+      "sha": "d85340a6d7cc4d5513f4657bd69c05d9f2aec5dc",
+      "author": "Antoine Van Malleghem",
+      "author_login": "avanmalleghem",
+      "date": "2026-04-07T20:17:12Z",
+      "message": "cross navigator preemption (#6018)\n\n* fix: support preemption when switching between navigators\n\nWhen a new navigation goal arrives while a different navigator is\nalready running, stop the current navigator and wait for it to fully\ncomplete before accepting the new goal, instead of rejecting it.\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n* allow_navigator_preemption parameter\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n* Add navigator_preemption_timeout param and use rate instead of sleep\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n* Update nav2_core/include/nav2_core/behavior_tree_navigator.hpp\n\nCo-authored-by: Steve Macenski <stevenmacenski@gmail.com>\nSigned-off-by: Antoine Van Malleghem <a.vanmalleghem@gmail.com>\n\n* stop_navigation rename to stopNavigator + internal_cancel_requested_ when starting executing instead of after\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n* Remove useless includes\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n* chrono is still better for clarity\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n* Rename to respect \"navigator preemption\" wording\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n* navigator_preemption_identified_ to muxer_preemption_requested_\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n* NavigatorMuxer test\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n* Fix linter\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n* Test BehaviorTreeNavigator class\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n* Fix test_behavior_tree_navigator.cpp\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\n\n---------\n\nSigned-off-by: avanmalleghem <antoine.vanmalleghem@botronics.be>\nSigned-off-by: Antoine Van Malleghem <a.vanmalleghem@gmail.com>\nCo-authored-by: Steve Macenski <stevenmacenski@gmail.com>"
+    },
+    {
+      "sha": "65b8d22cfc48c93692620ae4a9078fa8bbf5df49",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-04-07T20:09:35Z",
+      "message": "Enhance bounds calculation for rolling costmaps in StaticLayer (#6064)\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "0c62720569428030e068d9eb26a4fe8928a18ab9",
+      "author": "Érico Meger",
+      "author_login": "EricoMeger",
+      "date": "2026-04-07T19:47:32Z",
+      "message": "update rotation shim controller docs (#6068)\n\n* update rotation shim controller docs\n\n* remove extra comment from example\n\nSigned-off-by: EricoMeger <ericomeger9@gmail.com>\n\n---------\n\nSigned-off-by: EricoMeger <ericomeger9@gmail.com>"
+    },
+    {
+      "sha": "f88cd02fb2d64598203e7a0edb16f701e8437d3f",
+      "author": "Videh Patel",
+      "author_login": "videh25",
+      "date": "2026-04-03T22:12:02Z",
+      "message": "Removed squaring from constrained smoother cost function shape (#6000)\n\n* Removed squaring from constrained smoother cost function shape\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>\n\n* Moved sqrt to param loading\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>\n\n* Retuned parameters\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>\n\n* Updated the retuned parameters in tests\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>\n\n* Paritally fixed test- fixed all solvable performance decreases. Unsolvable: 483, 1044 (Could not nudge the smoothness improvement by increasing w_smooth\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>\n\n* Tuned ObstacleAvoidanceNearCusps to only have slight improvements\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>\n\n* Tuned ObstacleAvoidanceNearCusps to only have slight improvements\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>\n\n* Nudged improvement tests to expect better improvements\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>\n\n* Tuned ObstacleAvoidanceNearCusps to only have smoother paths -failing some tests\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>\n\n* Updated README\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>\n\n* Modified testingObstacleAvoidanceNearCusps tests to be less fragile\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>\n\n---------\n\nSigned-off-by: videh25 <videhpatel25@gmail.com>"
+    },
+    {
+      "sha": "ed082f4a23a826884da7736feb73be4900ba1a9c",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-04-01T17:57:01Z",
+      "message": "Bump to c++20 (#6059)\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "3a064e20b628ffe613d441c0553555e09f6a459e",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-04-01T17:56:49Z",
+      "message": "Fix start index not being reset when planning near the goal (#6058)\n\n* Fix start index not being reset when planning near the goal\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n* Lint\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n---------\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "4370dfe35e9c1de166096dd677d7b54b611879c8",
+      "author": "Steve Macenski",
+      "author_login": "SteveMacenski",
+      "date": "2026-04-01T17:52:50Z",
+      "message": "Improve Loopback sim performance in raytracing for laserscan population (#6060)\n\n* Adding inlined lineiterator to improve loopback sim perf\n\nSigned-off-by: SteveMacenski <stevenmacenski@gmail.com>\n\n* Fixed LineIterator bug\n\nSigned-off-by: SteveMacenski <stevenmacenski@gmail.com>\n\n* linting\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n---------\n\nSigned-off-by: SteveMacenski <stevenmacenski@gmail.com>\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>"
+    },
+    {
+      "sha": "795c30ccd69b33e3c27da7eae1b15c908667d795",
+      "author": "Ron",
+      "author_login": "ManMan88",
+      "date": "2026-03-31T21:33:28Z",
+      "message": "Add omni (SE2) analytic expansion to SmacPlannerLattice (#5965)\n\n* Add omni analytic expansion support to SmacPlannerLattice\n\nWhen lattice file specifies motion_model: omni, use SE2StateSpace\nfor analytic expansion instead of Dubins/Reeds-Shepp curves.\nThis produces straight-line paths for holonomic robots instead of\narc-based paths with unnecessary rotations.\n\nFixes ros-navigation/navigation2#2683\nRelated: #5231, #4262\n\nSigned-off-by: Ron Danon <rondanon@gmail.com>\n\n* Add OMNI to motion model guards in SmacPlannerLattice\n\nFixes ros-navigation/navigation2#2683\nRelated: #5231, #4262\n\nSigned-off-by: Ron Danon <rondanon@gmail.com>\n\n* Revert OMNI motion model guards that are unreachable\n\nFixes ros-navigation/navigation2#2683\nRelated: #5231, #4262\n\nSigned-off-by: Ron Danon <rondanon@gmail.com>\n\n* Fix smoother and reverse expansion for OMNI lattice robots\n\nSet smoother to holonomic mode when lattice metadata indicates omni,\navoiding incorrect Dubins boundary conditions on holonomic paths.\nDisable allow_reverse_expansion for omni robots with a warning, as\nthe concept of reverse is meaningless for holonomic motion.\n\nFixes ros-navigation/navigation2#2683\nRelated: #5231, #4262\n\nSigned-off-by: Ron Danon <rondanon@gmail.com>\n\n* Add OMNI test coverage for SmacPlannerLattice configure and reconfigure\n\nSigned-off-by: Ron Danon <rondanon@gmail.com>\n\n* Fix OMNI test to directly exercise LatticeMotionTable::initMotionModel\n\nSigned-off-by: Ron Danon <rondanon@gmail.com>\n\n---------\n\nSigned-off-by: Ron Danon <rondanon@gmail.com>"
+    },
+    {
+      "sha": "881e87b30eca34aa74269a7b35b49c636a2d352b",
+      "author": "mergify[bot]",
+      "author_login": "mergify[bot]",
+      "date": "2026-03-30T21:01:46Z",
+      "message": "ci(mergify): upgrade configuration to current format (#6051)\n\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "68493b03cb0c3d5ebdd9cd5bae4b61f6db18b1bc",
+      "author": "Sania Shah",
+      "author_login": "s77shah",
+      "date": "2026-03-27T18:27:56Z",
+      "message": "Fix CostmapSubscriber isCostmapReceived data race (#6009) (#6026)\n\n* Add mutex guard to isCostmaFix CostmapSubscriber isCostmapReceived data race (#6009)pReceived method\n\nAdded atomic include and mutex guard for costmap check.\n\nSigned-off-by: Sania Shah <s77shah@uwaterloo.ca>\n\n* Format isCostmapReceived function for clarity\n\nSigned-off-by: Sania Shah <s77shah@uwaterloo.ca>\n\n* fixup! Fix CostmapSubscriber isCostmapReceived data race (#6009)\n\nSigned-off-by: Sania Shah <s77shah@uwaterloo.ca>\n\n* Fix isCostmapReceived function formatting\n\nSigned-off-by: Sania Shah <s77shah@uwaterloo.ca>\n\n* Fix CostmapSubscriber formatting for lint\n\nSigned-off-by: Sania Shah <s77shah@uwaterloo.ca>\n\n---------\n\nSigned-off-by: Sania Shah <s77shah@uwaterloo.ca>"
+    },
+    {
+      "sha": "d44707b95873a118a5b47349e91436e14b34afc2",
+      "author": "Steve Macenski",
+      "author_login": "SteveMacenski",
+      "date": "2026-03-25T00:47:30Z",
+      "message": "Changing RC to reference so that the navigator's on completion cb may change result statuses with internal context (#6046)\n\nSigned-off-by: SteveMacenski <stevenmacenski@gmail.com>"
+    },
+    {
+      "sha": "6fd9ae37cdff2011b005f1078c514043863bf146",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-03-19T14:57:55Z",
+      "message": "MPPI: visualize trajectory per-critic + total costs (#6036)\n\n* Add per-critic cost coloring\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* apply fixes\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Pr comments, simplify\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix test\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* maxGapSplit\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"maxGapSplit\"\n\nThis reverts commit c198a95109c921397495fdcdba7231b786631147.\n\n* Add collision detection to CriticData and update related components\n\n- Introduced `trajectories_in_collision` to `CriticData` for tracking trajectory collisions.\n- Updated `Optimizer`, `CostCritic`, and `ObstaclesCritic` to populate collision data.\n- Modified `TrajectoryVisualizer` to visualize collision status in trajectories.\n- Adjusted tests to accommodate changes in `CriticData` structure.\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* replace publish_critics_stat with visualize\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Enhance collision coloring for per-critic cost layers in TrajectoryVisualizer\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Add visualize_cost_layer parameter and update TrajectoryVisualizer to support cost layer visualization\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* renaming\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor collision handling in CriticData: initialize trajectories_in_collision in evalTrajectoriesScores and remove redundant resizing in critics\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Remove show_collisions parameter from TrajectoryVisualizer and related methods\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor collision tracking in CriticData: use track_collisions flag for conditional updates in score methods\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor visualize method in MPPIController: simplify access to critic costs\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Add visualize_cost_layer parameter and improve collision handling in visualizer\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* more readable cost fetching\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* reduce the diff\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* reduce more diff\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* store clock\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* improve cost normalization by using numeric limits for min and max values\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* rename visualize_cost_layer to critic_index_to_visualize for clarity\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* refactor visualize method to use critic_index_to_visualize directly\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Apply suggestion from @SteveMacenski\n\nCo-authored-by: Steve Macenski <stevenmacenski@gmail.com>\nSigned-off-by: Tony Najjar <tony.najjar.1997@gmail.com>\n\n* Update nav2_mppi_controller/src/critics/obstacles_critic.cpp\n\nCo-authored-by: Steve Macenski <stevenmacenski@gmail.com>\nSigned-off-by: Tony Najjar <tony.najjar.1997@gmail.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\nSigned-off-by: Tony Najjar <tony.najjar.1997@gmail.com>\nCo-authored-by: Steve Macenski <stevenmacenski@gmail.com>"
+    },
+    {
+      "sha": "7e657bf9c95e9dabcadc910df180d17e686ad743",
+      "author": "Neomelt",
+      "author_login": "Neomelt",
+      "date": "2026-03-18T04:09:20Z",
+      "message": "[collision_monitor] Add temporal debounce for min_points trigger (#6006)\n\n* feat(collision_monitor): add temporal debounce for min_points triggers\n\nSigned-off-by: Xlqmu <3212929002@qq.com>\n\n* test(collision_monitor): cover debounce trigger/release behavior\n\nSigned-off-by: Xlqmu <3212929002@qq.com>\n\n* style(collision_monitor): satisfy uncrustify for debounce tests\n\nSigned-off-by: Xlqmu <3212929002@qq.com>\n\n* Refine trigger parameter validation and state initialization\n\nSigned-off-by: Xlqmu <3212929002@qq.com>\n\n* Add coverage for trigger parameter validation\n\nSigned-off-by: Xlqmu <3212929002@qq.com>\n\n* refactor(collision_monitor): simplify debounce and reset lifecycle state\n\nSigned-off-by: Xlqmu <3212929002@qq.com>\n\n* refactor(collision_monitor): encapsulate trigger evaluation in polygon API\n\nSigned-off-by: Neomelt <niezhenghua2004@gmail.com>\n\n---------\n\nSigned-off-by: Xlqmu <3212929002@qq.com>\nSigned-off-by: Neomelt <niezhenghua2004@gmail.com>"
+    },
+    {
+      "sha": "c965a7917691a7bc398f6e9f24868e513a152d58",
+      "author": "Sebastian Solarte",
+      "author_login": "Sunart24",
+      "date": "2026-03-18T00:19:21Z",
+      "message": "Add LatchedPublisher QoS for dock and staging pose. (#6038)\n\nSigned-off-by: Sebastian Solarte <johan.solarte@kiwibot.com>"
+    },
+    {
+      "sha": "42d7f44409d0434f29ee08403015f9cc7b7bcb3b",
+      "author": "DylanDeCoeyer-Quimesis",
+      "author_login": "DylanDeCoeyer-Quimesis",
+      "date": "2026-03-17T20:29:37Z",
+      "message": "nav2_costmap_2d: warn on origin misalignment in StaticLayer (#6039)\n\n* nav2_costmap_2d: warn on origin misalignment in StaticLayer\n\nThis commit adds a warning in the static layer's map processing\nlogic when the incoming map's origin is not aligned on the grid anchored\nat (0, 0) and defined by the costmap resolution. This can typically\nlead to misalignment between the global and local (rolling) costmap.\n\nSigned-off-by: Dylan De Coeyer <dylan.decoeyer@quimesis.be>\n\n* Update nav2_costmap_2d/plugins/static_layer.cpp\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n* Update nav2_costmap_2d/plugins/static_layer.cpp\n\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\n\n---------\n\nSigned-off-by: Dylan De Coeyer <dylan.decoeyer@quimesis.be>\nSigned-off-by: Steve Macenski <stevenmacenski@gmail.com>\nCo-authored-by: Steve Macenski <stevenmacenski@gmail.com>"
+    },
+    {
+      "sha": "cbd0b67ff299b7b9b821fbe10683628d9e8e065a",
+      "author": "Johannes Plapp",
+      "author_login": "jplapp",
+      "date": "2026-03-16T16:01:59Z",
+      "message": "Fix SpinAction not forwarding disable_collision_checks to goal (#6035)\n\nThe `disable_collision_checks` port was declared in `providedPorts()`\nand the field exists in the Spin action definition, but `initialize()`\nnever read the input or set it on the goal. This meant the spin\nbehavior always ran with collision checks enabled regardless of the\nBT XML configuration.\n\nRead the `disable_collision_checks` BT input and forward it to the\naction goal. Add a dedicated test to verify the field is propagated.\n\nSigned-off-by: Johannes Plapp <johannes.plapp@logivations.com>\nCo-authored-by: Claude Opus 4.6 (1M context) <noreply@anthropic.com>"
+    },
+    {
+      "sha": "b7f5bfa3d2b211b795f487d5db4ab4407f9ebb11",
+      "author": "Adi Vardi",
+      "author_login": "adivardi",
+      "date": "2026-03-16T16:00:50Z",
+      "message": "fix nav_to_pose planning every iteration (#6029)\n\nPR https://github.com/ros-navigation/navigation2/pull/5876 added `IsGoalNearby` condition to the sequence.\nHowever, when to goal is far, this action is Always Failure => always trigger the Fallback and planning\n\nChanged logic to replan if:\n- path is invalid - always\n- goal updated - always\n- IsGoalNearby AND timer expired\n\nSigned-off-by: Adi Vardi <adi.vardi@enway.ai>"
+    },
+    {
+      "sha": "308129ec9c3f94e7eb2127515b513045f49269be",
+      "author": "Yongseok Choi",
+      "author_login": "shosae",
+      "date": "2026-03-13T00:55:04Z",
+      "message": "Fix Layer::current_ data races in costmap layers (#6022)\n\n- change Layer::current_ from bool to std::atomic_bool\n- consistently use setCurrent()/isCurrent() for current_ accesses\n\nSigned-off-by: shosae <phone13324@gmail.com>"
+    },
+    {
+      "sha": "8641666430a274883ba7f49b494f7da47593b06b",
+      "author": "DylanDeCoeyer-Quimesis",
+      "author_login": "DylanDeCoeyer-Quimesis",
+      "date": "2026-03-12T21:03:00Z",
+      "message": "costmap_2d: fix conversion of costmap size to meters (#6028)\n\n* costmap_2d: fix conversion of costmap size to meters\n\nThe size of the costmap should be simply computed as the number of cells\nmultiplied by the resolution. However, the size was currently shortened\nby a half cell.\n\nSigned-off-by: Dylan De Coeyer <dylan.decoeyer@quimesis.be>\n\n* nav2_system_tests: fix expected error message in 'Test goal out of bounds'\n\nThe expected error message was incomplete, leading to a test failure.\n\nSigned-off-by: Dylan De Coeyer <dylan.decoeyer@quimesis.be>\n\n* path_handler: fix TestBounds and TestBoundsWithConstraintCheck\n\nThe costmap is 5x5m. So, the half width should be 2.5 and not 2.475.\n\nSigned-off-by: Dylan De Coeyer <dylan.decoeyer@quimesis.be>\n\n---------\n\nSigned-off-by: Dylan De Coeyer <dylan.decoeyer@quimesis.be>"
+    },
+    {
+      "sha": "6cd4bb8f4631a38bab1c131c073178a0ed5488db",
+      "author": "DylanDeCoeyer-Quimesis",
+      "author_login": "DylanDeCoeyer-Quimesis",
+      "date": "2026-03-11T23:43:31Z",
+      "message": "nav2_rotation_shim_controller: add transform_tolerance parameter (#6020)\n\n* nav2_rotation_shim_controller: add transform_tolerance parameter\n\nUntil now, the tolerance used in this plugin when transforming a pose\nwas always the default one (0.1s) This value might not be insufficient\nin some cases, so let's make it a parameter.\n\nSigned-off-by: Dylan De Coeyer <dylan.decoeyer@quimesis.be>\n\n* nav2_rotation_shim_controller: use costmap TF tolerance instead of new parameter\n\nSigned-off-by: Dylan De Coeyer <dylan.decoeyer@quimesis.be>\n\n---------\n\nSigned-off-by: Dylan De Coeyer <dylan.decoeyer@quimesis.be>"
+    },
+    {
+      "sha": "8287ff2c2320990f52c75f1877b9876b8c7a77e6",
+      "author": "Fumiya Ohnishi",
+      "author_login": "decwest",
+      "date": "2026-03-10T12:26:48Z",
+      "message": ":adhesive_bandage: enable dynamic update of desired linear vel (#6021)\n\nSigned-off-by: Decwest <fumiyaonishi1016@gmail.com>"
+    },
+    {
+      "sha": "c09ee5658f2139edac434567668e3a23cde0145c",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-03-09T17:08:31Z",
+      "message": "Enhance logging to include quaternion orientation for poses (#6019)\n\n* Enhance exception warning logging to include quaternion orientation for start and goal poses\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Add yaw\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Refactor exception warning logging to improve quaternion orientation output format\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "554e0ff999933dca6c4243ad94e08f4438388a9f",
+      "author": "Maurice Alexander Purnawan",
+      "author_login": "mini-1235",
+      "date": "2026-03-09T04:48:13Z",
+      "message": "Move isStopped, isPathValid and isPoseOccupied from condition nodes to action nodes (#5991)\n\n* Move isStopped, isPathValid and isPoseOccupied from condition nodes to action nodes\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n* Fix tests\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n* Self review\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n* Update key for codecov\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>\n\n---------\n\nSigned-off-by: mini-1235 <mauricepurnawan@gmail.com>"
+    },
+    {
+      "sha": "d58c9be5cf536d6d469be025bd7d6b95b015d7e2",
+      "author": "DylanDeCoeyer-Quimesis",
+      "author_login": "DylanDeCoeyer-Quimesis",
+      "date": "2026-03-06T20:43:25Z",
+      "message": "Add out_dir parameter to RewrittenYaml substitution (#6001) (#6005)\n\nThis commit introduces an optional out_dir parameter to the\nRewrittenYaml class constructor. Passing this parameter to the\nunderlying temporary file generator allows developers to specify a\ncustom output directory instead of defaulting to the system's temporary\nfolder.\n\nSigned-off-by: Dylan De Coeyer <dylan.decoeyer@quimesis.be>"
+    },
+    {
+      "sha": "46172d710c34c65a519580932ab571e172b3afe0",
+      "author": "Tony Najjar",
+      "author_login": "tonynajjar",
+      "date": "2026-03-06T20:31:18Z",
+      "message": "New inflation layer with optional OpenMP acceleration (#5933)\n\n* OpenMP inflation layer\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* restart tests\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* disable openmp\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* enable flag\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* limit thread number\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* enable openmp for testing\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* check docker cores\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* set OMP_NUM_THREADS to 4\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* dynamic num_thread\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* remove openmp from packages.xml\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* turn on by default\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* hardcode COST_LUT_PRECISION\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* test out big test\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* add back legacy layer\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* set to 100\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* fix legacy inflation layer\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Revert \"fix legacy inflation layer\"\n\nThis reverts commit 21fa1493de8c1180e8079c348792925cf96457df.\n\n* off by default\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* base class approach\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* simplified interface\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* add test coverage\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* remove cpp file\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Fix broken build\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Add tests for legacy inflation layer\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* Enable OpenMP support and add legacy inflation layer test configuration\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* lint\n\n* lint\n\n* remove  -DENABLE_OPENMP=ON\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>"
+    },
+    {
+      "sha": "105b109cc5e8b07958c07e614527543149f30870",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-05T23:43:06Z",
+      "message": "🛠️ Bump docker/setup-buildx-action from 3 to 4 (#6007)\n\nBumps [docker/setup-buildx-action](https://github.com/docker/setup-buildx-action) from 3 to 4.\n- [Release notes](https://github.com/docker/setup-buildx-action/releases)\n- [Commits](https://github.com/docker/setup-buildx-action/compare/v3...v4)\n\n---\nupdated-dependencies:\n- dependency-name: docker/setup-buildx-action\n  dependency-version: '4'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "e3ed1fb0ae28ca79a5d0118a8182ef6437d0e5de",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-05T23:42:52Z",
+      "message": "🛠️ Bump docker/build-push-action from 6 to 7 (#6008)\n\nBumps [docker/build-push-action](https://github.com/docker/build-push-action) from 6 to 7.\n- [Release notes](https://github.com/docker/build-push-action/releases)\n- [Commits](https://github.com/docker/build-push-action/compare/v6...v7)\n\n---\nupdated-dependencies:\n- dependency-name: docker/build-push-action\n  dependency-version: '7'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "fd8621cc697d16ec3d4cc00919ca5ed688e6f5c2",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-03-05T02:13:37Z",
+      "message": "🛠️ Bump docker/login-action from 3 to 4 (#6004)\n\nBumps [docker/login-action](https://github.com/docker/login-action) from 3 to 4.\n- [Release notes](https://github.com/docker/login-action/releases)\n- [Commits](https://github.com/docker/login-action/compare/v3...v4)\n\n---\nupdated-dependencies:\n- dependency-name: docker/login-action\n  dependency-version: '4'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
     {
       "sha": "21e687dbcefb3f722aff08b254f2f983242a43e9",
       "author": "Tatsuro Sakaguchi",

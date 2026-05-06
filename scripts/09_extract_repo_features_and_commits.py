@@ -91,6 +91,8 @@ OUT_ROOT = "scripts/data/ros_robotics_data"
 REQUEST_SLEEP = 0.2
 PER_PAGE = 100
 
+REFRESH_COMMITS = False  # set via --refresh-commits flag
+
 # =========================
 # 1) SNAPSHOT HELPERS
 # =========================
@@ -668,6 +670,9 @@ REQUIRED_FILES = [
 def get_missing(repo_dir: str):
     missing = []
     for f in REQUIRED_FILES:
+        if f == "commits.json" and REFRESH_COMMITS:
+            missing.append(f)
+            continue
         p = os.path.join(repo_dir, f)
         if not os.path.exists(p) or os.path.getsize(p) == 0:
             missing.append(f)
@@ -915,4 +920,12 @@ def process_csv(csv_path: str):
     print(f"\n[SUMMARY] processed={ok} skipped={skipped} total_rows={total}")
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refresh-commits", action="store_true",
+                        help="Re-fetch commits.json for every repo even if it already exists.")
+    args = parser.parse_args()
+    if args.refresh_commits:
+        REFRESH_COMMITS = True
+        print("[INFO] --refresh-commits: commits.json will be re-fetched for all repos.")
     process_csv("out/repos/github_repos_unique.csv")

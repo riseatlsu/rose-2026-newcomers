@@ -1,12 +1,1126 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-04T23:02:03Z",
+    "fetched_at": "2026-05-06T18:45:17Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/commits",
     "owner": "autowarefoundation",
-    "repo": "autoware_core"
+    "repo": "autoware_core",
+    "per_page": 100
   },
   "data": [
+    {
+      "sha": "a50ac9281442b83ec240aedcb4fe78598e07c8e3",
+      "author": "awf-autoware-bot[bot]",
+      "author_login": "awf-autoware-bot[bot]",
+      "date": "2026-05-02T03:32:44Z",
+      "message": "chore: sync files (#1066)\n\nSigned-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>\nCo-authored-by: github-actions <github-actions@github.com>"
+    },
+    {
+      "sha": "2fd418ab7241210d1f3715bfbe46c63298377c09",
+      "author": "Ryohsuke Mitsudome",
+      "author_login": "mitsudome-r",
+      "date": "2026-05-02T02:41:51Z",
+      "message": "chore: add sync-branch workflow to sync-files target (#1065)\n\nSigned-off-by: Ryohsuke Mitsudome <ryohsuke.mitsudome@tier4.jp>"
+    },
+    {
+      "sha": "aa2024daefcd24bff8ce3e365e5bea3345c95dce",
+      "author": "Ryohsuke Mitsudome",
+      "author_login": "mitsudome-r",
+      "date": "2026-05-01T20:23:19Z",
+      "message": "ci: add sync-branches workflow (#1063)\n\n* add sync-branches workflow\n\nSigned-off-by: Ryohsuke Mitsudome <ryohsuke.mitsudome@tier4.jp>\n\n* update description for sync-target-branch\n\nSigned-off-by: Ryohsuke Mitsudome <ryohsuke.mitsudome@tier4.jp>\n\n---------\n\nSigned-off-by: Ryohsuke Mitsudome <ryohsuke.mitsudome@tier4.jp>"
+    },
+    {
+      "sha": "af44c4df9e69fe5ade4eca9da55fe6bcd81dd85b",
+      "author": "Ryohsuke Mitsudome",
+      "author_login": "mitsudome-r",
+      "date": "2026-05-01T17:03:59Z",
+      "message": "chore: bump version to 1.8.0 (#1061)\n\nCo-authored-by: github-actions <github-actions@github.com>"
+    },
+    {
+      "sha": "e19b59fc78be7117ca12891a83f1df9b44bba754",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-05-01T10:44:52Z",
+      "message": "fix(ci): modernize cppcheck workflows and switch full scan to push-to-main (#1059)\n\nSync workflow files from autoware_universe (autowarefoundation/autoware_universe#12459, #12461):\n\n- Replace cppcheck-weekly.yaml (Monday cron) with cppcheck.yaml\n  (push to main + workflow_dispatch)\n- Switch both workflows from ubuntu-22.04 + snap cppcheck to\n  ubuntu-latest + ros:jazzy container + apt cppcheck\n- Add --suppressions-list=.cppcheck_suppressions to the full scan,\n  fixing the long-standing weekly failure (the suppressions file\n  already contained the needed error IDs but was never loaded)\n- Update actions/checkout to @v6, drop redundant colcon/git install\n  steps\n\n.cppcheck_suppressions is left unchanged to test whether core can get\naway with its existing (smaller) suppressions list.\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "19290be7662f4a7b9cee887b9b5b5bd89140979b",
+      "author": "Takumi Jin",
+      "author_login": "ruth561",
+      "date": "2026-04-29T08:48:51Z",
+      "message": "fix(ndt_scan_matcher): fix concurrency bugs caused by missing locks by introducing Guarded class (#1030)\n\n* Removed `setInputSource`\n\nSigned-off-by: Shintaro Sakoda <shintaro.sakoda@tier4.jp>\n\n* Applied `pre-commit run -a`\n\nSigned-off-by: Shintaro Sakoda <shintaro.sakoda@tier4.jp>\n\n* Corrected according to cppcheck's indications\n\nSigned-off-by: Shintaro Sakoda <shintaro.sakoda@tier4.jp>\n\n* bug: fix wrongly remaining `getInputSource` (see below)\n\n  * This bug is caused due to my previous conflict resolve\n\nSigned-off-by: Junya Sasaki <junya.sasaki@tier4.jp>\n\n* fix(agnocastlib): fix missing lock on latest_ekf_position_ and add Guarded class\n\nThe `latest_ekf_position_` field in `NDTScanMatcher` was intended to be\nprotected by `latest_ekf_position_mutex_`, but a concurrency bug existed\ndue to missing lock acquisitions.\n\nTo resolve this issue, this commit introduces a new `Guarded` class. This\nclass encapsulates both the mutex and the data it protects into a single\nentity. By enforcing lock acquisition whenever the internal data is accessed,\nit systematically prevents bugs caused by forgetting to acquire locks.\n\nSigned-off-by: Takumi Jin <primenumber_2_3_5@yahoo.co.jp>\n\n* refactor(ndt_scan_matcher): apply Guarded class to last_update_position_\n\nSigned-off-by: Takumi Jin <primenumber_2_3_5@yahoo.co.jp>\n\n* fix(ndt_scan_matcher): fix missing lock bugs by wrapping ndt_ptr_ with Guarded\n\nRefactored `ndt_ptr_` and `ndt_ptr_mtx_` in `NDTScanMatcher` using `Guarded`\nto fix missing lock bugs. This change was also applied to `MapUpdateModule`.\n\nDue to this change, some member functions were updated to take `NDT` as\nan argument. Whenever possible, these functions now take a reference to\n`NDT` instead of a `shared_ptr`. This is a best practice to prevent the\npointer from leaking outside of `Guarded::with()`.\n\nNote: `MapUpdateModule::secondary_ndt_ptr_` also has a missing lock bug.\nThis will be fixed in a future commit and is not covered here.\n\nSigned-off-by: Takumi Jin <primenumber_2_3_5@yahoo.co.jp>\n\n* refactor(ndt_scan_matcher): pass NDT by reference instead of std::shared_ptr\n\nWhen a function takes `std::shared_ptr<T>` as an argument, there should\nbe a specific reason to use a pointer (such as sharing ownership).\nHowever, functions like `estimate_xy_covariance_by_laplace_approximation()`\ndo not actually need these characteristics internally. By changing the\narguments to take a reference instead, we reduce the risk of leaking\npointers outside unnecessarily.\n\nAlthough this commit is not a bug fix, it is important as an example of\na best practice when using `Guarded`: preventing internal data from\nleaking outside as much as possible.\n\nSigned-off-by: Takumi Jin <primenumber_2_3_5@yahoo.co.jp>\n\n* refactor(ndt_scan_matcher): pre-commit\n\nSigned-off-by: Takumi Jin <primenumber_2_3_5@yahoo.co.jp>\n\n* fix(ndt_scan_matcher): fix concurrency bug in secondary_ndt_ptr_ using Guarded\n\nThe `secondary_ndt_ptr_` field in `MapUpdateModule` previously lacked\nlock protection. Since it can be accessed by multiple threads at the same\ntime (from `NDTScanMatcher::service_ndt_align()` and\n`NDTScanMatcher::callback_timer()`), it needs to be protected.\nTo fix this, we wrapped it with `Guarded` to add a lock.\n\nGenerally, this data is accessed from within a *MutuallyExclusive* timer\ncallback. Because it is not accessed frequently by multiple threads, we\ndecided to use a larger lock scope for the basic processing.\n\nSigned-off-by: Takumi Jin <primenumber_2_3_5@yahoo.co.jp>\n\n* refactor(ndt_scan_matcher): move heavy map update operations outside the lock\n\nTo prevent the NDT scan matcher from being blocked during dynamic map loading,\nthis commit moves the cloning and destruction of the NDT map out of the\n`ndt_ptr_` lock scope. By using only a fast `std::swap` inside the lock,\nthe align process is no longer delayed.\n\nSigned-off-by: Takumi Jin <primenumber_2_3_5@yahoo.co.jp>\n\n* fix(ndt_scan_matcher): fix cppcheck errors\n\nSigned-off-by: Takumi Jin <primenumber_2_3_5@yahoo.co.jp>\n\n---------\n\nSigned-off-by: Shintaro Sakoda <shintaro.sakoda@tier4.jp>\nSigned-off-by: Junya Sasaki <junya.sasaki@tier4.jp>\nSigned-off-by: Takumi Jin <primenumber_2_3_5@yahoo.co.jp>\nCo-authored-by: Shintaro Sakoda <shintaro.sakoda@tier4.jp>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>\nCo-authored-by: Junya Sasaki <junya.sasaki@tier4.jp>"
+    },
+    {
+      "sha": "857a9f6b582ef0713ef77ca98217093510cb1307",
+      "author": "Vincent Richard",
+      "author_login": "VRichardJP",
+      "date": "2026-04-29T05:09:34Z",
+      "message": "fix(autoware_downsample_filters): typo (#1053)\n\nSigned-off-by: Vincent Richard <vincent.francois.richard@gmail.com>"
+    },
+    {
+      "sha": "8c22dbd72625d9be4bc61cfeaded06f8db4dbdd0",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-28T06:08:10Z",
+      "message": "feat(autoware_trajectory): add max utilities (#1051)\n\n* feat(autoware_trajectory): add max utilities\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): refactor max_at_bases to use compute_point and simplify logic\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "e27120cadd1849c2c4185071c19dd14673e7f6dc",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-27T09:09:29Z",
+      "message": "feat(autoware_trajectory): add param constraints (#1047)\n\n* feat(autoware_trajectory): add azimuth, elevation, and curvature computation methods\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add param constraints\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add test for finding high curvature intervals\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "20d66d9704536e79d9fb6df55412acb3a0c7c3f9",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-27T06:13:09Z",
+      "message": "feat(autoware_trajectory): add azimuth, elevation, and curvature computation methods (#1048)\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "b2fc12c83697c72091cb312e826c96c4cad3cf12",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-24T10:58:14Z",
+      "message": "feat(autoware_trajectory): add align_orientation option to pretty_build and remove auto execution from constructor (#1049)\n\n* feat(autoware_trajectory): add align_orientation option to pretty_build and remove auto execution from constructor\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add align_orientation utility and integrate with pretty_build\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* Revert \"feat(autoware_trajectory): add align_orientation option to pretty_build and remove auto execution from constructor\"\n\nThis reverts commit 37f2796992e17576c7a47297c8d182b793098ba1.\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): remove unused align_orientation include from pretty_build\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "93dd03cc2978bfb16c4ae75e903b4fb6480f6a07",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-24T07:29:41Z",
+      "message": "docs(autoware_trajectory): update README with TemporalTrajectory class and duplicate handling details (#1045)\n\n* feat(autoware_trajectory): control test plotting via ENABLE_TEST_PLOT env var\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): introduce granular epsilon constants and parameterize interpolators\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add PCHIP interpolation implementation and example\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): simplify crossed_with_polygon function by removing unused parameters and adjusting test cases\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add single-point value assignment to InterpolatedArray\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add TemporalTrajectory class\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add temporal trajectory utilities\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* docs(autoware_trajectory): update README with TemporalTrajectory class and duplicate handling details\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "2e0ac14b3a1da0f923a3d848d6f005f6422e9df8",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-24T06:51:45Z",
+      "message": "feat(autoware_trajectory): add temporal trajectory utilities (#1044)\n\n* feat(autoware_trajectory): control test plotting via ENABLE_TEST_PLOT env var\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): introduce granular epsilon constants and parameterize interpolators\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add PCHIP interpolation implementation and example\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): simplify crossed_with_polygon function by removing unused parameters and adjusting test cases\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add single-point value assignment to InterpolatedArray\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add TemporalTrajectory class\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add temporal trajectory utilities\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "781e5803805c6a911e2eebf0e3dc679f0041fb8e",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-24T05:03:10Z",
+      "message": "feat(autoware_trajectory): add TemporalTrajectory class (#1043)\n\n* feat(autoware_trajectory): control test plotting via ENABLE_TEST_PLOT env var\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): introduce granular epsilon constants and parameterize interpolators\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add PCHIP interpolation implementation and example\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): simplify crossed_with_polygon function by removing unused parameters and adjusting test cases\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add single-point value assignment to InterpolatedArray\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add TemporalTrajectory class\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "98f3995427bc5fa242cd4e2a21b86db812609660",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-24T04:03:26Z",
+      "message": "feat(autoware_trajectory): add single-point value assignment to InterpolatedArray (#1042)\n\n* feat(autoware_trajectory): control test plotting via ENABLE_TEST_PLOT env var\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): introduce granular epsilon constants and parameterize interpolators\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add PCHIP interpolation implementation and example\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): simplify crossed_with_polygon function by removing unused parameters and adjusting test cases\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add single-point value assignment to InterpolatedArray\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "d20508c691507d291c73e319c38f2aac7eb18bd0",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-24T02:33:50Z",
+      "message": "refactor(autoware_trajectory): simplify crossed_with_polygon function by removing unused parameters and adjusting test cases (#1041)\n\n* feat(autoware_trajectory): control test plotting via ENABLE_TEST_PLOT env var\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): introduce granular epsilon constants and parameterize interpolators\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add PCHIP interpolation implementation and example\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): simplify crossed_with_polygon function by removing unused parameters and adjusting test cases\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "deb38b9bcd212e08e43e40ab04938ce0e3a7bd3c",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-23T08:06:57Z",
+      "message": "feat(autoware_trajectory): add PCHIP interpolation implementation and example (#1040)\n\n* feat(autoware_trajectory): control test plotting via ENABLE_TEST_PLOT env var\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): introduce granular epsilon constants and parameterize interpolators\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add PCHIP interpolation implementation and example\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* fix(autoware_trajectory): include missing iostream header for input/output operations\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "a14ffdaa180254a81bd701cb5a1e0dd4c202efd0",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-23T06:51:18Z",
+      "message": "refactor(autoware_trajectory): introduce granular epsilon constants and parameterize interpolators (#1039)\n\n* feat(autoware_trajectory): control test plotting via ENABLE_TEST_PLOT env var\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): introduce granular epsilon constants and parameterize interpolators\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "da8f22fbe5d2d958cd3cccdfc5fae0ffb999b9f4",
+      "author": "Keita Morisaki",
+      "author_login": "k1832",
+      "date": "2026-04-23T05:07:07Z",
+      "message": "perf(autoware_kalman_filter): optimize `updateWithDelay` by replacing sparse matrix operations (#739)\n\n* Optimize `updateWithDelay` by replacing sparse matrix operations with block arithmetic\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\n\n* style(pre-commit): autofix\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\n\n* Add test\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\n\n* style(pre-commit): autofix\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\n\n* Update README.md for (Extended Kalman Filter)\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\n\n* style(pre-commit): autofix\n\n* Add more detailed comments\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\n\n* style(pre-commit): autofix\n\n* Handle negative delay step and refactor tests\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\n\n* Replace TDKF with full term\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\n\n* style(pre-commit): autofix\n\n* Remove LLM like comment\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\n\n* Address PR review comments: add input validation, NaN guard, and docs fix\n\n- Add dimension validation for y, R, and C matrices in updateWithDelay\n- Add NaN/Inf check on Kalman gain to match base KalmanFilter::update\n- Add [[unlikely]] branch hints on all error paths\n- Clarify \"diagonal block\" comment terminology\n- Fix README augmented state vector (x_{k-d} -> x_{k-d+1}) and clarify delay range\n- Add test for C matrix dimension mismatch\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\n\n* style(pre-commit): autofix\n\n* fix: remove [[unlikely]] C++20 attributes for C++17 compatibility\n\nThe [[unlikely]] attribute is a C++20 feature that causes compilation\nerrors under clang-tidy which enforces strict C++17 compliance.\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\n\n---------\n\nSigned-off-by: Keita Morisaki <kmta1236@gmail.com>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>\nCo-authored-by: Yamato Ando <yamato.ando@tier4.jp>"
+    },
+    {
+      "sha": "a5c9fcd9173b28e52bc89e73647e756766a065e2",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-23T04:52:28Z",
+      "message": "feat(autoware_trajectory): control test plotting via ENABLE_TEST_PLOT env var (#1038)\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "9ddb7d0710777ee9b2d9bdbde304de99b53dce65",
+      "author": "Motz",
+      "author_login": "Motsu-san",
+      "date": "2026-04-22T07:15:09Z",
+      "message": "fix(ekf_localizer): initialize diagnostics information before publishing them (#680)\n\n* fix: initialize diagnostics information\nbefore publishing them\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* chore: add comments and remove unnecessary code\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* test: reset measurement diag fields on timer early return\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* style(pre-commit): autofix\n\n* test(ekf_localizer): stabilize diagnostics period gtest timing\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n---------\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "a53227c81afcd4d7bc9c0340f61bdc0bb3b797ef",
+      "author": "SakodaShintaro",
+      "author_login": "SakodaShintaro",
+      "date": "2026-04-21T11:37:00Z",
+      "message": "fix(ndt_scan_matcher): remove `setInputSource` (#837)\n\n* Removed `setInputSource`\n\nSigned-off-by: Shintaro Sakoda <shintaro.sakoda@tier4.jp>\n\n* Applied `pre-commit run -a`\n\nSigned-off-by: Shintaro Sakoda <shintaro.sakoda@tier4.jp>\n\n* Corrected according to cppcheck's indications\n\nSigned-off-by: Shintaro Sakoda <shintaro.sakoda@tier4.jp>\n\n* bug: fix wrongly remaining `getInputSource` (see below)\n\n  * This bug is caused due to my previous conflict resolve\n\nSigned-off-by: Junya Sasaki <junya.sasaki@tier4.jp>\n\n---------\n\nSigned-off-by: Shintaro Sakoda <shintaro.sakoda@tier4.jp>\nSigned-off-by: Junya Sasaki <junya.sasaki@tier4.jp>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>\nCo-authored-by: Junya Sasaki <junya.sasaki@tier4.jp>"
+    },
+    {
+      "sha": "1fd360be16b8957c28bef81648c59c99e3266c6f",
+      "author": "Sarun MUKDAPITAK",
+      "author_login": "sarun-hub",
+      "date": "2026-04-21T02:05:18Z",
+      "message": "feat(autoware_route_handler): add test for validating the `route_handler`'s reference path algorithm  (#986)\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>\nCo-authored-by: Mamoru Sobue <hilo.soblin@gmail.com>"
+    },
+    {
+      "sha": "a0c7fb8a36c889bcfd06b0fe65b939d44947cb29",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-04-21T00:12:24Z",
+      "message": "ci(build-and-test): set CCACHE_DIR in job env (#1036)\n\nBoth reusable workflows reference ${CCACHE_DIR} across several steps\n(create dir, limit size, stats), but only CC and CXX were set at the\njob env: level. CCACHE_DIR was unset in build-and-test-diff-reusable\nand only set via export inside one shell step in build-and-test-reusable\n(the export did not persist to later steps).\n\nPin CCACHE_DIR: /root/.ccache at the job env: level so every step and\nthe ccache compiler wrappers see the same directory that the\nactions/cache restore/save paths use. Drop the now-dead in-step\nfallback that apt-get installed ccache and exported CCACHE_DIR.\n\nFollow-up to #1035.\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "1f48dfe525b49403cb5dc54a43a88067dc0530c4",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-04-20T21:17:15Z",
+      "message": "ci(docker): switch CI to core/universe-dependencies images (#1035)\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "d0600fb1a9dc3e9b331fcf3072e5ac16401189b9",
+      "author": "Koichi Imai",
+      "author_login": "Koichi98",
+      "date": "2026-04-20T03:53:11Z",
+      "message": "fix: remove `-above-agnocast` case from ci (#1032)\n\n* remove -above -agnocast case from ci\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* delete unnecessary comments\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n---------\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>"
+    },
+    {
+      "sha": "ff7768e4d3983ce788e0163a7db18af591fbdada",
+      "author": "Motz",
+      "author_login": "Motsu-san",
+      "date": "2026-04-16T13:11:52Z",
+      "message": "fix(ekf_localizer): ekf localizer diagnostics name (#1028)\n\n* test: add diagnostics topic test and log message names\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* fix: diagnostic task names and timer-driven publish\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* feat: mirror diagnostics on diagnostics_manual alongside updater\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* refactor: drop diagnostic_updater; publish /diagnostics manually\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "da76b93679a679a2f661b8035d993d91ee653ea9",
+      "author": "Sarun MUKDAPITAK",
+      "author_login": "sarun-hub",
+      "date": "2026-04-16T03:15:52Z",
+      "message": "feat(autoware_route_handler): smooth the centerline from `route_handler` function (#1029)\n\n* fix border's discontinuity\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n* add route_handler constructor using laneletMapPtr explicitly\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n* change waypoint-centerline trim margin\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n* improve interpolation at start_s to be on waypoint\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n* change use_exact condition\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n* add abnormal case comment\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n---------\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>"
+    },
+    {
+      "sha": "89ebf338a9db5f4db13ffce03c062859e83f82bc",
+      "author": "Mitsuhiro Sakamoto",
+      "author_login": "mitukou1109",
+      "date": "2026-04-15T07:16:08Z",
+      "message": "feat(behavior_velocity_planner_common): add `Trajectory` class version of `smoothPath()` (#1022)\n\n* add Trajectory class version of `smoothPath()`\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\n\n* add test\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\n\n* return optional instead of inout arg\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\n\n* fix test\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\n\n---------\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>"
+    },
+    {
+      "sha": "5605ee240d8e863feeeae987cd76944522eb86fc",
+      "author": "Giovanni Muhammad Raditya",
+      "author_login": "mraditya01",
+      "date": "2026-04-15T05:18:51Z",
+      "message": "feat(trajectory): refactor velocity_smoother (analytical_jerk_constrained_smoother) to experimental trajectory (#762)\n\n* feat refactor analytical_jerk_constrained_smoother\n\n* fix curvature and added shield\n\n* fix: use clamp and added 0 acc for max velocity\n\n* lint fix\n\n* fix: update dv_before and use trajectory_base\n\n* fix review\n\n---------\n\nCo-authored-by: Mamoru Sobue <hilo.soblin@gmail.com>"
+    },
+    {
+      "sha": "f06a41bf7ecfabceb676bfc40df28f721195b476",
+      "author": "Taeseung Sohn",
+      "author_login": "paulsohn",
+      "date": "2026-04-14T09:40:14Z",
+      "message": "ci: add `ENABLE_AGNOCAST=1` tests in CI (#981)\n\nSigned-off-by: Taeseung Sohn <taeseung.sohn@tier4.jp>"
+    },
+    {
+      "sha": "2d0e7325d9e0c6ea5f8b0968ccfe87aee7e7b884",
+      "author": "awf-autoware-bot[bot]",
+      "author_login": "awf-autoware-bot[bot]",
+      "date": "2026-04-11T21:50:12Z",
+      "message": "chore: sync files (#1023)\n\nSigned-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>\nCo-authored-by: github-actions <github-actions@github.com>"
+    },
+    {
+      "sha": "6589b2a52fd5faf410c1c250d7a8de8b3f16c493",
+      "author": "Vishal Chauhan",
+      "author_login": "vish0012",
+      "date": "2026-04-11T21:49:16Z",
+      "message": "refactor(autoware_core): add USE_SCOPED_HEADER_INSTALL_DIR to map packages (#976)\n\nCo-authored-by: github-actions <github-actions@github.com>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "96ad22df04a9334e3d8182d4d44d98cc5783e542",
+      "author": "Vishal Chauhan",
+      "author_login": "vish0012",
+      "date": "2026-04-11T21:49:04Z",
+      "message": "refactor(autoware_core): add USE_SCOPED_HEADER_INSTALL_DIR to sensing packages (#985)\n\nCo-authored-by: github-actions <github-actions@github.com>"
+    },
+    {
+      "sha": "ffab55c35c84df672735424695cccde1694fb333",
+      "author": "Vishal Chauhan",
+      "author_login": "vish0012",
+      "date": "2026-04-11T21:48:48Z",
+      "message": "refactor(autoware_core): add USE_SCOPED_HEADER_INSTALL_DIR to localization packages (#984)\n\nCo-authored-by: github-actions <github-actions@github.com>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "70f74264b0f4669da86a87bbd999dfe29158f0ea",
+      "author": "Vishal Chauhan",
+      "author_login": "vish0012",
+      "date": "2026-04-11T21:48:29Z",
+      "message": "refactor(autoware_core): add USE_SCOPED_HEADER_INSTALL_DIR to common and testing packages (#967)\n\nCo-authored-by: github-actions <github-actions@github.com>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "b4a0c0bd3df4fe1982364c8419e48f6fd89b5570",
+      "author": "Takayuki AKAMINE",
+      "author_login": "takam5f2",
+      "date": "2026-04-10T10:15:22Z",
+      "message": "fix(ekf_localizer): change diagnostic severity (#829)\n\n* change(ekf_localizer): change diagnostic severity for initialpose reception\n\nSigned-off-by: Takayuki AKAMINE <takayuki.akamine@tier4.jp>\n\n* feat(autoware_ekf_localizer): update README\n\nSigned-off-by: Takayuki AKAMINE <takayuki.akamine@tier4.jp>\n\n* chore(autoware_ekf_localizer): updated test code\n\nSigned-off-by: Takayuki AKAMINE <takayuki.akamine@tier4.jp>\n\n---------\n\nSigned-off-by: Takayuki AKAMINE <takayuki.akamine@tier4.jp>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "9504541a84a80d3e2d211e4db0242100055d1e75",
+      "author": "Ryuta Kambe",
+      "author_login": "veqcc",
+      "date": "2026-04-10T10:08:10Z",
+      "message": "fix(motion_velocity_planner): fix Unnecessary Copy Assignment Movable (#813)\n\nSigned-off-by: Ryuta Kambe <ryuta.kambe@tier4.jp>"
+    },
+    {
+      "sha": "37ae0001d1334caf1db21199ff0ef0a90d81d569",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-10T07:37:13Z",
+      "message": "test(autoware_trajectory): rename gtest cases to PascalCase (#1024)\n\nNormalize test suite and test names across trajectory test files to use\nPascalCase naming.\n\nThis keeps naming consistent with project conventions and improves test\nreadability in gtest output without changing test behavior.\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "474da64e194efff01d9964c62d40db03c3ac5f6e",
+      "author": "Ryuta Kambe",
+      "author_login": "veqcc",
+      "date": "2026-04-10T07:27:39Z",
+      "message": "fix(ground_filter): remove unused `grid_id` (#1025)\n\n* fix(ground_filter): remove unused `grid_id`\n\nSigned-off-by: Ryuta Kambe <ryuta.kambe@tier4.jp>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: Ryuta Kambe <ryuta.kambe@tier4.jp>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "c20a0b923994499096d4605f02cc45a155c5c57c",
+      "author": "Junya Sasaki",
+      "author_login": "sasakisasaki",
+      "date": "2026-04-10T07:01:36Z",
+      "message": "fix(`workflows`): exclude all tests folder in the `build-and-test-diff-reusable.yaml` (#1026)\n\n* fix(`workflows`): exclude all tests folder in the `build-and-test-diff-reusable.yaml` (see below)\n\n  * This fix intends to make the `build-and-test-diff-reusable.yaml`'s behavior to be consistent\n    with that of `build-and-test.yaml`\n\nSigned-off-by: Junya Sasaki <junya.sasaki@tier4.jp>\n\n* bug(`workflow`): only handle `test` folder without `tests` (see below)\n\n  * Autoware mostly uses `test`, not `tests` for unit testing purpose folder\n\nSigned-off-by: Junya Sasaki <junya.sasaki@tier4.jp>\n\n---------\n\nSigned-off-by: Junya Sasaki <junya.sasaki@tier4.jp>"
+    },
+    {
+      "sha": "e086a2b98a8f42c7251f36795ee793c8778d363b",
+      "author": "Ryuta Kambe",
+      "author_login": "veqcc",
+      "date": "2026-04-09T23:52:17Z",
+      "message": "fix(autoware_ground_filter): solve variableScope warning (#956)\n\nSigned-off-by: ryuta.kambe <ryuta.kambe@tier4.jp>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "d34043806e2fa2fae2a995f9d37a4132734dde96",
+      "author": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "date": "2026-04-09T21:11:38Z",
+      "message": "chore(deps): bump step-security/changed-files from 46 to 47 (#854)\n\nBumps [step-security/changed-files](https://github.com/step-security/changed-files) from 46 to 47.\n- [Release notes](https://github.com/step-security/changed-files/releases)\n- [Commits](https://github.com/step-security/changed-files/compare/v46...v47)\n\n---\nupdated-dependencies:\n- dependency-name: step-security/changed-files\n  dependency-version: '47'\n  dependency-type: direct:production\n  update-type: version-update:semver-major\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "3669424a9453441d4ae0fc3413aed26fb9a883bd",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-08T05:20:05Z",
+      "message": "refactor(autoware_trajectory): replace unreachable trajectory throws with asserts (#1020)\n\nSwap defensive runtime exceptions for `assert` checks in trajectory\ninterpolation, closest-point lookup, and pose orientation setup where\nfailure is considered impossible under documented preconditions.\n\nAlso update interpolator interface comments to describe required build\nstate and clamped out-of-range behavior more explicitly.\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "0eb545750fd23ae9901692029668d0c468e8c444",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-04-07T06:25:29Z",
+      "message": "fix(autoware_gnss_poser): fix flaky test timeout on CI (#1018)\n\nReplace background spin() threads with main-thread spin_some() to make\nthe test deterministic. The previous approach used two executors with\ntwo background threads per test, creating race conditions in cancel/join\nduring TearDown that caused intermittent 60s timeouts on CI.\n\n- Use single executor with spin_some() instead of background spin()\n- Extract rebuildGnssPoserNode() to properly reset subscriptions before\n  destroying the old node, preventing dangling references\n- Replace std::atomic<bool> with plain bool (single-threaded now)\n- Replace sleep_for waits with executor->spin_some() to process work\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "df4b2f75ecfcc0efbf016b236bd4ed3b9e191477",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-07T06:16:30Z",
+      "message": "feat(autoware_trajectory): add offset trajectory utility (#1013)\n\n* feat(autoware_trajectory): add offset trajectory utility\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* test(autoware_trajectory): add test for single point combined offset calculation\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): support 3d offset using full pose orientation\n\nApply trajectory offsets with full quaternion rotation instead of yaw\nonly so roll, pitch, and vertical offsets are respected. Update the\nutility documentation and extend tests to cover pitched and fully\noriented trajectory points.\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* test(autoware_trajectory): consolidate offset trajectory test fixtures\n\nSimplify the offset test helpers by using a single trajectory point\nfactory that covers position and full orientation inputs.\n\nThis keeps the test setup consistent across yaw-only and 3D pose cases\nwhile preserving coverage for combined offset behavior.\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* docs(autoware_trajectory): simplify offset example trajectory setup\n\nTrim the example to focus on generating and visualizing offset\ntrajectories from position-only points.\n\nUse trajectory direction alignment to derive orientations instead of\nmanually assigning yaw and remove unused velocity diagnostics to keep\nthe sample easier to follow.\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* docs(autoware_trajectory): add add_offset image to README\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* fix(autoware_trajectory): assert offset rebuild succeeds\n\nReplace the unused build result suppression with a runtime assertion on\n`build()` success when reconstructing the offset trajectory.\n\nThis makes the invariant explicit and catches unexpected failures in a\ncode path that should always preserve valid point ordering and count.\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* docs(autoware_trajectory): embed add_offset example in README\n\nReplace the inline `add_offset` usage snippet with a sourced excerpt from\n`example_add_offset.cpp` so the documentation stays aligned with the\nmaintained example code.\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* chore(autoware_trajectory): harden add_offset example execution\n\nWrap the `example_add_offset` demo in exception handling so failures from\nthe embedded Python plotting setup are surfaced more cleanly.\n\nUpdate the README snippet reference to match the revised example source\nlocation.\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "cdac1c800568542ecf3d111c893ffeea5da513c0",
+      "author": "Motz",
+      "author_login": "Motsu-san",
+      "date": "2026-04-06T00:41:16Z",
+      "message": "feat(ekf_localizer): add adjustable publishing ekf_localizaer diagnostics  (#826)\n\n* feat: adjustable publishing of diagnostics\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* test: add test for should_publish_diagnostics function\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* style(pre-commit): autofix\n\n* fix: cpp lint error\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* docs: update schema.json\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* test: fix parameter undefined\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* feat: latch ekf diagnostics info when error or warn occurs\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* test: latch ekf diagnostics info when error or warn occurs\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* style(pre-commit): autofix\n\n* feat: use diagnostic_updater\npublish on relative periodic timer\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* refactor: Add the corresponding diagnostics immediately after each process\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* refactor: remove unused includes\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* feat: publish callback_pose/callback_twist by period\n\n- When diagnostics_publish_period <= 0 (default): keep original behavior.\n  - Timer_callback calls force_update() every tick so the latched\n    ekf_localizer diagnostic is published at EKF rate.\n  - Pose/twist callbacks publish callback_pose and callback_twist via\n    publish_callback_return_diagnostics() and pub_diag_.\n  - Updater internal timer is disabled (setPeriod(1e9)).\n- When diagnostics_publish_period > 0: use updater for all diagnostics.\n  - Latched diagnostic is published at the configured period.\n  - callback_pose and callback_twist are updated in callbacks\n    (last_pose_callback_time_ / last_twist_callback_time_) and\n    published at the same period via diagnose_callback_pose and\n    diagnose_callback_twist; per-callback publish is not used.\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* test: add diagnostics publish tests for period and callbacks\n\nAdd tests that verify /diagnostics publish behavior by diagnostics_publish_period:\n\n- diagnostics_published_at_specified_period: when period > 0, at least one\n  message is published within 250 ms at the configured rate.\n- callback_pose_and_twist_published_at_period_when_period_positive: when\n  period > 0, callback_pose and callback_twist appear on /diagnostics at\n  the updater period after pose and twist are published.\n- diagnostics_published_from_timer_callback_when_period_zero: when period <= 0,\n  the latched ekf_localizer diagnostic is published from timer_callback\n  (force_update) at EKF rate.\n- diagnostics_published_from_pose_callback_when_period_zero: when period <= 0,\n  publishing pose yields callback_pose on /diagnostics.\n- diagnostics_published_from_twist_callback_when_period_zero: when period <= 0,\n  publishing twist yields callback_twist on /diagnostics.\n\nAdd get_last_diagnostics_publish_time() helper for test access.\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* style(pre-commit): autofix\n\n* fix: initialize diagnostic timestamps in ctor initializer list\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* feat: require positive diag rate and publish only via updater\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* test: add diagnostics period and force_update-on-ERROR tests\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* fix: stop resetting main diagnostic to OK after publish\n- Overwrite merged_diagnostic_status_ from merge_diagnostic_status every EKF tick\n- Record merged_diagnostic_last_transition_time_ on any merged level change; append\n  error_occurrence_timestamp when non-OK\n- Call diagnostics_.force_update() only when merged severity increases vs previous tick\n- Remove reset_diagnostics_latch_if_published and publish marker (no longer reset to OK\n  after publish)\n- Use DiagnosticStatusWrapper::summary(snapshot) in diagnose()\n- Refresh test_diagnostics (helpers, expectations, slow EKF for force_update test)\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* doc: update schema.json\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* style(pre-commit): autofix\n\n* refactor: rename diagnostic key to last_level_transition_timestamp\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* feat: keep last_level_transition_timestamp after recovery to OK\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* style(pre-commit): autofix\n\n* test: rename diagnostics tests and clarify merged-status wording\nAlign test naming with current behavior: merged diagnostic state is updated every\nEKF tick, not a separate latch.\n- Rename fixture to EKFLocalizerDiagnosticsTest and update friend declaration\n- Move merge_diagnostic_status test under TestEkfDiagnostics\n- Rename tests and locals from latch* to merged*\n- Rename update_diagnostics_activation_and_initialpose_only (formerly merge_ok_minimal)\n- Drop unused node_name argument from create_ekf_localizer\n- Fix comment typo: \"not effect\" -> \"no effect\"\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: Motsu-san <83898149+Motsu-san@users.noreply.github.com>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "d5981bd5460f63d507ab7647f221391dcfa77f33",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-04T19:53:35Z",
+      "message": "chore(clang-tidy-ci): enable bugprone-narrowing-conversions check (#942)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "5e0b0e102d8ed03229df62fb8499df68d1b388c0",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-04-04T08:59:17Z",
+      "message": "fix(autoware_crop_box_filter): add optional check before accessing crop_box_filter_ (#1016)\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "b131138c55bf731f6658c0593b3d02617c9aeff8",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-04-04T08:58:34Z",
+      "message": "fix(autoware_gnss_poser): fix test timeout on Humble (#1015)\n\nfix(autoware_gnss_poser): fix test timeout on Humble by using single rclcpp init/shutdown\n\nThe test_autoware_gnss_poser binary was timing out on the humble-above CI\njob because each test fixture performed its own rclcpp::init()/shutdown()\ncycle (9 total). On Humble, repeated init/shutdown cycles cause resource\nleaks that eventually hang the executor.\n\nMove rclcpp::init() and rclcpp::shutdown() to main() so there is a single\nlifecycle for the entire test binary. Also reset publisher_executor_ in\nTearDown to avoid dangling references.\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "e09b199d3156d8f5770b2884a4c075d55f7e4763",
+      "author": "awf-autoware-bot[bot]",
+      "author_login": "awf-autoware-bot[bot]",
+      "date": "2026-04-04T06:43:09Z",
+      "message": "chore: update CODEOWNERS (#1014)\n\nSigned-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>\nCo-authored-by: github-actions <github-actions@github.com>"
+    },
+    {
+      "sha": "c8b25dfaa9f80821f841a068848936381689c9de",
+      "author": "awf-autoware-bot[bot]",
+      "author_login": "awf-autoware-bot[bot]",
+      "date": "2026-04-04T06:42:18Z",
+      "message": "chore: sync files (#845)\n\n* chore: sync files\n\nSigned-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>\nCo-authored-by: github-actions <github-actions@github.com>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "0c281f105d74e2fc3782922cc78bc0d1d8eab33c",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-03T08:46:24Z",
+      "message": "feat: reopen clang-tidy check item: bugprone-exception-escape- (#884)\n\nreopen bugprone-exception-escape check\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "558e1ec02abcfe923116f1bc14e493e209deb17b",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-03T08:02:07Z",
+      "message": "chore: reopen bugprone-unchecked-optional-access check (#901)\n\nchore(clang-tidy-ci): reopen bugprone-unchecked-optional-access check\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "84e0e33219de420afbd21f2923785e661b797238",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-04-03T07:57:12Z",
+      "message": "refactor(autoware_trajectory): add effective_lanelet_id helper to ReferencePoint (#1010)\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "dd75108df7cd55814747ba0a326e5fb4e1b8e9fd",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-03T07:54:52Z",
+      "message": "refactor(autoware_trajectory): fix clang-tidy warnings in footprint utils (#1006)\n\n* refactor(autoware_trajectory): rename binary search functions for clarity\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): fix clang-tidy warnings in footprint utils\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\nCo-authored-by: Ryohsuke Mitsudome <43976834+mitsudome-r@users.noreply.github.com>"
+    },
+    {
+      "sha": "655e97db781db957cccc6ee1b5d01525a1da70fa",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-03T06:57:17Z",
+      "message": "fix(autoware_trajectory): add Takumi Odashima as a maintainer (#1007)\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "beda759c98199522efee6a1da85954d868dde241",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-04-03T06:11:26Z",
+      "message": "fix(ci): remove unnecessary ros2-testing apt source override (#1009)\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "3b5909c5d58cfae7149e4cf9958f563a82b1ae08",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-03T05:08:13Z",
+      "message": "fix(autoware_behavior_velocity_stop_line_module): fix bugprone-unchecked-optional-access (#900)\n\n* fix(autoware_behavior_velocity_stop_line_module): fix bugprone-unchecked-optional-access warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* feat(autoware_behavior_velocity_stop_line_module): improve code robustness\n\nCo-authored-by: Ryohsuke Mitsudome <43976834+mitsudome-r@users.noreply.github.com>\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* feat(autoware_behavior_velocity_stop_line_module): improve code robustness by optional value check and setting\n\nCo-authored-by: Ryohsuke Mitsudome <43976834+mitsudome-r@users.noreply.github.com>\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* fix(autoware_behavior_velocity_stop_line_module): fix wrong variable name\n\nCo-authored-by: Mete Fatih Cırıt <mfc@autoware.org>\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "301eb12e05a901284944f44f81153aecf2d5f857",
+      "author": "Takahisa Ishikawa",
+      "author_login": "interimadd",
+      "date": "2026-04-02T11:42:26Z",
+      "message": "refactor(crop_box_filter): simplify filter logic by using identity matrix for no-transform case (#959)\n\nrefactor(autoware_crop_box_filter): simplify filter logic by using identity matrix for no-transform case\n\nUse identity matrices as default for preprocess/postprocess transforms,\neliminating conditional branches in the filter loop. Pre-compute\noutput_frame_id in the constructor to simplify frame_id resolution.\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\nCo-authored-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>"
+    },
+    {
+      "sha": "6aec759b8f3fe944ec509d1acc2ea5b513bb08a5",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-02T10:21:58Z",
+      "message": "test(autoware_behavior_velocity_stop_line_module): add test cases (#486)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "c9eb7eceb90976a5c66daae0718aba2e07c030db",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-02T10:21:36Z",
+      "message": "test(autoware_motion_velocity_planner): add unit tests (#518)\n\n* test(autoware_motion_velocity_planner): add unit tests\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n* fix(autoware_motion_velocity_planner): adapt tests to current codebase\n\n- Fix service includes: srv moved from autoware_motion_velocity_planner\n  to autoware_internal_planning_msgs\n- Sync test configs with production configs (motion_velocity_planner,\n  obstacle_stop, velocity_smoother params diverged significantly)\n- Add yaml-cpp link dependency for test target\n- Resolve CMakeLists.txt conflict (ament_auto_package rename)\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>\n\n* style(pre-commit): autofix\n\n* perf(autoware_motion_velocity_obstacle_stop_module): optimize unit test logic\nCo-authored-by: Mete Fatih Cırıt <mfc@autoware.org>\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>\nCo-authored-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "aa349e66a9a7587d2020a7fe6828045ca6bf257c",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-02T10:20:55Z",
+      "message": "refactor(autoware_trajectory): rename binary search functions for clarity (#1005)\n\n* refactor(autoware_trajectory): rename binary search functions for clarity\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* docs(autoware_trajectory): add max_iter parameter documentation\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* fix(autoware_trajectory): simplify termination condition in binary search functions\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "cf68266bfd8a508ee54407f9707bf3e99df9c3e4",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-02T10:19:20Z",
+      "message": "test(autoware_ground_filter): add unit tests (#497)\n\n* test(autoware_ground_filter): add unit tests\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n* fix(autoware_ground_filter): adapt tests to current codebase\n\n- Fix include paths after headers moved from include/ to src/\n- Add target_include_directories(PRIVATE src) for test targets\n- Fix integer division bugs (i/10 -> i/10.0f etc.) to produce\n  correct floating point grid coordinates\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>\nCo-authored-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "715f6d048b42a43a73b316f08b2bee0eb7a721cc",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-02T10:14:18Z",
+      "message": "fix(autoware_lanelet2_utils): fix bugprone-unchecked-optional-access warnings (#897)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "2ae74eb9e5d3c2e84e0f6e5cb34d7ee271f4ff1a",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-02T10:11:17Z",
+      "message": "fix(autoware_motion_utils): fix bugprone-unchecked-optional-access warnings (#896)\n\nfix(autoware_motion_utils): fix bugprone-unchecked-optional-access in resample.cpp\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "bffe9c3def46e940244f2d9f85fa8643392f29f1",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-02T10:04:37Z",
+      "message": "chore(ci): reopen bugprone implicit widening of multiplication result check (#914)\n\nchore(clang-tidy-ci): reopen bugprone-implicit-widening-of-multiplication-result check\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "c6ba5f2fe07ee1767fa659e4ac5e8f4a6d9a30ad",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-02T09:56:24Z",
+      "message": "fix(autoware_object_recognition_utils): fix bugprone-narrowing-convertions warnings (#924)\n\nfix(autoware_object_recognition_utils): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "65af5c924b9d54c816f9c9ab5d7fcb70b245368b",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-04-02T09:55:51Z",
+      "message": "fix(autoware_downsample_filters): fix bugprone-narrowing-conversions warnings (#937)\n\n* fix(autoware_downsample_filters): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "f617474ef605bfebef6697e291f7290d11d5eb4a",
+      "author": "Junya Sasaki",
+      "author_login": "sasakisasaki",
+      "date": "2026-04-02T06:41:43Z",
+      "message": "fix(`ndt_scan_matcher`): guard input source access with mutex (#991)\n\n* bug(`ndt_scan_matcher`): fix to guard input source access with mutex\n\nSigned-off-by: Junya Sasaki <junya.sasaki@tier4.jp>\n\n* bug(`ndt_scan_matcher`): do not lock unnecessarily longer\n\n  * This fix is according to the following review comment:\n```\nBecause the input_ is copied within BaseRegType::operator=(other), we should only lock the guard when necessary.\n```\n\nSigned-off-by: Junya Sasaki <junya.sasaki@tier4.jp>\n\n* bug: deep-copy to avoid data races (see below)\n\n  * When the producer (callback timer) mutates the cloud after passing it in,\n    there is a risk that the `input_` pointcloud is updated unexpectedly after\n    getting `input_` by `getInputSource()`\n\nSigned-off-by: Junya Sasaki <junya.sasaki@tier4.jp>\n\n---------\n\nSigned-off-by: Junya Sasaki <junya.sasaki@tier4.jp>\nCo-authored-by: Anh Nguyen <vietanhng17@gmail.com>"
+    },
+    {
+      "sha": "266324a17d1196052252a1f6146becd21989495b",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-04-01T09:01:36Z",
+      "message": "feat(autoware_trajectory): handle sparse points with interpolator fallback (#994)\n\n* feat(trajectory): handle sparse points with interpolator fallback\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): skip orientation alignment when insufficient points are available\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add minimum distance threshold check for trajectory building\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): reorganize and rename test cases for clarity and consistency\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* fix(autoware_trajectory): cover restore for degenerate trajectories\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): simplify restore output\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* fix(autoware_path_generator): align degenerate trajectory handling\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): enhance fallback interpolator functionality and improve documentation\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(trajectory): replace array indexing with at() for safer access\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* feat(autoware_trajectory): add error handling for empty bases in start, end, and range methods\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* fix(autoware_trajectory): guard degenerate interpolation math\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): simplify point restoration logic and improve test clarity\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): remove unused includes and improve code clarity\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* chore: add missing includes for string and utility in example and test files\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* fix(autoware_trajectory): initialize point coordinates in buildCroppedTrajectory test\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* revert shift changes\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* fix\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "8db4d045e62e9850c3831a9cd5537e050fbd8758",
+      "author": "Guilhem Saurel",
+      "author_login": "nim65s",
+      "date": "2026-04-01T07:55:33Z",
+      "message": "fix(mission_planner): unused using-declaration with GCC 15 (#1000)\n\nSigned-off-by: Guilhem Saurel <guilhem.saurel@laas.fr>"
+    },
+    {
+      "sha": "58e06ff6f13e16b4a37e6adedb32abc41221cf5e",
+      "author": "awf-autoware-bot[bot]",
+      "author_login": "awf-autoware-bot[bot]",
+      "date": "2026-03-31T10:14:56Z",
+      "message": "chore: update CODEOWNERS (#864)\n\nSigned-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>\nCo-authored-by: github-actions <github-actions@github.com>"
+    },
+    {
+      "sha": "53652c5656d247d8d2394512b6ec9fd719594123",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-31T09:01:45Z",
+      "message": "fix(autoware_gnss_poser): fix bugprone-implicit-widening-of-multiplication-result warnings (#912)\n\nfix(autoware_gnss_poser): fix bugprone-implicit-widening-of-multiplication-result warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "be56a89d171349188130ba11e06658ae0eddf8fb",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-31T07:28:53Z",
+      "message": "fix(autoware_kalman_filter): fix bugprone-implicit-widening-of-multiplication-result warnings (#910)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "ff5fdc34ae1320a487de2a30a9b6f45d96ccd591",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-31T05:51:55Z",
+      "message": "chore(ci): reopen bugprone-optional-value-conversion check (#908)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "c65d627a276617d3d8567f27cf3cfbf157a85739",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-31T05:18:54Z",
+      "message": "fix(autoware_motion_utils): fix bugprone-optional-value-conversion warnings (#906)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "6432210bd9c2950b7ab26ea82df7e96d0f06e4c6",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-31T05:14:00Z",
+      "message": "fix(autoware_objects_of_interest_marker_interface): fix bugprone-narrowing-conversions warnings (#925)\n\n* fix(autoware_objects_of_interest_marker_interface): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "44428a8ae934d1a720c88d5f5b00762883086a96",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-31T05:08:31Z",
+      "message": "fix(autoware_marker_utils): fix bugprone-narrowing-conversions warnings (#917)\n\n* fix(autoware_marker_utils): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "69e614c1e6b335431b9aa7bd4f68bfac13661984",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-31T05:06:52Z",
+      "message": "fix(autoware_downsample_filters): fix bugprone-implicit-widening-of-multiplication-result warnings (#913)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "b9b756c70f110b1c97e2940267db7b26fc0d543e",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-30T08:56:44Z",
+      "message": "fix: fix bugprone-exception-escape errors in autoware lanelet2 utils (#882)\n\nfix(autoware_lanelet2_utils): fix bugprone-exception-escape errors of clang-tidy check\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "146941752dab557845cc01e22f7c16da0584fca4",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-03-27T07:38:10Z",
+      "message": "docs(autoware_agnocast_wrapper): use FindPackageShare and PathJoinSubstitution in Python launch examples (#999)\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "94c1c8f785410580c8efe5a14ff5081cf5546fba",
+      "author": "Giovanni Muhammad Raditya",
+      "author_login": "mraditya01",
+      "date": "2026-03-27T06:56:12Z",
+      "message": "feat(velocity_smoother): migrate velocity_planning_utils and trajectory_utils to use continous Trajectory<TrajectoryPoint> (#749)\n\n* initial commit, feat: modified trajectory_utils.cpp to continous_traj\n\n* fix:pre-commit\n\n* refactor: calcStopVelocityWithConstantJerkAccLimit, added test. refactor: calcVelocityProfileWithConstantJerkAndAccelerationLimit\n\n* feat: converted calcstopdistance, added searchzerovelocityposition\n\n* style(pre-commit): autofix\n\n* remove findzeroposition, make another PR\n\n* fix: change function name to search_zero_velocity_position\n\n* removed unused searchvelocityidx in the header\n\n* fix: missing header\n\n* fix: remove duplicate using\n\n* added conditional for velocity build and condition for debug loop\n\n* style(pre-commit): autofix\n\n* fixed build\n\n* fix curvature calculation\n\n* fix include\n\n* revert test deletion\n\n* fix cmake\n\n* fixed some comments\n\n* use curvature()\n\n* fixed calcVelocityProfileWithConstantJerkAndAccelerationLimit\n\n* remove unecessary boundary workaround for curvature()\n\n* revert calcVelocityProfileWithConstantJerkAndAccelerationLimit\n\n* removed unecessary build in calcVelocityProfileWithConstantJerkAndAccelerationLimit\n\n* fix: extractPathAroundPosition\n\n* feat: removed the use of build on fallback, merge profile for build\n\n---------\n\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>\nCo-authored-by: Mete Fatih Cırıt <mfc@autoware.org>\nCo-authored-by: Mamoru Sobue <hilo.soblin@gmail.com>"
+    },
+    {
+      "sha": "53dba9c59f91c5ca1b9c02fe76e6d56c4827e74a",
+      "author": "Mitsuhiro Sakamoto",
+      "author_login": "mitukou1109",
+      "date": "2026-03-27T06:55:03Z",
+      "message": "chore(path_generator): remove deprecated function (#847)\n\n* use route_manager\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* fix tests\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* update planner data in initialize_route_manager()\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* remove unused utility functions\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* restore old interface for static_centerline_generator\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* remove planner_data\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* remove unused header and old function\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* restore old class and function\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* add null check\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* remove deprecated class and function\n\nThis reverts commit d4f976184ddad5cfc5e67254b96a922d2561d360.\n\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* fix format\n\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* fix deprecated\n\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n* fix\n\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\n\n---------\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>\nSigned-off-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\nCo-authored-by: Mamoru Sobue <mamoru.sobue@tier4.jp>\nCo-authored-by: Mamoru Sobue <hilo.soblin@gmail.com>"
+    },
+    {
+      "sha": "03a02a7e2a5eba0f06c63f9c1e9f28059a4feeca",
+      "author": "Yuki TAKAGI",
+      "author_login": "yuki-takagi-66",
+      "date": "2026-03-26T10:54:43Z",
+      "message": "feat(motion_utils): add option to pose interpolation (#997)\n\nSigned-off-by: yuki-takagi-66 <yuki.takagi@tier4.jp>"
+    },
+    {
+      "sha": "312c09e08800ef0150a6174a668be0b695db2811",
+      "author": "Ryuta Kambe",
+      "author_login": "veqcc",
+      "date": "2026-03-25T02:36:01Z",
+      "message": "fix(ground_filter): remove unused struct member (#812)\n\nSigned-off-by: Ryuta Kambe <ryuta.kambe@tier4.jp>"
+    },
+    {
+      "sha": "36951c0ad6f70ee4b8bba111c60bbead5f49a229",
+      "author": "teranishi",
+      "author_login": "ToshifumiTeranishi",
+      "date": "2026-03-24T09:57:15Z",
+      "message": "fix(path_generator): prevent path truncation before current lanelet (#979)\n\nFix path generator truncation before current lane\n\nSigned-off-by: toshifumi.teranishi <toshifumi.teranishi@tier4.jp>"
+    },
+    {
+      "sha": "ceb9b7a5e08b148685d453d0f29da8a2656100ef",
+      "author": "Yukinari Hisaki",
+      "author_login": "yhisaki",
+      "date": "2026-03-24T07:57:55Z",
+      "message": "refactor(autoware_trajectory): clean up test target dependencies (#990)\n\n* fix(autoware_trajectory): clean up test target dependencies\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* refactor(autoware_trajectory): remove URL\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n* fix(autoware_trajectory): add temporary fix to build with jazzy\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>\n\n---------\n\nSigned-off-by: Y.Hisaki <yhisaki31@gmail.com>"
+    },
+    {
+      "sha": "fec122b580071e0a3bb4c9b3e3cbb84851b0530b",
+      "author": "Tetsuhiro Kawaguchi",
+      "author_login": "TetsuKawa",
+      "date": "2026-03-20T05:00:38Z",
+      "message": "feat(autoware_twist2accel): adopt cie (#964)\n\nSigned-off-by: TetsuKawa <kawaguchitnon@icloud.com>"
+    },
+    {
+      "sha": "76f0e4a03bbfca0d12a0a2f867cd88161072336e",
+      "author": "Tetsuhiro Kawaguchi",
+      "author_login": "TetsuKawa",
+      "date": "2026-03-20T04:58:14Z",
+      "message": "feat(autoware_ekf_localizer): adopt cie (#962)\n\nSigned-off-by: TetsuKawa <kawaguchitnon@icloud.com>"
+    },
+    {
+      "sha": "a1691161750c01966e8890096654328383310565",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-03-20T04:58:13Z",
+      "message": "feat(autoware_ndt_scan_matcher): apply autoware_agnocast_wrapper for CIE (#966)\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\nCo-authored-by: Koichi Imai <45482193+Koichi98@users.noreply.github.com>\nCo-authored-by: Ryohsuke Mitsudome <43976834+mitsudome-r@users.noreply.github.com>"
+    },
+    {
+      "sha": "27163d77eceedd5cd8d0ecec2d454ca972fc41e1",
+      "author": "Tetsuhiro Kawaguchi",
+      "author_login": "TetsuKawa",
+      "date": "2026-03-20T04:57:58Z",
+      "message": "feat(autoware_gyro_odometer): adopt cie (#961)\n\nSigned-off-by: TetsuKawa <kawaguchitnon@icloud.com>\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\nSigned-off-by: Koichi <koichi.imai.2@tier4.jp>\nCo-authored-by: Koichi Imai <45482193+Koichi98@users.noreply.github.com>\nCo-authored-by: atsushi421 <atsushi.yano.2@tier4.jp>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>\nCo-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>\nCo-authored-by: Ryohsuke Mitsudome <43976834+mitsudome-r@users.noreply.github.com>"
+    },
+    {
+      "sha": "1db27789c0eba541ece9decb89cbf900cf51b72e",
+      "author": "Tetsuhiro Kawaguchi",
+      "author_login": "TetsuKawa",
+      "date": "2026-03-20T04:41:17Z",
+      "message": "feat(autoware_stop_filter): adopt cie (#963)\n\nSigned-off-by: TetsuKawa <kawaguchitnon@icloud.com>"
+    },
+    {
+      "sha": "675b2f1436b095a5fc5b138de8cd72298facf698",
+      "author": "Tetsuhiro Kawaguchi",
+      "author_login": "TetsuKawa",
+      "date": "2026-03-20T04:40:01Z",
+      "message": "feat(autoware_vehicle_velocity_converter): adopt cie (#965)\n\nSigned-off-by: TetsuKawa <kawaguchitnon@icloud.com>\nCo-authored-by: Koichi Imai <45482193+Koichi98@users.noreply.github.com>\nCo-authored-by: Ryohsuke Mitsudome <43976834+mitsudome-r@users.noreply.github.com>"
+    },
+    {
+      "sha": "7abd456558b2c97d8798206271c37ac0187b9674",
+      "author": "Ryohsuke Mitsudome",
+      "author_login": "mitsudome-r",
+      "date": "2026-03-19T15:43:45Z",
+      "message": "ci: use core-common-devel image for build-and-test-above (#987)\n\nSigned-off-by: Ryohsuke Mitsudome <ryohsuke.mitsudome@tier4.jp>"
+    },
+    {
+      "sha": "e95111267c142f8f04cf7223e74fb5d2fab4ec37",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-03-19T02:20:24Z",
+      "message": "ci: fix build-and-test-daily matrix, update packages_above.repos versions (#983)\n\n* chore(packages.above): update\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>\n\n* add missing universe images\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>\n\n---------\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "7c0b697db61e777c0b04ebe03dead3b2d8ee81f9",
+      "author": "Taeseung Sohn",
+      "author_login": "paulsohn",
+      "date": "2026-03-18T22:32:24Z",
+      "message": "fix(autoware_agnocast_wrapper): support jazzy (rclcpp 28~) (#980)\n\nfix(autoware_agnocast_wrapper): fix Jazzy build by using version-conditional callback type alias\n\nSigned-off-by: Taeseung Sohn <taeseung.sohn@tier4.jp>"
+    },
+    {
+      "sha": "5386d1a5a8e98fac60a191072bf037c8339937e4",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-03-18T13:42:35Z",
+      "message": "ci(build-and-test*): use universe images for above (#978)\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "8f4b37cdc9c5e2fc422166600f45939c4be9be72",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T11:18:17Z",
+      "message": "fix(autoware_trajectory): fix bugprone-narrowing-conversions warnings (#920)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "52cef53565d4ca692166984cc89a6ccd3891c1c8",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T10:51:31Z",
+      "message": "fix(autoware_motion_velocity_obstacle_stop_module): fix bugprone-unchecked-optional-access warnings (#899)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "57efe473f3a380abac3c4383e7731226acdf13f8",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T10:49:48Z",
+      "message": "fix(autoware_path_generator): fix bugprone-narrowing-conversions warnings (#921)\n\n* fix(autoware_path_generator): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "5cf474123cea92651d237278341d15e4f186d32a",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T09:07:29Z",
+      "message": "fix(autoware_motion_velocity_obstacle_stop_module): fix bugprone-narrowing-conversions warnings (#927)\n\n* fix(autoware_motion_velocity_obstacle_stop_module): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "a36ae31dadb1a62bbb7bc18baad56f7d14d621c9",
+      "author": "Sarun MUKDAPITAK",
+      "author_login": "sarun-hub",
+      "date": "2026-03-18T08:26:36Z",
+      "message": "chore(planning, bvp): remove unused lanelet2_extension header (#902)\n\n* remove unused lanelet2_extension in bvp modules\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n* remove unused lanelet2_extension in planning components\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n---------\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>"
+    },
+    {
+      "sha": "f481fdb778c1f1632d24388af0ef9bf0e2c6a8db",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T08:13:51Z",
+      "message": "fix(autoware_motion_utils): fix bugprone-narrowing-conversions warnings (#932)\n\n* fix(autoware_motion_utils): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "e273673e2c5a73e4f3fd0b72e0fe7172e039fc65",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T08:08:23Z",
+      "message": "fix(autoware_lanelet2_utils): fix bugprone-narrowing-conversions warnings (#931)\n\n* fix(autoware_lanelet2_utils): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "f24301b57d3e831a640434d60ad31437024e1e92",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:46:03Z",
+      "message": "fix(autoware_ndt_scan_matcher): fix bugprone-narrowing-conversions warnings (#929)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "7e019186c7de661f1b42b51f11cfc70d4262160d",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:43:23Z",
+      "message": "fix(autoware_behavior_velocity_planner): fix bugprone-narrowing-conversions warnings (#939)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "bc7abe7cd3a96b014ffbfe88a36f3a9db1952bae",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:42:16Z",
+      "message": "fix(autoware_velocity_smoother): fix bugprone-narrowing-conversions warnings (#919)\n\n* fix(autoware_velocity_smoother): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "59fad4565f9c6a0cc84270b1e8c781786b23b191",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:40:18Z",
+      "message": "fix(autoware_motion_velocity_planner_common): fix bugprone-unchecked-optional-access warnings (#895)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "c84cb43d258155bd3f086af910a35a524984784a",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:37:33Z",
+      "message": "fix(autoware_motion_velocity_obstacle_stop_module): fix bugprone-optional-value-conversion warnings (#907)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "14fba2ca201517975640132c279424d51e65c52f",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:31:54Z",
+      "message": "fix(autoware_kalman_filter): fix bugprone-narrowing-conversions warnings (#930)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "97467356555486e0c1007a5b80d6968e0663d619",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:30:13Z",
+      "message": "fix(autoware_qp_interface): fix bugprone-narrowing-conversions warnings (#922)\n\n* fix(autoware_qp_interface): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "2cbc5c5ec96a97b81a6172b4da5276b4a45db848",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:27:23Z",
+      "message": "fix(autoware_crop_box_filter): fix bugprone-implicit-widening-of-multiplication-result warnings (#911)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "d53521748855bf17a5e764a57c36fce7830fc0b5",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:22:49Z",
+      "message": "fix(autoware_gyro_odometer): fix bugprone-narrowing-conversions warnings (#934)\n\n* fix(autoware_gyro_odometer): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "883c4f711ef269f338536293d2e1523958b9b72b",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:13:48Z",
+      "message": "fix(autoware_osqp_interface): fix bugprone-narrowing-conversions warnings (#926)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "7560ef85e87c1b3439716de62d2f8a8cec15b61f",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:12:01Z",
+      "message": "fix(autoware_motion_velocity_planner_common): fix bugprone-narrowing-conversions warnings (#928)\n\n* fix(autoware_motion_velocity_planner_common): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "0aef588d6427b409912b682e7e34db2cec69c4ac",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:08:05Z",
+      "message": "fix(autoware_ground_filter): fix bugprone-narrowing-conversions warnings (#933)\n\n* fix(autoware_ground_filter): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "39695b78fc94f14ce686ce327ffc19c8a8a61a1d",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:05:44Z",
+      "message": "fix(autoware_euclidean_cluster_object_detector): fix bugprone-narrowing-conversions warnings (#938)\n\n* fix(autoware_euclidean_cluster_object_detector): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "a8c5c95b6348b3acade52becd88937abfc6be9f7",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-18T07:04:16Z",
+      "message": "fix(autoware_behavior_velocity_planner_common): fix bugprone-narrowing-conversions warnings (#940)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "1acc0347bc3d911d238b8e6c66fe2310dc791112",
+      "author": "Go Sakayori",
+      "author_login": "go-sakayori",
+      "date": "2026-03-17T16:51:03Z",
+      "message": "feat(motion_utils): skip nearby points to improve direction estimation (#945)\n\n* skip nearby points in isDrivingForward to improve direction estimation stability\n\nSigned-off-by: Go Sakayori <go.sakayori@tier4.jp>\n\n* change default value\n\nSigned-off-by: Go Sakayori <go.sakayori@tier4.jp>\n\n* fix comment\n\nSigned-off-by: Go Sakayori <gsakayori@gmail.com>\n\n---------\n\nSigned-off-by: Go Sakayori <go.sakayori@tier4.jp>\nSigned-off-by: Go Sakayori <gsakayori@gmail.com>"
+    },
+    {
+      "sha": "1a217dfa1f3aed43b2b69c602b22af68598b6725",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-17T15:48:58Z",
+      "message": "fix(autoware_simple_pure_pursuit): fix bugprone-narrowing-conversions warnings (#918)\n\n* fix(autoware_simple_pure_pursuit): fix bugprone-narrowing-conversions warnings\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "46ebf6f4749a61d78ac8ee6e89821f0acf39c3b9",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-17T15:32:28Z",
+      "message": "fix(autoware_interpolation): fix bugprone-narrowing-conversions warnings (#935)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "14592a9ed535a1599ce346726e570de41a86fd69",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-17T15:31:04Z",
+      "message": "fix(autoware_crop_box_filter): fix bugprone-narrowing-conversions warnings (#936)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "3fb35c859bff08959317b43e1f1570ad4ec5a1dd",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-17T15:28:49Z",
+      "message": "fix(autoware_route_handler): fix bugprone-narrowing-conversions warnings (#923)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "297810c7e2cba88d990941d4c352338c32036ad6",
+      "author": "Mete Fatih Cırıt",
+      "author_login": "xmfcx",
+      "date": "2026-03-17T15:22:24Z",
+      "message": "fix: launch params (#975)\n\nSigned-off-by: Mete Fatih Cırıt <mfc@autoware.org>"
+    },
+    {
+      "sha": "ec21d295bb60880037e65a3fb1b2e915225f8757",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-03-17T12:21:33Z",
+      "message": "fix(autoware_agnocast_wrapper): fix false positive LD_PRELOAD warning in agnocast_env.launch.py (#973)\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "11889e6ef61e46418c3dd76271244ba352cd0d7a",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-03-17T11:17:01Z",
+      "message": "refactor(autoware_agnocast_wrapper): remove executor threading model consistency validation (#970)\n\n* refactor(autoware_agnocast_wrapper): remove executor threading model consistency validation\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* docs(autoware_agnocast_wrapper): clarify behavior reference tables in README\n\n- Reword introductory sentence to clarify that only ROS2_EXECUTOR matters\n  when ENABLE_AGNOCAST=0\n- Use full CMake option strings (e.g. SingleThreadedExecutor) instead of\n  abbreviations in both behavior reference tables\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix(autoware_agnocast_wrapper): fix forbidden word ROS2 to ROS 2 in README\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n---------\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "9fe7ac2cfc28dae8d7529dd3eb17dd737f1f3b27",
+      "author": "Koichi Imai",
+      "author_login": "Koichi98",
+      "date": "2026-03-17T01:53:20Z",
+      "message": "feat(autoware_agnocast_wrapper): support message filter in agnocast wrapper (#951)\n\n* feat(autoware_agnocast_wrapper): add register_node macro for runtime rclcpp/agnocast switching\n\nAdd `autoware_agnocast_wrapper_register_node` CMake macro as a drop-in\nreplacement for `rclcpp_components_register_node`. When ENABLE_AGNOCAST=1,\nit generates a standalone executable that can switch between rclcpp::Node\nand agnocast::Node at runtime based on the ENABLE_AGNOCAST environment\nvariable. When ENABLE_AGNOCAST is not set, it falls back to standard\nrclcpp_components_register_node behavior with zero overhead.\n\nKey features:\n- Configurable ROS2 and Agnocast executor types\n- Two-pass template generation (configure_file + file(GENERATE))\n- Support for both rclcpp::Node and agnocast_wrapper::Node plugins\n- Target existence validation at configure time\n- ABI consistency enforcement via autoware_agnocast_wrapper_setup()\n- Change agnocastlib from build_depend to depend\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* fix(autoware_agnocast_wrapper): add static_assert to enforce PLUGIN base class at compile time\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* fix(autoware_agnocast_wrapper): add runtime ROS2 fallback for AgnocastOnly executors\n\nWhen agnocast_only=true but ENABLE_AGNOCAST=0 at runtime, the node now\nfalls back to the ROS2 executor instead of unconditionally using the\nAgnocastOnly executor.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* fix(autoware_agnocast_wrapper): warn on mismatched executor threading models\n\nEmit a CMake WARNING when ROS2_EXECUTOR and AGNOCAST_EXECUTOR have\ndifferent threading models (e.g., SingleThreadedExecutor with\nMultiThreadedAgnocastExecutor), as this silently changes behavior\ndepending on the runtime ENABLE_AGNOCAST value.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* docs(autoware_agnocast_wrapper): add executor behavior reference table to README\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix(autoware_agnocast_wrapper): replace forbidden word ROS2 with ROS 2\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix(autoware_agnocast_wrapper): remove static_assert that fails in non-template main()\n\nThe static_assert inside if constexpr (agnocast_only) is always evaluated\nbecause main() is not a template function. Additionally, the component\ntype header is not included in the generated source (loaded via\nclass_loader at runtime), so the type cannot be resolved at compile time.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* delete deprecated mark from publish(const MessageT&) API\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* support message_filter in agnocast_wrapper\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix cpplint\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix cpplint\n\nSigned-off-by: Koichi <koichi.imai.2@tier4.jp>\n\n* add comments\n\nSigned-off-by: Koichi <koichi.imai.2@tier4.jp>\n\n* unify header declaration\n\nSigned-off-by: Koichi <koichi.imai.2@tier4.jp>\n\n* address message_filters.hpp review feedback\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* wrapper for #else\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* move documentation comments\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix to alias in #else branch\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* add document to README\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix to use AUTOWARE_MESSAGE_CONST_SHARED_PTR in the documenta\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* add const to AUTOWARE_MESSAGE_CONST_SHARED_PTR macro\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix to separate the opration from unique_ptr\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix to separate the operation from unique_ptr\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix to not allow unique ptr in subscription\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* revert unique_ptr disallowing, and add comments\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* delete unncessary documents sentences\n\nSigned-off-by: Koichi <koichi.imai.2@tier4.jp>\n\n---------\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\nSigned-off-by: Koichi <koichi.imai.2@tier4.jp>\nCo-authored-by: atsushi421 <atsushi.yano.2@tier4.jp>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "130f84f12e6a02d270f114392e9370fff8575cb3",
+      "author": "Koichi Imai",
+      "author_login": "Koichi98",
+      "date": "2026-03-16T16:22:29Z",
+      "message": "fix(autoware_agnocast_wrapper): add const to AUTOWARE_MESSAGE_CONST_SHARED_PTR macro (#960)\n\n* add const to AUTOWARE_MESSAGE_CONST_SHARED_PTR macro\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix to separate the operation from unique_ptr\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix to not allow unique ptr in subscription\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* revert unique_ptr disallowing, and add comments\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix copilot review\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n---------\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "9db443087e84ede612d109d9234ab41a64fec48d",
+      "author": "Takahisa Ishikawa",
+      "author_login": "interimadd",
+      "date": "2026-03-16T09:40:47Z",
+      "message": "refactor(autoware_crop_box_filter): extract CropBoxFilter logic class (#941)\n\n* refactor(autoware_crop_box_filter): rename CropBoxFilter node class to CropBoxFilterNode\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* refactor(autoware_crop_box_filter): extract CropBoxFilter logic class\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* refactor(autoware_crop_box_filter): remove output_frame from CropBoxFilterConfig\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* refactor(autoware_crop_box_filter): remove unnecessary member variables\n\nConvert tf_input_orig_frame_ and max_queue_size_ to local variables\nas they are only used in the constructor.\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* test(autoware_crop_box_filter): add unit tests for preprocess and postprocess transform\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* refactor(crop_box_filter): rename variable for clarity in transform handling\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* refactor(crop_box_filter): simplify transform handling by removing has_value checks\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n---------\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\nCo-authored-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "c200f36f5c8d9263ea5ee53d9187d68fa8cfa98d",
+      "author": "Koichi Imai",
+      "author_login": "Koichi98",
+      "date": "2026-03-16T09:04:24Z",
+      "message": "docs(autoware_agnocast_wrapper): add `agnocast_wrapper_review_guide` documentation (#957)\n\n* add agnocast_review_guide documentation\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix for index\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix lint check\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix index again\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* add blank line and some other fixes\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n---------\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "460495e6a04db520fce6fc019a64a98712e48bfd",
+      "author": "Esteve Fernandez",
+      "author_login": "esteve",
+      "date": "2026-03-16T08:17:23Z",
+      "message": "fix(autoware_motion_velocity_planner_common): avoid -Wmaybe-uninitialized warning on arm64 with ROS Jazzy (#948)\n\nSigned-off-by: Esteve Fernandez <esteve.fernandez@tier4.jp>"
+    },
+    {
+      "sha": "6f4a877c7d3b204a9ddd06647a371b4f357ef116",
+      "author": "Ryuta Kambe",
+      "author_login": "veqcc",
+      "date": "2026-03-16T06:19:44Z",
+      "message": "fix(autoware_path_generator): remove unused variable path_points_with_lane_id (#954)\n\nThe variable was declared but never read or written to beyond initialization.\nDetected by cppcheck [unreadVariable].\n\nCo-authored-by: ryuta.kambe <ryuta.kambe@npc2302009.local>\nCo-authored-by: Claude Sonnet 4.6 <noreply@anthropic.com>"
+    },
+    {
+      "sha": "9601a0968373e50d832dba770b34251ce05fd3eb",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-03-16T05:59:55Z",
+      "message": "fix(autoware_agnocast_wrapper): use rclcpp_components_register_nodes to avoid target name collision (#955)\n\n* fix(autoware_agnocast_wrapper): use rclcpp_components_register_nodes to avoid target name collision\n\nReplace rclcpp_components_register_node (singular) with\nrclcpp_components_register_nodes (plural) in the agnocast wrapper macro.\n\nThe singular form creates both a component registration and a standalone\nexecutable named <EXECUTABLE>_component. This executable is never used\nbut causes CMake target name collisions when a package's library target\nhappens to match the generated executable name (e.g.,\nautoware_raw_vehicle_cmd_converter_node_component).\n\nThe plural form only populates the ament resource index for component\ncontainer support without generating the unnecessary executable.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* refactor(autoware_agnocast_wrapper): remove unnecessary intermediate variables\n\nThe _AGNOCAST_WRAPPER_COMPONENT and _AGNOCAST_WRAPPER_NODE variables\nwere only needed because the old rclcpp_components_register_node\n(singular) macro clobbered variables in the caller's scope. Since the\nswitch to rclcpp_components_register_nodes (plural), this is no longer\nthe case. Use ARGS_PLUGIN and ARGS_EXECUTABLE directly.\n\nAlso fix a stale comment that still referenced the singular macro name.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* docs(autoware_agnocast_wrapper): fix stale comment to cover both singular and plural register_node\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n---------\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "4d092e8e974446e05aa09638d73cf59024010043",
+      "author": "Koichi Imai",
+      "author_login": "Koichi98",
+      "date": "2026-03-15T15:50:46Z",
+      "message": "fix(autoware_agnocast_wrapper): separate to `CONST_SHARED_PTR` and mutable `SHARED_PTR` (#953)\n\n* separate to CONST_SHARED_PTR and mutable SHARED_PTR\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "1edeb352d315d0932fec210a360d5be61b7a2dfe",
+      "author": "Koichi Imai",
+      "author_login": "Koichi98",
+      "date": "2026-03-15T06:07:49Z",
+      "message": "fix(autoware_agnocast_wrapper): delete `deprecated` mark from `publish(const MessageT&)` API (#950)\n\ndelete deprecated mark from publish(const MessageT&) API\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>"
+    },
+    {
+      "sha": "36d090fa92e8bcefd6c56205d97ac87d993d4265",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-03-15T05:48:06Z",
+      "message": "feat(autoware_agnocast_wrapper): add Python version of agnocast_env.launch.xml (#952)\n\n* feat(autoware_agnocast_wrapper): add Python version of agnocast_env.launch.xml\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* docs(autoware_agnocast_wrapper): add Python launch file usage examples to README\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* docs(autoware_agnocast_wrapper): improve Python launch file examples in README\n\nUse os.path.join for path construction instead of string concatenation.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* fix(autoware_agnocast_wrapper): use launch substitution for LD_PRELOAD instead of os.environ\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n---------\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "53d7a4bfe9a0d9f333d6b96d0d78db3412fbc7af",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-03-14T18:02:13Z",
+      "message": "feat(autoware_agnocast_wrapper): add register_node macro for runtime rclcpp/agnocast switching (#949)\n\n* feat(autoware_agnocast_wrapper): add register_node macro for runtime rclcpp/agnocast switching\n\nAdd `autoware_agnocast_wrapper_register_node` CMake macro as a drop-in\nreplacement for `rclcpp_components_register_node`. When ENABLE_AGNOCAST=1,\nit generates a standalone executable that can switch between rclcpp::Node\nand agnocast::Node at runtime based on the ENABLE_AGNOCAST environment\nvariable. When ENABLE_AGNOCAST is not set, it falls back to standard\nrclcpp_components_register_node behavior with zero overhead.\n\nKey features:\n- Configurable ROS2 and Agnocast executor types\n- Two-pass template generation (configure_file + file(GENERATE))\n- Support for both rclcpp::Node and agnocast_wrapper::Node plugins\n- Target existence validation at configure time\n- ABI consistency enforcement via autoware_agnocast_wrapper_setup()\n- Change agnocastlib from build_depend to depend\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* fix(autoware_agnocast_wrapper): add static_assert to enforce PLUGIN base class at compile time\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* fix(autoware_agnocast_wrapper): add runtime ROS2 fallback for AgnocastOnly executors\n\nWhen agnocast_only=true but ENABLE_AGNOCAST=0 at runtime, the node now\nfalls back to the ROS2 executor instead of unconditionally using the\nAgnocastOnly executor.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* fix(autoware_agnocast_wrapper): warn on mismatched executor threading models\n\nEmit a CMake WARNING when ROS2_EXECUTOR and AGNOCAST_EXECUTOR have\ndifferent threading models (e.g., SingleThreadedExecutor with\nMultiThreadedAgnocastExecutor), as this silently changes behavior\ndepending on the runtime ENABLE_AGNOCAST value.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* docs(autoware_agnocast_wrapper): add executor behavior reference table to README\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix(autoware_agnocast_wrapper): replace forbidden word ROS2 with ROS 2\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix(autoware_agnocast_wrapper): remove static_assert that fails in non-template main()\n\nThe static_assert inside if constexpr (agnocast_only) is always evaluated\nbecause main() is not a template function. Additionally, the component\ntype header is not included in the generated source (loaded via\nclass_loader at runtime), so the type cannot be resolved at compile time.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n---------\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "67f32b7bfb37d5a46c55880a5c7695f71c6c91dd",
+      "author": "Taeseung Sohn",
+      "author_login": "paulsohn",
+      "date": "2026-03-14T13:29:04Z",
+      "message": "fix(autoware_trajectory): wrap examples into BUILD_TESTING in `CMakeLists.txt` (#885)\n\n* wrap examples into build_testing\n\nSigned-off-by: Taeseung Sohn <taeseung.sohn@tier4.jp>\n\n* add 'BUILD_TESTING' for clarity\n\nSigned-off-by: Taeseung Sohn <taeseung.sohn@tier4.jp>\n\n* Revert \"add 'BUILD_TESTING' for clarity\"\n\nThis reverts commit 73c1deb70089f43fc731ad92c69f873524a738a7.\n\nSigned-off-by: Taeseung Sohn <taeseung.sohn@tier4.jp>\n\n---------\n\nSigned-off-by: Taeseung Sohn <taeseung.sohn@tier4.jp>\nCo-authored-by: Junya Sasaki <j2sasaki1990@gmail.com>"
+    },
+    {
+      "sha": "b0e2ee068024555258eaea5aea1bf52213db626d",
+      "author": "Koichi Imai",
+      "author_login": "Koichi98",
+      "date": "2026-03-13T16:19:18Z",
+      "message": "feat: add `agnocast_env.launch.xml` and update README (#944)\n\n* add agnocast_env.launch.xml and update README\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix based on copilot review: for heaphook_path as an arg & fix README\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix to use colon for separater\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* add container_executable\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* add comment in document\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* delete use_agnocast_component_container_cie\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* handle PRs with no C++ file changes in clang-tidy step\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* add container_package variable\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* added dependency in package.xml\n\nSigned-off-by: Koichi <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\nSigned-off-by: Koichi <koichi.imai.2@tier4.jp>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "dff4aff480f7a7475d7858a0a7631dcab6794f49",
+      "author": "Koichi Imai",
+      "author_login": "Koichi98",
+      "date": "2026-03-13T12:26:28Z",
+      "message": "fix(ci): handle PRs with no C++ file changes in clang-tidy step (#946)\n\n* handle PRs with no C++ file changes in clang-tidy step\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix(ci): exclude deleted files from clang-tidy target list\n\nAdd `--diff-filter=d` to `git diff` in the clang-tidy-diff job to\nexclude deleted files. When a PR deletes a .cpp/.hpp file, it appears\nin `git diff --name-only` but does not exist on disk, causing\n`[ -e \"$file\" ]` to return exit code 1. With `pipefail` enabled,\nthis fails the entire pipeline.\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n---------\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\nCo-authored-by: atsushi421 <atsushi.yano.2@tier4.jp>"
+    },
+    {
+      "sha": "b2a539ee3378b5d41496abfe7a9088b51d09b141",
+      "author": "Koichi Imai",
+      "author_login": "Koichi98",
+      "date": "2026-03-13T10:01:54Z",
+      "message": "feat(autoware_agnocast_wrapper): support `agnocast_wrapper::Node` (#943)\n\n* feat: add autoware_agnocast_wrapper (moved from autoware_universe)\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* Agnocast Publisher/Subscriber/PollingSubscriber for agnocast::Node\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* implement agnocast_wrapper::Node class\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* define to_rclcpp_node to be used for test\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* add autoware_utils dependency\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* delete statically defined USE_AGNOCAST_ENABLED\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix for copilot review\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix for copilot review\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* add USE_AGNOCAST_ENABLED to the whole node.cpp\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix copilot review for first three comments\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* fix for copilot review for last two comments\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix for copilot review\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* include some header files for cpplint fails\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix to delete autoware_utils and fix Cmakelists.txt for clang-tidy\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* update README\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* add @throws for documentation comment\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n---------\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\nSigned-off-by: Koichi <koichi.imai.2@tier4.jp>\nCo-authored-by: atsushi421 <atsushi.yano.2@tier4.jp>\nCo-authored-by: atsushi yano <55824710+atsushi421@users.noreply.github.com>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "99de2c39aa8724488bad872a09f1e9eccab37fe8",
+      "author": "Koichi Imai",
+      "author_login": "Koichi98",
+      "date": "2026-03-13T07:18:11Z",
+      "message": "feat(autoware_agnocast_wrapper): add publish by const ref and publisher accessor methods  (#915)\n\n* feat: add autoware_agnocast_wrapper (moved from autoware_universe)\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* add publish by const ref and publisher accessor methods\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n* add warning when compilation and add comments\n\nSigned-off-by: Koichi <kotty.0704@gmail.com>\n\n---------\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\nSigned-off-by: Koichi <koichi.imai.2@tier4.jp>\nSigned-off-by: Koichi <kotty.0704@gmail.com>\nCo-authored-by: atsushi421 <atsushi.yano.2@tier4.jp>\nCo-authored-by: atsushi yano <55824710+atsushi421@users.noreply.github.com>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "1a5170216ec099a3ee786a690626291bf3256cc7",
+      "author": "Koichi Imai",
+      "author_login": "Koichi98",
+      "date": "2026-03-13T07:05:39Z",
+      "message": "feat(autoware_agnocast_wrapper): templatize publisher/subscription for `agnocast::Node` (#916)\n\n* feat: add autoware_agnocast_wrapper (moved from autoware_universe)\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* Agnocast Publisher/Subscriber/PollingSubscriber for agnocast::Node\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* delete statically defined USE_AGNOCAST_ENABLED\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* fix for copilot review\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\nSigned-off-by: Koichi <koichi.imai.2@tier4.jp>\nCo-authored-by: atsushi421 <atsushi.yano.2@tier4.jp>\nCo-authored-by: atsushi yano <55824710+atsushi421@users.noreply.github.com>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "97f2715635aaefb8fe16779c03cc05851eefb1d2",
+      "author": "atsushi yano",
+      "author_login": "atsushi421",
+      "date": "2026-03-12T20:01:18Z",
+      "message": "feat: add autoware_agnocast_wrapper (moved from autoware_universe) (#905)\n\n* feat: add autoware_agnocast_wrapper (moved from autoware_universe)\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* fix(autoware_agnocast_wrapper): fix minor errors found by Copilot review\n\nIncorporate fixes from autowarefoundation/autoware_universe#12283:\n- Add `override` to AgnocastPublisher::publish methods\n- Fix null dereference in message_ptr::operator bool() and get()\n- Align ENABLE_AGNOCAST check in CMakeLists.txt to use STREQUAL \"1\"\n- Add missing <type_traits> include in non-Agnocast branch\n- Fix README.md documentation errors (macro names and CMake example)\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* fix(autoware_agnocast_wrapper): fix minor errors found by Copilot review\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* ci: exclude header-only packages from clang-tidy target files\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>"
+    },
+    {
+      "sha": "4ff0acf3fbce01715d0af9ed9c2d109bc763bfd7",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-12T14:08:48Z",
+      "message": "feat: redirect clang-tidy-config-url in build-and-test-diff-reusable workflow (#893)\n\nfeat: redirect clang-tidy-config-url to an absolute url\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "f9b31d1074266d195eb9a3b811a342ca7191ff22",
+      "author": "Takahisa Ishikawa",
+      "author_login": "interimadd",
+      "date": "2026-03-12T09:14:37Z",
+      "message": "fix(crop_box_filter): maybe-uninitialized build error (#909)\n\nfix(crop_box_filter): initialize CropBoxParam with default values in test\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\nCo-authored-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>"
+    },
+    {
+      "sha": "3638a9ccb618fd36909b14cbffbba35eb9eccd40",
+      "author": "Takahisa Ishikawa",
+      "author_login": "interimadd",
+      "date": "2026-03-12T02:25:45Z",
+      "message": "refactor(crop_box_filter): extract core and add unit tests (#886)\n\n* refactor(autoware_crop_box_filter): extract CropBoxParam and generate_crop_box_polygon to core library\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* test(autoware_crop_box_filter): add unit test for generate_crop_box_polygon\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* refactor(autoware_crop_box_filter): extract filter_pointcloud logic to core library\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* refactor(autoware_crop_box_filter): remove unnecessary includes from crop_box_filter_node.hpp\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* refactor(autoware_crop_box_filter): move filter_pointcloud tests to unit test file\n\nMove filter_pointcloud() tests from test_crop_box_filter_node.cpp to\ntest_crop_box_filter.cpp since they test core logic, not node behavior.\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* refactor(autoware_crop_box_filter): apply AAA pattern and type aliases to filter_pointcloud tests\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n* refactor(autoware_crop_box_filter): rename negative to keep_outside_box\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\n\n---------\n\nSigned-off-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>\nCo-authored-by: Takahisa.Ishikawa <takahisa.ishikawa@tier4.jp>"
+    },
+    {
+      "sha": "771964d817e06b6544078d5201d0cf4e47f3cdf0",
+      "author": "Sarun MUKDAPITAK",
+      "author_login": "sarun-hub",
+      "date": "2026-03-11T09:01:59Z",
+      "message": "chore(common, map): remove unused lanelet2_extension header (#903)\n\n* remove unused lanelet2_extension in map component\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n* remove unused lanelet2_extension in common component\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n---------\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>"
+    },
+    {
+      "sha": "fecc9c32f35196b92de5ef66c1c2db1553eb4790",
+      "author": "Tetsuhiro Kawaguchi",
+      "author_login": "TetsuKawa",
+      "date": "2026-03-10T08:40:54Z",
+      "message": "feat(autoware_mission_planner): remove glog component (#879)\n\nfeat: remove glog component\n\nSigned-off-by: TetsuKawa <kawaguchitnon@icloud.com>"
+    },
+    {
+      "sha": "ed164fc13bbd5ff0f8518fbcc0bdde2bf9ab3e51",
+      "author": "Sarun MUKDAPITAK",
+      "author_login": "sarun-hub",
+      "date": "2026-03-06T09:15:17Z",
+      "message": "chore(bvp): port missing feature in behavior_velocity_planner's experimental version (#892)\n\nchange tf2_ros to hpp header (616)\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>"
+    },
+    {
+      "sha": "ac028f39e7c2f7fbad87caaa2c1c5b2597897efa",
+      "author": "Sarun MUKDAPITAK",
+      "author_login": "sarun-hub",
+      "date": "2026-03-06T07:59:53Z",
+      "message": "docs(lanelet2_utils): simplify API table title for utils (#851)\n\n* change API table title to filename instead of raw path\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n* fix typo\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>\n\n---------\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>"
+    },
+    {
+      "sha": "5cf9ecc1663c27a887969f4a1c4fa5ca2cbe4b96",
+      "author": "Sarun MUKDAPITAK",
+      "author_login": "sarun-hub",
+      "date": "2026-03-06T05:17:12Z",
+      "message": "feat(autoware_trajectory): define set stopline in Trajectory class (#806)\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>"
+    },
+    {
+      "sha": "8d44267bf68324354c596cde4e85be18beb5a126",
+      "author": "Sarun MUKDAPITAK",
+      "author_login": "sarun-hub",
+      "date": "2026-03-06T05:15:00Z",
+      "message": "fix(lanelet2_utils): add invalid bound size handler in combine_lanelets_shape (#878)\n\nadd invalid bound handler\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>"
+    },
+    {
+      "sha": "f716e2438a3412b425208a34af902a179a3a883e",
+      "author": "NorahXiong",
+      "author_login": "NorahXiong",
+      "date": "2026-03-06T05:00:16Z",
+      "message": "feat: silence clang tidy errors temporarily (#876)\n\nSigned-off-by: NorahXiong <norah.xiong@autocore.ai>"
+    },
+    {
+      "sha": "70d35edcb60f0b9b3eabb3d0273a19f68781989c",
+      "author": "Sarun MUKDAPITAK",
+      "author_login": "sarun-hub",
+      "date": "2026-03-06T03:13:09Z",
+      "message": "fix(lanelet2_utils): change is_in_lanelet argument order (#890)"
+    },
+    {
+      "sha": "657b52354b536e6cca5a5c8e47998f0378382626",
+      "author": "Sarun MUKDAPITAK",
+      "author_login": "sarun-hub",
+      "date": "2026-03-06T02:36:24Z",
+      "message": "fix(autoware_path_generator): remove getArcCoordinates (#891)\n\nreplace remaining getArcCoordinates\n\nSigned-off-by: Sarun Mukdapitak <sarun.mukda@gmail.com>"
+    },
+    {
+      "sha": "81fa0f20efd8dd5e27ca1bd98d373484fd72b957",
+      "author": "Ryuta Kambe",
+      "author_login": "veqcc",
+      "date": "2026-03-06T00:38:30Z",
+      "message": "fix(motion_velocity_planner_common): suppress maybe-uninitialized warning on NVIDIA DRIVE AGX Thor (#877)\n\nSigned-off-by: Ryuta Kambe <ryuta.kambe@tier4.jp>"
+    },
+    {
+      "sha": "fd7f25be53dc1a114390489f2129ee89078fa7ae",
+      "author": "Mitsuhiro Sakamoto",
+      "author_login": "mitukou1109",
+      "date": "2026-03-05T03:16:56Z",
+      "message": "feat(trajectory): add util function that returns first index satisfying constraint (#881)\n\nSigned-off-by: mitukou1109 <mitukou1109@gmail.com>"
+    },
     {
       "sha": "675abf14d8cd6fe5e4d67288c2c13121c4791a90",
       "author": "Ryohsuke Mitsudome",

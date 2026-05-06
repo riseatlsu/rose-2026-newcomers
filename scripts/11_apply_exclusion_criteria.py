@@ -40,10 +40,11 @@ OUTPUT_EXCLUDED = "out/exclusion_summary.csv"
 OUTPUT_STATS = "out/exclusion_statistics.txt"
 
 # Exclusion thresholds
-INACTIVITY_MONTHS = 6
-MIN_LANGUAGES = 1     # Must have at least 1 programming language
+INACTIVITY_MONTHS = 6   # repo excluded if no commits in this many months before cutoff
+MIN_AGE_MONTHS = 12     # repo excluded if created within this many months before cutoff
+MIN_LANGUAGES = 1       # Must have at least 1 programming language
 
-CUTOFF_DATE = datetime(2026, 3, 3, 0, 0, 0)
+CUTOFF_DATE = datetime(2026, 4, 30, 0, 0, 0)
 
 # =========================
 # HELPERS
@@ -226,8 +227,8 @@ def check_too_new(row: Dict[str, Any]) -> Tuple[bool, str]:
     created_at = row.get("created_at", "")
     if not created_at:
         return False, None
-    if is_within_months(created_at.strip(), INACTIVITY_MONTHS):
-        return True, f"created_recently_{INACTIVITY_MONTHS}mo"
+    if is_within_months(created_at.strip(), MIN_AGE_MONTHS):
+        return True, f"created_recently_{MIN_AGE_MONTHS}mo"
     return False, None
 
 # =========================
@@ -367,7 +368,7 @@ def main():
         f.write("NOTES:\n")
         f.write("-" * 70 + "\n")
         f.write(f"  - inactive_{INACTIVITY_MONTHS}mo: No commits in last {INACTIVITY_MONTHS} months\n")
-        f.write(f"  - created_recently_{INACTIVITY_MONTHS}mo: Repository created in last {INACTIVITY_MONTHS} months\n")
+        f.write(f"  - created_recently_{MIN_AGE_MONTHS}mo: Repository created in last {MIN_AGE_MONTHS} months\n")
         f.write(f"  - archived: Repository marked as archived on GitHub\n")
         f.write(f"  - is_fork: Repository is a fork of another repository\n")
         f.write(f"  - no_programming_languages: No detected programming languages\n")

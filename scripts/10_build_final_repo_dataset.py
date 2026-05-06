@@ -24,9 +24,7 @@ from datetime import datetime
 import requests
 from dotenv import load_dotenv
 
-# Load environment variables for GitHub token (optional, for file size fetching)
 load_dotenv()
-
 
 # =========================
 # CONFIG
@@ -319,61 +317,36 @@ def get_file_size_kb(readme: Any) -> float:
     return 0.0
 
 def get_file_size_from_github_api(owner: str, repo: str, file_path: str) -> float:
-    """
-    Fetch file size in KB from GitHub API using /repos/{owner}/{repo}/contents/{path}.
-    Returns size in KB, or 0.0 if not found.
-    """
     if not file_path:
         return 0.0
-    
     try:
         token = os.getenv("GITHUB_TOKEN")
-        headers = {}
-        if token:
-            headers["Authorization"] = f"Bearer {token}"
-        
-        # Ensure file_path doesn't start with /
+        headers = {"Authorization": f"Bearer {token}"} if token else {}
         file_path = file_path.lstrip("/")
-        
         url = f"https://api.github.com/repos/{owner}/{repo}/contents/{file_path}"
+        print(f"  [API] fetching file size: {owner}/{repo}/{file_path}")
         response = requests.get(url, headers=headers, timeout=5)
-        
         if response.status_code == 200:
             data = response.json()
             if isinstance(data, dict) and "size" in data:
                 size_bytes = data.get("size", 0)
                 return round(size_bytes / 1024, 2) if size_bytes else 0.0
-        
+        else:
+            print(f"  [API] {response.status_code} for {owner}/{repo}/{file_path}")
         return 0.0
-    except Exception:
+    except Exception as e:
+        print(f"  [API] error for {owner}/{repo}/{file_path}: {e}")
         return 0.0
 
-def extract_file_size_kb(file_obj: Any, owner: str, repo: str, fallback_key: str = "path") -> float:
-    """
-    Extract file size in KB from file JSON object.
-    First tries local "size" field, then attempts GitHub API if path is available.
-    
-    Args:
-        file_obj: The file JSON object (readme, contributing, etc.)
-        owner: Repository owner
-        repo: Repository name
-        fallback_key: Key to use for path if "path" not found (e.g., "path", "download_url")
-    
-    Returns:
-        Size in KB (float), or 0.0 if not found
-    """
-    # Try local size first
+def extract_file_size_kb(file_obj: Any, owner: str, repo: str) -> float:
     if isinstance(file_obj, dict) and "size" in file_obj:
         size_bytes = file_obj.get("size", 0)
         if size_bytes:
             return round(size_bytes / 1024, 2)
-    
-    # Try GitHub API using path
     if isinstance(file_obj, dict):
         file_path = file_obj.get("path")
         if file_path:
             return get_file_size_from_github_api(owner, repo, file_path)
-    
     return 0.0
 
 
@@ -582,6 +555,7 @@ def main():
     out_rows: List[Dict[str, Any]] = []
     seen_full_names: set = set()
     skipped = 0
+    total = len(rows)
 
     for i, row in enumerate(rows, start=1):
         full_name = (row.get(full_name_key) or "").strip()
@@ -589,6 +563,8 @@ def main():
         if not owner or not repo:
             skipped += 1
             continue
+
+        print(f"[{i}/{total}] {owner}/{repo}")
 
         distros_present = ""
         if distros_key:

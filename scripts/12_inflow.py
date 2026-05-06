@@ -8,8 +8,11 @@ import os
 import csv
 import json
 from dateutil.relativedelta import relativedelta
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
 from collections import Counter
+
+REFERENCE_DATE = date(2026, 4, 30)   # hard study cutoff
+WINDOW_START   = date(2025, 4, 30)   # exactly one year prior
 
 class NewcomersInflow():
     def __init__(self, dataset_folder, csv_folder, min_age_months, filtered_repos_csv):
@@ -46,13 +49,8 @@ class NewcomersInflow():
         if oldest_repo:
             print(f"  Oldest repository: {oldest_repo['full_name']} (first commit: {oldest_repo['first_commit_date']})")
         
-        # Use the YOUNGEST repo's first commit date as the start point
-        if youngest_repo and youngest_repo['first_commit_date']:
-            self.start_date = youngest_repo['first_commit_date']
-            print(f"\nCounting newcomers from: {self.start_date} (youngest repo's first commit)\n")
-        else:
-            print("Error: No valid start date found!")
-            return
+        self.start_date = WINDOW_START
+        print(f"\nCounting newcomers from: {self.start_date} (fixed window start)\n")
         
         # Track latest commit across all repos
         self.latest_commit_date = None
@@ -89,8 +87,8 @@ class NewcomersInflow():
             print(f"ERROR: Data directory does not exist: {os.path.abspath(ros_data_folder)}")
             return []
         
-        # Calculate age cutoff
-        cutoff_date = datetime.now().date() - relativedelta(months=self.min_age_months)
+        # Calculate age cutoff relative to the fixed reference date
+        cutoff_date = REFERENCE_DATE - relativedelta(months=self.min_age_months)
         print(f"Filtering: keeping only repositories with first commit before {cutoff_date} ({self.min_age_months} months ago)\n")
         
         projects = []
@@ -262,8 +260,8 @@ class NewcomersInflow():
                     if self.latest_commit_date is None or commit_date > self.latest_commit_date:
                         self.latest_commit_date = commit_date
                     
-                    # Only count commits from the start date onward
-                    if commit_date >= self.start_date:
+                    # Only count commits within the study window
+                    if self.start_date <= commit_date <= REFERENCE_DATE:
                         if newcomer not in newcomers_list:
                             newcomers_list.append(newcomer)
                             entry_list.append(commit_date)
@@ -296,11 +294,9 @@ class NewcomersInflow():
                 writer.writeheader()
             return
         
-        # Don't include future weeks - cap at today's date
-        today = datetime.now().date()
-        if weekly_max > today:
-            print(f"Capping data collection at today ({today}) instead of latest commit date ({weekly_max})")
-            weekly_max = today
+        # Cap at the fixed reference date
+        if weekly_max is None or weekly_max > REFERENCE_DATE:
+            weekly_max = REFERENCE_DATE
         
         fieldnames = []
         step = timedelta(days=1)
@@ -348,7 +344,7 @@ if __name__ == '__main__':
     filtered_repos_csv = os.path.join(script_dir, '..', 'out', 'filtered_repo_dataset.csv')
     
     # Minimum repository age in months (repositories must have first commit at least this many months ago)
-    min_age_months = 6
+    min_age_months = 12
     
     # Create output folder if it doesn't exist
     if not os.path.exists(csv_folder):

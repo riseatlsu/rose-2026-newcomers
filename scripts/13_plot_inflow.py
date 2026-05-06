@@ -9,6 +9,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
 from collections import defaultdict
+from datetime import date as date_type
 
 class InflowVisualizer:
     def __init__(self, csv_path, output_folder='plots', filtered_repos_csv=None, plot_prefix='00_plot_inflow__00'):
@@ -246,31 +247,47 @@ class InflowVisualizer:
         for distro in sorted(distro_counts.keys()):
             print(f"  {distro.capitalize():10} - {distro_counts[distro]:3d} repositories")
     
+    def _iso_col_to_month_key(self, col):
+        """Convert '(week, year)' column name to 'YYYY-MM' using correct ISO arithmetic.
+
+        Handles the script-12 quirk: ISO week 1 of calendar year Y+1 is stored as
+        column (1, Y) because datetime.year returns Y for late-December dates.
+        """
+        week_str = col.strip('()').replace(' ', '')
+        parts = week_str.split(',')
+        if len(parts) != 2:
+            return None
+        week, col_year = int(parts[0]), int(parts[1])
+        if week == 1:
+            try:
+                d = date_type.fromisocalendar(col_year + 1, 1, 1)
+                if d.year == col_year:  # Monday of ISO week 1 of Y+1 falls in Y
+                    return f"{d.year}-{d.month:02d}"
+            except ValueError:
+                pass
+        try:
+            d = date_type.fromisocalendar(col_year, week, 1)
+            return f"{d.year}-{d.month:02d}"
+        except ValueError:
+            return None
+
     def _aggregate_to_monthly(self):
-        """Aggregate weekly data to monthly data."""
+        """Aggregate weekly data to monthly using correct ISO date arithmetic."""
         print("Aggregating weekly data to monthly...")
-        
         monthly_data = {'project': self.df['project'].values}
-        
-        # Group weeks by year-month
         month_groups = defaultdict(list)
         for col in self.week_columns:
-            week_str = col.strip('()').replace(' ', '')
-            parts = week_str.split(',')
-            if len(parts) == 2:
-                week, year = int(parts[0]), int(parts[1])
-                # Approximate month from week number
-                month = ((week - 1) // 4) + 1  # Rough approximation: 4 weeks per month
-                month = min(month, 12)  # Cap at 12
-                month_key = f"{year}-{month:02d}"
+            month_key = self._iso_col_to_month_key(col)
+            if month_key:
                 month_groups[month_key].append(col)
-        
-        # Sum values for each month
         for month_key in sorted(month_groups.keys()):
-            week_cols = month_groups[month_key]
-            monthly_data[month_key] = self.df[week_cols].sum(axis=1).values
-        
+            monthly_data[month_key] = self.df[month_groups[month_key]].sum(axis=1).values
         return pd.DataFrame(monthly_data)
+
+    def _month_tick_labels(self, month_keys):
+        """Return (positions, labels) for a monthly x-axis numbered 0 to n."""
+        n = len(month_keys)
+        return list(range(n)), [str(i) for i in range(n)]
     
     def plot_aggregate_inflow(self, use_monthly=False):
         """
@@ -452,31 +469,30 @@ class InflowVisualizer:
             plt.plot(range(len(period_totals)), period_totals, 
                     linewidth=linewidth, alpha=0.8, color=color, label=label, linestyle=linestyle)
         
-        period_label = 'Month' if use_monthly else 'Week'
-        plt.xlabel(period_label, fontsize=12)
+        plt.xlabel('Month' if use_monthly else 'Week', fontsize=12)
         plt.ylabel('# Newcomers', fontsize=12)
-        plt.legend( loc='upper left', ncol=1, 
-                  fontsize=8, framealpha=0, handlelength=1, 
-                  handletextpad=0.2, borderpad=0)
-        plt.grid(True, color='#d9d9d9', linewidth=0.5)       
+        plt.legend(loc='upper left', ncol=1,
+                   fontsize=8, framealpha=0, handlelength=1,
+                   handletextpad=0.2, borderpad=0)
+        plt.grid(True, color='#d9d9d9', linewidth=0.5)
 
-        # Show period numbers on x-axis: 0 at far right, negative values to the left
-        num_periods = len(period_totals)
-        tick_step = 8 if use_monthly else 3
-        # Generate ticks backwards from last position (=0) to ensure 0 is always included
-        tick_positions = list(range(num_periods - 1, -1, -tick_step))[::-1]
-        tick_labels = [pos - (num_periods - 1) for pos in tick_positions]
-        plt.xticks(tick_positions, tick_labels, rotation=0, fontsize=9)
-        plt.yticks(fontsize=9)
-
-        # Add major and minor ticks for weeks/months
         ax = plt.gca()
-        ax.xaxis.set_major_locator(MultipleLocator(tick_step))
-        ax.xaxis.set_minor_locator(MultipleLocator(1))
+        if use_monthly:
+            tick_positions, tick_labels = self._month_tick_labels(period_columns)
+            plt.xticks(tick_positions, tick_labels, rotation=0, fontsize=8)
+            ax.xaxis.set_major_locator(MultipleLocator(1))
+        else:
+            num_periods = len(period_totals)
+            tick_step = 3
+            tick_positions = list(range(num_periods - 1, -1, -tick_step))[::-1]
+            tick_labels = [pos - (num_periods - 1) for pos in tick_positions]
+            plt.xticks(tick_positions, tick_labels, rotation=0, fontsize=9)
+            ax.xaxis.set_major_locator(MultipleLocator(tick_step))
+            ax.xaxis.set_minor_locator(MultipleLocator(1))
+        plt.yticks(fontsize=9)
 
         plt.tight_layout()
 
-        suffix = "monthly" if use_monthly else "weekly"
         output_path_png = os.path.join(self.output_folder, 'newcomer_inflow_distribution.png')
         output_path_eps = os.path.join(self.output_folder, 'newcomer_inflow_distribution.eps')
         plt.savefig(output_path_png, dpi=300, bbox_inches='tight')
@@ -553,31 +569,30 @@ class InflowVisualizer:
             plt.plot(range(len(period_totals)), period_totals, 
                     linewidth=linewidth, alpha=0.8, color=color, label=label, linestyle=linestyle)
         
-        period_label = 'Month' if use_monthly else 'Week'
-        plt.xlabel(period_label, fontsize=12)
+        plt.xlabel('Month' if use_monthly else 'Week', fontsize=12)
         plt.ylabel('# Newcomers', fontsize=12)
-        plt.legend( loc='upper left', ncol=1, 
-                  fontsize=8, framealpha=0, handlelength=1, 
-                  handletextpad=0.2, borderpad=0)
+        plt.legend(loc='upper left', ncol=1,
+                   fontsize=8, framealpha=0, handlelength=1,
+                   handletextpad=0.2, borderpad=0)
         plt.grid(True, color='#d9d9d9', linewidth=0.5)
-        
-        # Show period numbers on x-axis: 0 at far right, negative values to the left
-        num_periods = len(period_totals)
-        tick_step = 8 if use_monthly else 3
-        # Generate ticks backwards from last position (=0) to ensure 0 is always included
-        tick_positions = list(range(num_periods - 1, -1, -tick_step))[::-1]
-        tick_labels = [pos - (num_periods - 1) for pos in tick_positions]
-        plt.xticks(tick_positions, tick_labels, rotation=0, fontsize=9)
-        plt.yticks(fontsize=9)
 
-        # Add major and minor ticks for weeks/months
         ax = plt.gca()
-        ax.xaxis.set_major_locator(MultipleLocator(tick_step))
-        ax.xaxis.set_minor_locator(MultipleLocator(1))
+        if use_monthly:
+            tick_positions, tick_labels = self._month_tick_labels(period_columns)
+            plt.xticks(tick_positions, tick_labels, rotation=0, fontsize=8)
+            ax.xaxis.set_major_locator(MultipleLocator(1))
+        else:
+            num_periods = len(period_totals)
+            tick_step = 3
+            tick_positions = list(range(num_periods - 1, -1, -tick_step))[::-1]
+            tick_labels = [pos - (num_periods - 1) for pos in tick_positions]
+            plt.xticks(tick_positions, tick_labels, rotation=0, fontsize=9)
+            ax.xaxis.set_major_locator(MultipleLocator(tick_step))
+            ax.xaxis.set_minor_locator(MultipleLocator(1))
+        plt.yticks(fontsize=9)
 
         plt.tight_layout()
 
-        suffix = "monthly" if use_monthly else "weekly"
         output_path_png = os.path.join(self.output_folder, 'newcomer_inflow_owner.png')
         output_path_eps = os.path.join(self.output_folder, 'newcomer_inflow_owner.eps')
         plt.savefig(output_path_png, dpi=300, bbox_inches='tight')
@@ -595,17 +610,8 @@ class InflowVisualizer:
         print("GENERATING NEWCOMER INFLOW VISUALIZATIONS")
         print("="*60)
         
-        # Weekly plots (original default behavior)
-        # self.plot_aggregate_inflow()
-        # self.plot_all_repositories()
-        self.plot_distribution_inflow_multi_category()
-        self.plot_owner_type_inflow()
-        
-        # Monthly plots (new)
-        # self.plot_aggregate_inflow(use_monthly=True)
-        # self.plot_all_repositories(use_monthly=True)
-        # self.plot_distribution_inflow_multi_category(use_monthly=True)
-        # self.plot_owner_type_inflow(use_monthly=True)
+        self.plot_distribution_inflow_multi_category(use_monthly=True)
+        self.plot_owner_type_inflow(use_monthly=True)
         
         print("\n" + "="*60)
         print(f"Plots saved to: {os.path.abspath(self.output_folder)}")

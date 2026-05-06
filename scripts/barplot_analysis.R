@@ -99,6 +99,43 @@ dev.off()
 
 
 # ============================================================
+# Helper: aggregate 52 week columns → 12 monthly columns
+# ============================================================
+
+week_col_to_month_key <- function(col_name) {
+  v <- as.integer(regmatches(col_name, gregexpr("[0-9]+", col_name))[[1]])
+  week <- v[1]; col_year <- v[2]
+  # ISO quirk: week==1 stored under year Y may be ISO week 1 of Y+1 (Dec of Y)
+  if (week == 1) {
+    jan1_next <- as.Date(sprintf("%d-01-01", col_year + 1))
+    wday <- as.integer(format(jan1_next, "%u"))   # Mon=1
+    if (wday >= 4) {   # ISO week 1 of Y+1 starts in December of Y
+      d <- jan1_next - (wday - 1)
+      return(format(d, "%Y-%m"))
+    }
+  }
+  jan4 <- as.Date(sprintf("%d-01-04", col_year))
+  wday <- as.integer(format(jan4, "%u"))
+  d <- (jan4 - (wday - 1)) + (week - 1) * 7
+  format(d, "%Y-%m")
+}
+
+weekly_to_monthly <- function(inflow_df, week_cols) {
+  month_keys <- sapply(week_cols, week_col_to_month_key)
+  unique_months <- sort(unique(month_keys))
+  result <- lapply(unique_months, function(m) {
+    cols <- week_cols[month_keys == m]
+    rowSums(inflow_df[, cols, drop = FALSE], na.rm = TRUE)
+  })
+  names(result) <- unique_months
+  as.data.frame(result, check.names = FALSE)
+}
+
+month_axis_labels <- function(month_keys) {
+  as.character(seq(0, length(month_keys) - 1))
+}
+
+# ============================================================
 # INFLOW PLOT 1: Newcomers by ROS distribution
 # ============================================================
 
@@ -106,9 +143,7 @@ draw_inflow_distribution <- function() {
   inflow <- read.csv("scripts/tables/inflow.csv", check.names = FALSE)
 
   meta_cols <- c("project", "owner_type", "distribution_type")
-  week_cols <- tail(setdiff(names(inflow), meta_cols), 28)  # keep last 28 weeks only
-  n_weeks <- length(week_cols)
-  x_vals <- seq(-(n_weeks - 1), 0)
+  week_cols <- tail(setdiff(names(inflow), meta_cols), 52)
 
   categories <- list(
     "Multi-Distribution" = "multi-distro",
@@ -130,19 +165,25 @@ draw_inflow_distribution <- function() {
   )
 
   agg <- lapply(categories, function(cat) {
-    rows <- inflow[inflow$distribution_type == cat, week_cols]
-    colSums(rows, na.rm = TRUE)
+    rows <- inflow[inflow$distribution_type == cat, week_cols, drop = FALSE]
+    monthly_df <- weekly_to_monthly(rows, week_cols)
+    colSums(monthly_df, na.rm = TRUE)
   })
   repo_counts <- sapply(categories, function(cat) sum(inflow$distribution_type == cat))
-  tick_at <- seq(-27, 0, by = 3)
+
+  month_keys <- names(agg[[1]])
+  n_months   <- length(month_keys)
+  x_vals     <- seq_len(n_months)
+  x_labels   <- month_axis_labels(month_keys)
+  y_max      <- ceiling(max(unlist(agg)) / 25) * 25 + 25
 
   par(mar = c(5.0, 5.0, 0.5, 0.5), mgp = c(3.5, 1.1, 0))
   plot(x_vals, agg[["Multi-Distribution"]], type = "n",
-       xlim = c(-27, 0), ylim = c(0, 110),
-       xlab = "Week", ylab = "# Newcomers", axes = FALSE,
+       xlim = c(0.5, n_months + 0.5), ylim = c(0, y_max),
+       xlab = "Month", ylab = "# Newcomers", axes = FALSE,
        cex.lab = 1.6)
-  abline(h = seq(0, 110, 25), col = "#d9d9d9", lty = 1, lwd = 0.5)
-  abline(v = tick_at, col = "#d9d9d9", lty = 1, lwd = 0.5)
+  abline(h = seq(0, y_max, 25), col = "#d9d9d9", lty = 1, lwd = 0.5)
+  abline(v = x_vals,            col = "#d9d9d9", lty = 1, lwd = 0.5)
 
   for (cat_name in names(categories)) {
     lwd <- if (cat_name == "Multi-Distribution") 3.5 else 2.5
@@ -150,8 +191,8 @@ draw_inflow_distribution <- function() {
           col = colors[cat_name], lty = ltypes[cat_name], lwd = lwd)
   }
 
-  axis(1, at = tick_at, labels = tick_at, cex.axis = 1.1, gap.axis = 0)
-  axis(2, at = seq(0, 100, 25), las = 1, cex.axis = 1.4)
+  axis(1, at = x_vals, labels = x_labels, cex.axis = 1.0, gap.axis = 0)
+  axis(2, at = seq(0, y_max, 25), las = 1, cex.axis = 1.4)
   box()
 
   legend("topleft",
@@ -177,9 +218,7 @@ draw_inflow_owner <- function() {
   inflow <- read.csv("scripts/tables/inflow.csv", check.names = FALSE)
 
   meta_cols <- c("project", "owner_type", "distribution_type")
-  week_cols <- tail(setdiff(names(inflow), meta_cols), 28)  # keep last 28 weeks only
-  n_weeks <- length(week_cols)
-  x_vals <- seq(-(n_weeks - 1), 0)
+  week_cols <- tail(setdiff(names(inflow), meta_cols), 52)
 
   categories <- list(
     "Organization" = "Organization",
@@ -195,19 +234,25 @@ draw_inflow_owner <- function() {
   )
 
   agg <- lapply(categories, function(cat) {
-    rows <- inflow[inflow$owner_type == cat, week_cols]
-    colSums(rows, na.rm = TRUE)
+    rows <- inflow[inflow$owner_type == cat, week_cols, drop = FALSE]
+    monthly_df <- weekly_to_monthly(rows, week_cols)
+    colSums(monthly_df, na.rm = TRUE)
   })
   repo_counts <- sapply(categories, function(cat) sum(inflow$owner_type == cat))
-  tick_at <- seq(-27, 0, by = 3)
+
+  month_keys <- names(agg[[1]])
+  n_months   <- length(month_keys)
+  x_vals     <- seq_len(n_months)
+  x_labels   <- month_axis_labels(month_keys)
+  y_max      <- ceiling(max(unlist(agg)) / 25) * 25 + 25
 
   par(mar = c(5.0, 5.0, 0.5, 0.5), mgp = c(3.5, 1.1, 0))
   plot(x_vals, agg[["Organization"]], type = "n",
-       xlim = c(-27, 0), ylim = c(0, 120),
-       xlab = "Week", ylab = "# Newcomers", axes = FALSE,
+       xlim = c(0.5, n_months + 0.5), ylim = c(0, y_max),
+       xlab = "Month", ylab = "# Newcomers", axes = FALSE,
        cex.lab = 1.6)
-  abline(h = seq(0, 120, 25), col = "#d9d9d9", lty = 1, lwd = 0.5)
-  abline(v = tick_at, col = "#d9d9d9", lty = 1, lwd = 0.5)
+  abline(h = seq(0, y_max, 25), col = "#d9d9d9", lty = 1, lwd = 0.5)
+  abline(v = x_vals,            col = "#d9d9d9", lty = 1, lwd = 0.5)
 
   for (cat_name in names(categories)) {
     lwd <- if (cat_name == "Organization") 3.5 else 2.5
@@ -215,8 +260,8 @@ draw_inflow_owner <- function() {
           col = colors[cat_name], lty = ltypes[cat_name], lwd = lwd)
   }
 
-  axis(1, at = tick_at, labels = tick_at, cex.axis = 1.1, gap.axis = 0)
-  axis(2, at = seq(0, 120, 25), las = 1, cex.axis = 1.4)
+  axis(1, at = x_vals, labels = x_labels, cex.axis = 1.0, gap.axis = 0)
+  axis(2, at = seq(0, y_max, 25), las = 1, cex.axis = 1.4)
   box()
 
   legend("topleft",

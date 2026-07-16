@@ -105,19 +105,22 @@ dev.off()
 week_col_to_month_key <- function(col_name) {
   v <- as.integer(regmatches(col_name, gregexpr("[0-9]+", col_name))[[1]])
   week <- v[1]; col_year <- v[2]
-  # ISO quirk: week==1 stored under year Y may be ISO week 1 of Y+1 (Dec of Y)
+  # Use Thursday of each ISO week as the representative day for month assignment.
+  # This mirrors how ISO week-year is formally defined (Thursday determines the year),
+  # and correctly places boundary weeks like week 18/2025 (Apr 28-May 4) into May
+  # rather than April, since the Thursday falls on May 1.
   if (week == 1) {
-    jan1_next <- as.Date(sprintf("%d-01-01", col_year + 1))
-    wday <- as.integer(format(jan1_next, "%u"))   # Mon=1
-    if (wday >= 4) {   # ISO week 1 of Y+1 starts in December of Y
-      d <- jan1_next - (wday - 1)
-      return(format(d, "%Y-%m"))
+    jan1 <- as.Date(sprintf("%d-01-01", col_year))
+    wday <- as.integer(format(jan1, "%u"))   # Mon=1
+    if (wday >= 4) {
+      monday <- jan1 - (wday - 1)
+      return(format(monday + 3, "%Y-%m"))   # Thursday
     }
   }
   jan4 <- as.Date(sprintf("%d-01-04", col_year))
   wday <- as.integer(format(jan4, "%u"))
-  d <- (jan4 - (wday - 1)) + (week - 1) * 7
-  format(d, "%Y-%m")
+  monday <- (jan4 - (wday - 1)) + (week - 1) * 7
+  format(monday + 3, "%Y-%m")   # Thursday
 }
 
 weekly_to_monthly <- function(inflow_df, week_cols) {
@@ -143,7 +146,7 @@ draw_inflow_distribution <- function() {
   inflow <- read.csv("scripts/tables/inflow.csv", check.names = FALSE)
 
   meta_cols <- c("project", "owner_type", "distribution_type")
-  week_cols <- tail(setdiff(names(inflow), meta_cols), 52)
+  week_cols <- setdiff(names(inflow), meta_cols)
 
   categories <- list(
     "Multi-Distribution" = "multi-distro",
@@ -218,7 +221,7 @@ draw_inflow_owner <- function() {
   inflow <- read.csv("scripts/tables/inflow.csv", check.names = FALSE)
 
   meta_cols <- c("project", "owner_type", "distribution_type")
-  week_cols <- tail(setdiff(names(inflow), meta_cols), 52)
+  week_cols <- setdiff(names(inflow), meta_cols)
 
   categories <- list(
     "Organization" = "Organization",

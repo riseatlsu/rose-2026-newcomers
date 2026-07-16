@@ -201,35 +201,41 @@ def days_between(date_start: Optional[str], date_end: Optional[str]) -> Optional
     return None
 
 def get_pr_stats(pull_requests: Any) -> Dict[str, Any]:
-    """Calculate PR statistics: open, merged, closed, avg time to close."""
+    """Calculate PR statistics: open, merged, closed, avg time to close/merge."""
     stats = {
         "pr_open_count": 0,
         "pr_merged_count": 0,
         "pr_closed_count": 0,
         "pr_avg_time_to_close_days": None,
+        "pr_avg_time_to_merge_days": None,
     }
-    
+
     if not isinstance(pull_requests, list):
         return stats
-    
+
     closed_times = []
+    merge_times  = []
     for pr in pull_requests:
         state = (pr.get("state") or "").lower()
         if state == "open":
             stats["pr_open_count"] += 1
         elif state == "closed":
             stats["pr_closed_count"] += 1
-            # merged_at indicates it was merged (merged_at is not null)
             if pr.get("merged_at"):
                 stats["pr_merged_count"] += 1
-            # Calculate time to close
+                days = days_between(pr.get("created_at"), pr.get("merged_at"))
+                if days is not None:
+                    merge_times.append(days)
+            # Calculate time to close (merged or rejected)
             days = days_between(pr.get("created_at"), pr.get("closed_at"))
             if days is not None:
                 closed_times.append(days)
-    
+
     if closed_times:
         stats["pr_avg_time_to_close_days"] = round(sum(closed_times) / len(closed_times), 2)
-    
+    if merge_times:
+        stats["pr_avg_time_to_merge_days"] = round(sum(merge_times) / len(merge_times), 2)
+
     return stats
 
 def get_issue_stats(issues: Any) -> Dict[str, Any]:
@@ -388,6 +394,8 @@ def build_row(owner: str, repo: str, distros_present: str) -> Dict[str, Any]:
     pr_template = read_snapshot_file(repo_dir, "pr_template.json") or {}
     labels_json = read_snapshot_file(repo_dir, "labels.json") or {}
     owner_info = read_snapshot_file(repo_dir, "owner_info.json") or {}
+    wiki_json        = read_snapshot_file(repo_dir, "has_wiki.json")    or {}
+    integrators_json = read_snapshot_file(repo_dir, "integrators.json") or {}
     first_commits = read_snapshot_file(repo_dir, "first_commits_by_author.json") or []
     contributors = read_snapshot_file(repo_dir, "contributors.json") or []
     commits = read_snapshot_file(repo_dir, "commits.json") or []
@@ -400,6 +408,9 @@ def build_row(owner: str, repo: str, distros_present: str) -> Dict[str, Any]:
 
     # contributors_count
     contributors_count = len(contributors) if isinstance(contributors, list) else 0
+
+    # integrators_count — unique users who merged at least one PR
+    integrators_count = integrators_json.get("integrators_count", 0) if isinstance(integrators_json, dict) else 0
     
     # commits_count
     commits_count = len(commits) if isinstance(commits, list) else 0
@@ -433,6 +444,7 @@ def build_row(owner: str, repo: str, distros_present: str) -> Dict[str, Any]:
     has_code_of_conduct = bool_found(coc)
     has_issue_template = bool_from_has(issue_template, "has_issue_template")
     has_pr_template = bool_from_has(pr_template, "has_pr_template")
+    has_wiki = bool(wiki_json.get("has_wiki")) if isinstance(wiki_json, dict) else False
     
     # newcomer labels
     has_newcomer_labels = bool_from_has(labels_json, "has_newcomer_labels")
@@ -496,6 +508,7 @@ def build_row(owner: str, repo: str, distros_present: str) -> Dict[str, Any]:
         "List of topics": topics_str,
         "License": license_str,
         "has_readme": has_readme,
+        "has_wiki": has_wiki,
         "has_contributing": has_contributing,
         "has_code_of_conduct": has_code_of_conduct,
         "has_pr_template": has_pr_template,
@@ -503,6 +516,7 @@ def build_row(owner: str, repo: str, distros_present: str) -> Dict[str, Any]:
         "has_newcomer_labels": has_newcomer_labels,
         "found_newcomer_labels": found_newcomer_labels,
         "contributors_count": contributors_count,
+        "integrators_count": integrators_count,
         "commits_count": commits_count,
         "first_contributor_date": first_contributor_date,
         "first_commit_files_changed": first_commit_files_changed,
@@ -523,6 +537,7 @@ def build_row(owner: str, repo: str, distros_present: str) -> Dict[str, Any]:
         "Number of issues open": issue_stats["issue_open_count"],
         "Number of issues closed": issue_stats["issue_closed_count"],
         "Average time to close a pull request (days)": pr_stats["pr_avg_time_to_close_days"],
+        "Average time to merge a pull request (days)": pr_stats["pr_avg_time_to_merge_days"],
         "Average time to close an issue (days)": issue_stats["issue_avg_time_to_close_days"],
         # New activity metrics
         "Average number of commits per month": avg_commits_per_month,
@@ -584,9 +599,9 @@ def main():
         "Name", "Owner", "Description", "GitHub URL",
         "Repository Size", "Number of stars", "Number of forks", "Number of open issues",
         "List of topics", "License",
-        "has_readme", "has_contributing", "has_code_of_conduct", "has_pr_template", "has_issue_template",
+        "has_readme", "has_wiki", "has_contributing", "has_code_of_conduct", "has_pr_template", "has_issue_template",
         "has_newcomer_labels", "found_newcomer_labels",
-        "contributors_count", "commits_count",
+        "contributors_count", "integrators_count", "commits_count",
         "first_contributor_date", "first_commit_files_changed", "first_commit_additions", "first_commit_deletions", "first_commit_language",
         "owner_type",
         "size", "subscribers_count", "watchers_count",
@@ -598,6 +613,7 @@ def main():
         "Number of issues open",
         "Number of issues closed",
         "Average time to close a pull request (days)",
+        "Average time to merge a pull request (days)",
         "Average time to close an issue (days)",
         # New activity metrics
         "Average number of commits per month",

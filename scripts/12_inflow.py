@@ -211,18 +211,17 @@ class NewcomersInflow():
 
     def get_project_weekly_series(self, folder):
         commits_file_path = os.path.join(folder, 'commits.json')
-        
+
         if not os.path.isfile(commits_file_path):
             return Counter()
-        
+
         try:
             with open(commits_file_path, 'r', encoding='utf-8') as f:
                 commits_data = json.load(f)
         except Exception as e:
             print(f"Warning: Could not read {commits_file_path}: {e}")
             return Counter()
-        
-        # Extract commits from the data field if present
+
         if isinstance(commits_data, dict) and 'data' in commits_data:
             commits_list = commits_data['data']
         elif isinstance(commits_data, list):
@@ -230,73 +229,64 @@ class NewcomersInflow():
         else:
             print(f"Warning: Unexpected format in {commits_file_path}")
             return Counter()
-        
+
+        def extract_author_and_date(commit):
+            # Prefer author_login (stable GitHub username) over display name
+            if commit.get('author_login'):
+                author = commit['author_login']
+            elif 'author' in commit:
+                author = commit['author']
+            elif 'author_name' in commit:
+                author = commit['author_name']
+            elif 'commit' in commit and 'author' in commit['commit']:
+                author = commit['commit']['author'].get('name')
+            else:
+                author = None
+
+            if 'date' in commit:
+                date_str = commit['date']
+            elif 'author_date' in commit:
+                date_str = commit['author_date']
+            elif 'commit' in commit and 'author' in commit['commit']:
+                date_str = commit['commit']['author'].get('date')
+            else:
+                date_str = None
+
+            return author, date_str
+
         # First pass: collect all authors who committed BEFORE the study window
         pre_window_authors = set()
         for commit in commits_list:
-            newcomer = None
-            commit_date = None
-
-            if 'author' in commit and 'date' in commit:
-                newcomer = commit['author']
-                commit_date = commit['date']
-            elif 'author_name' in commit and 'author_date' in commit:
-                newcomer = commit['author_name']
-                commit_date = commit['author_date']
-            elif 'commit' in commit and 'author' in commit['commit']:
-                newcomer = commit['commit']['author'].get('name')
-                commit_date = commit['commit']['author'].get('date')
-
-            if commit_date is not None and newcomer is not None:
+            author, date_str = extract_author_and_date(commit)
+            if author and date_str:
                 try:
-                    d = datetime.strptime(commit_date, '%Y-%m-%dT%H:%M:%SZ').date()
+                    d = datetime.strptime(date_str, '%Y-%m-%dT%H:%M:%SZ').date()
                     if d < self.start_date:
-                        pre_window_authors.add(newcomer)
+                        pre_window_authors.add(author)
                 except Exception:
                     continue
 
-        # Second pass: count authors whose first-ever commit to this repo
-        # falls within the study window (i.e. not in pre_window_authors)
-        newcomers_list = []
-        entry_list = []
-
+        # Second pass: find the EARLIEST window commit per newcomer.
+        # commits.json is ordered newest-first (GitHub API default), so we
+        # cannot stop at first encounter — we must track the minimum date.
+        author_first_window_date = {}
         for commit in commits_list:
-            # Handle multiple formats:
-            # 1. New simplified format: {author: "...", date: "..."}
-            # 2. Old nested format: {commit: {author: {name: "...", date: "..."}}}
-            # 3. Alternative format: {author_name: "...", author_date: "..."}
-            newcomer = None
-            commit_date = None
-
-            if 'author' in commit and 'date' in commit:
-                newcomer = commit['author']
-                commit_date = commit['date']
-            elif 'author_name' in commit and 'author_date' in commit:
-                newcomer = commit['author_name']
-                commit_date = commit['author_date']
-            elif 'commit' in commit and 'author' in commit['commit']:
-                newcomer = commit['commit']['author'].get('name')
-                commit_date = commit['commit']['author'].get('date')
-
-            if commit_date is not None and newcomer is not None:
+            author, date_str = extract_author_and_date(commit)
+            if author and date_str:
                 try:
-                    commit_date = datetime.strptime(commit_date, '%Y-%m-%dT%H:%M:%SZ').date()
+                    commit_date = datetime.strptime(date_str, '%Y-%m-%dT%H:%M:%SZ').date()
 
-                    # Track the latest commit date
                     if self.latest_commit_date is None or commit_date > self.latest_commit_date:
                         self.latest_commit_date = commit_date
 
-                    # Only count within window, and only if author never committed before it
                     if self.start_date <= commit_date <= REFERENCE_DATE:
-                        if newcomer not in pre_window_authors and newcomer not in newcomers_list:
-                            newcomers_list.append(newcomer)
-                            entry_list.append(commit_date)
+                        if author not in pre_window_authors:
+                            if author not in author_first_window_date or commit_date < author_first_window_date[author]:
+                                author_first_window_date[author] = commit_date
                 except Exception:
                     continue
 
-        ordered_entry_list = Counter(entry_list)
-
-        return ordered_entry_list
+        return Counter(author_first_window_date.values())
 
     def get_number_of_weeks(self, weekly_series):
         weekly_max = None
@@ -329,17 +319,18 @@ class NewcomersInflow():
         current_date = weekly_min
 
         while current_date <= weekly_max:
-            week = (current_date.isocalendar()[1], current_date.year)
+            iso = current_date.isocalendar()
+            week = (iso[1], iso[0])  # (ISO_week, ISO_year) — avoids Dec 29-31 being mislabeled as week 1 of the calendar year
             if not week in fieldnames:
                 fieldnames.append(week)
             current_date += step
-        
+
         print(f"Exporting inflow data for {len(fieldnames)} weeks (from week {fieldnames[0]} to week {fieldnames[-1]})...")
-        
+
         with open(self.csv_folder + '/inflow.csv', 'w', newline='', encoding='utf-8') as inflow_file:
             writer = csv.DictWriter(inflow_file, fieldnames=['project'] + fieldnames)
             writer.writeheader()
-        
+
         for project in weekly_series:
             inflow = {}
             inflow['project'] = project
@@ -348,7 +339,8 @@ class NewcomersInflow():
                 number_of_newcomers = 0
                 # Look through all entry dates to find matches for this week
                 for entry_date, count in weekly_series[project].items():
-                    entry_week = (entry_date.isocalendar()[1], entry_date.year)
+                    iso = entry_date.isocalendar()
+                    entry_week = (iso[1], iso[0])  # (ISO_week, ISO_year)
                     if entry_week == week:
                         number_of_newcomers += count
                 inflow[week] = number_of_newcomers

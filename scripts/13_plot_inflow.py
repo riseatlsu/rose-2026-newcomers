@@ -9,7 +9,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
 from collections import defaultdict
-from datetime import date as date_type
+from datetime import date as date_type, timedelta
 
 class InflowVisualizer:
     def __init__(self, csv_path, output_folder='plots', filtered_repos_csv=None, plot_prefix='00_plot_inflow__00'):
@@ -251,26 +251,35 @@ class InflowVisualizer:
             print(f"  {distro.capitalize():10} - {distro_counts[distro]:3d} repositories")
     
     def _iso_col_to_month_key(self, col):
-        """Convert '(week, year)' column name to 'YYYY-MM' using correct ISO arithmetic.
+        """Convert '(week, iso_year)' column name to 'YYYY-MM'.
 
-        Handles the script-12 quirk: ISO week 1 of calendar year Y+1 is stored as
-        column (1, Y) because datetime.year returns Y for late-December dates.
+        Uses the Thursday of each ISO week as the representative day for month
+        assignment — mirroring how ISO week-year is formally defined (Thursday
+        determines the year).
+
+        Also handles a legacy naming bug in older inflow CSVs where late-December
+        days (ISO week 1 of Y+1) were stored as column (1, Y) instead of (1, Y+1)
+        because the export used calendar year instead of ISO year.  Detected by
+        the presence of both (1, Y) and (1, Y+1) in the data.
         """
         week_str = col.strip('()').replace(' ', '')
         parts = week_str.split(',')
         if len(parts) != 2:
             return None
         week, col_year = int(parts[0]), int(parts[1])
+
         if week == 1:
-            try:
-                d = date_type.fromisocalendar(col_year + 1, 1, 1)
-                if d.year == col_year:  # Monday of ISO week 1 of Y+1 falls in Y
-                    return f"{d.year}-{d.month:02d}"
-            except ValueError:
-                pass
+            # If (1, Y) and (1, Y+1) both exist, (1, Y) is the legacy bug column
+            # that really holds ISO week 1 of Y+1 (late-December days).
+            next_col = f"(1, {col_year + 1})"
+            iso_year = col_year + 1 if next_col in set(self.week_columns) else col_year
+        else:
+            iso_year = col_year
+
         try:
-            d = date_type.fromisocalendar(col_year, week, 1)
-            return f"{d.year}-{d.month:02d}"
+            monday = date_type.fromisocalendar(iso_year, week, 1)
+            thursday = monday + timedelta(days=3)
+            return f"{thursday.year}-{thursday.month:02d}"
         except ValueError:
             return None
 
@@ -636,6 +645,34 @@ class InflowVisualizer:
             strat[project] = high if val > median else low
         return strat, median
 
+    def _iqr_split(self, col):
+        """Return strat_dict splitting repos into three tiers by IQR of col.
+
+        Tier 1: value < Q1  (below interquartile range)
+        Tier 2: Q1 <= value <= Q3  (within interquartile range)
+        Tier 3: value > Q3  (above interquartile range)
+        """
+        if self.strat_df is None:
+            return {}, 0, 0
+        values = pd.to_numeric(self.strat_df[col], errors='coerce').dropna()
+        q1 = values.quantile(0.25)
+        q3 = values.quantile(0.75)
+        tier1 = f'Tier 1: < {q1:.0f}'
+        tier2 = f'Tier 2: {q1:.0f}–{q3:.0f}'
+        tier3 = f'Tier 3: > {q3:.0f}'
+        strat = {}
+        for project, row in self.strat_df.iterrows():
+            val = pd.to_numeric(row.get(col), errors='coerce')
+            if pd.isna(val):
+                continue
+            if val < q1:
+                strat[project] = tier1
+            elif val <= q3:
+                strat[project] = tier2
+            else:
+                strat[project] = tier3
+        return strat, q1, q3
+
     def _boolean_split(self, col, true_label, false_label):
         """Return strat_dict splitting repos by a boolean column."""
         if self.strat_df is None:
@@ -709,6 +746,33 @@ class InflowVisualizer:
                               {high: '#3498DB', low: '#E67E22'},
                               {high: '-',       low: '--'})
 
+    def plot_stars_tiered(self):
+        strat, q1, q3 = self._iqr_split('Number of stars')
+        tier1 = f'Tier 1: < {q1:.0f}'
+        tier2 = f'Tier 2: {q1:.0f}–{q3:.0f}'
+        tier3 = f'Tier 3: > {q3:.0f}'
+        self._plot_stratified(strat, 'stratified_stars_tiered',
+                              {tier1: '#E74C3C', tier2: '#9B59B6', tier3: '#27AE60'},
+                              {tier1: '--',      tier2: ':',       tier3: '-'})
+
+    def plot_integrators_tiered(self):
+        strat, q1, q3 = self._iqr_split('integrators_count')
+        tier1 = f'Tier 1: < {q1:.0f}'
+        tier2 = f'Tier 2: {q1:.0f}–{q3:.0f}'
+        tier3 = f'Tier 3: > {q3:.0f}'
+        self._plot_stratified(strat, 'stratified_integrators_tiered',
+                              {tier1: '#E74C3C', tier2: '#9B59B6', tier3: '#27AE60'},
+                              {tier1: '--',      tier2: ':',       tier3: '-'})
+
+    def plot_time_to_merge_tiered(self):
+        strat, q1, q3 = self._iqr_split('Average time to merge a pull request (days)')
+        tier1 = f'Tier 1: < {q1:.0f}'
+        tier2 = f'Tier 2: {q1:.0f}–{q3:.0f}'
+        tier3 = f'Tier 3: > {q3:.0f}'
+        self._plot_stratified(strat, 'stratified_time_to_merge_tiered',
+                              {tier1: '#E74C3C', tier2: '#9B59B6', tier3: '#27AE60'},
+                              {tier1: '--',      tier2: ':',       tier3: '-'})
+
     def plot_forks_stratified(self):
         strat, median = self._median_split('Number of forks')
         high = f'Above median ({median:.0f})'
@@ -731,6 +795,52 @@ class InflowVisualizer:
                               {'Has newcomer labels': '#3498DB', 'No newcomer labels': '#E67E22'},
                               {'Has newcomer labels': '-',       'No newcomer labels': '--'})
 
+    def plot_cumulative_inflow(self, use_monthly=True):
+        """Plot cumulative newcomer inflow summed across all repositories."""
+        period_type = "monthly" if use_monthly else "weekly"
+        print(f"\nGenerating cumulative {period_type} inflow plot...")
+
+        df_to_use     = self.monthly_df     if use_monthly else self.df
+        period_columns = self.month_columns if use_monthly else self.week_columns
+
+        period_totals = df_to_use[period_columns].apply(
+            pd.to_numeric, errors='coerce'
+        ).sum(axis=0).values
+
+        plt.figure(figsize=(3.5, 2.5))
+        plt.plot(range(len(period_totals)), period_totals,
+                 linewidth=2, color='#1F618D')
+
+        plt.xlabel('Month' if use_monthly else 'Week', fontsize=12)
+        plt.ylabel('# Newcomers', fontsize=12)
+        plt.grid(True, color='#d9d9d9', linewidth=0.5)
+
+        ax = plt.gca()
+        if use_monthly:
+            tick_positions, tick_labels = self._month_tick_labels(period_columns)
+            plt.xticks(tick_positions, tick_labels, rotation=0, fontsize=8)
+            ax.xaxis.set_major_locator(MultipleLocator(1))
+        else:
+            num_periods = len(period_totals)
+            tick_step   = 3
+            tick_positions = list(range(num_periods - 1, -1, -tick_step))[::-1]
+            tick_labels    = [pos - (num_periods - 1) for pos in tick_positions]
+            plt.xticks(tick_positions, tick_labels, rotation=0, fontsize=9)
+            ax.xaxis.set_major_locator(MultipleLocator(tick_step))
+            ax.xaxis.set_minor_locator(MultipleLocator(1))
+        plt.yticks(fontsize=9)
+
+        plt.tight_layout()
+
+        suffix = "monthly" if use_monthly else "weekly"
+        out_png = os.path.join(self.output_folder, f'newcomer_inflow_cumulative_{suffix}.png')
+        out_eps = os.path.join(self.output_folder, f'newcomer_inflow_cumulative_{suffix}.eps')
+        plt.savefig(out_png, dpi=300, bbox_inches='tight')
+        plt.savefig(out_eps, bbox_inches='tight')
+        print(f"Saved: {out_png}")
+        print(f"Saved: {out_eps}")
+        plt.close()
+
     def generate_plot(self):
         """
         Generate the visualizations (both weekly and monthly versions).
@@ -738,10 +848,14 @@ class InflowVisualizer:
         print("\n" + "="*60)
         print("GENERATING NEWCOMER INFLOW VISUALIZATIONS")
         print("="*60)
-        
+
+        self.plot_cumulative_inflow(use_monthly=True)
         self.plot_distribution_inflow_multi_category(use_monthly=True)
         self.plot_owner_type_inflow(use_monthly=True)
         self.plot_stars_stratified()
+        self.plot_stars_tiered()
+        self.plot_integrators_tiered()
+        self.plot_time_to_merge_tiered()
         self.plot_forks_stratified()
         self.plot_contributing_stratified()
         self.plot_newcomer_labels_stratified()

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:57:23Z",
+    "fetched_at": "2026-09-24T14:52:09Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "eclipse-ecal",
-    "repo": "ecal"
+    "repo": "ecal",
+    "refreshed_at": "2026-09-24T14:52:09Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -12062,6 +12064,30 @@
           "raw_url": "https://github.com/eclipse-ecal/ecal/raw/80221b74dd2ec92a95d737c19acb282b40994e86/samples%2Fcpp%2Fservices%2Fmath_server%2Fsrc%2Fmath_server.cpp",
           "contents_url": "https://api.github.com/repos/eclipse-ecal/ecal/contents/samples%2Fcpp%2Fservices%2Fmath_server%2Fsrc%2Fmath_server.cpp?ref=80221b74dd2ec92a95d737c19acb282b40994e86",
           "patch": "@@ -23,6 +23,7 @@\n #include <iostream>\n #include <chrono>\n #include <thread>\n+#include <math.h>\n #include <cfloat>\n \n #include \"math.pb.h\""
+        }
+      ]
+    },
+    {
+      "author": "johannes-do",
+      "date": "2022-09-23T08:55:34Z",
+      "sha": "fd4295852bfc09cb78d1f6c5db1c9f5a020a5242",
+      "message": "C++ API Doc: Fix type in example code (#798)",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "fd3bde5880abd3d4ba05148b4e309f06a687c65d",
+          "filename": "doc/doc.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/eclipse-ecal/ecal/blob/fd4295852bfc09cb78d1f6c5db1c9f5a020a5242/doc%2Fdoc.hpp",
+          "raw_url": "https://github.com/eclipse-ecal/ecal/raw/fd4295852bfc09cb78d1f6c5db1c9f5a020a5242/doc%2Fdoc.hpp",
+          "contents_url": "https://api.github.com/repos/eclipse-ecal/ecal/contents/doc%2Fdoc.hpp?ref=fd4295852bfc09cb78d1f6c5db1c9f5a020a5242",
+          "patch": "@@ -287,7 +287,7 @@\n  * example shows how to catch the connect and disconnect events of an eCAL publisher. First we define the event callback function ..\n  * \n  * \\code\n- *  void OnEvent(const char* topic_name_, const struct eCAL::SEventCallbackData* data_)\n+ *  void OnEvent(const char* topic_name_, const struct eCAL::SPubEventCallbackData* data_)\n  *  {\n  *    std::cout << \"topic name   : \" << topic_name_ << std::endl;\n  *    switch (data_->type)"
         }
       ]
     }

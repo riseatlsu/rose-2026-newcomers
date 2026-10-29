@@ -17,22 +17,31 @@ def main():
     by_distro = defaultdict(list)
 
     # Categorize and group by distro
+    #
+    # Bucket priority checks actual GitHub-resolution status FIRST
+    # (github_owner/github_repo both present + resolved flag), before
+    # falling back to repo_key/url diagnostics. A row can lack a
+    # rosdistro repo_key yet still have been resolved to a valid GitHub
+    # repo via the index.ros.org HTML fallback (script 05) - checking
+    # repo_key first previously misclassified ~490 such rows as
+    # "missing_repo_key" even though they had a valid GitHub owner/repo.
     for r in rows:
         repo_key = r["rosdistro_repo_key"] or ""
         url = r["repo_url"] or ""
         owner = r["github_owner"] or ""
+        repo = r["github_repo"] or ""
         resolved = is_truthy(r["resolved"])
 
         by_distro[r["ros_distro"]].append(r)
 
-        if not repo_key:
+        if owner and repo and resolved:
+            buckets["resolved_ok"].append(r)
+        elif url and not owner:
+            buckets["non_github_url"].append(r)
+        elif not repo_key:
             buckets["missing_repo_key__not_in_rosdistro_release"].append(r)
         elif repo_key and not url:
             buckets["repo_key_but_no_url_in_rosdistro"].append(r)
-        elif url and not owner:
-            buckets["non_github_url"].append(r)
-        elif resolved:
-            buckets["resolved_ok"].append(r)
         else:
             buckets["other"].append(r)
 
@@ -44,16 +53,17 @@ def main():
             repo_key = r["rosdistro_repo_key"] or ""
             url = r["repo_url"] or ""
             owner = r["github_owner"] or ""
+            repo = r["github_repo"] or ""
             resolved = is_truthy(r["resolved"])
 
-            if not repo_key:
+            if owner and repo and resolved:
+                c["resolved_ok"] += 1
+            elif url and not owner:
+                c["non_github_url"] += 1
+            elif not repo_key:
                 c["missing_repo_key__not_in_rosdistro_release"] += 1
             elif repo_key and not url:
                 c["repo_key_but_no_url_in_rosdistro"] += 1
-            elif url and not owner:
-                c["non_github_url"] += 1
-            elif resolved:
-                c["resolved_ok"] += 1
             else:
                 c["other"] += 1
 

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T07:08:23Z",
+    "fetched_at": "2026-09-24T14:54:19Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "RoboSense-LiDAR",
-    "repo": "rslidar_sdk"
+    "repo": "rslidar_sdk",
+    "refreshed_at": "2026-09-24T14:54:19Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1454,6 +1456,78 @@
           "raw_url": "https://github.com/RoboSense-LiDAR/rslidar_sdk/raw/b1e0ed6dc81d6658dddef17cdc4c8af1c083a0b5/package.xml",
           "contents_url": "https://api.github.com/repos/RoboSense-LiDAR/rslidar_sdk/contents/package.xml?ref=b1e0ed6dc81d6658dddef17cdc4c8af1c083a0b5",
           "patch": "@@ -0,0 +1,15 @@\n+<?xml version=\"1.0\"?>\n+<package>\n+  <name>rslidar_sdk</name>\n+  <version>0.0.0</version>\n+  <description>The rslidar_sdk package</description>\n+  <maintainer email=\"robosense@todo.todo\">robosense</maintainer>\n+  <license>BSD</license>\n+  <buildtool_depend>catkin</buildtool_depend>\n+\n+  <build_depend>roscpp</build_depend>\n+  <build_depend>sensor_msgs</build_depend>\n+\n+  <run_depend>roscpp</run_depend>\n+  <run_depend>sensor_msgs</run_depend>\n+</package>\n\\ No newline at end of file"
+        }
+      ]
+    },
+    {
+      "author": "AmonYang2471",
+      "date": "2026-04-09T07:17:03Z",
+      "sha": "c908c6095bec882acaf5cecd26de29775bd3bc10",
+      "message": "[feat]: Support FAIRY & EMX & QNX Platform.",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "other",
+      "files": [
+        {
+          "sha": "4eeadace465023db65a63fc8ef680dfaaca5812c",
+          "filename": "src/rs_driver",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": null,
+          "raw_url": null,
+          "contents_url": "https://api.github.com/repos/RoboSense-LiDAR/rslidar_sdk/contents/src%2Frs_driver?ref=c908c6095bec882acaf5cecd26de29775bd3bc10",
+          "patch": "@@ -1 +1 @@\n-Subproject commit cd358851ab65bf57fc7e321837be2a425305b298\n+Subproject commit 4eeadace465023db65a63fc8ef680dfaaca5812c"
+        }
+      ]
+    },
+    {
+      "author": "namiota",
+      "date": "2025-01-13T10:12:47Z",
+      "sha": "addd294e8dc3a79a7fe1b67572f98c3e107c1ac4",
+      "message": "Added ros_queue_length parameter",
+      "files_changed": 3,
+      "additions": 9,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "01848d11bdaabe9e2b6b4f780c03b8ab0cc68778",
+          "filename": "config/config.yaml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/addd294e8dc3a79a7fe1b67572f98c3e107c1ac4/config%2Fconfig.yaml",
+          "raw_url": "https://github.com/RoboSense-LiDAR/rslidar_sdk/raw/addd294e8dc3a79a7fe1b67572f98c3e107c1ac4/config%2Fconfig.yaml",
+          "contents_url": "https://api.github.com/repos/RoboSense-LiDAR/rslidar_sdk/contents/config%2Fconfig.yaml?ref=addd294e8dc3a79a7fe1b67572f98c3e107c1ac4",
+          "patch": "@@ -24,3 +24,4 @@ lidar:\n       ros_recv_packet_topic: /rslidar_packets          #Topic used to receive lidar packets from ROS\n       ros_send_packet_topic: /rslidar_packets          #Topic used to send lidar packets through ROS\n       ros_send_point_cloud_topic: /rslidar_points      #Topic used to send point cloud through ROS\n+      ros_queue_length: 100                            #Topic QoS history depth"
+        },
+        {
+          "sha": "5db1c298c433d59652bdf74f22460844be19aca4",
+          "filename": "src/source/source_packet_ros.hpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "blob_url": "https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/addd294e8dc3a79a7fe1b67572f98c3e107c1ac4/src%2Fsource%2Fsource_packet_ros.hpp",
+          "raw_url": "https://github.com/RoboSense-LiDAR/rslidar_sdk/raw/addd294e8dc3a79a7fe1b67572f98c3e107c1ac4/src%2Fsource%2Fsource_packet_ros.hpp",
+          "contents_url": "https://api.github.com/repos/RoboSense-LiDAR/rslidar_sdk/contents/src%2Fsource%2Fsource_packet_ros.hpp?ref=addd294e8dc3a79a7fe1b67572f98c3e107c1ac4",
+          "patch": "@@ -325,12 +325,15 @@ inline void DestinationPacketRos::init(const YAML::Node& config)\n   yamlRead<std::string>(config[\"ros\"], \"ros_send_packet_topic\", \n       ros_send_topic, \"rslidar_packets\");\n \n+  size_t ros_queue_length;\n+  yamlRead<size_t>(config[\"ros\"], \"ros_queue_length\", ros_queue_length, 100);\n+\n   static int node_index = 0;\n   std::stringstream node_name;\n   node_name << \"rslidar_packets_destination_\" << node_index++;\n \n   node_ptr_.reset(new rclcpp::Node(node_name.str()));\n-  pkt_pub_ = node_ptr_->create_publisher<rslidar_msg::msg::RslidarPacket>(ros_send_topic, 100);\n+  pkt_pub_ = node_ptr_->create_publisher<rslidar_msg::msg::RslidarPacket>(ros_send_topic, ros_queue_length);\n }\n \n inline void DestinationPacketRos::sendPacket(const Packet& msg)"
+        },
+        {
+          "sha": "a5c18cfc55e2d083d8626885b8287e3a37fe9295",
+          "filename": "src/source/source_pointcloud_ros.hpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "blob_url": "https://github.com/RoboSense-LiDAR/rslidar_sdk/blob/addd294e8dc3a79a7fe1b67572f98c3e107c1ac4/src%2Fsource%2Fsource_pointcloud_ros.hpp",
+          "raw_url": "https://github.com/RoboSense-LiDAR/rslidar_sdk/raw/addd294e8dc3a79a7fe1b67572f98c3e107c1ac4/src%2Fsource%2Fsource_pointcloud_ros.hpp",
+          "contents_url": "https://api.github.com/repos/RoboSense-LiDAR/rslidar_sdk/contents/src%2Fsource%2Fsource_pointcloud_ros.hpp?ref=addd294e8dc3a79a7fe1b67572f98c3e107c1ac4",
+          "patch": "@@ -353,12 +353,15 @@ inline void DestinationPointCloudRos::init(const YAML::Node& config)\n   yamlRead<std::string>(config[\"ros\"], \n       \"ros_send_point_cloud_topic\", ros_send_topic, \"rslidar_points\");\n \n+  size_t ros_queue_length;\n+  yamlRead<size_t>(config[\"ros\"], \"ros_queue_length\", ros_queue_length, 100);\n+\n   static int node_index = 0;\n   std::stringstream node_name;\n   node_name << \"rslidar_points_destination_\" << node_index++;\n \n   node_ptr_.reset(new rclcpp::Node(node_name.str()));\n-  pub_ = node_ptr_->create_publisher<sensor_msgs::msg::PointCloud2>(ros_send_topic, 100);\n+  pub_ = node_ptr_->create_publisher<sensor_msgs::msg::PointCloud2>(ros_send_topic, ros_queue_length);\n }\n \n inline void DestinationPointCloudRos::sendPointCloud(const LidarPointCloudMsg& msg)"
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:30:13Z",
+    "fetched_at": "2026-10-12T15:11:06Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros-perception",
@@ -8,6 +8,326 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4548333321,
+      "number": 246,
+      "state": "open",
+      "title": "Added missing dependencies",
+      "created_at": "2026-09-16T13:47:53Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 4158826776,
+      "number": 245,
+      "state": "closed",
+      "title": "Removed manifest and move plugin declaration to cpp",
+      "created_at": "2026-07-29T08:59:28Z",
+      "closed_at": "2026-09-03T07:00:00Z",
+      "merged_at": "2026-09-03T07:00:00Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4158439454,
+      "number": 244,
+      "state": "closed",
+      "title": "Optimize include headers",
+      "created_at": "2026-07-29T08:07:37Z",
+      "closed_at": "2026-08-25T17:55:13Z",
+      "merged_at": "2026-08-25T17:55:13Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4151632111,
+      "number": 243,
+      "state": "closed",
+      "title": "Optimize OpenCV headers",
+      "created_at": "2026-07-28T13:09:27Z",
+      "closed_at": "2026-09-17T17:10:32Z",
+      "merged_at": "2026-09-17T17:10:32Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4023100477,
+      "number": 242,
+      "state": "open",
+      "title": "round trip tests",
+      "created_at": "2026-07-09T15:27:05Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 3984760534,
+      "number": 241,
+      "state": "closed",
+      "title": "Update CV aliases in favor of namespaced cv:: enum",
+      "created_at": "2026-07-03T08:57:01Z",
+      "closed_at": "2026-07-21T16:47:23Z",
+      "merged_at": "2026-07-21T16:47:23Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3984706790,
+      "number": 240,
+      "state": "open",
+      "title": "lambdas, std::span, std::format, std::shared_ptr",
+      "created_at": "2026-07-03T08:48:35Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 3984701766,
+      "number": 239,
+      "state": "closed",
+      "title": "Cpp20 modernization",
+      "created_at": "2026-07-03T08:47:50Z",
+      "closed_at": "2026-07-22T08:39:06Z",
+      "merged_at": "2026-07-22T08:39:06Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3980248612,
+      "number": 238,
+      "state": "open",
+      "title": "Add depthz_image_transport: lossless depth compression (32FC1 and 16UC1)",
+      "created_at": "2026-07-02T17:23:58Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "facontidavide"
+    },
+    {
+      "id": 3962420612,
+      "number": 236,
+      "state": "closed",
+      "title": "Update CMakeLists minimum version (backport #229)",
+      "created_at": "2026-06-30T10:34:31Z",
+      "closed_at": "2026-06-30T10:44:58Z",
+      "merged_at": "2026-06-30T10:44:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3962419985,
+      "number": 235,
+      "state": "closed",
+      "title": "Update CMakeLists minimum version (backport #229)",
+      "created_at": "2026-06-30T10:34:25Z",
+      "closed_at": "2026-06-30T10:44:57Z",
+      "merged_at": "2026-06-30T10:44:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3920846196,
+      "number": 234,
+      "state": "closed",
+      "title": "update badges on README.md (backport #227)",
+      "created_at": "2026-06-23T14:49:00Z",
+      "closed_at": "2026-06-23T15:22:47Z",
+      "merged_at": "2026-06-23T15:22:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3920845744,
+      "number": 233,
+      "state": "closed",
+      "title": "update badges on README.md (backport #227)",
+      "created_at": "2026-06-23T14:48:55Z",
+      "closed_at": "2026-06-24T06:59:14Z",
+      "merged_at": "2026-06-24T06:59:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3920845211,
+      "number": 232,
+      "state": "closed",
+      "title": "update badges on README.md (backport #227)",
+      "created_at": "2026-06-23T14:48:48Z",
+      "closed_at": "2026-06-23T15:02:35Z",
+      "merged_at": "2026-06-23T15:02:35Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3920844751,
+      "number": 231,
+      "state": "closed",
+      "title": "update badges on README.md (backport #227)",
+      "created_at": "2026-06-23T14:48:42Z",
+      "closed_at": "2026-06-23T14:49:50Z",
+      "merged_at": "2026-06-23T14:49:50Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3918990804,
+      "number": 230,
+      "state": "closed",
+      "title": "update CI (backport #228)",
+      "created_at": "2026-06-23T10:12:07Z",
+      "closed_at": "2026-06-24T08:05:59Z",
+      "merged_at": "2026-06-24T08:05:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3918985787,
+      "number": 229,
+      "state": "closed",
+      "title": "Update CMakeLists minimum version",
+      "created_at": "2026-06-23T10:11:20Z",
+      "closed_at": "2026-06-30T10:33:57Z",
+      "merged_at": "2026-06-30T10:33:57Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3918963800,
+      "number": 228,
+      "state": "closed",
+      "title": "update CI",
+      "created_at": "2026-06-23T10:07:44Z",
+      "closed_at": "2026-06-23T10:11:27Z",
+      "merged_at": "2026-06-23T10:11:27Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3918937735,
+      "number": 227,
+      "state": "closed",
+      "title": "update badges on README.md",
+      "created_at": "2026-06-23T10:03:45Z",
+      "closed_at": "2026-06-23T14:47:53Z",
+      "merged_at": "2026-06-23T14:47:53Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3912840978,
+      "number": 226,
+      "state": "closed",
+      "title": "Removed parameter event alias",
+      "created_at": "2026-06-22T14:42:28Z",
+      "closed_at": "2026-06-24T06:58:20Z",
+      "merged_at": "2026-06-24T06:58:20Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3554388254,
+      "number": 225,
+      "state": "closed",
+      "title": "fix(compressed_depth): use push_back instead of index assignment (backport #222)",
+      "created_at": "2026-04-20T07:35:03Z",
+      "closed_at": "2026-04-20T07:50:13Z",
+      "merged_at": "2026-04-20T07:50:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3554387645,
+      "number": 224,
+      "state": "closed",
+      "title": "fix(compressed_depth): use push_back instead of index assignment (backport #222)",
+      "created_at": "2026-04-20T07:34:58Z",
+      "closed_at": "2026-04-20T07:50:11Z",
+      "merged_at": "2026-04-20T07:50:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3554387166,
+      "number": 223,
+      "state": "closed",
+      "title": "fix(compressed_depth): use push_back instead of index assignment (backport #222)",
+      "created_at": "2026-04-20T07:34:53Z",
+      "closed_at": "2026-04-20T07:50:07Z",
+      "merged_at": "2026-04-20T07:50:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3547667886,
+      "number": 222,
+      "state": "closed",
+      "title": "fix(compressed_depth): use push_back instead of index assignment",
+      "created_at": "2026-04-17T21:40:35Z",
+      "closed_at": "2026-04-20T07:34:17Z",
+      "merged_at": "2026-04-20T07:34:17Z",
+      "user": "nicolasfrick"
+    },
+    {
+      "id": 3541473790,
+      "number": 221,
+      "state": "closed",
+      "title": "Removed clang warning",
+      "created_at": "2026-04-16T19:50:36Z",
+      "closed_at": "2026-06-24T06:58:00Z",
+      "merged_at": "2026-06-24T06:58:00Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3532887764,
+      "number": 220,
+      "state": "closed",
+      "title": "fix(compressed_depth): use push_back instead of index assignment",
+      "created_at": "2026-04-15T09:02:07Z",
+      "closed_at": "2026-04-17T21:44:35Z",
+      "merged_at": null,
+      "user": "nicolasfrick"
+    },
+    {
+      "id": 3517583561,
+      "number": 219,
+      "state": "closed",
+      "title": "feat: support rcl buffer type",
+      "created_at": "2026-04-11T13:12:56Z",
+      "closed_at": "2026-04-13T08:30:23Z",
+      "merged_at": "2026-04-13T08:30:23Z",
+      "user": "wep21"
+    },
+    {
+      "id": 3485538392,
+      "number": 218,
+      "state": "open",
+      "title": "Backport bayer jpeg flag #98  and uniqueptr for efficiency #216 to Jazzy",
+      "created_at": "2026-04-03T08:23:03Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "marco-ambrosio"
+    },
+    {
+      "id": 3470998090,
+      "number": 217,
+      "state": "closed",
+      "title": "Update API",
+      "created_at": "2026-03-31T09:22:36Z",
+      "closed_at": "2026-04-06T08:51:52Z",
+      "merged_at": "2026-04-06T08:51:52Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3445007097,
+      "number": 216,
+      "state": "closed",
+      "title": "Publish with uniqueptr for efficiency",
+      "created_at": "2026-03-25T12:48:06Z",
+      "closed_at": "2026-03-25T14:41:23Z",
+      "merged_at": "2026-03-25T14:41:23Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 3416153369,
+      "number": 215,
+      "state": "open",
+      "title": "Add zlib image plugin",
+      "created_at": "2026-03-18T17:37:50Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 3413833745,
+      "number": 214,
+      "state": "open",
+      "title": "Replaced the underlying zlib/deflate implementation with the actual zstd library",
+      "created_at": "2026-03-18T09:32:51Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
     {
       "id": 3172887859,
       "number": 212,

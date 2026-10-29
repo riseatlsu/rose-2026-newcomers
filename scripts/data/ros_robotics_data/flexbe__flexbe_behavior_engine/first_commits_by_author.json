@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:35:07Z",
+    "fetched_at": "2026-09-24T14:49:14Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
-    "owner": "flexbe",
-    "repo": "flexbe_behavior_engine"
+    "owner": "FlexBE",
+    "repo": "flexbe_behavior_engine",
+    "refreshed_at": "2026-09-24T14:49:14Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -5719,6 +5721,30 @@
           "blob_url": "https://github.com/FlexBE/flexbe_behavior_engine/blob/e1d08864de940675a78fa79ea5e9c7c97fd5690c/FlexBE.crx",
           "raw_url": "https://github.com/FlexBE/flexbe_behavior_engine/raw/e1d08864de940675a78fa79ea5e9c7c97fd5690c/FlexBE.crx",
           "contents_url": "https://api.github.com/repos/FlexBE/flexbe_behavior_engine/contents/FlexBE.crx?ref=e1d08864de940675a78fa79ea5e9c7c97fd5690c"
+        }
+      ]
+    },
+    {
+      "author": "miguelprada",
+      "date": "2026-03-11T14:36:20Z",
+      "sha": "86c79f4ef1814e753a746fa98bce1aa4f6658c00",
+      "message": "Use 'info(...)' instead of 'loginfo(...)' on rclpy logger",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "06561b532d89f7444efd11d4468e4ca88fb19cd9",
+          "filename": "flexbe_widget/flexbe_widget/behavior_action_server.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/FlexBE/flexbe_behavior_engine/blob/86c79f4ef1814e753a746fa98bce1aa4f6658c00/flexbe_widget%2Fflexbe_widget%2Fbehavior_action_server.py",
+          "raw_url": "https://github.com/FlexBE/flexbe_behavior_engine/raw/86c79f4ef1814e753a746fa98bce1aa4f6658c00/flexbe_widget%2Fflexbe_widget%2Fbehavior_action_server.py",
+          "contents_url": "https://api.github.com/repos/FlexBE/flexbe_behavior_engine/contents/flexbe_widget%2Fflexbe_widget%2Fbehavior_action_server.py?ref=86c79f4ef1814e753a746fa98bce1aa4f6658c00",
+          "patch": "@@ -243,4 +243,4 @@ def _state_cb(self, msg):\n         self._current_state = msg.data\n         if self._current_goal and self._current_goal.is_active:\n             self._current_goal.publish_feedback(BehaviorExecution.Feedback(current_state=self._current_state))\n-            self._node.get_logger().loginfo('Current state id = %d' % self._current_state)\n+            self._node.get_logger().info('Current state id = %d' % self._current_state)"
         }
       ]
     }

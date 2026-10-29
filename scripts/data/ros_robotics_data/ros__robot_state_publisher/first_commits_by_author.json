@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:20:43Z",
+    "fetched_at": "2026-09-24T14:53:14Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros",
-    "repo": "robot_state_publisher"
+    "repo": "robot_state_publisher",
+    "refreshed_at": "2026-09-24T14:53:14Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2753,6 +2755,138 @@
           "raw_url": "https://github.com/ros/robot_state_publisher/raw/50cb07d97261ee6b6eac32c89700e8ac0c3ea117/package.xml",
           "contents_url": "https://api.github.com/repos/ros/robot_state_publisher/contents/package.xml?ref=50cb07d97261ee6b6eac32c89700e8ac0c3ea117",
           "patch": "@@ -37,12 +37,4 @@\n   <run_depend>sensor_msgs</run_depend>\n   <run_depend>tf</run_depend> \n   <run_depend>tf_conversions</run_depend> \n-\n-  <!-- Old stack level dependencies -->\n-  <run_depend>sensor_msgs</run_depend>\n-  <run_depend>geometry</run_depend> \n-  <run_depend>robot_model</run_depend> \n-  <run_depend>ros</run_depend>\n-  <run_depend>ros_comm</run_depend> \n-\n </package>"
+        }
+      ]
+    },
+    {
+      "author": "emersonknapp",
+      "date": "2026-03-24T08:56:55Z",
+      "sha": "74e7dbac4d4e515d381f436d6106ccacb9719071",
+      "message": "Use new ROSIDL aggregate CMake target (#246)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>",
+      "files_changed": 1,
+      "additions": 8,
+      "deletions": 8,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "ad31bb37cc5e388be128ffd926606f928d22d10b",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 8,
+          "changes": 16,
+          "blob_url": "https://github.com/ros/robot_state_publisher/blob/74e7dbac4d4e515d381f436d6106ccacb9719071/CMakeLists.txt",
+          "raw_url": "https://github.com/ros/robot_state_publisher/raw/74e7dbac4d4e515d381f436d6106ccacb9719071/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros/robot_state_publisher/contents/CMakeLists.txt?ref=74e7dbac4d4e515d381f436d6106ccacb9719071",
+          "patch": "@@ -31,17 +31,17 @@ target_include_directories(${PROJECT_NAME}_node PUBLIC\n   \"$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>\"\n   \"$<INSTALL_INTERFACE:include/${PROJECT_NAME}>\")\n target_link_libraries(${PROJECT_NAME}_node PUBLIC\n-  ${builtin_interfaces_TARGETS}\n+  builtin_interfaces::builtin_interfaces\n   orocos-kdl\n-  ${rcl_interfaces_TARGETS}\n+  rcl_interfaces::rcl_interfaces\n   rclcpp::rclcpp\n-  ${sensor_msgs_TARGETS}\n-  ${std_msgs_TARGETS}\n+  sensor_msgs::sensor_msgs\n+  std_msgs::std_msgs\n   tf2_ros::tf2_ros\n   urdf::urdf\n )\n target_link_libraries(${PROJECT_NAME}_node PRIVATE\n-  ${geometry_msgs_TARGETS}\n+  geometry_msgs::geometry_msgs\n   kdl_parser::kdl_parser\n   rclcpp_components::component\n )\n@@ -89,15 +89,15 @@ if(BUILD_TESTING)\n \n   add_executable(test_two_links_moving_joint test/test_two_links_moving_joint.cpp)\n   target_include_directories(test_two_links_fixed_joint PRIVATE ${GTEST_INCLUDE_DIRS})\n-  target_link_libraries(test_two_links_moving_joint PRIVATE ${GTEST_LIBRARIES} rclcpp::rclcpp ${sensor_msgs_TARGETS} tf2_ros::tf2_ros)\n+  target_link_libraries(test_two_links_moving_joint PRIVATE ${GTEST_LIBRARIES} rclcpp::rclcpp sensor_msgs::sensor_msgs tf2_ros::tf2_ros)\n   add_launch_test(test/two_links_moving_joint-launch.py\n     ARGS \"test_exe:=$<TARGET_FILE:test_two_links_moving_joint>\")\n \n   add_executable(test_two_links_change_fixed_joint test/test_two_links_change_fixed_joint.cpp)\n   target_include_directories(test_two_links_change_fixed_joint PRIVATE ${GTEST_INCLUDE_DIRS})\n   target_link_libraries(test_two_links_change_fixed_joint PRIVATE\n     ${GTEST_LIBRARIES}\n-    ${rcl_interfaces_TARGETS}\n+    rcl_interfaces::rcl_interfaces\n     rclcpp::rclcpp\n     tf2_ros::tf2_ros\n   )\n@@ -106,7 +106,7 @@ if(BUILD_TESTING)\n \n   add_executable(test_change_mimic_joint test/test_change_mimic_joint.cpp)\n   target_include_directories(test_change_mimic_joint PRIVATE ${GTEST_INCLUDE_DIRS})\n-  target_link_libraries(test_change_mimic_joint PRIVATE ${GTEST_LIBRARIES} rclcpp::rclcpp ${rcl_interfaces_TARGETS})\n+  target_link_libraries(test_change_mimic_joint PRIVATE ${GTEST_LIBRARIES} rclcpp::rclcpp rcl_interfaces::rcl_interfaces)\n   add_launch_test(test/change_mimic_joint-launch.py\n     ARGS \"test_exe:=$<TARGET_FILE:test_change_mimic_joint>\")\n "
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2015-10-16T23:48:01Z",
+      "sha": "9e24de684f288cc2d90241d194eb9b575a26afa2",
+      "message": "Merge pull request #28 from clearpathrobotics/tf2-static\n\nPort to tf2 and enable using static broadcaster",
+      "files_changed": 8,
+      "additions": 59,
+      "deletions": 46,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "78bfa50967303aa1c0d6ab9190f7959c6e68a582",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros/robot_state_publisher/blob/9e24de684f288cc2d90241d194eb9b575a26afa2/CMakeLists.txt",
+          "raw_url": "https://github.com/ros/robot_state_publisher/raw/9e24de684f288cc2d90241d194eb9b575a26afa2/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros/robot_state_publisher/contents/CMakeLists.txt?ref=9e24de684f288cc2d90241d194eb9b575a26afa2",
+          "patch": "@@ -3,14 +3,14 @@ project(robot_state_publisher)\n \n find_package(orocos_kdl REQUIRED) \n find_package(catkin REQUIRED\n-  COMPONENTS roscpp rosconsole rostime tf tf_conversions kdl_parser cmake_modules\n+  COMPONENTS roscpp rosconsole rostime tf tf2_ros tf2_kdl kdl_parser cmake_modules\n )\n find_package(Eigen REQUIRED)\n \n catkin_package(\n   LIBRARIES ${PROJECT_NAME}_solver\n   INCLUDE_DIRS include\n-  DEPENDS roscpp rosconsole rostime tf tf_conversions kdl_parser orocos_kdl\n+  DEPENDS roscpp rosconsole rostime tf2_ros tf2_kdl kdl_parser orocos_kdl\n )\n \n include_directories(SYSTEM ${EIGEN_INCLUDE_DIRS})"
+        },
+        {
+          "sha": "c9c1b59c687540e0c3a02e75e9256fcdabe9a530",
+          "filename": "include/robot_state_publisher/joint_state_listener.h",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros/robot_state_publisher/blob/9e24de684f288cc2d90241d194eb9b575a26afa2/include%2Frobot_state_publisher%2Fjoint_state_listener.h",
+          "raw_url": "https://github.com/ros/robot_state_publisher/raw/9e24de684f288cc2d90241d194eb9b575a26afa2/include%2Frobot_state_publisher%2Fjoint_state_listener.h",
+          "contents_url": "https://api.github.com/repos/ros/robot_state_publisher/contents/include%2Frobot_state_publisher%2Fjoint_state_listener.h?ref=9e24de684f288cc2d90241d194eb9b575a26afa2",
+          "patch": "@@ -74,6 +74,7 @@ class JointStateListener{\n   ros::Time last_callback_time_;\n   std::map<std::string, ros::Time> last_publish_time_;\n   MimicMap mimic_;\n+  bool use_tf_static_;\n \n };\n }"
+        },
+        {
+          "sha": "05b6d4d00767c4daa6546dd35fcc1fb604d7ec01",
+          "filename": "include/robot_state_publisher/robot_state_publisher.h",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 5,
+          "changes": 16,
+          "blob_url": "https://github.com/ros/robot_state_publisher/blob/9e24de684f288cc2d90241d194eb9b575a26afa2/include%2Frobot_state_publisher%2Frobot_state_publisher.h",
+          "raw_url": "https://github.com/ros/robot_state_publisher/raw/9e24de684f288cc2d90241d194eb9b575a26afa2/include%2Frobot_state_publisher%2Frobot_state_publisher.h",
+          "contents_url": "https://api.github.com/repos/ros/robot_state_publisher/contents/include%2Frobot_state_publisher%2Frobot_state_publisher.h?ref=9e24de684f288cc2d90241d194eb9b575a26afa2",
+          "patch": "@@ -40,8 +40,9 @@\n #include <ros/ros.h>\n #include <boost/scoped_ptr.hpp>\n #include <tf/tf.h>\n-#include <tf/transform_broadcaster.h>\n #include <urdf/model.h>\n+#include <tf2_ros/static_transform_broadcaster.h>\n+#include <tf2_ros/transform_broadcaster.h>\n #include <kdl/frames.hpp>\n #include <kdl/segment.hpp>\n #include <kdl/tree.hpp>\n@@ -63,27 +64,32 @@ class RobotStatePublisher\n {\n public:\n   /** Constructor\n-   * \\param tree The kinematic model of a robot, represented by a KDL Tree \n+   * \\param tree The kinematic model of a robot, represented by a KDL Tree\n    */\n   RobotStatePublisher(const KDL::Tree& tree, const urdf::Model& model = urdf::Model());\n \n   /// Destructor\n   ~RobotStatePublisher(){};\n \n-  /** Publish transforms to tf \n-   * \\param joint_positions A map of joint names and joint positions. \n+  /** Publish transforms to tf\n+   * \\param joint_positions A map of joint names and joint positions.\n    * \\param time The time at which the joint positions were recorded\n    */\n   void publishTransforms(const std::map<std::string, double>& joint_positions, const ros::Time& time, const std::string& tf_prefix);\n-  void publishFixedTransforms(const std::string& tf_prefix);\n+  void publishFixedTransforms(const std::string& tf_prefix, bool use_tf_static);\n \n private:\n   void addChildren(const KDL::SegmentMap::const_iterator segment);\n \n \n   std::map<std::string, SegmentPair> segments_, segments_fixed_;\n+<<<<<<< HEAD\n   tf::TransformBroadcaster tf_broadcaster_;\n   const urdf::Model& model_;\n+=======\n+  tf2_ros::TransformBroadcaster tf_broadcaster_;\n+  tf2_ros::StaticTransformBroadcaster static_tf_broadcaster_;\n+>>>>>>> Port to tf2 and enable using static broadcaster\n };\n \n "
+        },
+        {
+          "sha": "79f0e7b09ad3ef6e430451fec124462d6164fdb3",
+          "filename": "include/robot_state_publisher/treefksolverposfull_recursive.hpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/ros/robot_state_publisher/blob/9e24de684f288cc2d90241d194eb9b575a26afa2/include%2Frobot_state_publisher%2Ftreefksolverposfull_recursive.hpp",
+          "raw_url": "https://github.com/ros/robot_state_publisher/raw/9e24de684f288cc2d90241d194eb9b575a26afa2/include%2Frobot_state_publisher%2Ftreefksolverposfull_recursive.hpp",
+          "contents_url": "https://api.github.com/repos/ros/robot_state_publisher/contents/include%2Frobot_state_publisher%2Ftreefksolverposfull_recursive.hpp?ref=9e24de684f288cc2d90241d194eb9b575a26afa2",
+          "patch": "@@ -24,7 +24,7 @@\n #define KDLTREEFKSOLVERPOSFULL_RECURSIVE_HPP\n \n #include <kdl/tree.hpp>\n-#include <tf/transform_datatypes.h>\n+#include <tf2/transform_datatypes.h>\n \n \n namespace KDL {\n@@ -36,12 +36,12 @@ class TreeFkSolverPosFull_recursive\n   TreeFkSolverPosFull_recursive(const Tree& _tree);\n   ~TreeFkSolverPosFull_recursive();\n \n-  int JntToCart(const std::map<std::string, double>& q_in, std::map<std::string, tf::Stamped<Frame> >& p_out, bool flatten_tree=true);\n+  int JntToCart(const std::map<std::string, double>& q_in, std::map<std::string, tf2::Stamped<Frame> >& p_out, bool flatten_tree=true);\n \n private:\n   void addFrameToMap(const std::map<std::string, double>& q_in, \n-\t\t     std::map<std::string, tf::Stamped<KDL::Frame> >& p_out,\n-\t\t     const tf::Stamped<KDL::Frame>& previous_frame,\n+\t\t     std::map<std::string, tf2::Stamped<KDL::Frame> >& p_out,\n+\t\t     const tf2::Stamped<KDL::Frame>& previous_frame,\n \t\t     const SegmentMap::const_iterator this_segment,\n \t\t     bool flatten_tree);\n "
+        },
+        {
+          "sha": "cdcb7d6596571c2c892d0c0a13d7ad1e0e791196",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2,
+          "changes": 6,
+          "blob_url": "https://github.com/ros/robot_state_publisher/blob/9e24de684f288cc2d90241d194eb9b575a26afa2/package.xml",
+          "raw_url": "https://github.com/ros/robot_state_publisher/raw/9e24de684f288cc2d90241d194eb9b575a26afa2/package.xml",
+          "contents_url": "https://api.github.com/repos/ros/robot_state_publisher/contents/package.xml?ref=9e24de684f288cc2d90241d194eb9b575a26afa2",
+          "patch": "@@ -28,7 +28,8 @@\n   <build_depend>rostime</build_depend>\n   <build_depend>sensor_msgs</build_depend>\n   <build_depend>tf</build_depend>\n-  <build_depend>tf_conversions</build_depend>\n+  <build_depend>tf2_ros</build_depend>\n+  <build_depend>tf2_kdl</build_depend>\n   <build_depend>cmake_modules</build_depend>\n \n   <run_depend>catkin</run_depend>\n@@ -40,5 +41,6 @@\n   <run_depend>rostime</run_depend>\n   <run_depend>sensor_msgs</run_depend>\n   <run_depend>tf</run_depend>\n-  <run_depend>tf_conversions</run_depend>\n+  <run_depend>tf2_ros</run_depend>\n+  <run_depend>tf2_kdl</run_depend>\n </package>"
+        },
+        {
+          "sha": "e64005f9dee5b55de57274d4f6540818f6b570a2",
+          "filename": "src/joint_state_listener.cpp",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 2,
+          "changes": 7,
+          "blob_url": "https://github.com/ros/robot_state_publisher/blob/9e24de684f288cc2d90241d194eb9b575a26afa2/src%2Fjoint_state_listener.cpp",
+          "raw_url": "https://github.com/ros/robot_state_publisher/raw/9e24de684f288cc2d90241d194eb9b575a26afa2/src%2Fjoint_state_listener.cpp",
+          "contents_url": "https://api.github.com/repos/ros/robot_state_publisher/contents/src%2Fjoint_state_listener.cpp?ref=9e24de684f288cc2d90241d194eb9b575a26afa2",
+          "patch": "@@ -56,6 +56,8 @@ JointStateListener::JointStateListener(const KDL::Tree& tree, const MimicMap& m,\n   // set publish frequency\n   double publish_freq;\n   n_tilde.param(\"publish_frequency\", publish_freq, 50.0);\n+  // set whether to use the /tf_static latched static transform broadcaster\n+  n_tilde.param(\"use_tf_static\", use_tf_static_, false);\n   // get the tf_prefix parameter from the closest namespace\n   std::string tf_prefix_key;\n   n_tilde.searchParam(\"tf_prefix\", tf_prefix_key);\n@@ -66,7 +68,8 @@ JointStateListener::JointStateListener(const KDL::Tree& tree, const MimicMap& m,\n   joint_state_sub_ = n.subscribe(\"joint_states\", 1, &JointStateListener::callbackJointState, this);\n \n   // trigger to publish fixed joints\n-  timer_ = n_tilde.createTimer(publish_interval_, &JointStateListener::callbackFixedJoint, this);\n+  // if using static transform broadcaster, this will be a oneshot trigger and only run once\n+  timer_ = n_tilde.createTimer(publish_interval_, &JointStateListener::callbackFixedJoint, this, use_tf_static_);\n \n };\n \n@@ -77,7 +80,7 @@ JointStateListener::~JointStateListener()\n \n void JointStateListener::callbackFixedJoint(const ros::TimerEvent& e)\n {\n-  state_publisher_.publishFixedTransforms(tf_prefix_);\n+  state_publisher_.publishFixedTransforms(tf_prefix_, use_tf_static_);\n }\n \n void JointStateListener::callbackJointState(const JointStateConstPtr& state)"
+        },
+        {
+          "sha": "4eac04b93d4422e1366ffdb2324d2b54df282ec7",
+          "filename": "src/robot_state_publisher.cpp",
+          "status": "modified",
+          "additions": 24,
+          "deletions": 23,
+          "changes": 47,
+          "blob_url": "https://github.com/ros/robot_state_publisher/blob/9e24de684f288cc2d90241d194eb9b575a26afa2/src%2Frobot_state_publisher.cpp",
+          "raw_url": "https://github.com/ros/robot_state_publisher/raw/9e24de684f288cc2d90241d194eb9b575a26afa2/src%2Frobot_state_publisher.cpp",
+          "contents_url": "https://api.github.com/repos/ros/robot_state_publisher/contents/src%2Frobot_state_publisher.cpp?ref=9e24de684f288cc2d90241d194eb9b575a26afa2",
+          "patch": "@@ -1,13 +1,13 @@\n /*********************************************************************\n  * Software License Agreement (BSD License)\n- * \n+ *\n  *  Copyright (c) 2008, Willow Garage, Inc.\n  *  All rights reserved.\n- * \n+ *\n  *  Redistribution and use in source and binary forms, with or without\n  *  modification, are permitted provided that the following conditions\n  *  are met:\n- * \n+ *\n  *   * Redistributions of source code must retain the above copyright\n  *     notice, this list of conditions and the following disclaimer.\n  *   * Redistributions in binary form must reproduce the above\n@@ -17,7 +17,7 @@\n  *   * Neither the name of the Willow Garage nor the names of its\n  *     contributors may be used to endorse or promote products derived\n  *     from this software without specific prior written permission.\n- * \n+ *\n  *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n  *  \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n  *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS\n@@ -36,7 +36,9 @@\n \n #include \"robot_state_publisher/robot_state_publisher.h\"\n #include <kdl/frames_io.hpp>\n-#include <tf_conversions/tf_kdl.h>\n+#include <geometry_msgs/TransformStamped.h>\n+#include <tf2_kdl/tf2_kdl.h>\n+\n \n using namespace std;\n using namespace ros;\n@@ -84,43 +86,42 @@ namespace robot_state_publisher{\n   void RobotStatePublisher::publishTransforms(const map<string, double>& joint_positions, const Time& time, const std::string& tf_prefix)\n   {\n     ROS_DEBUG(\"Publishing transforms for moving joints\");\n-    std::vector<tf::StampedTransform> tf_transforms;\n-    tf::StampedTransform tf_transform;\n-    tf_transform.stamp_ = time;\n+    std::vector<geometry_msgs::TransformStamped> tf_transforms;\n \n     // loop over all joints\n     for (map<string, double>::const_iterator jnt=joint_positions.begin(); jnt != joint_positions.end(); jnt++){\n       std::map<std::string, SegmentPair>::const_iterator seg = segments_.find(jnt->first);\n       if (seg != segments_.end()){\n-        tf::transformKDLToTF(seg->second.segment.pose(jnt->second), tf_transform);    \n-        tf_transform.frame_id_ = tf::resolve(tf_prefix, seg->second.root);\n-        tf_transform.child_frame_id_ = tf::resolve(tf_prefix, seg->second.tip);\n+        geometry_msgs::TransformStamped tf_transform = tf2::kdlToTransform(seg->second.segment.pose(jnt->second));\n+        tf_transform.header.stamp = time;\n+        tf_transform.header.frame_id = tf::resolve(tf_prefix, seg->second.root);\n+        tf_transform.child_frame_id = tf::resolve(tf_prefix, seg->second.tip);\n         tf_transforms.push_back(tf_transform);\n       }\n     }\n     tf_broadcaster_.sendTransform(tf_transforms);\n   }\n \n-\n   // publish fixed transforms\n-  void RobotStatePublisher::publishFixedTransforms(const std::string& tf_prefix)\n+  void RobotStatePublisher::publishFixedTransforms(const std::string& tf_prefix, bool use_tf_static)\n   {\n     ROS_DEBUG(\"Publishing transforms for fixed joints\");\n-    std::vector<tf::StampedTransform> tf_transforms;\n-    tf::StampedTransform tf_transform;\n-    tf_transform.stamp_ = ros::Time::now()+ros::Duration(0.5);  // future publish by 0.5 seconds\n+    std::vector<geometry_msgs::TransformStamped> tf_transforms;\n+    geometry_msgs::TransformStamped tf_transform;\n \n     // loop over all fixed segments\n     for (map<string, SegmentPair>::const_iterator seg=segments_fixed_.begin(); seg != segments_fixed_.end(); seg++){\n-      tf::transformKDLToTF(seg->second.segment.pose(0), tf_transform);    \n-      tf_transform.frame_id_ = tf::resolve(tf_prefix, seg->second.root);\n-      tf_transform.child_frame_id_ = tf::resolve(tf_prefix, seg->second.tip);\n+      geometry_msgs::TransformStamped tf_transform = tf2::kdlToTransform(seg->second.segment.pose(0));\n+      tf_transform.header.stamp = ros::Time::now();\n+      tf_transform.header.frame_id = tf::resolve(tf_prefix, seg->second.root);\n+      tf_transform.child_frame_id = tf::resolve(tf_prefix, seg->second.tip);\n       tf_transforms.push_back(tf_transform);\n     }\n-    tf_broadcaster_.sendTransform(tf_transforms);\n+    if(use_tf_static){\n+      static_tf_broadcaster_.sendTransform(tf_transforms);\n+    }else{\n+      tf_broadcaster_.sendTransform(tf_transforms);\n+    }\n   }\n \n }\n-\n-\n-"
+        },
+        {
+          "sha": "2cf771c10e656246806aa88f8a56ba2c62b9a024",
+          "filename": "src/treefksolverposfull_recursive.cpp",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 8,
+          "changes": 16,
+          "blob_url": "https://github.com/ros/robot_state_publisher/blob/9e24de684f288cc2d90241d194eb9b575a26afa2/src%2Ftreefksolverposfull_recursive.cpp",
+          "raw_url": "https://github.com/ros/robot_state_publisher/raw/9e24de684f288cc2d90241d194eb9b575a26afa2/src%2Ftreefksolverposfull_recursive.cpp",
+          "contents_url": "https://api.github.com/repos/ros/robot_state_publisher/contents/src%2Ftreefksolverposfull_recursive.cpp?ref=9e24de684f288cc2d90241d194eb9b575a26afa2",
+          "patch": "@@ -39,12 +39,12 @@ TreeFkSolverPosFull_recursive::~TreeFkSolverPosFull_recursive()\n }\n \n \n-int TreeFkSolverPosFull_recursive::JntToCart(const map<string, double>& q_in, map<string, tf::Stamped<Frame> >& p_out, bool flatten_tree)\n+int TreeFkSolverPosFull_recursive::JntToCart(const map<string, double>& q_in, map<string, tf2::Stamped<Frame> >& p_out, bool flatten_tree)\n {      \n   // clear output\n   p_out.clear();\n \n-  addFrameToMap(q_in, p_out, tf::Stamped<KDL::Frame>(KDL::Frame::Identity(), ros::Time(), GetTreeElementSegment(tree.getRootSegment()->second).getName()),\n+  addFrameToMap(q_in, p_out, tf2::Stamped<KDL::Frame>(KDL::Frame::Identity(), ros::Time(), GetTreeElementSegment(tree.getRootSegment()->second).getName()),\n                 tree.getRootSegment(), flatten_tree);\n \n   return 0;\n@@ -53,13 +53,13 @@ int TreeFkSolverPosFull_recursive::JntToCart(const map<string, double>& q_in, ma\n \n \t\t\t\t\t     \n void TreeFkSolverPosFull_recursive::addFrameToMap(const map<string, double>& q_in, \n-\t\t\t\t\t\t  map<string, tf::Stamped<Frame> >& p_out,\n-\t\t\t\t\t\t  const tf::Stamped<KDL::Frame>& previous_frame,\n+\t\t\t\t\t\t  map<string, tf2::Stamped<Frame> >& p_out,\n+\t\t\t\t\t\t  const tf2::Stamped<KDL::Frame>& previous_frame,\n \t\t\t\t\t\t  const SegmentMap::const_iterator this_segment,\n \t\t\t\t\t\t  bool flatten_tree)\n {\n   // get pose of this segment\n-  tf::Stamped<KDL::Frame> this_frame;\n+  tf2::Stamped<KDL::Frame> this_frame;\n   double jnt_p = 0;\n   if (GetTreeElementSegment(this_segment->second).getJoint().getType() != Joint::None){\n     map<string, double>::const_iterator jnt_pos = q_in.find(GetTreeElementSegment(this_segment->second).getJoint().getName());\n@@ -69,18 +69,18 @@ void TreeFkSolverPosFull_recursive::addFrameToMap(const map<string, double>& q_i\n     }\n     jnt_p = jnt_pos->second;\n   }\n-  this_frame = tf::Stamped<KDL::Frame>(previous_frame * GetTreeElementSegment(this_segment->second).pose(jnt_p), ros::Time(), previous_frame.frame_id_);\n+  this_frame = tf2::Stamped<KDL::Frame>(previous_frame * GetTreeElementSegment(this_segment->second).pose(jnt_p), ros::Time(), previous_frame.frame_id_);\n \n   if (this_segment->first != tree.getRootSegment()->first)\n-    p_out.insert(make_pair(this_segment->first, tf::Stamped<KDL::Frame>(this_frame, ros::Time(), previous_frame.frame_id_)));\n+    p_out.insert(make_pair(this_segment->first, tf2::Stamped<KDL::Frame>(this_frame, ros::Time(), previous_frame.frame_id_)));\n \n   // get poses of child segments\n   for (vector<SegmentMap::const_iterator>::const_iterator child = GetTreeElementChildren(this_segment->second).begin();\n         child != GetTreeElementChildren(this_segment->second).end(); child++){\n     if (flatten_tree)\n       addFrameToMap(q_in, p_out, this_frame, *child, flatten_tree);\n     else\n-      addFrameToMap(q_in, p_out, tf::Stamped<KDL::Frame>(KDL::Frame::Identity(), ros::Time(), this_segment->first), *child, flatten_tree);\n+      addFrameToMap(q_in, p_out, tf2::Stamped<KDL::Frame>(KDL::Frame::Identity(), ros::Time(), this_segment->first), *child, flatten_tree);\n   }      \n }\n "
         }
       ]
     }

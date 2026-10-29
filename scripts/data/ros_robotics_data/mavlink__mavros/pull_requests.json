@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:49:38Z",
+    "fetched_at": "2026-10-12T15:11:36Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "mavlink",
@@ -8,6 +8,1836 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4805249408,
+      "number": 2316,
+      "state": "open",
+      "title": "sys_time: keep the timesync offset signed",
+      "created_at": "2026-10-09T19:59:18Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "spurnvoj"
+    },
+    {
+      "id": 4796316995,
+      "number": 2315,
+      "state": "open",
+      "title": "mavros: break the Router–Endpoint ownership cycle",
+      "created_at": "2026-10-09T05:17:14Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "yeseorizi"
+    },
+    {
+      "id": 4796305657,
+      "number": 2314,
+      "state": "open",
+      "title": "mavros: handle context shutdown during delayed UAS startup",
+      "created_at": "2026-10-09T05:15:51Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "yeseorizi"
+    },
+    {
+      "id": 4795706396,
+      "number": 2313,
+      "state": "open",
+      "title": "build(deps-dev): bump ruff from 0.16.9 to 0.16.10 in /tools",
+      "created_at": "2026-10-09T03:44:45Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4795705251,
+      "number": 2312,
+      "state": "open",
+      "title": "build(deps-dev): bump mypy from 2.3.1 to 2.4.0 in /tools",
+      "created_at": "2026-10-09T03:44:34Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4652698116,
+      "number": 2309,
+      "state": "closed",
+      "title": "mavros: re-apply process parameter sources to plugin sub-nodes (#2294)",
+      "created_at": "2026-09-27T08:38:52Z",
+      "closed_at": "2026-09-27T09:09:17Z",
+      "merged_at": "2026-09-27T09:09:17Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4647197977,
+      "number": 2308,
+      "state": "closed",
+      "title": "fix(gimbal_control): guard frame_id/tf_frame_id against data race",
+      "created_at": "2026-09-26T13:07:25Z",
+      "closed_at": "2026-09-27T06:37:48Z",
+      "merged_at": "2026-09-27T06:37:48Z",
+      "user": "webzuweb"
+    },
+    {
+      "id": 4638309418,
+      "number": 2307,
+      "state": "closed",
+      "title": "fix(launch): wire up respawn_mavros arg in node.launch",
+      "created_at": "2026-09-25T13:06:44Z",
+      "closed_at": "2026-09-27T09:18:55Z",
+      "merged_at": "2026-09-27T09:18:55Z",
+      "user": "webzuweb"
+    },
+    {
+      "id": 4633773671,
+      "number": 2306,
+      "state": "closed",
+      "title": "build(deps): bump fastcrc from 0.3.6 to 0.5.0 in /docs",
+      "created_at": "2026-09-25T03:44:14Z",
+      "closed_at": "2026-09-27T06:28:37Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4633770346,
+      "number": 2305,
+      "state": "closed",
+      "title": "build(deps): bump ast-serialize from 0.11.0 to 0.11.2 in /docs",
+      "created_at": "2026-09-25T03:43:46Z",
+      "closed_at": "2026-09-27T06:28:36Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4633769522,
+      "number": 2304,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.16.7 to 0.16.8 in /tools",
+      "created_at": "2026-09-25T03:43:39Z",
+      "closed_at": "2026-09-27T06:29:26Z",
+      "merged_at": "2026-09-27T06:29:26Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4633767665,
+      "number": 2303,
+      "state": "closed",
+      "title": "build(deps): bump ruff from 0.16.6 to 0.16.8 in /docs",
+      "created_at": "2026-09-25T03:43:24Z",
+      "closed_at": "2026-09-27T06:28:36Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4633766655,
+      "number": 2302,
+      "state": "closed",
+      "title": "build(deps): bump urllib3 from 2.7.0 to 2.8.0 in /docs",
+      "created_at": "2026-09-25T03:43:15Z",
+      "closed_at": "2026-09-27T06:28:35Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4565218213,
+      "number": 2300,
+      "state": "closed",
+      "title": "build(deps): bump ruff from 0.16.6 to 0.16.7 in /docs",
+      "created_at": "2026-09-18T03:43:49Z",
+      "closed_at": "2026-09-25T03:43:27Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4565217313,
+      "number": 2299,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.16.6 to 0.16.7 in /tools",
+      "created_at": "2026-09-18T03:43:39Z",
+      "closed_at": "2026-09-18T08:10:55Z",
+      "merged_at": "2026-09-18T08:10:55Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4565216875,
+      "number": 2298,
+      "state": "closed",
+      "title": "build(deps): bump ast-serialize from 0.11.0 to 0.11.1 in /docs",
+      "created_at": "2026-09-18T03:43:35Z",
+      "closed_at": "2026-09-25T03:43:48Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4539622315,
+      "number": 2296,
+      "state": "open",
+      "title": "github: convert the issue template to ROS2 issue forms",
+      "created_at": "2026-09-15T17:07:43Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "laelliott"
+    },
+    {
+      "id": 4502319177,
+      "number": 2292,
+      "state": "closed",
+      "title": "build(deps): bump docutils from 0.22.4 to 0.23 in /docs",
+      "created_at": "2026-09-11T03:43:32Z",
+      "closed_at": "2026-09-27T06:28:34Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4486995172,
+      "number": 2291,
+      "state": "closed",
+      "title": "Add mode parser for Flix autopilot",
+      "created_at": "2026-09-09T16:11:23Z",
+      "closed_at": "2026-09-16T06:43:29Z",
+      "merged_at": "2026-09-16T06:43:28Z",
+      "user": "okalachev"
+    },
+    {
+      "id": 4482240851,
+      "number": 2290,
+      "state": "closed",
+      "title": "libmavconn: fix IoContextRunner self-close lifetime and restart (fix #2275)",
+      "created_at": "2026-09-09T07:18:28Z",
+      "closed_at": "2026-09-09T07:37:16Z",
+      "merged_at": "2026-09-09T07:37:16Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4481939299,
+      "number": 2289,
+      "state": "closed",
+      "title": "plugins: fix cmd/command service deadlocks and const shared_ptr deprecation warnings",
+      "created_at": "2026-09-09T06:38:52Z",
+      "closed_at": "2026-09-09T06:59:17Z",
+      "merged_at": "2026-09-09T06:59:16Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4481303156,
+      "number": 2288,
+      "state": "closed",
+      "title": "Dep update",
+      "created_at": "2026-09-09T05:00:46Z",
+      "closed_at": "2026-09-09T05:16:54Z",
+      "merged_at": "2026-09-09T05:16:54Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4479314288,
+      "number": 2287,
+      "state": "closed",
+      "title": "Add missing test_depend on ament_cmake_google_benchmark to libmavconn",
+      "created_at": "2026-09-08T22:57:35Z",
+      "closed_at": "2026-09-09T06:35:55Z",
+      "merged_at": "2026-09-09T06:35:55Z",
+      "user": "christophebedard"
+    },
+    {
+      "id": 4438995799,
+      "number": 2284,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.16.2 to 0.16.5 in /tools",
+      "created_at": "2026-09-04T03:43:43Z",
+      "closed_at": "2026-09-09T05:19:05Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4381579329,
+      "number": 2283,
+      "state": "closed",
+      "title": "build(deps): bump ruff from 0.16.2 to 0.16.4 in /docs",
+      "created_at": "2026-08-28T03:44:47Z",
+      "closed_at": "2026-09-09T05:19:34Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4381578972,
+      "number": 2282,
+      "state": "closed",
+      "title": "build(deps-dev): bump mkdocstrings-python from 2.0.5 to 2.0.7 in /tools",
+      "created_at": "2026-08-28T03:44:41Z",
+      "closed_at": "2026-09-09T05:19:23Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4381578463,
+      "number": 2281,
+      "state": "closed",
+      "title": "build(deps-dev): bump mypy from 2.3.0 to 2.3.1 in /tools",
+      "created_at": "2026-08-28T03:44:34Z",
+      "closed_at": "2026-09-09T05:19:17Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4381577807,
+      "number": 2279,
+      "state": "closed",
+      "title": "build(deps): bump charset-normalizer from 3.5.0 to 3.5.1 in /docs",
+      "created_at": "2026-08-28T03:44:24Z",
+      "closed_at": "2026-09-09T05:19:04Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4381577803,
+      "number": 2280,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.16.2 to 0.16.4 in /tools",
+      "created_at": "2026-08-28T03:44:24Z",
+      "closed_at": "2026-09-04T03:43:47Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4381577307,
+      "number": 2278,
+      "state": "closed",
+      "title": "build(deps): bump idna from 3.18 to 3.19 in /docs",
+      "created_at": "2026-08-28T03:44:17Z",
+      "closed_at": "2026-09-09T05:19:00Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4381576736,
+      "number": 2277,
+      "state": "closed",
+      "title": "build(deps): bump mkdocstrings-python from 2.0.5 to 2.0.7 in /docs",
+      "created_at": "2026-08-28T03:44:08Z",
+      "closed_at": "2026-09-09T05:18:57Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4381575100,
+      "number": 2276,
+      "state": "closed",
+      "title": "build(deps): bump actions/stale from 10 to 11",
+      "created_at": "2026-08-28T03:43:43Z",
+      "closed_at": "2026-09-09T06:36:18Z",
+      "merged_at": "2026-09-09T06:36:18Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4337917014,
+      "number": 2274,
+      "state": "closed",
+      "title": "github: automate stale issue cleanup",
+      "created_at": "2026-08-22T10:38:15Z",
+      "closed_at": "2026-08-22T10:43:54Z",
+      "merged_at": "2026-08-22T10:43:54Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4337878682,
+      "number": 2273,
+      "state": "closed",
+      "title": "extras: fix mount diagnostic clock source",
+      "created_at": "2026-08-22T10:23:11Z",
+      "closed_at": "2026-08-22T10:43:37Z",
+      "merged_at": "2026-08-22T10:43:37Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4337753135,
+      "number": 2272,
+      "state": "closed",
+      "title": "extras: fix HIL_GPS over-scaling and expose id/yaw (fix #2090)",
+      "created_at": "2026-08-22T09:36:25Z",
+      "closed_at": "2026-08-22T09:55:49Z",
+      "merged_at": "2026-08-22T09:55:49Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4337680229,
+      "number": 2271,
+      "state": "closed",
+      "title": "mavros: fix duplicated namespace in launch files",
+      "created_at": "2026-08-22T09:13:30Z",
+      "closed_at": "2026-08-22T09:40:02Z",
+      "merged_at": "2026-08-22T09:40:02Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4337644575,
+      "number": 2270,
+      "state": "closed",
+      "title": "libmavconn: fix serial baudrate parsing above uint16",
+      "created_at": "2026-08-22T09:03:57Z",
+      "closed_at": "2026-08-22T09:40:36Z",
+      "merged_at": "2026-08-22T09:40:36Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4328556369,
+      "number": 2269,
+      "state": "closed",
+      "title": "build(deps): bump platformdirs from 4.11.0 to 4.11.3 in /docs",
+      "created_at": "2026-08-21T03:44:48Z",
+      "closed_at": "2026-09-09T05:18:58Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4328555733,
+      "number": 2268,
+      "state": "closed",
+      "title": "build(deps): bump ruff from 0.16.2 to 0.16.3 in /docs",
+      "created_at": "2026-08-21T03:44:41Z",
+      "closed_at": "2026-08-28T03:44:50Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4328555366,
+      "number": 2267,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.16.2 to 0.16.3 in /tools",
+      "created_at": "2026-08-21T03:44:36Z",
+      "closed_at": "2026-08-28T03:44:28Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4328554123,
+      "number": 2266,
+      "state": "closed",
+      "title": "build(deps): bump charset-normalizer from 3.4.9 to 3.5.0 in /docs",
+      "created_at": "2026-08-21T03:44:22Z",
+      "closed_at": "2026-08-21T06:57:50Z",
+      "merged_at": "2026-08-21T06:57:50Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4276759486,
+      "number": 2264,
+      "state": "closed",
+      "title": "build(deps): bump docutils from 0.22.4 to 0.23 in /docs",
+      "created_at": "2026-08-14T03:43:34Z",
+      "closed_at": "2026-08-14T06:46:10Z",
+      "merged_at": "2026-08-14T06:46:10Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4241999524,
+      "number": 2261,
+      "state": "closed",
+      "title": "Fix fake GPS velocity frame and COG units",
+      "created_at": "2026-08-10T05:28:19Z",
+      "closed_at": "2026-09-09T08:19:50Z",
+      "merged_at": "2026-09-09T08:19:50Z",
+      "user": "Daniiiil1"
+    },
+    {
+      "id": 4234670792,
+      "number": 2260,
+      "state": "closed",
+      "title": "Fix deprecations",
+      "created_at": "2026-08-08T13:28:52Z",
+      "closed_at": "2026-08-08T14:18:08Z",
+      "merged_at": "2026-08-08T14:18:08Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4229433253,
+      "number": 2259,
+      "state": "closed",
+      "title": "docs: refresh, refactor extractor",
+      "created_at": "2026-08-07T14:59:02Z",
+      "closed_at": "2026-08-08T09:56:37Z",
+      "merged_at": "2026-08-08T09:56:37Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4228362127,
+      "number": 2258,
+      "state": "closed",
+      "title": "Plugin tests",
+      "created_at": "2026-08-07T12:20:25Z",
+      "closed_at": "2026-08-07T14:37:33Z",
+      "merged_at": "2026-08-07T14:37:33Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4225471329,
+      "number": 2257,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.16.0 to 0.16.1 in /tools",
+      "created_at": "2026-08-07T03:43:48Z",
+      "closed_at": "2026-08-07T10:53:29Z",
+      "merged_at": "2026-08-07T10:53:29Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4221767109,
+      "number": 2256,
+      "state": "closed",
+      "title": "Optimize MAVROS router and MAVConn send path",
+      "created_at": "2026-08-06T14:27:42Z",
+      "closed_at": "2026-08-07T10:52:36Z",
+      "merged_at": "2026-08-07T10:52:36Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4221174643,
+      "number": 2255,
+      "state": "closed",
+      "title": "build(deps): bump click from 8.4.1 to 8.4.2 in /docs",
+      "created_at": "2026-08-06T13:14:22Z",
+      "closed_at": "2026-08-07T10:53:51Z",
+      "merged_at": "2026-08-07T10:53:51Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4221173880,
+      "number": 2254,
+      "state": "closed",
+      "title": "build(deps): bump markdown-exec from 1.12.1 to 1.12.3 in /docs",
+      "created_at": "2026-08-06T13:14:16Z",
+      "closed_at": "2026-08-07T10:54:36Z",
+      "merged_at": "2026-08-07T10:54:36Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4221173391,
+      "number": 2253,
+      "state": "closed",
+      "title": "build(deps): bump mkdocstrings from 1.0.3 to 1.0.6 in /docs",
+      "created_at": "2026-08-06T13:14:12Z",
+      "closed_at": "2026-08-07T10:54:59Z",
+      "merged_at": "2026-08-07T10:54:59Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4221172959,
+      "number": 2252,
+      "state": "closed",
+      "title": "build(deps): bump coverage from 7.14.0 to 7.15.2 in /docs",
+      "created_at": "2026-08-06T13:14:09Z",
+      "closed_at": "2026-08-07T10:55:31Z",
+      "merged_at": "2026-08-07T10:55:31Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4221172034,
+      "number": 2251,
+      "state": "closed",
+      "title": "build(deps): bump ruff from 0.15.14 to 0.16.0 in /docs",
+      "created_at": "2026-08-06T13:14:01Z",
+      "closed_at": "2026-08-07T10:55:18Z",
+      "merged_at": "2026-08-07T10:55:18Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4207145106,
+      "number": 2250,
+      "state": "closed",
+      "title": "Try optimize",
+      "created_at": "2026-08-04T21:06:21Z",
+      "closed_at": "2026-08-06T13:12:45Z",
+      "merged_at": "2026-08-06T13:12:45Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4189418790,
+      "number": 2249,
+      "state": "closed",
+      "title": "Lyrical: try new executor",
+      "created_at": "2026-08-02T18:29:57Z",
+      "closed_at": "2026-08-04T19:45:59Z",
+      "merged_at": "2026-08-04T19:45:59Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4188823685,
+      "number": 2248,
+      "state": "closed",
+      "title": "Fix flaky ci",
+      "created_at": "2026-08-02T15:26:19Z",
+      "closed_at": "2026-08-02T16:26:34Z",
+      "merged_at": "2026-08-02T16:26:34Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4174855847,
+      "number": 2247,
+      "state": "closed",
+      "title": "build(deps): bump mkdocstrings-python from 2.0.3 to 2.0.5 in /docs",
+      "created_at": "2026-07-31T03:43:41Z",
+      "closed_at": "2026-07-31T07:23:56Z",
+      "merged_at": "2026-07-31T07:23:56Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4174855531,
+      "number": 2246,
+      "state": "closed",
+      "title": "build(deps): bump griffe from 2.0.2 to 2.1.0 in /docs",
+      "created_at": "2026-07-31T03:43:36Z",
+      "closed_at": "2026-07-31T07:24:06Z",
+      "merged_at": "2026-07-31T07:24:06Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4174855268,
+      "number": 2245,
+      "state": "closed",
+      "title": "build(deps): bump lxml from 6.1.0 to 6.1.1 in /docs",
+      "created_at": "2026-07-31T03:43:31Z",
+      "closed_at": "2026-07-31T07:24:15Z",
+      "merged_at": "2026-07-31T07:24:15Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4174854481,
+      "number": 2244,
+      "state": "closed",
+      "title": "build(deps): bump certifi from 2026.5.20 to 2026.7.22 in /docs",
+      "created_at": "2026-07-31T03:43:21Z",
+      "closed_at": "2026-07-31T07:24:23Z",
+      "merged_at": "2026-07-31T07:24:23Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4174854308,
+      "number": 2243,
+      "state": "closed",
+      "title": "build(deps): bump platformdirs from 4.9.4 to 4.11.0 in /docs",
+      "created_at": "2026-07-31T03:43:18Z",
+      "closed_at": "2026-07-31T07:24:32Z",
+      "merged_at": "2026-07-31T07:24:32Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4172888949,
+      "number": 2242,
+      "state": "closed",
+      "title": "extras: polish terrain protocol integration (PR #2137 followup)",
+      "created_at": "2026-07-30T20:49:55Z",
+      "closed_at": "2026-08-02T14:13:37Z",
+      "merged_at": "2026-08-02T14:13:37Z",
+      "user": "vooon"
+    },
+    {
+      "id": 4148227836,
+      "number": 2241,
+      "state": "closed",
+      "title": "build(deps): bump pymdown-extensions from 10.21.3 to 11.0 in /tools",
+      "created_at": "2026-07-28T04:26:01Z",
+      "closed_at": "2026-07-28T11:45:37Z",
+      "merged_at": "2026-07-28T11:45:37Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4121724864,
+      "number": 2240,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.20 to 0.16.0 in /tools",
+      "created_at": "2026-07-24T03:44:09Z",
+      "closed_at": "2026-07-28T11:45:26Z",
+      "merged_at": "2026-07-28T11:45:26Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4121723817,
+      "number": 2239,
+      "state": "closed",
+      "title": "build(deps-dev): bump mkdocs-material from 9.7.6 to 9.7.7 in /tools",
+      "created_at": "2026-07-24T03:43:55Z",
+      "closed_at": "2026-07-28T11:45:16Z",
+      "merged_at": "2026-07-28T11:45:16Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4073544007,
+      "number": 2238,
+      "state": "closed",
+      "title": "build(deps-dev): bump mypy from 2.1.0 to 2.3.0 in /tools",
+      "created_at": "2026-07-17T03:44:05Z",
+      "closed_at": "2026-07-28T11:45:07Z",
+      "merged_at": "2026-07-28T11:45:07Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4073543265,
+      "number": 2237,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.20 to 0.15.22 in /tools",
+      "created_at": "2026-07-17T03:43:55Z",
+      "closed_at": "2026-07-24T03:44:11Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4051552894,
+      "number": 2236,
+      "state": "closed",
+      "title": "Replace REQUEST_AUTOPILOT_CAPACITIES (deprecated) by REQUEST_MESSAGE",
+      "created_at": "2026-07-14T10:13:04Z",
+      "closed_at": "2026-07-15T14:17:49Z",
+      "merged_at": "2026-07-15T14:17:49Z",
+      "user": "Vicidel"
+    },
+    {
+      "id": 4026612367,
+      "number": 2235,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.20 to 0.15.21 in /tools",
+      "created_at": "2026-07-10T03:44:12Z",
+      "closed_at": "2026-07-17T03:43:58Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4026611040,
+      "number": 2234,
+      "state": "closed",
+      "title": "build(deps-dev): bump mypy from 2.1.0 to 2.2.0 in /tools",
+      "created_at": "2026-07-10T03:43:51Z",
+      "closed_at": "2026-07-17T03:44:08Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4026610354,
+      "number": 2233,
+      "state": "closed",
+      "title": "build(deps-dev): bump markdown-exec from 1.12.1 to 1.12.3 in /tools",
+      "created_at": "2026-07-10T03:43:38Z",
+      "closed_at": "2026-07-28T11:44:58Z",
+      "merged_at": "2026-07-28T11:44:58Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3995984342,
+      "number": 2232,
+      "state": "closed",
+      "title": "frame_tf: fix quaternion_to_rpy yaw folding past 180° (eulerAngles clamping)",
+      "created_at": "2026-07-06T04:16:30Z",
+      "closed_at": "2026-07-07T10:05:40Z",
+      "merged_at": "2026-07-07T10:05:40Z",
+      "user": "odraudE31"
+    },
+    {
+      "id": 3983164535,
+      "number": 2231,
+      "state": "closed",
+      "title": "build(deps): bump packaging from 26.0 to 26.2 in /docs",
+      "created_at": "2026-07-03T03:43:38Z",
+      "closed_at": "2026-07-28T11:44:33Z",
+      "merged_at": "2026-07-28T11:44:33Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3983164407,
+      "number": 2230,
+      "state": "closed",
+      "title": "build(deps): bump typing-extensions from 4.15.0 to 4.16.0 in /docs",
+      "created_at": "2026-07-03T03:43:35Z",
+      "closed_at": "2026-07-28T11:44:23Z",
+      "merged_at": "2026-07-28T11:44:23Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3983164286,
+      "number": 2229,
+      "state": "closed",
+      "title": "build(deps): bump mkdocs-material from 9.7.2 to 9.7.6 in /docs",
+      "created_at": "2026-07-03T03:43:33Z",
+      "closed_at": "2026-07-28T11:44:15Z",
+      "merged_at": "2026-07-28T11:44:15Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3983163655,
+      "number": 2228,
+      "state": "closed",
+      "title": "build(deps): bump pymdown-extensions from 10.21.3 to 11.0.1 in /docs",
+      "created_at": "2026-07-03T03:43:27Z",
+      "closed_at": "2026-07-28T11:44:03Z",
+      "merged_at": "2026-07-28T11:44:03Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3983163492,
+      "number": 2227,
+      "state": "closed",
+      "title": "build(deps): bump mkdocs-get-deps from 0.2.0 to 0.2.2 in /docs",
+      "created_at": "2026-07-03T03:43:23Z",
+      "closed_at": "2026-07-28T11:43:54Z",
+      "merged_at": "2026-07-28T11:43:53Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3947240309,
+      "number": 2226,
+      "state": "closed",
+      "title": "global_position: fix ENU velocity conversion",
+      "created_at": "2026-06-27T10:12:02Z",
+      "closed_at": "2026-06-27T12:15:00Z",
+      "merged_at": "2026-06-27T12:15:00Z",
+      "user": "beniaminopozzan"
+    },
+    {
+      "id": 3939744653,
+      "number": 2225,
+      "state": "closed",
+      "title": "build(deps-dev): bump pytest from 9.0.3 to 9.1.1 in /tools",
+      "created_at": "2026-06-26T03:43:41Z",
+      "closed_at": "2026-06-26T11:48:19Z",
+      "merged_at": "2026-06-26T11:48:19Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3939744323,
+      "number": 2224,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.14 to 0.15.20 in /tools",
+      "created_at": "2026-06-26T03:43:34Z",
+      "closed_at": "2026-06-26T11:47:48Z",
+      "merged_at": "2026-06-26T11:47:48Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3939743769,
+      "number": 2223,
+      "state": "closed",
+      "title": "build(deps-dev): bump mkdocstrings-python from 2.0.3 to 2.0.5 in /tools",
+      "created_at": "2026-06-26T03:43:23Z",
+      "closed_at": "2026-06-26T11:48:04Z",
+      "merged_at": "2026-06-26T11:48:04Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3939742391,
+      "number": 2222,
+      "state": "closed",
+      "title": "build(deps): bump actions/cache from 5 to 6",
+      "created_at": "2026-06-26T03:42:53Z",
+      "closed_at": "2026-06-26T11:47:08Z",
+      "merged_at": "2026-06-26T11:47:08Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3907664623,
+      "number": 2221,
+      "state": "closed",
+      "title": "mavros_extras: Fix dangling pointers and uninitialized memory with Eigen",
+      "created_at": "2026-06-21T19:20:02Z",
+      "closed_at": "2026-06-22T06:42:45Z",
+      "merged_at": "2026-06-22T06:42:45Z",
+      "user": "klaxalk"
+    },
+    {
+      "id": 3899894804,
+      "number": 2220,
+      "state": "closed",
+      "title": "libmavconn: refactored deprecated asio API",
+      "created_at": "2026-06-19T16:38:58Z",
+      "closed_at": "2026-06-20T14:13:55Z",
+      "merged_at": "2026-06-20T14:13:55Z",
+      "user": "klaxalk"
+    },
+    {
+      "id": 3895979732,
+      "number": 2219,
+      "state": "closed",
+      "title": "build(deps-dev): bump pytest from 9.0.3 to 9.1.0 in /tools",
+      "created_at": "2026-06-19T03:44:16Z",
+      "closed_at": "2026-06-26T03:43:44Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3895978771,
+      "number": 2218,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.14 to 0.15.18 in /tools",
+      "created_at": "2026-06-19T03:44:00Z",
+      "closed_at": "2026-06-26T03:43:37Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3895975852,
+      "number": 2217,
+      "state": "closed",
+      "title": "build(deps): bump actions/checkout from 6 to 7",
+      "created_at": "2026-06-19T03:43:03Z",
+      "closed_at": "2026-06-26T11:50:22Z",
+      "merged_at": "2026-06-26T11:50:22Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3851959765,
+      "number": 2215,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.14 to 0.15.17 in /tools",
+      "created_at": "2026-06-12T03:43:46Z",
+      "closed_at": "2026-06-19T03:44:03Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3851958960,
+      "number": 2214,
+      "state": "closed",
+      "title": "build(deps-dev): bump mkdocstrings-python from 2.0.3 to 2.0.4 in /tools",
+      "created_at": "2026-06-12T03:43:33Z",
+      "closed_at": "2026-06-26T03:43:26Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3807550565,
+      "number": 2213,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.14 to 0.15.16 in /tools",
+      "created_at": "2026-06-05T03:43:31Z",
+      "closed_at": "2026-06-12T03:43:49Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3785325130,
+      "number": 2212,
+      "state": "open",
+      "title": "Fix high CPU usage in sys_time plugin",
+      "created_at": "2026-06-02T03:44:33Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "loigaak"
+    },
+    {
+      "id": 3766346575,
+      "number": 2211,
+      "state": "closed",
+      "title": "build(deps): bump certifi from 2026.2.25 to 2026.5.20 in /docs",
+      "created_at": "2026-05-29T03:47:11Z",
+      "closed_at": "2026-06-26T11:49:17Z",
+      "merged_at": "2026-06-26T11:49:17Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3766346087,
+      "number": 2210,
+      "state": "closed",
+      "title": "build(deps): bump snowballstemmer from 3.0.1 to 3.1.0 in /docs",
+      "created_at": "2026-05-29T03:47:07Z",
+      "closed_at": "2026-06-26T11:49:02Z",
+      "merged_at": "2026-06-26T11:49:02Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3766345672,
+      "number": 2209,
+      "state": "closed",
+      "title": "build(deps): bump idna from 3.15 to 3.17 in /docs",
+      "created_at": "2026-05-29T03:47:00Z",
+      "closed_at": "2026-06-26T11:49:31Z",
+      "merged_at": "2026-06-26T11:49:31Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3766345375,
+      "number": 2208,
+      "state": "closed",
+      "title": "build(deps): bump requests from 2.33.1 to 2.34.2 in /docs",
+      "created_at": "2026-05-29T03:46:54Z",
+      "closed_at": "2026-06-26T11:49:44Z",
+      "merged_at": "2026-06-26T11:49:44Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3766345057,
+      "number": 2207,
+      "state": "closed",
+      "title": "build(deps): bump click from 8.3.1 to 8.4.1 in /docs",
+      "created_at": "2026-05-29T03:46:50Z",
+      "closed_at": "2026-06-26T11:50:02Z",
+      "merged_at": "2026-06-26T11:50:02Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3766343704,
+      "number": 2206,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.14 to 0.15.15 in /tools",
+      "created_at": "2026-05-29T03:46:29Z",
+      "closed_at": "2026-06-05T03:43:34Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3740524622,
+      "number": 2205,
+      "state": "closed",
+      "title": "CI: add Lyrical",
+      "created_at": "2026-05-25T07:46:49Z",
+      "closed_at": "2026-06-27T12:13:03Z",
+      "merged_at": "2026-06-27T12:13:03Z",
+      "user": "vooon"
+    },
+    {
+      "id": 3727791362,
+      "number": 2204,
+      "state": "closed",
+      "title": "build(deps-dev): bump mypy from 1.20.1 to 2.1.0 in /tools",
+      "created_at": "2026-05-22T03:46:03Z",
+      "closed_at": "2026-05-22T07:52:39Z",
+      "merged_at": "2026-05-22T07:52:39Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3727791343,
+      "number": 2203,
+      "state": "closed",
+      "title": "build(deps): bump ruff from 0.15.9 to 0.15.14 in /docs",
+      "created_at": "2026-05-22T03:46:03Z",
+      "closed_at": "2026-05-22T07:52:53Z",
+      "merged_at": "2026-05-22T07:52:53Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3727790805,
+      "number": 2202,
+      "state": "closed",
+      "title": "build(deps): bump backrefs from 6.2 to 7.0 in /docs",
+      "created_at": "2026-05-22T03:45:53Z",
+      "closed_at": "2026-05-22T07:53:05Z",
+      "merged_at": "2026-05-22T07:53:05Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3727790769,
+      "number": 2201,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.11 to 0.15.14 in /tools",
+      "created_at": "2026-05-22T03:45:52Z",
+      "closed_at": "2026-05-22T07:53:17Z",
+      "merged_at": "2026-05-22T07:53:17Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3727790426,
+      "number": 2200,
+      "state": "closed",
+      "title": "build(deps): bump coverage from 7.13.5 to 7.14.0 in /docs",
+      "created_at": "2026-05-22T03:45:48Z",
+      "closed_at": "2026-05-22T07:53:26Z",
+      "merged_at": "2026-05-22T07:53:26Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3727790134,
+      "number": 2199,
+      "state": "closed",
+      "title": "build(deps): bump griffe from 2.0.1 to 2.0.2 in /docs",
+      "created_at": "2026-05-22T03:45:42Z",
+      "closed_at": "2026-05-22T07:53:35Z",
+      "merged_at": "2026-05-22T07:53:35Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3727789628,
+      "number": 2198,
+      "state": "closed",
+      "title": "build(deps): bump mypy from 1.19.1 to 2.1.0 in /docs",
+      "created_at": "2026-05-22T03:45:35Z",
+      "closed_at": "2026-05-22T07:53:44Z",
+      "merged_at": "2026-05-22T07:53:44Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3712389995,
+      "number": 2196,
+      "state": "closed",
+      "title": "build(deps): bump idna from 3.11 to 3.15 in /tools",
+      "created_at": "2026-05-19T22:20:31Z",
+      "closed_at": "2026-05-20T07:09:18Z",
+      "merged_at": "2026-05-20T07:09:18Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3712061328,
+      "number": 2195,
+      "state": "closed",
+      "title": "build(deps): bump idna from 3.11 to 3.15 in /docs",
+      "created_at": "2026-05-19T21:14:12Z",
+      "closed_at": "2026-05-20T07:09:34Z",
+      "merged_at": "2026-05-20T07:09:34Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3711968920,
+      "number": 2194,
+      "state": "closed",
+      "title": "build(deps): bump pymdown-extensions from 10.20.1 to 10.21.3 in /tools",
+      "created_at": "2026-05-19T20:57:11Z",
+      "closed_at": "2026-05-20T07:09:51Z",
+      "merged_at": "2026-05-20T07:09:51Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3711934676,
+      "number": 2193,
+      "state": "closed",
+      "title": "build(deps): bump pymdown-extensions from 10.16.1 to 10.21.3 in /docs",
+      "created_at": "2026-05-19T20:51:08Z",
+      "closed_at": "2026-05-20T07:10:08Z",
+      "merged_at": "2026-05-20T07:10:07Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3669764439,
+      "number": 2192,
+      "state": "closed",
+      "title": "mavros: validate plugin list patterns",
+      "created_at": "2026-05-12T15:18:10Z",
+      "closed_at": "2026-05-14T07:13:25Z",
+      "merged_at": "2026-05-14T07:13:25Z",
+      "user": "apples-kksk"
+    },
+    {
+      "id": 3663700034,
+      "number": 2191,
+      "state": "closed",
+      "title": "build(deps): bump urllib3 from 2.6.3 to 2.7.0 in /tools",
+      "created_at": "2026-05-11T18:28:52Z",
+      "closed_at": "2026-05-20T07:10:24Z",
+      "merged_at": "2026-05-20T07:10:24Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3662883273,
+      "number": 2190,
+      "state": "closed",
+      "title": "build(deps): bump urllib3 from 2.6.3 to 2.7.0 in /docs",
+      "created_at": "2026-05-11T16:04:18Z",
+      "closed_at": "2026-05-20T07:10:40Z",
+      "merged_at": "2026-05-20T07:10:40Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3659252534,
+      "number": 2189,
+      "state": "closed",
+      "title": "mavros: make UAS executor threads configurable",
+      "created_at": "2026-05-11T04:36:50Z",
+      "closed_at": "2026-05-23T15:37:31Z",
+      "merged_at": null,
+      "user": "jacog2"
+    },
+    {
+      "id": 3564435909,
+      "number": 2187,
+      "state": "closed",
+      "title": "build(deps): bump lxml from 6.0.2 to 6.1.0 in /tools",
+      "created_at": "2026-04-21T22:59:43Z",
+      "closed_at": "2026-05-20T07:10:58Z",
+      "merged_at": "2026-05-20T07:10:57Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3564407058,
+      "number": 2186,
+      "state": "closed",
+      "title": "build(deps): bump lxml from 6.0.2 to 6.1.0 in /docs",
+      "created_at": "2026-04-21T22:49:28Z",
+      "closed_at": "2026-05-20T07:11:13Z",
+      "merged_at": "2026-05-20T07:11:13Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3546066141,
+      "number": 2185,
+      "state": "closed",
+      "title": "fix: use dedicated callback group for blocking services",
+      "created_at": "2026-04-17T15:13:13Z",
+      "closed_at": "2026-04-18T09:18:20Z",
+      "merged_at": "2026-04-18T09:18:19Z",
+      "user": "Luka-Filipovic"
+    },
+    {
+      "id": 3543006264,
+      "number": 2184,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.8 to 0.15.11 in /tools",
+      "created_at": "2026-04-17T03:45:42Z",
+      "closed_at": "2026-05-20T07:11:39Z",
+      "merged_at": "2026-05-20T07:11:39Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3543005654,
+      "number": 2183,
+      "state": "closed",
+      "title": "build(deps-dev): bump mypy from 1.19.1 to 1.20.1 in /tools",
+      "created_at": "2026-04-17T03:45:30Z",
+      "closed_at": "2026-05-20T07:11:55Z",
+      "merged_at": "2026-05-20T07:11:55Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3526179290,
+      "number": 2182,
+      "state": "closed",
+      "title": "build(deps): bump pytest from 9.0.2 to 9.0.3 in /docs",
+      "created_at": "2026-04-14T02:38:32Z",
+      "closed_at": "2026-05-20T07:12:11Z",
+      "merged_at": "2026-05-20T07:12:11Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3511951434,
+      "number": 2181,
+      "state": "closed",
+      "title": "build(deps-dev): bump pytest from 9.0.2 to 9.0.3 in /tools",
+      "created_at": "2026-04-10T03:45:47Z",
+      "closed_at": "2026-05-20T07:12:26Z",
+      "merged_at": "2026-05-20T07:12:26Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3511950837,
+      "number": 2180,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.8 to 0.15.10 in /tools",
+      "created_at": "2026-04-10T03:45:34Z",
+      "closed_at": "2026-04-17T03:45:45Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3486264701,
+      "number": 2179,
+      "state": "closed",
+      "title": "bugfix: ftp reads return empty",
+      "created_at": "2026-04-03T13:02:50Z",
+      "closed_at": "2026-04-04T12:46:28Z",
+      "merged_at": "2026-04-04T12:46:28Z",
+      "user": "tonygoldman"
+    },
+    {
+      "id": 3484917330,
+      "number": 2178,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.8 to 0.15.9 in /tools",
+      "created_at": "2026-04-03T03:45:36Z",
+      "closed_at": "2026-04-10T03:45:36Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3484917181,
+      "number": 2177,
+      "state": "closed",
+      "title": "build(deps): bump mkdocstrings from 0.30.1 to 1.0.3 in /docs",
+      "created_at": "2026-04-03T03:45:32Z",
+      "closed_at": "2026-05-20T07:13:04Z",
+      "merged_at": "2026-05-20T07:13:04Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3484916958,
+      "number": 2176,
+      "state": "closed",
+      "title": "build(deps): bump ruff from 0.15.8 to 0.15.9 in /docs",
+      "created_at": "2026-04-03T03:45:26Z",
+      "closed_at": "2026-05-20T07:12:50Z",
+      "merged_at": "2026-05-20T07:12:50Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3484916869,
+      "number": 2175,
+      "state": "closed",
+      "title": "build(deps-dev): bump mypy from 1.19.1 to 1.20.0 in /tools",
+      "created_at": "2026-04-03T03:45:23Z",
+      "closed_at": "2026-04-17T03:45:32Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3484916629,
+      "number": 2174,
+      "state": "closed",
+      "title": "build(deps): bump requests from 2.33.0 to 2.33.1 in /docs",
+      "created_at": "2026-04-03T03:45:16Z",
+      "closed_at": "2026-05-20T07:13:19Z",
+      "merged_at": "2026-05-20T07:13:18Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3484916411,
+      "number": 2173,
+      "state": "closed",
+      "title": "build(deps): bump coverage from 7.13.4 to 7.13.5 in /docs",
+      "created_at": "2026-04-03T03:45:10Z",
+      "closed_at": "2026-05-20T07:13:33Z",
+      "merged_at": "2026-05-20T07:13:33Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3483271542,
+      "number": 2172,
+      "state": "closed",
+      "title": "Bugfix: Update fake_gps.cpp to use libraries in tf2_eigen",
+      "created_at": "2026-04-02T17:10:02Z",
+      "closed_at": "2026-04-19T15:24:21Z",
+      "merged_at": "2026-04-19T15:24:21Z",
+      "user": "benjaminholdennearearth"
+    },
+    {
+      "id": 3468604757,
+      "number": 2171,
+      "state": "closed",
+      "title": "build(deps): bump pygments from 2.19.2 to 2.20.0 in /tools",
+      "created_at": "2026-03-30T20:17:13Z",
+      "closed_at": "2026-05-20T07:13:52Z",
+      "merged_at": "2026-05-20T07:13:52Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3468367820,
+      "number": 2170,
+      "state": "closed",
+      "title": "build(deps): bump pygments from 2.19.2 to 2.20.0 in /docs",
+      "created_at": "2026-03-30T19:29:12Z",
+      "closed_at": "2026-05-20T07:14:07Z",
+      "merged_at": "2026-05-20T07:14:07Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3454924912,
+      "number": 2169,
+      "state": "closed",
+      "title": "build(deps-dev): bump pytest-cov from 7.0.0 to 7.1.0 in /tools",
+      "created_at": "2026-03-27T03:45:32Z",
+      "closed_at": "2026-03-27T09:58:56Z",
+      "merged_at": "2026-03-27T09:58:56Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3454924561,
+      "number": 2168,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.7 to 0.15.8 in /tools",
+      "created_at": "2026-03-27T03:45:21Z",
+      "closed_at": "2026-03-27T09:58:48Z",
+      "merged_at": "2026-03-27T09:58:48Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3454924478,
+      "number": 2167,
+      "state": "closed",
+      "title": "build(deps): bump ruff from 0.15.7 to 0.15.8 in /docs",
+      "created_at": "2026-03-27T03:45:19Z",
+      "closed_at": "2026-03-27T09:58:39Z",
+      "merged_at": "2026-03-27T09:58:39Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3454924061,
+      "number": 2166,
+      "state": "closed",
+      "title": "build(deps): bump pytest-cov from 7.0.0 to 7.1.0 in /docs",
+      "created_at": "2026-03-27T03:45:08Z",
+      "closed_at": "2026-03-27T09:58:23Z",
+      "merged_at": "2026-03-27T09:58:23Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3454923905,
+      "number": 2165,
+      "state": "closed",
+      "title": "build(deps): bump griffe-fieldz from 0.4.0 to 0.5.0 in /docs",
+      "created_at": "2026-03-27T03:45:03Z",
+      "closed_at": "2026-03-27T09:58:14Z",
+      "merged_at": "2026-03-27T09:58:14Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3454923817,
+      "number": 2164,
+      "state": "closed",
+      "title": "build(deps): bump griffe from 2.0.0 to 2.0.1 in /docs",
+      "created_at": "2026-03-27T03:45:01Z",
+      "closed_at": "2026-03-27T09:58:06Z",
+      "merged_at": "2026-03-27T09:58:06Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3452175609,
+      "number": 2163,
+      "state": "closed",
+      "title": "build(deps): bump requests from 2.32.5 to 2.33.0 in /tools",
+      "created_at": "2026-03-26T15:26:30Z",
+      "closed_at": "2026-03-27T09:57:42Z",
+      "merged_at": "2026-03-27T09:57:42Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3452115894,
+      "number": 2162,
+      "state": "closed",
+      "title": "build(deps): bump requests from 2.32.5 to 2.33.0 in /docs",
+      "created_at": "2026-03-26T15:15:31Z",
+      "closed_at": "2026-03-27T09:57:35Z",
+      "merged_at": "2026-03-27T09:57:35Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3448837309,
+      "number": 2161,
+      "state": "closed",
+      "title": "Fix missing semicolon in tools/plugin_doc_extract.cpp",
+      "created_at": "2026-03-26T03:48:17Z",
+      "closed_at": "2026-03-27T09:56:22Z",
+      "merged_at": "2026-03-27T09:56:22Z",
+      "user": "MathewHobson03"
+    },
+    {
+      "id": 3448541910,
+      "number": 2160,
+      "state": "closed",
+      "title": "fix: std::future_error in command.cpp when the set_value() promise called twice",
+      "created_at": "2026-03-26T02:08:50Z",
+      "closed_at": "2026-03-27T09:54:35Z",
+      "merged_at": "2026-03-27T09:54:35Z",
+      "user": "Lexciese"
+    },
+    {
+      "id": 3423090876,
+      "number": 2158,
+      "state": "closed",
+      "title": "build(deps): bump attrs from 25.4.0 to 26.1.0 in /docs",
+      "created_at": "2026-03-20T03:45:26Z",
+      "closed_at": "2026-03-20T09:01:17Z",
+      "merged_at": "2026-03-20T09:01:17Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3423090699,
+      "number": 2157,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.6 to 0.15.7 in /tools",
+      "created_at": "2026-03-20T03:45:19Z",
+      "closed_at": "2026-03-20T09:00:56Z",
+      "merged_at": "2026-03-20T09:00:56Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3423090657,
+      "number": 2156,
+      "state": "closed",
+      "title": "build(deps): bump charset-normalizer from 3.4.4 to 3.4.6 in /docs",
+      "created_at": "2026-03-20T03:45:17Z",
+      "closed_at": "2026-03-20T09:00:44Z",
+      "merged_at": "2026-03-20T09:00:44Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3423090354,
+      "number": 2155,
+      "state": "closed",
+      "title": "build(deps): bump griffe-typingdoc from 0.2.9 to 0.3.1 in /docs",
+      "created_at": "2026-03-20T03:45:12Z",
+      "closed_at": "2026-03-20T09:00:33Z",
+      "merged_at": "2026-03-20T09:00:33Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3423090238,
+      "number": 2154,
+      "state": "closed",
+      "title": "build(deps): bump attrs from 25.4.0 to 26.1.0 in /tools",
+      "created_at": "2026-03-20T03:45:08Z",
+      "closed_at": "2026-03-20T09:00:24Z",
+      "merged_at": "2026-03-20T09:00:23Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3423090223,
+      "number": 2153,
+      "state": "closed",
+      "title": "build(deps): bump markdown-exec from 1.11.0 to 1.12.1 in /docs",
+      "created_at": "2026-03-20T03:45:07Z",
+      "closed_at": "2026-03-20T09:00:10Z",
+      "merged_at": "2026-03-20T09:00:10Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3423090012,
+      "number": 2152,
+      "state": "closed",
+      "title": "build(deps-dev): bump mkdocs-material from 9.7.5 to 9.7.6 in /tools",
+      "created_at": "2026-03-20T03:45:02Z",
+      "closed_at": "2026-03-20T09:00:00Z",
+      "merged_at": "2026-03-20T09:00:00Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3423089976,
+      "number": 2151,
+      "state": "closed",
+      "title": "build(deps): bump ruff from 0.14.1 to 0.15.7 in /docs",
+      "created_at": "2026-03-20T03:45:01Z",
+      "closed_at": "2026-03-20T08:59:49Z",
+      "merged_at": "2026-03-20T08:59:49Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3397215964,
+      "number": 2150,
+      "state": "closed",
+      "title": "Global position: handle ECEF conversion failures",
+      "created_at": "2026-03-13T21:51:38Z",
+      "closed_at": "2026-03-14T07:51:47Z",
+      "merged_at": "2026-03-14T07:51:47Z",
+      "user": "JonasPerolini"
+    },
+    {
+      "id": 3397173796,
+      "number": 2149,
+      "state": "closed",
+      "title": "Sys status: add mutex to M_VehicleInfo vehicles unordered map",
+      "created_at": "2026-03-13T21:37:55Z",
+      "closed_at": "2026-03-14T07:50:01Z",
+      "merged_at": "2026-03-14T07:50:01Z",
+      "user": "JonasPerolini"
+    },
+    {
+      "id": 3396747351,
+      "number": 2148,
+      "state": "closed",
+      "title": "Odom plugin, reject observations with invalid static transforms",
+      "created_at": "2026-03-13T19:31:13Z",
+      "closed_at": "2026-03-14T07:45:39Z",
+      "merged_at": "2026-03-14T07:45:39Z",
+      "user": "JonasPerolini"
+    },
+    {
+      "id": 3393005966,
+      "number": 2147,
+      "state": "closed",
+      "title": "build(deps-dev): bump mkdocs-material from 9.7.4 to 9.7.5 in /tools",
+      "created_at": "2026-03-13T03:45:43Z",
+      "closed_at": "2026-03-13T08:51:26Z",
+      "merged_at": "2026-03-13T08:51:26Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3393005756,
+      "number": 2146,
+      "state": "closed",
+      "title": "build(deps): bump griffe-sphinx from 0.1.0 to 0.2.1 in /docs",
+      "created_at": "2026-03-13T03:45:37Z",
+      "closed_at": "2026-03-13T08:51:41Z",
+      "merged_at": "2026-03-13T08:51:41Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3393005616,
+      "number": 2145,
+      "state": "closed",
+      "title": "build(deps): bump fieldz from 0.1.3 to 0.2.0 in /docs",
+      "created_at": "2026-03-13T03:45:33Z",
+      "closed_at": "2026-03-13T08:51:52Z",
+      "merged_at": "2026-03-13T08:51:52Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3393005502,
+      "number": 2144,
+      "state": "closed",
+      "title": "build(deps): bump pytest from 8.4.2 to 9.0.2 in /docs",
+      "created_at": "2026-03-13T03:45:30Z",
+      "closed_at": "2026-03-13T08:52:04Z",
+      "merged_at": "2026-03-13T08:52:04Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3393005454,
+      "number": 2143,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.5 to 0.15.6 in /tools",
+      "created_at": "2026-03-13T03:45:28Z",
+      "closed_at": "2026-03-13T08:52:18Z",
+      "merged_at": "2026-03-13T08:52:18Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3393005319,
+      "number": 2142,
+      "state": "closed",
+      "title": "build(deps): bump docutils from 0.21.2 to 0.22.4 in /docs",
+      "created_at": "2026-03-13T03:45:24Z",
+      "closed_at": "2026-03-13T08:52:30Z",
+      "merged_at": "2026-03-13T08:52:30Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3393005068,
+      "number": 2141,
+      "state": "closed",
+      "title": "build(deps): bump platformdirs from 4.9.2 to 4.9.4 in /docs",
+      "created_at": "2026-03-13T03:45:17Z",
+      "closed_at": "2026-03-13T08:52:44Z",
+      "merged_at": "2026-03-13T08:52:44Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3382708916,
+      "number": 2140,
+      "state": "closed",
+      "title": "Protect against access to empty param list",
+      "created_at": "2026-03-11T08:03:24Z",
+      "closed_at": "2026-03-11T14:51:32Z",
+      "merged_at": "2026-03-11T14:51:32Z",
+      "user": "JonasPerolini"
+    },
+    {
+      "id": 3380406594,
+      "number": 2139,
+      "state": "closed",
+      "title": "UAS class, stop thread executor before plugin and subscriptions begin tearing down",
+      "created_at": "2026-03-10T19:39:46Z",
+      "closed_at": "2026-03-11T14:54:50Z",
+      "merged_at": "2026-03-11T14:54:50Z",
+      "user": "JonasPerolini"
+    },
+    {
+      "id": 3375016195,
+      "number": 2138,
+      "state": "closed",
+      "title": "Fix mavros_router segfault with mutex on remote_addrs",
+      "created_at": "2026-03-09T19:16:31Z",
+      "closed_at": "2026-03-10T17:12:27Z",
+      "merged_at": "2026-03-10T17:12:27Z",
+      "user": "JonasPerolini"
+    },
+    {
+      "id": 3374683222,
+      "number": 2137,
+      "state": "closed",
+      "title": "TERRAIN Protocol Integration",
+      "created_at": "2026-03-09T17:51:19Z",
+      "closed_at": "2026-07-29T15:00:53Z",
+      "merged_at": "2026-07-29T15:00:53Z",
+      "user": "zekesarosi"
+    },
+    {
+      "id": 3370078965,
+      "number": 2136,
+      "state": "closed",
+      "title": "fix: Out-of-Bounds Write and Divide-by-Zero Bugs Found in...",
+      "created_at": "2026-03-08T16:12:10Z",
+      "closed_at": "2026-03-10T07:59:23Z",
+      "merged_at": "2026-03-10T07:59:23Z",
+      "user": "OnlyTerp"
+    },
+    {
+      "id": 3361997183,
+      "number": 2135,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.4 to 0.15.5 in /tools",
+      "created_at": "2026-03-06T03:45:46Z",
+      "closed_at": "2026-03-06T13:56:02Z",
+      "merged_at": "2026-03-06T13:56:01Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3361996833,
+      "number": 2134,
+      "state": "closed",
+      "title": "build(deps-dev): bump mkdocs-material from 9.7.2 to 9.7.4 in /tools",
+      "created_at": "2026-03-06T03:45:36Z",
+      "closed_at": "2026-03-06T13:56:14Z",
+      "merged_at": "2026-03-06T13:56:14Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3361996662,
+      "number": 2133,
+      "state": "closed",
+      "title": "build(deps): bump packaging from 25.0 to 26.0 in /docs",
+      "created_at": "2026-03-06T03:45:29Z",
+      "closed_at": "2026-03-06T13:56:25Z",
+      "merged_at": "2026-03-06T13:56:25Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3361996586,
+      "number": 2132,
+      "state": "closed",
+      "title": "build(deps): bump babel from 2.17.0 to 2.18.0 in /docs",
+      "created_at": "2026-03-06T03:45:26Z",
+      "closed_at": "2026-03-06T13:56:37Z",
+      "merged_at": "2026-03-06T13:56:37Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3361996525,
+      "number": 2131,
+      "state": "closed",
+      "title": "build(deps): bump mypy from 1.18.2 to 1.19.1 in /docs",
+      "created_at": "2026-03-06T03:45:24Z",
+      "closed_at": "2026-03-06T13:56:47Z",
+      "merged_at": "2026-03-06T13:56:47Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3361996377,
+      "number": 2130,
+      "state": "closed",
+      "title": "build(deps): bump imagesize from 1.4.1 to 2.0.0 in /docs",
+      "created_at": "2026-03-06T03:45:19Z",
+      "closed_at": "2026-03-06T13:57:01Z",
+      "merged_at": "2026-03-06T13:57:00Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3361996277,
+      "number": 2129,
+      "state": "closed",
+      "title": "build(deps): bump griffe from 1.14.0 to 2.0.0 in /docs",
+      "created_at": "2026-03-06T03:45:16Z",
+      "closed_at": "2026-03-06T13:57:11Z",
+      "merged_at": "2026-03-06T13:57:11Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3333883614,
+      "number": 2128,
+      "state": "closed",
+      "title": "build(deps-dev): bump ruff from 0.15.2 to 0.15.4 in /tools",
+      "created_at": "2026-02-27T03:45:41Z",
+      "closed_at": "2026-02-27T12:07:34Z",
+      "merged_at": "2026-02-27T12:07:34Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3333883236,
+      "number": 2127,
+      "state": "closed",
+      "title": "build(deps-dev): bump griffe-typingdoc from 0.3.0 to 0.3.1 in /tools",
+      "created_at": "2026-02-27T03:45:27Z",
+      "closed_at": "2026-02-27T12:07:56Z",
+      "merged_at": "2026-02-27T12:07:56Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3333882938,
+      "number": 2126,
+      "state": "closed",
+      "title": "build(deps-dev): bump griffe-sphinx from 0.2.0 to 0.2.1 in /tools",
+      "created_at": "2026-02-27T03:45:22Z",
+      "closed_at": "2026-02-27T12:08:08Z",
+      "merged_at": "2026-02-27T12:08:08Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3333882747,
+      "number": 2125,
+      "state": "closed",
+      "title": "build(deps-dev): bump griffe-fieldz from 0.4.0 to 0.5.0 in /tools",
+      "created_at": "2026-02-27T03:45:16Z",
+      "closed_at": "2026-02-27T12:08:25Z",
+      "merged_at": "2026-02-27T12:08:25Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3333882694,
+      "number": 2124,
+      "state": "closed",
+      "title": "build(deps): bump platformdirs from 4.5.0 to 4.9.2 in /docs",
+      "created_at": "2026-02-27T03:45:14Z",
+      "closed_at": "2026-02-27T12:08:36Z",
+      "merged_at": "2026-02-27T12:08:36Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3333882628,
+      "number": 2123,
+      "state": "closed",
+      "title": "build(deps-dev): bump mkdocstrings-python from 2.0.2 to 2.0.3 in /tools",
+      "created_at": "2026-02-27T03:45:12Z",
+      "closed_at": "2026-02-27T12:08:48Z",
+      "merged_at": "2026-02-27T12:08:48Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3333882596,
+      "number": 2122,
+      "state": "closed",
+      "title": "build(deps): bump pathspec from 0.12.1 to 1.0.4 in /docs",
+      "created_at": "2026-02-27T03:45:11Z",
+      "closed_at": "2026-02-27T12:09:00Z",
+      "merged_at": "2026-02-27T12:09:00Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3333882506,
+      "number": 2121,
+      "state": "closed",
+      "title": "build(deps): bump coverage from 7.11.0 to 7.13.4 in /docs",
+      "created_at": "2026-02-27T03:45:08Z",
+      "closed_at": "2026-02-27T12:09:12Z",
+      "merged_at": "2026-02-27T12:09:12Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3333882399,
+      "number": 2120,
+      "state": "closed",
+      "title": "build(deps): bump certifi from 2025.10.5 to 2026.2.25 in /docs",
+      "created_at": "2026-02-27T03:45:04Z",
+      "closed_at": "2026-02-27T12:09:25Z",
+      "merged_at": "2026-02-27T12:09:25Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3333882162,
+      "number": 2119,
+      "state": "closed",
+      "title": "build(deps): bump mkdocstrings-python from 1.18.2 to 2.0.3 in /docs",
+      "created_at": "2026-02-27T03:45:01Z",
+      "closed_at": "2026-02-27T12:11:20Z",
+      "merged_at": "2026-02-27T12:11:20Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3333879809,
+      "number": 2118,
+      "state": "closed",
+      "title": "build(deps): bump actions/upload-artifact from 6 to 7",
+      "created_at": "2026-02-27T03:44:01Z",
+      "closed_at": "2026-02-27T12:11:33Z",
+      "merged_at": "2026-02-27T12:11:33Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3332845902,
+      "number": 2117,
+      "state": "closed",
+      "title": "imu: fix missing hPa to Pa conversion in HIGHRES_IMU handler",
+      "created_at": "2026-02-26T20:44:35Z",
+      "closed_at": "2026-02-27T18:13:04Z",
+      "merged_at": "2026-02-27T18:13:04Z",
+      "user": "otooleat"
+    },
     {
       "id": 3306025974,
       "number": 2114,
@@ -91,11 +1921,11 @@
     {
       "id": 3287139136,
       "number": 2105,
-      "state": "open",
+      "state": "closed",
       "title": "Refactor router",
       "created_at": "2026-02-15T16:21:48Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-07-29T14:55:22Z",
+      "merged_at": "2026-07-29T14:55:22Z",
       "user": "vooon"
     },
     {
@@ -516,7 +2346,7 @@
       "created_at": "2025-05-06T11:42:16Z",
       "closed_at": "2025-05-06T13:06:28Z",
       "merged_at": "2025-05-06T13:06:28Z",
-      "user": "mishmetall"
+      "user": "Felaadar"
     },
     {
       "id": 2481774579,
@@ -841,10 +2671,10 @@
     {
       "id": 1585110123,
       "number": 1920,
-      "state": "open",
+      "state": "closed",
       "title": "On the way to fixing #1919",
       "created_at": "2023-11-02T22:12:50Z",
-      "closed_at": null,
+      "closed_at": "2026-08-04T19:49:13Z",
       "merged_at": null,
       "user": "ugol-1"
     },
@@ -1081,10 +2911,10 @@
     {
       "id": 1227295065,
       "number": 1825,
-      "state": "open",
+      "state": "closed",
       "title": "Gimbal protocol v2 plugin",
       "created_at": "2023-02-02T22:04:55Z",
-      "closed_at": null,
+      "closed_at": "2026-07-31T07:28:04Z",
       "merged_at": null,
       "user": "Mark-Beaty"
     },

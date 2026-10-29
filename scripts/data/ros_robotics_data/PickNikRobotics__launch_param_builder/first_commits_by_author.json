@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:19:23Z",
+    "fetched_at": "2026-09-24T14:52:30Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "PickNikRobotics",
-    "repo": "launch_param_builder"
+    "repo": "launch_param_builder",
+    "refreshed_at": "2026-09-24T14:52:30Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -483,6 +485,30 @@
           "raw_url": "https://github.com/PickNikRobotics/launch_param_builder/raw/fb9c23e0dd0877210a960320a013d9c762c1158c/launch_param_builder%2Futils.py",
           "contents_url": "https://api.github.com/repos/PickNikRobotics/launch_param_builder/contents/launch_param_builder%2Futils.py?ref=fb9c23e0dd0877210a960320a013d9c762c1158c",
           "patch": "@@ -31,7 +31,7 @@\n from pathlib import Path\n from typing import List, Union\n import xacro\n-\n+from ament_index_python.packages import get_package_share_directory\n \n class ParameterBuilderFileNotFoundError(KeyError):\n     pass\n@@ -80,3 +80,6 @@ def load_xacro(file_path: Path, mappings: dict = None):\n \n     file = xacro.process_file(file_path, mappings=mappings)\n     return file.toxml()\n+\n+def get_path(package_name: str, file_path: str):\n+    return str(Path(get_package_share_directory(package_name)) / file_path)"
+        }
+      ]
+    },
+    {
+      "author": "mosfet80",
+      "date": "2026-05-04T15:13:00Z",
+      "sha": "a205cbcb479975ecd56f24c04a62331dcf72714c",
+      "message": "Update format.yaml (#18)",
+      "files_changed": 1,
+      "additions": 3,
+      "deletions": 3,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "bd5f1500d3dbcb3bcb815b59b18fc92ae9614521",
+          "filename": ".github/workflows/format.yaml",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "blob_url": "https://github.com/PickNikRobotics/launch_param_builder/blob/a205cbcb479975ecd56f24c04a62331dcf72714c/.github%2Fworkflows%2Fformat.yaml",
+          "raw_url": "https://github.com/PickNikRobotics/launch_param_builder/raw/a205cbcb479975ecd56f24c04a62331dcf72714c/.github%2Fworkflows%2Fformat.yaml",
+          "contents_url": "https://api.github.com/repos/PickNikRobotics/launch_param_builder/contents/.github%2Fworkflows%2Fformat.yaml?ref=a205cbcb479975ecd56f24c04a62331dcf72714c",
+          "patch": "@@ -13,6 +13,6 @@ jobs:\n     name: Format\n     runs-on: ubuntu-latest\n     steps:\n-    - uses: actions/checkout@v2\n-    - uses: actions/setup-python@v2\n-    - uses: pre-commit/action@v2.0.3\n+    - uses: actions/checkout@v5\n+    - uses: actions/setup-python@v5\n+    - uses: pre-commit/action@v3.0.1"
         }
       ]
     }

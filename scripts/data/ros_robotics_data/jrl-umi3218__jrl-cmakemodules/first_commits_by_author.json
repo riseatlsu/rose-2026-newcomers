@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:14:04Z",
+    "fetched_at": "2026-09-24T14:52:24Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "jrl-umi3218",
-    "repo": "jrl-cmakemodules"
+    "repo": "jrl-cmakemodules",
+    "refreshed_at": "2026-09-24T14:52:24Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1443,6 +1445,30 @@
           "raw_url": "https://github.com/jrl-umi3218/jrl-cmakemodules/raw/53b4aa816e6298f741ed7c2b971ab0894cfbb695/github%2Fupdate-doxygen-doc.sh",
           "contents_url": "https://api.github.com/repos/jrl-umi3218/jrl-cmakemodules/contents/github%2Fupdate-doxygen-doc.sh?ref=53b4aa816e6298f741ed7c2b971ab0894cfbb695",
           "patch": "@@ -232,3 +232,5 @@ ${GIT} push origin gh-pages\n \n echo \"${lgreen}Documentation updated with success!${std}\"\n trap - EXIT\n+\n+}\n\\ No newline at end of file"
+        }
+      ]
+    },
+    {
+      "author": "arntanguy",
+      "date": "2026-04-17T08:28:10Z",
+      "sha": "1bcd696b793a0b11ac5c1a093e6a1046b98d7fff",
+      "message": "doxygen: fix install of doxytag\n\nCommit 1707f20 modified the build-tree location of .doxytag file",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "4505d53272b7bb17e9597fd6e54658d1f7e72e9d",
+          "filename": "github/update-doxygen-doc.sh",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/jrl-umi3218/jrl-cmakemodules/blob/1bcd696b793a0b11ac5c1a093e6a1046b98d7fff/github%2Fupdate-doxygen-doc.sh",
+          "raw_url": "https://github.com/jrl-umi3218/jrl-cmakemodules/raw/1bcd696b793a0b11ac5c1a093e6a1046b98d7fff/github%2Fupdate-doxygen-doc.sh",
+          "contents_url": "https://api.github.com/repos/jrl-umi3218/jrl-cmakemodules/contents/github%2Fupdate-doxygen-doc.sh?ref=1bcd696b793a0b11ac5c1a093e6a1046b98d7fff",
+          "patch": "@@ -307,7 +307,7 @@ cd ${tmp}/project \\\n echo \"* Copy the documentation...\"\n git rm --quiet -rf doxygen/${doc_version} || true\n mkdir -p doxygen/${doc_version}\n-cp -rf ${build_dir}/doc/doxygen-html/* ${build_dir}/doc/*.doxytag doxygen/${doc_version}/ \\\n+cp -rf ${build_dir}/doc/doxygen-html/* doxygen/${doc_version}/ \\\n  || abort \"failed to copy the documentation\"\n \n echo \"* Fixing cross links...\""
         }
       ]
     }

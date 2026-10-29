@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T19:33:30Z",
+    "fetched_at": "2026-10-12T15:04:30Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "kroshu",
@@ -8,6 +8,476 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4760262924,
+      "number": 380,
+      "state": "closed",
+      "title": "Migrate iiQKA.OS2 driver to official KUKA repo",
+      "created_at": "2026-10-06T14:33:51Z",
+      "closed_at": "2026-10-06T14:59:36Z",
+      "merged_at": "2026-10-06T14:59:36Z",
+      "user": "Svastits"
+    },
+    {
+      "id": 4715749212,
+      "number": 379,
+      "state": "open",
+      "title": "Conditionally depend on kuka-external-control-sdk",
+      "created_at": "2026-10-02T11:12:49Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Nibanovic"
+    },
+    {
+      "id": 4675086784,
+      "number": 378,
+      "state": "closed",
+      "title": "Adapt driver to `gpio_config` argument (backport #377)",
+      "created_at": "2026-09-29T09:12:30Z",
+      "closed_at": "2026-09-29T09:43:08Z",
+      "merged_at": "2026-09-29T09:43:08Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4673902402,
+      "number": 377,
+      "state": "closed",
+      "title": "Adapt driver to `gpio_config` argument",
+      "created_at": "2026-09-29T07:17:15Z",
+      "closed_at": "2026-09-29T09:11:53Z",
+      "merged_at": "2026-09-29T09:11:53Z",
+      "user": "Svastits"
+    },
+    {
+      "id": 4673767917,
+      "number": 376,
+      "state": "closed",
+      "title": "Migrate iiQKA.OS2 driver to official KUKA repo",
+      "created_at": "2026-09-29T07:04:04Z",
+      "closed_at": "2026-10-06T14:17:37Z",
+      "merged_at": "2026-10-06T14:17:37Z",
+      "user": "Svastits"
+    },
+    {
+      "id": 4540929616,
+      "number": 375,
+      "state": "open",
+      "title": "kuka_rsi_driver: migrate off deprecated Handle raw-pointer API",
+      "created_at": "2026-09-15T19:39:31Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "destogl"
+    },
+    {
+      "id": 4540927628,
+      "number": 374,
+      "state": "open",
+      "title": "kuka_sunrise_fri_driver: migrate off deprecated Handle raw-pointer API",
+      "created_at": "2026-09-15T19:39:14Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "destogl"
+    },
+    {
+      "id": 4540918680,
+      "number": 373,
+      "state": "open",
+      "title": "kuka_iiqka_eac_driver: migrate off deprecated Handle raw-pointer API",
+      "created_at": "2026-09-15T19:38:00Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "destogl"
+    },
+    {
+      "id": 4373924345,
+      "number": 372,
+      "state": "closed",
+      "title": "Documentation fixes and controller handler cleanup (backport #371)",
+      "created_at": "2026-08-27T08:04:40Z",
+      "closed_at": "2026-08-27T08:38:38Z",
+      "merged_at": "2026-08-27T08:38:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4373355543,
+      "number": 371,
+      "state": "closed",
+      "title": "Documentation fixes and controller handler cleanup",
+      "created_at": "2026-08-27T06:36:42Z",
+      "closed_at": "2026-08-27T08:04:24Z",
+      "merged_at": "2026-08-27T08:04:24Z",
+      "user": "Svastits"
+    },
+    {
+      "id": 4278540409,
+      "number": 369,
+      "state": "closed",
+      "title": "Dual arm setup",
+      "created_at": "2026-08-14T09:15:59Z",
+      "closed_at": "2026-08-14T14:49:23Z",
+      "merged_at": "2026-08-14T14:49:23Z",
+      "user": "lacii"
+    },
+    {
+      "id": 4212425979,
+      "number": 367,
+      "state": "closed",
+      "title": "Align docs to pkg name change in examples, fix conflicting default value for kl_support_package (backport #362)",
+      "created_at": "2026-08-05T13:07:14Z",
+      "closed_at": "2026-08-27T07:50:17Z",
+      "merged_at": "2026-08-27T07:50:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4203979710,
+      "number": 366,
+      "state": "closed",
+      "title": "Improve docs",
+      "created_at": "2026-08-04T13:46:46Z",
+      "closed_at": "2026-08-05T06:54:41Z",
+      "merged_at": "2026-08-05T06:54:41Z",
+      "user": "pasztork"
+    },
+    {
+      "id": 4203694975,
+      "number": 365,
+      "state": "closed",
+      "title": "`rsi_xml_config_file` missing from base parameters",
+      "created_at": "2026-08-04T13:12:27Z",
+      "closed_at": "2026-08-05T07:15:46Z",
+      "merged_at": "2026-08-05T07:15:46Z",
+      "user": "pasztork"
+    },
+    {
+      "id": 4177848029,
+      "number": 362,
+      "state": "closed",
+      "title": "Align docs to pkg name change in examples, fix conflicting default value for kl_support_package",
+      "created_at": "2026-07-31T12:57:01Z",
+      "closed_at": "2026-08-05T13:06:27Z",
+      "merged_at": "2026-08-05T13:06:27Z",
+      "user": "kovacsge11"
+    },
+    {
+      "id": 4149403001,
+      "number": 361,
+      "state": "closed",
+      "title": "Add cartesian motion state configuration checks (backport #360)",
+      "created_at": "2026-07-28T07:52:39Z",
+      "closed_at": "2026-07-28T08:03:54Z",
+      "merged_at": "2026-07-28T08:03:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4149231707,
+      "number": 360,
+      "state": "closed",
+      "title": "Add cartesian motion state configuration checks",
+      "created_at": "2026-07-28T07:27:25Z",
+      "closed_at": "2026-07-28T07:52:19Z",
+      "merged_at": "2026-07-28T07:52:19Z",
+      "user": "pasztork"
+    },
+    {
+      "id": 4142249966,
+      "number": 359,
+      "state": "closed",
+      "title": "Align startup launch file to refactored ext axis configurability (backport #351)",
+      "created_at": "2026-07-27T12:19:06Z",
+      "closed_at": "2026-08-06T10:55:38Z",
+      "merged_at": "2026-08-06T10:55:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4124911693,
+      "number": 357,
+      "state": "closed",
+      "title": "Reduce code duplication by URDF validator in `kuka_drivers_core` (backport #356)",
+      "created_at": "2026-07-24T13:07:16Z",
+      "closed_at": "2026-07-24T13:51:26Z",
+      "merged_at": "2026-07-24T13:51:26Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4124358539,
+      "number": 356,
+      "state": "closed",
+      "title": "Reduce code duplication by URDF validator in `kuka_drivers_core`",
+      "created_at": "2026-07-24T11:38:17Z",
+      "closed_at": "2026-07-24T13:07:01Z",
+      "merged_at": "2026-07-24T13:07:01Z",
+      "user": "Svastits"
+    },
+    {
+      "id": 4123112158,
+      "number": 355,
+      "state": "closed",
+      "title": "Update CI triggers for push and pull requests (backport #353)",
+      "created_at": "2026-07-24T08:16:34Z",
+      "closed_at": "2026-07-24T14:07:42Z",
+      "merged_at": "2026-07-24T14:07:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4117416564,
+      "number": 354,
+      "state": "closed",
+      "title": "Custom RSI XML parsing (backport #348)",
+      "created_at": "2026-07-23T14:32:20Z",
+      "closed_at": "2026-07-24T12:45:30Z",
+      "merged_at": "2026-07-24T12:45:30Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4117207353,
+      "number": 353,
+      "state": "closed",
+      "title": "Update CI triggers for push and pull requests",
+      "created_at": "2026-07-23T14:04:47Z",
+      "closed_at": "2026-07-24T08:16:09Z",
+      "merged_at": "2026-07-24T08:16:09Z",
+      "user": "pasztork"
+    },
+    {
+      "id": 4116738645,
+      "number": 352,
+      "state": "closed",
+      "title": "Stabilize driver activation tests (backport #350)",
+      "created_at": "2026-07-23T13:03:26Z",
+      "closed_at": "2026-07-24T13:23:53Z",
+      "merged_at": "2026-07-24T13:23:53Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4115650561,
+      "number": 351,
+      "state": "closed",
+      "title": "Align startup launch file to refactored ext axis configurability",
+      "created_at": "2026-07-23T10:16:15Z",
+      "closed_at": "2026-07-27T12:18:24Z",
+      "merged_at": "2026-07-27T12:18:24Z",
+      "user": "kovacsge11"
+    },
+    {
+      "id": 4088951226,
+      "number": 350,
+      "state": "closed",
+      "title": "Stabilize driver activation tests",
+      "created_at": "2026-07-20T06:54:03Z",
+      "closed_at": "2026-07-23T13:02:46Z",
+      "merged_at": "2026-07-23T13:02:46Z",
+      "user": "Svastits"
+    },
+    {
+      "id": 4053207260,
+      "number": 349,
+      "state": "closed",
+      "title": "Multi-robot support",
+      "created_at": "2026-07-14T14:20:06Z",
+      "closed_at": "2026-07-28T13:49:49Z",
+      "merged_at": "2026-07-28T13:49:49Z",
+      "user": "Svastits"
+    },
+    {
+      "id": 4044920702,
+      "number": 348,
+      "state": "closed",
+      "title": "Custom RSI XML parsing",
+      "created_at": "2026-07-13T13:49:12Z",
+      "closed_at": "2026-07-23T14:32:00Z",
+      "merged_at": "2026-07-23T14:32:00Z",
+      "user": "pasztork"
+    },
+    {
+      "id": 3867540049,
+      "number": 346,
+      "state": "closed",
+      "title": "Fixing cumbersome recovery in mxAutomation driver after unplugging the Ethernet cable (backport #343)",
+      "created_at": "2026-06-15T12:00:07Z",
+      "closed_at": "2026-06-17T04:41:08Z",
+      "merged_at": "2026-06-17T04:41:08Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3862634956,
+      "number": 345,
+      "state": "open",
+      "title": "Migrate kuka_drivers to ros2_controllers Lyrical",
+      "created_at": "2026-06-14T11:47:12Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "larshg"
+    },
+    {
+      "id": 3729890944,
+      "number": 343,
+      "state": "closed",
+      "title": "Fixing cumbersome recovery in mxAutomation driver after unplugging the Ethernet cable",
+      "created_at": "2026-05-22T11:12:12Z",
+      "closed_at": "2026-06-15T11:59:51Z",
+      "merged_at": "2026-06-15T11:59:51Z",
+      "user": "KissAnnaErika"
+    },
+    {
+      "id": 3602058466,
+      "number": 341,
+      "state": "closed",
+      "title": "Added synchronus cycle time change to sunrise similar to RSI pattern (backport #340)",
+      "created_at": "2026-04-29T11:49:59Z",
+      "closed_at": "2026-04-30T11:53:31Z",
+      "merged_at": "2026-04-30T11:53:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3587672912,
+      "number": 340,
+      "state": "closed",
+      "title": "Added synchronus cycle time change to sunrise similar to RSI pattern",
+      "created_at": "2026-04-27T06:09:35Z",
+      "closed_at": "2026-04-29T11:49:14Z",
+      "merged_at": "2026-04-29T11:49:14Z",
+      "user": "Karnitscher"
+    },
+    {
+      "id": 3470545143,
+      "number": 336,
+      "state": "closed",
+      "title": "Call controller `update` with fixed period to avoid interpolation jitter (backport #335)",
+      "created_at": "2026-03-31T07:42:58Z",
+      "closed_at": "2026-03-31T08:43:28Z",
+      "merged_at": "2026-03-31T08:43:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3444064042,
+      "number": 335,
+      "state": "closed",
+      "title": "Call controller `update` with fixed period to avoid interpolation jitter",
+      "created_at": "2026-03-25T09:31:59Z",
+      "closed_at": "2026-03-31T07:42:24Z",
+      "merged_at": "2026-03-31T07:42:24Z",
+      "user": "Svastits"
+    },
+    {
+      "id": 3424645914,
+      "number": 333,
+      "state": "closed",
+      "title": "Return false if service call to update `update_rate` fails",
+      "created_at": "2026-03-20T11:52:31Z",
+      "closed_at": "2026-03-20T12:38:28Z",
+      "merged_at": null,
+      "user": "Svastits"
+    },
+    {
+      "id": 3424260314,
+      "number": 332,
+      "state": "closed",
+      "title": "Synchronize update rate of controller manager (backport #323)",
+      "created_at": "2026-03-20T10:08:56Z",
+      "closed_at": "2026-03-20T11:49:50Z",
+      "merged_at": "2026-03-20T11:49:50Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3357899962,
+      "number": 331,
+      "state": "closed",
+      "title": "Fix cycle time publisher namespace and parameter access rights (backport #330)",
+      "created_at": "2026-03-05T10:02:14Z",
+      "closed_at": "2026-03-05T10:15:59Z",
+      "merged_at": "2026-03-05T10:15:59Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3357828919,
+      "number": 330,
+      "state": "closed",
+      "title": "Fix cycle time publisher namespace and parameter access rights",
+      "created_at": "2026-03-05T09:46:46Z",
+      "closed_at": "2026-03-05T10:02:00Z",
+      "merged_at": "2026-03-05T10:02:00Z",
+      "user": "Svastits"
+    },
+    {
+      "id": 3357612743,
+      "number": 329,
+      "state": "closed",
+      "title": "Suppress `controller_manager` overrun warnings",
+      "created_at": "2026-03-05T09:02:26Z",
+      "closed_at": "2026-03-06T08:24:09Z",
+      "merged_at": "2026-03-06T08:24:09Z",
+      "user": "Svastits"
+    },
+    {
+      "id": 3357592227,
+      "number": 328,
+      "state": "closed",
+      "title": "Fix broken link on Wiki (backport #326)",
+      "created_at": "2026-03-05T08:57:41Z",
+      "closed_at": "2026-03-05T09:08:10Z",
+      "merged_at": "2026-03-05T09:08:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3354002653,
+      "number": 327,
+      "state": "closed",
+      "title": "Add `cycle_time` parameters to drivers using RSI (backport #322)",
+      "created_at": "2026-03-04T15:48:24Z",
+      "closed_at": "2026-03-05T08:35:13Z",
+      "merged_at": "2026-03-05T08:35:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3352483354,
+      "number": 326,
+      "state": "closed",
+      "title": "Fix broken link on Wiki",
+      "created_at": "2026-03-04T09:14:44Z",
+      "closed_at": "2026-03-05T08:57:20Z",
+      "merged_at": "2026-03-05T08:57:20Z",
+      "user": "pasztork"
+    },
+    {
+      "id": 3347758637,
+      "number": 325,
+      "state": "closed",
+      "title": "Add option to lock memory (backport #324)",
+      "created_at": "2026-03-03T08:30:23Z",
+      "closed_at": "2026-03-03T09:25:44Z",
+      "merged_at": "2026-03-03T09:25:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3344782731,
+      "number": 324,
+      "state": "closed",
+      "title": "Add option to lock memory",
+      "created_at": "2026-03-02T15:39:24Z",
+      "closed_at": "2026-03-03T08:30:13Z",
+      "merged_at": "2026-03-03T08:30:13Z",
+      "user": "Svastits"
+    },
+    {
+      "id": 3335086171,
+      "number": 323,
+      "state": "closed",
+      "title": "Synchronize update rate of controller manager",
+      "created_at": "2026-02-27T10:23:31Z",
+      "closed_at": "2026-03-20T10:08:28Z",
+      "merged_at": "2026-03-20T10:08:28Z",
+      "user": "Karnitscher"
+    },
+    {
+      "id": 3331145154,
+      "number": 322,
+      "state": "closed",
+      "title": "Add `cycle_time` parameters to drivers using RSI",
+      "created_at": "2026-02-26T13:51:19Z",
+      "closed_at": "2026-03-04T15:46:50Z",
+      "merged_at": "2026-03-04T15:46:50Z",
+      "user": "Karnitscher"
+    },
     {
       "id": 3325553245,
       "number": 321,
@@ -821,10 +1291,10 @@
     {
       "id": 2068602234,
       "number": 184,
-      "state": "open",
+      "state": "closed",
       "title": "Add Example for Depalletizing Using MoveIt Task Constructor",
       "created_at": "2024-09-12T12:37:55Z",
-      "closed_at": null,
+      "closed_at": "2026-08-27T08:41:58Z",
       "merged_at": null,
       "user": "PetoAdam"
     },
@@ -951,10 +1421,10 @@
     {
       "id": 1842919757,
       "number": 161,
-      "state": "open",
+      "state": "closed",
       "title": "Add blending interface to examples",
       "created_at": "2024-04-26T14:00:24Z",
-      "closed_at": null,
+      "closed_at": "2026-08-27T09:56:35Z",
       "merged_at": null,
       "user": "Svastits"
     },
@@ -1031,10 +1501,10 @@
     {
       "id": 1812045653,
       "number": 152,
-      "state": "open",
+      "state": "closed",
       "title": "Added Omnimove external control ",
       "created_at": "2024-04-08T12:46:26Z",
-      "closed_at": null,
+      "closed_at": "2026-08-27T08:06:28Z",
       "merged_at": null,
       "user": "ravirathnam"
     },

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:33:26Z",
+    "fetched_at": "2026-09-24T14:50:45Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "pal-robotics",
-    "repo": "tiago_pro_head_robot"
+    "repo": "tiago_pro_head_robot",
+    "refreshed_at": "2026-09-24T14:50:45Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -458,6 +460,30 @@
           "raw_url": "https://github.com/pal-robotics/tiago_pro_head_robot/raw/6e5bd6a22caa348b5717d8f26789d3646f76b6b7/tiago_pro_head_description%2Fros2_control%2Fros2_control.urdf.xacro",
           "contents_url": "https://api.github.com/repos/pal-robotics/tiago_pro_head_robot/contents/tiago_pro_head_description%2Fros2_control%2Fros2_control.urdf.xacro?ref=6e5bd6a22caa348b5717d8f26789d3646f76b6b7",
           "patch": "@@ -30,7 +30,7 @@\n     <xacro:if value=\"$(arg use_sim_time)\">\n       <gazebo>\n         <plugin filename=\"libgazebo_ros2_control.so\" name=\"gazebo_ros2_control\">\n-          <parameters>$(find tiago_pro_description)/ros2_control/gazebo_controller_manager_cfg.yaml</parameters>\n+          <parameters>$(find tiago_pro_head_description)/ros2_control/gazebo_controller_manager_cfg.yaml</parameters>\n         </plugin>\n       </gazebo>\n       <ros2_control name=\"ros2_control_head_gazebo_system\" type=\"system\">"
+        }
+      ]
+    },
+    {
+      "author": "Viviana-Morl",
+      "date": "2026-04-10T08:39:48Z",
+      "sha": "55522284378a16c33585dd965a188a179086a3dc",
+      "message": "Fixing open loop param",
+      "files_changed": 1,
+      "additions": 11,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "81ac9cfd5ffb00e72ce23be131f1efb0474291a1",
+          "filename": "tiago_pro_head_controller_configuration/config/head_controller.yaml",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 1,
+          "changes": 12,
+          "blob_url": "https://github.com/pal-robotics/tiago_pro_head_robot/blob/55522284378a16c33585dd965a188a179086a3dc/tiago_pro_head_controller_configuration%2Fconfig%2Fhead_controller.yaml",
+          "raw_url": "https://github.com/pal-robotics/tiago_pro_head_robot/raw/55522284378a16c33585dd965a188a179086a3dc/tiago_pro_head_controller_configuration%2Fconfig%2Fhead_controller.yaml",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_pro_head_robot/contents/tiago_pro_head_controller_configuration%2Fconfig%2Fhead_controller.yaml?ref=55522284378a16c33585dd965a188a179086a3dc",
+          "patch": "@@ -9,8 +9,18 @@ head_controller:\n     state_interfaces:\n       - position\n       \n-    open_loop_control: true\n+    gains:\n+      head_1_joint:\n+        p: 0.0\n+        i: 0.0\n+        d: 0.0\n+      head_2_joint:\n+        p: 0.0\n+        i: 0.0\n+        d: 0.0\n \n+    interpolate_from_desired_state: true\n+    \n     constraints:\n       goal_time: 2.0\n       stopped_velocity_tolerance: 5.0"
         }
       ]
     }

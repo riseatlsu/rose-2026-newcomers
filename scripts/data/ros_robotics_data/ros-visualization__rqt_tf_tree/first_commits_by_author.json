@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:35:17Z",
+    "fetched_at": "2026-09-24T14:53:32Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-visualization",
-    "repo": "rqt_tf_tree"
+    "repo": "rqt_tf_tree",
+    "refreshed_at": "2026-09-24T14:53:32Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -471,6 +473,42 @@
           "raw_url": "https://github.com/ros-visualization/rqt_tf_tree/raw/354eb440cee7fd7ffaf4fdf4d903974a167a1109/src%2Frqt_tf_tree%2Ftf_tree.py",
           "contents_url": "https://api.github.com/repos/ros-visualization/rqt_tf_tree/contents/src%2Frqt_tf_tree%2Ftf_tree.py?ref=354eb440cee7fd7ffaf4fdf4d903974a167a1109",
           "patch": "@@ -17,9 +17,9 @@\n import tf2_ros\n \n from qt_gui.qt_binding_helper import loadUi\n-from QtCore import QFile, QIODevice, QObject, Qt, Signal\n-from QtGui import QFileDialog, QGraphicsScene, QIcon, QImage, QPainter, QWidget\n-from QtSvg import QSvgGenerator\n+from qt_gui.qt_binding_helper.QtCore import QFile, QIODevice, QObject, Qt, Signal\n+from qt_gui.qt_binding_helper.QtGui import QFileDialog, QGraphicsScene, QIcon, QImage, QPainter, QWidget\n+from qt_gui.qt_binding_helper.QtSvg import QSvgGenerator\n \n \n from .dotcode_tf import RosTfTreeDotcodeGenerator"
+        }
+      ]
+    },
+    {
+      "author": "ahcorde",
+      "date": "2026-04-06T14:42:54Z",
+      "sha": "3889790a097cc8806c33f285542d5199037f8bc9",
+      "message": "int object has no attribute strip (#52)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\nCo-authored-by: Isaac Saito <130s@users.noreply.github.com>",
+      "files_changed": 2,
+      "additions": 9,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "fbf458bb0af716b1411c7b18dec899b28515c695",
+          "filename": ".github/workflows/ici.yaml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-visualization/rqt_tf_tree/blob/3889790a097cc8806c33f285542d5199037f8bc9/.github%2Fworkflows%2Fici.yaml",
+          "raw_url": "https://github.com/ros-visualization/rqt_tf_tree/raw/3889790a097cc8806c33f285542d5199037f8bc9/.github%2Fworkflows%2Fici.yaml",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt_tf_tree/contents/.github%2Fworkflows%2Fici.yaml?ref=3889790a097cc8806c33f285542d5199037f8bc9",
+          "patch": "@@ -13,4 +13,4 @@ jobs:\n     steps:\n       - uses: actions/checkout@v4\n       - uses: 'ros-industrial/industrial_ci@master'\n-        env: ${{matrix.env}}\n\\ No newline at end of file\n+        env: ${{matrix.env}}"
+        },
+        {
+          "sha": "878f2e05e71bca627681e88a8c109db07583a058",
+          "filename": "src/rqt_tf_tree/dotcode_tf.py",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "blob_url": "https://github.com/ros-visualization/rqt_tf_tree/blob/3889790a097cc8806c33f285542d5199037f8bc9/src%2Frqt_tf_tree%2Fdotcode_tf.py",
+          "raw_url": "https://github.com/ros-visualization/rqt_tf_tree/raw/3889790a097cc8806c33f285542d5199037f8bc9/src%2Frqt_tf_tree%2Fdotcode_tf.py",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt_tf_tree/contents/src%2Frqt_tf_tree%2Fdotcode_tf.py?ref=3889790a097cc8806c33f285542d5199037f8bc9",
+          "patch": "@@ -95,6 +95,14 @@ def generate_dotcode(self,\n             self.listen_duration = 0\n \n             yaml_data = tf2_frame_srv.call(FrameGraph.Request()).frame_yaml\n+\n+            def default_tftree_construct_mapping(self, node, deep=False):\n+                data = self.construct_mapping_org(node, deep)\n+                return {(str(key) if isinstance(key, int) else key): data[key] for key in data}\n+\n+            yaml.SafeLoader.construct_mapping_org = yaml.SafeLoader.construct_mapping\n+            yaml.SafeLoader.construct_mapping = default_tftree_construct_mapping\n+\n             data = yaml_parser.safe_load(yaml_data)\n             self.graph = self.generate(data, timer.now().nanoseconds / S_TO_NS)\n             self.dotcode = self.dotcode_factory.create_dot(self.graph)"
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T07:19:05Z",
+    "fetched_at": "2026-10-12T15:15:14Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -8,6 +8,266 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4714226872,
+      "number": 170,
+      "state": "closed",
+      "title": "Remove ament_export_include_directories and ament_export_libraries calls",
+      "created_at": "2026-10-02T08:15:09Z",
+      "closed_at": "2026-10-05T08:06:07Z",
+      "merged_at": "2026-10-05T08:06:07Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4641808138,
+      "number": 169,
+      "state": "open",
+      "title": "Use rosidl_find_package_idl() to find .idl file paths",
+      "created_at": "2026-09-25T19:19:44Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nwn"
+    },
+    {
+      "id": 4618325401,
+      "number": 167,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:28:23Z",
+      "closed_at": "2026-09-24T05:48:41Z",
+      "merged_at": "2026-09-24T05:48:41Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4443406040,
+      "number": 166,
+      "state": "closed",
+      "title": "Add endpoint-aware serialized size support",
+      "created_at": "2026-09-04T14:21:14Z",
+      "closed_at": "2026-09-05T11:43:55Z",
+      "merged_at": null,
+      "user": "dskkato"
+    },
+    {
+      "id": 4371530788,
+      "number": 165,
+      "state": "closed",
+      "title": "print rcl::buffer debug message only once cz it is a hot path. (backport #164)",
+      "created_at": "2026-08-26T23:45:08Z",
+      "closed_at": "2026-08-27T08:34:00Z",
+      "merged_at": "2026-08-27T08:34:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4355160907,
+      "number": 164,
+      "state": "closed",
+      "title": "print rcl::buffer debug message only once cz it is a hot path.",
+      "created_at": "2026-08-25T06:36:44Z",
+      "closed_at": "2026-08-25T17:19:04Z",
+      "merged_at": "2026-08-25T17:19:04Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4339399710,
+      "number": 163,
+      "state": "closed",
+      "title": "Skip redundant find_package(Python3) in generator extensions",
+      "created_at": "2026-08-22T18:48:59Z",
+      "closed_at": "2026-08-25T08:06:11Z",
+      "merged_at": "2026-08-25T08:06:11Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4326822499,
+      "number": 162,
+      "state": "closed",
+      "title": "[lyrical] Enforce c++ language for cppcheck_rosidl_typesupport_fastrtps_c",
+      "created_at": "2026-08-20T21:44:29Z",
+      "closed_at": "2026-08-24T08:21:30Z",
+      "merged_at": "2026-08-24T08:21:30Z",
+      "user": "wjwwood"
+    },
+    {
+      "id": 4295636696,
+      "number": 160,
+      "state": "closed",
+      "title": "Rename generated rosidl_typesupport_fastrtps_c headers to *.hpp",
+      "created_at": "2026-08-17T11:01:41Z",
+      "closed_at": "2026-08-20T21:37:38Z",
+      "merged_at": "2026-08-20T21:37:38Z",
+      "user": "mathias-luedtke"
+    },
+    {
+      "id": 4295326055,
+      "number": 159,
+      "state": "closed",
+      "title": "Rename generated rosidl_typesupport_fastrtps_c headers to *.hpp",
+      "created_at": "2026-08-17T10:14:17Z",
+      "closed_at": "2026-08-20T21:44:04Z",
+      "merged_at": null,
+      "user": "mathias-luedtke"
+    },
+    {
+      "id": 4201778445,
+      "number": 158,
+      "state": "closed",
+      "title": "Enforce c++ language for cppcheck_rosidl_typesupport_fastrtps_c",
+      "created_at": "2026-08-04T09:02:03Z",
+      "closed_at": "2026-08-20T21:45:42Z",
+      "merged_at": null,
+      "user": "mathias-luedtke"
+    },
+    {
+      "id": 3992742942,
+      "number": 156,
+      "state": "closed",
+      "title": "use C++ 20 in default.",
+      "created_at": "2026-07-05T05:29:30Z",
+      "closed_at": "2026-07-08T07:29:10Z",
+      "merged_at": "2026-07-08T07:29:10Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3942606257,
+      "number": 155,
+      "state": "open",
+      "title": "Add rosidl buffer tracing points",
+      "created_at": "2026-06-26T13:38:49Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nvcyc"
+    },
+    {
+      "id": 3653169308,
+      "number": 154,
+      "state": "closed",
+      "title": "Clean up logs in buffer serialization functions (backport #153)",
+      "created_at": "2026-05-09T01:33:37Z",
+      "closed_at": "2026-05-12T07:51:42Z",
+      "merged_at": "2026-05-12T07:51:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3648612086,
+      "number": 153,
+      "state": "closed",
+      "title": "Clean up logs in buffer serialization functions",
+      "created_at": "2026-05-08T09:24:58Z",
+      "closed_at": "2026-05-09T01:32:49Z",
+      "merged_at": "2026-05-09T01:32:49Z",
+      "user": "nvcyc"
+    },
+    {
+      "id": 3648154701,
+      "number": 152,
+      "state": "closed",
+      "title": "Update rosidl typesupport to support rosidl::Buffer in nested uint8[] (backport #151)",
+      "created_at": "2026-05-08T07:51:14Z",
+      "closed_at": "2026-05-12T04:53:08Z",
+      "merged_at": "2026-05-12T04:53:08Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3599449600,
+      "number": 151,
+      "state": "closed",
+      "title": "Update rosidl typesupport to support rosidl::Buffer in nested uint8[]",
+      "created_at": "2026-04-29T01:29:37Z",
+      "closed_at": "2026-05-08T07:49:03Z",
+      "merged_at": "2026-05-08T07:49:03Z",
+      "user": "nvcyc"
+    },
+    {
+      "id": 3591351289,
+      "number": 150,
+      "state": "closed",
+      "title": "feat: Inline serialization from different msgs",
+      "created_at": "2026-04-27T17:43:59Z",
+      "closed_at": "2026-07-20T08:49:11Z",
+      "merged_at": "2026-07-20T08:49:11Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3535757194,
+      "number": 149,
+      "state": "closed",
+      "title": "Add missing build dependencies for exported dependencies",
+      "created_at": "2026-04-15T19:15:10Z",
+      "closed_at": "2026-04-15T19:31:34Z",
+      "merged_at": "2026-04-15T19:31:34Z",
+      "user": "cottsay"
+    },
+    {
+      "id": 3419237243,
+      "number": 148,
+      "state": "open",
+      "title": "Control shared/static typesupport libraries build via CMake variable (backport #138)",
+      "created_at": "2026-03-19T10:02:36Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3419236948,
+      "number": 147,
+      "state": "closed",
+      "title": "Control shared/static typesupport libraries build via CMake variable (backport #138)",
+      "created_at": "2026-03-19T10:02:31Z",
+      "closed_at": "2026-03-23T18:16:14Z",
+      "merged_at": "2026-03-23T18:16:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3419236611,
+      "number": 146,
+      "state": "closed",
+      "title": "Control shared/static typesupport libraries build via CMake variable (backport #138)",
+      "created_at": "2026-03-19T10:02:25Z",
+      "closed_at": "2026-03-19T21:17:37Z",
+      "merged_at": "2026-03-19T21:17:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3415764864,
+      "number": 145,
+      "state": "open",
+      "title": "Allow deprecating fields of interfaces",
+      "created_at": "2026-03-18T16:15:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3403320396,
+      "number": 144,
+      "state": "closed",
+      "title": "Add support for rosidl::Buffer type serialization",
+      "created_at": "2026-03-16T09:03:31Z",
+      "closed_at": "2026-04-06T23:01:14Z",
+      "merged_at": "2026-04-06T23:01:14Z",
+      "user": "nvcyc"
+    },
+    {
+      "id": 3368880105,
+      "number": 143,
+      "state": "open",
+      "title": "Test std::byte serialization specialization",
+      "created_at": "2026-03-08T01:27:58Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3358839943,
+      "number": 142,
+      "state": "open",
+      "title": "Optimize plain type sequences in FastRTPS typesupport",
+      "created_at": "2026-03-05T13:34:59Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mjcarroll"
+    },
     {
       "id": 3009964853,
       "number": 141,
@@ -41,11 +301,11 @@
     {
       "id": 3009682346,
       "number": 138,
-      "state": "open",
-      "title": "Add explicit SHARED library declaration",
+      "state": "closed",
+      "title": "Control shared/static typesupport libraries build via CMake variable",
       "created_at": "2025-11-14T07:40:17Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-17T09:06:05Z",
+      "merged_at": "2026-03-17T09:06:05Z",
       "user": "jay-sridharan"
     },
     {
@@ -216,7 +476,7 @@
       "created_at": "2024-06-04T08:13:21Z",
       "closed_at": null,
       "merged_at": null,
-      "user": "felixf4xu"
+      "user": "felixfeixu"
     },
     {
       "id": 1813178648,

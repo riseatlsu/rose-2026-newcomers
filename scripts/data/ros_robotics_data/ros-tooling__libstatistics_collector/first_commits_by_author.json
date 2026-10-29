@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:34:16Z",
+    "fetched_at": "2026-09-24T14:52:32Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-tooling",
-    "repo": "libstatistics_collector"
+    "repo": "libstatistics_collector",
+    "refreshed_at": "2026-09-24T14:52:32Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1108,6 +1110,30 @@
           "raw_url": "https://github.com/ros-tooling/libstatistics_collector/raw/741dce3e156d6a39ce6a8394e953a0b4315a15a7/CMakeLists.txt",
           "contents_url": "https://api.github.com/repos/ros-tooling/libstatistics_collector/contents/CMakeLists.txt?ref=741dce3e156d6a39ce6a8394e953a0b4315a15a7",
           "patch": "@@ -35,9 +35,6 @@ find_package(rosidl_default_generators REQUIRED)\n find_package(statistics_msgs REQUIRED)\n find_package(std_msgs REQUIRED)\n \n-include_directories(\"include\")\n-include_directories(\"${CMAKE_CURRENT_BINARY_DIR}/include\")\n-\n add_library(${PROJECT_NAME}\n   src/libstatistics_collector/collector/collector.cpp\n   src/libstatistics_collector/collector/generate_statistics_message.cpp\n@@ -46,20 +43,26 @@ add_library(${PROJECT_NAME}\n \n target_compile_definitions(${PROJECT_NAME} PRIVATE \"LIBSTATISTICS_COLLECTOR_BUILDING_LIBRARY\")\n \n+target_include_directories(${PROJECT_NAME} PUBLIC\n+  \"$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>\"\n+  \"$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>\"\n+  \"$<INSTALL_INTERFACE:include>\")\n+\n ament_target_dependencies(${PROJECT_NAME}\n   \"rcl\"\n   \"rcpputils\"\n   \"statistics_msgs\")\n \n install(\n-  TARGETS ${PROJECT_NAME}\n+  TARGETS ${PROJECT_NAME} EXPORT ${PROJECT_NAME}\n   ARCHIVE DESTINATION lib\n   LIBRARY DESTINATION lib\n   RUNTIME DESTINATION bin\n )\n \n ament_export_include_directories(include)\n ament_export_libraries(${PROJECT_NAME})\n+ament_export_targets(${PROJECT_NAME})\n ament_export_dependencies(\"rcl\" \"rcpputils\" \"rosidl_default_runtime\" \"statistics_msgs\")\n \n if(BUILD_TESTING)"
+        }
+      ]
+    },
+    {
+      "author": "Zyrin",
+      "date": "2026-04-08T17:02:21Z",
+      "sha": "822073f36121e1bdbb1468b81001475cd8182699",
+      "message": "Use new aggregate rosidl target instead of _TARGETS (#222)\n\nSigned-off-by: Alexis Tsogias <a.tsogias@cellumation.com>\nCo-authored-by: Alexis Tsogias <a.tsogias@cellumation.com>\nCo-authored-by: Emerson Knapp <537409+emersonknapp@users.noreply.github.com>",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "d2a7fa0413d057d6feded1e984abb5926c851ca2",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros-tooling/libstatistics_collector/blob/822073f36121e1bdbb1468b81001475cd8182699/CMakeLists.txt",
+          "raw_url": "https://github.com/ros-tooling/libstatistics_collector/raw/822073f36121e1bdbb1468b81001475cd8182699/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-tooling/libstatistics_collector/contents/CMakeLists.txt?ref=822073f36121e1bdbb1468b81001475cd8182699",
+          "patch": "@@ -48,11 +48,11 @@ target_include_directories(${PROJECT_NAME} PUBLIC\n   \"$<INSTALL_INTERFACE:include/${PROJECT_NAME}>\")\n \n target_link_libraries(${PROJECT_NAME} PUBLIC\n-  ${builtin_interfaces_TARGETS}\n+  builtin_interfaces::builtin_interfaces\n   rcl::rcl\n   rcpputils::rcpputils\n   rmw::rmw\n-  ${statistics_msgs_TARGETS}\n+  statistics_msgs::statistics_msgs\n )\n \n install("
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T07:07:52Z",
+    "fetched_at": "2026-09-24T14:54:18Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rosidl_dynamic_typesupport"
+    "repo": "rosidl_dynamic_typesupport",
+    "refreshed_at": "2026-09-24T14:54:18Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -268,6 +270,42 @@
           "raw_url": "https://github.com/ros2/rosidl_dynamic_typesupport/raw/f0d818302f2f5a3f1d105f1efe1a1ab9ac309c9b/README.md",
           "contents_url": "https://api.github.com/repos/ros2/rosidl_dynamic_typesupport/contents/README.md?ref=f0d818302f2f5a3f1d105f1efe1a1ab9ac309c9b",
           "patch": "@@ -0,0 +1,2 @@\n+# rosidl_dynamic_typesupport\n+Unified Interface for Dynamic (Runtime) Typesupport and Serialization"
+        }
+      ]
+    },
+    {
+      "author": "sloretz",
+      "date": "2026-04-14T05:04:16Z",
+      "sha": "f9ee0542b725244ba5633cb3c03d2f9cc0da0064",
+      "message": "0.4.1 (Generated changelogs using Gemini)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>",
+      "files_changed": 2,
+      "additions": 8,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "9a7ed04ecc706aa6e1d96e0af17c4b5b866fdc21",
+          "filename": "CHANGELOG.rst",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "blob_url": "https://github.com/ros2/rosidl_dynamic_typesupport/blob/f9ee0542b725244ba5633cb3c03d2f9cc0da0064/CHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/rosidl_dynamic_typesupport/raw/f9ee0542b725244ba5633cb3c03d2f9cc0da0064/CHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/rosidl_dynamic_typesupport/contents/CHANGELOG.rst?ref=f9ee0542b725244ba5633cb3c03d2f9cc0da0064",
+          "patch": "@@ -2,6 +2,13 @@\n Changelog for package rosidl_dynamic_typesupport\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+0.4.1 (2026-04-14)\n+------------------\n+\n+* Don't automatically enable verbose makefiles (`#17 <https://github.com/ros2/rosidl_dynamic_typesupport/issues/17>`_)\n+\n+* Contributors: Chris Lalancette\n+\n 0.4.0 (2025-04-24)\n ------------------\n "
+        },
+        {
+          "sha": "7538cd0abc87b644ddf376846076539bbcf725b1",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rosidl_dynamic_typesupport/blob/f9ee0542b725244ba5633cb3c03d2f9cc0da0064/package.xml",
+          "raw_url": "https://github.com/ros2/rosidl_dynamic_typesupport/raw/f9ee0542b725244ba5633cb3c03d2f9cc0da0064/package.xml",
+          "contents_url": "https://api.github.com/repos/ros2/rosidl_dynamic_typesupport/contents/package.xml?ref=f9ee0542b725244ba5633cb3c03d2f9cc0da0064",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format2.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"2\">\n   <name>rosidl_dynamic_typesupport</name>\n-  <version>0.4.0</version>\n+  <version>0.4.1</version>\n   <description>Unified serialization support interface for dynamic typesupport in C.</description>\n   <maintainer email=\"brandon@openrobotics.org\">Brandon Ong</maintainer>\n "
         }
       ]
     }

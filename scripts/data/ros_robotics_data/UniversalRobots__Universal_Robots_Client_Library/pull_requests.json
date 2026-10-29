@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T21:54:45Z",
+    "fetched_at": "2026-10-12T15:36:23Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "UniversalRobots",
@@ -9,33 +9,1293 @@
   },
   "data": [
     {
-      "id": 3348503766,
-      "number": 453,
+      "id": 4829794422,
+      "number": 593,
       "state": "open",
-      "title": "Improve socket connection robustness in external_control.urscript",
-      "created_at": "2026-03-03T11:51:30Z",
+      "title": "Don't set LostConnection on deliberately closed socket",
+      "created_at": "2026-10-12T13:02:08Z",
       "closed_at": null,
       "merged_at": null,
-      "user": "srvald"
+      "user": "urfeex"
     },
     {
-      "id": 3344859015,
-      "number": 452,
+      "id": 4800916801,
+      "number": 592,
       "state": "open",
-      "title": "Add Alpine Linux CI",
-      "created_at": "2026-03-02T15:58:12Z",
+      "title": "Add support for the g-Series 48V T2 tool connector",
+      "created_at": "2026-10-09T13:15:14Z",
       "closed_at": null,
       "merged_at": null,
       "user": "urrsk"
     },
     {
-      "id": 3344760184,
-      "number": 451,
+      "id": 4783188954,
+      "number": 591,
+      "state": "closed",
+      "title": "Support extended CB7 output fields in RTDE writer",
+      "created_at": "2026-10-08T07:07:58Z",
+      "closed_at": "2026-10-08T11:12:27Z",
+      "merged_at": "2026-10-08T11:12:27Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4773462309,
+      "number": 590,
+      "state": "closed",
+      "title": "Clarify controlBoxTypeFromWire comment in code",
+      "created_at": "2026-10-07T13:37:31Z",
+      "closed_at": "2026-10-08T07:22:53Z",
+      "merged_at": "2026-10-08T07:22:53Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 4741984243,
+      "number": 589,
+      "state": "closed",
+      "title": "dashboard_client: Clarify upload and update API documentation",
+      "created_at": "2026-10-05T08:08:03Z",
+      "closed_at": "2026-10-06T12:11:37Z",
+      "merged_at": "2026-10-06T12:11:37Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4717664464,
+      "number": 588,
+      "state": "closed",
+      "title": "Allow disconnect to stop the G5 dashboard welcome read",
+      "created_at": "2026-10-02T14:31:15Z",
+      "closed_at": "2026-10-12T12:37:44Z",
+      "merged_at": "2026-10-12T12:37:43Z",
+      "user": "shin4141"
+    },
+    {
+      "id": 4715250540,
+      "number": 587,
+      "state": "closed",
+      "title": "Added support for RTDEv3 and RTDE read_properties",
+      "created_at": "2026-10-02T10:12:15Z",
+      "closed_at": "2026-10-07T13:29:01Z",
+      "merged_at": "2026-10-07T13:29:00Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 4701162176,
+      "number": 586,
+      "state": "closed",
+      "title": "Add reverse_ip argument to ExampleRobotWrapper",
+      "created_at": "2026-10-01T08:20:41Z",
+      "closed_at": "2026-10-01T11:16:28Z",
+      "merged_at": "2026-10-01T11:16:28Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 4690598090,
+      "number": 585,
+      "state": "closed",
+      "title": "Add an optional connect timeout for robot connections",
+      "created_at": "2026-09-30T12:42:20Z",
+      "closed_at": "2026-10-02T09:51:23Z",
+      "merged_at": "2026-10-02T09:51:23Z",
+      "user": "dkar-sto"
+    },
+    {
+      "id": 4687420138,
+      "number": 584,
+      "state": "closed",
+      "title": "Add Doxygen config",
+      "created_at": "2026-09-30T07:35:48Z",
+      "closed_at": "2026-09-30T10:31:57Z",
+      "merged_at": "2026-09-30T10:31:57Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4686747374,
+      "number": 583,
+      "state": "closed",
+      "title": "chore: update error_code_texts.h to UR ErrorCodes JSON v42.1.0",
+      "created_at": "2026-09-30T06:28:54Z",
+      "closed_at": "2026-10-01T07:08:57Z",
+      "merged_at": "2026-10-01T07:08:57Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 4675164778,
+      "number": 582,
+      "state": "closed",
+      "title": "Let PrimaryClient take a port and read package length safely",
+      "created_at": "2026-09-29T09:20:13Z",
+      "closed_at": "2026-09-30T07:49:51Z",
+      "merged_at": "2026-09-30T07:49:51Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 4673441702,
+      "number": 581,
+      "state": "closed",
+      "title": "chore: update error_code_texts.h to UR ErrorCodes JSON v42.0.0",
+      "created_at": "2026-09-29T06:28:49Z",
+      "closed_at": "2026-09-29T10:19:13Z",
+      "merged_at": "2026-09-29T10:19:13Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 4643216841,
+      "number": 580,
+      "state": "closed",
+      "title": "[Docs] Improve limit setup section in RT-guide",
+      "created_at": "2026-09-25T22:18:21Z",
+      "closed_at": "2026-09-28T08:27:03Z",
+      "merged_at": "2026-09-28T08:27:03Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4608454993,
+      "number": 579,
+      "state": "closed",
+      "title": "Preserve primary client cancellation across delayed startup",
+      "created_at": "2026-09-23T00:49:45Z",
+      "closed_at": "2026-10-01T12:23:58Z",
+      "merged_at": null,
+      "user": "shin4141"
+    },
+    {
+      "id": 4601277147,
+      "number": 578,
+      "state": "closed",
+      "title": "Add control box and tool flange types to the primary protocol's configuration data",
+      "created_at": "2026-09-22T11:04:47Z",
+      "closed_at": "2026-09-23T09:28:46Z",
+      "merged_at": "2026-09-23T09:28:46Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 4568290000,
+      "number": 577,
+      "state": "closed",
+      "title": "Add support for g-series robots",
+      "created_at": "2026-09-18T11:32:28Z",
+      "closed_at": "2026-09-22T11:24:09Z",
+      "merged_at": "2026-09-22T11:24:09Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4558170480,
+      "number": 576,
+      "state": "closed",
+      "title": "Filter RTDE output tests by documented PolyScope versions",
+      "created_at": "2026-09-17T12:01:30Z",
+      "closed_at": "2026-10-02T07:37:59Z",
+      "merged_at": null,
+      "user": "urrsk"
+    },
+    {
+      "id": 4545827089,
+      "number": 575,
+      "state": "closed",
+      "title": "Upload test results and artifacts also when tests fail",
+      "created_at": "2026-09-16T09:03:15Z",
+      "closed_at": "2026-09-24T06:53:39Z",
+      "merged_at": "2026-09-24T06:53:39Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 4545364008,
+      "number": 574,
+      "state": "closed",
+      "title": "[ABI-BREAKING] Add hardware info message",
+      "created_at": "2026-09-16T08:04:29Z",
+      "closed_at": "2026-09-18T06:13:03Z",
+      "merged_at": "2026-09-18T06:13:03Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4544865641,
+      "number": 573,
+      "state": "closed",
+      "title": "[TCPServer] Initialize `written` output with 0",
+      "created_at": "2026-09-16T07:00:13Z",
+      "closed_at": "2026-09-16T09:05:49Z",
+      "merged_at": "2026-09-16T09:05:49Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4527673982,
+      "number": 572,
+      "state": "closed",
+      "title": "Improve support for port forwarding",
+      "created_at": "2026-09-14T14:52:13Z",
+      "closed_at": "2026-09-16T11:19:57Z",
+      "merged_at": "2026-09-16T11:19:56Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4526934710,
+      "number": 571,
+      "state": "closed",
+      "title": "Add workflow for creating releases",
+      "created_at": "2026-09-14T13:34:32Z",
+      "closed_at": "2026-09-16T08:59:14Z",
+      "merged_at": "2026-09-16T08:59:14Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4524312036,
+      "number": 570,
+      "state": "closed",
+      "title": "Release/2.15.2",
+      "created_at": "2026-09-14T08:16:25Z",
+      "closed_at": "2026-09-14T09:28:28Z",
+      "merged_at": "2026-09-14T09:28:28Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 4505961676,
+      "number": 569,
+      "state": "closed",
+      "title": "Remove Symlink to UR5 programs",
+      "created_at": "2026-09-11T12:47:30Z",
+      "closed_at": "2026-09-14T07:03:50Z",
+      "merged_at": "2026-09-14T07:03:49Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4503602038,
+      "number": 568,
+      "state": "closed",
+      "title": "[CI] Fix check_error_codes workflow",
+      "created_at": "2026-09-11T07:31:32Z",
+      "closed_at": "2026-09-14T14:59:13Z",
+      "merged_at": "2026-09-14T14:59:13Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4497569096,
+      "number": 567,
+      "state": "closed",
+      "title": "Add a workflow that checks the PR title",
+      "created_at": "2026-09-10T15:53:05Z",
+      "closed_at": "2026-09-14T14:59:54Z",
+      "merged_at": "2026-09-14T14:59:54Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4495417446,
+      "number": 566,
+      "state": "closed",
+      "title": "Release/2.15.1",
+      "created_at": "2026-09-10T11:59:15Z",
+      "closed_at": "2026-09-11T06:27:08Z",
+      "merged_at": "2026-09-11T06:27:08Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 4482670910,
+      "number": 565,
+      "state": "closed",
+      "title": "Tolerate null values in the PolyScope X program list",
+      "created_at": "2026-09-09T08:10:38Z",
+      "closed_at": "2026-09-10T11:15:35Z",
+      "merged_at": "2026-09-10T11:15:34Z",
+      "user": "mairtirol"
+    },
+    {
+      "id": 4439446473,
+      "number": 564,
+      "state": "closed",
+      "title": "Print error code texts",
+      "created_at": "2026-09-04T05:17:18Z",
+      "closed_at": "2026-09-09T08:18:47Z",
+      "merged_at": "2026-09-09T08:18:46Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4432379559,
+      "number": 563,
+      "state": "closed",
+      "title": "Release/2.15.0",
+      "created_at": "2026-09-03T11:35:50Z",
+      "closed_at": "2026-09-04T08:10:26Z",
+      "merged_at": "2026-09-04T08:10:26Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4415625531,
+      "number": 561,
+      "state": "closed",
+      "title": "Fix flaky trajectory test",
+      "created_at": "2026-09-01T19:36:03Z",
+      "closed_at": "2026-09-02T07:08:20Z",
+      "merged_at": null,
+      "user": "s4lmon"
+    },
+    {
+      "id": 4383635659,
+      "number": 560,
+      "state": "closed",
+      "title": "Use robot-reported RTDE field types and improved memory copy performance",
+      "created_at": "2026-08-28T09:49:15Z",
+      "closed_at": "2026-10-01T13:10:38Z",
+      "merged_at": "2026-10-01T13:10:38Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 4368295229,
+      "number": 559,
+      "state": "closed",
+      "title": " Fix spline point velocity and acceleration precision",
+      "created_at": "2026-08-26T14:58:41Z",
+      "closed_at": "2026-09-02T06:57:59Z",
+      "merged_at": "2026-09-02T06:57:59Z",
+      "user": "s4lmon"
+    },
+    {
+      "id": 4358416251,
+      "number": 558,
+      "state": "closed",
+      "title": "MotionTarget helpers",
+      "created_at": "2026-08-25T13:56:52Z",
+      "closed_at": "2026-08-31T16:03:09Z",
+      "merged_at": "2026-08-31T16:03:09Z",
+      "user": "URJala"
+    },
+    {
+      "id": 4321235758,
+      "number": 557,
+      "state": "closed",
+      "title": "Add exclude rule for stackoverflow",
+      "created_at": "2026-08-20T08:53:40Z",
+      "closed_at": "2026-08-20T09:46:58Z",
+      "merged_at": "2026-08-20T09:46:58Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4314414266,
+      "number": 556,
+      "state": "closed",
+      "title": "Fix flaky spline interpolation test",
+      "created_at": "2026-08-19T13:55:26Z",
+      "closed_at": "2026-09-09T19:28:54Z",
+      "merged_at": "2026-09-09T19:28:54Z",
+      "user": "URJala"
+    },
+    {
+      "id": 4313625205,
+      "number": 555,
+      "state": "closed",
+      "title": "Update downstream branch for lyrical",
+      "created_at": "2026-08-19T12:15:10Z",
+      "closed_at": "2026-08-20T10:52:07Z",
+      "merged_at": "2026-08-20T10:52:07Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4311659275,
+      "number": 554,
+      "state": "closed",
+      "title": "Separate standalone instruction executor test into its own file",
+      "created_at": "2026-08-19T07:42:13Z",
+      "closed_at": "2026-08-19T12:35:57Z",
+      "merged_at": "2026-08-19T12:35:57Z",
+      "user": "URJala"
+    },
+    {
+      "id": 4305589741,
+      "number": 553,
+      "state": "closed",
+      "title": "Support running PolyScope X robot in remote control mode in CI",
+      "created_at": "2026-08-18T14:33:10Z",
+      "closed_at": "2026-08-20T13:26:09Z",
+      "merged_at": "2026-08-20T13:26:09Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4254470368,
+      "number": 552,
       "state": "open",
-      "title": "Fix windows compile warnings",
-      "created_at": "2026-03-02T15:33:49Z",
+      "title": "Add tests demonstrating failure to recover from stream starvation",
+      "created_at": "2026-08-11T15:15:36Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "acmorrow"
+    },
+    {
+      "id": 4229471161,
+      "number": 549,
+      "state": "closed",
+      "title": "Robot api 10.14",
+      "created_at": "2026-08-07T15:04:28Z",
+      "closed_at": "2026-09-02T13:23:23Z",
+      "merged_at": "2026-09-02T13:23:23Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4226661128,
+      "number": 548,
+      "state": "closed",
+      "title": "Release/2.14.1",
+      "created_at": "2026-08-07T07:53:25Z",
+      "closed_at": "2026-08-07T12:02:54Z",
+      "merged_at": "2026-08-07T12:02:54Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4201608260,
+      "number": 546,
+      "state": "closed",
+      "title": "Harden script_reader against vulnerabilities",
+      "created_at": "2026-08-04T08:38:12Z",
+      "closed_at": "2026-08-06T06:06:51Z",
+      "merged_at": "2026-08-06T06:06:51Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4201396414,
+      "number": 545,
+      "state": "closed",
+      "title": "Fix OOB read vulnerability in bin parser",
+      "created_at": "2026-08-04T08:06:30Z",
+      "closed_at": "2026-08-05T08:40:30Z",
+      "merged_at": "2026-08-05T08:40:30Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4193001595,
+      "number": 544,
+      "state": "closed",
+      "title": "Throw RTDEInvalidKeyException on unknown RTDE key",
+      "created_at": "2026-08-03T09:23:33Z",
+      "closed_at": "2026-08-05T08:46:33Z",
+      "merged_at": "2026-08-05T08:46:33Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4176764124,
+      "number": 543,
+      "state": "closed",
+      "title": "[start_ursim] Offer updating g5 urcap",
+      "created_at": "2026-07-31T09:52:59Z",
+      "closed_at": "2026-08-03T12:10:45Z",
+      "merged_at": "2026-08-03T12:10:44Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4091155617,
+      "number": 542,
+      "state": "closed",
+      "title": "Fix dependencies for bats",
+      "created_at": "2026-07-20T12:48:39Z",
+      "closed_at": "2026-07-20T13:40:38Z",
+      "merged_at": "2026-07-20T13:40:37Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4089985558,
+      "number": 541,
+      "state": "closed",
+      "title": "Bump actions/setup-python from 6 to 7",
+      "created_at": "2026-07-20T09:43:44Z",
+      "closed_at": "2026-07-20T11:28:52Z",
+      "merged_at": "2026-07-20T11:28:52Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4085214223,
+      "number": 540,
+      "state": "closed",
+      "title": "Link urcl to rt on non-Apple Unix",
+      "created_at": "2026-07-19T08:09:46Z",
+      "closed_at": "2026-07-24T08:10:33Z",
+      "merged_at": "2026-07-24T08:10:33Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4075230249,
+      "number": 539,
+      "state": "closed",
+      "title": "RTDE: Add target_base_wrench field",
+      "created_at": "2026-07-17T09:11:27Z",
+      "closed_at": "2026-07-17T12:36:15Z",
+      "merged_at": "2026-07-17T12:36:15Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4074680787,
+      "number": 538,
+      "state": "closed",
+      "title": "Release/2.14.0",
+      "created_at": "2026-07-17T07:44:14Z",
+      "closed_at": "2026-07-17T13:45:04Z",
+      "merged_at": "2026-07-17T13:45:04Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 4027529046,
+      "number": 537,
+      "state": "closed",
+      "title": "Use tcp_nodelay on socket server",
+      "created_at": "2026-07-10T07:12:04Z",
+      "closed_at": "2026-07-10T12:49:54Z",
+      "merged_at": "2026-07-10T12:49:54Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3996432234,
+      "number": 536,
+      "state": "closed",
+      "title": "Enable FIFO scheduling by default for RTDE communication thread",
+      "created_at": "2026-07-06T06:07:14Z",
+      "closed_at": "2026-07-06T13:50:58Z",
+      "merged_at": "2026-07-06T13:50:58Z",
+      "user": "srvald"
+    },
+    {
+      "id": 3976476551,
+      "number": 535,
+      "state": "open",
+      "title": "Add real-time scheduling helper functions and documentation",
+      "created_at": "2026-07-02T07:46:18Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "srvald"
+    },
+    {
+      "id": 3976021695,
+      "number": 534,
+      "state": "closed",
+      "title": "Update cpp-httplib to version 0.49.0",
+      "created_at": "2026-07-02T06:18:34Z",
+      "closed_at": "2026-07-03T05:52:36Z",
+      "merged_at": "2026-07-03T05:52:36Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3954663044,
+      "number": 533,
+      "state": "closed",
+      "title": "Bump actions/cache from 5 to 6",
+      "created_at": "2026-06-29T09:43:17Z",
+      "closed_at": "2026-06-29T11:37:47Z",
+      "merged_at": "2026-06-29T11:37:47Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3953998978,
+      "number": 532,
+      "state": "closed",
+      "title": "Update ici config with host-mounted urcap storage and test upload",
+      "created_at": "2026-06-29T07:59:33Z",
+      "closed_at": "2026-06-29T12:03:38Z",
+      "merged_at": "2026-06-29T12:03:37Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3943152452,
+      "number": 531,
+      "state": "closed",
+      "title": "enable running integration tests against host networked ursim",
+      "created_at": "2026-06-26T15:15:02Z",
+      "closed_at": "2026-06-29T07:48:30Z",
+      "merged_at": "2026-06-29T07:48:30Z",
+      "user": "acmorrow"
+    },
+    {
+      "id": 3933965679,
+      "number": 529,
+      "state": "closed",
+      "title": "Fix RTDE control_step",
+      "created_at": "2026-06-25T09:10:50Z",
+      "closed_at": "2026-06-26T08:11:54Z",
+      "merged_at": "2026-06-26T08:11:54Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 3929578356,
+      "number": 528,
+      "state": "closed",
+      "title": "PoC of streaming API for external_control",
+      "created_at": "2026-06-24T17:37:10Z",
+      "closed_at": "2026-07-06T15:48:36Z",
+      "merged_at": "2026-07-06T15:48:36Z",
+      "user": "acmorrow"
+    },
+    {
+      "id": 3928221950,
+      "number": 527,
+      "state": "closed",
+      "title": "Enhance robot program state logging with clearer messages for running…",
+      "created_at": "2026-06-24T14:00:32Z",
+      "closed_at": "2026-06-26T06:42:17Z",
+      "merged_at": "2026-06-26T06:42:17Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 3910808442,
+      "number": 525,
+      "state": "closed",
+      "title": "Bump actions/checkout from 6 to 7",
+      "created_at": "2026-06-22T09:43:30Z",
+      "closed_at": "2026-06-22T13:16:16Z",
+      "merged_at": "2026-06-22T13:16:16Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3883017995,
+      "number": 523,
+      "state": "closed",
+      "title": "Release/2.13.0",
+      "created_at": "2026-06-17T11:23:58Z",
+      "closed_at": "2026-06-19T11:01:36Z",
+      "merged_at": "2026-06-19T11:01:35Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3874230078,
+      "number": 522,
+      "state": "closed",
+      "title": "sendScriptBlocking: Restart interface and resend script on readOnlyInterfaceException",
+      "created_at": "2026-06-16T08:54:35Z",
+      "closed_at": "2026-06-17T08:43:45Z",
+      "merged_at": "2026-06-17T08:43:45Z",
+      "user": "URJala"
+    },
+    {
+      "id": 3868006303,
+      "number": 521,
+      "state": "closed",
+      "title": "Remove section about URCapX in development",
+      "created_at": "2026-06-15T13:12:42Z",
+      "closed_at": "2026-06-16T06:56:23Z",
+      "merged_at": "2026-06-16T06:56:23Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3855623261,
+      "number": 520,
+      "state": "closed",
+      "title": "Send script blocking return refactor",
+      "created_at": "2026-06-12T15:10:47Z",
+      "closed_at": "2026-06-16T06:55:34Z",
+      "merged_at": "2026-06-16T06:55:34Z",
+      "user": "URJala"
+    },
+    {
+      "id": 3847596826,
+      "number": 519,
+      "state": "closed",
+      "title": "fix: teardown blocks indefinitely when a reconnect thread is active and the robot is unreachable (#368)",
+      "created_at": "2026-06-11T13:32:45Z",
+      "closed_at": "2026-08-06T11:09:18Z",
+      "merged_at": "2026-08-06T11:09:18Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 3846279898,
+      "number": 518,
+      "state": "closed",
+      "title": "[DashboardClientX] Apply httplib timeouts; wire setReceiveTimeout()",
+      "created_at": "2026-06-11T10:02:38Z",
+      "closed_at": "2026-06-17T08:42:03Z",
+      "merged_at": "2026-06-17T08:42:03Z",
+      "user": "Vinicius-T-Robotics"
+    },
+    {
+      "id": 3839143812,
+      "number": 517,
+      "state": "closed",
+      "title": "Add 10.13 to test matrix",
+      "created_at": "2026-06-10T11:46:57Z",
+      "closed_at": "2026-06-26T06:20:36Z",
+      "merged_at": "2026-06-26T06:20:36Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3822568159,
+      "number": 516,
+      "state": "closed",
+      "title": "Bump codecov/codecov-action from 5 to 7",
+      "created_at": "2026-06-08T09:44:19Z",
+      "closed_at": "2026-06-09T11:54:56Z",
+      "merged_at": "2026-06-09T11:54:56Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3809610022,
+      "number": 515,
+      "state": "closed",
+      "title": "Add set_target_payload support to ScriptCommandInterface",
+      "created_at": "2026-06-05T11:00:52Z",
+      "closed_at": "2026-06-17T11:15:26Z",
+      "merged_at": "2026-06-17T11:15:26Z",
+      "user": "srvald"
+    },
+    {
+      "id": 3809037366,
+      "number": 514,
+      "state": "closed",
+      "title": "Add new controller_step RTDE field",
+      "created_at": "2026-06-05T09:08:37Z",
+      "closed_at": "2026-06-08T06:58:42Z",
+      "merged_at": "2026-06-08T06:58:42Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3779526994,
+      "number": 513,
+      "state": "closed",
+      "title": "Add missing robot types",
+      "created_at": "2026-06-01T08:11:34Z",
+      "closed_at": "2026-06-08T17:41:15Z",
+      "merged_at": "2026-06-08T17:41:15Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3714346980,
+      "number": 511,
+      "state": "closed",
+      "title": "Refactor TCPSocket::setup Timeout and Error Handling",
+      "created_at": "2026-05-20T06:40:46Z",
+      "closed_at": "2026-06-09T09:02:28Z",
+      "merged_at": null,
+      "user": "srvald"
+    },
+    {
+      "id": 3708989008,
+      "number": 510,
+      "state": "closed",
+      "title": "Add robotSeriesString function",
+      "created_at": "2026-05-19T12:54:12Z",
+      "closed_at": "2026-05-20T08:44:21Z",
+      "merged_at": "2026-05-20T08:44:21Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3707412907,
+      "number": 509,
+      "state": "closed",
+      "title": "Release/2.12.0",
+      "created_at": "2026-05-19T08:18:12Z",
+      "closed_at": "2026-05-19T11:49:21Z",
+      "merged_at": "2026-05-19T11:49:21Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3707300660,
+      "number": 508,
+      "state": "closed",
+      "title": "Make circular motion in example more compatible",
+      "created_at": "2026-05-19T07:57:56Z",
+      "closed_at": "2026-05-19T08:55:44Z",
+      "merged_at": "2026-05-19T08:55:44Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3689628485,
+      "number": 507,
+      "state": "open",
+      "title": "Constrained freedrive implementation",
+      "created_at": "2026-05-15T12:47:46Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "srvald"
+    },
+    {
+      "id": 3674621400,
+      "number": 506,
+      "state": "closed",
+      "title": "Add cppreference link to ignore list",
+      "created_at": "2026-05-13T08:17:25Z",
+      "closed_at": "2026-05-13T13:28:53Z",
+      "merged_at": "2026-05-13T13:28:53Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3669504314,
+      "number": 505,
+      "state": "closed",
+      "title": "Added a test to check all robot model parametrizations",
+      "created_at": "2026-05-12T14:39:39Z",
+      "closed_at": "2026-05-19T07:22:17Z",
+      "merged_at": "2026-05-19T07:22:17Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3662711172,
+      "number": 504,
+      "state": "open",
+      "title": "Fix external fts example",
+      "created_at": "2026-05-11T15:35:28Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "urfeex"
+    },
+    {
+      "id": 3631041869,
+      "number": 502,
+      "state": "closed",
+      "title": "Docs: Make default group tab point to PolyScope X",
+      "created_at": "2026-05-05T14:14:33Z",
+      "closed_at": "2026-05-07T08:51:29Z",
+      "merged_at": "2026-05-07T08:51:29Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3630203229,
+      "number": 501,
+      "state": "closed",
+      "title": "Release/2.11.0",
+      "created_at": "2026-05-05T11:49:23Z",
+      "closed_at": "2026-05-05T14:20:46Z",
+      "merged_at": "2026-05-05T14:20:46Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3629442499,
+      "number": 500,
+      "state": "closed",
+      "title": "Remove programs.UR5 linking to /ursim/programs",
+      "created_at": "2026-05-05T09:14:02Z",
+      "closed_at": "2026-05-05T11:45:34Z",
+      "merged_at": "2026-05-05T11:45:34Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3629011869,
+      "number": 499,
+      "state": "closed",
+      "title": "Add lyrical build and migrate rolling to resolute",
+      "created_at": "2026-05-05T07:41:25Z",
+      "closed_at": "2026-05-05T14:42:39Z",
+      "merged_at": "2026-05-05T14:42:39Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3626096201,
+      "number": 498,
+      "state": "closed",
+      "title": "Fix data race",
+      "created_at": "2026-05-04T19:12:36Z",
+      "closed_at": "2026-05-05T07:22:32Z",
+      "merged_at": "2026-05-05T07:22:32Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3625268334,
+      "number": 497,
+      "state": "closed",
+      "title": "Fix flaky reverse_interface test",
+      "created_at": "2026-05-04T16:21:36Z",
+      "closed_at": "2026-05-05T07:22:00Z",
+      "merged_at": "2026-05-05T07:22:00Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3618994492,
+      "number": 496,
+      "state": "closed",
+      "title": "Add getKinematicsInfo accessor to PrimaryClient",
+      "created_at": "2026-05-03T00:19:02Z",
+      "closed_at": "2026-05-04T19:24:42Z",
+      "merged_at": "2026-05-04T19:24:42Z",
+      "user": "nfranczak"
+    },
+    {
+      "id": 3595019739,
+      "number": 493,
+      "state": "closed",
+      "title": "Make downloading and checking RTDE outputs from docs optional",
+      "created_at": "2026-04-28T09:48:21Z",
+      "closed_at": "2026-04-29T08:58:34Z",
+      "merged_at": "2026-04-29T08:58:34Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3588354445,
+      "number": 492,
+      "state": "closed",
+      "title": "Add parsing masterboard data",
+      "created_at": "2026-04-27T08:26:29Z",
+      "closed_at": "2026-05-07T08:52:00Z",
+      "merged_at": "2026-05-07T08:52:00Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3579558280,
+      "number": 491,
+      "state": "closed",
+      "title": "[Instruction Executor] Allow joint and pose targets for all motion functions",
+      "created_at": "2026-04-24T14:01:30Z",
+      "closed_at": "2026-05-07T09:00:39Z",
+      "merged_at": "2026-05-07T09:00:39Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3562532619,
+      "number": 490,
+      "state": "closed",
+      "title": "Make sure motion control returns to main thread before stopping",
+      "created_at": "2026-04-21T15:02:39Z",
+      "closed_at": "2026-04-24T05:09:27Z",
+      "merged_at": "2026-04-24T05:09:27Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3560631656,
+      "number": 489,
+      "state": "closed",
+      "title": "Fix: primary_configuration_timeout as configurable field in UrDriverConfiguration",
+      "created_at": "2026-04-21T08:21:19Z",
+      "closed_at": "2026-05-06T12:43:49Z",
+      "merged_at": "2026-05-06T12:43:49Z",
+      "user": "litziacarla"
+    },
+    {
+      "id": 3560466736,
+      "number": 488,
+      "state": "closed",
+      "title": "Add helper function to get robot series",
+      "created_at": "2026-04-21T07:42:02Z",
+      "closed_at": "2026-04-24T05:10:34Z",
+      "merged_at": "2026-04-24T05:10:34Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3545172221,
+      "number": 487,
+      "state": "closed",
+      "title": "Fix broken links",
+      "created_at": "2026-04-17T12:19:06Z",
+      "closed_at": "2026-04-21T06:47:59Z",
+      "merged_at": "2026-04-21T06:47:59Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3543838785,
+      "number": 486,
+      "state": "closed",
+      "title": "Release/2.10.0",
+      "created_at": "2026-04-17T07:35:35Z",
+      "closed_at": "2026-04-17T19:50:42Z",
+      "merged_at": "2026-04-17T19:50:42Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3540210440,
+      "number": 485,
+      "state": "closed",
+      "title": "[primary] Add new fields to ConfigurationData object",
+      "created_at": "2026-04-16T15:16:25Z",
+      "closed_at": "2026-04-17T07:17:24Z",
+      "merged_at": "2026-04-17T07:17:24Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3540012354,
+      "number": 484,
+      "state": "closed",
+      "title": "Primary client script execution feedback",
+      "created_at": "2026-04-16T14:37:20Z",
+      "closed_at": "2026-05-21T08:58:27Z",
+      "merged_at": "2026-05-21T08:58:27Z",
+      "user": "URJala"
+    },
+    {
+      "id": 3513716084,
+      "number": 482,
+      "state": "closed",
+      "title": "Fix traj point time precision",
+      "created_at": "2026-04-10T11:43:50Z",
+      "closed_at": "2026-04-16T06:22:06Z",
+      "merged_at": "2026-04-16T06:22:06Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3502341272,
+      "number": 481,
+      "state": "closed",
+      "title": "Capitalize constexpr variables in direct torque example",
+      "created_at": "2026-04-08T09:22:06Z",
+      "closed_at": "2026-04-08T11:23:51Z",
+      "merged_at": "2026-04-08T11:23:51Z",
+      "user": "URJala"
+    },
+    {
+      "id": 3502155026,
+      "number": 480,
+      "state": "closed",
+      "title": "Add parsing of safety mode messages to the primary interface",
+      "created_at": "2026-04-08T08:40:39Z",
+      "closed_at": "2026-04-09T07:32:51Z",
+      "merged_at": "2026-04-09T07:32:51Z",
+      "user": "URJala"
+    },
+    {
+      "id": 3465669869,
+      "number": 478,
+      "state": "closed",
+      "title": "Bump codecov/codecov-action from 5 to 6",
+      "created_at": "2026-03-30T10:27:23Z",
+      "closed_at": "2026-03-30T13:07:19Z",
+      "merged_at": "2026-03-30T13:07:19Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3465357268,
+      "number": 477,
+      "state": "closed",
+      "title": "tool_communication.py: Add error handling for non-existing parent",
+      "created_at": "2026-03-30T09:25:51Z",
+      "closed_at": "2026-03-31T11:54:23Z",
+      "merged_at": "2026-03-31T11:54:23Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3456044123,
+      "number": 476,
+      "state": "closed",
+      "title": "Exclude preempt_rt_versions webside from checker",
+      "created_at": "2026-03-27T09:44:22Z",
+      "closed_at": "2026-03-30T07:09:27Z",
+      "merged_at": "2026-03-30T07:09:27Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3455787275,
+      "number": 475,
+      "state": "closed",
+      "title": "Release/2.9.0",
+      "created_at": "2026-03-27T08:37:54Z",
+      "closed_at": "2026-03-27T10:40:10Z",
+      "merged_at": "2026-03-27T10:40:10Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3455778214,
+      "number": 474,
+      "state": "closed",
+      "title": "Fix rtde client shutdown",
+      "created_at": "2026-03-27T08:35:02Z",
+      "closed_at": "2026-03-30T10:40:36Z",
+      "merged_at": "2026-03-30T10:40:36Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3450207650,
+      "number": 473,
+      "state": "closed",
+      "title": "Primary power on improvements",
+      "created_at": "2026-03-26T09:40:40Z",
+      "closed_at": "2026-03-26T10:36:59Z",
+      "merged_at": "2026-03-26T10:36:59Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 3446101543,
+      "number": 472,
+      "state": "closed",
+      "title": "stop producer on destruction",
+      "created_at": "2026-03-25T16:06:18Z",
+      "closed_at": "2026-03-27T07:54:28Z",
+      "merged_at": "2026-03-27T07:54:28Z",
+      "user": "JohnN193"
+    },
+    {
+      "id": 3439344484,
+      "number": 471,
+      "state": "closed",
+      "title": "Move TCPServer disconnection log events from Info to Debug",
+      "created_at": "2026-03-24T13:02:57Z",
+      "closed_at": "2026-03-25T12:55:06Z",
+      "merged_at": "2026-03-25T12:55:06Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3438739593,
+      "number": 470,
+      "state": "closed",
+      "title": "Refactor tool communication into standalone socat initialization script",
+      "created_at": "2026-03-24T10:56:58Z",
+      "closed_at": "2026-03-25T12:49:51Z",
+      "merged_at": "2026-03-25T12:49:51Z",
+      "user": "srvald"
+    },
+    {
+      "id": 3434515566,
+      "number": 469,
+      "state": "open",
+      "title": "Resolved acceleration controller, second itr",
+      "created_at": "2026-03-23T15:02:55Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "urrsk"
+    },
+    {
+      "id": 3425404827,
+      "number": 468,
+      "state": "closed",
+      "title": "Release/2.8.0",
+      "created_at": "2026-03-20T14:56:10Z",
+      "closed_at": "2026-03-23T11:48:59Z",
+      "merged_at": "2026-03-23T11:48:59Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3424964963,
+      "number": 467,
+      "state": "closed",
+      "title": "Fix documentation of direct_torque example",
+      "created_at": "2026-03-20T13:18:03Z",
+      "closed_at": "2026-03-20T13:50:03Z",
+      "merged_at": "2026-03-20T13:50:03Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3423948684,
+      "number": 466,
+      "state": "closed",
+      "title": "Improve cleanup of trajectory buffer ",
+      "created_at": "2026-03-20T08:32:01Z",
+      "closed_at": "2026-03-20T14:52:28Z",
+      "merged_at": "2026-03-20T14:52:28Z",
+      "user": "srvald"
+    },
+    {
+      "id": 3414678597,
+      "number": 465,
+      "state": "open",
+      "title": "Add build job using clang",
+      "created_at": "2026-03-18T12:42:20Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "urfeex"
+    },
+    {
+      "id": 3414144492,
+      "number": 464,
+      "state": "closed",
+      "title": "Update gtest to fix MacOS build warnings",
+      "created_at": "2026-03-18T10:44:33Z",
+      "closed_at": "2026-03-18T14:09:42Z",
+      "merged_at": "2026-03-18T14:09:42Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 3413936703,
+      "number": 463,
+      "state": "closed",
+      "title": "Update codecov according to the documentation",
+      "created_at": "2026-03-18T09:57:12Z",
+      "closed_at": "2026-03-18T12:56:53Z",
+      "merged_at": "2026-03-18T12:56:53Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 3405675163,
+      "number": 462,
+      "state": "closed",
+      "title": "Fix setGravity comments to be correct directionality",
+      "created_at": "2026-03-16T17:44:05Z",
+      "closed_at": "2026-03-17T15:23:50Z",
+      "merged_at": "2026-03-17T15:23:50Z",
+      "user": "AdamPettinger"
+    },
+    {
+      "id": 3388900791,
+      "number": 461,
+      "state": "closed",
+      "title": "Do not remove trailing \"e\"",
+      "created_at": "2026-03-12T11:02:18Z",
+      "closed_at": "2026-03-12T13:21:26Z",
+      "merged_at": "2026-03-12T13:21:26Z",
+      "user": "URJala"
+    },
+    {
+      "id": 3388889166,
+      "number": 460,
+      "state": "closed",
+      "title": "[primary] Print a warning on additional data in RobotState submessages",
+      "created_at": "2026-03-12T10:59:40Z",
+      "closed_at": "2026-03-17T07:46:12Z",
+      "merged_at": "2026-03-17T07:46:12Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3388350699,
+      "number": 459,
+      "state": "closed",
+      "title": "Replace TEST with TEST_F to ensure teardown",
+      "created_at": "2026-03-12T09:06:49Z",
+      "closed_at": "2026-03-12T15:20:22Z",
+      "merged_at": "2026-03-12T15:20:22Z",
+      "user": "srvald"
+    },
+    {
+      "id": 3384916925,
+      "number": 458,
+      "state": "closed",
+      "title": "Robustify TCPServer implementation for thread safety and windows support",
+      "created_at": "2026-03-11T16:07:02Z",
+      "closed_at": "2026-03-17T15:11:31Z",
+      "merged_at": "2026-03-17T15:11:31Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3358251529,
+      "number": 456,
+      "state": "closed",
+      "title": "Add implementation of creating ExampleRobotWrapper with recipe vectors",
+      "created_at": "2026-03-05T11:17:06Z",
+      "closed_at": "2026-03-17T13:52:48Z",
+      "merged_at": "2026-03-17T13:52:48Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3358038411,
+      "number": 455,
+      "state": "closed",
+      "title": "Add doxygen to new dashboard X calls",
+      "created_at": "2026-03-05T10:31:10Z",
+      "closed_at": "2026-03-09T14:01:51Z",
+      "merged_at": "2026-03-09T14:01:51Z",
+      "user": "URJala"
+    },
+    {
+      "id": 3352173918,
+      "number": 454,
+      "state": "closed",
+      "title": "Fix filesystem linking on GCC 8 and add RHEL CI workflow",
+      "created_at": "2026-03-04T07:38:21Z",
+      "closed_at": "2026-03-04T09:25:58Z",
+      "merged_at": "2026-03-04T09:25:58Z",
+      "user": "srvald"
+    },
+    {
+      "id": 3348503766,
+      "number": 453,
+      "state": "closed",
+      "title": "Improve socket connection robustness in external_control.urscript",
+      "created_at": "2026-03-03T11:51:30Z",
+      "closed_at": "2026-03-06T12:07:40Z",
+      "merged_at": "2026-03-06T12:07:40Z",
+      "user": "srvald"
+    },
+    {
+      "id": 3344859015,
+      "number": 452,
+      "state": "closed",
+      "title": "Add Alpine Linux CI",
+      "created_at": "2026-03-02T15:58:12Z",
+      "closed_at": "2026-03-13T14:48:53Z",
+      "merged_at": "2026-03-13T14:48:53Z",
+      "user": "urrsk"
+    },
+    {
+      "id": 3344760184,
+      "number": 451,
+      "state": "closed",
+      "title": "Fix windows compile warnings",
+      "created_at": "2026-03-02T15:33:49Z",
+      "closed_at": "2026-03-18T09:43:27Z",
+      "merged_at": "2026-03-18T09:43:27Z",
       "user": "urrsk"
     },
     {
@@ -61,11 +1321,11 @@
     {
       "id": 3331182314,
       "number": 447,
-      "state": "open",
+      "state": "closed",
       "title": "Add check to make sure that program name and save path is specified w…",
       "created_at": "2026-02-26T13:59:27Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-18T15:10:22Z",
+      "merged_at": "2026-03-18T15:10:22Z",
       "user": "URJala"
     },
     {
@@ -81,11 +1341,11 @@
     {
       "id": 3324839959,
       "number": 445,
-      "state": "open",
+      "state": "closed",
       "title": "Direct torque friction scales support",
       "created_at": "2026-02-25T10:00:44Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-20T08:00:43Z",
+      "merged_at": "2026-03-20T08:00:43Z",
       "user": "urrsk"
     },
     {
@@ -111,11 +1371,11 @@
     {
       "id": 3301751882,
       "number": 442,
-      "state": "open",
+      "state": "closed",
       "title": "Rename endian.h to portable_endian.h",
       "created_at": "2026-02-19T07:31:20Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-17T08:56:37Z",
+      "merged_at": "2026-03-17T08:56:37Z",
       "user": "urrsk"
     },
     {
@@ -131,11 +1391,11 @@
     {
       "id": 3294737647,
       "number": 440,
-      "state": "open",
+      "state": "closed",
       "title": "If no new commands are received, halt",
       "created_at": "2026-02-17T15:00:04Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-19T09:44:23Z",
+      "merged_at": "2026-03-19T09:44:23Z",
       "user": "urfeex"
     },
     {
@@ -1951,10 +3211,10 @@
     {
       "id": 2121759528,
       "number": 216,
-      "state": "open",
+      "state": "closed",
       "title": "add limited extrapolation",
       "created_at": "2024-10-14T01:16:33Z",
-      "closed_at": null,
+      "closed_at": "2026-05-11T12:52:15Z",
       "merged_at": null,
       "user": "preet-dhir1-ocado"
     },

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:49:43Z",
+    "fetched_at": "2026-09-24T14:49:28Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "turtlebot",
-    "repo": "turtlebot4_simulator"
+    "repo": "turtlebot4_simulator",
+    "refreshed_at": "2026-09-24T14:49:28Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1021,6 +1023,42 @@
           "raw_url": "https://github.com/turtlebot/turtlebot4_simulator/raw/0ffd52ab194d5a21d0bad24cd0089afe834dcd13/turtlebot4_ignition_bringup%2Fpackage.xml",
           "contents_url": "https://api.github.com/repos/turtlebot/turtlebot4_simulator/contents/turtlebot4_ignition_bringup%2Fpackage.xml?ref=0ffd52ab194d5a21d0bad24cd0089afe834dcd13",
           "patch": "@@ -14,7 +14,6 @@\n   <depend>turtlebot4_msgs</depend>\n   <depend>turtlebot4_navigation</depend>\n   <depend>turtlebot4_viz</depend>\n-  <depend>turtlebot4_bringup</depend>\n   <depend>turtlebot4_ignition_gui_plugins</depend>\n \n   <!-- Create3 -->"
+        }
+      ]
+    },
+    {
+      "author": "Jose Luis Rivero",
+      "date": "2024-09-19T14:14:16Z",
+      "sha": "779b16a2653a74fd0fd35394c889acc134398e2c",
+      "message": "Generalize gz vendor use and modernize CMake (#82)\n\nAuthor: Jose Luis Rivero <jrivero@osrfoundation.org>\r\nApprover: Chris Iverach-Brereton <civerachb-cpr@clearpathrobotics.com>",
+      "files_changed": 2,
+      "additions": 7,
+      "deletions": 2,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "c446df79a6a47e5214014338248fe382f505c9db",
+          "filename": "turtlebot4_gz_gui_plugins/CMakeLists.txt",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/turtlebot/turtlebot4_simulator/blob/779b16a2653a74fd0fd35394c889acc134398e2c/turtlebot4_gz_gui_plugins%2FCMakeLists.txt",
+          "raw_url": "https://github.com/turtlebot/turtlebot4_simulator/raw/779b16a2653a74fd0fd35394c889acc134398e2c/turtlebot4_gz_gui_plugins%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/turtlebot/turtlebot4_simulator/contents/turtlebot4_gz_gui_plugins%2FCMakeLists.txt?ref=779b16a2653a74fd0fd35394c889acc134398e2c",
+          "patch": "@@ -7,6 +7,8 @@ endif()\n \n # find dependencies\n find_package(ament_cmake REQUIRED)\n+find_package(gz_gui_vendor REQUIRED)\n+find_package(gz-gui)\n \n if(BUILD_TESTING)\n   find_package(ament_lint_auto REQUIRED)"
+        },
+        {
+          "sha": "2b374011485f8a40b393c04a18705ddb01d66afc",
+          "filename": "turtlebot4_gz_gui_plugins/Turtlebot4Hmi/CMakeLists.txt",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 2,
+          "changes": 7,
+          "blob_url": "https://github.com/turtlebot/turtlebot4_simulator/blob/779b16a2653a74fd0fd35394c889acc134398e2c/turtlebot4_gz_gui_plugins%2FTurtlebot4Hmi%2FCMakeLists.txt",
+          "raw_url": "https://github.com/turtlebot/turtlebot4_simulator/raw/779b16a2653a74fd0fd35394c889acc134398e2c/turtlebot4_gz_gui_plugins%2FTurtlebot4Hmi%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/turtlebot/turtlebot4_simulator/contents/turtlebot4_gz_gui_plugins%2FTurtlebot4Hmi%2FCMakeLists.txt?ref=779b16a2653a74fd0fd35394c889acc134398e2c",
+          "patch": "@@ -17,8 +17,10 @@ find_package(Qt5\n )\n \n # Find the Gz gui library\n-find_package(gz-gui8 REQUIRED)\n-find_package(gz-common5 REQUIRED)\n+find_package(gz_gui_vendor REQUIRED)\n+find_package(gz-gui REQUIRED)\n+find_package(gz_common_vendor REQUIRED)\n+find_package(gz-common REQUIRED)\n \n set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} ${GZ-GUI_CXX_FLAGS}\")\n \n@@ -39,6 +41,7 @@ link_directories(\n )\n \n # Generate examples\n+# MOC parsing is broken on Ionic: https://github.com/gazebosim/gz-msgs/issues/463\n add_library(Turtlebot4Hmi SHARED ${headers_MOC}\n Turtlebot4Hmi.cc\n   ${resources_rcc}"
         }
       ]
     }

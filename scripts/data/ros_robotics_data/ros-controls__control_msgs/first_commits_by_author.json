@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:50:43Z",
+    "fetched_at": "2026-09-24T14:52:05Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-controls",
-    "repo": "control_msgs"
+    "repo": "control_msgs",
+    "refreshed_at": "2026-09-24T14:52:05Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1768,6 +1770,42 @@
           "raw_url": "https://github.com/ros-controls/control_msgs/raw/220a84bb0210d6520e54944a69759dbf8a177c08/control_msgs%2Fmsg%2FJointTolerance.msg",
           "contents_url": "https://api.github.com/repos/ros-controls/control_msgs/contents/control_msgs%2Fmsg%2FJointTolerance.msg?ref=220a84bb0210d6520e54944a69759dbf8a177c08",
           "patch": "@@ -0,0 +1,4 @@\n+string name\n+float64 position\n+float64 velocity\n+float64 acceleration"
+        }
+      ]
+    },
+    {
+      "author": "ShahazadAbdulla",
+      "date": "2026-04-27T19:04:48Z",
+      "sha": "1f7d00250dd3f5b41094226b327fe4b02ac06cb7",
+      "message": "Add JointCommand.msg as semantic alternative to Float64MultiArray (#304)",
+      "files_changed": 2,
+      "additions": 13,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "3416c368a3563fefec8e28c85f0c6ed62105e804",
+          "filename": "control_msgs/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-controls/control_msgs/blob/1f7d00250dd3f5b41094226b327fe4b02ac06cb7/control_msgs%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros-controls/control_msgs/raw/1f7d00250dd3f5b41094226b327fe4b02ac06cb7/control_msgs%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-controls/control_msgs/contents/control_msgs%2FCMakeLists.txt?ref=1f7d00250dd3f5b41094226b327fe4b02ac06cb7",
+          "patch": "@@ -30,6 +30,7 @@ set(msg_files\n   msg/Keys.msg\n   msg/Float64Values.msg\n   msg/JointComponentTolerance.msg\n+  msg/JointCommand.msg\n   msg/JointControllerState.msg\n   msg/JointJog.msg\n   msg/JointTolerance.msg"
+        },
+        {
+          "sha": "ebf69f2eaacecb28cfed5ee046922dce3add2dd5",
+          "filename": "control_msgs/msg/JointCommand.msg",
+          "status": "added",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "blob_url": "https://github.com/ros-controls/control_msgs/blob/1f7d00250dd3f5b41094226b327fe4b02ac06cb7/control_msgs%2Fmsg%2FJointCommand.msg",
+          "raw_url": "https://github.com/ros-controls/control_msgs/raw/1f7d00250dd3f5b41094226b327fe4b02ac06cb7/control_msgs%2Fmsg%2FJointCommand.msg",
+          "contents_url": "https://api.github.com/repos/ros-controls/control_msgs/contents/control_msgs%2Fmsg%2FJointCommand.msg?ref=1f7d00250dd3f5b41094226b327fe4b02ac06cb7",
+          "patch": "@@ -0,0 +1,12 @@\n+# This message contains the command for a specific interface across multiple joints.\n+\n+std_msgs/Header header\n+\n+# List of joint names to command.\n+string[] joint_names\n+\n+# The specific interface type to command (e.g., \"position\", \"velocity\", \"effort\").\n+string interface_name\n+\n+# The commanded values. The length of this array must exactly match the length of joint_names.\n+float64[] values"
         }
       ]
     }

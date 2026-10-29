@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:53:50Z",
+    "fetched_at": "2026-09-24T14:49:40Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "variants"
+    "repo": "variants",
+    "refreshed_at": "2026-09-24T14:49:40Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -808,6 +810,90 @@
           "raw_url": "https://github.com/ros2/variants/raw/93a49608bcee930c9482fe0d2e1bbb7a9af28cfc/ros_core%2Fpackage.xml",
           "contents_url": "https://api.github.com/repos/ros2/variants/contents/ros_core%2Fpackage.xml?ref=93a49608bcee930c9482fe0d2e1bbb7a9af28cfc",
           "patch": "@@ -51,6 +51,7 @@\n   <exec_depend>ros2launch</exec_depend>\n   <exec_depend>ros2lifecycle</exec_depend>\n   <exec_depend>ros2msg</exec_depend>\n+  <exec_depend>ros2multicast</exec_depend>\n   <exec_depend>ros2node</exec_depend>\n   <exec_depend>ros2param</exec_depend>\n   <exec_depend>ros2pkg</exec_depend>"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-11-20T06:07:22Z",
+      "sha": "3a3bf9c119742d1622a60d5e59fb0a564e763a10",
+      "message": "0.8.3\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 6,
+      "additions": 14,
+      "deletions": 3,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "c39e4ecf06f8efb42c9376e7791f0de0e9d8821d",
+          "filename": "desktop/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/variants/blob/3a3bf9c119742d1622a60d5e59fb0a564e763a10/desktop%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/variants/raw/3a3bf9c119742d1622a60d5e59fb0a564e763a10/desktop%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/variants/contents/desktop%2FCHANGELOG.rst?ref=3a3bf9c119742d1622a60d5e59fb0a564e763a10",
+          "patch": "@@ -2,6 +2,9 @@\n Changelog for package desktop\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+0.8.3 (2019-11-20)\n+------------------\n+\n 0.8.2 (2019-11-13)\n ------------------\n "
+        },
+        {
+          "sha": "9ee90e9c608d5e332512cfa6dda68d09477bb213",
+          "filename": "desktop/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/variants/blob/3a3bf9c119742d1622a60d5e59fb0a564e763a10/desktop%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/variants/raw/3a3bf9c119742d1622a60d5e59fb0a564e763a10/desktop%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/variants/contents/desktop%2Fpackage.xml?ref=3a3bf9c119742d1622a60d5e59fb0a564e763a10",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format2.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"2\">\n   <name>desktop</name>\n-  <version>0.8.2</version>\n+  <version>0.8.3</version>\n   <description>A package which extends 'ros_base' and includes high level packages like vizualization tools and demos.</description>\n   <maintainer email=\"steven@openrobotics.org\">Steven! Ragnarök</maintainer>\n   <license>Apache License 2.0</license>"
+        },
+        {
+          "sha": "70aa85e24037e323cfdddc29b54920358c5fdb70",
+          "filename": "ros_base/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/variants/blob/3a3bf9c119742d1622a60d5e59fb0a564e763a10/ros_base%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/variants/raw/3a3bf9c119742d1622a60d5e59fb0a564e763a10/ros_base%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/variants/contents/ros_base%2FCHANGELOG.rst?ref=3a3bf9c119742d1622a60d5e59fb0a564e763a10",
+          "patch": "@@ -2,6 +2,9 @@\n Changelog for package ros_base\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+0.8.3 (2019-11-20)\n+------------------\n+\n 0.8.2 (2019-11-13)\n ------------------\n * Replaced tf2* by geometry2. (`#19 <https://github.com/ros2/variants/issues/19>`_)"
+        },
+        {
+          "sha": "50bf31c1224c6ecbe5b3206c9e14202df0a3e6ea",
+          "filename": "ros_base/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/variants/blob/3a3bf9c119742d1622a60d5e59fb0a564e763a10/ros_base%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/variants/raw/3a3bf9c119742d1622a60d5e59fb0a564e763a10/ros_base%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/variants/contents/ros_base%2Fpackage.xml?ref=3a3bf9c119742d1622a60d5e59fb0a564e763a10",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format2.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"2\">\n   <name>ros_base</name>\n-  <version>0.8.2</version>\n+  <version>0.8.3</version>\n   <description>A package which extends 'ros_core' and includes other basic functionalities like tf2 and urdf.</description>\n   <maintainer email=\"steven@openrobotics.org\">Steven! Ragnarök</maintainer>\n   <license>Apache License 2.0</license>"
+        },
+        {
+          "sha": "bfcb74f23605c49137529f24d64cb640410ed490",
+          "filename": "ros_core/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros2/variants/blob/3a3bf9c119742d1622a60d5e59fb0a564e763a10/ros_core%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/variants/raw/3a3bf9c119742d1622a60d5e59fb0a564e763a10/ros_core%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/variants/contents/ros_core%2FCHANGELOG.rst?ref=3a3bf9c119742d1622a60d5e59fb0a564e763a10",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package ros_core\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+0.8.3 (2019-11-20)\n+------------------\n+* Add ros2doctor to ros_core variant (`#21 <https://github.com/ros2/variants/issues/21>`_)\n+* Contributors: Shane Loretz\n+\n 0.8.2 (2019-11-13)\n ------------------\n * Added ros2interface to ros_core variant. (`#20 <https://github.com/ros2/variants/issues/20>`_)"
+        },
+        {
+          "sha": "74c95d825d44cca8380656452f391b90e298cfbd",
+          "filename": "ros_core/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/variants/blob/3a3bf9c119742d1622a60d5e59fb0a564e763a10/ros_core%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/variants/raw/3a3bf9c119742d1622a60d5e59fb0a564e763a10/ros_core%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/variants/contents/ros_core%2Fpackage.xml?ref=3a3bf9c119742d1622a60d5e59fb0a564e763a10",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format2.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"2\">\n   <name>ros_core</name>\n-  <version>0.8.2</version>\n+  <version>0.8.3</version>\n   <description>A package to aggregate the packages required to use publish / subscribe, services, generate messages and other core ROS concepts.</description>\n   <maintainer email=\"steven@openrobotics.org\">Steven! Ragnarök</maintainer>\n   <license>Apache License 2.0</license>"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:06:08Z",
+    "fetched_at": "2026-09-24T14:48:25Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "MOLAorg",
-    "repo": "mola"
+    "repo": "mola",
+    "refreshed_at": "2026-09-24T14:48:25Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -100,6 +102,30 @@
           "raw_url": "https://github.com/MOLAorg/mola/raw/947071ee5f08aaad4370a7abe2216b44f0a8984d/mola_bridge_ros2%2Fsrc%2FBridgeROS2.cpp",
           "contents_url": "https://api.github.com/repos/MOLAorg/mola/contents/mola_bridge_ros2%2Fsrc%2FBridgeROS2.cpp?ref=947071ee5f08aaad4370a7abe2216b44f0a8984d",
           "patch": "@@ -28,6 +28,7 @@\n #include <mrpt/maps/CPointsMapXYZI.h>\n #include <mrpt/maps/CPointsMapXYZIRT.h>\n #include <mrpt/maps/CSimplePointsMap.h>\n+#include <mrpt/maps/CVoxelMap.h>\n #include <mrpt/obs/CObservation2DRangeScan.h>\n #include <mrpt/obs/CObservationGPS.h>\n #include <mrpt/obs/CObservationIMU.h>\n@@ -1378,6 +1379,26 @@ void BridgeROS2::timerPubMap()\n         {\n             internalPublishGridMap(*grid, mapTopic, mu.reference_frame);\n         }\n+        // Is it a CVoxelMap?\n+        else if (auto vox = std::dynamic_pointer_cast<mrpt::maps::CVoxelMap>(mu.map);\n+                 vox)\n+        {\n+            // internalPublishVoxelMap(*vox, mapTopic, mu.reference_frame);\n+            mrpt::maps::CSimplePointsMap::Ptr pm = vox->getOccupiedVoxels();\n+            if (pm)\n+            {\n+                mrpt::obs::CObservationPointCloud obs;\n+                obs.sensorLabel = mapTopic;\n+                obs.pointcloud  = pm;\n+                // Reuse code for point cloud observations: build a \"fake\" observation:\n+                internalOn(obs, false /*no tf*/, mu.reference_frame);\n+            }\n+            else\n+            {\n+                MRPT_LOG_WARN_STREAM(\n+                    \"Voxel map '\" << layerName << \"' has no occupied voxels to publish.\");\n+            }\n+        }\n         // Not empty?\n         else if (mu.map)\n         {"
+        }
+      ]
+    },
+    {
+      "author": "robin-zealrobotics",
+      "date": "2026-04-20T15:10:42Z",
+      "sha": "4ff5748d99b095420932864415aaa07560e43e01",
+      "message": "fix(bridge_ros2): skip TF publish when REP-105 odom lookup fails\n\nIn `publishLocalizationTf`, when `publish_localization_following_rep105`\nis enabled, the bridge needs to look up `odom_frame -> base_link_frame`\nto compose `map -> odom`. If that lookup fails (e.g. wheel odometry\nhasn't started publishing yet during system startup), the previous code\nlogged the error but still fell through to `tf_bc_->sendTransform(tf)`\nwith a default-constructed `TransformStamped` (empty `frame_id` and\n`child_frame_id`).\n\nThis poisoned every subscriber's tf2 buffer at the localization rate,\nproducing a continuous stream of `TF_NO_FRAME_ID`,\n`TF_NO_CHILD_FRAME_ID`, and `TF_SELF_TRANSFORM` errors across every\nnode in the system until the odom TF became available.\n\nFix: return early on lookup failure so no broadcast happens. While\nhere, restructure the function with an early-return guard for\n`publish_tf_from_slam` to flatten the nesting, and include the actual\nframe names in the error message.\n\nBehavior unchanged in the success path.",
+      "files_changed": 1,
+      "additions": 44,
+      "deletions": 38,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "ddc7724569af7d9643337f8a1aad8dbf984f71a2",
+          "filename": "mola_bridge_ros2/src/BridgeROS2.cpp",
+          "status": "modified",
+          "additions": 44,
+          "deletions": 38,
+          "changes": 82,
+          "blob_url": "https://github.com/MOLAorg/mola/blob/4ff5748d99b095420932864415aaa07560e43e01/mola_bridge_ros2%2Fsrc%2FBridgeROS2.cpp",
+          "raw_url": "https://github.com/MOLAorg/mola/raw/4ff5748d99b095420932864415aaa07560e43e01/mola_bridge_ros2%2Fsrc%2FBridgeROS2.cpp",
+          "contents_url": "https://api.github.com/repos/MOLAorg/mola/contents/mola_bridge_ros2%2Fsrc%2FBridgeROS2.cpp?ref=4ff5748d99b095420932864415aaa07560e43e01",
+          "patch": "@@ -1545,53 +1545,59 @@ void BridgeROS2::publishLocalizationTf(const LocalizationSourceBase::Localizatio\n   // Send TF with localization result\n   // 1) Direct mode:    reference_frame (\"map\") -> base_link (\"base_link\")\n   // 2) Indirect mode:  map -> odom  (such as \"map -> odom -> base_link\" = \"map -> base_link\")\n-  if (params_.publish_tf_from_slam && (params_.publish_tf_from_slam_source.empty() ||\n-                                       params_.publish_tf_from_slam_source == l.method))\n+  if (!params_.publish_tf_from_slam ||\n+      (!params_.publish_tf_from_slam_source.empty() &&\n+       params_.publish_tf_from_slam_source != l.method))\n   {\n-    tf2::Transform transform = mrpt::ros2bridge::toROS_tfTransform(l.pose);\n+    return;\n+  }\n \n-    geometry_msgs::msg::TransformStamped tf;\n-    tf.header.stamp = myNow(l.timestamp);\n+  const tf2::Transform transform = mrpt::ros2bridge::toROS_tfTransform(l.pose);\n \n-    // Follow REP105 only if we are publishing \"map\" -> \"base_link\" poses.\n-    if (params_.publish_localization_following_rep105 && l.child_frame == params_.base_link_frame &&\n-        l.reference_frame == params_.reference_frame)\n-    {\n-      // Recompute:\n-      mrpt::poses::CPose3D T_base_to_odom;\n-      bool                 base_to_odom_ok =\n-          this->waitForTransform(T_base_to_odom, params_.odom_frame, l.child_frame, true);\n-      // Note: this wait above typ takes ~50 us\n+  geometry_msgs::msg::TransformStamped tf;\n+  tf.header.stamp = myNow(l.timestamp);\n \n-      if (!base_to_odom_ok)\n-      {\n-        MRPT_LOG_ERROR_STREAM(\n-            \"publish_localization_following_rep105=true but could not resolve tf odom -> \"\n-            \"base_link\");\n-      }\n-      else\n-      {\n-        const tf2::Transform& baseOnMap_tf = transform;\n+  // Follow REP105 only if we are publishing \"map\" -> \"base_link\" poses.\n+  const bool useRep105 = params_.publish_localization_following_rep105 &&\n+                         l.child_frame == params_.base_link_frame &&\n+                         l.reference_frame == params_.reference_frame;\n \n-        const tf2::Transform odomOnBase_tf = mrpt::ros2bridge::toROS_tfTransform(T_base_to_odom);\n+  if (useRep105)\n+  {\n+    // Compose map -> odom = (map -> base_link) * (base_link -> odom):\n+    mrpt::poses::CPose3D T_base_to_odom;\n+    const bool           base_to_odom_ok =\n+        this->waitForTransform(T_base_to_odom, params_.odom_frame, l.child_frame, true);\n+    // Note: this wait above typ takes ~50 us\n \n-        tf.transform       = tf2::toMsg(baseOnMap_tf * odomOnBase_tf);\n-        tf.child_frame_id  = params_.odom_frame;\n-        tf.header.frame_id = l.reference_frame;\n-      }\n-    }\n-    else\n+    if (!base_to_odom_ok)\n     {\n-      tf.transform       = tf2::toMsg(transform);\n-      tf.child_frame_id  = l.child_frame;\n-      tf.header.frame_id = l.reference_frame;\n+      // Skip publishing entirely: broadcasting a default-constructed\n+      // TransformStamped here would inject empty frame_ids into every\n+      // subscriber's tf2 buffer (TF_NO_FRAME_ID / TF_SELF_TRANSFORM spam).\n+      MRPT_LOG_ERROR_STREAM(\n+          \"publish_localization_following_rep105=true but could not resolve tf '\"\n+          << params_.odom_frame << \"' -> '\" << l.child_frame << \"'; skipping TF publish.\");\n+      return;\n     }\n \n-    auto lckTfBc = mrpt::lockHelper(ros_tf_bc_mtx_);\n-    if (tf_bc_)\n-    {\n-      tf_bc_->sendTransform(tf);\n-    }\n+    const tf2::Transform odomOnBase_tf = mrpt::ros2bridge::toROS_tfTransform(T_base_to_odom);\n+\n+    tf.transform       = tf2::toMsg(transform * odomOnBase_tf);\n+    tf.child_frame_id  = params_.odom_frame;\n+    tf.header.frame_id = l.reference_frame;\n+  }\n+  else\n+  {\n+    tf.transform       = tf2::toMsg(transform);\n+    tf.child_frame_id  = l.child_frame;\n+    tf.header.frame_id = l.reference_frame;\n+  }\n+\n+  auto lckTfBc = mrpt::lockHelper(ros_tf_bc_mtx_);\n+  if (tf_bc_)\n+  {\n+    tf_bc_->sendTransform(tf);\n   }\n }\n "
         }
       ]
     }

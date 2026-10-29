@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T07:09:06Z",
+    "fetched_at": "2026-09-24T14:51:03Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "trimble-oss",
-    "repo": "trimble_driver_ros"
+    "repo": "trimble_driver_ros",
+    "refreshed_at": "2026-09-24T14:51:03Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1899,6 +1901,30 @@
           "raw_url": "https://github.com/trimble-oss/trimble_driver_ros/raw/30d8f5f3936063df1d5544918be841181f6281f3/.whitesource",
           "contents_url": "https://api.github.com/repos/trimble-oss/trimble_driver_ros/contents/.whitesource?ref=30d8f5f3936063df1d5544918be841181f6281f3",
           "patch": "@@ -0,0 +1,45 @@\n+{\n+  \"scanSettings\": {\n+    \"configMode\": \"AUTO\",\n+    \"configExternalURL\": \"\",\n+    \"projectToken\": \"\",\n+    \"baseBranches\": []\n+  },\n+  \"scanSettingsSAST\": {\n+    \"enableScan\": true,\n+    \"scanPullRequests\": true,\n+    \"incrementalScan\": true,\n+    \"baseBranches\": [],\n+    \"snippetSize\": 10\n+  },\n+  \"checkRunSettings\": {\n+    \"vulnerableCheckRunConclusionLevel\": \"failure\",\n+    \"displayMode\": \"diff\",\n+    \"useMendCheckNames\": true\n+  },\n+  \"checkRunSettingsSAST\": {\n+    \"checkRunConclusionLevel\": \"failure\",\n+    \"severityThreshold\": \"high\"\n+  },\n+  \"issueSettings\": {\n+    \"minSeverityLevel\": \"LOW\",\n+    \"issueType\": \"DEPENDENCY\"\n+  },\n+  \"issueSettingsSAST\": {\n+    \"minSeverityLevel\": \"high\",\n+    \"issueType\": \"repo\"\n+  },\n+  \"remediateSettings\": {\n+    \"workflowRules\": {\n+      \"enabled\": true\n+    }\n+  },\n+   \"imageSettings\":{\n+       \"imageTracing\":{\n+           \"enableImageTracingPR\": false,\n+           \"addRepositoryCoordinate\": false,\n+           \"addDockerfilePath\": false,\n+           \"addMendIdentifier\": false\n+       }\n+   }\n+}\n\\ No newline at end of file"
+        }
+      ]
+    },
+    {
+      "author": "jeff-at-trimble",
+      "date": "2026-04-30T19:19:28Z",
+      "sha": "6d2849aec8a83dbd5c0cb2e90de1dfb19f6cc0b6",
+      "message": "docs: update public SECURITY.md reporting instructions (#34)",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "35164545f4bf7e5ca55991c101179f9a47d1c125",
+          "filename": "SECURITY.md",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/trimble-oss/trimble_driver_ros/blob/6d2849aec8a83dbd5c0cb2e90de1dfb19f6cc0b6/SECURITY.md",
+          "raw_url": "https://github.com/trimble-oss/trimble_driver_ros/raw/6d2849aec8a83dbd5c0cb2e90de1dfb19f6cc0b6/SECURITY.md",
+          "contents_url": "https://api.github.com/repos/trimble-oss/trimble_driver_ros/contents/SECURITY.md?ref=6d2849aec8a83dbd5c0cb2e90de1dfb19f6cc0b6",
+          "patch": "@@ -2,9 +2,9 @@\n \n ## Reporting a Vulnerability\n \n-Report security vulnerabilities by emailing the Trimble Cybersecurity team at:\n+Report security vulnerabilities to the Trimble Cybersecurity team at:\n \n-    cybersecurity@trimble.com\n+    https://www.trimble.com/en/our-commitment/responsible-business/data-privacy-and-security/report-cybersecurity-issues/form\n \n Report security vulnerabilities in third-party modules to the person or team maintaining the module.\n "
         }
       ]
     }

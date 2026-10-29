@@ -394,7 +394,6 @@ def build_row(owner: str, repo: str, distros_present: str) -> Dict[str, Any]:
     pr_template = read_snapshot_file(repo_dir, "pr_template.json") or {}
     labels_json = read_snapshot_file(repo_dir, "labels.json") or {}
     owner_info = read_snapshot_file(repo_dir, "owner_info.json") or {}
-    wiki_json        = read_snapshot_file(repo_dir, "has_wiki.json")    or {}
     integrators_json = read_snapshot_file(repo_dir, "integrators.json") or {}
     first_commits = read_snapshot_file(repo_dir, "first_commits_by_author.json") or []
     contributors = read_snapshot_file(repo_dir, "contributors.json") or []
@@ -444,7 +443,6 @@ def build_row(owner: str, repo: str, distros_present: str) -> Dict[str, Any]:
     has_code_of_conduct = bool_found(coc)
     has_issue_template = bool_from_has(issue_template, "has_issue_template")
     has_pr_template = bool_from_has(pr_template, "has_pr_template")
-    has_wiki = bool(wiki_json.get("has_wiki")) if isinstance(wiki_json, dict) else False
     
     # newcomer labels
     has_newcomer_labels = bool_from_has(labels_json, "has_newcomer_labels")
@@ -508,7 +506,6 @@ def build_row(owner: str, repo: str, distros_present: str) -> Dict[str, Any]:
         "List of topics": topics_str,
         "License": license_str,
         "has_readme": has_readme,
-        "has_wiki": has_wiki,
         "has_contributing": has_contributing,
         "has_code_of_conduct": has_code_of_conduct,
         "has_pr_template": has_pr_template,
@@ -599,7 +596,7 @@ def main():
         "Name", "Owner", "Description", "GitHub URL",
         "Repository Size", "Number of stars", "Number of forks", "Number of open issues",
         "List of topics", "License",
-        "has_readme", "has_wiki", "has_contributing", "has_code_of_conduct", "has_pr_template", "has_issue_template",
+        "has_readme", "has_contributing", "has_code_of_conduct", "has_pr_template", "has_issue_template",
         "has_newcomer_labels", "found_newcomer_labels",
         "contributors_count", "integrators_count", "commits_count",
         "first_contributor_date", "first_commit_files_changed", "first_commit_additions", "first_commit_deletions", "first_commit_language",

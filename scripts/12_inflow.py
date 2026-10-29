@@ -66,8 +66,8 @@ class NewcomersInflow():
         # Export weekly inflow
         self.export_newcomers_inflow(weekly_series, weekly_min, weekly_max)
         
-        # Export monthly inflow
-        # self.export_monthly_inflow(weekly_series, weekly_min, weekly_max)
+        # Export monthly inflow (true calendar months, from daily dates)
+        self.export_monthly_inflow(weekly_series)
     
     def load_and_filter_projects(self):
         """
@@ -350,6 +350,31 @@ class NewcomersInflow():
                 writer.writerow(inflow)
         
         print(f"Inflow data saved to: {self.csv_folder}/inflow.csv")
+
+    def export_monthly_inflow(self, weekly_series):
+        """Write inflow_monthly.csv with newcomers per calendar month (YYYY-MM).
+
+        ISO weeks straddle month boundaries, so monthly totals can't be
+        recovered exactly from inflow.csv; bin the per-day counts directly.
+        """
+        months = []
+        current = WINDOW_START.replace(day=1)
+        while current <= REFERENCE_DATE:
+            months.append(current.strftime('%Y-%m'))
+            current += relativedelta(months=1)
+
+        with open(self.csv_folder + '/inflow_monthly.csv', 'w', newline='', encoding='utf-8') as f:
+            writer = csv.DictWriter(f, fieldnames=['project'] + months)
+            writer.writeheader()
+            for project, series in weekly_series.items():
+                row = {'project': project, **{m: 0 for m in months}}
+                for entry_date, count in series.items():
+                    key = entry_date.strftime('%Y-%m')
+                    if key in row:
+                        row[key] += count
+                writer.writerow(row)
+
+        print(f"Monthly inflow data saved to: {self.csv_folder}/inflow_monthly.csv")
 
 if __name__ == '__main__':
     # Use paths relative to script location, not current working directory

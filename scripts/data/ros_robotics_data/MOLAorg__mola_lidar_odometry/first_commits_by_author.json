@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:42:17Z",
+    "fetched_at": "2026-09-24T14:52:39Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "MOLAorg",
-    "repo": "mola_lidar_odometry"
+    "repo": "mola_lidar_odometry",
+    "refreshed_at": "2026-09-24T14:52:39Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -64,6 +66,54 @@
           "raw_url": "https://github.com/MOLAorg/mola_lidar_odometry/raw/1db54200b7a19fc20de087851c22e324475eaa67/ros2-launchs%2Fros2-lidar-odometry.launch.py",
           "contents_url": "https://api.github.com/repos/MOLAorg/mola_lidar_odometry/contents/ros2-launchs%2Fros2-lidar-odometry.launch.py?ref=1db54200b7a19fc20de087851c22e324475eaa67",
           "patch": "@@ -58,12 +58,12 @@ def generate_launch_description():\n     start_mapping_enabled_arg = DeclareLaunchArgument(\n         \"start_mapping_enabled\", default_value=\"True\", description=\"Whether MOLA-LO should start with map update enabled (true), or in localization-only mode (false)\")\n     start_mapping_enabled_env_var = SetEnvironmentVariable(\n-        name='MOLA_MAPPING_ENABLE', value=LaunchConfiguration('start_mapping_enabled'))\n+        name='MOLA_MAPPING_ENABLED', value=LaunchConfiguration('start_mapping_enabled'))\n     # ~~~~~~~~~~~~\n     start_active_arg = DeclareLaunchArgument(\n         \"start_active\", default_value=\"True\", description=\"Whether MOLA-LO should start active, that is, processing incoming sensor data (true), or ignoring them (false)\")\n     start_active_env_var = SetEnvironmentVariable(\n-        name='MOLA_START_ACTIVE', value=LaunchConfiguration('start_mapping_enabled'))\n+        name='MOLA_START_ACTIVE', value=LaunchConfiguration('start_active'))\n     # ~~~~~~~~~~~~\n     mola_lo_reference_frame_arg = DeclareLaunchArgument(\n         \"mola_lo_reference_frame\", default_value=\"map\", description=\"The /tf frame name to be used for MOLA-LO localization updates\")"
+        }
+      ]
+    },
+    {
+      "author": "robin-zealrobotics",
+      "date": "2026-04-22T15:14:40Z",
+      "sha": "8529e4a07680ec4184672f724fd1cd18b1c10d0d",
+      "message": "feat(launch): expose transform_tolerance and transform_publish_period\n\nPlumbs the two new BridgeROS2 params through the standard\nMOLA_ROS2_* env-var convention so they can be overridden from\nros2 launch without editing YAML:\n\n  MOLA_ROS2_TRANSFORM_TOLERANCE       default 0.1\n  MOLA_ROS2_TRANSFORM_PUBLISH_PERIOD  default 0.05 (20 Hz; 0 disables)\n\nDefaults match BridgeROS2 and the AMCL / slam_toolbox / RTAB-Map\nconvention, so consumers can lookupTransform(map, base_link, now())\nwithout tf2 ExtrapolationException.",
+      "files_changed": 1,
+      "additions": 7,
+      "deletions": 0,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "ecc76592a3baf48f609aaa6c4833f84fcf4589af",
+          "filename": "mola-cli-launchs/lidar_odometry_ros2.yaml",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "blob_url": "https://github.com/MOLAorg/mola_lidar_odometry/blob/8529e4a07680ec4184672f724fd1cd18b1c10d0d/mola-cli-launchs%2Flidar_odometry_ros2.yaml",
+          "raw_url": "https://github.com/MOLAorg/mola_lidar_odometry/raw/8529e4a07680ec4184672f724fd1cd18b1c10d0d/mola-cli-launchs%2Flidar_odometry_ros2.yaml",
+          "contents_url": "https://api.github.com/repos/MOLAorg/mola_lidar_odometry/contents/mola-cli-launchs%2Flidar_odometry_ros2.yaml?ref=8529e4a07680ec4184672f724fd1cd18b1c10d0d",
+          "patch": "@@ -125,6 +125,13 @@ modules:\n       #  - false: the wall-clock time.\n       publish_in_sim_time: ${MOLA_ROS2_PUBLISH_IN_SIM_TIME|true}\n \n+      # Future-dating offset [s] for the localization /tf stamp.\n+      transform_tolerance: ${MOLA_ROS2_TRANSFORM_TOLERANCE|0.1}\n+\n+      # Period [s] for re-broadcasting the latest localization /tf\n+      # (0 disables). Default 20 Hz.\n+      transform_publish_period: ${MOLA_ROS2_TRANSFORM_PUBLISH_PERIOD|0.05}\n+\n       # Period [s] to publish the updated map to ROS2 from the MOLA SLAM solution:\n       # Note that no repeated maps are published. This is just the period for checking the need to republish.\n       period_publish_new_map: ${MOLA_ROS2_PUBLISH_MAPS_PERIOD|1.0} # [s]"
+        }
+      ]
+    },
+    {
+      "author": "manankharwar",
+      "date": "2026-04-29T02:48:33Z",
+      "sha": "8cc07bd582ab60f299eb363db104e4bf71568e24",
+      "message": "Update README.md",
+      "files_changed": 1,
+      "additions": 7,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "1a0a1b93002b7d31819922af500036e145fff70d",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "blob_url": "https://github.com/MOLAorg/mola_lidar_odometry/blob/8cc07bd582ab60f299eb363db104e4bf71568e24/README.md",
+          "raw_url": "https://github.com/MOLAorg/mola_lidar_odometry/raw/8cc07bd582ab60f299eb363db104e4bf71568e24/README.md",
+          "contents_url": "https://api.github.com/repos/MOLAorg/mola_lidar_odometry/contents/README.md?ref=8cc07bd582ab60f299eb363db104e4bf71568e24",
+          "patch": "@@ -61,6 +61,13 @@ The latest publication on MOLA is ([ArXiV](https://arxiv.org/abs/2407.20465)).\n }\n ```\n \n+## Related projects\n+\n+[**FusionCore**](https://github.com/manankharwar/fusioncore): ROS 2 UKF that fuses MOLA's LiDAR odometry output with IMU and GPS into a globally-referenced state estimate. Useful for outdoor robots that need a GPS anchor over long distances. One config line:\n+\n+```yaml\n+encoder2.topic: \"/mola_lidar_odometry/odometry\"\n+```\n \n ## License\n Copyright (C) 2018-2026 Jose Luis Blanco <jlblanco@ual.es>, University of Almeria"
         }
       ]
     }

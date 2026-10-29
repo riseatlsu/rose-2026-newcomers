@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:18:21Z",
+    "fetched_at": "2026-09-24T14:51:33Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rmw_implementation"
+    "repo": "rmw_implementation",
+    "refreshed_at": "2026-09-24T14:51:33Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1696,6 +1698,54 @@
           "raw_url": "https://github.com/ros2/rmw_implementation/raw/30959b1f7d0cdd3e1483c3b5e588f282730ec8e6/ros_middleware_interface%2Fcmake%2Fconfigure_ros_middleware_library.cmake",
           "contents_url": "https://api.github.com/repos/ros2/rmw_implementation/contents/ros_middleware_interface%2Fcmake%2Fconfigure_ros_middleware_library.cmake?ref=30959b1f7d0cdd3e1483c3b5e588f282730ec8e6",
           "patch": "@@ -25,7 +25,7 @@ macro(configure_ros_middleware_library library_target)\n       # (this is already the default on Windows)\n       set_target_properties(ros_middleware_opensplice_cpp\n         PROPERTIES\n-          COMPILE_FLAGS \"-fvisibility=hidden -fvisibility-inlines-hidden\"\n+          COMPILE_FLAGS \"-fvisibility=hidden -fvisibility-inlines-hidden -std=c++11\"\n       )\n     endif()\n     if(WIN32)\n@@ -34,4 +34,4 @@ macro(configure_ros_middleware_library library_target)\n       set_target_properties(ros_middleware_opensplice_cpp\n         PROPERTIES COMPILE_FLAGS \"-DRMW_BUILDING_DLL\")\n     endif()\n-endmacro()\n\\ No newline at end of file\n+endmacro()"
+        }
+      ]
+    },
+    {
+      "author": "Zyrin",
+      "date": "2026-03-30T07:24:25Z",
+      "sha": "dc2facf03b3c1faf18610abd34f704235fd9bd78",
+      "message": "Use new aggregate rosidl target instead of _TARGETS (#276)\n\nSigned-off-by: Alexis Tsogias <a.tsogias@cellumation.com>\nCo-authored-by: Alexis Tsogias <a.tsogias@cellumation.com>",
+      "files_changed": 1,
+      "additions": 10,
+      "deletions": 10,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "7fdf5a8456d69bea00f9a28a8b7dd6eb24906053",
+          "filename": "test_rmw_implementation/CMakeLists.txt",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 10,
+          "changes": 20,
+          "blob_url": "https://github.com/ros2/rmw_implementation/blob/dc2facf03b3c1faf18610abd34f704235fd9bd78/test_rmw_implementation%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rmw_implementation/raw/dc2facf03b3c1faf18610abd34f704235fd9bd78/test_rmw_implementation%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_implementation/contents/test_rmw_implementation%2FCMakeLists.txt?ref=dc2facf03b3c1faf18610abd34f704235fd9bd78",
+          "patch": "@@ -69,7 +69,7 @@ if(BUILD_TESTING)\n     rcutils::rcutils\n     rmw::rmw\n     rmw_implementation::rmw_implementation\n-    ${test_msgs_TARGETS}\n+    test_msgs::test_msgs\n   )\n \n   ament_add_gtest_executable(test_subscription\n@@ -81,7 +81,7 @@ if(BUILD_TESTING)\n     rmw::rmw\n     rmw_dds_common::rmw_dds_common_library\n     rmw_implementation::rmw_implementation\n-    ${test_msgs_TARGETS}\n+    test_msgs::test_msgs\n   )\n \n   ament_add_gtest_executable(test_serialize_deserialize\n@@ -93,7 +93,7 @@ if(BUILD_TESTING)\n     rmw::rmw\n     rosidl_runtime_c::rosidl_runtime_c\n     rmw_implementation::rmw_implementation\n-    ${test_msgs_TARGETS}\n+    test_msgs::test_msgs\n   )\n \n   ament_add_gtest_executable(test_publisher_allocator\n@@ -120,7 +120,7 @@ if(BUILD_TESTING)\n     rcutils::rcutils\n     rmw::rmw\n     rmw_implementation::rmw_implementation\n-    ${test_msgs_TARGETS}\n+    test_msgs::test_msgs\n   )\n \n   ament_add_gtest_executable(test_graph_api\n@@ -131,7 +131,7 @@ if(BUILD_TESTING)\n     rcutils::rcutils\n     rmw::rmw\n     rmw_implementation::rmw_implementation\n-    ${test_msgs_TARGETS}\n+    test_msgs::test_msgs\n   )\n \n   ament_add_gtest_executable(test_unique_identifiers\n@@ -142,7 +142,7 @@ if(BUILD_TESTING)\n     rcutils::rcutils\n     rmw::rmw\n     rmw_implementation::rmw_implementation\n-    ${test_msgs_TARGETS}\n+    test_msgs::test_msgs\n   )\n \n   ament_add_gtest_executable(test_service\n@@ -153,7 +153,7 @@ if(BUILD_TESTING)\n     rcutils::rcutils\n     rmw::rmw\n     rmw_implementation::rmw_implementation\n-    ${test_msgs_TARGETS}\n+    test_msgs::test_msgs\n   )\n \n   ament_add_gtest_executable(test_client\n@@ -164,7 +164,7 @@ if(BUILD_TESTING)\n     rcutils::rcutils\n     rmw::rmw\n     rmw_implementation::rmw_implementation\n-    ${test_msgs_TARGETS}\n+    test_msgs::test_msgs\n   )\n \n   ament_add_gtest_executable(test_qos_profile_check_compatible\n@@ -183,7 +183,7 @@ if(BUILD_TESTING)\n     rcutils::rcutils\n     rmw::rmw\n     rmw_implementation::rmw_implementation\n-    ${test_msgs_TARGETS}\n+    test_msgs::test_msgs\n   )\n \n   ament_add_gtest_executable(test_event\n@@ -193,7 +193,7 @@ if(BUILD_TESTING)\n     osrf_testing_tools_cpp::memory_tools\n     rmw::rmw\n     rmw_implementation::rmw_implementation\n-    ${test_msgs_TARGETS}\n+    test_msgs::test_msgs\n   )\n \n   function(test_api)"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-04-23T15:54:47Z",
+      "sha": "d5302c494d9b24a03a4c8f406deec24b2c24b33c",
+      "message": "Change #if to #ifdef",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "bf9d7718611040e20540ad7de1b6c4a943425517",
+          "filename": "rmw_implementation/src/functions.cpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw_implementation/blob/d5302c494d9b24a03a4c8f406deec24b2c24b33c/rmw_implementation%2Fsrc%2Ffunctions.cpp",
+          "raw_url": "https://github.com/ros2/rmw_implementation/raw/d5302c494d9b24a03a4c8f406deec24b2c24b33c/rmw_implementation%2Fsrc%2Ffunctions.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_implementation/contents/rmw_implementation%2Fsrc%2Ffunctions.cpp?ref=d5302c494d9b24a03a4c8f406deec24b2c24b33c",
+          "patch": "@@ -168,7 +168,7 @@ get_symbol(const char * symbol_name)\n   return lib->getSymbol(symbol_name);\n }\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -417,6 +417,6 @@ rmw_init(void)\n     rmw_init, rmw_ret_t, RMW_RET_ERROR, ARG_TYPES(void), ARG_VALUES_0())\n }\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif"
         }
       ]
     }

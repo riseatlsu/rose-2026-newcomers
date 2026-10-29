@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:46:02Z",
+    "fetched_at": "2026-09-24T14:53:37Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "tier4",
-    "repo": "tensorrt_cmake_module"
+    "repo": "tensorrt_cmake_module",
+    "refreshed_at": "2026-09-24T14:53:37Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -148,6 +150,30 @@
           "raw_url": "https://github.com/tier4/tensorrt_cmake_module/raw/687df0f856e2c035253ad567101eea2c396c13c0/tensorrt_cmake_module-extras.cmake",
           "contents_url": "https://api.github.com/repos/tier4/tensorrt_cmake_module/contents/tensorrt_cmake_module-extras.cmake?ref=687df0f856e2c035253ad567101eea2c396c13c0",
           "patch": "@@ -0,0 +1,15 @@\n+# Copyright 2022 Tier IV, Inc.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+list(INSERT CMAKE_MODULE_PATH 0 \"${tensorrt_cmake_module_DIR}/Modules\")"
+        }
+      ]
+    },
+    {
+      "author": "ahuazuipiaoliang",
+      "date": "2026-03-06T04:58:03Z",
+      "sha": "ab5a5d5d452153ae35a8c66eebf50bf160b047f9",
+      "message": "feat: add tensorrt-10 support (#3)\n\n* feat: add tensorrt-10 support\n\n* Update cmake/Modules/FindTENSORRT.cmake\n\nCo-authored-by: Amadeusz Szymko <amadeuszszymko@gmail.com>\n\n* Update cmake/Modules/FindTENSORRT.cmake\n\nCo-authored-by: Amadeusz Szymko <amadeuszszymko@gmail.com>\n\n---------\n\nCo-authored-by: Amadeusz Szymko <amadeuszszymko@gmail.com>",
+      "files_changed": 1,
+      "additions": 21,
+      "deletions": 6,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "be53de041a41322cbd0c70ce9e26567f744c1bac",
+          "filename": "cmake/Modules/FindTENSORRT.cmake",
+          "status": "modified",
+          "additions": 21,
+          "deletions": 6,
+          "changes": 27,
+          "blob_url": "https://github.com/tier4/tensorrt_cmake_module/blob/ab5a5d5d452153ae35a8c66eebf50bf160b047f9/cmake%2FModules%2FFindTENSORRT.cmake",
+          "raw_url": "https://github.com/tier4/tensorrt_cmake_module/raw/ab5a5d5d452153ae35a8c66eebf50bf160b047f9/cmake%2FModules%2FFindTENSORRT.cmake",
+          "contents_url": "https://api.github.com/repos/tier4/tensorrt_cmake_module/contents/cmake%2FModules%2FFindTENSORRT.cmake?ref=ab5a5d5d452153ae35a8c66eebf50bf160b047f9",
+          "patch": "@@ -34,12 +34,27 @@ if(TENSORRT_INCLUDE_DIR)\n     file(READ \"${TENSORRT_INCLUDE_DIR}/NvInfer.h\" TENSORRT_H_CONTENTS)\n   endif()\n \n-  string(REGEX MATCH \"define NV_TENSORRT_MAJOR ([0-9]+)\" _ \"${TENSORRT_H_CONTENTS}\")\n-  set(TENSORRT_VERSION_MAJOR ${CMAKE_MATCH_1} CACHE INTERNAL \"\")\n-  string(REGEX MATCH \"define NV_TENSORRT_MINOR ([0-9]+)\" _ \"${TENSORRT_H_CONTENTS}\")\n-  set(TENSORRT_VERSION_MINOR ${CMAKE_MATCH_1} CACHE INTERNAL \"\")\n-  string(REGEX MATCH \"define NV_TENSORRT_PATCH ([0-9]+)\" _ \"${TENSORRT_H_CONTENTS}\")\n-  set(TENSORRT_VERSION_PATCH ${CMAKE_MATCH_1} CACHE INTERNAL \"\")\n+  string(REGEX MATCH \"define[ \\t]+NV_TENSORRT_MAJOR[ \\t]+([0-9]+)\" _ \"${TENSORRT_H_CONTENTS}\")\n+  set(TENSORRT_VERSION_MAJOR \"${CMAKE_MATCH_1}\")\n+\n+  string(REGEX MATCH \"define[ \\t]+NV_TENSORRT_MINOR[ \\t]+([0-9]+)\" _ \"${TENSORRT_H_CONTENTS}\")\n+  set(TENSORRT_VERSION_MINOR \"${CMAKE_MATCH_1}\")\n+\n+  string(REGEX MATCH \"define[ \\t]+NV_TENSORRT_PATCH[ \\t]+([0-9]+)\" _ \"${TENSORRT_H_CONTENTS}\")\n+  set(TENSORRT_VERSION_PATCH \"${CMAKE_MATCH_1}\")\n+\n+  # TRT 10.11+ aliases NV_TENSORRT_* to TRT_*_ENTERPRISE, regex can't resolve preprocessor\n+  # indirection, so match the underlying macros directly\n+  if(NOT TENSORRT_VERSION_MAJOR)\n+    string(REGEX MATCH \"define[ \\t]+TRT_MAJOR_ENTERPRISE[ \\t]+([0-9]+)\" _ \"${TENSORRT_H_CONTENTS}\")\n+    set(TENSORRT_VERSION_MAJOR \"${CMAKE_MATCH_1}\")\n+\n+    string(REGEX MATCH \"define[ \\t]+TRT_MINOR_ENTERPRISE[ \\t]+([0-9]+)\" _ \"${TENSORRT_H_CONTENTS}\")\n+    set(TENSORRT_VERSION_MINOR \"${CMAKE_MATCH_1}\")\n+\n+    string(REGEX MATCH \"define[ \\t]+TRT_PATCH_ENTERPRISE[ \\t]+([0-9]+)\" _ \"${TENSORRT_H_CONTENTS}\")\n+    set(TENSORRT_VERSION_PATCH \"${CMAKE_MATCH_1}\")\n+  endif()\n \n   set(TENSORRT_VERSION\n     \"${TENSORRT_VERSION_MAJOR}.${TENSORRT_VERSION_MINOR}.${TENSORRT_VERSION_PATCH}\""
         }
       ]
     }

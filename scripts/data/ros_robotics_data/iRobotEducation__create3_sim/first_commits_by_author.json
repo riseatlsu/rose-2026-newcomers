@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:35:34Z",
+    "fetched_at": "2026-09-24T14:49:15Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "iRobotEducation",
-    "repo": "create3_sim"
+    "repo": "create3_sim",
+    "refreshed_at": "2026-09-24T14:49:15Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2945,6 +2947,54 @@
           "raw_url": "https://github.com/iRobotEducation/create3_sim/raw/2bc8031314d42427faacad5985f66b73000cd46e/README.md",
           "contents_url": "https://api.github.com/repos/iRobotEducation/create3_sim/contents/README.md?ref=2bc8031314d42427faacad5985f66b73000cd46e",
           "patch": "@@ -0,0 +1,15 @@\n+# iRobot Create 3\n+\n+[![Linter](https://github.com/iRobotSTEM/create3_sim/actions/workflows/lint.yml/badge.svg)](https://github.com/iRobotSTEM/create3_sim/actions/workflows/lint.yml) [![Testing](https://github.com/iRobotSTEM/create3_sim/actions/workflows/ci.yml/badge.svg)](https://github.com/iRobotSTEM/create3_sim/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/iRobotSTEM/create3_sim)](https://github.com/iRobotSTEM/create3_sim/blob/master/LICENSE)\n+\n+This is a [ROS 2](https://docs.ros.org/en/foxy/index.html) simulation stack for the [iRobot Create 3]() robot.\n+\n+## Build\n+\n+TODO(rjcausarano): Explain how to create and build workspace.\n+\n+## Examples\n+\n+TODO(rjcausarano): How to execute simulation?\n+\n+## [Contributions](CONTRIBUTING.md)"
+        }
+      ]
+    },
+    {
+      "author": "Jose Luis Rivero",
+      "date": "2024-09-19T14:35:27Z",
+      "sha": "480bfa13b3c446e40b338f48e2fbcb095f7ca76d",
+      "message": "Generalize gz vendor use and modernize CMake (#232)\n\n* Generalize gz vendor use and modernize CMake\r\n\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>\r\n\r\n* Do not use component targets in ament_target_dependencies\r\n\r\n* Fix indentation\r\n\r\n---------\r\n\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>",
+      "files_changed": 3,
+      "additions": 28,
+      "deletions": 24,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "0b1f09485937138a4e0a85a6300ba38d2669435a",
+          "filename": "irobot_create_common/irobot_create_toolbox/CMakeLists.txt",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 15,
+          "changes": 34,
+          "blob_url": "https://github.com/iRobotEducation/create3_sim/blob/480bfa13b3c446e40b338f48e2fbcb095f7ca76d/irobot_create_common%2Firobot_create_toolbox%2FCMakeLists.txt",
+          "raw_url": "https://github.com/iRobotEducation/create3_sim/raw/480bfa13b3c446e40b338f48e2fbcb095f7ca76d/irobot_create_common%2Firobot_create_toolbox%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/iRobotEducation/create3_sim/contents/irobot_create_common%2Firobot_create_toolbox%2FCMakeLists.txt?ref=480bfa13b3c446e40b338f48e2fbcb095f7ca76d",
+          "patch": "@@ -11,42 +11,46 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES \"Clang\")\n endif()\n \n find_package(ament_cmake REQUIRED)\n-find_package(gz-math7 REQUIRED)\n+find_package(gz_math_vendor REQUIRED)\n+find_package(gz-math REQUIRED)\n find_package(rclcpp REQUIRED)\n \n #### Libraries\n \n-set(dependencies\n-  gz-math7\n-  rclcpp\n-)\n-\n add_library(irobot_create_toolbox SHARED)\n target_sources(\n   irobot_create_toolbox\n   PRIVATE\n     src/polar_coordinates.cpp\n )\n-target_include_directories(irobot_create_toolbox PUBLIC include)\n-ament_target_dependencies(irobot_create_toolbox\n-  ${dependencies}\n+target_include_directories(irobot_create_toolbox PUBLIC\n+  \"$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>\"\n+  \"$<INSTALL_INTERFACE:include/${PROJECT_NAME}>\")\n+\n+target_link_libraries(irobot_create_toolbox\n+  PUBLIC\n+    gz-math::gz-math\n+    ${rclcpp_TARGETS}\n )\n \n #### Install\n \n-install(TARGETS irobot_create_toolbox\n+install(TARGETS\n+  ${PROJECT_NAME} EXPORT export_${PROJECT_NAME}\n   ARCHIVE DESTINATION lib\n   LIBRARY DESTINATION lib\n   RUNTIME DESTINATION bin\n )\n \n install(DIRECTORY include/\n-  DESTINATION include\n+  DESTINATION include/${PROJECT_NAME}\n+)\n+ament_export_targets(export_${PROJECT_NAME})\n+ament_export_dependencies(\n+  gz_math_vendor\n+  gz-math\n+  rclcpp\n )\n-\n-ament_export_include_directories(include)\n-ament_export_libraries(irobot_create_toolbox)\n-ament_export_dependencies(${dependencies})\n \n if(BUILD_TESTING)\n   find_package(ament_lint_auto REQUIRED)"
+        },
+        {
+          "sha": "d174d17f94c143da4d3ce2f0fdb4df1798de652c",
+          "filename": "irobot_create_gz/irobot_create_gz_plugins/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/iRobotEducation/create3_sim/blob/480bfa13b3c446e40b338f48e2fbcb095f7ca76d/irobot_create_gz%2Firobot_create_gz_plugins%2FCMakeLists.txt",
+          "raw_url": "https://github.com/iRobotEducation/create3_sim/raw/480bfa13b3c446e40b338f48e2fbcb095f7ca76d/irobot_create_gz%2Firobot_create_gz_plugins%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/iRobotEducation/create3_sim/contents/irobot_create_gz%2Firobot_create_gz_plugins%2FCMakeLists.txt?ref=480bfa13b3c446e40b338f48e2fbcb095f7ca76d",
+          "patch": "@@ -11,7 +11,7 @@ find_package(ament_cmake REQUIRED)\n set(OpenGL_GL_PREFERENCE LEGACY)\n \n # Find the Ignition gui library\n-find_package(gz-gui8 REQUIRED)\n+find_package(gz_gui_vendor REQUIRED)\n add_subdirectory(Create3Hmi)\n \n if(BUILD_TESTING)"
+        },
+        {
+          "sha": "5233fa20653619463f76857a498f7d5eb83a1d3a",
+          "filename": "irobot_create_gz/irobot_create_gz_plugins/Create3Hmi/CMakeLists.txt",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 8,
+          "changes": 16,
+          "blob_url": "https://github.com/iRobotEducation/create3_sim/blob/480bfa13b3c446e40b338f48e2fbcb095f7ca76d/irobot_create_gz%2Firobot_create_gz_plugins%2FCreate3Hmi%2FCMakeLists.txt",
+          "raw_url": "https://github.com/iRobotEducation/create3_sim/raw/480bfa13b3c446e40b338f48e2fbcb095f7ca76d/irobot_create_gz%2Firobot_create_gz_plugins%2FCreate3Hmi%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/iRobotEducation/create3_sim/contents/irobot_create_gz%2Firobot_create_gz_plugins%2FCreate3Hmi%2FCMakeLists.txt?ref=480bfa13b3c446e40b338f48e2fbcb095f7ca76d",
+          "patch": "@@ -6,7 +6,8 @@ endif()\n \n set(CMAKE_AUTOMOC ON)\n \n-# Find Qt5\n+find_package(gz_gui_vendor REQUIRED)\n+find_package(gz-gui REQUIRED)\n find_package(Qt5\n   COMPONENTS\n     Core\n@@ -15,8 +16,6 @@ find_package(Qt5\n   REQUIRED\n )\n \n-find_package(gz-gui8 REQUIRED)\n-\n qt5_add_resources(resources_rcc Create3Hmi.qrc)\n \n add_library(\n@@ -32,16 +31,17 @@ include_directories(\n     ${Qt5Quick_INCLUDE_DIRS}\n     ${Qt5QuickControls2_INCLUDE_DIRS}\n )\n-target_link_libraries(\n-  Create3Hmi\n+target_link_libraries(Create3Hmi\n+  PUBLIC\n+    gz-gui::gz-gui\n     ${Qt5Core_LIBRARIES}\n     ${Qt5Qml_LIBRARIES}\n     ${Qt5Quick_LIBRARIES}\n     ${Qt5QuickControls2_LIBRARIES}\n )\n-ament_target_dependencies(\n-  Create3Hmi\n-    gz-gui8\n+ament_target_dependencies(Create3Hmi\n+  gz_gui_vendor\n+  gz-gui\n )\n \n install("
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:22:30Z",
+    "fetched_at": "2026-09-24T14:48:55Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "locusrobotics",
-    "repo": "fuse"
+    "repo": "fuse",
+    "refreshed_at": "2026-09-24T14:48:55Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1180,6 +1182,30 @@
           "raw_url": "https://github.com/locusrobotics/fuse/raw/7f07d170308c88a1df5b6c796b97b061371ab434/include%2Ffuse_rl%2Fcommon%2Fsensor_proc.h",
           "contents_url": "https://api.github.com/repos/locusrobotics/fuse/contents/include%2Ffuse_rl%2Fcommon%2Fsensor_proc.h?ref=7f07d170308c88a1df5b6c796b97b061371ab434",
           "patch": "@@ -153,13 +153,13 @@ inline void appendPartialMeasurement(\n   {\n     assert(indices[r] >= base_index);\n     size_t source_row = (indices[r] - base_index) + offset;\n-    mean_partial << mean_full(source_row);\n+    mean_partial(r) = mean_full(source_row);\n \n     for (size_t c = 0; c < indices.size(); ++c)\n     {\n       assert(indices[c] >= base_index);\n       size_t source_col = (indices[c] - base_index) + offset;\n-      covariance_partial << covariance_full(source_row, source_col);\n+      covariance_partial(r, c) = covariance_full(source_row, source_col);\n     }\n   }\n }"
+        }
+      ]
+    },
+    {
+      "author": "jprestwo",
+      "date": "2026-03-06T20:20:31Z",
+      "sha": "023e9076b9971eaf089cf08223c38c85f9409719",
+      "message": "Fix Ceres inclusion and path export (#422)\n\n* Fix Ceres inclusion and path export\n\nCeres is referenced in fuse header files and the existing way it was\nbeing included in fuse_core did not export the include paths for\nCeres which breaks downstream packages when they include fuse_core\nheaders.\n\nThis was only exposed through the per-package builds since the\nexisting merged builds get lucky that all the include dirs are\nmerged together.\n\n* Fix typo INCLUDE_DIRS -> LIBRARIES\n\n* Harden logic for CERES_INCLUDEDIRS\n\nIn case INTERFACE_INCLUDE_DIRS isn't a valid property we can revert\nback to the existing behavior when no include dirs are set.\n\n* Keep includes for target_include_directories",
+      "files_changed": 1,
+      "additions": 23,
+      "deletions": 5,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "11c59fb7b928244a3b37393305a49417d5bf1c55",
+          "filename": "fuse_core/CMakeLists.txt",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 5,
+          "changes": 28,
+          "blob_url": "https://github.com/locusrobotics/fuse/blob/023e9076b9971eaf089cf08223c38c85f9409719/fuse_core%2FCMakeLists.txt",
+          "raw_url": "https://github.com/locusrobotics/fuse/raw/023e9076b9971eaf089cf08223c38c85f9409719/fuse_core%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/locusrobotics/fuse/contents/fuse_core%2FCMakeLists.txt?ref=023e9076b9971eaf089cf08223c38c85f9409719",
+          "patch": "@@ -12,13 +12,29 @@ find_package(catkin REQUIRED COMPONENTS\n )\n find_package(Boost REQUIRED COMPONENTS serialization)\n find_package(Ceres REQUIRED)\n+\n+if(TARGET Ceres::ceres)\n+  get_target_property(CERES_INCLUDEDIRS Ceres::ceres INTERFACE_INCLUDE_DIRECTORIES)\n+\n+  if(\"${CERES_INCLUDEDIRS}\" STREQUAL \"CERES_INCLUDEDIRS-NOTFOUND\")\n+      message(STATUS \"Ceres::ceres INTERFACE_INCLUDE_DIRS not found; CERES_INCLUDEDIRS will be empty\")\n+      set(CERES_INCLUDEDIRS, \"\")\n+  else()\n+      message(STATUS \"Ceres::ceres INTERFACE_INCLUDE_DIRS: '${CERES_INCLUDEDIRS}'\")\n+  endif()\n+else()\n+  message(WARNING \"Ceres::ceres imported target not found; CERES_INCLUDEDIRS will be empty.\")\n+  set(CERES_INCLUDEDIRS \"\")\n+endif()\n+\n find_package(Eigen3 REQUIRED)\n find_package(PkgConfig REQUIRED)\n pkg_check_modules(libglog REQUIRED)\n \n catkin_package(\n   INCLUDE_DIRS\n     include\n+    ${CERES_INCLUDEDIRS}\n   LIBRARIES\n     ${PROJECT_NAME}\n   CATKIN_DEPENDS\n@@ -73,15 +89,17 @@ target_include_directories(${PROJECT_NAME}\n   SYSTEM PUBLIC\n     ${Boost_INCLUDE_DIRS}\n     ${catkin_INCLUDE_DIRS}\n-    ${CERES_INCLUDE_DIRS}\n+    ${CERES_INCLUDEDIRS}\n     ${EIGEN3_INCLUDE_DIRS}\n     ${GLOG_INCLUDE_DIRS}\n )\n target_link_libraries(${PROJECT_NAME}\n-  ${Boost_LIBRARIES}\n-  ${catkin_LIBRARIES}\n-  ${CERES_LIBRARIES}\n-  ${GLOG_LIBRARIES}\n+  PUBLIC\n+    Ceres::ceres\n+    ${catkin_LIBRARIES}\n+  PRIVATE\n+    ${Boost_LIBRARIES}\n+    ${GLOG_LIBRARIES}\n )\n set_target_properties(${PROJECT_NAME}\n   PROPERTIES"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:18:44Z",
+    "fetched_at": "2026-09-24T14:50:15Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "swri-robotics",
-    "repo": "gps_umd"
+    "repo": "gps_umd",
+    "refreshed_at": "2026-09-24T14:50:15Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1060,6 +1062,30 @@
           "raw_url": "https://github.com/swri-robotics/gps_umd/raw/03a4b6eb88bc5930868acbd8cbe2a607fd626293/rosdep.yaml",
           "contents_url": "https://api.github.com/repos/swri-robotics/gps_umd/contents/rosdep.yaml?ref=03a4b6eb88bc5930868acbd8cbe2a607fd626293",
           "patch": "@@ -1,2 +1,3 @@\n gpsd:\n   ubuntu: gpsd libgps-dev\n+  fedora: gpsd gpsd-devel"
+        }
+      ]
+    },
+    {
+      "author": "dkmohamad",
+      "date": "2022-03-28T16:19:05Z",
+      "sha": "0acb2537af1791ae73c925bbebdbb41bf6a2cd3e",
+      "message": "Fix ros2 component topics (#46)\n\n* Fix ros2 component topics\r\n\r\nEmit gps/navsat fix messages on timer tick.\r\n\r\n* Update gpsd_client/src/client.cpp\r\n\r\nCo-authored-by: Sivert Havso <sivert@havso.net>\r\n\r\nCo-authored-by: David Anthony <djanthony@gmail.com>\r\nCo-authored-by: Sivert Havso <sivert@havso.net>",
+      "files_changed": 1,
+      "additions": 11,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "7803f9964faf8282d5708db45c00f4abb80ddfe9",
+          "filename": "gpsd_client/src/client.cpp",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 1,
+          "changes": 12,
+          "blob_url": "https://github.com/swri-robotics/gps_umd/blob/0acb2537af1791ae73c925bbebdbb41bf6a2cd3e/gpsd_client%2Fsrc%2Fclient.cpp",
+          "raw_url": "https://github.com/swri-robotics/gps_umd/raw/0acb2537af1791ae73c925bbebdbb41bf6a2cd3e/gpsd_client%2Fsrc%2Fclient.cpp",
+          "contents_url": "https://api.github.com/repos/swri-robotics/gps_umd/contents/gpsd_client%2Fsrc%2Fclient.cpp?ref=0acb2537af1791ae73c925bbebdbb41bf6a2cd3e",
+          "patch": "@@ -5,8 +5,11 @@\n #include <sensor_msgs/msg/nav_sat_status.hpp>\n #include <libgpsmm.h>\n \n+#include <chrono>\n #include <cmath>\n \n+using namespace std::chrono_literals;\n+\n namespace gpsd_client\n {\n   class GPSDClientComponent : public rclcpp::Node\n@@ -18,7 +21,11 @@ namespace gpsd_client\n       use_gps_time_(true),\n       check_fix_by_variance_(true),\n       frame_id_(\"gps\")\n-    {}\n+    {\n+      start();\n+      timer_ = create_wall_timer(1s, std::bind(&GPSDClientComponent::step, this));\n+      RCLCPP_INFO(this->get_logger(), \"Instantiated.\");\n+    }\n \n     bool start()\n     {\n@@ -207,6 +214,7 @@ namespace gpsd_client\n \n       fix.status = status;\n \n+      RCLCPP_DEBUG(this->get_logger(), \"Publishing gps fix...\");\n       gps_fix_pub_->publish(fix);\n     }\n \n@@ -271,6 +279,7 @@ namespace gpsd_client\n \n       fix->position_covariance_type = sensor_msgs::msg::NavSatFix::COVARIANCE_TYPE_DIAGONAL_KNOWN;\n \n+      RCLCPP_DEBUG(this->get_logger(), \"Publishing navsatfix...\");\n       navsatfix_pub_->publish(std::move(fix));\n     }\n \n@@ -282,6 +291,7 @@ namespace gpsd_client\n     bool use_gps_time_;\n     bool check_fix_by_variance_;\n     std::string frame_id_;\n+    rclcpp::TimerBase::SharedPtr timer_;\n   };\n }\n "
         }
       ]
     }

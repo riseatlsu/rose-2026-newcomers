@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:57:41Z",
+    "fetched_at": "2026-09-24T14:52:43Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "fujitatomoya",
-    "repo": "ros2_persist_parameter_server"
+    "repo": "ros2_persist_parameter_server",
+    "refreshed_at": "2026-09-24T14:52:43Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -484,6 +486,126 @@
           "raw_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/raw/298ff44c798756444ae3f4cdab7151683ca3561b/client_demo%2Fstart.py",
           "contents_url": "https://api.github.com/repos/fujitatomoya/ros2_persist_parameter_server/contents/client_demo%2Fstart.py?ref=298ff44c798756444ae3f4cdab7151683ca3561b",
           "patch": "@@ -0,0 +1,32 @@\n+#!/usr/bin/python3\n+\n+\"\"\"A script to start Server && Client throught launch file and to control the restart of Server\"\"\"\n+from threading import Thread\n+import time \n+import os \n+import sys\n+import signal \n+import psutil\n+\n+signal.signal(signal.SIGINT, signal.SIG_DFL)\n+sleep_time = 3\n+launchCmd = 'ros2 launch client_demo test.launch.py'\n+\n+def restart_server():\n+    try:\n+        time.sleep(sleep_time)\n+        print(\"parameter server restart now...\")\n+        program_name = 'server'\n+        for process in psutil.process_iter():\n+            if process.name() == program_name:\n+                os.kill(int(process.pid), signal.SIGINT)\n+                print(\"parameter server restart successfully\")\n+                break\n+    except:\n+        print(\"parameter server restart failed\")\n+        return\n+\n+t = Thread(target = restart_server, args = ())\n+t.start()\n+\n+os.system(launchCmd)"
+        }
+      ]
+    },
+    {
+      "author": "Nicodaube",
+      "date": "2026-03-31T02:31:43Z",
+      "sha": "c3db7fe97d946f2cf02b83465a5975f1896829a2",
+      "message": "Add save on update argument (#73)\n\n* Add must save on update possibility\n\n* Lint\n\n* removed result as it is useless\n\n* Update readme\n\n* start test case\n\n* Modified test cases\n\n* Simplified cases",
+      "files_changed": 9,
+      "additions": 245,
+      "deletions": 6,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "52070abf1599465ef2a8023e2b09702a158fd64f",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 1,
+          "changes": 21,
+          "blob_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/blob/c3db7fe97d946f2cf02b83465a5975f1896829a2/CMakeLists.txt",
+          "raw_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/raw/c3db7fe97d946f2cf02b83465a5975f1896829a2/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/fujitatomoya/ros2_persist_parameter_server/contents/CMakeLists.txt?ref=c3db7fe97d946f2cf02b83465a5975f1896829a2",
+          "patch": "@@ -123,7 +123,26 @@ target_include_directories(client_with_node_options\n   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/test/include>\n )\n \n-install(TARGETS client_default client_with_node_options DESTINATION lib/${PROJECT_NAME})\n+add_executable(client_save_on_update\n+  test/src/test_save_on_update.cpp\n+  test/src/persist_parameter_client.cpp\n+)\n+\n+target_link_libraries(client_save_on_update\n+  PUBLIC\n+  rclcpp::rclcpp\n+  rclcpp_components::component\n+  rcutils::rcutils\n+  ${std_msgs_TARGETS}\n+  ${std_srvs_TARGETS}\n+)\n+\n+target_include_directories(client_save_on_update\n+  PUBLIC\n+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/test/include>\n+)\n+\n+install(TARGETS client_default client_with_node_options client_save_on_update DESTINATION lib/${PROJECT_NAME})\n \n # Install launch files.\n install(DIRECTORY"
+        },
+        {
+          "sha": "ae87ba5212f05c289b96b55f8bae5e15e910c681",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 2,
+          "changes": 9,
+          "blob_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/blob/c3db7fe97d946f2cf02b83465a5975f1896829a2/README.md",
+          "raw_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/raw/c3db7fe97d946f2cf02b83465a5975f1896829a2/README.md",
+          "contents_url": "https://api.github.com/repos/fujitatomoya/ros2_persist_parameter_server/contents/README.md?ref=c3db7fe97d946f2cf02b83465a5975f1896829a2",
+          "patch": "@@ -87,10 +87,11 @@ parameter server has the following scope for persistent parameter. since paramet\n \n - Node Options\n \n-  there are three important options:\n+  there are four important options:\n   - allow_undeclared_parameters: (default true)\n   - automatically_declare_parameters_from_overrides: (default true)\n   - allow_dynamic_typing: (default false)\n+  - save-on-update: (default false)\n all of the configuration options will be passed via arguments as following.\n \n <table>\n@@ -125,7 +126,7 @@ all of the configuration options will be passed via arguments as following.\n         </tr>\n         </tr>\n         <tr>\n-            <td rowspan=3>Node Options</td>\n+            <td rowspan=4>Node Options</td>\n             <td>--allow-declare true/false</td>\n             <td>default enabled, if specified allow any parameter name to be set on parameter server without declaration by itself. Otherwise it does not.</td>\n         </tr>\n@@ -137,6 +138,10 @@ all of the configuration options will be passed via arguments as following.\n             <td>--allow-dynamic-typing true/false</td>\n             <td>Enables dynamic typing for parameters, allowing their types to be changed after declaration.</td>\n         </tr>\n+        <tr>\n+            <td>--save-on-update true/false</td>\n+            <td>Saves parameter file each time the value of a parameter is changed.</td>\n+        </tr>\n     </tbody>\n </table>\n "
+        },
+        {
+          "sha": "8bbf6432ff4f85020c6bb2eb626d2430a764e0ad",
+          "filename": "server/include/parameter_server.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/blob/c3db7fe97d946f2cf02b83465a5975f1896829a2/server%2Finclude%2Fparameter_server.h",
+          "raw_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/raw/c3db7fe97d946f2cf02b83465a5975f1896829a2/server%2Finclude%2Fparameter_server.h",
+          "contents_url": "https://api.github.com/repos/fujitatomoya/ros2_persist_parameter_server/contents/server%2Finclude%2Fparameter_server.h?ref=c3db7fe97d946f2cf02b83465a5975f1896829a2",
+          "patch": "@@ -37,6 +37,7 @@ class ParameterServer : public rclcpp::Node\n   ~ParameterServer();\n \n private:\n+  bool must_save_on_update_ = false;\n   // Using custom yaml file same as yaml format of ros2 parameter as much as possible,\n   // so use rcl_yaml_param_parser functions directly to load custom persistent yaml file.\n   void LoadYamlFile();\n@@ -71,6 +72,7 @@ class ParameterServer : public rclcpp::Node\n \n   // set parameters callback handler\n   OnSetParametersCallbackHandle::SharedPtr callback_handler_;\n+  PostSetParametersCallbackHandle::SharedPtr post_set_callback_handler_;\n \n   // for periodic storing to the file system\n   rclcpp::TimerBase::SharedPtr timer_;"
+        },
+        {
+          "sha": "8b4a223af497f17a7df23b880a8af87f6217bc8a",
+          "filename": "server/src/main.cpp",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 1,
+          "changes": 7,
+          "blob_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/blob/c3db7fe97d946f2cf02b83465a5975f1896829a2/server%2Fsrc%2Fmain.cpp",
+          "raw_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/raw/c3db7fe97d946f2cf02b83465a5975f1896829a2/server%2Fsrc%2Fmain.cpp",
+          "contents_url": "https://api.github.com/repos/fujitatomoya/ros2_persist_parameter_server/contents/server%2Fsrc%2Fmain.cpp?ref=c3db7fe97d946f2cf02b83465a5975f1896829a2",
+          "patch": "@@ -43,7 +43,9 @@ int main(int argc, char **argv)\n     (\"storing-period,s\", value<unsigned int>()->default_value(60),\n     \"period in seconds for periodic persistent parameter storing (default 60). No periodic storing is performed if this parameter is set to 0\")\n     (\"allow-dynamic-typing,t\", value<bool>()->default_value(false),\n-    \"When enabled (true), allows parameter type to change upon reading from persistence. Disabled (false) by default\");\n+    \"When enabled (true), allows parameter type to change upon reading from persistence. Disabled (false) by default\")\n+    (\"save-on-update,u\", value<bool>()->default_value(false), \n+     \"enable(true) / disable(false) immediate saving to disk when a parameter changes (default false)\");\n \n   variables_map vm;\n   store(basic_command_line_parser<char>(nonros_args).options(description).run(), vm);\n@@ -55,6 +57,7 @@ int main(int argc, char **argv)\n   bool opt_allow_override = true;\n   unsigned int storing_period = 60;\n   bool opt_allow_dynamic_typing = false;\n+  bool opt_save_on_update = false;\n \n   if (vm.count(\"help\"))\n   {\n@@ -69,6 +72,7 @@ int main(int argc, char **argv)\n     opt_allow_override = vm[\"allow-override\"].as<bool>();\n     storing_period = vm[\"storing-period\"].as<unsigned int>();\n     opt_allow_dynamic_typing = vm[\"allow-dynamic-typing\"].as<bool>();\n+    opt_save_on_update = vm[\"save-on-update\"].as<bool>();\n   }\n \n   rclcpp::NodeOptions options = (\n@@ -77,6 +81,7 @@ int main(int argc, char **argv)\n     .automatically_declare_parameters_from_overrides(opt_allow_override)\n     .append_parameter_override(\"allow_dynamic_typing\", opt_allow_dynamic_typing)\n     .append_parameter_override(\"storing_period\", static_cast<int>(storing_period))\n+    .append_parameter_override(\"must_save_on_update\", opt_save_on_update)\n     );\n \n   ParameterServer::SharedPtr node = nullptr;"
+        },
+        {
+          "sha": "210a80ace22f27a2bebb6ea0a04bcfc647adaf3f",
+          "filename": "server/src/parameter_server.cpp",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "blob_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/blob/c3db7fe97d946f2cf02b83465a5975f1896829a2/server%2Fsrc%2Fparameter_server.cpp",
+          "raw_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/raw/c3db7fe97d946f2cf02b83465a5975f1896829a2/server%2Fsrc%2Fparameter_server.cpp",
+          "contents_url": "https://api.github.com/repos/fujitatomoya/ros2_persist_parameter_server/contents/server%2Fsrc%2Fparameter_server.cpp?ref=c3db7fe97d946f2cf02b83465a5975f1896829a2",
+          "patch": "@@ -78,6 +78,9 @@ ParameterServer::ParameterServer(\n     if (param.get_name() == \"storing_period\") {\n       storing_period = param.as_int();\n     }\n+    if (param.get_name() == \"must_save_on_update\") {\n+      this->must_save_on_update_ = param.as_bool();\n+    }\n   }\n \n   if (allow_dynamic_typing_) {\n@@ -86,6 +89,12 @@ ParameterServer::ParameterServer(\n       \"Dynamic typing enabled. Read persistent parameters will be dynamically typed.\");\n   }\n \n+  if (must_save_on_update_) {\n+    RCLCPP_INFO(\n+      this->get_logger(),\n+      \"Save on update enabled. Parameters will be saved when set.\");\n+  }\n+\n   if (storing_period < 0) {\n     RCLCPP_WARN(\n       this->get_logger(),\n@@ -126,8 +135,21 @@ ParameterServer::ParameterServer(\n \n       return result;\n     };\n+  \n+  auto post_param_change_callback =\n+    [this](const std::vector<rclcpp::Parameter> & parameters)\n+    {\n+      if (CheckPersistentParam(parameters))\n+      {\n+        if(must_save_on_update_)\n+        {\n+          this->StoreYamlFile();\n+        }\n+      }\n+    };\n   // callback_handler_ needs to be alive to keep the callback functional\n   callback_handler_ = this->add_on_set_parameters_callback(param_change_callback);\n+  post_set_callback_handler_ = this->add_post_set_parameters_callback(post_param_change_callback);\n \n   save_trigger_ = this->create_service<std_srvs::srv::Trigger>(\"~/save_params\",\n     [this]([[maybe_unused]] const std_srvs::srv::Trigger::Request::SharedPtr& req,"
+        },
+        {
+          "sha": "3d038a57b0159f5488c3a686a887991e8125b0de",
+          "filename": "test/include/test_common.h",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "blob_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/blob/c3db7fe97d946f2cf02b83465a5975f1896829a2/test%2Finclude%2Ftest_common.h",
+          "raw_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/raw/c3db7fe97d946f2cf02b83465a5975f1896829a2/test%2Finclude%2Ftest_common.h",
+          "contents_url": "https://api.github.com/repos/fujitatomoya/ros2_persist_parameter_server/contents/test%2Finclude%2Ftest_common.h?ref=c3db7fe97d946f2cf02b83465a5975f1896829a2",
+          "patch": "@@ -58,6 +58,7 @@ class TestPersistParameter\n   }\n \n   inline bool wait_param_server_ready() { return persist_param_client_.wait_param_server_ready(); }\n+  inline PersistParametersClient & get_client() { return persist_param_client_; }\n \n   /*\n     * Read the value of parameter.\n@@ -83,6 +84,13 @@ class TestPersistParameter\n           }\n         } else {\n           switch (param.get_type()) {\n+            case rclcpp::ParameterType::PARAMETER_BOOL:\n+              if constexpr (std::is_same_v<ValueType, bool>) {\n+                if (param.as_bool() == expected_value.value()) {\n+                  value_matches = true;\n+                }\n+              }\n+              break;\n             case rclcpp::ParameterType::PARAMETER_STRING:\n               if constexpr (std::is_same_v<ValueType, std::string>) {\n                 if (param.as_string() == expected_value.value()) {"
+        },
+        {
+          "sha": "d843c5303bc4d4b260b0dec71fa8a6ddb2edb2ce",
+          "filename": "test/launch/test.launch.py",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 1,
+          "changes": 14,
+          "blob_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/blob/c3db7fe97d946f2cf02b83465a5975f1896829a2/test%2Flaunch%2Ftest.launch.py",
+          "raw_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/raw/c3db7fe97d946f2cf02b83465a5975f1896829a2/test%2Flaunch%2Ftest.launch.py",
+          "contents_url": "https://api.github.com/repos/fujitatomoya/ros2_persist_parameter_server/contents/test%2Flaunch%2Ftest.launch.py?ref=c3db7fe97d946f2cf02b83465a5975f1896829a2",
+          "patch": "@@ -24,15 +24,27 @@ def generate_launch_description():\n     allow_dynamic_typing_arg = DeclareLaunchArgument(\n         'allow_dynamic_typing', default_value='false', description='Enable dynamic typing for parameters'\n     )\n+    save_on_update_arg = DeclareLaunchArgument(\n+        'save_on_update', default_value='false', description='Enable immediate saving to disk when a parameter changes'\n+    )\n+    storing_period_arg = DeclareLaunchArgument(\n+        'storing_period', default_value='60', description='Period in seconds for periodic persistent parameter storing'\n+    )\n \n     return LaunchDescription([\n         allow_dynamic_typing_arg,\n+        save_on_update_arg,\n+        storing_period_arg,\n         ExecuteProcess(\n             cmd=[\n                 'ros2', 'run', 'persist_parameter_server', 'server',\n                 '--file-path', '/tmp/test/parameter_server.yaml',\n                 '--allow-dynamic-typing', LaunchConfiguration(\n-                    'allow_dynamic_typing')\n+                    'allow_dynamic_typing'),\n+                '--save-on-update', LaunchConfiguration(\n+                    'save_on_update'),\n+                '--storing-period', LaunchConfiguration(\n+                    'storing_period'),\n             ],\n             respawn=True\n         )"
+        },
+        {
+          "sha": "a263a63e8b9e943f0c47d8e2f892278ab5aab811",
+          "filename": "test/src/test_save_on_update.cpp",
+          "status": "added",
+          "additions": 145,
+          "deletions": 0,
+          "changes": 145,
+          "blob_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/blob/c3db7fe97d946f2cf02b83465a5975f1896829a2/test%2Fsrc%2Ftest_save_on_update.cpp",
+          "raw_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/raw/c3db7fe97d946f2cf02b83465a5975f1896829a2/test%2Fsrc%2Ftest_save_on_update.cpp",
+          "contents_url": "https://api.github.com/repos/fujitatomoya/ros2_persist_parameter_server/contents/test%2Fsrc%2Ftest_save_on_update.cpp?ref=c3db7fe97d946f2cf02b83465a5975f1896829a2",
+          "patch": "@@ -0,0 +1,145 @@\n+// Copyright 2025 Sony Corporation\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#include <map>\n+#include <optional>\n+#include <stdexcept>\n+#include <type_traits>\n+\n+#include \"persist_parameter_client.hpp\"\n+#include \"test_common.h\"\n+\n+rclcpp::Logger TestPersistParameter::client_logger_ = rclcpp::get_logger(\"client\");\n+\n+// This test must be run simultaneously with the server node launched with\n+// --save-on-update true and --storing-period 0\n+int main(int argc, char ** argv)\n+{\n+  // force flush of the stdout buffer.\n+  // this ensures a correct sync of all prints\n+  // even when executed simultaneously within the launch file.\n+  setvbuf(stdout, NULL, _IONBF, BUFSIZ);\n+\n+  rclcpp::init(argc, argv);\n+  std::shared_ptr<TestPersistParameter> test_client;\n+\n+  int ret_code = 0;\n+  try {\n+    test_client = std::make_shared<TestPersistParameter>(\"client\", rclcpp::NodeOptions());\n+\n+    /*\n+    * Test: Auto-save on parameter change.\n+    * With save-on-update enabled, setting a persistent parameter should immediately persist it.\n+    * We set all types, do a single reload, and verify every value survived.\n+    */\n+    {\n+      RCLCPP_INFO(test_client->get_logger(), \"Test auto-save: set persistent parameters and reload\");\n+\n+      test_client->do_change_and_check<std::string>(\n+        \"persistent.auto_saved_string\", std::string{\"AutoSaved\"},\n+        \"a. Set persistent string parameter\");\n+      test_client->do_change_and_check<int>(\n+        \"persistent.auto_saved_int\", 42,\n+        \"b. Set persistent integer parameter\");\n+      test_client->do_change_and_check<double>(\n+        \"persistent.auto_saved_double\", 3.14159,\n+        \"c. Set persistent double parameter\");\n+      test_client->do_change_and_check<bool>(\n+        \"persistent.auto_saved_bool\", true,\n+        \"d. Set persistent bool parameter\");\n+\n+      // Reload from disk — all values should persist because save-on-update is enabled\n+      auto reload_res = test_client->get_client().reload_yaml();\n+      if (!reload_res || !reload_res->success) {\n+        throw SetOperationError();\n+      }\n+\n+      test_client->do_read_and_check<std::string>(\n+        \"persistent.auto_saved_string\", \"AutoSaved\",\n+        \"e. Persistent string survives reload (auto-saved)\");\n+      test_client->do_read_and_check<int>(\n+        \"persistent.auto_saved_int\", 42,\n+        \"f. Persistent integer survives reload (auto-saved)\");\n+      test_client->do_read_and_check<double>(\n+        \"persistent.auto_saved_double\", 3.14159,\n+        \"g. Persistent double survives reload (auto-saved)\");\n+      test_client->do_read_and_check<bool>(\n+        \"persistent.auto_saved_bool\", true,\n+        \"h. Persistent bool survives reload (auto-saved)\");\n+    }\n+\n+    /*\n+    * Test: Updating an auto-saved parameter overwrites the previous value.\n+    */\n+    {\n+      RCLCPP_INFO(test_client->get_logger(), \"Test auto-save overwrites previous value\");\n+\n+      test_client->do_change_and_check<std::string>(\n+        \"persistent.auto_saved_string\", std::string{\"UpdatedValue\"},\n+        \"i. Update previously auto-saved parameter\");\n+\n+      auto reload_res = test_client->get_client().reload_yaml();\n+      if (!reload_res || !reload_res->success) {\n+        throw SetOperationError();\n+      }\n+      test_client->do_read_and_check<std::string>(\n+        \"persistent.auto_saved_string\", \"UpdatedValue\",\n+        \"j. Updated value persists after reload\");\n+    }\n+\n+    /*\n+    * Test: Manual save service still works alongside auto-save.\n+    */\n+    {\n+      RCLCPP_INFO(test_client->get_logger(), \"Test manual save service still works\");\n+\n+      test_client->do_save_and_check<std::string>(\n+        \"persistent.manually_saved\", \"ManualValue\",\n+        \"k. Manual save service works with auto-save enabled\");\n+    }\n+\n+    /*\n+    * Test: Manual reload service discards unsaved non-persistent changes.\n+    */\n+    {\n+      RCLCPP_INFO(test_client->get_logger(), \"Test reload discards non-persistent changes\");\n+\n+      // First set and auto-save a persistent parameter\n+      test_client->do_change_and_check<std::string>(\n+        \"persistent.reload_test\", std::string{\"Saved\"},\n+        \"l. Set persistent parameter for reload test\");\n+\n+      // Now change it — this will also auto-save the new value\n+      test_client->do_change_and_check<std::string>(\n+        \"persistent.reload_test\", std::string{\"Changed\"},\n+        \"m. Change the parameter (also auto-saved)\");\n+    }\n+\n+  } catch (const rclcpp::exceptions::RCLError & e) {\n+    ret_code = -1;\n+    RCLCPP_ERROR(test_client->get_logger(), \"unexpectedly failed: %s\", e.what());\n+  } catch (const NoServerError & e) {\n+    ret_code = -2;\n+    RCLCPP_ERROR(test_client->get_logger(), \"unexpectedly failed: %s\", e.what());\n+  } catch (const SetOperationError & e) {\n+    ret_code = -3;\n+    RCLCPP_ERROR(test_client->get_logger(), \"unexpectedly failed: %s\", e.what());\n+  }\n+\n+  // if any tests are not passed, return EXIT_FAILURE.\n+  ret_code = test_client->print_result();\n+  rclcpp::shutdown();\n+\n+  return ret_code;\n+}"
+        },
+        {
+          "sha": "bf7f0cadb3632632b4663d162902f14357fdbd45",
+          "filename": "test/test.py",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 1,
+          "changes": 23,
+          "blob_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/blob/c3db7fe97d946f2cf02b83465a5975f1896829a2/test%2Ftest.py",
+          "raw_url": "https://github.com/fujitatomoya/ros2_persist_parameter_server/raw/c3db7fe97d946f2cf02b83465a5975f1896829a2/test%2Ftest.py",
+          "contents_url": "https://api.github.com/repos/fujitatomoya/ros2_persist_parameter_server/contents/test%2Ftest.py?ref=c3db7fe97d946f2cf02b83465a5975f1896829a2",
+          "patch": "@@ -22,6 +22,12 @@\n launchClientCmdWithNodeOptions = [\n     'ros2', 'run', 'persist_parameter_server', 'client_with_node_options']\n \n+launchServerCmdSaveOnUpdate = [\n+    'ros2', 'launch', 'persist_parameter_server', 'test.launch.py',\n+    'save_on_update:=true', 'storing_period:=0']\n+launchClientCmdSaveOnUpdate = [\n+    'ros2', 'run', 'persist_parameter_server', 'client_save_on_update']\n+\n if shutil.which('ros2') is None:\n     print(\"source <colcon_ws>/install/setup.bash...then retry.\")\n     sys.exit(1)\n@@ -78,11 +84,26 @@ def kill_server():\n return_code2 = client_process.wait()\n os.killpg(os.getpgid(server_process.pid), signal.SIGTERM)\n \n+print(\"\\nTest with node options finished. Proceeding to testing save-on-update\")\n+\n+# Start the server with save-on-update enabled\n+server_process = subprocess.Popen(\n+    launchServerCmdSaveOnUpdate, preexec_fn=os.setsid)\n+print(f\"Parameter Server Process started with PID: {server_process.pid}\")\n+\n+# Start test client process\n+client_process = subprocess.Popen(launchClientCmdSaveOnUpdate)\n+print(f\"Parameter Client Process started with PID: {client_process.pid}\")\n+\n+# Wait until the client process finishes and then kill the server\n+return_code3 = client_process.wait()\n+os.killpg(os.getpgid(server_process.pid), signal.SIGTERM)\n+\n print(\"\\nTest process finished.\")\n print(f\"Return Code: {return_code}\")\n \n # Check if the client process completed successfully\n-if return_code == return_code2 == 0:\n+if return_code == return_code2 == return_code3 == 0:\n     print(\"The process completed successfully.\")\n     sys.exit(0)\n else:"
         }
       ]
     }

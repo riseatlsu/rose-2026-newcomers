@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T06:16:28Z",
+    "fetched_at": "2026-10-12T15:14:24Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -9,13 +9,2013 @@
   },
   "data": [
     {
-      "id": 3319075547,
-      "number": 3084,
+      "id": 4823560614,
+      "number": 3322,
       "state": "open",
-      "title": "improve lookup time for matches_any_publishers()",
-      "created_at": "2026-02-24T06:21:44Z",
+      "title": "Support noexcept callables in function_traits",
+      "created_at": "2026-10-12T00:36:49Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "KR-Ravindra"
+    },
+    {
+      "id": 4818905561,
+      "number": 3321,
+      "state": "open",
+      "title": "Fix allocation leak when intra-process message copy throws",
+      "created_at": "2026-10-11T12:03:12Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "TinyGeek"
+    },
+    {
+      "id": 4791045988,
+      "number": 3319,
+      "state": "open",
+      "title": "Destroy the executor before unloading component libraries",
+      "created_at": "2026-10-08T18:19:30Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "spurnvoj"
+    },
+    {
+      "id": 4788950343,
+      "number": 3318,
+      "state": "open",
+      "title": "Synchronize Jazzy action-server clock callback changes",
+      "created_at": "2026-10-08T15:16:20Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Miko997"
+    },
+    {
+      "id": 4768738497,
+      "number": 3316,
+      "state": "closed",
+      "title": "Remove libstatistics_collector from rclcpp QUALITY_DECLARATION",
+      "created_at": "2026-10-07T06:14:07Z",
+      "closed_at": "2026-10-07T07:57:31Z",
+      "merged_at": "2026-10-07T07:57:31Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4756030901,
+      "number": 3315,
+      "state": "open",
+      "title": "Fix use-after-free of removed timers in EventsCBGExecutor",
+      "created_at": "2026-10-06T08:14:22Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "spurnvoj"
+    },
+    {
+      "id": 4754852146,
+      "number": 3313,
+      "state": "open",
+      "title": "Drop queued events of removed callback groups in EventsCBGExecutor",
+      "created_at": "2026-10-06T06:07:19Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "spurnvoj"
+    },
+    {
+      "id": 4736071616,
+      "number": 3310,
+      "state": "closed",
+      "title": "[Humble] Updates to not use std::move in some places. (backport #2353)",
+      "created_at": "2026-10-04T16:59:27Z",
+      "closed_at": "2026-10-09T23:22:42Z",
+      "merged_at": "2026-10-09T23:22:42Z",
+      "user": "Miko997"
+    },
+    {
+      "id": 4730539908,
+      "number": 3309,
+      "state": "open",
+      "title": "3di | Add area and related_scope metadata for related packages lists",
+      "created_at": "2026-10-03T23:26:53Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "kacperbojakowski-3di"
+    },
+    {
+      "id": 4718484664,
+      "number": 3307,
+      "state": "open",
+      "title": "Deprecate get_status() on action client goal handles in favor of get_status_code()",
+      "created_at": "2026-10-02T15:50:04Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dv-picknik"
+    },
+    {
+      "id": 4714184429,
+      "number": 3305,
+      "state": "closed",
+      "title": "Remove ament_export_include_directories and ament_export_libraries calls",
+      "created_at": "2026-10-02T08:09:52Z",
+      "closed_at": "2026-10-06T08:07:01Z",
+      "merged_at": "2026-10-06T08:07:01Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4712292734,
+      "number": 3304,
+      "state": "closed",
+      "title": "Resolve backport conflict for humble backport #3287",
+      "created_at": "2026-10-02T03:20:03Z",
+      "closed_at": "2026-10-02T08:00:50Z",
+      "merged_at": "2026-10-02T08:00:50Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4701506054,
+      "number": 3303,
+      "state": "open",
+      "title": "Test matched events after count queries (backport #3279)",
+      "created_at": "2026-10-01T08:55:44Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4701505158,
+      "number": 3302,
+      "state": "open",
+      "title": "Test matched events after count queries (backport #3279)",
+      "created_at": "2026-10-01T08:55:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4701504433,
+      "number": 3301,
+      "state": "open",
+      "title": "Test matched events after count queries (backport #3279)",
+      "created_at": "2026-10-01T08:55:33Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4701503358,
+      "number": 3300,
+      "state": "open",
+      "title": "Test matched events after count queries (backport #3279)",
+      "created_at": "2026-10-01T08:55:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4699989896,
+      "number": 3299,
+      "state": "open",
+      "title": "test :- add test for subscriber queue size behavior (Fixes #421)",
+      "created_at": "2026-10-01T06:07:34Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Aaravanand00"
+    },
+    {
+      "id": 4698478558,
+      "number": 3298,
+      "state": "open",
+      "title": "Check for association with an executor before removing the node in ge… (backport #3287)",
+      "created_at": "2026-10-01T02:35:02Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4698478086,
+      "number": 3297,
+      "state": "closed",
+      "title": "Check for association with an executor before removing the node in ge… (backport #3287)",
+      "created_at": "2026-10-01T02:34:57Z",
+      "closed_at": "2026-10-03T16:49:20Z",
+      "merged_at": "2026-10-03T16:49:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4698477606,
+      "number": 3296,
+      "state": "closed",
+      "title": "Check for association with an executor before removing the node in ge… (backport #3287)",
+      "created_at": "2026-10-01T02:34:53Z",
+      "closed_at": "2026-10-03T16:49:41Z",
+      "merged_at": "2026-10-03T16:49:41Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4698477022,
+      "number": 3295,
+      "state": "closed",
+      "title": "Check for association with an executor before removing the node in ge… (backport #3287)",
+      "created_at": "2026-10-01T02:34:48Z",
+      "closed_at": "2026-10-05T10:57:19Z",
+      "merged_at": "2026-10-05T10:57:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4695098718,
+      "number": 3294,
+      "state": "closed",
+      "title": "Preserve wait-set ownership when removal fails",
+      "created_at": "2026-09-30T19:31:45Z",
+      "closed_at": "2026-10-05T11:14:02Z",
+      "merged_at": "2026-10-05T11:14:02Z",
+      "user": "Miko997"
+    },
+    {
+      "id": 4680499830,
+      "number": 3292,
+      "state": "closed",
+      "title": "Add GoalStatusCode enum and get_status_code() to client goal handles",
+      "created_at": "2026-09-29T17:35:53Z",
+      "closed_at": "2026-10-03T16:47:05Z",
+      "merged_at": "2026-10-03T16:47:05Z",
+      "user": "dv-picknik"
+    },
+    {
+      "id": 4677179843,
+      "number": 3290,
+      "state": "open",
+      "title": "simplifies EventsCBGExecutor::CBGScheduler by replacing its flags",
+      "created_at": "2026-09-29T12:30:32Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "armaho"
+    },
+    {
+      "id": 4667225795,
+      "number": 3288,
+      "state": "open",
+      "title": "Fix possible data race while calling has_ready_entities in EventsCBGExecutor",
+      "created_at": "2026-09-28T17:38:44Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "armaho"
+    },
+    {
+      "id": 4633408637,
+      "number": 3287,
+      "state": "closed",
+      "title": "Check for association with an executor before removing the node in ge…",
+      "created_at": "2026-09-25T02:43:50Z",
+      "closed_at": "2026-10-01T01:13:01Z",
+      "merged_at": "2026-10-01T01:13:01Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4622836644,
+      "number": 3286,
+      "state": "closed",
+      "title": "Remove legacy ament_export_include_directories/libraries calls",
+      "created_at": "2026-09-24T07:16:19Z",
+      "closed_at": "2026-09-30T20:04:06Z",
+      "merged_at": null,
+      "user": "akshar27"
+    },
+    {
+      "id": 4618308198,
+      "number": 3284,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:26:22Z",
+      "closed_at": "2026-09-25T15:12:02Z",
+      "merged_at": "2026-09-25T15:12:01Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4587196961,
+      "number": 3282,
+      "state": "closed",
+      "title": "[Humble] Fix isolated component manager shutdown hang",
+      "created_at": "2026-09-21T01:51:57Z",
+      "closed_at": "2026-09-22T11:09:17Z",
+      "merged_at": "2026-09-22T11:09:17Z",
+      "user": "CHAIJZ888"
+    },
+    {
+      "id": 4583061783,
+      "number": 3280,
+      "state": "open",
+      "title": "Fix loaned message ownership transfer by returning loans via shared_ptr custom deleter",
+      "created_at": "2026-09-20T08:12:04Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Aaravanand00"
+    },
+    {
+      "id": 4582246681,
+      "number": 3279,
+      "state": "closed",
+      "title": "Test matched events after count queries",
+      "created_at": "2026-09-20T03:56:01Z",
+      "closed_at": "2026-10-01T08:54:37Z",
+      "merged_at": "2026-10-01T08:54:37Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4575598489,
+      "number": 3278,
+      "state": "open",
+      "title": "Don't let exceptions escape destructors",
+      "created_at": "2026-09-19T04:01:16Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "davetcoleman"
+    },
+    {
+      "id": 4569456666,
+      "number": 3277,
+      "state": "closed",
+      "title": "feat(EventsCBGExecutor): Added worker queue",
+      "created_at": "2026-09-18T13:58:38Z",
+      "closed_at": "2026-10-01T20:37:12Z",
+      "merged_at": "2026-10-01T20:37:12Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 4556177344,
+      "number": 3276,
+      "state": "closed",
+      "title": "Publish the ABI check comment and labels via",
+      "created_at": "2026-09-17T08:08:32Z",
+      "closed_at": "2026-09-18T05:53:01Z",
+      "merged_at": "2026-09-18T05:53:01Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4551167198,
+      "number": 3275,
+      "state": "closed",
+      "title": "Fix status message dropped when received before goal response callback (Fixes #2782)",
+      "created_at": "2026-09-16T18:57:19Z",
+      "closed_at": "2026-09-22T08:10:42Z",
+      "merged_at": null,
+      "user": "Aaravanand00"
+    },
+    {
+      "id": 4535817748,
+      "number": 3274,
+      "state": "closed",
+      "title": "missing include",
+      "created_at": "2026-09-15T10:14:32Z",
+      "closed_at": "2026-09-16T07:40:55Z",
+      "merged_at": "2026-09-16T07:40:55Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4527639311,
+      "number": 3272,
+      "state": "closed",
+      "title": "Iterate over IntraProcessBuffer instead of creating a vector",
+      "created_at": "2026-09-14T14:48:37Z",
+      "closed_at": "2026-09-15T18:31:41Z",
+      "merged_at": null,
+      "user": "thomasmoore-torc"
+    },
+    {
+      "id": 4527637616,
+      "number": 3271,
+      "state": "open",
+      "title": "Populate message info for intra-process messages",
+      "created_at": "2026-09-14T14:48:27Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "thomasmoore-torc"
+    },
+    {
+      "id": 4527634337,
+      "number": 3270,
+      "state": "open",
+      "title": "Allow specifying an initial timer trigger time in create_timer/create_wall_timer",
+      "created_at": "2026-09-14T14:48:07Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "thomasmoore-torc"
+    },
+    {
+      "id": 4517463991,
+      "number": 3269,
+      "state": "closed",
+      "title": "Add const reference service callback signatures",
+      "created_at": "2026-09-13T06:29:31Z",
+      "closed_at": "2026-10-07T13:51:53Z",
+      "merged_at": "2026-10-07T13:51:53Z",
+      "user": "KR-Ravindra"
+    },
+    {
+      "id": 4510213777,
+      "number": 3268,
+      "state": "open",
+      "title": "Don't truncate rmw_time_t QoS durations in the override defaults",
+      "created_at": "2026-09-11T22:35:02Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Dev-next-gen"
+    },
+    {
+      "id": 4496653463,
+      "number": 3267,
+      "state": "closed",
+      "title": "Don't let malformed set_parameters requests crash the node (backport #3256)",
+      "created_at": "2026-09-10T14:18:13Z",
+      "closed_at": "2026-09-11T10:49:13Z",
+      "merged_at": "2026-09-11T10:49:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4496651330,
+      "number": 3266,
+      "state": "closed",
+      "title": "Don't let malformed set_parameters requests crash the node (backport #3256)",
+      "created_at": "2026-09-10T14:17:59Z",
+      "closed_at": "2026-09-11T10:49:52Z",
+      "merged_at": "2026-09-11T10:49:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4496650189,
+      "number": 3265,
+      "state": "closed",
+      "title": "Don't let malformed set_parameters requests crash the node (backport #3256)",
+      "created_at": "2026-09-10T14:17:51Z",
+      "closed_at": "2026-09-11T10:51:53Z",
+      "merged_at": "2026-09-11T10:51:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4496648987,
+      "number": 3264,
+      "state": "closed",
+      "title": "Don't let malformed set_parameters requests crash the node (backport #3256)",
+      "created_at": "2026-09-10T14:17:44Z",
+      "closed_at": "2026-09-11T10:52:09Z",
+      "merged_at": "2026-09-11T10:52:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4496356614,
+      "number": 3263,
+      "state": "open",
+      "title": "add LifecycleTimer",
+      "created_at": "2026-09-10T13:47:26Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "armaho"
+    },
+    {
+      "id": 4494964327,
+      "number": 3262,
+      "state": "closed",
+      "title": "enable ABI compatibility action check.",
+      "created_at": "2026-09-10T11:02:35Z",
+      "closed_at": "2026-09-11T05:13:42Z",
+      "merged_at": "2026-09-11T05:13:42Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4475316277,
+      "number": 3261,
+      "state": "open",
+      "title": "fix: Improved thread usage under congestion (backport #3258)",
+      "created_at": "2026-09-08T14:31:02Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4475315017,
+      "number": 3260,
+      "state": "open",
+      "title": "fix: Improved thread usage under congestion (backport #3258)",
+      "created_at": "2026-09-08T14:30:53Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4475313759,
+      "number": 3259,
+      "state": "open",
+      "title": "fix: Improved thread usage under congestion (backport #3258)",
+      "created_at": "2026-09-08T14:30:45Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4444294102,
+      "number": 3258,
+      "state": "closed",
+      "title": "fix: Improved thread usage under congestion",
+      "created_at": "2026-09-04T15:59:04Z",
+      "closed_at": "2026-09-08T01:05:37Z",
+      "merged_at": "2026-09-08T01:05:37Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 4441330103,
+      "number": 3256,
+      "state": "closed",
+      "title": "Don't let malformed set_parameters requests crash the node",
+      "created_at": "2026-09-04T10:02:55Z",
+      "closed_at": "2026-09-10T08:13:37Z",
+      "merged_at": "2026-09-10T08:13:37Z",
+      "user": "baszalmstra"
+    },
+    {
+      "id": 4437795927,
+      "number": 3254,
+      "state": "closed",
+      "title": "Reject incompatible parameter range constraints (backport #3243)",
+      "created_at": "2026-09-03T23:30:59Z",
+      "closed_at": "2026-09-04T06:43:57Z",
+      "merged_at": "2026-09-04T06:43:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4424386897,
+      "number": 3253,
+      "state": "closed",
+      "title": "Add const to ServiceBase::get_service_name",
+      "created_at": "2026-09-02T16:29:19Z",
+      "closed_at": "2026-09-04T06:41:58Z",
+      "merged_at": "2026-09-04T06:41:58Z",
+      "user": "pum1k"
+    },
+    {
+      "id": 4421096433,
+      "number": 3252,
+      "state": "closed",
+      "title": "rclcpp lifecycle tests: Granular includes and include what you use",
+      "created_at": "2026-09-02T10:14:27Z",
+      "closed_at": "2026-09-03T13:04:56Z",
+      "merged_at": "2026-09-03T13:04:56Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4421088393,
+      "number": 3251,
+      "state": "closed",
+      "title": "rclcpp components tests: Granular includes and include what you use",
+      "created_at": "2026-09-02T10:13:30Z",
+      "closed_at": "2026-09-07T12:41:35Z",
+      "merged_at": "2026-09-07T12:41:35Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4421077868,
+      "number": 3250,
+      "state": "closed",
+      "title": "rclcpp action tests: Granular includes and include what you use",
+      "created_at": "2026-09-02T10:12:22Z",
+      "closed_at": "2026-09-03T13:04:44Z",
+      "merged_at": "2026-09-03T13:04:44Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4421067512,
+      "number": 3249,
+      "state": "closed",
+      "title": "rclcpp tests: Granular includes and include what you use",
+      "created_at": "2026-09-02T10:11:07Z",
+      "closed_at": "2026-09-03T07:17:35Z",
+      "merged_at": "2026-09-03T07:17:35Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4415343818,
+      "number": 3248,
+      "state": "closed",
+      "title": "Avoid unnecessary shared_ptr allocation for last_time_msg_ in ClockState",
+      "created_at": "2026-09-01T19:00:14Z",
+      "closed_at": "2026-09-02T07:18:19Z",
+      "merged_at": "2026-09-02T07:18:19Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4414163741,
+      "number": 3247,
+      "state": "open",
+      "title": "(draft) add per callback group thread isolation",
+      "created_at": "2026-09-01T16:26:05Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 4413978830,
+      "number": 3246,
+      "state": "closed",
+      "title": "Support noexcept callbacks in function traits",
+      "created_at": "2026-09-01T16:02:45Z",
+      "closed_at": "2026-09-02T01:05:15Z",
+      "merged_at": null,
+      "user": "yurekami"
+    },
+    {
+      "id": 4403287557,
+      "number": 3245,
+      "state": "closed",
+      "title": "Fix retrieving std::vector<int> parameters",
+      "created_at": "2026-08-31T14:28:46Z",
+      "closed_at": "2026-09-07T12:05:03Z",
+      "merged_at": null,
+      "user": "aiqubits"
+    },
+    {
+      "id": 4401551427,
+      "number": 3244,
+      "state": "closed",
+      "title": "Check the notify waitable readiness even when the wait times out",
+      "created_at": "2026-08-31T10:46:24Z",
+      "closed_at": "2026-08-31T20:48:24Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4392151032,
+      "number": 3243,
+      "state": "closed",
+      "title": "Reject incompatible parameter range constraints",
+      "created_at": "2026-08-29T15:13:28Z",
+      "closed_at": "2026-08-31T13:05:52Z",
+      "merged_at": "2026-08-31T13:05:52Z",
+      "user": "aiqubits"
+    },
+    {
+      "id": 4387173077,
+      "number": 3242,
+      "state": "closed",
+      "title": "Fix lock order inversion between GraphListener and Context (ABI compatible backport) (backport #3239)",
+      "created_at": "2026-08-28T18:35:41Z",
+      "closed_at": "2026-08-31T15:10:40Z",
+      "merged_at": "2026-08-31T15:10:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4387172426,
+      "number": 3241,
+      "state": "closed",
+      "title": "Fix lock order inversion between GraphListener and Context (ABI compatible backport) (backport #3239)",
+      "created_at": "2026-08-28T18:35:34Z",
+      "closed_at": "2026-09-04T23:14:38Z",
+      "merged_at": "2026-09-04T23:14:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4373660166,
+      "number": 3239,
+      "state": "closed",
+      "title": "Fix lock order inversion between GraphListener and Context (ABI compatible backport)",
+      "created_at": "2026-08-27T07:26:06Z",
+      "closed_at": "2026-08-28T18:32:23Z",
+      "merged_at": "2026-08-28T18:32:23Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 4347860660,
+      "number": 3238,
+      "state": "closed",
+      "title": "cleanup headers",
+      "created_at": "2026-08-24T11:12:05Z",
+      "closed_at": "2026-08-25T17:19:43Z",
+      "merged_at": "2026-08-25T17:19:43Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4344182138,
+      "number": 3237,
+      "state": "closed",
+      "title": "Fix possible race condition with reentrant callback groups in EventsCBGExecutor scheduler (backport #3234)",
+      "created_at": "2026-08-23T23:19:09Z",
+      "closed_at": "2026-08-24T15:03:32Z",
+      "merged_at": "2026-08-24T15:03:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4344181770,
+      "number": 3236,
+      "state": "closed",
+      "title": "Fix possible race condition with reentrant callback groups in EventsCBGExecutor scheduler (backport #3234)",
+      "created_at": "2026-08-23T23:19:01Z",
+      "closed_at": "2026-08-24T15:03:56Z",
+      "merged_at": "2026-08-24T15:03:56Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4344176163,
+      "number": 3235,
+      "state": "closed",
+      "title": "Fix possible race condition with reentrant callback groups in EventsCBGExecutor scheduler (backport #3234)",
+      "created_at": "2026-08-23T23:17:23Z",
+      "closed_at": "2026-08-24T10:44:01Z",
+      "merged_at": "2026-08-24T10:44:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4340959847,
+      "number": 3234,
+      "state": "closed",
+      "title": "Fix possible race condition with reentrant callback groups in EventsCBGExecutor scheduler",
+      "created_at": "2026-08-23T05:16:18Z",
+      "closed_at": "2026-08-23T23:16:38Z",
+      "merged_at": "2026-08-23T23:16:38Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 4337124912,
+      "number": 3233,
+      "state": "closed",
+      "title": "Add wait_for_message overload using node interfaces (backport #3230)",
+      "created_at": "2026-08-22T06:17:29Z",
+      "closed_at": "2026-08-25T07:51:36Z",
+      "merged_at": "2026-08-25T07:51:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4323068947,
+      "number": 3231,
+      "state": "closed",
+      "title": "rclcpp_components: Fix compilation with clang (backport #3229)",
+      "created_at": "2026-08-20T13:04:46Z",
+      "closed_at": "2026-08-21T07:50:49Z",
+      "merged_at": "2026-08-21T07:50:48Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4309542852,
+      "number": 3230,
+      "state": "closed",
+      "title": "Add wait_for_message overload using node interfaces",
+      "created_at": "2026-08-19T00:23:08Z",
+      "closed_at": "2026-08-21T14:22:17Z",
+      "merged_at": "2026-08-21T14:22:17Z",
+      "user": "Yadunund"
+    },
+    {
+      "id": 4281006499,
+      "number": 3229,
+      "state": "closed",
+      "title": "rclcpp_components: Fix compilation with clang",
+      "created_at": "2026-08-14T15:13:00Z",
+      "closed_at": "2026-08-15T14:52:40Z",
+      "merged_at": "2026-08-15T14:52:40Z",
+      "user": "wentasah"
+    },
+    {
+      "id": 4272924215,
+      "number": 3228,
+      "state": "closed",
+      "title": "Fix race condition when creating isolated component container (backport #3223)",
+      "created_at": "2026-08-13T16:18:44Z",
+      "closed_at": "2026-08-13T23:08:40Z",
+      "merged_at": "2026-08-13T23:08:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4270949789,
+      "number": 3227,
+      "state": "closed",
+      "title": "Support generic subscription callbacks in LifecycleNode",
+      "created_at": "2026-08-13T12:04:59Z",
+      "closed_at": "2026-08-15T15:02:10Z",
+      "merged_at": "2026-08-15T15:02:10Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4264172561,
+      "number": 3226,
+      "state": "closed",
+      "title": "address context shutdown racy condition. (backport #3219)",
+      "created_at": "2026-08-12T16:38:26Z",
+      "closed_at": "2026-08-21T07:53:04Z",
+      "merged_at": "2026-08-21T07:53:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4264171739,
+      "number": 3225,
+      "state": "closed",
+      "title": "address context shutdown racy condition. (backport #3219)",
+      "created_at": "2026-08-12T16:38:19Z",
+      "closed_at": "2026-08-22T10:52:07Z",
+      "merged_at": "2026-08-22T10:52:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4264170664,
+      "number": 3224,
+      "state": "closed",
+      "title": "address context shutdown racy condition. (backport #3219)",
+      "created_at": "2026-08-12T16:38:09Z",
+      "closed_at": "2026-08-21T07:42:51Z",
+      "merged_at": "2026-08-21T07:42:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4260205743,
+      "number": 3223,
+      "state": "closed",
+      "title": "Fix race condition when creating isolated component container",
+      "created_at": "2026-08-12T07:44:08Z",
+      "closed_at": "2026-08-13T16:17:48Z",
+      "merged_at": "2026-08-13T16:17:48Z",
+      "user": "tonynajjar"
+    },
+    {
+      "id": 4251249032,
+      "number": 3221,
+      "state": "open",
+      "title": "Avoid Mimick argument matching for unconditional patches",
+      "created_at": "2026-08-11T07:50:00Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ukis666"
+    },
+    {
+      "id": 4249715228,
+      "number": 3220,
+      "state": "closed",
+      "title": "fix: prevent double-shutdown in rclcpp::Context",
+      "created_at": "2026-08-11T02:31:20Z",
+      "closed_at": "2026-08-12T01:59:22Z",
+      "merged_at": "2026-08-12T01:59:22Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4249650606,
+      "number": 3219,
+      "state": "closed",
+      "title": "address context shutdown racy condition.",
+      "created_at": "2026-08-11T02:14:15Z",
+      "closed_at": "2026-08-12T16:35:08Z",
+      "merged_at": "2026-08-12T16:35:08Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4238373755,
+      "number": 3218,
+      "state": "closed",
+      "title": "Add test for infinite value in float range bound",
+      "created_at": "2026-08-09T12:07:23Z",
+      "closed_at": "2026-08-21T07:44:41Z",
+      "merged_at": "2026-08-21T07:44:41Z",
+      "user": "pum1k"
+    },
+    {
+      "id": 4233560168,
+      "number": 3217,
+      "state": "closed",
+      "title": "address context shutdown racy condition.",
+      "created_at": "2026-08-08T06:55:09Z",
+      "closed_at": "2026-08-11T02:16:20Z",
+      "merged_at": null,
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4211519314,
+      "number": 3216,
+      "state": "closed",
+      "title": "fix: prevent double-shutdown in rclcpp::Context",
+      "created_at": "2026-08-05T10:56:11Z",
+      "closed_at": "2026-08-06T03:35:15Z",
+      "merged_at": null,
+      "user": "fishitiny"
+    },
+    {
+      "id": 4184849033,
+      "number": 3215,
+      "state": "closed",
+      "title": "clarify difference between faliure and error : issue-3086",
+      "created_at": "2026-08-01T17:47:00Z",
+      "closed_at": "2026-08-04T01:36:38Z",
+      "merged_at": "2026-08-04T01:36:38Z",
+      "user": "AdityaJindal07"
+    },
+    {
+      "id": 4167327046,
+      "number": 3214,
+      "state": "closed",
+      "title": "Move get_log_directory to improve compilation time",
+      "created_at": "2026-07-30T07:29:57Z",
+      "closed_at": "2026-07-31T06:55:30Z",
+      "merged_at": "2026-07-31T06:55:30Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4121865957,
+      "number": 3212,
+      "state": "closed",
+      "title": "Restore direct cassert include in wait_result.hpp",
+      "created_at": "2026-07-24T04:18:26Z",
+      "closed_at": "2026-07-24T14:47:01Z",
+      "merged_at": "2026-07-24T14:47:01Z",
+      "user": "tylergibbs1"
+    },
+    {
+      "id": 4107795533,
+      "number": 3211,
+      "state": "closed",
+      "title": "add missing header for std::function",
+      "created_at": "2026-07-22T11:47:28Z",
+      "closed_at": "2026-07-23T16:29:09Z",
+      "merged_at": "2026-07-23T16:29:09Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 4101257614,
+      "number": 3210,
+      "state": "closed",
+      "title": "node_interfaces.hpp: add missing include of stdexcept",
+      "created_at": "2026-07-21T16:11:58Z",
+      "closed_at": "2026-07-22T07:41:44Z",
+      "merged_at": "2026-07-22T07:41:44Z",
+      "user": "fabianhirmann"
+    },
+    {
+      "id": 4087490062,
+      "number": 3209,
+      "state": "closed",
+      "title": "introduce ActionEndpointInfo from action graph.",
+      "created_at": "2026-07-19T23:23:15Z",
+      "closed_at": "2026-08-07T04:46:42Z",
+      "merged_at": "2026-08-07T04:46:42Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4085055963,
+      "number": 3208,
+      "state": "closed",
+      "title": "Qualify ShutdownCallbackHandle in context.cpp",
+      "created_at": "2026-07-19T07:04:54Z",
+      "closed_at": "2026-07-22T07:45:46Z",
+      "merged_at": "2026-07-22T07:45:46Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4079121078,
+      "number": 3207,
+      "state": "open",
+      "title": "Use common code from base executor class in `EventsCBGExecutor` and cleanup dead code",
+      "created_at": "2026-07-17T20:03:30Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 4078312747,
+      "number": 3206,
+      "state": "open",
+      "title": "Deprecate the experimental EventsExecutor (backport #3192)",
+      "created_at": "2026-07-17T17:32:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4078194927,
+      "number": 3205,
+      "state": "closed",
+      "title": "add support for reentrant callback group to EventsCBGExecutor (Backport #3178)",
+      "created_at": "2026-07-17T17:09:44Z",
+      "closed_at": "2026-08-18T18:03:13Z",
+      "merged_at": "2026-08-18T18:03:13Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 4078193658,
+      "number": 3204,
+      "state": "closed",
+      "title": "add support for reentrant callback group to EventsCBGExecutor (Backport #3178)",
+      "created_at": "2026-07-17T17:09:29Z",
+      "closed_at": "2026-07-20T18:36:49Z",
+      "merged_at": "2026-07-20T18:36:49Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 4078088034,
+      "number": 3203,
+      "state": "closed",
+      "title": "feat: Added new statistics interface / removed statistics publisher",
+      "created_at": "2026-07-17T16:49:49Z",
+      "closed_at": "2026-10-05T22:17:24Z",
+      "merged_at": "2026-10-05T22:17:24Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 4077922217,
+      "number": 3202,
+      "state": "closed",
+      "title": "Add test for transient-local delivery with unbounded uint8 messages (backport #3195)",
+      "created_at": "2026-07-17T16:21:35Z",
+      "closed_at": "2026-07-20T09:47:11Z",
+      "merged_at": "2026-07-20T09:47:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4069609879,
+      "number": 3200,
+      "state": "closed",
+      "title": "add support for reentrant callback group to EventsCBGExecutor (backport #3178)",
+      "created_at": "2026-07-16T14:46:44Z",
+      "closed_at": "2026-07-17T21:50:10Z",
+      "merged_at": "2026-07-17T21:50:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4063812564,
+      "number": 3199,
+      "state": "closed",
+      "title": "Check for association with an executor before removing nodes in ComponentManager (backport #3190)",
+      "created_at": "2026-07-15T21:23:58Z",
+      "closed_at": "2026-07-16T18:42:20Z",
+      "merged_at": "2026-07-16T18:42:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4063811984,
+      "number": 3198,
+      "state": "closed",
+      "title": "Check for association with an executor before removing nodes in ComponentManager (backport #3190)",
+      "created_at": "2026-07-15T21:23:52Z",
+      "closed_at": "2026-07-16T23:29:43Z",
+      "merged_at": "2026-07-16T23:29:43Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4063811528,
+      "number": 3197,
+      "state": "closed",
+      "title": "Check for association with an executor before removing nodes in ComponentManager (backport #3190)",
+      "created_at": "2026-07-15T21:23:46Z",
+      "closed_at": "2026-07-17T07:09:49Z",
+      "merged_at": "2026-07-17T07:09:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4063810902,
+      "number": 3196,
+      "state": "closed",
+      "title": "Check for association with an executor before removing nodes in ComponentManager (backport #3190)",
+      "created_at": "2026-07-15T21:23:40Z",
+      "closed_at": "2026-07-16T19:59:41Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4056112642,
+      "number": 3195,
+      "state": "closed",
+      "title": "Add test for transient-local delivery with unbounded uint8 messages",
+      "created_at": "2026-07-14T22:06:42Z",
+      "closed_at": "2026-07-17T12:55:55Z",
+      "merged_at": "2026-07-17T12:55:55Z",
+      "user": "nvcyc"
+    },
+    {
+      "id": 4055684896,
+      "number": 3194,
+      "state": "closed",
+      "title": "Performance: Optimize dispatch path in EventsCBGExecutor via direct variant execution",
+      "created_at": "2026-07-14T20:42:32Z",
+      "closed_at": "2026-07-14T21:01:23Z",
+      "merged_at": null,
+      "user": "adi213-glitch"
+    },
+    {
+      "id": 4054914019,
+      "number": 3193,
+      "state": "closed",
+      "title": "Performance: Eliminate atomic reference-counting overhead in EventsExecutor collection updates",
+      "created_at": "2026-07-14T18:33:40Z",
+      "closed_at": "2026-07-14T20:50:10Z",
+      "merged_at": null,
+      "user": "adi213-glitch"
+    },
+    {
+      "id": 4048300185,
+      "number": 3192,
+      "state": "closed",
+      "title": "Deprecate the experimental EventsExecutor",
+      "created_at": "2026-07-13T22:37:04Z",
+      "closed_at": "2026-07-17T07:13:07Z",
+      "merged_at": "2026-07-17T07:13:07Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 4031950678,
+      "number": 3190,
+      "state": "closed",
+      "title": "Check for association with an executor before removing nodes in ComponentManager",
+      "created_at": "2026-07-10T19:40:35Z",
+      "closed_at": "2026-07-15T21:22:07Z",
+      "merged_at": "2026-07-15T21:22:07Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 4005456031,
+      "number": 3189,
+      "state": "closed",
+      "title": "Bugfix/rclcpp action UUID rng race condition (backport #3183)",
+      "created_at": "2026-07-07T09:10:38Z",
+      "closed_at": "2026-07-08T07:37:52Z",
+      "merged_at": "2026-07-08T07:37:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4005455341,
+      "number": 3188,
+      "state": "closed",
+      "title": "Bugfix/rclcpp action UUID rng race condition (backport #3183)",
+      "created_at": "2026-07-07T09:10:31Z",
+      "closed_at": "2026-07-08T08:12:12Z",
+      "merged_at": "2026-07-08T08:12:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3992739333,
+      "number": 3187,
+      "state": "closed",
+      "title": "use C++ 20 in default.",
+      "created_at": "2026-07-05T05:27:07Z",
+      "closed_at": "2026-07-08T07:25:37Z",
+      "merged_at": "2026-07-08T07:25:37Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3964536239,
+      "number": 3185,
+      "state": "closed",
+      "title": "Resolve conflicts in #3127",
+      "created_at": "2026-06-30T15:56:33Z",
+      "closed_at": "2026-06-30T16:03:35Z",
+      "merged_at": "2026-06-30T16:03:35Z",
+      "user": "JEnoch"
+    },
+    {
+      "id": 3940105489,
+      "number": 3184,
+      "state": "closed",
+      "title": "Adding nolint to node_main.cpp.in to skip lint check",
+      "created_at": "2026-06-26T05:28:59Z",
+      "closed_at": "2026-06-27T14:17:31Z",
+      "merged_at": null,
+      "user": "mqcmd196"
+    },
+    {
+      "id": 3930333886,
+      "number": 3183,
+      "state": "closed",
+      "title": "Bugfix/rclcpp action UUID rng race condition",
+      "created_at": "2026-06-24T19:55:31Z",
+      "closed_at": "2026-07-07T09:08:32Z",
+      "merged_at": "2026-07-07T09:08:32Z",
+      "user": "iv461"
+    },
+    {
+      "id": 3917884391,
+      "number": 3181,
+      "state": "closed",
+      "title": "Kilted: fixed windows symbol",
+      "created_at": "2026-06-23T07:13:32Z",
+      "closed_at": "2026-06-26T09:13:40Z",
+      "merged_at": "2026-06-26T09:13:40Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3911229899,
+      "number": 3180,
+      "state": "closed",
+      "title": "Kilted: Fix simbol in windwos",
+      "created_at": "2026-06-22T10:49:13Z",
+      "closed_at": "2026-06-22T15:58:44Z",
+      "merged_at": "2026-06-22T15:58:44Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3899357356,
+      "number": 3179,
+      "state": "closed",
+      "title": "Optimize header include",
+      "created_at": "2026-06-19T14:54:19Z",
+      "closed_at": "2026-06-24T20:32:11Z",
+      "merged_at": "2026-06-24T20:32:11Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3892650032,
+      "number": 3178,
+      "state": "closed",
+      "title": "add support for reentrant callback group to EventsCBGExecutor",
+      "created_at": "2026-06-18T15:40:36Z",
+      "closed_at": "2026-07-16T14:45:49Z",
+      "merged_at": "2026-07-16T14:45:49Z",
+      "user": "armaho"
+    },
+    {
+      "id": 3891666487,
+      "number": 3177,
+      "state": "closed",
+      "title": "Move implementation from hpp to cpp",
+      "created_at": "2026-06-18T13:26:25Z",
+      "closed_at": "2026-06-19T00:33:00Z",
+      "merged_at": "2026-06-19T00:33:00Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3844737480,
+      "number": 3174,
+      "state": "closed",
+      "title": "honor cancel() issued before spin_until_future_complete().",
+      "created_at": "2026-06-11T05:18:41Z",
+      "closed_at": "2026-07-31T01:05:49Z",
+      "merged_at": "2026-07-31T01:05:49Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3839375284,
+      "number": 3173,
+      "state": "closed",
+      "title": "Fixed MSVC compile errors (backport #3135)",
+      "created_at": "2026-06-10T12:22:53Z",
+      "closed_at": "2026-06-11T16:39:28Z",
+      "merged_at": "2026-06-11T16:39:28Z",
+      "user": "marcoag"
+    },
+    {
+      "id": 3822943647,
+      "number": 3171,
+      "state": "open",
+      "title": "Fix topic statistics source collision for multiple subscriptions",
+      "created_at": "2026-06-08T10:43:34Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Saigirish23"
+    },
+    {
+      "id": 3817220273,
+      "number": 3170,
+      "state": "closed",
+      "title": "Bounds-check EventHandlerBase::is_ready() to fix out-of-bounds read (#2376)",
+      "created_at": "2026-06-06T22:10:41Z",
+      "closed_at": "2026-09-04T12:28:31Z",
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3817173344,
+      "number": 3169,
+      "state": "open",
+      "title": "Report wait outcome from SyncParametersClient::get_parameters (#200)",
+      "created_at": "2026-06-06T21:49:07Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3817124037,
+      "number": 3168,
+      "state": "open",
+      "title": "Fix create_service() compile failure from can_be_nullptr trait (#1742)",
+      "created_at": "2026-06-06T21:25:10Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3816985329,
+      "number": 3167,
+      "state": "closed",
+      "title": "Fix potential deadlock in TimeSource::destroy_clock_sub (#2962)",
+      "created_at": "2026-06-06T20:19:58Z",
+      "closed_at": "2026-09-02T20:34:05Z",
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3816985277,
+      "number": 3166,
+      "state": "closed",
+      "title": "Fix O(N²) entity addition in CallbackGroup (#2942)",
+      "created_at": "2026-06-06T20:19:56Z",
+      "closed_at": "2026-07-09T16:56:58Z",
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3812298572,
+      "number": 3165,
+      "state": "open",
+      "title": "Expose rosidl buffer backend metadata in TopicEndpointInfo",
+      "created_at": "2026-06-05T19:16:44Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nvcyc"
+    },
+    {
+      "id": 3811934554,
+      "number": 3164,
+      "state": "closed",
+      "title": "Add Callback Group Events Executor (Kilted Backport)",
+      "created_at": "2026-06-05T18:10:13Z",
+      "closed_at": "2026-06-08T13:49:10Z",
+      "merged_at": "2026-06-08T13:49:10Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 3811917054,
+      "number": 3163,
+      "state": "closed",
+      "title": "Add Callback Group Events Executor (Jazzy Backport)",
+      "created_at": "2026-06-05T18:06:42Z",
+      "closed_at": "2026-06-08T13:49:31Z",
+      "merged_at": "2026-06-08T13:49:31Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 3791771418,
+      "number": 3162,
+      "state": "closed",
+      "title": "Call rclcpp::shutdown() in the component containers (backport #3158)",
+      "created_at": "2026-06-02T23:35:34Z",
+      "closed_at": "2026-06-05T13:47:44Z",
+      "merged_at": "2026-06-05T13:47:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3782713328,
+      "number": 3161,
+      "state": "closed",
+      "title": "node_parameters: reject non-finite values in floating-point range check (backport #3143)",
+      "created_at": "2026-06-01T17:47:33Z",
+      "closed_at": "2026-06-05T14:28:35Z",
+      "merged_at": "2026-06-05T14:28:35Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3782303202,
+      "number": 3160,
+      "state": "closed",
+      "title": "node_parameters: reject non-finite values in floating-point range check (backport #3143)",
+      "created_at": "2026-06-01T16:28:42Z",
+      "closed_at": "2026-08-18T23:33:19Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3782302400,
+      "number": 3159,
+      "state": "open",
+      "title": "node_parameters: reject non-finite values in floating-point range check (backport #3143)",
+      "created_at": "2026-06-01T16:28:33Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3780271753,
+      "number": 3158,
+      "state": "closed",
+      "title": "Call rclcpp::shutdown() in the component containers",
+      "created_at": "2026-06-01T10:31:10Z",
+      "closed_at": "2026-06-02T17:14:23Z",
+      "merged_at": "2026-06-02T17:14:23Z",
+      "user": "Hugal31"
+    },
+    {
+      "id": 3777359414,
+      "number": 3157,
+      "state": "closed",
+      "title": "Fix expiration of action goals when EventsExecutors are used (Kilted backport)",
+      "created_at": "2026-05-31T20:08:39Z",
+      "closed_at": "2026-06-05T16:12:53Z",
+      "merged_at": "2026-06-05T16:12:53Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 3767917314,
+      "number": 3155,
+      "state": "closed",
+      "title": "Fixed flaky test busy waiting test",
+      "created_at": "2026-05-29T09:24:25Z",
+      "closed_at": "2026-05-29T20:36:17Z",
+      "merged_at": "2026-05-29T20:36:17Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3701503056,
+      "number": 3152,
+      "state": "closed",
+      "title": "test: add regression test for KEEP_ALL QoS with transient-local caching",
+      "created_at": "2026-05-18T11:26:27Z",
+      "closed_at": "2026-06-05T14:43:21Z",
+      "merged_at": "2026-06-05T14:43:21Z",
+      "user": "tonynajjar"
+    },
+    {
+      "id": 3678391907,
+      "number": 3151,
+      "state": "closed",
+      "title": "Fix topic statistics source collision for multiple subscriptions",
+      "created_at": "2026-05-13T19:05:04Z",
+      "closed_at": "2026-06-05T14:47:49Z",
+      "merged_at": null,
+      "user": "Saigirish23"
+    },
+    {
+      "id": 3671568314,
+      "number": 3150,
+      "state": "closed",
+      "title": "chore: fix typo in test_time_source.cpp (backport #3145)",
+      "created_at": "2026-05-12T20:41:57Z",
+      "closed_at": "2026-05-13T09:04:51Z",
+      "merged_at": "2026-05-13T09:04:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3671567715,
+      "number": 3149,
+      "state": "closed",
+      "title": "chore: fix typo in test_time_source.cpp (backport #3145)",
+      "created_at": "2026-05-12T20:41:49Z",
+      "closed_at": "2026-05-13T09:04:48Z",
+      "merged_at": "2026-05-13T09:04:48Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3671566881,
+      "number": 3148,
+      "state": "closed",
+      "title": "chore: fix typo in test_time_source.cpp (backport #3145)",
+      "created_at": "2026-05-12T20:41:40Z",
+      "closed_at": "2026-05-13T09:04:45Z",
+      "merged_at": "2026-05-13T09:04:45Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3671566164,
+      "number": 3147,
+      "state": "closed",
+      "title": "chore: fix typo in test_time_source.cpp (backport #3145)",
+      "created_at": "2026-05-12T20:41:30Z",
+      "closed_at": "2026-05-13T09:04:42Z",
+      "merged_at": "2026-05-13T09:04:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3667461888,
+      "number": 3146,
+      "state": "closed",
+      "title": "chore: remove outdated TODO in GenericClient",
+      "created_at": "2026-05-12T08:58:30Z",
+      "closed_at": "2026-05-13T11:41:42Z",
+      "merged_at": "2026-05-13T11:41:42Z",
+      "user": "Gelminaio"
+    },
+    {
+      "id": 3667317154,
+      "number": 3145,
+      "state": "closed",
+      "title": "chore: fix typo in test_time_source.cpp",
+      "created_at": "2026-05-12T08:31:49Z",
+      "closed_at": "2026-05-12T20:41:04Z",
+      "merged_at": "2026-05-12T20:41:04Z",
+      "user": "Gelminaio"
+    },
+    {
+      "id": 3661948258,
+      "number": 3144,
+      "state": "closed",
+      "title": "Add deprecation control macros and update MemoryStrategy class",
+      "created_at": "2026-05-11T13:31:24Z",
+      "closed_at": "2026-05-12T06:29:11Z",
+      "merged_at": null,
+      "user": "EricX-Zhao"
+    },
+    {
+      "id": 3656949216,
+      "number": 3143,
+      "state": "closed",
+      "title": "node_parameters: reject non-finite values in floating-point range check",
+      "created_at": "2026-05-10T08:55:05Z",
+      "closed_at": "2026-05-28T00:30:27Z",
+      "merged_at": "2026-05-28T00:30:27Z",
+      "user": "bartalor"
+    },
+    {
+      "id": 3655305077,
+      "number": 3142,
+      "state": "closed",
+      "title": "correct [[deprecated]] attribute placement on class",
+      "created_at": "2026-05-09T16:24:05Z",
+      "closed_at": "2026-05-11T11:09:34Z",
+      "merged_at": null,
+      "user": "EricX-Zhao"
+    },
+    {
+      "id": 3623058132,
+      "number": 3141,
+      "state": "closed",
+      "title": "Deprecate memory strategy (backport #3136)",
+      "created_at": "2026-05-04T09:40:18Z",
+      "closed_at": "2026-05-05T08:12:22Z",
+      "merged_at": "2026-05-05T08:12:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3599369029,
+      "number": 3139,
+      "state": "closed",
+      "title": "Initialize GenericClient result response offsets (backport #2790)",
+      "created_at": "2026-04-29T00:53:52Z",
+      "closed_at": "2026-06-08T13:45:40Z",
+      "merged_at": "2026-06-08T13:45:40Z",
+      "user": "Lidang-Jiang"
+    },
+    {
+      "id": 3589332137,
+      "number": 3138,
+      "state": "closed",
+      "title": "Cleanups headers and fix wording",
+      "created_at": "2026-04-27T11:31:30Z",
+      "closed_at": "2026-04-30T23:49:15Z",
+      "merged_at": "2026-04-30T23:49:15Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3568263047,
+      "number": 3137,
+      "state": "closed",
+      "title": "Include EventsCBGExecutor",
+      "created_at": "2026-04-22T15:59:09Z",
+      "closed_at": "2026-04-24T17:06:23Z",
+      "merged_at": "2026-04-24T17:06:23Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 3556460591,
+      "number": 3136,
+      "state": "closed",
+      "title": "Deprecate memory strategy",
+      "created_at": "2026-04-20T14:18:58Z",
+      "closed_at": "2026-05-04T09:36:04Z",
+      "merged_at": "2026-05-04T09:36:04Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3556167074,
+      "number": 3135,
+      "state": "closed",
+      "title": "fix: Fixed MSVC compile errors",
+      "created_at": "2026-04-20T13:25:36Z",
+      "closed_at": "2026-04-20T17:37:45Z",
+      "merged_at": "2026-04-20T17:37:45Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3551262301,
+      "number": 3134,
+      "state": "closed",
+      "title": "Refactor component containers + Add option for CBG Executor",
+      "created_at": "2026-04-19T05:01:38Z",
+      "closed_at": "2026-04-20T20:14:02Z",
+      "merged_at": "2026-04-20T20:14:02Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 3550372211,
+      "number": 3133,
+      "state": "closed",
+      "title": "Fix wrong dependency",
+      "created_at": "2026-04-18T18:04:45Z",
+      "closed_at": "2026-04-18T22:54:32Z",
+      "merged_at": "2026-04-18T22:54:32Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 3536559234,
+      "number": 3132,
+      "state": "closed",
+      "title": "add event_type_is_supported() for Publisher/Subscription.",
+      "created_at": "2026-04-15T22:23:49Z",
+      "closed_at": "2026-05-21T09:40:07Z",
+      "merged_at": "2026-05-21T09:40:07Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3533912685,
+      "number": 3131,
+      "state": "closed",
+      "title": "fix: Compile fix for MSVC 2022",
+      "created_at": "2026-04-15T12:36:10Z",
+      "closed_at": "2026-04-15T19:32:06Z",
+      "merged_at": "2026-04-15T19:32:06Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3533743814,
+      "number": 3130,
+      "state": "closed",
+      "title": "Fix topic statistics for IPC subscriptions",
+      "created_at": "2026-04-15T12:02:56Z",
+      "closed_at": "2026-04-20T19:41:14Z",
+      "merged_at": "2026-04-20T19:41:14Z",
+      "user": "jayyoung"
+    },
+    {
+      "id": 3530129211,
+      "number": 3129,
+      "state": "closed",
+      "title": "Refactor component containers",
+      "created_at": "2026-04-14T19:10:39Z",
+      "closed_at": "2026-04-19T12:19:24Z",
+      "merged_at": null,
+      "user": "mini-1235"
+    },
+    {
+      "id": 3524699364,
+      "number": 3127,
+      "state": "closed",
+      "title": "Add tests isolation in rclcpp/test (backport #3081)",
+      "created_at": "2026-04-13T19:13:47Z",
+      "closed_at": "2026-08-20T13:47:28Z",
+      "merged_at": "2026-08-20T13:47:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3519341334,
+      "number": 3126,
+      "state": "closed",
+      "title": "fix(executor): wake executor when future is set by non-executor thread (#1916)",
+      "created_at": "2026-04-12T12:19:13Z",
+      "closed_at": "2026-04-15T18:00:08Z",
+      "merged_at": null,
+      "user": "aki1770-del"
+    },
+    {
+      "id": 3509583741,
+      "number": 3125,
+      "state": "closed",
+      "title": "Removed warnings on tests",
+      "created_at": "2026-04-09T16:05:44Z",
+      "closed_at": "2026-04-09T19:16:16Z",
+      "merged_at": "2026-04-09T19:16:16Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3508330139,
+      "number": 3124,
+      "state": "closed",
+      "title": "feat: Switch to c++20 and remove resulting compile warnings",
+      "created_at": "2026-04-09T11:38:37Z",
+      "closed_at": "2026-04-17T21:35:31Z",
+      "merged_at": "2026-04-17T21:35:31Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3506071302,
+      "number": 3123,
+      "state": "closed",
+      "title": "Add component container for EventsCBGExecutor + Isolated component container for all events based executors",
+      "created_at": "2026-04-09T00:31:54Z",
+      "closed_at": "2026-04-19T15:39:22Z",
+      "merged_at": null,
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 3476789354,
+      "number": 3121,
+      "state": "closed",
+      "title": "Remove comment about removed StaticSingleThreadedExecutor",
+      "created_at": "2026-04-01T11:44:34Z",
+      "closed_at": "2026-04-01T14:22:32Z",
+      "merged_at": "2026-04-01T14:22:32Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 3470526863,
+      "number": 3118,
+      "state": "closed",
+      "title": "publish_feedback should effect only on executing state.",
+      "created_at": "2026-03-31T07:37:52Z",
+      "closed_at": "2026-04-01T07:37:40Z",
+      "merged_at": "2026-04-01T07:37:40Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3467290098,
+      "number": 3116,
+      "state": "closed",
+      "title": "Fix incorrect internal clear inside `RingBufferImplementation`",
+      "created_at": "2026-03-30T15:51:05Z",
+      "closed_at": "2026-04-02T01:38:00Z",
+      "merged_at": "2026-04-02T01:38:00Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3446728553,
+      "number": 3115,
+      "state": "closed",
+      "title": "Clarify distinction between FAILURE and ERROR in CallbackReturn",
+      "created_at": "2026-03-25T18:11:54Z",
+      "closed_at": "2026-08-02T03:11:29Z",
+      "merged_at": null,
+      "user": "Saigirish23"
+    },
+    {
+      "id": 3445168572,
+      "number": 3114,
+      "state": "closed",
+      "title": "Keep callback-group guard conditions alive in Executor",
+      "created_at": "2026-03-25T13:21:00Z",
+      "closed_at": "2026-06-05T14:52:26Z",
+      "merged_at": null,
+      "user": "ralwing"
+    },
+    {
+      "id": 3445060176,
+      "number": 3113,
+      "state": "closed",
+      "title": "[DRAFT] Keep executor collector guard conditions alive with shared ownership",
+      "created_at": "2026-03-25T12:59:13Z",
+      "closed_at": "2026-03-25T13:56:38Z",
+      "merged_at": null,
+      "user": "ralwing"
+    },
+    {
+      "id": 3444109190,
+      "number": 3112,
+      "state": "closed",
+      "title": "Replace mispelled \"${rcl_interfaces_TARGES}\" by rcl_interfaces::rcl_interfaces",
+      "created_at": "2026-03-25T09:41:18Z",
+      "closed_at": "2026-03-25T23:49:30Z",
+      "merged_at": "2026-03-25T23:49:30Z",
+      "user": "Zyrin"
+    },
+    {
+      "id": 3437531704,
+      "number": 3111,
+      "state": "closed",
+      "title": "test: remove unnecessary sleep in waitable test",
+      "created_at": "2026-03-24T06:02:19Z",
+      "closed_at": "2026-06-04T15:55:25Z",
+      "merged_at": null,
+      "user": "Anusha-Sharma-2"
+    },
+    {
+      "id": 3429408782,
+      "number": 3110,
+      "state": "closed",
+      "title": "Fix potential deadlock in TimeSource::destroy_clock_sub",
+      "created_at": "2026-03-21T20:36:35Z",
+      "closed_at": "2026-05-26T08:25:13Z",
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3429022459,
+      "number": 3109,
+      "state": "closed",
+      "title": "Fix O(N^2) entity addition in CallbackGroup",
+      "created_at": "2026-03-21T18:07:08Z",
+      "closed_at": "2026-05-26T08:25:07Z",
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3427821570,
+      "number": 3108,
+      "state": "closed",
+      "title": "Remove duplicate test cases in TestAnySubscriptionCallback::is_serialized_message_callback (backport #3104)",
+      "created_at": "2026-03-21T04:07:26Z",
+      "closed_at": "2026-03-23T12:04:29Z",
+      "merged_at": "2026-03-23T12:04:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3427821481,
+      "number": 3107,
+      "state": "closed",
+      "title": "Remove duplicate test cases in TestAnySubscriptionCallback::is_serialized_message_callback (backport #3104)",
+      "created_at": "2026-03-21T04:07:20Z",
+      "closed_at": "2026-03-23T12:04:07Z",
+      "merged_at": "2026-03-23T12:04:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3427821369,
+      "number": 3106,
+      "state": "closed",
+      "title": "Remove duplicate test cases in TestAnySubscriptionCallback::is_serialized_message_callback (backport #3104)",
+      "created_at": "2026-03-21T04:07:14Z",
+      "closed_at": "2026-03-23T12:03:47Z",
+      "merged_at": "2026-03-23T12:03:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3427027382,
+      "number": 3105,
+      "state": "closed",
+      "title": "Use new ROSIDL aggregate CMake target",
+      "created_at": "2026-03-20T22:11:20Z",
+      "closed_at": "2026-03-24T08:58:58Z",
+      "merged_at": "2026-03-24T08:58:57Z",
+      "user": "emersonknapp"
+    },
+    {
+      "id": 3424320921,
+      "number": 3104,
+      "state": "closed",
+      "title": "Remove duplicate test cases in TestAnySubscriptionCallback::is_serialized_message_callback",
+      "created_at": "2026-03-20T10:22:53Z",
+      "closed_at": "2026-03-21T04:06:30Z",
+      "merged_at": "2026-03-21T04:06:30Z",
+      "user": "Zyrin"
+    },
+    {
+      "id": 3413791118,
+      "number": 3103,
+      "state": "closed",
+      "title": "Added tracepoint for rclcpp_take event when message loaning is used",
+      "created_at": "2026-03-18T09:23:59Z",
+      "closed_at": "2026-04-01T07:31:38Z",
+      "merged_at": "2026-04-01T07:31:38Z",
+      "user": "nightduck"
+    },
+    {
+      "id": 3409575096,
+      "number": 3102,
+      "state": "closed",
+      "title": "keep the event alive throught the assertion, preveiting the race. (backport #3099)",
+      "created_at": "2026-03-17T13:22:57Z",
+      "closed_at": "2026-03-17T23:31:00Z",
+      "merged_at": "2026-03-17T23:31:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3409574630,
+      "number": 3101,
+      "state": "closed",
+      "title": "keep the event alive throught the assertion, preveiting the race. (backport #3099)",
+      "created_at": "2026-03-17T13:22:51Z",
+      "closed_at": "2026-03-17T23:30:30Z",
+      "merged_at": "2026-03-17T23:30:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3409574027,
+      "number": 3100,
+      "state": "closed",
+      "title": "keep the event alive throught the assertion, preveiting the race. (backport #3099)",
+      "created_at": "2026-03-17T13:22:45Z",
+      "closed_at": "2026-03-17T23:30:14Z",
+      "merged_at": "2026-03-17T23:30:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3408135080,
+      "number": 3099,
+      "state": "closed",
+      "title": "keep the event alive throught the assertion, preveiting the race.",
+      "created_at": "2026-03-17T07:59:50Z",
+      "closed_at": "2026-03-17T13:21:46Z",
+      "merged_at": "2026-03-17T13:21:46Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3405647750,
+      "number": 3098,
+      "state": "closed",
+      "title": "Add acceptable_buffer_backends field in SubscriptionOptionsBase",
+      "created_at": "2026-03-16T17:37:15Z",
+      "closed_at": "2026-04-01T16:08:18Z",
+      "merged_at": "2026-04-01T16:08:18Z",
+      "user": "nvcyc"
+    },
+    {
+      "id": 3396265031,
+      "number": 3097,
+      "state": "closed",
+      "title": "feat: Added callback group events executor",
+      "created_at": "2026-03-13T17:29:50Z",
+      "closed_at": "2026-04-19T19:20:55Z",
+      "merged_at": "2026-04-19T19:20:55Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3392408485,
+      "number": 3096,
+      "state": "closed",
+      "title": "Avoid unecessary creation of MultiThreadedExecutor (backport #3090)",
+      "created_at": "2026-03-12T23:54:10Z",
+      "closed_at": "2026-03-13T11:58:14Z",
+      "merged_at": "2026-03-13T11:58:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3392408028,
+      "number": 3095,
+      "state": "closed",
+      "title": "Avoid unecessary creation of MultiThreadedExecutor (backport #3090)",
+      "created_at": "2026-03-12T23:54:03Z",
+      "closed_at": "2026-03-13T11:58:15Z",
+      "merged_at": "2026-03-13T11:58:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3392407786,
+      "number": 3094,
+      "state": "closed",
+      "title": "Avoid unecessary creation of MultiThreadedExecutor (backport #3090)",
+      "created_at": "2026-03-12T23:53:55Z",
+      "closed_at": "2026-03-13T14:16:11Z",
+      "merged_at": "2026-03-13T14:16:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3385289592,
+      "number": 3093,
+      "state": "closed",
+      "title": "Improve error message when parameter value is missing",
+      "created_at": "2026-03-11T17:23:32Z",
+      "closed_at": "2026-04-06T15:29:06Z",
+      "merged_at": "2026-04-06T15:29:06Z",
+      "user": "yadnyeshwar"
+    },
+    {
+      "id": 3383261435,
+      "number": 3092,
+      "state": "closed",
+      "title": "feat: Add per-node log level support via NodeOptions",
+      "created_at": "2026-03-11T10:09:49Z",
+      "closed_at": "2026-04-07T09:12:28Z",
+      "merged_at": "2026-04-07T09:12:28Z",
+      "user": "penww"
+    },
+    {
+      "id": 3379603489,
+      "number": 3090,
+      "state": "closed",
+      "title": "Avoid unecessary creation of MultiThreadedExecutor",
+      "created_at": "2026-03-10T16:34:07Z",
+      "closed_at": "2026-03-12T14:59:22Z",
+      "merged_at": "2026-03-12T14:59:22Z",
+      "user": "solonovamax"
+    },
+    {
+      "id": 3376816153,
+      "number": 3089,
+      "state": "closed",
+      "title": "Add support check for content filter feature in subscription",
+      "created_at": "2026-03-10T05:41:51Z",
+      "closed_at": "2026-03-17T01:49:53Z",
+      "merged_at": "2026-03-17T01:49:53Z",
+      "user": "Barry-Xu-2018"
+    },
+    {
+      "id": 3352028946,
+      "number": 3088,
+      "state": "closed",
+      "title": "Expose ServiceType in Service public API",
+      "created_at": "2026-03-04T06:44:59Z",
+      "closed_at": "2026-03-12T16:53:26Z",
+      "merged_at": "2026-03-12T16:53:26Z",
+      "user": "SayHey"
+    },
+    {
+      "id": 3344832369,
+      "number": 3087,
+      "state": "closed",
+      "title": "Add documentation clarifying FAILURE vs ERROR in CallbackReturn",
+      "created_at": "2026-03-02T15:51:29Z",
+      "closed_at": "2026-08-02T03:11:50Z",
+      "merged_at": null,
+      "user": "shlokbandiwar"
+    },
+    {
+      "id": 3333641159,
+      "number": 3085,
+      "state": "closed",
+      "title": "avoid stale parameter events in content filter tests.",
+      "created_at": "2026-02-27T01:45:01Z",
+      "closed_at": "2026-03-03T00:00:58Z",
+      "merged_at": "2026-03-03T00:00:58Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3319075547,
+      "number": 3084,
+      "state": "closed",
+      "title": "improve lookup time for matches_any_publishers()",
+      "created_at": "2026-02-24T06:21:44Z",
+      "closed_at": "2026-02-26T23:01:29Z",
+      "merged_at": "2026-02-26T23:01:29Z",
       "user": "fujitatomoya"
     },
     {
@@ -31,10 +2031,10 @@
     {
       "id": 3316536253,
       "number": 3082,
-      "state": "open",
+      "state": "closed",
       "title": "Deprecate AllocatorMemoryStrategy, MemoryStrategy and remove related test cases",
       "created_at": "2026-02-23T15:38:32Z",
-      "closed_at": null,
+      "closed_at": "2026-04-20T15:32:19Z",
       "merged_at": null,
       "user": "Scott-Duncan"
     },
@@ -51,21 +2051,21 @@
     {
       "id": 3308042335,
       "number": 3080,
-      "state": "open",
+      "state": "closed",
       "title": "Handling dedicated executor for nodes inside ComponentManager itself rather than ComponentManagerIsolated",
       "created_at": "2026-02-20T14:06:41Z",
-      "closed_at": null,
+      "closed_at": "2026-06-09T09:49:47Z",
       "merged_at": null,
       "user": "armaho"
     },
     {
       "id": 3307968190,
       "number": 3079,
-      "state": "open",
+      "state": "closed",
       "title": "perf: Optimized out shared_ptr copies",
       "created_at": "2026-02-20T13:45:43Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-03T12:43:55Z",
+      "merged_at": "2026-03-03T12:43:55Z",
       "user": "jmachowinski"
     },
     {
@@ -171,11 +2171,11 @@
     {
       "id": 3288775508,
       "number": 3066,
-      "state": "open",
+      "state": "closed",
       "title": "Add ConstRefCallback in `use_take_shared_method`",
       "created_at": "2026-02-16T07:43:03Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-26T20:02:26Z",
+      "merged_at": "2026-03-26T20:02:26Z",
       "user": "mini-1235"
     },
     {
@@ -271,10 +2271,10 @@
     {
       "id": 3260055120,
       "number": 3055,
-      "state": "open",
+      "state": "closed",
       "title": "Add 'executor_type' parameter to ComponentManager and deprecate redundant component containers",
       "created_at": "2026-02-08T16:53:41Z",
-      "closed_at": null,
+      "closed_at": "2026-04-22T01:30:40Z",
       "merged_at": null,
       "user": "armaho"
     },
@@ -451,11 +2451,11 @@
     {
       "id": 3201924781,
       "number": 3034,
-      "state": "open",
+      "state": "closed",
       "title": "Support to configure feedback subscription content filter for action client",
       "created_at": "2026-01-23T05:16:27Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-27T09:53:14Z",
+      "merged_at": "2026-03-27T09:53:14Z",
       "user": "Barry-Xu-2018"
     },
     {
@@ -601,11 +2601,11 @@
     {
       "id": 3182902111,
       "number": 3018,
-      "state": "open",
+      "state": "closed",
       "title": "Fix expiration of action goals when EventsExecutors are used",
       "created_at": "2026-01-16T22:25:13Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-18T15:36:56Z",
+      "merged_at": "2026-03-18T15:36:56Z",
       "user": "skyegalaxy"
     },
     {
@@ -771,10 +2771,10 @@
     {
       "id": 3040398924,
       "number": 2999,
-      "state": "open",
+      "state": "closed",
       "title": "refactor: Use std::conditional_variable in signal handler code",
       "created_at": "2025-11-24T15:09:14Z",
-      "closed_at": null,
+      "closed_at": "2026-04-20T15:33:51Z",
       "merged_at": null,
       "user": "jmachowinski"
     },
@@ -1156,7 +3156,7 @@
       "created_at": "2025-08-30T13:33:09Z",
       "closed_at": null,
       "merged_at": null,
-      "user": "Rahul-K-A"
+      "user": "rahul-k-a"
     },
     {
       "id": 2753021263,
@@ -1371,10 +3371,10 @@
     {
       "id": 2678616025,
       "number": 2913,
-      "state": "open",
+      "state": "closed",
       "title": "Fix bug with topic statistics for intra process comms",
       "created_at": "2025-07-19T02:40:01Z",
-      "closed_at": null,
+      "closed_at": "2026-04-16T07:11:39Z",
       "merged_at": null,
       "user": "roman-y-wu"
     },
@@ -1441,10 +3441,10 @@
     {
       "id": 2663761302,
       "number": 2904,
-      "state": "open",
+      "state": "closed",
       "title": "Fixed range checking for floating-type parameters",
       "created_at": "2025-07-14T10:14:14Z",
-      "closed_at": null,
+      "closed_at": "2026-05-13T08:10:15Z",
       "merged_at": null,
       "user": "matemat13"
     },
@@ -3771,10 +5771,10 @@
     {
       "id": 1950025320,
       "number": 2573,
-      "state": "open",
+      "state": "closed",
       "title": "feat: Implemented a timer manager that can handle any timer type",
       "created_at": "2024-07-02T17:53:19Z",
-      "closed_at": null,
+      "closed_at": "2026-04-20T16:03:12Z",
       "merged_at": null,
       "user": "jmachowinski"
     },
@@ -4521,10 +6521,10 @@
     {
       "id": 1802339473,
       "number": 2473,
-      "state": "open",
+      "state": "closed",
       "title": "fix(StaticSingleThreadedExecutor): Fixed regression in spin()",
       "created_at": "2024-04-02T11:57:54Z",
-      "closed_at": null,
+      "closed_at": "2026-04-20T17:16:30Z",
       "merged_at": null,
       "user": "jmachowinski"
     },
@@ -4771,10 +6771,10 @@
     {
       "id": 1736572703,
       "number": 2430,
-      "state": "open",
+      "state": "closed",
       "title": "test: Added more benchmarks for the executor",
       "created_at": "2024-02-21T11:02:42Z",
-      "closed_at": null,
+      "closed_at": "2026-04-20T17:15:30Z",
       "merged_at": null,
       "user": "jmachowinski"
     },
@@ -5891,20 +7891,20 @@
     {
       "id": 1462112038,
       "number": 2263,
-      "state": "open",
+      "state": "closed",
       "title": "Add RCLCPP_*_FORMAT logging macros ",
       "created_at": "2023-08-03T22:22:53Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-08-15T14:51:38Z",
+      "merged_at": "2026-08-15T14:51:38Z",
       "user": "nwn"
     },
     {
       "id": 1460493149,
       "number": 2261,
-      "state": "open",
+      "state": "closed",
       "title": "Add lifecycle timers",
       "created_at": "2023-08-02T22:12:27Z",
-      "closed_at": null,
+      "closed_at": "2026-05-22T18:48:44Z",
       "merged_at": null,
       "user": "carmiac"
     },
@@ -5961,10 +7961,10 @@
     {
       "id": 1458563249,
       "number": 2254,
-      "state": "open",
+      "state": "closed",
       "title": "Add lifecycle subscriber to lifecycle nodes",
       "created_at": "2023-08-01T18:18:18Z",
-      "closed_at": null,
+      "closed_at": "2026-05-22T18:48:40Z",
       "merged_at": null,
       "user": "carmiac"
     },
@@ -6321,10 +8321,10 @@
     {
       "id": 1354814046,
       "number": 2195,
-      "state": "open",
+      "state": "closed",
       "title": "[WIP] Extend DynamicSubscription to support serialized messages",
       "created_at": "2023-05-17T20:32:13Z",
-      "closed_at": null,
+      "closed_at": "2026-05-22T16:29:49Z",
       "merged_at": null,
       "user": "emersonknapp"
     },
@@ -20006,7 +22006,7 @@
       "created_at": "2016-04-25T23:08:55Z",
       "closed_at": "2016-04-25T23:31:03Z",
       "merged_at": "2016-04-25T23:31:03Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 63296118,
@@ -20016,7 +22016,7 @@
       "created_at": "2016-03-17T21:32:03Z",
       "closed_at": "2016-04-01T21:07:07Z",
       "merged_at": "2016-04-01T21:07:07Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 62996174,
@@ -20026,7 +22026,7 @@
       "created_at": "2016-03-15T23:59:30Z",
       "closed_at": "2016-03-16T01:20:33Z",
       "merged_at": "2016-03-16T01:20:33Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 62684911,
@@ -20036,7 +22036,7 @@
       "created_at": "2016-03-13T21:56:28Z",
       "closed_at": "2016-04-24T21:25:19Z",
       "merged_at": "2016-04-24T21:25:19Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 61657957,
@@ -20056,7 +22056,7 @@
       "created_at": "2016-03-01T00:16:07Z",
       "closed_at": "2016-03-01T00:59:08Z",
       "merged_at": "2016-03-01T00:59:08Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 59951634,
@@ -20086,7 +22086,7 @@
       "created_at": "2016-02-11T16:25:31Z",
       "closed_at": "2016-02-11T23:07:29Z",
       "merged_at": "2016-02-11T23:07:29Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 58212691,
@@ -20096,7 +22096,7 @@
       "created_at": "2016-02-03T22:38:12Z",
       "closed_at": "2016-02-16T22:19:02Z",
       "merged_at": "2016-02-16T22:19:02Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 54883966,
@@ -20126,7 +22126,7 @@
       "created_at": "2015-12-17T19:21:02Z",
       "closed_at": "2015-12-18T00:10:44Z",
       "merged_at": "2015-12-18T00:10:43Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 54017897,
@@ -20256,7 +22256,7 @@
       "created_at": "2015-12-08T03:26:23Z",
       "closed_at": "2015-12-10T21:55:09Z",
       "merged_at": "2015-12-10T21:55:09Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 52926054,
@@ -20266,7 +22266,7 @@
       "created_at": "2015-12-08T01:20:15Z",
       "closed_at": "2015-12-08T01:36:57Z",
       "merged_at": "2015-12-08T01:36:57Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 52724393,
@@ -20276,7 +22276,7 @@
       "created_at": "2015-12-04T21:34:33Z",
       "closed_at": "2015-12-17T18:32:37Z",
       "merged_at": "2015-12-17T18:32:37Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 52619524,
@@ -20296,7 +22296,7 @@
       "created_at": "2015-12-03T20:00:52Z",
       "closed_at": "2015-12-03T20:18:41Z",
       "merged_at": "2015-12-03T20:18:41Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 52445801,
@@ -20306,7 +22306,7 @@
       "created_at": "2015-12-02T19:57:09Z",
       "closed_at": "2016-01-13T01:46:35Z",
       "merged_at": "2016-01-13T01:46:35Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 52307553,
@@ -20316,7 +22316,7 @@
       "created_at": "2015-12-01T19:59:53Z",
       "closed_at": "2015-12-03T17:34:06Z",
       "merged_at": "2015-12-03T17:34:06Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 52304670,
@@ -20326,7 +22326,7 @@
       "created_at": "2015-12-01T19:37:51Z",
       "closed_at": "2015-12-02T02:30:09Z",
       "merged_at": null,
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 52182264,
@@ -20336,7 +22336,7 @@
       "created_at": "2015-11-30T21:33:42Z",
       "closed_at": "2015-11-30T23:42:43Z",
       "merged_at": "2015-11-30T23:42:43Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 51740465,
@@ -20356,7 +22356,7 @@
       "created_at": "2015-11-24T18:08:55Z",
       "closed_at": "2015-11-24T18:30:19Z",
       "merged_at": "2015-11-24T18:30:19Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 51306012,
@@ -20376,7 +22376,7 @@
       "created_at": "2015-11-19T23:13:43Z",
       "closed_at": "2015-11-24T00:31:17Z",
       "merged_at": "2015-11-24T00:31:17Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 51171745,
@@ -20386,7 +22386,7 @@
       "created_at": "2015-11-19T02:19:48Z",
       "closed_at": "2015-11-19T18:52:51Z",
       "merged_at": "2015-11-19T18:52:51Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 51131846,
@@ -20406,7 +22406,7 @@
       "created_at": "2015-11-18T01:33:23Z",
       "closed_at": "2015-12-02T23:16:56Z",
       "merged_at": null,
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 50594418,
@@ -20426,7 +22426,7 @@
       "created_at": "2015-11-13T00:30:13Z",
       "closed_at": "2015-11-17T23:33:07Z",
       "merged_at": "2015-11-17T23:33:07Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 50547514,
@@ -20436,7 +22436,7 @@
       "created_at": "2015-11-12T18:21:14Z",
       "closed_at": "2015-11-13T00:58:59Z",
       "merged_at": null,
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 50465518,
@@ -20446,7 +22446,7 @@
       "created_at": "2015-11-12T02:42:47Z",
       "closed_at": "2015-11-12T17:38:18Z",
       "merged_at": "2015-11-12T17:38:18Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 49994597,
@@ -20456,7 +22456,7 @@
       "created_at": "2015-11-06T19:31:01Z",
       "closed_at": "2015-11-07T00:21:09Z",
       "merged_at": "2015-11-07T00:21:09Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 49984297,
@@ -20486,7 +22486,7 @@
       "created_at": "2015-11-05T22:06:04Z",
       "closed_at": "2015-11-06T17:29:06Z",
       "merged_at": "2015-11-06T17:29:06Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 49629846,
@@ -20556,7 +22556,7 @@
       "created_at": "2015-10-26T19:28:27Z",
       "closed_at": "2015-10-27T00:02:45Z",
       "merged_at": "2015-10-27T00:02:45Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 48524567,
@@ -20566,7 +22566,7 @@
       "created_at": "2015-10-22T23:04:27Z",
       "closed_at": "2015-10-30T00:14:59Z",
       "merged_at": "2015-10-30T00:14:59Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 48405950,
@@ -20646,7 +22646,7 @@
       "created_at": "2015-10-14T21:58:43Z",
       "closed_at": "2015-10-15T16:37:47Z",
       "merged_at": "2015-10-15T16:37:47Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 47713573,
@@ -20676,7 +22676,7 @@
       "created_at": "2015-10-14T18:45:36Z",
       "closed_at": "2015-10-14T18:47:46Z",
       "merged_at": "2015-10-14T18:47:46Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 47695548,
@@ -20696,7 +22696,7 @@
       "created_at": "2015-10-13T22:23:17Z",
       "closed_at": "2015-10-13T23:16:45Z",
       "merged_at": "2015-10-13T23:16:45Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 47471372,
@@ -20716,7 +22716,7 @@
       "created_at": "2015-10-10T00:24:13Z",
       "closed_at": "2015-10-14T17:25:23Z",
       "merged_at": "2015-10-14T17:25:23Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 47330361,
@@ -20726,7 +22726,7 @@
       "created_at": "2015-10-09T23:35:30Z",
       "closed_at": "2015-10-10T00:44:48Z",
       "merged_at": "2015-10-10T00:44:48Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 47304241,
@@ -20736,7 +22736,7 @@
       "created_at": "2015-10-09T18:27:30Z",
       "closed_at": "2015-10-13T18:08:01Z",
       "merged_at": "2015-10-13T18:08:01Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 47103225,
@@ -20746,7 +22746,7 @@
       "created_at": "2015-10-08T01:40:46Z",
       "closed_at": "2015-10-20T22:05:13Z",
       "merged_at": null,
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 46348314,
@@ -20756,7 +22756,7 @@
       "created_at": "2015-09-30T00:11:24Z",
       "closed_at": "2015-10-07T21:38:23Z",
       "merged_at": "2015-10-07T21:38:23Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 45118185,
@@ -20766,7 +22766,7 @@
       "created_at": "2015-09-16T00:17:01Z",
       "closed_at": "2015-09-16T16:34:49Z",
       "merged_at": "2015-09-16T16:34:49Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 45107634,
@@ -20786,7 +22786,7 @@
       "created_at": "2015-09-10T23:16:42Z",
       "closed_at": "2015-09-14T17:26:12Z",
       "merged_at": "2015-09-14T17:26:12Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 44583093,
@@ -20796,7 +22796,7 @@
       "created_at": "2015-09-09T18:21:09Z",
       "closed_at": "2015-09-15T20:52:28Z",
       "merged_at": "2015-09-15T20:52:28Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 44249682,
@@ -20846,7 +22846,7 @@
       "created_at": "2015-08-27T00:31:44Z",
       "closed_at": "2015-08-28T20:54:57Z",
       "merged_at": "2015-08-28T20:54:57Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 43328330,
@@ -20856,7 +22856,7 @@
       "created_at": "2015-08-25T19:48:27Z",
       "closed_at": "2015-08-25T20:00:37Z",
       "merged_at": "2015-08-25T20:00:36Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 43237590,
@@ -20876,7 +22876,7 @@
       "created_at": "2015-08-22T01:29:30Z",
       "closed_at": "2015-08-25T23:43:06Z",
       "merged_at": "2015-08-25T23:43:06Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 42635225,
@@ -20946,7 +22946,7 @@
       "created_at": "2015-08-13T21:31:46Z",
       "closed_at": "2015-08-13T22:07:55Z",
       "merged_at": "2015-08-13T22:07:55Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 42372404,
@@ -20966,7 +22966,7 @@
       "created_at": "2015-08-11T23:43:17Z",
       "closed_at": "2015-08-13T18:50:20Z",
       "merged_at": "2015-08-13T18:50:20Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 42041466,
@@ -20976,7 +22976,7 @@
       "created_at": "2015-08-10T16:54:54Z",
       "closed_at": "2015-08-10T22:56:20Z",
       "merged_at": "2015-08-10T22:56:20Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 41634229,
@@ -21066,7 +23066,7 @@
       "created_at": "2015-07-29T00:25:58Z",
       "closed_at": "2015-08-07T23:29:56Z",
       "merged_at": "2015-08-07T23:29:56Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 41051565,
@@ -21086,7 +23086,7 @@
       "created_at": "2015-07-25T01:04:47Z",
       "closed_at": "2015-07-25T01:10:28Z",
       "merged_at": "2015-07-25T01:10:28Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 40825913,
@@ -21096,7 +23096,7 @@
       "created_at": "2015-07-24T23:53:12Z",
       "closed_at": "2015-08-05T02:24:41Z",
       "merged_at": "2015-08-05T02:24:41Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 40822520,
@@ -21106,7 +23106,7 @@
       "created_at": "2015-07-24T22:41:47Z",
       "closed_at": "2015-08-07T18:41:33Z",
       "merged_at": null,
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 40612480,
@@ -21116,7 +23116,7 @@
       "created_at": "2015-07-22T21:14:14Z",
       "closed_at": "2015-07-24T22:06:45Z",
       "merged_at": "2015-07-24T22:06:45Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 40514427,
@@ -21136,7 +23136,7 @@
       "created_at": "2015-07-21T21:33:56Z",
       "closed_at": "2015-07-21T22:10:57Z",
       "merged_at": "2015-07-21T22:10:57Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 40412557,
@@ -21156,7 +23156,7 @@
       "created_at": "2015-07-20T17:47:21Z",
       "closed_at": "2015-07-21T20:33:55Z",
       "merged_at": "2015-07-21T20:33:55Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 40376444,
@@ -21196,7 +23196,7 @@
       "created_at": "2015-07-13T21:58:19Z",
       "closed_at": "2015-07-15T16:47:24Z",
       "merged_at": "2015-07-15T16:47:24Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 39737537,
@@ -21206,7 +23206,7 @@
       "created_at": "2015-07-11T01:37:09Z",
       "closed_at": "2015-07-13T21:51:00Z",
       "merged_at": null,
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 39522986,

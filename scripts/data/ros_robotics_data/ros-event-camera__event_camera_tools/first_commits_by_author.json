@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:58:44Z",
+    "fetched_at": "2026-09-24T14:52:11Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-event-camera",
-    "repo": "event_camera_tools"
+    "repo": "event_camera_tools",
+    "refreshed_at": "2026-09-24T14:52:11Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -268,6 +270,66 @@
           "raw_url": "https://github.com/ros-event-camera/event_camera_tools/raw/9580bfa1b476764fc2eba9f677602524c6357320/src%2Flegacy_to_bag_ros2.cpp",
           "contents_url": "https://api.github.com/repos/ros-event-camera/event_camera_tools/contents/src%2Flegacy_to_bag_ros2.cpp?ref=9580bfa1b476764fc2eba9f677602524c6357320",
           "patch": "@@ -0,0 +1,193 @@\n+// Copyright 2024 Yunlong Feng\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#include <event_camera_codecs/encoder.h>\n+#include <unistd.h>\n+\n+#include <chrono>\n+#include <dvs_msgs/msg/event_array.hpp>\n+#include <event_camera_msgs/msg/event_packet.hpp>\n+#include <iostream>\n+#include <prophesee_event_msgs/msg/event_array.hpp>\n+#include <rclcpp/rclcpp.hpp>\n+#include <rosbag2_cpp/reader.hpp>\n+#include <rosbag2_cpp/writer.hpp>\n+#include <vector>\n+\n+#include \"event_camera_tools/check_endian.h\"\n+\n+void usage()\n+{\n+  std::cout << \"usage:\" << std::endl;\n+  std::cout << \"legacy_to_bag -b name_of_legacy_bag_file -o name_of_new_bag -t topic \" << std::endl;\n+}\n+\n+namespace event_camera_tools\n+{\n+\n+static uint64_t seq{0};\n+\n+template <typename MsgType>\n+static auto processMsg(\n+  const typename MsgType::SharedPtr & inMsg, const std::string & topic,\n+  rosbag2_cpp::Writer * outBag, event_camera_codecs::Encoder * enc) -> size_t\n+{\n+  if (inMsg->events.empty()) {\n+    return (0);  // drop empty messages\n+  }\n+  event_camera_msgs::msg::EventPacket outMsg;\n+  outMsg.header = inMsg->header;\n+  enc->setBuffer(&outMsg.events);\n+  // use first event time to set sensor time\n+  const rclcpp::Time firstEventTime(inMsg->events[0].ts);\n+  outMsg.time_base = firstEventTime.nanoseconds();\n+  outMsg.height = inMsg->height;\n+  outMsg.width = inMsg->width;\n+  outMsg.encoding = \"evt3\";\n+  outMsg.seq = seq++;\n+  outMsg.is_bigendian = check_endian::isBigEndian();\n+  enc->setSensorTime(firstEventTime.nanoseconds());\n+  // use encoder to convert events\n+  for (const auto & e : inMsg->events) {\n+    enc->encodeCD((e.ts.nanosec - firstEventTime.nanoseconds()), e.x, e.y, e.polarity);\n+  }\n+  enc->flush();\n+  outBag->write(outMsg, topic, inMsg->header.stamp);\n+  return (inMsg->events.size());\n+}\n+\n+static auto process_bag(\n+  const std::string & inBagName, const std::string & outBagName,\n+  const std::vector<std::string> & topics) -> size_t\n+{\n+  std::cout << \"reading from bag: \" << inBagName << \" topics: [\";\n+  for (const auto & topic : topics) {\n+    std::cout << topic << \", \";\n+  }\n+  std::cout << \"]\" << std::endl;\n+  std::cout << \"writing to bag: \" << outBagName << std::endl;\n+\n+  auto reader = std::make_unique<rosbag2_cpp::Reader>();\n+  reader->open(inBagName);\n+\n+  auto writer = std::make_unique<rosbag2_cpp::Writer>();\n+  writer->open(outBagName);\n+\n+  auto encoder = event_camera_codecs::Encoder::newInstance(\"evt3\");\n+  if (!encoder) {\n+    std::cerr << \"evt3 codec not supported by encoder!\" << std::endl;\n+    throw(std::runtime_error(\"evt3 unsupported!\"));\n+  }\n+\n+  for (const auto & topic_meta : reader->get_all_topics_and_types()) {\n+    if (\n+      topic_meta.type != \"dvs_msgs/msg/EventArray\" &&\n+      topic_meta.type != \"prophesee_event_msgs/msg/EventArray\") {\n+      writer->create_topic(topic_meta);\n+    } else {\n+      rosbag2_storage::TopicMetadata meta = topic_meta;\n+      meta.type = \"event_camera_msgs/msg/EventPacket\";\n+      writer->create_topic(meta);\n+    }\n+  }\n+\n+  size_t numMessages(0);\n+  size_t numEvents(0);\n+\n+  auto dvs_serializer = rclcpp::Serialization<dvs_msgs::msg::EventArray>();\n+  auto proph_serializer = rclcpp::Serialization<prophesee_event_msgs::msg::EventArray>();\n+  while (reader->has_next()) {\n+    rosbag2_storage::SerializedBagMessageSharedPtr msg = reader->read_next();\n+\n+    if (std::find(topics.begin(), topics.end(), msg->topic_name) != topics.end()) {\n+      rcutils_uint8_array_t raw_data = *msg->serialized_data;\n+      auto buffer = rclcpp::SerializedMessage(raw_data);\n+      try {\n+        dvs_msgs::msg::EventArray::SharedPtr dvs = std::make_shared<dvs_msgs::msg::EventArray>();\n+        dvs_serializer.deserialize_message(&buffer, dvs.get());\n+        numEvents +=\n+          processMsg<dvs_msgs::msg::EventArray>(dvs, msg->topic_name, writer.get(), encoder.get());\n+        numMessages++;\n+      } catch (const rclcpp::exceptions::RCLError & e) {\n+        try {\n+          prophesee_event_msgs::msg::EventArray::SharedPtr proph =\n+            std::make_shared<prophesee_event_msgs::msg::EventArray>();\n+          proph_serializer.deserialize_message(&buffer, proph.get());\n+          numEvents += processMsg<prophesee_event_msgs::msg::EventArray>(\n+            proph, msg->topic_name, writer.get(), encoder.get());\n+          numMessages++;\n+        } catch (const std::exception & e) {\n+          std::cerr << \"Failed to deserialize message on topic \" << msg->topic_name << std::endl;\n+          continue;\n+        }\n+      }\n+    } else {\n+      // write the message as is\n+      writer->write(msg);\n+    }\n+  }\n+  reader->close();\n+  writer->close();\n+  std::cout << \"read \" << numMessages << \" messages\" << std::endl;\n+  return (numEvents);\n+}\n+}  // namespace event_camera_tools\n+\n+auto main(int argc, char ** argv) -> int\n+{\n+  int opt;\n+  rclcpp::init(argc, argv);\n+  std::string inBag;\n+  std::string outBag;\n+  std::vector<std::string> topics;\n+  while ((opt = getopt(argc, argv, \"b:o:t\")) != -1) {\n+    switch (opt) {\n+      case 'b':\n+        inBag = optarg;\n+        break;\n+      case 'o':\n+        outBag = optarg;\n+        break;\n+      case 't':\n+        while (optind < argc && argv[optind][0] != '-') {\n+          topics.emplace_back(argv[optind]);\n+          optind++;\n+        }\n+        break;\n+      default:\n+        usage();\n+        rclcpp::shutdown();\n+        return 1;\n+    }\n+  }\n+  if (inBag.empty() || outBag.empty()) {\n+    std::cout << \"missing input or output bag name!\" << std::endl;\n+    usage();\n+    return (-1);\n+  }\n+\n+  const auto start = std::chrono::high_resolution_clock::now();\n+\n+  const size_t numEvents = event_camera_tools::process_bag(inBag, outBag, topics);\n+\n+  const auto end = std::chrono::high_resolution_clock::now();\n+  auto total_duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);\n+\n+  std::cout << \"total number of events: \" << numEvents << std::endl;\n+  std::cout << \"event rate: \"\n+            << static_cast<double>(numEvents) / static_cast<double>(total_duration.count())\n+            << \" Mev/s\" << std::endl;\n+\n+  return (0);\n+}"
+        }
+      ]
+    },
+    {
+      "author": "Bernd Pfrommer",
+      "date": "2026-04-11T22:30:10Z",
+      "sha": "d93ccd0e499e5a7cdc21cf36d9dc9e410b08577b",
+      "message": "store in mcap mode (also on humble)",
+      "files_changed": 1,
+      "additions": 4,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "a6e36e9186b7a50e73f85c2ee87926665a5a6064",
+          "filename": "src/raw_to_bag.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-event-camera/event_camera_tools/blob/d93ccd0e499e5a7cdc21cf36d9dc9e410b08577b/src%2Fraw_to_bag.cpp",
+          "raw_url": "https://github.com/ros-event-camera/event_camera_tools/raw/d93ccd0e499e5a7cdc21cf36d9dc9e410b08577b/src%2Fraw_to_bag.cpp",
+          "contents_url": "https://api.github.com/repos/ros-event-camera/event_camera_tools/contents/src%2Fraw_to_bag.cpp?ref=d93ccd0e499e5a7cdc21cf36d9dc9e410b08577b",
+          "patch": "@@ -50,7 +50,10 @@ class MessageUpdater : public event_camera_codecs::EventProcessor\n #ifdef USING_ROS_1\n     writer_->open(bagName, rosbag::bagmode::Write);\n #else\n-    writer_->open(bagName);\n+    rosbag2_storage::StorageOptions storage_options;\n+    storage_options.uri = bagName;\n+    storage_options.storage_id = \"mcap\";\n+    writer_->open(storage_options);\n #endif\n     createTopic(topic);\n     msg_.header.frame_id = frameId;"
+        }
+      ]
+    },
+    {
+      "author": "wentasah",
+      "date": "2026-04-03T09:56:33Z",
+      "sha": "1e028df8e75d14ce030f47e2f62cb6ab5008b591",
+      "message": "Remove unused include of rosbag2_cpp/typesupport_helpers.hpp\n\nThis header file was removed in Jazzy (rosbag2 release 0.26.10). Since\nnothing seems to use this header file, let's remove it.\n\nThis fixes the following compile error:\n\n    In file included from src/raw_to_bag.cpp:20:\n    include/event_camera_tools/ros_compat.h:29:10: fatal error:\n    rosbag2_cpp/typesupport_helpers.hpp: No such file or directory\n       29 | #include <rosbag2_cpp/typesupport_helpers.hpp>\n          |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nSigned-off-by: Michal Sojka <michal.sojka@cvut.cz>",
+      "files_changed": 2,
+      "additions": 0,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "6795df455ff85da5e513e2c1e0000382c3d547ea",
+          "filename": "include/event_camera_tools/ros_compat.h",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-event-camera/event_camera_tools/blob/1e028df8e75d14ce030f47e2f62cb6ab5008b591/include%2Fevent_camera_tools%2Fros_compat.h",
+          "raw_url": "https://github.com/ros-event-camera/event_camera_tools/raw/1e028df8e75d14ce030f47e2f62cb6ab5008b591/include%2Fevent_camera_tools%2Fros_compat.h",
+          "contents_url": "https://api.github.com/repos/ros-event-camera/event_camera_tools/contents/include%2Fevent_camera_tools%2Fros_compat.h?ref=1e028df8e75d14ce030f47e2f62cb6ab5008b591",
+          "patch": "@@ -26,7 +26,6 @@\n #include <rclcpp/rclcpp.hpp>\n #include <rclcpp/serialization.hpp>\n #include <rclcpp/serialized_message.hpp>\n-#include <rosbag2_cpp/typesupport_helpers.hpp>\n #include <rosbag2_cpp/writer.hpp>\n #include <rosbag2_cpp/writers/sequential_writer.hpp>\n #include <rosbag2_storage/serialized_bag_message.hpp>"
+        },
+        {
+          "sha": "d2d8ea6afdddc53fc619dd5a8044eabab377698c",
+          "filename": "src/find_trigger_events_ros2.cpp",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-event-camera/event_camera_tools/blob/1e028df8e75d14ce030f47e2f62cb6ab5008b591/src%2Ffind_trigger_events_ros2.cpp",
+          "raw_url": "https://github.com/ros-event-camera/event_camera_tools/raw/1e028df8e75d14ce030f47e2f62cb6ab5008b591/src%2Ffind_trigger_events_ros2.cpp",
+          "contents_url": "https://api.github.com/repos/ros-event-camera/event_camera_tools/contents/src%2Ffind_trigger_events_ros2.cpp?ref=1e028df8e75d14ce030f47e2f62cb6ab5008b591",
+          "patch": "@@ -23,7 +23,6 @@\n #include <rclcpp/serialized_message.hpp>\n #include <rosbag2_cpp/reader.hpp>\n #include <rosbag2_cpp/readers/sequential_reader.hpp>\n-#include <rosbag2_cpp/typesupport_helpers.hpp>\n #include <rosbag2_cpp/writer.hpp>\n #include <rosbag2_cpp/writers/sequential_writer.hpp>\n #include <rosbag2_storage/serialized_bag_message.hpp>"
         }
       ]
     }

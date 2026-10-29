@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T07:34:08Z",
+    "fetched_at": "2026-10-12T15:15:23Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "orbbec",
@@ -9,12 +9,202 @@
   },
   "data": [
     {
+      "id": 4708157847,
+      "number": 224,
+      "state": "closed",
+      "title": "Fix: typo in camera bottom screw frame name",
+      "created_at": "2026-10-01T18:53:39Z",
+      "closed_at": "2026-10-08T07:19:49Z",
+      "merged_at": "2026-10-08T07:19:48Z",
+      "user": "eric-work-things"
+    },
+    {
+      "id": 4589598255,
+      "number": 222,
+      "state": "closed",
+      "title": "Mithril patches v2.9.3",
+      "created_at": "2026-09-21T08:47:39Z",
+      "closed_at": "2026-09-21T08:54:09Z",
+      "merged_at": null,
+      "user": "dtzikas"
+    },
+    {
+      "id": 4507976719,
+      "number": 219,
+      "state": "open",
+      "title": "ignore stream parameters for streams that are not available",
+      "created_at": "2026-09-11T16:49:21Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "christian-rauch"
+    },
+    {
+      "id": 4359708280,
+      "number": 215,
+      "state": "open",
+      "title": "fix(femto): preserve native YUYV shadows and runtime controls",
+      "created_at": "2026-08-25T16:34:41Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "bjoernellens1"
+    },
+    {
+      "id": 4284664790,
+      "number": 212,
+      "state": "open",
+      "title": "fix: select the correct Orbbec SDK for cross compilation",
+      "created_at": "2026-08-15T03:37:08Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "MrOCW"
+    },
+    {
+      "id": 4162768481,
+      "number": 208,
+      "state": "closed",
+      "title": "fix: correct use-after-free race causing frequent SIGSEGV when using the toggle_color/depth services",
+      "created_at": "2026-07-29T17:26:23Z",
+      "closed_at": "2026-08-07T01:23:34Z",
+      "merged_at": "2026-08-07T01:23:34Z",
+      "user": "fastcat"
+    },
+    {
+      "id": 4159115907,
+      "number": 206,
+      "state": "closed",
+      "title": "Merge ROS 2 Lyrical support into v2-main",
+      "created_at": "2026-07-29T09:36:06Z",
+      "closed_at": "2026-09-30T12:36:18Z",
+      "merged_at": "2026-09-30T12:36:18Z",
+      "user": "obshenlanzhou"
+    },
+    {
+      "id": 4151754194,
+      "number": 205,
+      "state": "closed",
+      "title": "Fix explicit Ethernet camera startup in strict snap environments",
+      "created_at": "2026-07-28T13:24:19Z",
+      "closed_at": "2026-08-07T10:31:34Z",
+      "merged_at": "2026-08-07T10:31:34Z",
+      "user": "0ppenheim7"
+    },
+    {
+      "id": 4143163032,
+      "number": 204,
+      "state": "open",
+      "title": "fix: guard depth AE priority readback against unsupported firmware",
+      "created_at": "2026-07-27T14:13:56Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Biesiadziak"
+    },
+    {
+      "id": 4091737281,
+      "number": 201,
+      "state": "closed",
+      "title": "fix(orbbec_camera): add missing <queue> include in ob_camera_node.h",
+      "created_at": "2026-07-20T14:09:09Z",
+      "closed_at": "2026-08-07T09:07:52Z",
+      "merged_at": "2026-08-07T09:07:52Z",
+      "user": "ahmet-f-gumustas"
+    },
+    {
+      "id": 3977217903,
+      "number": 198,
+      "state": "closed",
+      "title": "docs: enhance README header and language navigation",
+      "created_at": "2026-07-02T09:47:41Z",
+      "closed_at": "2026-07-02T09:49:07Z",
+      "merged_at": "2026-07-02T09:49:07Z",
+      "user": "obshenlanzhou"
+    },
+    {
+      "id": 3933765773,
+      "number": 197,
+      "state": "open",
+      "title": "Add software rotation fallback for devices without hardware rotate (e.g. DaBai DCW)",
+      "created_at": "2026-06-25T08:36:46Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "T-Lemmel"
+    },
+    {
+      "id": 3747836284,
+      "number": 196,
+      "state": "closed",
+      "title": "add support for lyrical",
+      "created_at": "2026-05-26T11:30:39Z",
+      "closed_at": "2026-07-24T09:25:52Z",
+      "merged_at": "2026-07-24T09:25:52Z",
+      "user": "christian-rauch"
+    },
+    {
+      "id": 3747204238,
+      "number": 195,
+      "state": "closed",
+      "title": "add a colcon workflow to CI",
+      "created_at": "2026-05-26T09:30:56Z",
+      "closed_at": "2026-07-24T09:58:53Z",
+      "merged_at": "2026-07-24T09:58:53Z",
+      "user": "christian-rauch"
+    },
+    {
+      "id": 3746655586,
+      "number": 194,
+      "state": "closed",
+      "title": "fix: add missing comma after color_denoising_level in gemini2.launch.py",
+      "created_at": "2026-05-26T07:50:56Z",
+      "closed_at": "2026-08-05T10:30:02Z",
+      "merged_at": null,
+      "user": "weber12599"
+    },
+    {
+      "id": 3707694205,
+      "number": 193,
+      "state": "closed",
+      "title": "Link OpenSSL explicitly",
+      "created_at": "2026-05-19T09:05:09Z",
+      "closed_at": "2026-05-20T03:39:57Z",
+      "merged_at": "2026-05-20T03:39:57Z",
+      "user": "squirrel532"
+    },
+    {
+      "id": 3456664018,
+      "number": 183,
+      "state": "closed",
+      "title": "fix: change default value of enable_d2c_viewer to true in launch argu…",
+      "created_at": "2026-03-27T12:21:32Z",
+      "closed_at": "2026-03-27T12:21:47Z",
+      "merged_at": null,
+      "user": "happydrones"
+    },
+    {
+      "id": 3370744124,
+      "number": 180,
+      "state": "closed",
+      "title": "Set `row_step` after resizing point cloud",
+      "created_at": "2026-03-08T23:35:26Z",
+      "closed_at": "2026-03-27T08:36:31Z",
+      "merged_at": "2026-03-27T08:36:31Z",
+      "user": "HansRobo"
+    },
+    {
+      "id": 3328937831,
+      "number": 177,
+      "state": "open",
+      "title": "Add explain about fps",
+      "created_at": "2026-02-26T04:14:52Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "kazu-321"
+    },
+    {
       "id": 3075715334,
       "number": 168,
-      "state": "open",
+      "state": "closed",
       "title": "Add the possibility to use a bag file instead of a physical device",
       "created_at": "2025-12-05T16:16:37Z",
-      "closed_at": null,
+      "closed_at": "2026-08-05T10:28:07Z",
       "merged_at": null,
       "user": "milidam"
     },
@@ -41,10 +231,10 @@
     {
       "id": 3022254821,
       "number": 161,
-      "state": "open",
+      "state": "closed",
       "title": "Resolve thread cleanup crash in composable nodes with intra-process comms",
       "created_at": "2025-11-18T15:16:28Z",
-      "closed_at": null,
+      "closed_at": "2026-08-05T10:36:20Z",
       "merged_at": null,
       "user": "deep-zspace"
     },
@@ -101,20 +291,20 @@
     {
       "id": 2633029713,
       "number": 125,
-      "state": "open",
+      "state": "closed",
       "title": "Adjust all line endings to be Unix",
       "created_at": "2025-07-01T16:31:07Z",
-      "closed_at": null,
+      "closed_at": "2026-08-05T07:43:34Z",
       "merged_at": null,
       "user": "bmagyar"
     },
     {
       "id": 2615633641,
       "number": 124,
-      "state": "open",
+      "state": "closed",
       "title": "Corrected file name for astra2 model.",
       "created_at": "2025-06-24T17:01:17Z",
-      "closed_at": null,
+      "closed_at": "2026-08-05T09:55:54Z",
       "merged_at": null,
       "user": "wglockner"
     },
@@ -251,10 +441,10 @@
     {
       "id": 1813129321,
       "number": 29,
-      "state": "open",
+      "state": "closed",
       "title": "Add femto bolt camera mesh",
       "created_at": "2024-04-08T23:30:00Z",
-      "closed_at": null,
+      "closed_at": "2026-08-10T09:46:38Z",
       "merged_at": null,
       "user": "markusgrotz"
     },

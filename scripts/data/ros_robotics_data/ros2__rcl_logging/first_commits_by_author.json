@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:49:01Z",
+    "fetched_at": "2026-09-24T14:50:52Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rcl_logging"
+    "repo": "rcl_logging",
+    "refreshed_at": "2026-09-24T14:50:52Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1444,6 +1446,114 @@
           "raw_url": "https://github.com/ros2/rcl_logging/raw/aa4a8a35afd30cb97ffa9dd35402843c3d26c2a1/Config",
           "contents_url": "https://api.github.com/repos/ros2/rcl_logging/contents/Config?ref=aa4a8a35afd30cb97ffa9dd35402843c3d26c2a1",
           "patch": "@@ -0,0 +1,37 @@\n+# -*-perl-*-\n+\n+package.ROS-rclogging-interfaces = {\n+    interfaces = (1.0);\n+\n+    deploy = {\n+        generic = true;\n+    };\n+\n+    build-environment = {\n+        chroot = basic;\n+        network-access = blocked;\n+    };\n+\n+    # Use NoOpBuild. See https://w.amazon.com/index.php/BrazilBuildSystem/NoOpBuild\n+    build-system = no-op;\n+    build-tools = {\n+        1.0 = {\n+            NoOpBuild = 1.0;\n+        };\n+    };\n+\n+    # Use runtime-dependencies for when you want to bring in additional\n+    # packages when deploying.\n+    # Use dependencies instead if you intend for these dependencies to\n+    # be exported to other packages that build against you.\n+    dependencies = {\n+        1.0 = {\n+        };\n+    };\n+\n+    runtime-dependencies = {\n+        1.0 = {\n+        };\n+    };\n+\n+};"
+        }
+      ]
+    },
+    {
+      "author": "Achllle",
+      "date": "2026-03-06T09:16:52Z",
+      "sha": "d9914911e9f2a1252ab6852d7082e2bbc5a446ff",
+      "message": "feat: add env variable to configure flushing interval (#139)\n\nSigned-off-by: Achllle <achille.verheye@gmail.com>\nSigned-off-by: Ubuntu <achille.verheye@gmail.com>",
+      "files_changed": 3,
+      "additions": 173,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "53895155988746f4b4f2dbf54e5dd6abfa839fe6",
+          "filename": "rcl_logging_spdlog/README.md",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "blob_url": "https://github.com/ros2/rcl_logging/blob/d9914911e9f2a1252ab6852d7082e2bbc5a446ff/rcl_logging_spdlog%2FREADME.md",
+          "raw_url": "https://github.com/ros2/rcl_logging/raw/d9914911e9f2a1252ab6852d7082e2bbc5a446ff/rcl_logging_spdlog%2FREADME.md",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_logging/contents/rcl_logging_spdlog%2FREADME.md?ref=d9914911e9f2a1252ab6852d7082e2bbc5a446ff",
+          "patch": "@@ -8,6 +8,22 @@ Package supporting an implementation of logging functionality using `spdlog`.\n  - set the logger level\n  - shutdown\n \n+## Environment Variables\n+\n+### `RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS`\n+\n+Controls the periodic flush interval for log files. By default, logs are flushed every 5 seconds and immediately on error-level messages.\n+\n+| Value | Behavior |\n+|-------|----------|\n+| Not set | Default: flush every 5 seconds + on error |\n+| `0` | Immediate flush on every log message (unbuffered) |\n+| `N` (positive integer) | Flush every N seconds + on error |\n+\n+### `RCL_LOGGING_SPDLOG_EXPERIMENTAL_OLD_FLUSHING_BEHAVIOR`\n+\n+When set to `1`, disables all automatic flushing configuration (legacy behavior). This takes precedence over `RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS`.\n+\n ## Quality Declaration\n \n This package claims to be in the **Quality Level 1** category, see the [Quality Declaration](./QUALITY_DECLARATION.md) for more details."
+        },
+        {
+          "sha": "0328b9421ba11c5141b8a349e0e89951de76d3a8",
+          "filename": "rcl_logging_spdlog/src/rcl_logging_spdlog.cpp",
+          "status": "modified",
+          "additions": 77,
+          "deletions": 2,
+          "changes": 79,
+          "blob_url": "https://github.com/ros2/rcl_logging/blob/d9914911e9f2a1252ab6852d7082e2bbc5a446ff/rcl_logging_spdlog%2Fsrc%2Frcl_logging_spdlog.cpp",
+          "raw_url": "https://github.com/ros2/rcl_logging/raw/d9914911e9f2a1252ab6852d7082e2bbc5a446ff/rcl_logging_spdlog%2Fsrc%2Frcl_logging_spdlog.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_logging/contents/rcl_logging_spdlog%2Fsrc%2Frcl_logging_spdlog.cpp?ref=d9914911e9f2a1252ab6852d7082e2bbc5a446ff",
+          "patch": "@@ -37,6 +37,8 @@\n \n #include \"rcl_logging_interface/rcl_logging_interface.h\"\n \n+#define RCL_LOGGING_SPDLOG_FLUSH_DEFAULT_DURATION 5\n+\n static std::mutex g_logger_mutex;\n static std::shared_ptr<spdlog::logger> g_root_logger = nullptr;\n \n@@ -93,6 +95,65 @@ get_should_use_old_flushing_behavior()\n   }\n }\n \n+/// \\brief Get the flush period in seconds from environment variable.\n+/// \\return The flush period in seconds. Returns 5 (default) if not set.\n+///         Returns 0 for immediate flushing on every log.\n+///         Throws std::runtime_error for invalid values.\n+RCL_LOGGING_INTERFACE_LOCAL\n+int\n+get_flush_period_seconds()\n+{\n+  const char * env_var_name = \"RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS\";\n+\n+  try {\n+    std::string env_var_value = rcpputils::get_env_var(env_var_name);\n+\n+    if (env_var_value.empty()) {\n+      // not set, use default\n+      return RCL_LOGGING_SPDLOG_FLUSH_DEFAULT_DURATION;\n+    }\n+\n+    // Parse the integer value; use pos to detect trailing characters.\n+    std::size_t pos = 0;\n+    int value;\n+    try {\n+      value = std::stoi(env_var_value, &pos);\n+    } catch (const std::invalid_argument &) {\n+      throw std::runtime_error(\n+        std::string(\"invalid value for \") + env_var_name +\n+        \": '\" + env_var_value + \"' is not a valid integer\");\n+    } catch (const std::out_of_range &) {\n+      throw std::runtime_error(\n+        std::string(\"invalid value for \") + env_var_name +\n+        \": value is out of range\");\n+    }\n+\n+    if (pos != env_var_value.size()) {\n+      throw std::runtime_error(\n+        std::string(\"invalid value for \") + env_var_name +\n+        \": trailing characters after integer: '\" + env_var_value.substr(pos) + \"'\");\n+    }\n+\n+    if (value < 0) {\n+      throw std::runtime_error(\n+        std::string(\"invalid value for \") + env_var_name +\n+        \": value must be non-negative, got \" + std::to_string(value));\n+    }\n+\n+    if (get_should_use_old_flushing_behavior()) {\n+      throw std::runtime_error(\n+              \"cannot set flush period when old flushing behavior is enabled\"\n+      );\n+    }\n+\n+    return value;\n+  } catch (const std::runtime_error & error) {\n+    throw std::runtime_error(\n+            std::string(\"failed to get env var '\") + env_var_name + \"': \" + error.what()\n+    );\n+  }\n+}\n+\n }  // namespace\n \n rcl_logging_ret_t rcl_logging_external_initialize(\n@@ -199,8 +260,22 @@ rcl_logging_ret_t rcl_logging_external_initialize(\n       // in this case we should do the new thing (until config files are supported)\n       // which is to configure the logger to flush periodically and on\n       // error level messages\n-      spdlog::flush_every(std::chrono::seconds(5));\n-      g_root_logger->flush_on(spdlog::level::err);\n+      int flush_period_seconds = RCL_LOGGING_SPDLOG_FLUSH_DEFAULT_DURATION;\n+      try {\n+        flush_period_seconds = ::get_flush_period_seconds();\n+      } catch (const std::runtime_error & error) {\n+        RCUTILS_SET_ERROR_MSG(error.what());\n+        g_root_logger = nullptr;\n+        return RCL_LOGGING_RET_ERROR;\n+      }\n+\n+      if (flush_period_seconds == 0) {\n+        // Flush immediately on every log message (unbuffered mode)\n+        g_root_logger->flush_on(spdlog::level::trace);\n+      } else {\n+        spdlog::flush_every(std::chrono::seconds(flush_period_seconds));\n+        g_root_logger->flush_on(spdlog::level::err);\n+      }\n     } else {\n       // the old behavior is to not configure the sink at all, so do nothing\n     }"
+        },
+        {
+          "sha": "5c4268c030d1505fd969355b02448544dc5aa402",
+          "filename": "rcl_logging_spdlog/test/test_logging_interface.cpp",
+          "status": "modified",
+          "additions": 80,
+          "deletions": 0,
+          "changes": 80,
+          "blob_url": "https://github.com/ros2/rcl_logging/blob/d9914911e9f2a1252ab6852d7082e2bbc5a446ff/rcl_logging_spdlog%2Ftest%2Ftest_logging_interface.cpp",
+          "raw_url": "https://github.com/ros2/rcl_logging/raw/d9914911e9f2a1252ab6852d7082e2bbc5a446ff/rcl_logging_spdlog%2Ftest%2Ftest_logging_interface.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_logging/contents/rcl_logging_spdlog%2Ftest%2Ftest_logging_interface.cpp?ref=d9914911e9f2a1252ab6852d7082e2bbc5a446ff",
+          "patch": "@@ -342,6 +342,86 @@ TEST_F(LoggingTest, init_invalid_flush_setting)\n   rcutils_reset_error();\n }\n \n+TEST_F(LoggingTest, init_with_custom_flush_period)\n+{\n+  RestoreEnvVar env_var(\"RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS\");\n+  rcpputils::set_env_var(\"RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS\", \"10\");\n+\n+  ASSERT_EQ(RCL_LOGGING_RET_OK, rcl_logging_external_initialize(nullptr, nullptr, allocator));\n+\n+  rcl_logging_external_log(RCUTILS_LOG_SEVERITY_INFO, nullptr, \"Test message with custom flush\");\n+\n+  EXPECT_EQ(RCL_LOGGING_RET_OK, rcl_logging_external_shutdown());\n+\n+  std::string log_file_path = find_single_log(nullptr).string();\n+  std::ifstream log_file(log_file_path);\n+  std::stringstream actual_log;\n+  actual_log << log_file.rdbuf();\n+  EXPECT_THAT(actual_log.str(), ::testing::HasSubstr(\"Test message with custom flush\"));\n+}\n+\n+TEST_F(LoggingTest, init_with_immediate_flush)\n+{\n+  RestoreEnvVar env_var(\"RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS\");\n+  rcpputils::set_env_var(\"RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS\", \"0\");\n+\n+  ASSERT_EQ(RCL_LOGGING_RET_OK, rcl_logging_external_initialize(nullptr, nullptr, allocator));\n+\n+  // Log a message - with immediate flush, it should be written right away\n+  rcl_logging_external_log(RCUTILS_LOG_SEVERITY_INFO, nullptr, \"Immediate flush test\");\n+\n+  // Read the log file before shutdown to verify immediate flushing\n+  std::string log_file_path = find_single_log(nullptr).string();\n+  std::ifstream log_file(log_file_path);\n+  std::stringstream actual_log;\n+  actual_log << log_file.rdbuf();\n+  EXPECT_THAT(actual_log.str(), ::testing::HasSubstr(\"Immediate flush test\"));\n+\n+  EXPECT_EQ(RCL_LOGGING_RET_OK, rcl_logging_external_shutdown());\n+}\n+\n+TEST_F(LoggingTest, init_with_invalid_flush_period_non_integer)\n+{\n+  RestoreEnvVar env_var(\"RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS\");\n+  rcpputils::set_env_var(\"RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS\", \"abc\");\n+\n+  ASSERT_EQ(RCL_LOGGING_RET_ERROR, rcl_logging_external_initialize(nullptr, nullptr, allocator));\n+  std::string error_state_str = rcutils_get_error_string().str;\n+  using ::testing::HasSubstr;\n+  ASSERT_THAT(\n+    error_state_str,\n+    HasSubstr(\"not a valid integer\"));\n+  rcutils_reset_error();\n+}\n+\n+TEST_F(LoggingTest, init_with_invalid_flush_period_negative)\n+{\n+  RestoreEnvVar env_var(\"RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS\");\n+  rcpputils::set_env_var(\"RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS\", \"-1\");\n+\n+  ASSERT_EQ(RCL_LOGGING_RET_ERROR, rcl_logging_external_initialize(nullptr, nullptr, allocator));\n+  std::string error_state_str = rcutils_get_error_string().str;\n+  using ::testing::HasSubstr;\n+  ASSERT_THAT(\n+    error_state_str,\n+    HasSubstr(\"negative\"));\n+  rcutils_reset_error();\n+}\n+\n+TEST_F(LoggingTest, init_with_invalid_flush_period_trailing_chars)\n+{\n+  RestoreEnvVar env_var(\"RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS\");\n+  rcpputils::set_env_var(\"RCL_LOGGING_SPDLOG_FLUSH_PERIOD_SECONDS\", \"5abc\");\n+\n+  ASSERT_EQ(RCL_LOGGING_RET_ERROR, rcl_logging_external_initialize(nullptr, nullptr, allocator));\n+  std::string error_state_str = rcutils_get_error_string().str;\n+  using ::testing::HasSubstr;\n+  ASSERT_THAT(\n+    error_state_str,\n+    HasSubstr(\"trailing characters\"));\n+  rcutils_reset_error();\n+}\n+\n TEST_F(LoggingTest, full_cycle)\n {\n   ASSERT_EQ(RCL_LOGGING_RET_OK, rcl_logging_external_initialize(nullptr, nullptr, allocator));"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-05-08T23:58:36Z",
+      "sha": "6b1880038fed2893557c931a202c16b974637e42",
+      "message": "0.2.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 4,
+      "additions": 21,
+      "deletions": 2,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "66c374e5e3bed81d015c0fd6cafda154276de906",
+          "filename": "rcl_logging_log4cxx/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "blob_url": "https://github.com/ros2/rcl_logging/blob/6b1880038fed2893557c931a202c16b974637e42/rcl_logging_log4cxx%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/rcl_logging/raw/6b1880038fed2893557c931a202c16b974637e42/rcl_logging_log4cxx%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_logging/contents/rcl_logging_log4cxx%2FCHANGELOG.rst?ref=6b1880038fed2893557c931a202c16b974637e42",
+          "patch": "@@ -2,6 +2,18 @@\n Changelog for package rcl_logging_log4cxx\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+0.2.1 (2019-05-08)\n+------------------\n+* Changing the default location for log files to be a local directory instead of /var/log/ros on linux due to permission issues. (`#9 <https://github.com/ros2/rcl_logging/issues/9>`_)\n+* Removes debugging fprintf\n+* Review fixes.\n+* Move basename down to rcutils layer.\n+* Prototype to put things in ~/.ros/log\n+* Changing the default location for log files to be a local directory instead of /var/log/ros on linux due to permission issues.\n+* Change the API to add an allocator to logging initialize. (`#10 <https://github.com/ros2/rcl_logging/issues/10>`_)\n+* Added include dir to installation of rcl_logging_log4cxx. (`#7 <https://github.com/ros2/rcl_logging/issues/7>`_)\n+* Contributors: Chris Lalancette, Nick Burek, Rasmus Skovgaard Andersen, Steven! Ragnarök, burekn\n+\n 0.2.0 (2019-03-09)\n ------------------\n * First release of rcl_logging_log4cxx (`#3 <https://github.com/ros2/rcl_logging/issues/3>`_)"
+        },
+        {
+          "sha": "7ac9de0db411039302b07d2da9769ea7fbba2217",
+          "filename": "rcl_logging_log4cxx/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rcl_logging/blob/6b1880038fed2893557c931a202c16b974637e42/rcl_logging_log4cxx%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/rcl_logging/raw/6b1880038fed2893557c931a202c16b974637e42/rcl_logging_log4cxx%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_logging/contents/rcl_logging_log4cxx%2Fpackage.xml?ref=6b1880038fed2893557c931a202c16b974637e42",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format2.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"3\">\n   <name>rcl_logging_log4cxx</name>\n-  <version>0.2.0</version>\n+  <version>0.2.1</version>\n   <description>C API providing common interface to a shared library wrapping 3rd party loggers.</description>\n   <maintainer email=\"amazon-b9-ros@amazon.com\">Amazon B9</maintainer>\n   <author email=\"amazon-b9-ros@amazon.com\">Nick Burek</author>"
+        },
+        {
+          "sha": "ed9a015a37dc24f17cf7587116a8656dc258e296",
+          "filename": "rcl_logging_noop/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "blob_url": "https://github.com/ros2/rcl_logging/blob/6b1880038fed2893557c931a202c16b974637e42/rcl_logging_noop%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/rcl_logging/raw/6b1880038fed2893557c931a202c16b974637e42/rcl_logging_noop%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_logging/contents/rcl_logging_noop%2FCHANGELOG.rst?ref=6b1880038fed2893557c931a202c16b974637e42",
+          "patch": "@@ -2,6 +2,13 @@\n Changelog for package rcl_logging_noop\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+0.2.1 (2019-05-08)\n+------------------\n+* Changing the default location for log files to be a local directory instead of /var/log/ros on linux due to permission issues. (`#9 <https://github.com/ros2/rcl_logging/issues/9>`_)\n+* Prototype to put things in ~/.ros/log\n+* Change the API to add an allocator to logging initialize. (`#10 <https://github.com/ros2/rcl_logging/issues/10>`_)\n+* Contributors: Chris Lalancette, Steven! Ragnarök\n+\n 0.2.0 (2019-03-09)\n ------------------\n "
+        },
+        {
+          "sha": "3e9813cfffc4730cb7cb20aa94bc6ac2fb8fbf4e",
+          "filename": "rcl_logging_noop/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rcl_logging/blob/6b1880038fed2893557c931a202c16b974637e42/rcl_logging_noop%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/rcl_logging/raw/6b1880038fed2893557c931a202c16b974637e42/rcl_logging_noop%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_logging/contents/rcl_logging_noop%2Fpackage.xml?ref=6b1880038fed2893557c931a202c16b974637e42",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format2.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"3\">\n   <name>rcl_logging_noop</name>\n-  <version>0.2.0</version>\n+  <version>0.2.1</version>\n   <description>An rcl logger implementation that doesn't do anything with log messages.</description>\n   <maintainer email=\"amazon-b9-ros@amazon.com\">Amazon B9</maintainer>\n   <author email=\"amazon-b9-ros@amazon.com\">Nick Burek</author>"
         }
       ]
     }

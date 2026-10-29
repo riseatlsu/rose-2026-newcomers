@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:15:28Z",
+    "fetched_at": "2026-09-24T14:51:20Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "kroshu",
-    "repo": "kuka-external-control-sdk"
+    "repo": "kuka-external-control-sdk",
+    "refreshed_at": "2026-09-24T14:51:20Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2817,6 +2819,30 @@
           "raw_url": "https://github.com/kroshu/kuka-external-control-sdk/raw/18fb2556dc465bbff11aaf7396d2f8e3c75569f4/kuka-external-control-sdk%2Futils%2Fsrc%2Fos-core-udp-communication%2Ftcp_client.cc",
           "contents_url": "https://api.github.com/repos/kroshu/kuka-external-control-sdk/contents/kuka-external-control-sdk%2Futils%2Fsrc%2Fos-core-udp-communication%2Ftcp_client.cc?ref=18fb2556dc465bbff11aaf7396d2f8e3c75569f4",
           "patch": "@@ -0,0 +1,69 @@\n+// This material is the exclusive property of KUKA Deutschland GmbH.\n+// Except as expressly permitted by separate agreement, this material may only\n+// be used by members of the development department of KUKA Deutschland GmbH for\n+// internal development purposes of KUKA Deutschland GmbH.\n+//\n+// Copyright (C)\n+// KUKA Deutschland GmbH, Germany. All Rights Reserved.\n+\n+#include \"kuka/external-control-sdk/utils/os-core-udp-communication/tcp_client.h\"\n+\n+#include <cstring>\n+\n+namespace os::core::udp::communication {\n+\n+int TCPClientSocket::Map(int flags) {\n+  if (IsActive()) {\n+    return SetError(ErrorCode::kAlreadyActive);\n+  }\n+  socket_fd_ = socket(AF_INET, SOCK_STREAM, flags);\n+  if (socket_fd_ < 0) {\n+    SetError(kSocketError);\n+  }\n+  return socket_fd_;\n+}\n+\n+TCPClient::TCPClient(size_t buffer_size,\n+                     const os::core::udp::communication::SocketAddress& remote_addr, int flags)\n+    : Dissector(std::make_shared<TCPClientSocket>(), buffer_size)\n+    , remote_addr_(remote_addr)\n+    , flags_(flags) {\n+  // TODO check whether we need to try to reconnect multiple times\n+}\n+\n+TCPClient::ErrorCode TCPClient::Setup() {\n+  if (socket_->IsActive()) {\n+    return TCPClient::ErrorCode::kAlreadyActive;\n+  }\n+  int result = socket_->Map(flags_);\n+  if (result < 0) {\n+    return TCPClient::ErrorCode::kSocketError;\n+  }\n+  result = socket_->SetReuseAddress();\n+  if (result < 0) {\n+    return TCPClient::ErrorCode::kSocketError;\n+  }\n+  result = socket_->Connect(remote_addr_);\n+  if (result < 0) {\n+    return TCPClient::ErrorCode::kSocketError;\n+  }\n+  return TCPClient::ErrorCode::kSuccess;\n+}\n+\n+bool TCPClient::Receive(unsigned char* recv_data, std::chrono::microseconds timeout) {\n+  raw_message_t message;\n+  int receive_state = ReceiveOrTimeout(timeout, message);\n+  int received_bytes = message.second;\n+\n+  if (receive_state < 0 ||\n+      (receive_state == os::core::udp::communication::Socket::ErrorCode::kSuccess &&\n+       received_bytes == 0)) {\n+    // TODO handle different errors\n+    return false;\n+  } else {\n+    memcpy(recv_data, message.first, message.second);\n+    return true;\n+  }\n+}\n+\n+}  // namespace os::core::udp::communication"
+        }
+      ]
+    },
+    {
+      "author": "svastits1-maker",
+      "date": "2024-01-29T13:10:55Z",
+      "sha": "2c6f8266af92d3e501a0f65b9e95b4f1994471f9",
+      "message": "add ci",
+      "files_changed": 1,
+      "additions": 24,
+      "deletions": 0,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "fd74a178264f5105fe390f0946ba750c5f5a7d09",
+          "filename": ".github/workflows/ci.yml",
+          "status": "added",
+          "additions": 24,
+          "deletions": 0,
+          "changes": 24,
+          "blob_url": "https://github.com/kroshu/kuka-external-control-sdk/blob/2c6f8266af92d3e501a0f65b9e95b4f1994471f9/.github%2Fworkflows%2Fci.yml",
+          "raw_url": "https://github.com/kroshu/kuka-external-control-sdk/raw/2c6f8266af92d3e501a0f65b9e95b4f1994471f9/.github%2Fworkflows%2Fci.yml",
+          "contents_url": "https://api.github.com/repos/kroshu/kuka-external-control-sdk/contents/.github%2Fworkflows%2Fci.yml?ref=2c6f8266af92d3e501a0f65b9e95b4f1994471f9",
+          "patch": "@@ -0,0 +1,24 @@\n+name: CI\n+\n+on: [push, pull_request]\n+\n+jobs:\n+  build:\n+    runs-on: ubuntu-latest\n+    strategy:\n+      matrix:\n+        debian_version: [bullseye, bookworm]\n+    container:\n+      image: debian:${{ matrix.debian_version }}\n+\n+    steps:\n+    - uses: actions/checkout@v2\n+\n+    - name: Install dependencies\n+      run: |\n+        #!/bin/bash\n+        sudo apt-get -y install cmake build-essential pkg-config libssl-dev python3-protobuf protobuf-compiler-grpc libgrpc++-dev nanopb libnanopb-dev && cd kuka-external-control-sdk && mkdir build\n+\n+    - name: Build and install\n+      run: cmake .. && sudo make install\n+      working-directory: ./build"
         }
       ]
     }

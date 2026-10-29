@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:02:20Z",
+    "fetched_at": "2026-09-24T14:49:37Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros",
-    "repo": "bond_core"
+    "repo": "bond_core",
+    "refreshed_at": "2026-09-24T14:49:37Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -8493,6 +8495,102 @@
           "blob_url": "https://github.com/ros/bond_core/blob/c9888efd6c36ad96f315498bc6f2c30cd05a775b/yaml-cpp%2Fyaml_cmake.patch",
           "raw_url": "https://github.com/ros/bond_core/raw/c9888efd6c36ad96f315498bc6f2c30cd05a775b/yaml-cpp%2Fyaml_cmake.patch",
           "contents_url": "https://api.github.com/repos/ros/bond_core/contents/yaml-cpp%2Fyaml_cmake.patch?ref=c9888efd6c36ad96f315498bc6f2c30cd05a775b"
+        }
+      ]
+    },
+    {
+      "author": "y-bachmann",
+      "date": "2026-03-17T11:11:10Z",
+      "sha": "4faf6f55ce7bc7f240771776192b433c2990cf42",
+      "message": "fix ParameterAlreadyDeclaredException in _on_heartbeat_timeout (#114)",
+      "files_changed": 1,
+      "additions": 6,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "7612b0bd7dda94e7b35e9b0d47660b8bfd888f37",
+          "filename": "bondpy/bondpy/bondpy.py",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 1,
+          "changes": 7,
+          "blob_url": "https://github.com/ros/bond_core/blob/4faf6f55ce7bc7f240771776192b433c2990cf42/bondpy%2Fbondpy%2Fbondpy.py",
+          "raw_url": "https://github.com/ros/bond_core/raw/4faf6f55ce7bc7f240771776192b433c2990cf42/bondpy%2Fbondpy%2Fbondpy.py",
+          "contents_url": "https://api.github.com/repos/ros/bond_core/contents/bondpy%2Fbondpy%2Fbondpy.py?ref=4faf6f55ce7bc7f240771776192b433c2990cf42",
+          "patch": "@@ -37,6 +37,7 @@\n \n import rclpy\n from rclpy.duration import Duration\n+from rclpy.exceptions import ParameterAlreadyDeclaredException\n \n \n def duration_to_sec(duration):\n@@ -184,7 +185,11 @@ def _on_connect_timeout(self):\n \n     def _on_heartbeat_timeout(self):\n         # Checks that heartbeat timeouts haven't been disabled globally\n-        self.node.declare_parameter(Constants.DISABLE_HEARTBEAT_TIMEOUT_PARAM, False)\n+        try:\n+            if not self.node.has_parameter(Constants.DISABLE_HEARTBEAT_TIMEOUT_PARAM):\n+                self.node.declare_parameter(Constants.DISABLE_HEARTBEAT_TIMEOUT_PARAM, False)\n+        except ParameterAlreadyDeclaredException:\n+            pass\n         disable_heartbeat_timeout = self.node.get_parameter(\n             Constants.DISABLE_HEARTBEAT_TIMEOUT_PARAM).value\n         if disable_heartbeat_timeout:"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2020-11-05T19:54:09Z",
+      "sha": "afa3b15fdf902396d009fb5de0f3d2139753d1d9",
+      "message": "2.0.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 5,
+      "additions": 35,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "27d150b91a0bf2653d9edd044e1b6aa3380ed174",
+          "filename": "bond/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "blob_url": "https://github.com/ros/bond_core/blob/afa3b15fdf902396d009fb5de0f3d2139753d1d9/bond%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros/bond_core/raw/afa3b15fdf902396d009fb5de0f3d2139753d1d9/bond%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros/bond_core/contents/bond%2FCHANGELOG.rst?ref=afa3b15fdf902396d009fb5de0f3d2139753d1d9",
+          "patch": "@@ -2,6 +2,12 @@\n Changelog for package bond\n ^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+2.0.0 (2020-11-05)\n+------------------\n+* Ros2 devel (`#54 <https://github.com/ros/bond_core/issues/54>`_)\n+* Make Michael Carroll the maintainer (`#40 <https://github.com/ros/bond_core/issues/40>`_)\n+* Contributors: Karsten Knese, Mikael Arguedas\n+\n 1.8.3 (2018-08-17)\n ------------------\n "
+        },
+        {
+          "sha": "a80c2e57c1dc23234edfca1d008a84addde7d688",
+          "filename": "bond_core/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "blob_url": "https://github.com/ros/bond_core/blob/afa3b15fdf902396d009fb5de0f3d2139753d1d9/bond_core%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros/bond_core/raw/afa3b15fdf902396d009fb5de0f3d2139753d1d9/bond_core%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros/bond_core/contents/bond_core%2FCHANGELOG.rst?ref=afa3b15fdf902396d009fb5de0f3d2139753d1d9",
+          "patch": "@@ -2,6 +2,12 @@\n Changelog for package bond_core\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+2.0.0 (2020-11-05)\n+------------------\n+* Ros2 devel (`#54 <https://github.com/ros/bond_core/issues/54>`_)\n+* Make Michael Carroll the maintainer (`#40 <https://github.com/ros/bond_core/issues/40>`_)\n+* Contributors: Karsten Knese, Mikael Arguedas\n+\n 1.8.3 (2018-08-17)\n ------------------\n "
+        },
+        {
+          "sha": "feb192064308b27820de663948345770ae93a744",
+          "filename": "bondcpp/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "blob_url": "https://github.com/ros/bond_core/blob/afa3b15fdf902396d009fb5de0f3d2139753d1d9/bondcpp%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros/bond_core/raw/afa3b15fdf902396d009fb5de0f3d2139753d1d9/bondcpp%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros/bond_core/contents/bondcpp%2FCHANGELOG.rst?ref=afa3b15fdf902396d009fb5de0f3d2139753d1d9",
+          "patch": "@@ -2,6 +2,14 @@\n Changelog for package bondcpp\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+2.0.0 (2020-11-05)\n+------------------\n+* Lifecycle support 2 (`#67 <https://github.com/ros/bond_core/issues/67>`_)\n+* find uuid correctly on ubuntu and osx (`#55 <https://github.com/ros/bond_core/issues/55>`_)\n+* Ros2 devel (`#54 <https://github.com/ros/bond_core/issues/54>`_)\n+* Make Michael Carroll the maintainer (`#40 <https://github.com/ros/bond_core/issues/40>`_)\n+* Contributors: Karsten Knese, Mikael Arguedas, Steve Macenski\n+\n 1.8.3 (2018-08-17)\n ------------------\n * Argument to Boost Milliseconds must be integral in Boost >= 1.67 (`#37 <https://github.com/ros/bond_core/issues/37>`_)"
+        },
+        {
+          "sha": "7d7ec2e8a775f623a4c59a1ff85afa300c693838",
+          "filename": "smclib/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "blob_url": "https://github.com/ros/bond_core/blob/afa3b15fdf902396d009fb5de0f3d2139753d1d9/smclib%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros/bond_core/raw/afa3b15fdf902396d009fb5de0f3d2139753d1d9/smclib%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros/bond_core/contents/smclib%2FCHANGELOG.rst?ref=afa3b15fdf902396d009fb5de0f3d2139753d1d9",
+          "patch": "@@ -2,6 +2,13 @@\n Changelog for package smclib\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+2.0.0 (2020-11-05)\n+------------------\n+* fix deprecation warnings (`#56 <https://github.com/ros/bond_core/issues/56>`_)\n+* Ros2 devel (`#54 <https://github.com/ros/bond_core/issues/54>`_)\n+* Make Michael Carroll the maintainer (`#40 <https://github.com/ros/bond_core/issues/40>`_)\n+* Contributors: Karsten Knese, Mikael Arguedas\n+\n 1.8.3 (2018-08-17)\n ------------------\n "
+        },
+        {
+          "sha": "1b51c8f529265ac16a482fb44c104cce012759d2",
+          "filename": "test_bond/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "blob_url": "https://github.com/ros/bond_core/blob/afa3b15fdf902396d009fb5de0f3d2139753d1d9/test_bond%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros/bond_core/raw/afa3b15fdf902396d009fb5de0f3d2139753d1d9/test_bond%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros/bond_core/contents/test_bond%2FCHANGELOG.rst?ref=afa3b15fdf902396d009fb5de0f3d2139753d1d9",
+          "patch": "@@ -2,6 +2,14 @@\n Changelog for package test_bond\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+2.0.0 (2020-11-05)\n+------------------\n+* Lifecycle support 2 (`#67 <https://github.com/ros/bond_core/issues/67>`_)\n+* find uuid correctly on ubuntu and osx (`#55 <https://github.com/ros/bond_core/issues/55>`_)\n+* Ros2 devel (`#54 <https://github.com/ros/bond_core/issues/54>`_)\n+* Make Michael Carroll the maintainer (`#40 <https://github.com/ros/bond_core/issues/40>`_)\n+* Contributors: Karsten Knese, Mikael Arguedas, Steve Macenski\n+\n 1.8.3 (2018-08-17)\n ------------------\n * Fix build issue on Windows (`#38 <https://github.com/ros/bond_core/issues/38>`_)"
         }
       ]
     }

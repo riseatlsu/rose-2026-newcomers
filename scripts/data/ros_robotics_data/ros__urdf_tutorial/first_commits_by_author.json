@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:53:38Z",
+    "fetched_at": "2026-09-24T14:53:47Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros",
-    "repo": "urdf_tutorial"
+    "repo": "urdf_tutorial",
+    "refreshed_at": "2026-09-24T14:53:47Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1907,6 +1909,30 @@
           "raw_url": "https://github.com/ros/urdf_tutorial/raw/a331a40d1779929602050955e6a106741f794eb7/stack.xml",
           "contents_url": "https://api.github.com/repos/ros/urdf_tutorial/contents/stack.xml?ref=a331a40d1779929602050955e6a106741f794eb7",
           "patch": "@@ -0,0 +1,9 @@\n+<stack>\n+  <description brief=\"urdf_tools\">urdf_tools</description>\n+  <author>Maintained by David Lu!!</author>\n+  <license>BSD</license>  \n+  <review status=\"unreviewed\" notes=\"\"/>\n+  <url>http://ros.org/wiki/urdf_tools</url>\n+  <depend stack=\"ros\" />\n+\n+</stack>"
+        }
+      ]
+    },
+    {
+      "author": "pre-commit-ci[bot]",
+      "date": "2026-04-07T15:36:09Z",
+      "sha": "050f1e47cfdb2c5f3eb0746bc15c57e6a870faef",
+      "message": "[pre-commit.ci] pre-commit autoupdate (#87)\n\nupdates:\n- [github.com/codespell-project/codespell: v2.4.1 → v2.4.2](https://github.com/codespell-project/codespell/compare/v2.4.1...v2.4.2)\n\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "6e7f058b6d402c010dfedc845382a3f6fa17d97c",
+          "filename": ".pre-commit-config.yaml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros/urdf_tutorial/blob/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/.pre-commit-config.yaml",
+          "raw_url": "https://github.com/ros/urdf_tutorial/raw/050f1e47cfdb2c5f3eb0746bc15c57e6a870faef/.pre-commit-config.yaml",
+          "contents_url": "https://api.github.com/repos/ros/urdf_tutorial/contents/.pre-commit-config.yaml?ref=050f1e47cfdb2c5f3eb0746bc15c57e6a870faef",
+          "patch": "@@ -22,7 +22,7 @@ repos:\n   - id: codespell\n     args:\n     - --write-changes\n-  rev: v2.4.1\n+  rev: v2.4.2\n - repo: https://github.com/hhatto/autopep8\n   hooks:\n   - id: autopep8"
         }
       ]
     }

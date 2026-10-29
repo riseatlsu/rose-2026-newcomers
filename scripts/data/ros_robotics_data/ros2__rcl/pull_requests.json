@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T06:08:36Z",
+    "fetched_at": "2026-10-12T15:13:39Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -9,22 +9,532 @@
   },
   "data": [
     {
-      "id": 3315346472,
-      "number": 1292,
+      "id": 4787276989,
+      "number": 1350,
+      "state": "closed",
+      "title": "Fixed warning",
+      "created_at": "2026-10-08T13:08:28Z",
+      "closed_at": "2026-10-10T13:33:03Z",
+      "merged_at": "2026-10-10T13:33:03Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4776094005,
+      "number": 1349,
+      "state": "closed",
+      "title": "Remove rmw_fastrtps_dynamic_cpp",
+      "created_at": "2026-10-07T17:24:51Z",
+      "closed_at": "2026-10-07T19:42:26Z",
+      "merged_at": "2026-10-07T19:42:26Z",
+      "user": "christophebedard"
+    },
+    {
+      "id": 4736494940,
+      "number": 1348,
+      "state": "closed",
+      "title": "Switch rcl_yaml_param_parser from ament_cmake_ros to just ament_cmake",
+      "created_at": "2026-10-04T18:11:14Z",
+      "closed_at": "2026-10-05T11:19:05Z",
+      "merged_at": "2026-10-05T11:19:05Z",
+      "user": "christophebedard"
+    },
+    {
+      "id": 4728402377,
+      "number": 1347,
+      "state": "closed",
+      "title": "Use ament_ros_defaults for language standards",
+      "created_at": "2026-10-03T17:34:02Z",
+      "closed_at": "2026-10-05T17:57:44Z",
+      "merged_at": "2026-10-05T17:57:44Z",
+      "user": "dlanov"
+    },
+    {
+      "id": 4704070668,
+      "number": 1346,
+      "state": "closed",
+      "title": "Fix loop in 'test_two_timers*' tests (backport #1338)",
+      "created_at": "2026-10-01T13:09:21Z",
+      "closed_at": "2026-10-07T07:57:15Z",
+      "merged_at": "2026-10-07T07:57:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4704068978,
+      "number": 1345,
+      "state": "closed",
+      "title": "Fix loop in 'test_two_timers*' tests (backport #1338)",
+      "created_at": "2026-10-01T13:09:13Z",
+      "closed_at": "2026-10-05T10:58:28Z",
+      "merged_at": "2026-10-05T10:58:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4704067030,
+      "number": 1344,
+      "state": "closed",
+      "title": "Fix loop in 'test_two_timers*' tests (backport #1338)",
+      "created_at": "2026-10-01T13:09:06Z",
+      "closed_at": "2026-10-05T10:58:12Z",
+      "merged_at": "2026-10-05T10:58:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4701942021,
+      "number": 1343,
+      "state": "closed",
+      "title": "Fix loop in 'test_two_timers*' tests (backport #1338)",
+      "created_at": "2026-10-01T09:38:25Z",
+      "closed_at": "2026-10-05T10:58:01Z",
+      "merged_at": "2026-10-05T10:58:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4641257948,
+      "number": 1342,
+      "state": "closed",
+      "title": "Delete old-style ament_export_include_directories() and ament_export_…",
+      "created_at": "2026-09-25T18:18:38Z",
+      "closed_at": "2026-10-02T14:52:04Z",
+      "merged_at": "2026-10-02T14:52:04Z",
+      "user": "gtfrans2re"
+    },
+    {
+      "id": 4618306117,
+      "number": 1339,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:26:07Z",
+      "closed_at": "2026-09-28T18:48:13Z",
+      "merged_at": "2026-09-28T18:48:13Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4612345787,
+      "number": 1338,
+      "state": "closed",
+      "title": "Fix loop in 'test_two_timers*' tests",
+      "created_at": "2026-09-23T10:16:26Z",
+      "closed_at": "2026-10-01T09:35:06Z",
+      "merged_at": "2026-10-01T09:35:06Z",
+      "user": "David-LP99"
+    },
+    {
+      "id": 4572648201,
+      "number": 1337,
       "state": "open",
-      "title": "Use the POSIX locale to parse YAML double",
-      "created_at": "2026-02-23T10:31:43Z",
+      "title": "Fix status message dropped when received before goal response",
+      "created_at": "2026-09-18T19:59:02Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "Aaravanand00"
+    },
+    {
+      "id": 4527632326,
+      "number": 1335,
+      "state": "open",
+      "title": "Allow specifying an initial timer trigger time",
+      "created_at": "2026-09-14T14:47:54Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "thomasmoore-torc"
+    },
+    {
+      "id": 4485731495,
+      "number": 1334,
+      "state": "closed",
+      "title": "Include what you use",
+      "created_at": "2026-09-09T13:57:34Z",
+      "closed_at": "2026-10-08T07:20:14Z",
+      "merged_at": "2026-10-08T07:20:14Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4386152760,
+      "number": 1333,
+      "state": "closed",
+      "title": "Fix deprecated atomic initialization (backport #1332)",
+      "created_at": "2026-08-28T15:57:16Z",
+      "closed_at": "2026-08-31T00:34:25Z",
+      "merged_at": "2026-08-31T00:34:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4378427588,
+      "number": 1332,
+      "state": "closed",
+      "title": "Fix deprecated atomic initialization",
+      "created_at": "2026-08-27T18:07:54Z",
+      "closed_at": "2026-08-28T15:56:48Z",
+      "merged_at": "2026-08-28T15:56:47Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4369295974,
+      "number": 1331,
+      "state": "open",
+      "title": "Copy subscription buffer backend options",
+      "created_at": "2026-08-26T17:25:03Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "yuanknv"
+    },
+    {
+      "id": 4323308947,
+      "number": 1329,
+      "state": "closed",
+      "title": "rcl_yaml_param_parser: Fix build on MacOS (backport #1327)",
+      "created_at": "2026-08-20T13:35:32Z",
+      "closed_at": "2026-08-24T10:26:34Z",
+      "merged_at": "2026-08-24T10:26:34Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4310434646,
+      "number": 1328,
+      "state": "closed",
+      "title": "Use pthread_once in rcl_yaml_param_parser on Apple (backport #1325)",
+      "created_at": "2026-08-19T03:50:24Z",
+      "closed_at": "2026-08-20T01:26:42Z",
+      "merged_at": "2026-08-20T01:26:41Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4281226862,
+      "number": 1327,
+      "state": "closed",
+      "title": "rcl_yaml_param_parser: Fix build on MacOS",
+      "created_at": "2026-08-14T15:41:34Z",
+      "closed_at": "2026-08-20T13:32:25Z",
+      "merged_at": "2026-08-20T13:32:25Z",
+      "user": "wentasah"
+    },
+    {
+      "id": 4087448279,
+      "number": 1326,
+      "state": "closed",
+      "title": "introduce rcl_action_endpoint_info_array_t.",
+      "created_at": "2026-07-19T23:04:40Z",
+      "closed_at": "2026-08-07T04:46:35Z",
+      "merged_at": "2026-08-07T04:46:35Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4085056015,
+      "number": 1325,
+      "state": "closed",
+      "title": "Use pthread_once in rcl_yaml_param_parser on Apple",
+      "created_at": "2026-07-19T07:04:56Z",
+      "closed_at": "2026-07-22T07:44:31Z",
+      "merged_at": "2026-07-22T07:44:31Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4033940316,
+      "number": 1324,
+      "state": "open",
+      "title": "Improve missing parameter override error",
+      "created_at": "2026-07-11T04:21:33Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 4033910815,
+      "number": 1323,
+      "state": "open",
+      "title": "Treat bare YAML nan and inf as strings",
+      "created_at": "2026-07-11T04:10:45Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 3992738084,
+      "number": 1322,
+      "state": "closed",
+      "title": "use C++ 20 in default.",
+      "created_at": "2026-07-05T05:26:20Z",
+      "closed_at": "2026-07-08T12:01:05Z",
+      "merged_at": "2026-07-08T12:01:05Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3681834806,
+      "number": 1319,
+      "state": "open",
+      "title": "Add support for building with micro-ROS",
+      "created_at": "2026-05-14T09:14:01Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Amronos"
+    },
+    {
+      "id": 3589903724,
+      "number": 1318,
+      "state": "closed",
+      "title": "cleanup headers",
+      "created_at": "2026-04-27T13:18:30Z",
+      "closed_at": "2026-04-30T23:45:54Z",
+      "merged_at": "2026-04-30T23:45:54Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3536556541,
+      "number": 1317,
+      "state": "closed",
+      "title": "add rcl_publisher/subscription_event_type_is_supported().",
+      "created_at": "2026-04-15T22:23:00Z",
+      "closed_at": "2026-05-21T09:40:04Z",
+      "merged_at": "2026-05-21T09:40:04Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3524698786,
+      "number": 1316,
+      "state": "closed",
+      "title": "fix(rcl_action): use RMW isolation for cross-node tests (backport #1311)",
+      "created_at": "2026-04-13T19:13:38Z",
+      "closed_at": "2026-06-08T07:41:47Z",
+      "merged_at": "2026-06-08T07:41:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3524136412,
+      "number": 1315,
+      "state": "closed",
+      "title": "Removed clang warnings",
+      "created_at": "2026-04-13T17:02:59Z",
+      "closed_at": "2026-04-14T16:33:10Z",
+      "merged_at": "2026-04-14T16:33:10Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3518118826,
+      "number": 1314,
+      "state": "open",
+      "title": "Warn when deprecated/removed env vars are set (ROS_LOCALHOST_ONLY)",
+      "created_at": "2026-04-11T19:39:23Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "aki1770-del"
+    },
+    {
+      "id": 3518082717,
+      "number": 1313,
+      "state": "closed",
+      "title": "Preserve rmw_create_node error state in rcl_node_init",
+      "created_at": "2026-04-11T19:17:44Z",
+      "closed_at": "2026-04-14T20:03:56Z",
+      "merged_at": "2026-04-14T20:03:56Z",
+      "user": "aki1770-del"
+    },
+    {
+      "id": 3511191228,
+      "number": 1312,
+      "state": "closed",
+      "title": "Add RCL_EXPECT_ERROR_IS_SET macro",
+      "created_at": "2026-04-09T23:09:05Z",
+      "closed_at": "2026-04-10T15:52:09Z",
+      "merged_at": "2026-04-10T15:52:09Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3470918046,
+      "number": 1311,
+      "state": "closed",
+      "title": "fix(rcl_action): use RMW isolation for cross-node tests",
+      "created_at": "2026-03-31T09:06:45Z",
+      "closed_at": "2026-04-01T07:29:20Z",
+      "merged_at": "2026-04-01T07:29:19Z",
+      "user": "YuanYuYuan"
+    },
+    {
+      "id": 3461801279,
+      "number": 1310,
+      "state": "closed",
+      "title": "Fix clang-tidy warning for ubuntu26",
+      "created_at": "2026-03-29T03:23:15Z",
+      "closed_at": "2026-03-29T15:48:41Z",
+      "merged_at": "2026-03-29T15:48:41Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3444089345,
+      "number": 1309,
+      "state": "closed",
+      "title": "Convert more \"*_TARGET\" variables to new aggregate rosidl target.",
+      "created_at": "2026-03-25T09:37:11Z",
+      "closed_at": "2026-03-26T20:03:25Z",
+      "merged_at": "2026-03-26T20:03:25Z",
+      "user": "Zyrin"
+    },
+    {
+      "id": 3441675978,
+      "number": 1308,
+      "state": "closed",
+      "title": "Add rcl_subscription_options_set_acceptable_buffer_backends with proper lifetime management",
+      "created_at": "2026-03-24T21:25:19Z",
+      "closed_at": "2026-03-31T07:27:06Z",
+      "merged_at": "2026-03-31T07:27:06Z",
+      "user": "nvcyc"
+    },
+    {
+      "id": 3441426375,
+      "number": 1307,
+      "state": "closed",
+      "title": "simplify error logging for timer cancellation",
+      "created_at": "2026-03-24T20:20:58Z",
+      "closed_at": "2026-03-25T03:06:21Z",
+      "merged_at": "2026-03-25T03:06:21Z",
+      "user": "wjwwood"
+    },
+    {
+      "id": 3434291021,
+      "number": 1305,
+      "state": "closed",
+      "title": "fix: Prevent short time endless loop in expire_timer (backport #1303)",
+      "created_at": "2026-03-23T14:17:45Z",
+      "closed_at": "2026-06-05T16:13:42Z",
+      "merged_at": "2026-06-05T16:13:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3431893978,
+      "number": 1304,
+      "state": "closed",
+      "title": "Remove the check for content filter support at the RCL layer",
+      "created_at": "2026-03-23T03:12:45Z",
+      "closed_at": "2026-03-23T16:40:16Z",
+      "merged_at": "2026-03-23T16:40:16Z",
+      "user": "Barry-Xu-2018"
+    },
+    {
+      "id": 3425531024,
+      "number": 1303,
+      "state": "closed",
+      "title": "fix: Prevent short time endless loop in expire_timer",
+      "created_at": "2026-03-20T15:25:38Z",
+      "closed_at": "2026-03-23T09:58:43Z",
+      "merged_at": "2026-03-23T09:58:43Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3423655974,
+      "number": 1302,
+      "state": "closed",
+      "title": "Use new aggregate rosidl target instead of _TARGETS",
+      "created_at": "2026-03-20T07:08:23Z",
+      "closed_at": "2026-03-20T16:44:15Z",
+      "merged_at": "2026-03-20T16:44:15Z",
+      "user": "emersonknapp"
+    },
+    {
+      "id": 3412646383,
+      "number": 1301,
+      "state": "closed",
+      "title": "improve rcl_action tests failures non-default RMW impls.",
+      "created_at": "2026-03-18T03:29:52Z",
+      "closed_at": "2026-03-23T09:55:47Z",
+      "merged_at": null,
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3410656931,
+      "number": 1300,
+      "state": "closed",
+      "title": "Added tracepoint to rcl_take_loaned_message",
+      "created_at": "2026-03-17T16:59:15Z",
+      "closed_at": "2026-03-30T23:56:39Z",
+      "merged_at": "2026-03-30T23:56:39Z",
+      "user": "nightduck"
+    },
+    {
+      "id": 3404280792,
+      "number": 1299,
+      "state": "closed",
+      "title": "Fujitatomoya/improve rcl test graph (backport #1296)",
+      "created_at": "2026-03-16T12:43:36Z",
+      "closed_at": "2026-03-16T16:46:57Z",
+      "merged_at": "2026-03-16T16:46:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3404280345,
+      "number": 1298,
+      "state": "closed",
+      "title": "Fujitatomoya/improve rcl test graph (backport #1296)",
+      "created_at": "2026-03-16T12:43:29Z",
+      "closed_at": "2026-03-16T16:46:46Z",
+      "merged_at": "2026-03-16T16:46:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3404279746,
+      "number": 1297,
+      "state": "closed",
+      "title": "Fujitatomoya/improve rcl test graph (backport #1296)",
+      "created_at": "2026-03-16T12:43:20Z",
+      "closed_at": "2026-03-16T18:52:54Z",
+      "merged_at": "2026-03-16T18:52:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3397607057,
+      "number": 1296,
+      "state": "closed",
+      "title": "Fujitatomoya/improve rcl test graph",
+      "created_at": "2026-03-14T00:14:31Z",
+      "closed_at": "2026-03-16T12:42:26Z",
+      "merged_at": "2026-03-16T12:42:26Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3396533027,
+      "number": 1295,
+      "state": "closed",
+      "title": "Add API for client libraries to set action server goal expiration callbacks",
+      "created_at": "2026-03-13T18:31:38Z",
+      "closed_at": "2026-03-18T15:36:47Z",
+      "merged_at": "2026-03-18T15:36:47Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 3387967528,
+      "number": 1294,
+      "state": "closed",
+      "title": "support rcl_action_count_clients and rcl_action_count_servers.",
+      "created_at": "2026-03-12T07:27:17Z",
+      "closed_at": "2026-03-13T13:32:39Z",
+      "merged_at": "2026-03-13T13:32:39Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3361834033,
+      "number": 1293,
+      "state": "closed",
+      "title": "Add content filtering support check for subscriptions",
+      "created_at": "2026-03-06T02:35:09Z",
+      "closed_at": "2026-03-10T23:12:45Z",
+      "merged_at": "2026-03-10T23:12:45Z",
+      "user": "Barry-Xu-2018"
+    },
+    {
+      "id": 3315346472,
+      "number": 1292,
+      "state": "closed",
+      "title": "Use the POSIX locale to parse YAML double",
+      "created_at": "2026-02-23T10:31:43Z",
+      "closed_at": "2026-03-12T23:51:21Z",
+      "merged_at": "2026-03-12T23:51:21Z",
       "user": "Hugal31"
     },
     {
       "id": 3290783339,
       "number": 1291,
-      "state": "open",
+      "state": "closed",
       "title": "Add tests isolation for rmw_zenoh",
       "created_at": "2026-02-16T16:56:14Z",
-      "closed_at": null,
+      "closed_at": "2026-04-13T17:38:31Z",
       "merged_at": null,
       "user": "JEnoch"
     },
@@ -41,21 +551,21 @@
     {
       "id": 3274106767,
       "number": 1289,
-      "state": "open",
+      "state": "closed",
       "title": "Improved documentation of rcl_XYZ_set_on_new_XYZ_callback",
       "created_at": "2026-02-12T01:14:51Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-07T09:16:20Z",
+      "merged_at": "2026-04-07T09:16:20Z",
       "user": "rushsahay"
     },
     {
       "id": 3194473048,
       "number": 1287,
-      "state": "open",
+      "state": "closed",
       "title": "Add 2 interfaces for configuring action client feedback subscription contents filter",
       "created_at": "2026-01-21T09:33:29Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-27T00:32:10Z",
+      "merged_at": "2026-03-27T00:32:10Z",
       "user": "Barry-Xu-2018"
     },
     {
@@ -346,7 +856,7 @@
       "created_at": "2025-08-30T13:18:36Z",
       "closed_at": null,
       "merged_at": null,
-      "user": "Rahul-K-A"
+      "user": "rahul-k-a"
     },
     {
       "id": 2758971691,
@@ -491,11 +1001,11 @@
     {
       "id": 2496822034,
       "number": 1237,
-      "state": "open",
+      "state": "closed",
       "title": "Added rcl_timer_get_next_call_time (#1146)",
       "created_at": "2025-05-03T11:41:37Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-07T21:54:39Z",
+      "merged_at": "2026-04-07T21:54:39Z",
       "user": "n8hui"
     },
     {
@@ -791,11 +1301,11 @@
     {
       "id": 2284868066,
       "number": 1206,
-      "state": "open",
+      "state": "closed",
       "title": "feat: Added check for double usage of entities in rcl_waitset",
       "created_at": "2025-01-17T18:37:19Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-20T21:22:41Z",
+      "merged_at": "2026-04-20T21:22:40Z",
       "user": "jmachowinski"
     },
     {
@@ -10076,7 +10586,7 @@
       "created_at": "2016-06-06T21:25:17Z",
       "closed_at": "2016-06-07T00:44:41Z",
       "merged_at": "2016-06-07T00:44:41Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 72276143,
@@ -10136,7 +10646,7 @@
       "created_at": "2016-04-28T18:58:54Z",
       "closed_at": "2020-04-29T21:42:05Z",
       "merged_at": null,
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 67945339,
@@ -10146,7 +10656,7 @@
       "created_at": "2016-04-26T19:38:54Z",
       "closed_at": "2016-04-26T22:54:52Z",
       "merged_at": "2016-04-26T22:54:52Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 67818869,
@@ -10166,7 +10676,7 @@
       "created_at": "2016-04-23T01:32:07Z",
       "closed_at": "2016-04-24T21:23:39Z",
       "merged_at": "2016-04-24T21:23:39Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 67046537,
@@ -10176,7 +10686,7 @@
       "created_at": "2016-04-19T16:10:47Z",
       "closed_at": "2016-05-03T22:55:55Z",
       "merged_at": "2016-05-03T22:55:55Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 66940169,
@@ -10186,7 +10696,7 @@
       "created_at": "2016-04-18T23:46:15Z",
       "closed_at": "2016-04-18T23:54:48Z",
       "merged_at": "2016-04-18T23:54:48Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 66931961,
@@ -10196,7 +10706,7 @@
       "created_at": "2016-04-18T22:21:39Z",
       "closed_at": "2016-04-19T01:03:51Z",
       "merged_at": "2016-04-19T01:03:51Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 66525712,
@@ -10206,7 +10716,7 @@
       "created_at": "2016-04-14T17:49:05Z",
       "closed_at": "2016-04-15T23:29:20Z",
       "merged_at": "2016-04-15T23:29:20Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 65241283,
@@ -10216,7 +10726,7 @@
       "created_at": "2016-04-05T02:10:06Z",
       "closed_at": "2016-04-14T20:18:22Z",
       "merged_at": "2016-04-14T20:18:22Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 65021012,
@@ -10226,7 +10736,7 @@
       "created_at": "2016-04-02T00:14:13Z",
       "closed_at": "2016-04-02T01:14:12Z",
       "merged_at": "2016-04-02T01:14:12Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 64992259,
@@ -10236,7 +10746,7 @@
       "created_at": "2016-04-01T19:20:04Z",
       "closed_at": "2016-04-01T20:51:45Z",
       "merged_at": "2016-04-01T20:51:45Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 64879859,
@@ -10266,7 +10776,7 @@
       "created_at": "2016-03-31T19:50:08Z",
       "closed_at": "2016-03-31T23:13:29Z",
       "merged_at": "2016-03-31T23:13:29Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 64827469,
@@ -10276,7 +10786,7 @@
       "created_at": "2016-03-31T17:26:27Z",
       "closed_at": "2016-03-31T19:46:39Z",
       "merged_at": "2016-03-31T19:46:39Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 64689170,
@@ -10286,7 +10796,7 @@
       "created_at": "2016-03-30T20:12:27Z",
       "closed_at": "2016-03-30T20:22:06Z",
       "merged_at": "2016-03-30T20:22:06Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 64432136,
@@ -10306,7 +10816,7 @@
       "created_at": "2016-03-11T22:22:42Z",
       "closed_at": "2016-04-01T21:06:32Z",
       "merged_at": "2016-04-01T21:06:32Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 62011470,
@@ -10336,7 +10846,7 @@
       "created_at": "2016-02-26T22:17:22Z",
       "closed_at": "2016-03-24T23:55:04Z",
       "merged_at": "2016-03-24T23:55:04Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 60568848,
@@ -10346,7 +10856,7 @@
       "created_at": "2016-02-24T20:00:39Z",
       "closed_at": "2016-03-09T23:29:24Z",
       "merged_at": "2016-03-09T23:29:24Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 59986802,
@@ -10366,7 +10876,7 @@
       "created_at": "2016-02-13T01:37:09Z",
       "closed_at": "2016-02-29T18:58:48Z",
       "merged_at": "2016-02-29T18:58:48Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 59217345,
@@ -10376,7 +10886,7 @@
       "created_at": "2016-02-12T19:15:04Z",
       "closed_at": "2016-02-17T01:09:40Z",
       "merged_at": "2016-02-17T01:09:40Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 59214039,
@@ -10416,7 +10926,7 @@
       "created_at": "2016-02-05T01:36:01Z",
       "closed_at": "2016-02-05T01:39:36Z",
       "merged_at": "2016-02-05T01:39:36Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 58333913,
@@ -10506,7 +11016,7 @@
       "created_at": "2015-12-18T19:37:04Z",
       "closed_at": "2016-01-13T01:48:18Z",
       "merged_at": "2016-01-13T01:48:18Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 51612924,

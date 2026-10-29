@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:06:05Z",
+    "fetched_at": "2026-09-24T14:48:24Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "examples"
+    "repo": "examples",
+    "refreshed_at": "2026-09-24T14:48:24Z",
+    "refresh_note": "incrementally added 6 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -5479,6 +5481,306 @@
           "raw_url": "https://github.com/ros2/examples/raw/cc276ff48c7fe78c0c18b33c66ba514d4ee4c1e2/userland%2Fsrc%2Fprototype_intraprocesses.cpp",
           "contents_url": "https://api.github.com/repos/ros2/examples/contents/userland%2Fsrc%2Fprototype_intraprocesses.cpp?ref=cc276ff48c7fe78c0c18b33c66ba514d4ee4c1e2",
           "patch": "@@ -0,0 +1,92 @@\n+#include <iostream>\n+#include <sys/time.h>\n+#include <chrono>\n+#include <thread>\n+\n+#include \"rclcpp/Node.h\"\n+#include \"rclcpp/Publisher.h\"\n+#include \"simple_msgs/Intraprocess.h\"\n+#include \"rclcpp/executor/SingleThreadExecutor.h\"\n+\n+struct Intraprocess_t{\n+  std::string* data; // data \n+  int count; // # of receivers\n+};\n+\n+void decrement(Intraprocess_t* meta)\n+{\n+  (meta->count)--;\n+  if (meta->count == 0) {\n+    std::cout << \"------ remove the object!\"  << std::endl;\n+    delete meta->data;\n+  }   \n+}\n+\n+void callback(const simple_msgs::Intraprocess *msg)\n+{\n+  Intraprocess_t* meta = (Intraprocess_t *) msg->ptr;\n+  std::cout << \"------ Got message: \" <<  *(meta->data) << std::endl;\n+  decrement(meta);\n+}\n+\n+void monitor(std::string* s)\n+{\n+  while (1) {\n+    std::this_thread::sleep_for(std::chrono::milliseconds(500));\n+    std::cout << \"------ monitor string:\" << *s << std::endl;  \n+  }\n+}\n+\n+void launch_subscriber(void)\n+{\n+  std::cout << \"------ Creating subscriber:\" << std::endl;\n+  rclcpp::Node *node = rclcpp::create_node();\n+  node->create_subscriber<simple_msgs::Intraprocess>(\"intraprocess\", callback);\n+\n+  rclcpp::executor::SingleThreadExecutor *executor = new rclcpp::executor::SingleThreadExecutor();\n+  executor->register_node(node);\n+  std::cout << \"------ Launching subscriber:\" << std::endl;\n+  executor->exec();\n+}\n+\n+void launch_publisher(Intraprocess_t* s)\n+{\n+  std::cout << \"------ Creating publisher:\" << std::endl;\n+  rclcpp::Node* n = rclcpp::create_node();\n+  rclcpp::Publisher<simple_msgs::Intraprocess>* p = n->create_publisher<simple_msgs::Intraprocess>(\"intraprocess\");\n+  simple_msgs::Intraprocess ros_msg;\n+\n+  std::this_thread::sleep_for(std::chrono::milliseconds(1000)); // wait one second for the publisher to set up\n+\n+  int number_of_msgs = 1;\n+  auto start = std::chrono::steady_clock::now();\n+  for (int i = 0; i < number_of_msgs; ++i) {    \n+    ros_msg.ptr = (uint64_t)s;\n+    p->publish(ros_msg);\n+    // if (i % 100000 == 0) {\n+      std::cout << \"------ published ros pointer to Intraprocess_t \" << i << std::endl;\n+    // }\n+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));\n+  }\n+  auto end = std::chrono::steady_clock::now();\n+\n+  //std::cout << (end - start).count() << std::endl;  \n+}\n+\n+int main(int argc, char** argv)\n+{\n+  std::string* s = new std::string(\"Message sent through ROS\"); \n+  Intraprocess_t meta;\n+  meta.data = s;\n+  meta.count = 1;\n+\n+  // monitor\n+  std::thread monitor_thread (monitor, s);\n+  // publisher\n+  std::thread publisher_thread (launch_publisher, &meta);\n+  // subscriber\n+  launch_subscriber();\n+  publisher_thread.join();\n+\n+  return 0;\n+}"
+        }
+      ]
+    },
+    {
+      "author": "Noel215",
+      "date": "2026-05-03T05:18:48Z",
+      "sha": "4385517b0293d251c8d899c0da5014cdcac20141",
+      "message": "Rename spin_once to _spin_once_impl in custom executor (#447)\n\nSigned-off-by: Noel Jiménez García <noel.jimenez.gar@gmail.com>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "83b0b1cd509b8fb26601eb8b0126c4c0d96afb5b",
+          "filename": "rclpy/executors/examples_rclpy_executors/custom_executor.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/examples/blob/4385517b0293d251c8d899c0da5014cdcac20141/rclpy%2Fexecutors%2Fexamples_rclpy_executors%2Fcustom_executor.py",
+          "raw_url": "https://github.com/ros2/examples/raw/4385517b0293d251c8d899c0da5014cdcac20141/rclpy%2Fexecutors%2Fexamples_rclpy_executors%2Fcustom_executor.py",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclpy%2Fexecutors%2Fexamples_rclpy_executors%2Fcustom_executor.py?ref=4385517b0293d251c8d899c0da5014cdcac20141",
+          "patch": "@@ -56,7 +56,7 @@ def add_high_priority_node(self, node):\n         # add_node inherited\n         self.add_node(node)\n \n-    def spin_once(self, timeout_sec=None):\n+    def _spin_once_impl(self, timeout_sec=None):\n         \"\"\"\n         Execute a single callback, then return.\n "
+        }
+      ]
+    },
+    {
+      "author": "InvincibleRMC",
+      "date": "2026-03-24T13:43:50Z",
+      "sha": "94056b7517f4e9b15aa5a42b450697c35eab5b19",
+      "message": "flake8 fixes (#445)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>",
+      "files_changed": 3,
+      "additions": 1,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "6225a69b9ca7a163f3cd574dc2474487dded7cd0",
+          "filename": "rclpy/services/minimal_client/examples_rclpy_minimal_client/client_async_callback.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/examples/blob/94056b7517f4e9b15aa5a42b450697c35eab5b19/rclpy%2Fservices%2Fminimal_client%2Fexamples_rclpy_minimal_client%2Fclient_async_callback.py",
+          "raw_url": "https://github.com/ros2/examples/raw/94056b7517f4e9b15aa5a42b450697c35eab5b19/rclpy%2Fservices%2Fminimal_client%2Fexamples_rclpy_minimal_client%2Fclient_async_callback.py",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclpy%2Fservices%2Fminimal_client%2Fexamples_rclpy_minimal_client%2Fclient_async_callback.py?ref=94056b7517f4e9b15aa5a42b450697c35eab5b19",
+          "patch": "@@ -36,7 +36,7 @@ def main(args=None):\n             did_get_result = False\n \n             async def call_service():\n-                nonlocal cli, node, did_run, did_get_result\n+                nonlocal did_run, did_get_result\n                 did_run = True\n                 try:\n                     req = AddTwoInts.Request()"
+        },
+        {
+          "sha": "6b796664c6f36e22a125f5460323ee6b866d3fcb",
+          "filename": "rclpy/services/minimal_service/examples_rclpy_minimal_service/service.py",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/examples/blob/94056b7517f4e9b15aa5a42b450697c35eab5b19/rclpy%2Fservices%2Fminimal_service%2Fexamples_rclpy_minimal_service%2Fservice.py",
+          "raw_url": "https://github.com/ros2/examples/raw/94056b7517f4e9b15aa5a42b450697c35eab5b19/rclpy%2Fservices%2Fminimal_service%2Fexamples_rclpy_minimal_service%2Fservice.py",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclpy%2Fservices%2Fminimal_service%2Fexamples_rclpy_minimal_service%2Fservice.py?ref=94056b7517f4e9b15aa5a42b450697c35eab5b19",
+          "patch": "@@ -21,7 +21,6 @@\n \n \n def add_two_ints_callback(request, response):\n-    global g_node\n     response.sum = request.a + request.b\n     g_node.get_logger().info(\n         'Incoming request\\na: %d b: %d' % (request.a, request.b))"
+        },
+        {
+          "sha": "5257030b5bae57a3412c031516c6a14fcb3a5162",
+          "filename": "rclpy/topics/minimal_subscriber/examples_rclpy_minimal_subscriber/subscriber_old_school.py",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/examples/blob/94056b7517f4e9b15aa5a42b450697c35eab5b19/rclpy%2Ftopics%2Fminimal_subscriber%2Fexamples_rclpy_minimal_subscriber%2Fsubscriber_old_school.py",
+          "raw_url": "https://github.com/ros2/examples/raw/94056b7517f4e9b15aa5a42b450697c35eab5b19/rclpy%2Ftopics%2Fminimal_subscriber%2Fexamples_rclpy_minimal_subscriber%2Fsubscriber_old_school.py",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclpy%2Ftopics%2Fminimal_subscriber%2Fexamples_rclpy_minimal_subscriber%2Fsubscriber_old_school.py?ref=94056b7517f4e9b15aa5a42b450697c35eab5b19",
+          "patch": "@@ -21,7 +21,6 @@\n \n \n def chatter_callback(msg):\n-    global g_node\n     g_node.get_logger().info(\n         'I heard: \"%s\"' % msg.data)\n "
+        }
+      ]
+    },
+    {
+      "author": "emersonknapp",
+      "date": "2026-03-24T09:00:30Z",
+      "sha": "59b0e7d4dccce86ad445d692f08752378060d756",
+      "message": "Use new ROSIDL aggregate CMake target (#444)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>",
+      "files_changed": 11,
+      "additions": 38,
+      "deletions": 38,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "20478765608f483d2089aaaea7c8ec75b1848457",
+          "filename": "rclcpp/actions/minimal_action_client/CMakeLists.txt",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2/examples/blob/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Factions%2Fminimal_action_client%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Factions%2Fminimal_action_client%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Factions%2Fminimal_action_client%2FCMakeLists.txt?ref=59b0e7d4dccce86ad445d692f08752378060d756",
+          "patch": "@@ -18,25 +18,25 @@ find_package(rclcpp_action REQUIRED)\n \n add_executable(action_client_member_functions member_functions.cpp)\n target_link_libraries(action_client_member_functions PRIVATE\n-  ${example_interfaces_TARGETS}\n+  example_interfaces::example_interfaces\n   rclcpp::rclcpp\n   rclcpp_action::rclcpp_action)\n \n add_executable(action_client_not_composable not_composable.cpp)\n target_link_libraries(action_client_not_composable PRIVATE\n-  ${example_interfaces_TARGETS}\n+  example_interfaces::example_interfaces\n   rclcpp::rclcpp\n   rclcpp_action::rclcpp_action)\n \n add_executable(action_client_not_composable_with_cancel not_composable_with_cancel.cpp)\n target_link_libraries(action_client_not_composable_with_cancel PRIVATE\n-  ${example_interfaces_TARGETS}\n+  example_interfaces::example_interfaces\n   rclcpp::rclcpp\n   rclcpp_action::rclcpp_action)\n \n add_executable(action_client_not_composable_with_feedback not_composable_with_feedback.cpp)\n target_link_libraries(action_client_not_composable_with_feedback PRIVATE\n-  ${example_interfaces_TARGETS}\n+  example_interfaces::example_interfaces\n   rclcpp::rclcpp\n   rclcpp_action::rclcpp_action)\n "
+        },
+        {
+          "sha": "c934d8520a89a4ebf8a79d432753a58f00f8661a",
+          "filename": "rclcpp/actions/minimal_action_server/CMakeLists.txt",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "blob_url": "https://github.com/ros2/examples/blob/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Factions%2Fminimal_action_server%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Factions%2Fminimal_action_server%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Factions%2Fminimal_action_server%2FCMakeLists.txt?ref=59b0e7d4dccce86ad445d692f08752378060d756",
+          "patch": "@@ -18,19 +18,19 @@ find_package(rclcpp_action REQUIRED)\n \n add_executable(action_server_member_functions member_functions.cpp)\n target_link_libraries(action_server_member_functions PRIVATE\n-  ${example_interfaces_TARGETS}\n+  example_interfaces::example_interfaces\n   rclcpp::rclcpp\n   rclcpp_action::rclcpp_action)\n \n add_executable(action_server_not_composable not_composable.cpp)\n target_link_libraries(action_server_not_composable PRIVATE\n-  ${example_interfaces_TARGETS}\n+  example_interfaces::example_interfaces\n   rclcpp::rclcpp\n   rclcpp_action::rclcpp_action)\n \n add_executable(action_server_single_goal single_goal.cpp)\n target_link_libraries(action_server_single_goal PRIVATE\n-  ${example_interfaces_TARGETS}\n+  example_interfaces::example_interfaces\n   rclcpp::rclcpp\n   rclcpp_action::rclcpp_action)\n "
+        },
+        {
+          "sha": "210b197c2b3a23c7ebf77a8458458be814559225",
+          "filename": "rclcpp/composition/minimal_composition/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/examples/blob/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fcomposition%2Fminimal_composition%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fcomposition%2Fminimal_composition%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Fcomposition%2Fminimal_composition%2FCMakeLists.txt?ref=59b0e7d4dccce86ad445d692f08752378060d756",
+          "patch": "@@ -23,7 +23,7 @@ add_library(composition_nodes SHARED\n             src/subscriber_node.cpp)\n target_compile_definitions(composition_nodes\n   PRIVATE \"MINIMAL_COMPOSITION_DLL\")\n-target_link_libraries(composition_nodes PUBLIC rclcpp::rclcpp rclcpp_components::component ${std_msgs_TARGETS})\n+target_link_libraries(composition_nodes PUBLIC rclcpp::rclcpp rclcpp_components::component std_msgs::std_msgs)\n \n # This package installs libraries without exporting them.\n # Export the library path to ensure that the installed libraries are available."
+        },
+        {
+          "sha": "405e1e8ed47cde08531faa1f543de38a97fc02ca",
+          "filename": "rclcpp/executors/cbg_executor/CMakeLists.txt",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "blob_url": "https://github.com/ros2/examples/blob/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fexecutors%2Fcbg_executor%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fexecutors%2Fcbg_executor%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Fexecutors%2Fcbg_executor%2FCMakeLists.txt?ref=59b0e7d4dccce86ad445d692f08752378060d756",
+          "patch": "@@ -21,15 +21,15 @@ add_executable(\n   src/examples_rclcpp_cbg_executor/ping_node.cpp\n )\n target_include_directories(ping PUBLIC include)\n-target_link_libraries(ping PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(ping PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(\n   pong\n   src/pong.cpp\n   src/examples_rclcpp_cbg_executor/pong_node.cpp\n )\n target_include_directories(pong PUBLIC include)\n-target_link_libraries(pong PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(pong PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(\n   ping_pong\n@@ -38,7 +38,7 @@ add_executable(\n   src/examples_rclcpp_cbg_executor/pong_node.cpp\n )\n target_include_directories(ping_pong PUBLIC include)\n-target_link_libraries(ping_pong PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(ping_pong PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n install(TARGETS ping pong ping_pong\n   DESTINATION lib/${PROJECT_NAME}"
+        },
+        {
+          "sha": "a8e9e2bcd8610e821a25cd5081709d1607b1d372",
+          "filename": "rclcpp/executors/multithreaded_executor/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/examples/blob/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fexecutors%2Fmultithreaded_executor%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fexecutors%2Fmultithreaded_executor%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Fexecutors%2Fmultithreaded_executor%2FCMakeLists.txt?ref=59b0e7d4dccce86ad445d692f08752378060d756",
+          "patch": "@@ -16,7 +16,7 @@ find_package(rclcpp REQUIRED)\n find_package(std_msgs REQUIRED)\n \n add_executable(multithreaded_executor multithreaded_executor.cpp)\n-target_link_libraries(multithreaded_executor PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(multithreaded_executor PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n install(TARGETS\n   multithreaded_executor"
+        },
+        {
+          "sha": "73dd2a9cb1dc414bb2235d417e44b71dfb938396",
+          "filename": "rclcpp/services/async_client/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/examples/blob/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fservices%2Fasync_client%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fservices%2Fasync_client%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Fservices%2Fasync_client%2FCMakeLists.txt?ref=59b0e7d4dccce86ad445d692f08752378060d756",
+          "patch": "@@ -16,7 +16,7 @@ find_package(example_interfaces REQUIRED)\n find_package(rclcpp REQUIRED)\n \n add_executable(client_main main.cpp)\n-target_link_libraries(client_main PRIVATE rclcpp::rclcpp ${example_interfaces_TARGETS})\n+target_link_libraries(client_main PRIVATE rclcpp::rclcpp example_interfaces::example_interfaces)\n \n install(TARGETS client_main\n   DESTINATION lib/${PROJECT_NAME})"
+        },
+        {
+          "sha": "ba7b8aa45e87901d03c47f24f8bf8a42efd21458",
+          "filename": "rclcpp/services/minimal_client/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/examples/blob/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fservices%2Fminimal_client%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fservices%2Fminimal_client%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Fservices%2Fminimal_client%2FCMakeLists.txt?ref=59b0e7d4dccce86ad445d692f08752378060d756",
+          "patch": "@@ -16,7 +16,7 @@ find_package(example_interfaces REQUIRED)\n find_package(rclcpp REQUIRED)\n \n add_executable(client_main main.cpp)\n-target_link_libraries(client_main PRIVATE rclcpp::rclcpp ${example_interfaces_TARGETS})\n+target_link_libraries(client_main PRIVATE rclcpp::rclcpp example_interfaces::example_interfaces)\n \n install(TARGETS client_main\n   DESTINATION lib/${PROJECT_NAME})"
+        },
+        {
+          "sha": "9cdb9c2ea5fc252433d025c2dd699efbe355d326",
+          "filename": "rclcpp/services/minimal_service/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/examples/blob/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fservices%2Fminimal_service%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fservices%2Fminimal_service%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Fservices%2Fminimal_service%2FCMakeLists.txt?ref=59b0e7d4dccce86ad445d692f08752378060d756",
+          "patch": "@@ -16,7 +16,7 @@ find_package(example_interfaces REQUIRED)\n find_package(rclcpp REQUIRED)\n \n add_executable(service_main main.cpp)\n-target_link_libraries(service_main PRIVATE rclcpp::rclcpp ${example_interfaces_TARGETS})\n+target_link_libraries(service_main PRIVATE rclcpp::rclcpp example_interfaces::example_interfaces)\n \n install(TARGETS service_main\n   DESTINATION lib/${PROJECT_NAME})"
+        },
+        {
+          "sha": "7f50378d2e3110fa983a399bd2533ae7fca3e355",
+          "filename": "rclcpp/topics/minimal_publisher/CMakeLists.txt",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "blob_url": "https://github.com/ros2/examples/blob/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Ftopics%2Fminimal_publisher%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Ftopics%2Fminimal_publisher%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Ftopics%2Fminimal_publisher%2FCMakeLists.txt?ref=59b0e7d4dccce86ad445d692f08752378060d756",
+          "patch": "@@ -16,22 +16,22 @@ find_package(rclcpp REQUIRED)\n find_package(std_msgs REQUIRED)\n \n add_executable(publisher_lambda lambda.cpp)\n-target_link_libraries(publisher_lambda PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(publisher_lambda PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(publisher_member_function member_function.cpp)\n-target_link_libraries(publisher_member_function PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(publisher_member_function PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(publisher_member_function_with_type_adapter member_function_with_type_adapter.cpp)\n-target_link_libraries(publisher_member_function_with_type_adapter PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(publisher_member_function_with_type_adapter PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(publisher_member_function_with_unique_network_flow_endpoints member_function_with_unique_network_flow_endpoints.cpp)\n-target_link_libraries(publisher_member_function_with_unique_network_flow_endpoints PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(publisher_member_function_with_unique_network_flow_endpoints PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(publisher_wait_for_all_acked member_function_with_wait_for_all_acked.cpp)\n-target_link_libraries(publisher_wait_for_all_acked PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(publisher_wait_for_all_acked PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(publisher_not_composable not_composable.cpp)\n-target_link_libraries(publisher_not_composable PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(publisher_not_composable PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n install(TARGETS\n   publisher_lambda"
+        },
+        {
+          "sha": "8c29ebab4afab3ef678255632409ec24c110671b",
+          "filename": "rclcpp/topics/minimal_subscriber/CMakeLists.txt",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 8,
+          "changes": 16,
+          "blob_url": "https://github.com/ros2/examples/blob/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Ftopics%2Fminimal_subscriber%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Ftopics%2Fminimal_subscriber%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Ftopics%2Fminimal_subscriber%2FCMakeLists.txt?ref=59b0e7d4dccce86ad445d692f08752378060d756",
+          "patch": "@@ -17,31 +17,31 @@ find_package(rclcpp_components REQUIRED)\n find_package(std_msgs REQUIRED)\n \n add_executable(subscriber_lambda lambda.cpp)\n-target_link_libraries(subscriber_lambda PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(subscriber_lambda PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(subscriber_member_function member_function.cpp)\n-target_link_libraries(subscriber_member_function PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(subscriber_member_function PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(subscriber_member_function_with_topic_statistics member_function_with_topic_statistics.cpp)\n-target_link_libraries(subscriber_member_function_with_topic_statistics PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(subscriber_member_function_with_topic_statistics PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(subscriber_member_function_with_type_adapter member_function_with_type_adapter.cpp)\n-target_link_libraries(subscriber_member_function_with_type_adapter PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(subscriber_member_function_with_type_adapter PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(subscriber_member_function_with_unique_network_flow_endpoints member_function_with_unique_network_flow_endpoints.cpp)\n-target_link_libraries(subscriber_member_function_with_unique_network_flow_endpoints PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(subscriber_member_function_with_unique_network_flow_endpoints PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(subscriber_not_composable not_composable.cpp)\n-target_link_libraries(subscriber_not_composable PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(subscriber_not_composable PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(subscriber_content_filtering content_filtering.cpp)\n-target_link_libraries(subscriber_content_filtering PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(subscriber_content_filtering PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_library(wait_set_subscriber_library SHARED\n     wait_set_subscriber.cpp\n     static_wait_set_subscriber.cpp\n     time_triggered_wait_set_subscriber.cpp)\n-target_link_libraries(wait_set_subscriber_library PRIVATE rclcpp::rclcpp rclcpp_components::component ${std_msgs_TARGETS})\n+target_link_libraries(wait_set_subscriber_library PRIVATE rclcpp::rclcpp rclcpp_components::component std_msgs::std_msgs)\n \n rclcpp_components_register_node(wait_set_subscriber_library\n     PLUGIN \"WaitSetSubscriber\""
+        },
+        {
+          "sha": "ac9d47c562ae2700f6042e4b7404df1e9be5550d",
+          "filename": "rclcpp/wait_set/CMakeLists.txt",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 9,
+          "changes": 18,
+          "blob_url": "https://github.com/ros2/examples/blob/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fwait_set%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/59b0e7d4dccce86ad445d692f08752378060d756/rclcpp%2Fwait_set%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Fwait_set%2FCMakeLists.txt?ref=59b0e7d4dccce86ad445d692f08752378060d756",
+          "patch": "@@ -21,40 +21,40 @@ include_directories(include)\n \n add_library(talker SHARED src/talker.cpp)\n target_compile_definitions(talker PRIVATE WAIT_SET_DLL)\n-target_link_libraries(talker PUBLIC rclcpp::rclcpp rclcpp_components::component ${std_msgs_TARGETS})\n+target_link_libraries(talker PUBLIC rclcpp::rclcpp rclcpp_components::component std_msgs::std_msgs)\n rclcpp_components_register_node(\n     talker\n     PLUGIN \"Talker\"\n     EXECUTABLE wait_set_talker)\n \n add_library(listener SHARED src/listener.cpp)\n target_compile_definitions(listener PRIVATE WAIT_SET_DLL)\n-target_link_libraries(listener PUBLIC rclcpp::rclcpp rclcpp_components::component ${std_msgs_TARGETS})\n+target_link_libraries(listener PUBLIC rclcpp::rclcpp rclcpp_components::component std_msgs::std_msgs)\n rclcpp_components_register_node(\n     listener\n     PLUGIN \"Listener\"\n     EXECUTABLE wait_set_listener)\n \n add_executable(wait_set src/wait_set.cpp)\n-target_link_libraries(wait_set PRIVATE ${example_interfaces_TARGETS} rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(wait_set PRIVATE example_interfaces::example_interfaces rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(static_wait_set src/static_wait_set.cpp)\n-target_link_libraries(static_wait_set PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(static_wait_set PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(thread_safe_wait_set src/thread_safe_wait_set.cpp)\n-target_link_libraries(thread_safe_wait_set PRIVATE ${example_interfaces_TARGETS} rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(thread_safe_wait_set PRIVATE example_interfaces::example_interfaces rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(wait_set_topics_and_timer src/wait_set_topics_and_timer.cpp)\n-target_link_libraries(wait_set_topics_and_timer PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(wait_set_topics_and_timer PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(wait_set_random_order src/wait_set_random_order.cpp)\n-target_link_libraries(wait_set_random_order PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(wait_set_random_order PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(executor_random_order src/executor_random_order.cpp)\n-target_link_libraries(executor_random_order PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(executor_random_order PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(wait_set_topics_with_different_rates src/wait_set_topics_with_different_rates.cpp)\n-target_link_libraries(wait_set_topics_with_different_rates PRIVATE rclcpp::rclcpp ${std_msgs_TARGETS})\n+target_link_libraries(wait_set_topics_with_different_rates PRIVATE rclcpp::rclcpp std_msgs::std_msgs)\n \n add_executable(wait_set_composed src/wait_set_composed.cpp)\n target_link_libraries(wait_set_composed PRIVATE talker listener rclcpp::rclcpp)"
+        }
+      ]
+    },
+    {
+      "author": "yadnyeshwar",
+      "date": "2026-03-05T09:08:59Z",
+      "sha": "361d33798f85c4d5dd3faf23d4dad197c75bb3d9",
+      "message": "Improve minimal_publisher README with clearer structure and usage guidance (#434)\n\nSigned-off-by: yadnyeshwar <yadnyeshwarasakhare@gmail.com>\nCo-authored-by: yadnyeshwar <yadnyeshwarasakhare@gmaiil.com>",
+      "files_changed": 1,
+      "additions": 49,
+      "deletions": 4,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "d1a3e6846d5d57379756aaaed1069c506a711b12",
+          "filename": "rclcpp/topics/minimal_publisher/README.md",
+          "status": "modified",
+          "additions": 49,
+          "deletions": 4,
+          "changes": 53,
+          "blob_url": "https://github.com/ros2/examples/blob/361d33798f85c4d5dd3faf23d4dad197c75bb3d9/rclcpp%2Ftopics%2Fminimal_publisher%2FREADME.md",
+          "raw_url": "https://github.com/ros2/examples/raw/361d33798f85c4d5dd3faf23d4dad197c75bb3d9/rclcpp%2Ftopics%2Fminimal_publisher%2FREADME.md",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Ftopics%2Fminimal_publisher%2FREADME.md?ref=361d33798f85c4d5dd3faf23d4dad197c75bb3d9",
+          "patch": "@@ -1,5 +1,50 @@\n-# Minimal publisher examples\n+# Minimal Publisher Examples \n \n-This package contains a few different strategies for creating short nodes which blast out messages.\n-The `talker_timer_lambda` and `talker_timer_member_function` recipes create subclasses of `rclcpp::Node` and set up an `rclcpp::timer` to periodically call functions which publish messages.\n-The `talker_without_subclass` recipe instead instantiates a `rclcpp::Node` object *without* subclassing it, which works, but is not compatible with composition, and thus is no longer the recommended style for ROS 2 coding.\n+This package provides several minimal examples demonstrating how to implement\n+publisher nodes in ROS 2 using `rclcpp`.\n+\n+These examples are designed as learning references for new ROS 2 developers\n+and illustrate different design patterns for publishing messages.\n+\n+### member_function.cpp\n+Subclasses `rclcpp::Node` and uses a member function as the timer callback.\n+\n+This pattern is commonly used in ROS 2 and supports node composition when nodes are structured as classes.\n+\n+### lambda.cpp\n+Uses a C++ lambda function as the timer callback.\n+\n+This approach is concise and suitable for simple publisher implementations.\n+\n+Both the lambda and member function patterns follow common ROS 2 best practices.  \n+The only discouraged approach shown here is the `not_composable.cpp` example.\n+\n+### not_composable.cpp\n+Creates a publisher without subclassing `rclcpp::Node`.\n+\n+While this pattern works, it does not support node composition and is generally discouraged in modern ROS 2 applications.\n+\n+### member_function_with_wait_for_all_acked.cpp\n+Demonstrates how to wait until published messages are acknowledged before proceeding.\n+Useful when reliable communication is required.\n+\n+### member_function_with_unique_network_flow_endpoints.cpp\n+Shows advanced publisher configuration for unique network flow endpoints.\n+Useful in complex distributed networking scenarios.\n+\n+## Build Instructions\n+\n+From the root of your ROS 2 workspace:\n+\n+```bash\n+colcon build --packages-select examples_rclcpp_minimal_publisher\n+source install/setup.bash\n+```\n+Each example corresponds to a different executable built from the source files listed above. The executable name matches the corresponding `\n+.cpp` filename\n+\n+## Run Example\n+\n+```bash\n+ros2 run examples_rclcpp_minimal_publisher member_function\n+```"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-04-23T15:55:37Z",
+      "sha": "4012c5b1de52ab204b2b9c964ace9de675ad83f6",
+      "message": "Change #if to #ifdef",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "4d8047cbf7516ac99b22e0629a1b6b998452234d",
+          "filename": "rclcpp/minimal_composition/include/minimal_composition/visibility.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/examples/blob/4012c5b1de52ab204b2b9c964ace9de675ad83f6/rclcpp%2Fminimal_composition%2Finclude%2Fminimal_composition%2Fvisibility.h",
+          "raw_url": "https://github.com/ros2/examples/raw/4012c5b1de52ab204b2b9c964ace9de675ad83f6/rclcpp%2Fminimal_composition%2Finclude%2Fminimal_composition%2Fvisibility.h",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp%2Fminimal_composition%2Finclude%2Fminimal_composition%2Fvisibility.h?ref=4012c5b1de52ab204b2b9c964ace9de675ad83f6",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef MINIMAL_COMPOSITION__VISIBILITY_H_\n #define MINIMAL_COMPOSITION__VISIBILITY_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -59,7 +59,7 @@ extern \"C\"\n   #define MINIMAL_COMPOSITION_PUBLIC_TYPE\n #endif\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2015-07-21T20:35:28Z",
+      "sha": "38e31a14022ab622a5408dd0d51164da9cb8cc7f",
+      "message": "Merge pull request #37 from ros2/memory_dependency_injection\n\nExample for switching MemoryStrategy",
+      "files_changed": 2,
+      "additions": 63,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "aefff5e0855982267a09fa44472b3a6067ad08b1",
+          "filename": "rclcpp_examples/CMakeLists.txt",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/examples/blob/38e31a14022ab622a5408dd0d51164da9cb8cc7f/rclcpp_examples%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/examples/raw/38e31a14022ab622a5408dd0d51164da9cb8cc7f/rclcpp_examples%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp_examples%2FCMakeLists.txt?ref=38e31a14022ab622a5408dd0d51164da9cb8cc7f",
+          "patch": "@@ -25,6 +25,9 @@ include(cmake/add_executable_for_each_rmw_impl.cmake)\n add_executable_for_each_rmw_impl(talker src/topics/talker.cpp)\n add_executable_for_each_rmw_impl(listener src/topics/listener.cpp)\n \n+## Example of subscribe with topics and customized executor\n+add_executable_for_each_rmw_impl(listener_memory src/topics/listener_memory.cpp)\n+\n ##\n ## Examples of Request/Response with Services\n ##"
+        },
+        {
+          "sha": "6d580bca131d62fb93b013e9f7d5e910876bc5d4",
+          "filename": "rclcpp_examples/src/topics/listener_memory.cpp",
+          "status": "added",
+          "additions": 60,
+          "deletions": 0,
+          "changes": 60,
+          "blob_url": "https://github.com/ros2/examples/blob/38e31a14022ab622a5408dd0d51164da9cb8cc7f/rclcpp_examples%2Fsrc%2Ftopics%2Flistener_memory.cpp",
+          "raw_url": "https://github.com/ros2/examples/raw/38e31a14022ab622a5408dd0d51164da9cb8cc7f/rclcpp_examples%2Fsrc%2Ftopics%2Flistener_memory.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/examples/contents/rclcpp_examples%2Fsrc%2Ftopics%2Flistener_memory.cpp?ref=38e31a14022ab622a5408dd0d51164da9cb8cc7f",
+          "patch": "@@ -0,0 +1,60 @@\n+// Copyright 2015 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#include <iostream>\n+#include <memory>\n+\n+#include <rclcpp/rclcpp.hpp>\n+#include <rclcpp/executors.hpp>\n+#include <rclcpp/memory_strategies.hpp>\n+\n+#include <std_interfaces/msg/string.hpp>\n+\n+using rclcpp::memory_strategies::static_memory_strategy::StaticMemoryStrategy;\n+\n+void chatterCallback(const std_interfaces::msg::String::ConstSharedPtr & msg)\n+{\n+  printf(\"I heard: [%s]\\n\", msg->data.c_str());\n+}\n+\n+int main(int argc, char * argv[])\n+{\n+  rclcpp::init(argc, argv);\n+  rclcpp::memory_strategy::MemoryStrategy::SharedPtr memory_strategy = nullptr;\n+  if (argc > 1) {\n+    std::string argument(argv[1]);\n+    if (argument == \"static\") {\n+      printf(\"Setting memory allocation strategy to 'static'.\\n\");\n+      memory_strategy = std::make_shared<StaticMemoryStrategy>(StaticMemoryStrategy());\n+    } else if (argument == \"dynamic\") {\n+      printf(\"Setting memory allocation strategy to 'dynamic'.\\n\");\n+    } else {\n+      fprintf(stderr, \"Warning: unknown argument.\\n\");\n+      printf(\"Setting memory allocation strategy to default (dynamic).\\n\");\n+    }\n+  }\n+  if (!memory_strategy) {\n+    memory_strategy = rclcpp::memory_strategy::create_default_strategy();\n+  }\n+\n+  auto node = rclcpp::Node::make_shared(\"listener_memory\");\n+  rclcpp::executors::SingleThreadedExecutor executor(memory_strategy);\n+  executor.add_node(node);\n+\n+  auto sub = node->create_subscription<std_interfaces::msg::String>(\"chatter\", 7, chatterCallback);\n+\n+  executor.spin();\n+\n+  return 0;\n+}"
         }
       ]
     }

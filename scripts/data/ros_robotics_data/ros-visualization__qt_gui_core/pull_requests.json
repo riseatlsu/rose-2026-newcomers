@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:16:51Z",
+    "fetched_at": "2026-10-12T15:10:46Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros-visualization",
@@ -9,33 +9,283 @@
   },
   "data": [
     {
-      "id": 3321188758,
-      "number": 322,
+      "id": 4783088861,
+      "number": 348,
+      "state": "closed",
+      "title": "Shut down plugin providers before returning from list modes",
+      "created_at": "2026-10-08T06:58:36Z",
+      "closed_at": "2026-10-08T09:52:31Z",
+      "merged_at": "2026-10-08T09:52:31Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4720326468,
+      "number": 347,
       "state": "open",
-      "title": "Update qt_gui_core to package.xml version 2. (backport #319)",
-      "created_at": "2026-02-24T15:00:06Z",
+      "title": "Unload application plugins before shutting down providers",
+      "created_at": "2026-10-02T19:03:35Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "jcfurey"
+    },
+    {
+      "id": 4714067913,
+      "number": 346,
+      "state": "closed",
+      "title": "Remove the stale relative 'lib' link directory from qt_gui_cpp_sip",
+      "created_at": "2026-10-02T07:55:37Z",
+      "closed_at": "2026-10-06T10:41:39Z",
+      "merged_at": "2026-10-06T10:41:39Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4412585763,
+      "number": 345,
+      "state": "closed",
+      "title": "Removed Qt5",
+      "created_at": "2026-09-01T13:25:01Z",
+      "closed_at": "2026-09-02T22:03:02Z",
+      "merged_at": "2026-09-02T22:03:02Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4169287808,
+      "number": 344,
+      "state": "closed",
+      "title": "optimize include headers",
+      "created_at": "2026-07-30T12:22:24Z",
+      "closed_at": "2026-08-26T12:43:46Z",
+      "merged_at": "2026-08-26T12:43:46Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3938100271,
+      "number": 343,
+      "state": "open",
+      "title": "Move implementation from hpp to cpp",
+      "created_at": "2026-06-25T20:24:07Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 3938032923,
+      "number": 342,
+      "state": "closed",
+      "title": "Fix Settings::remove() reading uninitialized bool and never invoking the proxied method",
+      "created_at": "2026-06-25T20:11:04Z",
+      "closed_at": "2026-07-08T08:15:56Z",
+      "merged_at": "2026-07-08T08:15:56Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3937972972,
+      "number": 341,
+      "state": "closed",
+      "title": "Removed dead code",
+      "created_at": "2026-06-25T20:00:29Z",
+      "closed_at": "2026-07-07T07:53:52Z",
+      "merged_at": "2026-07-07T07:53:52Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3937926918,
+      "number": 340,
+      "state": "closed",
+      "title": "Modernize qt_gui_cpp toward C++20",
+      "created_at": "2026-06-25T19:51:35Z",
+      "closed_at": "2026-07-03T07:55:29Z",
+      "merged_at": "2026-07-03T07:55:29Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3937876658,
+      "number": 339,
+      "state": "closed",
+      "title": "Use smart ptr with class loader",
+      "created_at": "2026-06-25T19:41:37Z",
+      "closed_at": "2026-06-29T13:48:11Z",
+      "merged_at": "2026-06-29T13:48:11Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3889288226,
+      "number": 338,
+      "state": "closed",
+      "title": "Removed dead code, Python 2 to 3 modernization and other fixes (backport #333)",
+      "created_at": "2026-06-18T07:08:21Z",
+      "closed_at": "2026-06-18T10:47:31Z",
+      "merged_at": "2026-06-18T10:47:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3873682754,
+      "number": 337,
+      "state": "closed",
+      "title": "Removed Python2 references (backport #336)",
+      "created_at": "2026-06-16T07:22:57Z",
+      "closed_at": "2026-06-16T13:24:35Z",
+      "merged_at": "2026-06-16T13:24:35Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3866622811,
+      "number": 336,
+      "state": "closed",
+      "title": "Removed Python2 references",
+      "created_at": "2026-06-15T09:33:33Z",
+      "closed_at": "2026-06-16T07:22:21Z",
+      "merged_at": "2026-06-16T07:22:21Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3635647248,
+      "number": 335,
+      "state": "closed",
+      "title": "More qt6 fixes (backport #334)",
+      "created_at": "2026-05-06T09:11:39Z",
+      "closed_at": "2026-05-06T14:24:24Z",
+      "merged_at": "2026-05-06T14:24:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3607801609,
+      "number": 334,
+      "state": "closed",
+      "title": "More qt6 fixes",
+      "created_at": "2026-04-30T09:30:53Z",
+      "closed_at": "2026-05-06T09:10:52Z",
+      "merged_at": "2026-05-06T09:10:52Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3607664995,
+      "number": 333,
+      "state": "closed",
+      "title": "Removed dead code, Python 2 to 3 modernization and other fixes",
+      "created_at": "2026-04-30T09:06:57Z",
+      "closed_at": "2026-06-18T07:06:01Z",
+      "merged_at": "2026-06-18T07:06:01Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3592348160,
+      "number": 332,
+      "state": "closed",
+      "title": "find_package(Qt...) in downstream packages",
+      "created_at": "2026-04-27T21:25:02Z",
+      "closed_at": "2026-04-27T21:57:35Z",
+      "merged_at": "2026-04-27T21:57:35Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3592102038,
+      "number": 331,
+      "state": "closed",
+      "title": "Export qt dependencies in package.xml",
+      "created_at": "2026-04-27T20:29:05Z",
+      "closed_at": "2026-04-27T20:42:09Z",
+      "merged_at": "2026-04-27T20:42:09Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3580469011,
+      "number": 330,
+      "state": "closed",
+      "title": "Use qt-base-dev / libqtwidgets",
+      "created_at": "2026-04-24T17:15:49Z",
+      "closed_at": "2026-04-24T22:37:10Z",
+      "merged_at": "2026-04-24T22:37:10Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3515978244,
+      "number": 329,
+      "state": "closed",
+      "title": "switch between qt5 and 6",
+      "created_at": "2026-04-10T21:02:11Z",
+      "closed_at": "2026-04-10T21:09:50Z",
+      "merged_at": null,
+      "user": "knmcguire"
+    },
+    {
+      "id": 3515269995,
+      "number": 328,
+      "state": "closed",
+      "title": "Added the required dependencies and changes to qt6 port",
+      "created_at": "2026-04-10T17:45:50Z",
+      "closed_at": "2026-04-10T17:46:22Z",
+      "merged_at": null,
+      "user": "miguelgonrod"
+    },
+    {
+      "id": 3514951600,
+      "number": 327,
+      "state": "closed",
+      "title": "Removed Qt5 calls to Qt6",
+      "created_at": "2026-04-10T16:22:20Z",
+      "closed_at": "2026-04-10T18:01:59Z",
+      "merged_at": null,
+      "user": "miguelgonrod"
+    },
+    {
+      "id": 3460534498,
+      "number": 325,
+      "state": "closed",
+      "title": "Use new aggregate rosidl target instead of _TARGETS",
+      "created_at": "2026-03-28T11:22:25Z",
+      "closed_at": "2026-03-30T11:27:50Z",
+      "merged_at": "2026-03-30T11:27:50Z",
+      "user": "Zyrin"
+    },
+    {
+      "id": 3459352715,
+      "number": 324,
+      "state": "closed",
+      "title": "Use python_qt_binding#157 and skip shiboken",
+      "created_at": "2026-03-28T00:39:41Z",
+      "closed_at": "2026-03-31T13:49:30Z",
+      "merged_at": "2026-03-31T13:49:30Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3370910553,
+      "number": 323,
+      "state": "closed",
+      "title": "Remove unsued setup.py",
+      "created_at": "2026-03-09T00:34:43Z",
+      "closed_at": "2026-03-09T08:34:28Z",
+      "merged_at": "2026-03-09T08:34:28Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3321188758,
+      "number": 322,
+      "state": "closed",
+      "title": "Update qt_gui_core to package.xml version 2. (backport #319)",
+      "created_at": "2026-02-24T15:00:06Z",
+      "closed_at": "2026-02-25T08:29:58Z",
+      "merged_at": "2026-02-25T08:29:58Z",
       "user": "mergify[bot]"
     },
     {
       "id": 3321187987,
       "number": 321,
-      "state": "open",
+      "state": "closed",
       "title": "Update qt_gui_core to package.xml version 2. (backport #319)",
       "created_at": "2026-02-24T15:00:00Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-02-25T08:30:02Z",
+      "merged_at": "2026-02-25T08:30:02Z",
       "user": "mergify[bot]"
     },
     {
       "id": 3321187603,
       "number": 320,
-      "state": "open",
+      "state": "closed",
       "title": "Update qt_gui_core to package.xml version 2. (backport #319)",
       "created_at": "2026-02-24T14:59:55Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-02-25T08:30:04Z",
+      "merged_at": "2026-02-25T08:30:04Z",
       "user": "mergify[bot]"
     },
     {
@@ -301,11 +551,11 @@
     {
       "id": 1949023070,
       "number": 293,
-      "state": "open",
+      "state": "closed",
       "title": "Support qt6",
       "created_at": "2024-07-02T09:19:06Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-11T23:51:58Z",
+      "merged_at": "2026-04-11T23:51:58Z",
       "user": "ahcorde"
     },
     {

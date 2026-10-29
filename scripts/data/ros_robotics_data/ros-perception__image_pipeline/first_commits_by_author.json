@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:34:29Z",
+    "fetched_at": "2026-09-24T14:49:13Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-perception",
-    "repo": "image_pipeline"
+    "repo": "image_pipeline",
+    "refreshed_at": "2026-09-24T14:49:13Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -7878,6 +7880,106 @@
           "raw_url": "https://github.com/ros-perception/image_pipeline/raw/b92fef3fe5680432f24081e43bdddf59cfa538b8/stereo_image_proc%2Fnarrow_stereoproc.launch",
           "contents_url": "https://api.github.com/repos/ros-perception/image_pipeline/contents/stereo_image_proc%2Fnarrow_stereoproc.launch?ref=b92fef3fe5680432f24081e43bdddf59cfa538b8",
           "patch": "@@ -34,7 +34,7 @@\n       <param name=\"do_calc_points\" type=\"bool\" value=\"True\"/>\n       <param name=\"do_keep_coords\" type=\"bool\" value=\"True\"/>\n       <param name=\"num_disp\" type=\"int\" value=\"128\"/>\n-      <param name=\"corr_size\" type=\"int\" value=\"7\"/>\n+      <param name=\"corr_size\" type=\"int\" value=\"15\"/>\n     </node>\n   </group>\n </launch>"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-10-18T03:20:46Z",
+      "sha": "117700f13802891a0500530540f9259b7717d763",
+      "message": "Initial ROS2 commit.",
+      "files_changed": 8,
+      "additions": 0,
+      "deletions": 0,
+      "commit_type": "other",
+      "files": [
+        {
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filename": "camera_calibration/COLCON_IGNORE",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-perception/image_pipeline/blob/117700f13802891a0500530540f9259b7717d763/camera_calibration%2FCOLCON_IGNORE",
+          "raw_url": "https://github.com/ros-perception/image_pipeline/raw/117700f13802891a0500530540f9259b7717d763/camera_calibration%2FCOLCON_IGNORE",
+          "contents_url": "https://api.github.com/repos/ros-perception/image_pipeline/contents/camera_calibration%2FCOLCON_IGNORE?ref=117700f13802891a0500530540f9259b7717d763"
+        },
+        {
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filename": "depth_image_proc/COLCON_IGNORE",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-perception/image_pipeline/blob/117700f13802891a0500530540f9259b7717d763/depth_image_proc%2FCOLCON_IGNORE",
+          "raw_url": "https://github.com/ros-perception/image_pipeline/raw/117700f13802891a0500530540f9259b7717d763/depth_image_proc%2FCOLCON_IGNORE",
+          "contents_url": "https://api.github.com/repos/ros-perception/image_pipeline/contents/depth_image_proc%2FCOLCON_IGNORE?ref=117700f13802891a0500530540f9259b7717d763"
+        },
+        {
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filename": "image_pipeline/COLCON_IGNORE",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-perception/image_pipeline/blob/117700f13802891a0500530540f9259b7717d763/image_pipeline%2FCOLCON_IGNORE",
+          "raw_url": "https://github.com/ros-perception/image_pipeline/raw/117700f13802891a0500530540f9259b7717d763/image_pipeline%2FCOLCON_IGNORE",
+          "contents_url": "https://api.github.com/repos/ros-perception/image_pipeline/contents/image_pipeline%2FCOLCON_IGNORE?ref=117700f13802891a0500530540f9259b7717d763"
+        },
+        {
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filename": "image_proc/COLCON_IGNORE",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-perception/image_pipeline/blob/117700f13802891a0500530540f9259b7717d763/image_proc%2FCOLCON_IGNORE",
+          "raw_url": "https://github.com/ros-perception/image_pipeline/raw/117700f13802891a0500530540f9259b7717d763/image_proc%2FCOLCON_IGNORE",
+          "contents_url": "https://api.github.com/repos/ros-perception/image_pipeline/contents/image_proc%2FCOLCON_IGNORE?ref=117700f13802891a0500530540f9259b7717d763"
+        },
+        {
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filename": "image_publisher/COLCON_IGNORE",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-perception/image_pipeline/blob/117700f13802891a0500530540f9259b7717d763/image_publisher%2FCOLCON_IGNORE",
+          "raw_url": "https://github.com/ros-perception/image_pipeline/raw/117700f13802891a0500530540f9259b7717d763/image_publisher%2FCOLCON_IGNORE",
+          "contents_url": "https://api.github.com/repos/ros-perception/image_pipeline/contents/image_publisher%2FCOLCON_IGNORE?ref=117700f13802891a0500530540f9259b7717d763"
+        },
+        {
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filename": "image_rotate/COLCON_IGNORE",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-perception/image_pipeline/blob/117700f13802891a0500530540f9259b7717d763/image_rotate%2FCOLCON_IGNORE",
+          "raw_url": "https://github.com/ros-perception/image_pipeline/raw/117700f13802891a0500530540f9259b7717d763/image_rotate%2FCOLCON_IGNORE",
+          "contents_url": "https://api.github.com/repos/ros-perception/image_pipeline/contents/image_rotate%2FCOLCON_IGNORE?ref=117700f13802891a0500530540f9259b7717d763"
+        },
+        {
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filename": "image_view/COLCON_IGNORE",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-perception/image_pipeline/blob/117700f13802891a0500530540f9259b7717d763/image_view%2FCOLCON_IGNORE",
+          "raw_url": "https://github.com/ros-perception/image_pipeline/raw/117700f13802891a0500530540f9259b7717d763/image_view%2FCOLCON_IGNORE",
+          "contents_url": "https://api.github.com/repos/ros-perception/image_pipeline/contents/image_view%2FCOLCON_IGNORE?ref=117700f13802891a0500530540f9259b7717d763"
+        },
+        {
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filename": "stereo_image_proc/COLCON_IGNORE",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-perception/image_pipeline/blob/117700f13802891a0500530540f9259b7717d763/stereo_image_proc%2FCOLCON_IGNORE",
+          "raw_url": "https://github.com/ros-perception/image_pipeline/raw/117700f13802891a0500530540f9259b7717d763/stereo_image_proc%2FCOLCON_IGNORE",
+          "contents_url": "https://api.github.com/repos/ros-perception/image_pipeline/contents/stereo_image_proc%2FCOLCON_IGNORE?ref=117700f13802891a0500530540f9259b7717d763"
         }
       ]
     }

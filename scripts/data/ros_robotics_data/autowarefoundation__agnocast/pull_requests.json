@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T20:35:23Z",
+    "fetched_at": "2026-10-12T15:07:14Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "autowarefoundation",
@@ -9,20 +9,4420 @@
   },
   "data": [
     {
-      "id": 3347394738,
-      "number": 1144,
+      "id": 4799784179,
+      "number": 1658,
       "state": "open",
-      "title": "feat(ros2agnocast): add service plugin template",
-      "created_at": "2026-03-03T06:25:46Z",
+      "title": "fix(bridge): standard A2R bridge subscription lost when its group is classified before the sub exists",
+      "created_at": "2026-10-09T11:28:20Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "kobayu858"
+    },
+    {
+      "id": 4799195417,
+      "number": 1657,
+      "state": "open",
+      "title": "build(kmod): output artifacts to a separate directory on Linux v6.13+",
+      "created_at": "2026-10-09T10:29:13Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "bdm-k"
+    },
+    {
+      "id": 4782532669,
+      "number": 1656,
+      "state": "open",
+      "title": "refactor(agnocastlib): stop depending on rclcpp::detail",
+      "created_at": "2026-10-08T06:01:18Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "batora9"
+    },
+    {
+      "id": 4741695296,
+      "number": 1655,
+      "state": "closed",
+      "title": "refactor(agnocastlib): replace rclcpp::detail QoS parameter declaration",
+      "created_at": "2026-10-05T07:38:52Z",
+      "closed_at": "2026-10-08T05:58:19Z",
+      "merged_at": null,
+      "user": "batora9"
+    },
+    {
+      "id": 4700854160,
+      "number": 1654,
+      "state": "open",
+      "title": "Implement agnocast_ioctl_abi.h for shared ioctl definitions",
+      "created_at": "2026-10-01T07:47:30Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "batora9"
+    },
+    {
+      "id": 4660569242,
+      "number": 1653,
+      "state": "open",
+      "title": "feat(agnocastlib): emit service introspection events from GenericService",
+      "created_at": "2026-09-28T07:25:59Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "bdm-k"
+    },
+    {
+      "id": 4632668285,
+      "number": 1652,
+      "state": "closed",
+      "title": "release 2.4.1",
+      "created_at": "2026-09-25T00:47:07Z",
+      "closed_at": "2026-09-25T05:35:54Z",
+      "merged_at": "2026-09-25T05:35:54Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4624712379,
+      "number": 1651,
+      "state": "closed",
+      "title": "fix(ros2agnocast_discovery_agent): exit as soon as the domain is idle",
+      "created_at": "2026-09-24T10:33:08Z",
+      "closed_at": "2026-09-24T22:55:16Z",
+      "merged_at": "2026-09-24T22:55:16Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4620739666,
+      "number": 1650,
+      "state": "closed",
+      "title": "fix(ros2agnocast_discovery_agent): honor reversed in domain bridge configs",
+      "created_at": "2026-09-24T02:16:56Z",
+      "closed_at": "2026-09-24T03:59:46Z",
+      "merged_at": "2026-09-24T03:59:46Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4619981110,
+      "number": 1649,
+      "state": "closed",
+      "title": "chore(github): drop kunit and move Autoware last in the PR template",
+      "created_at": "2026-09-24T00:09:27Z",
+      "closed_at": "2026-09-24T01:00:45Z",
+      "merged_at": "2026-09-24T01:00:45Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4567770275,
+      "number": 1648,
+      "state": "open",
+      "title": "fix(agnocastlib): stale publisher reaping in service",
+      "created_at": "2026-09-18T10:18:51Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "bdm-k"
+    },
+    {
+      "id": 4566274804,
+      "number": 1646,
+      "state": "open",
+      "title": "refactor(agnocastlib): extract response publisher management into reusable class",
+      "created_at": "2026-09-18T06:56:55Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "bdm-k"
+    },
+    {
+      "id": 4557334744,
+      "number": 1645,
+      "state": "closed",
+      "title": "fix(agnocastlib): gate R2A service bridges on ROS 2 client demand on pre-Jazzy",
+      "created_at": "2026-09-17T10:25:29Z",
+      "closed_at": "2026-09-24T08:43:08Z",
+      "merged_at": "2026-09-24T08:43:08Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4556612009,
+      "number": 1644,
+      "state": "open",
+      "title": "feat(epoll): wake Executor on epoll update via eventfd",
+      "created_at": "2026-09-17T09:01:17Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "batora9"
+    },
+    {
+      "id": 4556235429,
+      "number": 1643,
+      "state": "open",
+      "title": "feat(epoll): add EpollManager::remove_event for explicit unregistration",
+      "created_at": "2026-09-17T08:15:56Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "batora9"
+    },
+    {
+      "id": 4554671517,
+      "number": 1642,
+      "state": "closed",
+      "title": "fix(agnocastlib): honor NodeOptions::automatically_declare_parameters_from_overrides() (cherry-pick #1524)",
+      "created_at": "2026-09-17T04:32:59Z",
+      "closed_at": "2026-09-17T04:36:26Z",
+      "merged_at": "2026-09-17T04:36:26Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4535719725,
+      "number": 1641,
+      "state": "closed",
+      "title": "fix(bridge): request buffering in A2R service bridge",
+      "created_at": "2026-09-15T10:02:20Z",
+      "closed_at": "2026-09-24T03:20:58Z",
+      "merged_at": "2026-09-24T03:20:58Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4525164093,
+      "number": 1640,
+      "state": "closed",
+      "title": "refactor(agnocastlib): introduce ServiceBase",
+      "created_at": "2026-09-14T10:01:31Z",
+      "closed_at": "2026-09-24T02:21:43Z",
+      "merged_at": "2026-09-24T02:21:43Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4524339080,
+      "number": 1639,
+      "state": "open",
+      "title": "test(agnocastlib): multiple clients on the same node",
+      "created_at": "2026-09-14T08:20:02Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "bdm-k"
+    },
+    {
+      "id": 4522090346,
+      "number": 1638,
+      "state": "closed",
+      "title": "fix(agnocastlib): drop the deprecation attribute from get_intra_subscription_count",
+      "created_at": "2026-09-14T01:53:27Z",
+      "closed_at": "2026-09-16T04:45:53Z",
+      "merged_at": "2026-09-16T04:45:52Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4518385327,
+      "number": 1637,
+      "state": "open",
+      "title": "perf(agnocastlib): reuse one DDS graph view per bridge manager sweep",
+      "created_at": "2026-09-13T11:09:55Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4502003858,
+      "number": 1634,
+      "state": "open",
+      "title": "refactor(agnocast_cie_thread_configurator): reject a malformed section shape in every section",
+      "created_at": "2026-09-11T02:41:15Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4502000268,
+      "number": 1633,
+      "state": "open",
+      "title": "refactor(agnocast_cie_thread_configurator): accept attribute integers as decimal only in every section",
+      "created_at": "2026-09-11T02:40:41Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4501999423,
+      "number": 1632,
+      "state": "open",
+      "title": "refactor(agnocast_cie_thread_configurator): validate callback_groups and non_ros_threads like kernel_threads",
+      "created_at": "2026-09-11T02:40:31Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4501749573,
+      "number": 1630,
+      "state": "open",
+      "title": "refactor(agnocast_cie_thread_configurator): validate entry keys the same way in every section",
+      "created_at": "2026-09-11T01:58:33Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4501747915,
+      "number": 1629,
+      "state": "open",
+      "title": "refactor(agnocast_cie_thread_configurator): parse every section's scheduling attributes with one function",
+      "created_at": "2026-09-11T01:58:12Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4501746390,
+      "number": 1628,
+      "state": "open",
+      "title": "refactor(agnocast_cie_thread_configurator): split the YAML model into desired entries and tracked runtime state",
+      "created_at": "2026-09-11T01:57:54Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4501744837,
+      "number": 1627,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): hold scheduling attributes in a SchedAttrs value type",
+      "created_at": "2026-09-11T01:57:35Z",
+      "closed_at": "2026-09-29T06:02:41Z",
+      "merged_at": "2026-09-29T06:02:41Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4500773568,
+      "number": 1626,
+      "state": "closed",
+      "title": "chore(agnocast): warn that the kmod domain bridge is unsupported",
+      "created_at": "2026-09-10T23:11:27Z",
+      "closed_at": "2026-09-11T01:17:57Z",
+      "merged_at": "2026-09-11T01:17:57Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4497255895,
+      "number": 1625,
+      "state": "open",
+      "title": "fix(agnocast_kmod): retain entries for the deepest subscriber",
+      "created_at": "2026-09-10T15:20:51Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4490071167,
+      "number": 1624,
+      "state": "closed",
+      "title": "feat(ros2agnocast_discovery_agent): read domain bridge rules from several configs",
+      "created_at": "2026-09-09T22:50:31Z",
+      "closed_at": "2026-09-11T09:24:03Z",
+      "merged_at": "2026-09-11T09:24:03Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4487786555,
+      "number": 1623,
+      "state": "closed",
+      "title": "fix(ci): drop the unused Chrome apt source before apt-get update",
+      "created_at": "2026-09-09T17:45:25Z",
+      "closed_at": "2026-09-09T17:52:27Z",
+      "merged_at": "2026-09-09T17:52:27Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4482623315,
+      "number": 1621,
+      "state": "open",
+      "title": "[PENDING] refactor(agnocast_cie_thread_configurator)[needs major version update]: drop the deprecated CLI path from thread_configurator_node",
+      "created_at": "2026-09-09T08:05:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4482621325,
+      "number": 1620,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): share the announcement wiring between the two nodes",
+      "created_at": "2026-09-09T08:05:14Z",
+      "closed_at": "2026-09-10T23:40:43Z",
+      "merged_at": "2026-09-10T23:40:43Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4472831254,
+      "number": 1618,
+      "state": "open",
+      "title": "refactor(agnocastlib): ClientIntrospection to centralize introspection logic",
+      "created_at": "2026-09-08T09:45:17Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "bdm-k"
+    },
+    {
+      "id": 4471979710,
+      "number": 1617,
+      "state": "closed",
+      "title": "fix(agnocast_kmod): skip response topics and raise the topic list limit",
+      "created_at": "2026-09-08T08:12:55Z",
+      "closed_at": "2026-09-09T18:35:22Z",
+      "merged_at": "2026-09-09T18:35:22Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4471639758,
+      "number": 1616,
+      "state": "open",
+      "title": "feat(agnocastlib): emit service introspection events from GenericClient",
+      "created_at": "2026-09-08T07:34:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "bdm-k"
+    },
+    {
+      "id": 4468826838,
+      "number": 1615,
+      "state": "open",
+      "title": "fix(agnocastlib): read global arguments from the node's rclcpp context",
+      "created_at": "2026-09-08T00:25:30Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4439540931,
+      "number": 1613,
+      "state": "closed",
+      "title": "fix(agnocastlib): count same-process subscribers like rclcpp does",
+      "created_at": "2026-09-04T05:37:08Z",
+      "closed_at": "2026-09-12T11:27:37Z",
+      "merged_at": "2026-09-12T11:27:37Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4430478914,
+      "number": 1609,
+      "state": "open",
+      "title": "refactor(agnocast_kmod): replace manual process setup with helper functions",
+      "created_at": "2026-09-03T07:46:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "batora9"
+    },
+    {
+      "id": 4429147323,
+      "number": 1608,
+      "state": "closed",
+      "title": "fix(agnocast_kmod)[needs minor version update]: make the right to fork a daemon exclusive",
+      "created_at": "2026-09-03T04:24:59Z",
+      "closed_at": "2026-09-04T02:57:40Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4415775672,
+      "number": 1606,
+      "state": "open",
+      "title": "fix(agnocast_kmod): tighten exit path shutdown order and locking",
+      "created_at": "2026-09-01T19:54:52Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4415497861,
+      "number": 1605,
+      "state": "open",
+      "title": "fix(agnocast_kmod): make the exit tracepoint path atomic-safe on PREEMPT_RT",
+      "created_at": "2026-09-01T19:20:08Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4409561069,
+      "number": 1604,
+      "state": "closed",
+      "title": "release 2.4.0",
+      "created_at": "2026-09-01T07:01:12Z",
+      "closed_at": "2026-09-01T07:26:57Z",
+      "merged_at": "2026-09-01T07:26:57Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4401593660,
+      "number": 1602,
+      "state": "closed",
+      "title": "fix(agnocast_kmod): count qos_depth in messages the subscriber can be handed",
+      "created_at": "2026-08-31T10:52:25Z",
+      "closed_at": "2026-09-01T00:02:26Z",
+      "merged_at": "2026-09-01T00:02:26Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4400543697,
+      "number": 1600,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): extract rt_throttling validation into a testable check",
+      "created_at": "2026-08-31T08:21:39Z",
+      "closed_at": "2026-09-09T07:50:30Z",
+      "merged_at": "2026-09-09T07:50:29Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4400543441,
+      "number": 1599,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): extract hardware_info validation into a testable check",
+      "created_at": "2026-08-31T08:21:37Z",
+      "closed_at": "2026-09-08T17:40:47Z",
+      "merged_at": "2026-09-08T17:40:47Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4400543204,
+      "number": 1598,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): move the lscpu hardware-info reader into the core library",
+      "created_at": "2026-08-31T08:21:35Z",
+      "closed_at": "2026-09-08T06:57:53Z",
+      "merged_at": "2026-09-08T06:57:53Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4400168904,
+      "number": 1597,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): extract startup checks into testable core functions",
+      "created_at": "2026-08-31T07:27:14Z",
+      "closed_at": "2026-08-31T08:21:52Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4392104322,
+      "number": 1593,
+      "state": "open",
+      "title": "refactor(agnocast_kmod): derive ret_daemon_should_exit only on the idle poll",
+      "created_at": "2026-08-29T14:59:47Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4383041128,
+      "number": 1591,
+      "state": "closed",
+      "title": "fix(agnocastlib): request a wait set rebuild explicitly after MutuallyExclusive callbacks on Jazzy",
+      "created_at": "2026-08-28T08:21:36Z",
+      "closed_at": "2026-09-19T22:26:27Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4381983647,
+      "number": 1589,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): share the manageable CPU bound between parser and scanner",
+      "created_at": "2026-08-28T05:23:52Z",
+      "closed_at": "2026-08-31T07:14:50Z",
+      "merged_at": "2026-08-31T07:14:50Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4381983487,
+      "number": 1588,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): move is_kworker_comm to system_scan",
+      "created_at": "2026-08-28T05:23:49Z",
+      "closed_at": "2026-08-31T06:55:07Z",
+      "merged_at": "2026-08-31T06:55:07Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4381983377,
+      "number": 1587,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): replace policy strings with a SchedPolicy enum",
+      "created_at": "2026-08-28T05:23:47Z",
+      "closed_at": "2026-08-31T06:39:31Z",
+      "merged_at": "2026-08-31T06:39:31Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4381983257,
+      "number": 1586,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): split daemon-internal logic into a static core library",
+      "created_at": "2026-08-28T05:23:45Z",
+      "closed_at": "2026-08-28T18:22:49Z",
+      "merged_at": "2026-08-28T18:22:49Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4381983115,
+      "number": 1585,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): own the listener's file descriptors with UniqueFd",
+      "created_at": "2026-08-28T05:23:43Z",
+      "closed_at": "2026-08-28T09:20:16Z",
+      "merged_at": "2026-08-28T09:20:16Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4381982977,
+      "number": 1584,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): format int64_t thread ids with PRId64",
+      "created_at": "2026-08-28T05:23:41Z",
+      "closed_at": "2026-08-28T08:13:22Z",
+      "merged_at": "2026-08-28T08:13:22Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4381982853,
+      "number": 1583,
+      "state": "closed",
+      "title": "chore(agnocast_cie_thread_configurator): name the IPC gtest target after its contents",
+      "created_at": "2026-08-28T05:23:39Z",
+      "closed_at": "2026-08-28T06:01:54Z",
+      "merged_at": "2026-08-28T06:01:54Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4380485240,
+      "number": 1582,
+      "state": "closed",
+      "title": "fix(agnocast_kmod): track the unlink daemon instead of inferring it from the process count",
+      "created_at": "2026-08-27T23:48:11Z",
+      "closed_at": "2026-08-29T14:54:09Z",
+      "merged_at": "2026-08-29T14:54:09Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4380045873,
+      "number": 1581,
+      "state": "closed",
+      "title": "feat(agnocastlib): add create_take_subscription() factories",
+      "created_at": "2026-08-27T22:16:02Z",
+      "closed_at": "2026-08-28T06:16:20Z",
+      "merged_at": "2026-08-28T06:16:20Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4374274414,
+      "number": 1580,
+      "state": "closed",
+      "title": "feat(agnocastlib): support service introspection on the client side",
+      "created_at": "2026-08-27T08:56:59Z",
+      "closed_at": "2026-08-28T07:11:07Z",
+      "merged_at": "2026-08-28T07:11:07Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4373949697,
+      "number": 1578,
+      "state": "closed",
+      "title": "fix(ros2agnocast_discovery_agent): resolve domain bridge config topic names to absolute names",
+      "created_at": "2026-08-27T08:08:11Z",
+      "closed_at": "2026-08-28T09:57:31Z",
+      "merged_at": "2026-08-28T09:57:31Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4364624084,
+      "number": 1574,
+      "state": "closed",
+      "title": "Fix/daemon force cross domain bridge",
+      "created_at": "2026-08-26T06:47:21Z",
+      "closed_at": "2026-08-26T09:41:44Z",
+      "merged_at": "2026-08-26T09:41:44Z",
+      "user": "kobayu858"
+    },
+    {
+      "id": 4364010189,
+      "number": 1573,
+      "state": "closed",
+      "title": "feat(agnocastlib)[need-minor-update]: report the agnocast nodes in get_node_names()",
+      "created_at": "2026-08-26T04:37:27Z",
+      "closed_at": "2026-08-27T04:39:09Z",
+      "merged_at": "2026-08-27T04:39:09Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4363712841,
+      "number": 1572,
+      "state": "closed",
+      "title": "fix(cie_thread_configurator): harden ROS_DOMAIN_ID parsing",
+      "created_at": "2026-08-26T03:30:39Z",
+      "closed_at": "2026-09-30T07:00:03Z",
+      "merged_at": "2026-09-30T07:00:03Z",
+      "user": "VedantMadane"
+    },
+    {
+      "id": 4363260506,
+      "number": 1571,
+      "state": "closed",
+      "title": "feat(ros2agnocast_discovery_agent): honor bidirectional in the domain bridge config",
+      "created_at": "2026-08-26T01:48:03Z",
+      "closed_at": "2026-08-26T01:50:55Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4358524720,
+      "number": 1569,
+      "state": "closed",
+      "title": "fix(agnocast)[need-minor-update]: keep a service response prefix from covering another service",
+      "created_at": "2026-08-25T14:09:33Z",
+      "closed_at": "2026-08-26T04:46:11Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4354523713,
+      "number": 1568,
+      "state": "closed",
+      "title": "Feat/user daemon/m0 bench",
+      "created_at": "2026-08-25T04:24:27Z",
+      "closed_at": "2026-08-25T04:25:15Z",
+      "merged_at": null,
+      "user": "batora9"
+    },
+    {
+      "id": 4354071349,
+      "number": 1567,
+      "state": "closed",
+      "title": "feat(agnocastlib)[needs minor version update]: report the agnocast and ROS 2 nodes in get_node_names()",
+      "created_at": "2026-08-25T02:42:47Z",
+      "closed_at": "2026-08-26T00:23:24Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4353691687,
+      "number": 1566,
+      "state": "closed",
+      "title": "feat(agnocast_kmod)[need-minor-update]: register both halves of a service domain bridge in one ioctl",
+      "created_at": "2026-08-25T01:17:25Z",
+      "closed_at": "2026-08-26T04:46:21Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4347357070,
+      "number": 1565,
+      "state": "open",
+      "title": "fix(agnocastlib): count cross-domain and same-process subscribers",
+      "created_at": "2026-08-24T10:01:12Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4345828752,
+      "number": 1564,
+      "state": "closed",
+      "title": "fix(agnocastlib): count service readiness across a domain bridge",
+      "created_at": "2026-08-24T06:09:14Z",
+      "closed_at": "2026-08-24T10:50:12Z",
+      "merged_at": "2026-08-24T10:50:12Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4345111073,
+      "number": 1563,
+      "state": "open",
+      "title": "test(agnocastlib): pin the service wire layout shared by typed and generic wrappers",
+      "created_at": "2026-08-24T03:24:48Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4344477377,
+      "number": 1561,
+      "state": "closed",
+      "title": "refactor(agnocastlib): share the request-send path between the async_send_request overloads",
+      "created_at": "2026-08-24T00:45:36Z",
+      "closed_at": "2026-08-24T03:14:29Z",
+      "merged_at": "2026-08-24T03:14:29Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4344343749,
+      "number": 1560,
+      "state": "closed",
+      "title": "refactor(agnocastlib): let the service client hold its node",
+      "created_at": "2026-08-24T00:09:36Z",
+      "closed_at": "2026-08-24T02:59:11Z",
+      "merged_at": "2026-08-24T02:59:11Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4327149218,
+      "number": 1559,
+      "state": "closed",
+      "title": "fix(agnocast_kmod): reject a domain bridge direction added after an endpoint joined",
+      "created_at": "2026-08-20T22:41:17Z",
+      "closed_at": "2026-08-24T02:35:55Z",
+      "merged_at": "2026-08-24T02:35:55Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4320209929,
+      "number": 1558,
+      "state": "closed",
+      "title": "feat(ros2agnocast_discovery_agent): force the cross-domain A2R bridge from the rule config",
+      "created_at": "2026-08-20T06:16:05Z",
+      "closed_at": "2026-08-26T06:53:36Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4319206419,
+      "number": 1557,
+      "state": "closed",
+      "title": "fix(agnocast_kmod): keep bridge endpoints out of cross-domain delivery",
+      "created_at": "2026-08-20T02:46:51Z",
+      "closed_at": "2026-08-20T06:51:49Z",
+      "merged_at": "2026-08-20T06:51:49Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4317990903,
+      "number": 1555,
+      "state": "closed",
+      "title": "feat(agnocastlib): mark bridge-owned services and clients as bridges in kmod",
+      "created_at": "2026-08-19T22:21:37Z",
+      "closed_at": "2026-08-20T12:39:48Z",
+      "merged_at": "2026-08-20T12:39:48Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4310780962,
+      "number": 1553,
+      "state": "open",
+      "title": "fix(agnocastlib): report duplicate Agnocast service names",
+      "created_at": "2026-08-19T05:09:12Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4310746161,
+      "number": 1552,
+      "state": "closed",
+      "title": "fix(agnocastlib): break the cross-IPC-namespace service bridge deadlock",
+      "created_at": "2026-08-19T05:01:07Z",
+      "closed_at": "2026-08-27T09:38:30Z",
+      "merged_at": "2026-08-27T09:38:30Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4310064944,
+      "number": 1551,
+      "state": "closed",
+      "title": "feat(agnocastlib): support service introspection on the server side",
+      "created_at": "2026-08-19T02:25:54Z",
+      "closed_at": "2026-08-27T08:28:06Z",
+      "merged_at": "2026-08-27T08:28:05Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4306001806,
+      "number": 1550,
+      "state": "closed",
+      "title": "refactor(agnocastlib): consolidate service typesupport loading",
+      "created_at": "2026-08-18T15:23:24Z",
+      "closed_at": "2026-08-20T05:45:23Z",
+      "merged_at": "2026-08-20T05:45:23Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4305235156,
+      "number": 1549,
+      "state": "closed",
+      "title": "fix(bridge): capture response_copier by value in generic A2R service bridge",
+      "created_at": "2026-08-18T13:51:00Z",
+      "closed_at": "2026-08-19T04:01:53Z",
+      "merged_at": "2026-08-19T04:01:53Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4302877852,
+      "number": 1548,
+      "state": "closed",
+      "title": "feat(agnocast): register domain bridge rules for services",
+      "created_at": "2026-08-18T08:27:41Z",
+      "closed_at": "2026-08-27T09:11:48Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4302852699,
+      "number": 1547,
+      "state": "closed",
+      "title": "feat(agnocast_kmod)[need-minor-update]: add prefix domain bridge rules",
+      "created_at": "2026-08-18T08:24:04Z",
+      "closed_at": "2026-08-24T10:09:14Z",
+      "merged_at": "2026-08-24T10:09:14Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4302300651,
+      "number": 1546,
+      "state": "closed",
+      "title": "feat(agnocast_cie_thread_configurator): apply kernel thread and IRQ configs with reapply support",
+      "created_at": "2026-08-18T07:05:02Z",
+      "closed_at": "2026-08-28T04:17:04Z",
+      "merged_at": "2026-08-28T04:17:04Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4302299000,
+      "number": 1545,
+      "state": "closed",
+      "title": "feat(agnocast_cie_thread_configurator): emit kernel_threads and irqs sections in prerun template",
+      "created_at": "2026-08-18T07:04:45Z",
+      "closed_at": "2026-08-27T08:04:23Z",
+      "merged_at": "2026-08-27T08:04:23Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4302297731,
+      "number": 1544,
+      "state": "closed",
+      "title": "feat(agnocast_cie_thread_configurator): parse kernel_threads and irqs config sections",
+      "created_at": "2026-08-18T07:04:31Z",
+      "closed_at": "2026-08-26T20:59:58Z",
+      "merged_at": "2026-08-26T20:59:58Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4302296220,
+      "number": 1543,
+      "state": "closed",
+      "title": "feat(agnocast_cie_thread_configurator): add system scan utilities for kernel threads and IRQs",
+      "created_at": "2026-08-18T07:04:18Z",
+      "closed_at": "2026-08-24T02:30:49Z",
+      "merged_at": "2026-08-24T02:30:49Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4302260821,
+      "number": 1542,
+      "state": "closed",
+      "title": "feat(agnocast_kmod)[need-minor-update]: count subscribers reachable across a domain bridge",
+      "created_at": "2026-08-18T06:58:15Z",
+      "closed_at": "2026-08-20T03:20:57Z",
+      "merged_at": "2026-08-20T03:20:57Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4300484773,
+      "number": 1540,
+      "state": "closed",
+      "title": "feat(agnocastlib): key the service response topic by the calling client",
+      "created_at": "2026-08-18T00:57:31Z",
+      "closed_at": "2026-08-25T02:02:05Z",
+      "merged_at": "2026-08-25T02:02:05Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4300483861,
+      "number": 1539,
+      "state": "closed",
+      "title": "refactor(agnocast_kmod): split the domain bridge rule add path into helpers",
+      "created_at": "2026-08-18T00:57:18Z",
+      "closed_at": "2026-08-18T07:16:01Z",
+      "merged_at": "2026-08-18T07:16:01Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4297401741,
+      "number": 1538,
+      "state": "closed",
+      "title": "fix(agnocast_cie_thread_configurator): validate and normalize affinity CPU lists",
+      "created_at": "2026-08-17T16:00:07Z",
+      "closed_at": "2026-08-18T04:19:07Z",
+      "merged_at": "2026-08-18T04:19:07Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4295251533,
+      "number": 1537,
+      "state": "closed",
+      "title": "fix(agnocastlib): support building with TRACETOOLS_DISABLED",
+      "created_at": "2026-08-17T10:04:31Z",
+      "closed_at": "2026-08-31T01:01:13Z",
+      "merged_at": "2026-08-31T01:01:13Z",
+      "user": "kobayu858"
+    },
+    {
+      "id": 4293703235,
+      "number": 1535,
+      "state": "closed",
+      "title": "feat(agnocastlib): add client GID to service request metadata",
+      "created_at": "2026-08-17T06:08:01Z",
+      "closed_at": "2026-08-18T06:08:47Z",
+      "merged_at": "2026-08-18T06:08:47Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4289175333,
+      "number": 1534,
+      "state": "closed",
+      "title": "feat(agnocastlib): add get_actual_qos() to subscriptions and publishers",
+      "created_at": "2026-08-16T07:02:13Z",
+      "closed_at": "2026-08-18T05:09:39Z",
+      "merged_at": "2026-08-18T05:09:39Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4288822109,
+      "number": 1533,
+      "state": "closed",
+      "title": "fix(agnocastlib): demand-gate R2A service bridges on external ROS 2 clients",
+      "created_at": "2026-08-16T04:29:30Z",
+      "closed_at": "2026-08-19T22:51:27Z",
+      "merged_at": "2026-08-19T22:51:27Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 4281588905,
+      "number": 1531,
+      "state": "closed",
+      "title": "refactor(agnocastlib): make PollingSubscriber wrap Subscription",
+      "created_at": "2026-08-14T16:36:40Z",
+      "closed_at": "2026-08-16T07:40:32Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4278912014,
+      "number": 1530,
+      "state": "closed",
+      "title": "fix(sample_application): store callback groups as class members",
+      "created_at": "2026-08-14T10:13:49Z",
+      "closed_at": "2026-08-16T22:25:19Z",
+      "merged_at": "2026-08-16T22:25:19Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4276035533,
+      "number": 1529,
+      "state": "closed",
+      "title": "fix(agnocast_cie_thread_configurator): take 'nice' instead of 'priority' for CFS policies",
+      "created_at": "2026-08-14T01:00:21Z",
+      "closed_at": "2026-08-17T07:37:07Z",
+      "merged_at": "2026-08-17T07:37:07Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4274754013,
+      "number": 1528,
+      "state": "closed",
+      "title": "feat(agnocast_cie_thread_configurator): manage kernel threads and IRQ affinities",
+      "created_at": "2026-08-13T20:37:41Z",
+      "closed_at": "2026-08-18T07:05:18Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4274150284,
+      "number": 1527,
+      "state": "open",
+      "title": "test(kmod): cover the remaining get_exit_process code paths",
+      "created_at": "2026-08-13T19:06:32Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4272013421,
+      "number": 1525,
+      "state": "closed",
+      "title": "feat(agnocastlib): add ROS 2 service introspection to Service and Client",
+      "created_at": "2026-08-13T14:23:00Z",
+      "closed_at": "2026-08-17T02:17:11Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4272006274,
+      "number": 1524,
+      "state": "closed",
+      "title": "fix(agnocastlib): honor NodeOptions::automatically_declare_parameters_from_overrides()",
+      "created_at": "2026-08-13T14:22:07Z",
+      "closed_at": "2026-08-17T09:59:03Z",
+      "merged_at": "2026-08-17T09:59:03Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4259766326,
+      "number": 1523,
+      "state": "open",
+      "title": "test(agnocast_e2e_test): pick the launched node's callback group in reapply tests",
+      "created_at": "2026-08-12T06:37:22Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4243903710,
+      "number": 1522,
+      "state": "closed",
+      "title": "feat(agnocastlib): unify Subscription and TakeSubscription",
+      "created_at": "2026-08-10T10:38:52Z",
+      "closed_at": "2026-08-16T07:40:26Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4242899634,
+      "number": 1521,
+      "state": "open",
+      "title": "test(kmod): cover process exit under a renaming bridge rule",
+      "created_at": "2026-08-10T08:10:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4242899146,
+      "number": 1520,
+      "state": "closed",
+      "title": "fix(kmod): read-lock get_exit_process phase 1 and stop the exit-flag copy from leaking shm",
+      "created_at": "2026-08-10T08:10:24Z",
+      "closed_at": "2026-08-14T01:47:58Z",
+      "merged_at": "2026-08-14T01:47:58Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4242858563,
+      "number": 1519,
+      "state": "open",
+      "title": "fix(bridge): release the manager's UDS address before teardown",
+      "created_at": "2026-08-10T08:03:30Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4241352719,
+      "number": 1518,
+      "state": "closed",
+      "title": "fix(agnocastlib): log service bridge teardown at debug level",
+      "created_at": "2026-08-10T02:54:14Z",
+      "closed_at": "2026-08-10T17:09:14Z",
+      "merged_at": "2026-08-10T17:09:14Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4241268972,
+      "number": 1517,
+      "state": "open",
+      "title": "fix(agnocastlib): make agnocast::Node work in a component container",
+      "created_at": "2026-08-10T02:31:13Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4241145613,
+      "number": 1516,
+      "state": "closed",
+      "title": "docs(agnocast): correct message queue mentions left stale by earlier refactors",
+      "created_at": "2026-08-10T01:58:15Z",
+      "closed_at": "2026-08-10T02:01:24Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4240981195,
+      "number": 1515,
+      "state": "closed",
+      "title": "test(scripts): allow -p/--parallel in e2e_test_1to1.bash with the bridge on",
+      "created_at": "2026-08-10T01:16:22Z",
+      "closed_at": "2026-08-10T08:22:58Z",
+      "merged_at": "2026-08-10T08:22:58Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4238308304,
+      "number": 1514,
+      "state": "closed",
+      "title": "fix(agnocast_kmod): build against the target kernel instead of the running one",
+      "created_at": "2026-08-09T11:46:46Z",
+      "closed_at": "2026-08-09T19:27:48Z",
+      "merged_at": "2026-08-09T19:27:48Z",
+      "user": "naok-000"
+    },
+    {
+      "id": 4237777033,
+      "number": 1513,
+      "state": "closed",
+      "title": "refactor(kmod)[need-minor-update]: rename performance bridge manager to bridge manager",
+      "created_at": "2026-08-09T08:51:18Z",
+      "closed_at": "2026-08-10T03:12:46Z",
+      "merged_at": "2026-08-10T03:12:46Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4237699722,
+      "number": 1512,
+      "state": "closed",
+      "title": "fix(ros2agnocast_discovery_agent): log the idle exit at debug level",
+      "created_at": "2026-08-09T08:22:19Z",
+      "closed_at": "2026-08-09T23:57:51Z",
+      "merged_at": "2026-08-09T23:57:51Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4228541334,
+      "number": 1511,
+      "state": "closed",
+      "title": "fix(agnocastlib): enable tracepoints by default",
+      "created_at": "2026-08-07T12:50:20Z",
+      "closed_at": "2026-08-18T00:25:20Z",
+      "merged_at": "2026-08-18T00:25:20Z",
+      "user": "kobayu858"
+    },
+    {
+      "id": 4228467367,
+      "number": 1510,
+      "state": "closed",
+      "title": "feat(agnocastlib): add AsyncParametersClient to Node",
+      "created_at": "2026-08-07T12:38:12Z",
+      "closed_at": "2026-08-10T09:12:12Z",
+      "merged_at": "2026-08-10T09:12:12Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4226889475,
+      "number": 1509,
+      "state": "closed",
+      "title": "test(agnocast_kmod): move the discovery agent kunit cases out of add_process",
+      "created_at": "2026-08-07T08:30:37Z",
+      "closed_at": "2026-08-07T14:16:41Z",
+      "merged_at": "2026-08-07T14:16:41Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4226702612,
+      "number": 1508,
+      "state": "open",
+      "title": "feat: GPU IPC with cuda dispatch API",
+      "created_at": "2026-08-07T07:59:42Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "sykwer"
+    },
+    {
+      "id": 4225378711,
+      "number": 1507,
+      "state": "closed",
+      "title": "fix(bridge): immediately notify shutdown to event loop thread",
+      "created_at": "2026-08-07T03:20:15Z",
+      "closed_at": "2026-08-10T05:46:10Z",
+      "merged_at": "2026-08-10T05:46:10Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4225244579,
+      "number": 1506,
+      "state": "closed",
+      "title": "feat(agnocastlib): document take() semantics and deprecate PollingSubscriber entry points",
+      "created_at": "2026-08-07T02:49:09Z",
+      "closed_at": "2026-08-18T01:08:06Z",
+      "merged_at": "2026-08-18T01:08:06Z",
+      "user": "kobayu858"
+    },
+    {
+      "id": 4224863329,
+      "number": 1505,
+      "state": "closed",
+      "title": "feat(agnocastlib): add agnocast::AsyncParametersClient",
+      "created_at": "2026-08-07T01:12:34Z",
+      "closed_at": "2026-08-07T01:48:22Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4224624583,
+      "number": 1504,
+      "state": "closed",
+      "title": "perf(agnocast_kmod): precompute each publisher's notify list at registration",
+      "created_at": "2026-08-07T00:19:58Z",
+      "closed_at": "2026-08-14T07:01:38Z",
+      "merged_at": "2026-08-14T07:01:38Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4224520220,
+      "number": 1503,
+      "state": "closed",
+      "title": "refactor(agnocast)[need-minor-update]: remove the subscriber MQ machinery eventfd made dead",
+      "created_at": "2026-08-06T23:53:49Z",
+      "closed_at": "2026-08-11T03:01:04Z",
+      "merged_at": "2026-08-11T03:01:03Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4220321423,
+      "number": 1502,
+      "state": "closed",
+      "title": "refactor(agnocast_kmod): funnel publisher/subscriber_info release through helpers",
+      "created_at": "2026-08-06T11:07:33Z",
+      "closed_at": "2026-08-07T00:47:46Z",
+      "merged_at": "2026-08-07T00:47:46Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4217130318,
+      "number": 1500,
+      "state": "closed",
+      "title": "feat(agnocastlib): show daemon output on the terminal instead of discarding it",
+      "created_at": "2026-08-06T01:34:13Z",
+      "closed_at": "2026-08-06T09:18:24Z",
+      "merged_at": "2026-08-06T09:18:24Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4211859534,
+      "number": 1499,
+      "state": "closed",
+      "title": "fix(kmod): return the most recent entry from take() when allow_same_message is set",
+      "created_at": "2026-08-05T11:47:31Z",
+      "closed_at": "2026-08-18T05:01:31Z",
+      "merged_at": null,
+      "user": "kobayu858"
+    },
+    {
+      "id": 4202269556,
+      "number": 1496,
+      "state": "closed",
+      "title": "refactor(ros2agnocast_discovery_agent): rename the executable to agnocast_discovery_agent",
+      "created_at": "2026-08-04T10:09:03Z",
+      "closed_at": "2026-08-04T13:06:45Z",
+      "merged_at": "2026-08-04T13:06:45Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4202229744,
+      "number": 1495,
+      "state": "closed",
+      "title": "fix(agnocastlib): log daemon output to a file instead of /dev/null",
+      "created_at": "2026-08-04T10:04:02Z",
+      "closed_at": "2026-08-06T02:16:51Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4192635003,
+      "number": 1494,
+      "state": "closed",
+      "title": "feat(agnocastlib): add NodeGraphInterface skeleton",
+      "created_at": "2026-08-03T08:31:22Z",
+      "closed_at": "2026-08-04T10:19:38Z",
+      "merged_at": "2026-08-04T10:19:37Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4192543526,
+      "number": 1493,
+      "state": "closed",
+      "title": "feat(agnocastlib)[needs minor version update]: support NodeGraph::get_node_names()",
+      "created_at": "2026-08-03T08:17:56Z",
+      "closed_at": "2026-08-25T07:57:25Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4190797225,
+      "number": 1492,
+      "state": "open",
+      "title": "feat(agnocastlib): accept std::shared_ptr<const MessageT> subscription callbacks",
+      "created_at": "2026-08-03T02:09:54Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4190717223,
+      "number": 1491,
+      "state": "open",
+      "title": "fix(agnocastlib): tolerate stale subscriber reference release",
+      "created_at": "2026-08-03T01:49:08Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4177976011,
+      "number": 1490,
+      "state": "open",
+      "title": "DRAFT: Experiment/gpu ipc free stream",
+      "created_at": "2026-07-31T13:17:32Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nishikawa-masaki"
+    },
+    {
+      "id": 4174501000,
+      "number": 1488,
+      "state": "closed",
+      "title": "fix(agnocastlib): callback type resolution failure in vendored GenericService",
+      "created_at": "2026-07-31T02:28:06Z",
+      "closed_at": "2026-08-03T03:48:27Z",
+      "merged_at": "2026-08-03T03:48:27Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4167834121,
+      "number": 1487,
+      "state": "closed",
+      "title": "fix(agnocastlib): query the caller's own domain in the service bridge topic-info ioctl",
+      "created_at": "2026-07-30T08:49:42Z",
+      "closed_at": "2026-08-03T07:06:43Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4167833903,
+      "number": 1486,
+      "state": "closed",
+      "title": "fix(agnocastlib): query the caller's own domain in the topic-info ioctls",
+      "created_at": "2026-07-30T08:49:39Z",
+      "closed_at": "2026-08-04T06:18:01Z",
+      "merged_at": "2026-08-04T06:18:01Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4167833020,
+      "number": 1485,
+      "state": "closed",
+      "title": "fix(agnocastlib): derive bridge UDS domain suffix from the parsed ROS_DOMAIN_ID",
+      "created_at": "2026-07-30T08:49:30Z",
+      "closed_at": "2026-08-04T05:01:41Z",
+      "merged_at": "2026-08-04T05:01:41Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4167832687,
+      "number": 1484,
+      "state": "closed",
+      "title": "test(agnocastlib): drop duplicated, env-dependent bridge UDS addr test",
+      "created_at": "2026-07-30T08:49:28Z",
+      "closed_at": "2026-08-04T04:51:10Z",
+      "merged_at": "2026-08-04T04:51:09Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4156305580,
+      "number": 1483,
+      "state": "closed",
+      "title": "feat(ros2agnocast): add --spin-time to topic list_agnocast",
+      "created_at": "2026-07-29T01:13:43Z",
+      "closed_at": "2026-08-18T08:31:57Z",
+      "merged_at": "2026-08-18T08:31:57Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4149321393,
+      "number": 1482,
+      "state": "closed",
+      "title": "refactor(agnocastlib): share a common base and publisher manager across service classes",
+      "created_at": "2026-07-28T07:41:30Z",
+      "closed_at": "2026-09-25T06:45:50Z",
+      "merged_at": null,
+      "user": "bdm-k"
+    },
+    {
+      "id": 4147712582,
+      "number": 1481,
+      "state": "closed",
+      "title": "fix(bridge): set auto_add=false for generic R2A service bridge callback groups",
+      "created_at": "2026-07-28T02:36:08Z",
+      "closed_at": "2026-07-28T03:37:28Z",
+      "merged_at": "2026-07-28T03:37:28Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4138745562,
+      "number": 1480,
+      "state": "closed",
+      "title": "docs: fix dead links in README",
+      "created_at": "2026-07-27T02:15:34Z",
+      "closed_at": "2026-07-27T02:42:37Z",
+      "merged_at": "2026-07-27T02:42:37Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4135070737,
+      "number": 1479,
+      "state": "closed",
+      "title": "feat(agnocast_cie_thread_configurator): support wildcard callback group ids (<node name>/*) in the config YAML (cherry-pick #1469/#1472/#1454)",
+      "created_at": "2026-07-26T04:37:46Z",
+      "closed_at": "2026-07-26T09:51:43Z",
+      "merged_at": "2026-07-26T09:51:43Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4134764363,
+      "number": 1478,
+      "state": "closed",
+      "title": "feat(bridge): support stable performance bridge node name via AGNOCAST_BRIDGE_NODE_NAME_SUFFIX (cherry-pick #1442/#1457/#1477)",
+      "created_at": "2026-07-26T02:25:55Z",
+      "closed_at": "2026-07-26T03:56:03Z",
+      "merged_at": "2026-07-26T03:56:03Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4124166911,
+      "number": 1477,
+      "state": "closed",
+      "title": "feat(bridge): support stable performance bridge node name via AGNOCAST_BRIDGE_NODE_NAME_SUFFIX",
+      "created_at": "2026-07-24T11:05:27Z",
+      "closed_at": "2026-07-26T02:41:46Z",
+      "merged_at": "2026-07-26T02:41:46Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4123018343,
+      "number": 1476,
+      "state": "closed",
+      "title": "test(e2e_test): add e2e service tests",
+      "created_at": "2026-07-24T08:03:24Z",
+      "closed_at": "2026-08-19T12:02:04Z",
+      "merged_at": "2026-08-19T12:02:04Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4122243320,
+      "number": 1475,
+      "state": "closed",
+      "title": "feat(agnocastlib): add generic A2R service bridge fallback",
+      "created_at": "2026-07-24T05:48:47Z",
+      "closed_at": "2026-07-31T00:48:33Z",
+      "merged_at": "2026-07-31T00:48:32Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4115950263,
+      "number": 1474,
+      "state": "open",
+      "title": "DRAFT: feat(gpu-ipc): GPU device-memory zero-copy via CUDA IPC",
+      "created_at": "2026-07-23T11:00:31Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nishikawa-masaki"
+    },
+    {
+      "id": 4098298759,
+      "number": 1473,
+      "state": "closed",
+      "title": "perf(agnocastlib)[need-minor-update]: exec the discovery agent directly instead of via ros2 run",
+      "created_at": "2026-07-21T09:34:27Z",
+      "closed_at": "2026-08-17T00:20:54Z",
+      "merged_at": "2026-08-17T00:20:54Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4097798142,
+      "number": 1472,
+      "state": "closed",
+      "title": "refactor(cie_thread_configurator): remove remove_trailing_waitable",
+      "created_at": "2026-07-21T08:18:15Z",
+      "closed_at": "2026-07-21T08:29:46Z",
+      "merged_at": "2026-07-21T08:29:46Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4097697710,
+      "number": 1471,
+      "state": "closed",
+      "title": "test(agnocastlib): add integration tests for GenericClient",
+      "created_at": "2026-07-21T08:02:39Z",
+      "closed_at": "2026-09-08T07:45:00Z",
+      "merged_at": null,
+      "user": "bdm-k"
+    },
+    {
+      "id": 4096763820,
+      "number": 1470,
+      "state": "closed",
+      "title": "feat(agnocastlib): add GenericService",
+      "created_at": "2026-07-21T05:12:26Z",
+      "closed_at": "2026-07-24T03:06:48Z",
+      "merged_at": "2026-07-24T03:06:48Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4095312356,
+      "number": 1469,
+      "state": "closed",
+      "title": "refactor(agnocast_cie_thread_configurator): rename test_reapply_config.cpp to test_thread_config.cpp",
+      "created_at": "2026-07-20T23:38:47Z",
+      "closed_at": "2026-07-21T02:28:00Z",
+      "merged_at": "2026-07-21T02:28:00Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4073365926,
+      "number": 1468,
+      "state": "closed",
+      "title": "refactor(agnocastlib): extract ClientBase class with shared client functionality",
+      "created_at": "2026-07-17T02:58:57Z",
+      "closed_at": "2026-07-21T08:18:26Z",
+      "merged_at": "2026-07-21T08:18:26Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4073040556,
+      "number": 1467,
+      "state": "closed",
+      "title": "feat(bridge): add generic fallback for R2A service bridging",
+      "created_at": "2026-07-17T01:29:40Z",
+      "closed_at": "2026-07-21T03:07:32Z",
+      "merged_at": "2026-07-21T03:07:32Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4072680384,
+      "number": 1466,
+      "state": "closed",
+      "title": "feat(agnocastlib): add vendored GenericClient",
+      "created_at": "2026-07-16T23:53:34Z",
+      "closed_at": "2026-07-21T02:06:52Z",
+      "merged_at": "2026-07-21T02:06:52Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4066766915,
+      "number": 1465,
+      "state": "closed",
+      "title": "Cherry pick 1442 1457",
+      "created_at": "2026-07-16T07:52:39Z",
+      "closed_at": "2026-07-26T03:56:58Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4065791398,
+      "number": 1464,
+      "state": "closed",
+      "title": "fix(bridge):fix for `create_callback_group` contention",
+      "created_at": "2026-07-16T04:41:13Z",
+      "closed_at": "2026-07-16T04:52:05Z",
+      "merged_at": "2026-07-16T04:52:05Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4065280896,
+      "number": 1463,
+      "state": "closed",
+      "title": "feat(agnocastlib): support get_topic_name for subscription",
+      "created_at": "2026-07-16T02:40:33Z",
+      "closed_at": "2026-07-29T00:08:00Z",
+      "merged_at": "2026-07-29T00:08:00Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4064869200,
+      "number": 1462,
+      "state": "closed",
+      "title": "docs: drop stale mempool sections from shared_memory.md",
+      "created_at": "2026-07-16T01:03:58Z",
+      "closed_at": "2026-07-26T02:01:57Z",
+      "merged_at": "2026-07-26T02:01:57Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4064867742,
+      "number": 1461,
+      "state": "closed",
+      "title": "docs: remove message_filters_user_guide.md",
+      "created_at": "2026-07-16T01:03:38Z",
+      "closed_at": "2026-07-26T01:23:30Z",
+      "merged_at": "2026-07-26T01:23:29Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4064866419,
+      "number": 1460,
+      "state": "closed",
+      "title": "docs: reduce agnocast_ros2_bridge.md to internal design notes",
+      "created_at": "2026-07-16T01:03:21Z",
+      "closed_at": "2026-07-26T01:08:47Z",
+      "merged_at": "2026-07-26T01:08:47Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4064864724,
+      "number": 1459,
+      "state": "closed",
+      "title": "docs: remove how_to_set_environment_variables.md",
+      "created_at": "2026-07-16T01:02:58Z",
+      "closed_at": "2026-07-26T01:04:59Z",
+      "merged_at": "2026-07-26T01:04:59Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4064680916,
+      "number": 1458,
+      "state": "closed",
+      "title": "docs: remove docs fully covered by agnocast_doc and update README",
+      "created_at": "2026-07-16T00:26:05Z",
+      "closed_at": "2026-08-10T00:00:39Z",
+      "merged_at": "2026-08-10T00:00:39Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4064140020,
+      "number": 1457,
+      "state": "closed",
+      "title": "fix(bridge): restore `container_node_` initialization for performance bridge",
+      "created_at": "2026-07-15T22:28:27Z",
+      "closed_at": "2026-07-15T22:28:44Z",
+      "merged_at": "2026-07-15T22:28:43Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4059949914,
+      "number": 1456,
+      "state": "closed",
+      "title": "feat(ros2agnocast): hide internal CIE and discovery agent nodes/topics unless -d is passed",
+      "created_at": "2026-07-15T11:13:21Z",
+      "closed_at": "2026-07-16T11:11:54Z",
+      "merged_at": "2026-07-16T11:11:54Z",
+      "user": "kobayu858"
+    },
+    {
+      "id": 4057138415,
+      "number": 1455,
+      "state": "closed",
+      "title": "fix(bridge): A2R bridge subscription lost when its group is classified before the sub exists",
+      "created_at": "2026-07-15T01:56:43Z",
+      "closed_at": "2026-07-27T01:14:29Z",
+      "merged_at": "2026-07-27T01:14:29Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4051740880,
+      "number": 1454,
+      "state": "closed",
+      "title": "feat(agnocast_cie_thread_configurator): support wildcard callback group ids (<node name>/*) in the config YAML",
+      "created_at": "2026-07-14T10:43:45Z",
+      "closed_at": "2026-07-22T08:24:05Z",
+      "merged_at": "2026-07-22T08:24:05Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 4050629551,
+      "number": 1453,
+      "state": "closed",
+      "title": "perf(bridge): avoid redundant copying in service bridge plugin",
+      "created_at": "2026-07-14T07:46:02Z",
+      "closed_at": "2026-07-16T12:19:39Z",
+      "merged_at": "2026-07-16T12:19:39Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4049876561,
+      "number": 1452,
+      "state": "closed",
+      "title": "feat(agnocastlib): add GenericClient",
+      "created_at": "2026-07-14T05:22:17Z",
+      "closed_at": "2026-07-17T00:02:23Z",
+      "merged_at": "2026-07-17T00:02:23Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4027543653,
+      "number": 1451,
+      "state": "closed",
+      "title": "bench: eventfd-vs-MQ latency probe (measurement harness for #1432, DO NOT MERGE)",
+      "created_at": "2026-07-10T07:14:58Z",
+      "closed_at": "2026-07-10T07:16:39Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 4027101333,
+      "number": 1450,
+      "state": "open",
+      "title": "feat(ros2agnocast_discovery_agent, agnocastlib): drop the tmpfs type registry (2/2)",
+      "created_at": "2026-07-10T05:44:48Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 4027101221,
+      "number": 1449,
+      "state": "open",
+      "title": "feat(agnocast_kmod, agnocastlib)[needs minor version update]: carry the message type in the kmod (1/2)",
+      "created_at": "2026-07-10T05:44:46Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 4021292976,
+      "number": 1444,
+      "state": "closed",
+      "title": "fix(ros2agnocast): error handling for discovery agent",
+      "created_at": "2026-07-09T10:40:54Z",
+      "closed_at": "2026-07-16T07:31:33Z",
+      "merged_at": "2026-07-16T07:31:33Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4019977806,
+      "number": 1443,
+      "state": "closed",
+      "title": "feat(agnocast_kmod, agnocastlib)[needs minor version update]: notify renamed cross-domain subscribers on the canonical MQ",
+      "created_at": "2026-07-09T06:56:55Z",
+      "closed_at": "2026-07-10T08:52:38Z",
+      "merged_at": "2026-07-10T08:52:38Z",
+      "user": "k1832"
+    },
+    {
+      "id": 4019622773,
+      "number": 1442,
+      "state": "closed",
+      "title": "fix: avoid duplicate agnocast performance bridge node names",
+      "created_at": "2026-07-09T05:45:13Z",
+      "closed_at": "2026-07-09T06:12:34Z",
+      "merged_at": "2026-07-09T06:12:34Z",
+      "user": "N-Eiki"
+    },
+    {
+      "id": 4019316084,
+      "number": 1441,
+      "state": "closed",
+      "title": "fix(tf2): add rclcpp::ok() for agnocast buffer",
+      "created_at": "2026-07-09T04:28:58Z",
+      "closed_at": "2026-08-03T02:27:43Z",
+      "merged_at": "2026-08-03T02:27:43Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4004607708,
+      "number": 1440,
+      "state": "closed",
+      "title": "feat(agnocastlib): add vendored GenericService",
+      "created_at": "2026-07-07T06:47:48Z",
+      "closed_at": "2026-07-13T22:45:27Z",
+      "merged_at": "2026-07-13T22:45:27Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 4003626254,
+      "number": 1439,
+      "state": "closed",
+      "title": "fix(agnocast_sample_application): graceful shutdown on service wait interruption",
+      "created_at": "2026-07-07T03:04:46Z",
+      "closed_at": "2026-07-07T07:08:59Z",
+      "merged_at": "2026-07-07T07:08:59Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3998274639,
+      "number": 1438,
+      "state": "closed",
+      "title": "refactor(agnocastlib): add void specialization of Subscription",
+      "created_at": "2026-07-06T11:17:32Z",
+      "closed_at": "2026-07-13T22:53:52Z",
+      "merged_at": "2026-07-13T22:53:52Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3995591732,
+      "number": 1437,
+      "state": "closed",
+      "title": "feat(agnocast_ioctl_wrapper, ros2agnocast_discovery_agent): register renamed domain bridge rules from the YAML remap field",
+      "created_at": "2026-07-06T02:13:12Z",
+      "closed_at": "2026-07-12T14:30:12Z",
+      "merged_at": "2026-07-12T14:30:12Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3995591638,
+      "number": 1436,
+      "state": "closed",
+      "title": "feat(agnocast_kmod)[needs minor version update]: support cross-domain topic rename in the domain bridge",
+      "created_at": "2026-07-06T02:13:10Z",
+      "closed_at": "2026-07-10T07:37:45Z",
+      "merged_at": "2026-07-10T07:37:45Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3995508699,
+      "number": 1435,
+      "state": "closed",
+      "title": "feat(agnocast)[needs minor version update]: support topic rename (remap) in the domain bridge",
+      "created_at": "2026-07-06T01:45:23Z",
+      "closed_at": "2026-07-06T02:13:30Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3983781025,
+      "number": 1434,
+      "state": "closed",
+      "title": "refactor(agnocastlib): add bridge worker thread",
+      "created_at": "2026-07-03T06:15:54Z",
+      "closed_at": "2026-07-29T07:41:00Z",
+      "merged_at": "2026-07-29T07:41:00Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3976386794,
+      "number": 1433,
+      "state": "closed",
+      "title": "refactor(agnocastlib): replace bridge MQ with UDS",
+      "created_at": "2026-07-02T07:30:59Z",
+      "closed_at": "2026-07-06T00:21:59Z",
+      "merged_at": "2026-07-06T00:21:59Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3975915212,
+      "number": 1432,
+      "state": "closed",
+      "title": "feat(agnocast)[need-minor-update]: replace POSIX MQ publish notification with eventfd",
+      "created_at": "2026-07-02T05:56:07Z",
+      "closed_at": "2026-08-09T23:50:28Z",
+      "merged_at": "2026-08-09T23:50:28Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3969074870,
+      "number": 1431,
+      "state": "closed",
+      "title": "refactor(agnocastlib): merge two MQs of the bridge manager into one",
+      "created_at": "2026-07-01T08:06:50Z",
+      "closed_at": "2026-07-02T01:23:25Z",
+      "merged_at": "2026-07-02T01:23:25Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3955903900,
+      "number": 1430,
+      "state": "closed",
+      "title": "refactor(agnocastlib): add TypeErasedPublisher",
+      "created_at": "2026-06-29T13:01:00Z",
+      "closed_at": "2026-07-03T07:17:14Z",
+      "merged_at": "2026-07-03T07:17:14Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3952562502,
+      "number": 1429,
+      "state": "closed",
+      "title": "fix(ros2agnocast): don't flag a missing discovery agent when there is no Agnocast",
+      "created_at": "2026-06-29T02:11:09Z",
+      "closed_at": "2026-07-03T01:43:28Z",
+      "merged_at": "2026-07-03T01:43:28Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3939728067,
+      "number": 1428,
+      "state": "closed",
+      "title": "feat(agnocastlib): auto-fork the discovery agent from initialize_agnocast",
+      "created_at": "2026-06-26T03:38:03Z",
+      "closed_at": "2026-07-09T15:08:38Z",
+      "merged_at": "2026-07-09T15:08:38Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3939675864,
+      "number": 1427,
+      "state": "closed",
+      "title": "feat(agnocast_ioctl_wrapper, ros2agnocast_discovery_agent): claim the discovery-agent singleton via the kmod",
+      "created_at": "2026-06-26T03:22:11Z",
+      "closed_at": "2026-07-09T14:49:03Z",
+      "merged_at": "2026-07-09T14:49:03Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3939595537,
+      "number": 1426,
+      "state": "closed",
+      "title": "feat(agnocast_kmod)[needs minor version update]: manage the discovery agent in a kmod registry",
+      "created_at": "2026-06-26T02:56:23Z",
+      "closed_at": "2026-07-09T10:57:19Z",
+      "merged_at": "2026-07-09T10:57:19Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3927361433,
+      "number": 1425,
+      "state": "closed",
+      "title": "fix(ros2agnocast): probe the per-(namespace, domain) discovery-agent lock",
+      "created_at": "2026-06-24T11:48:28Z",
+      "closed_at": "2026-06-25T03:21:40Z",
+      "merged_at": "2026-06-25T03:21:40Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3917168987,
+      "number": 1424,
+      "state": "closed",
+      "title": "test(agnocastlib): add client integration tests",
+      "created_at": "2026-06-23T04:46:31Z",
+      "closed_at": "2026-07-21T05:08:18Z",
+      "merged_at": "2026-07-21T05:08:18Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3917078699,
+      "number": 1423,
+      "state": "closed",
+      "title": "fix(agnocastlib): handle Agnocast node in wait_for_service() context check",
+      "created_at": "2026-06-23T04:19:46Z",
+      "closed_at": "2026-06-23T22:39:04Z",
+      "merged_at": "2026-06-23T22:39:04Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3916831315,
+      "number": 1422,
+      "state": "closed",
+      "title": "fix(agnocastlib): add default template params to wait_for_service",
+      "created_at": "2026-06-23T03:15:48Z",
+      "closed_at": "2026-06-23T22:18:55Z",
+      "merged_at": "2026-06-23T22:18:55Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3906011236,
+      "number": 1420,
+      "state": "closed",
+      "title": "perf(agnocast_kmod): take read lock in receive/take ioctls",
+      "created_at": "2026-06-21T06:35:40Z",
+      "closed_at": "2026-08-16T04:24:59Z",
+      "merged_at": "2026-08-16T04:24:59Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3896337750,
+      "number": 1419,
+      "state": "closed",
+      "title": "test(agnocast_e2e_test): add Case 2 cross-domain zero-copy e2e",
+      "created_at": "2026-06-19T05:26:47Z",
+      "closed_at": "2026-06-19T05:43:48Z",
+      "merged_at": "2026-06-19T05:43:48Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3896337585,
+      "number": 1418,
+      "state": "closed",
+      "title": "feat(agnocast_ioctl_wrapper, ros2agnocast_discovery_agent): register domain bridge rules from YAML",
+      "created_at": "2026-06-19T05:26:44Z",
+      "closed_at": "2026-07-08T03:58:40Z",
+      "merged_at": "2026-07-08T03:58:39Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3896337427,
+      "number": 1417,
+      "state": "closed",
+      "title": "feat(agnocast_kmod)[needs minor version update]: domain bridge for same-IPC-namespace cross-domain zero-copy",
+      "created_at": "2026-06-19T05:26:41Z",
+      "closed_at": "2026-07-06T09:03:12Z",
+      "merged_at": "2026-07-06T09:03:12Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3896337274,
+      "number": 1416,
+      "state": "closed",
+      "title": "refactor(agnocast_kmod): heap-allocate topic_struct behind a pointer",
+      "created_at": "2026-06-19T05:26:38Z",
+      "closed_at": "2026-06-29T10:03:07Z",
+      "merged_at": "2026-06-29T10:03:07Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3896268957,
+      "number": 1415,
+      "state": "closed",
+      "title": "fix(ros2agnocast_discovery_agent): scope each agent's discovery to its own domain",
+      "created_at": "2026-06-19T05:06:37Z",
+      "closed_at": "2026-06-24T07:04:33Z",
+      "merged_at": "2026-06-24T07:04:33Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3894810521,
+      "number": 1414,
+      "state": "closed",
+      "title": "fix(ci): apt update before rosdep install",
+      "created_at": "2026-06-18T22:28:29Z",
+      "closed_at": "2026-06-18T23:06:46Z",
+      "merged_at": "2026-06-18T23:06:46Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3889130548,
+      "number": 1413,
+      "state": "closed",
+      "title": "refactor(agnocastlib): extract common code in subscription to SubscriptionBase",
+      "created_at": "2026-06-18T06:42:05Z",
+      "closed_at": "2026-07-02T02:50:56Z",
+      "merged_at": "2026-07-02T02:50:56Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3888869039,
+      "number": 1412,
+      "state": "closed",
+      "title": "refactor(agnocastlib): remove the BridgeRegistrationPolicy template parameter from pub/sub classes",
+      "created_at": "2026-06-18T05:43:11Z",
+      "closed_at": "2026-06-29T05:13:11Z",
+      "merged_at": "2026-06-29T05:13:11Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3888135856,
+      "number": 1411,
+      "state": "closed",
+      "title": "fix(ros2agnocast_discovery_agent): dedup the discovery agent per (IPC namespace, ROS_DOMAIN_ID)",
+      "created_at": "2026-06-18T02:51:52Z",
+      "closed_at": "2026-06-19T00:22:19Z",
+      "merged_at": "2026-06-19T00:22:19Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3883440051,
+      "number": 1410,
+      "state": "closed",
+      "title": "feat(agnocast_ioctl_wrapper, ros2agnocast_discovery_agent): make cross-NS discovery and bridge decisions domain-aware",
+      "created_at": "2026-06-17T12:31:19Z",
+      "closed_at": "2026-06-24T05:12:43Z",
+      "merged_at": "2026-06-24T05:12:43Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3883436660,
+      "number": 1409,
+      "state": "closed",
+      "title": "feat(agnocast_kmod, agnocast_ioctl_wrapper)[needs minor version update]: make the kmod domain-aware (topic ioctls + bridge-manager spawn)",
+      "created_at": "2026-06-17T12:30:46Z",
+      "closed_at": "2026-06-22T05:01:42Z",
+      "merged_at": "2026-06-22T05:01:42Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3881755159,
+      "number": 1408,
+      "state": "closed",
+      "title": "feat(ros2agnocast_discovery_agent): make cross-NS bridge decisions domain-aware",
+      "created_at": "2026-06-17T07:59:57Z",
+      "closed_at": "2026-06-17T12:32:02Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3881656125,
+      "number": 1407,
+      "state": "closed",
+      "title": "docs: add post-merge agnocast_doc reflection checklist to PR template",
+      "created_at": "2026-06-17T07:42:53Z",
+      "closed_at": "2026-06-17T22:43:47Z",
+      "merged_at": "2026-06-17T22:43:47Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3881434557,
+      "number": 1406,
+      "state": "closed",
+      "title": "chore(docs, ros2agnocast, agnocast_kmod): reflect standard bridge removal",
+      "created_at": "2026-06-17T07:04:17Z",
+      "closed_at": "2026-06-18T09:54:23Z",
+      "merged_at": "2026-06-18T09:54:23Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3881326588,
+      "number": 1405,
+      "state": "closed",
+      "title": "feat(agnocast_ioctl_wrapper, ros2agnocast_discovery_agent): stamp the real domain_id on discovered topics",
+      "created_at": "2026-06-17T06:45:20Z",
+      "closed_at": "2026-06-17T12:32:00Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3881281735,
+      "number": 1404,
+      "state": "closed",
+      "title": "fix(agnocast_kmod): gate the performance bridge manager per (ipc_ns, domain)",
+      "created_at": "2026-06-17T06:36:50Z",
+      "closed_at": "2026-06-17T12:31:57Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3881151273,
+      "number": 1403,
+      "state": "closed",
+      "title": "feat(agnocast_kmod, agnocast_ioctl_wrapper)[needs minor version update]: make topic list / info ioctls domain-aware",
+      "created_at": "2026-06-17T06:09:22Z",
+      "closed_at": "2026-06-17T12:31:55Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3880111893,
+      "number": 1402,
+      "state": "closed",
+      "title": "refactor(agnocastlib): remove standard bridge code",
+      "created_at": "2026-06-17T02:07:34Z",
+      "closed_at": "2026-06-17T06:42:33Z",
+      "merged_at": "2026-06-17T06:42:33Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3879824265,
+      "number": 1400,
+      "state": "closed",
+      "title": "ci(checkpatch)[needs patch update]: ignore COMPLEX_MACRO for KUnit case-list macros",
+      "created_at": "2026-06-17T00:56:43Z",
+      "closed_at": "2026-06-17T23:02:50Z",
+      "merged_at": "2026-06-17T23:02:50Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3879781510,
+      "number": 1399,
+      "state": "closed",
+      "title": "[experiment, do not merge] run KUnit CI on the ROS_DOMAIN_ID isolation tests",
+      "created_at": "2026-06-17T00:45:36Z",
+      "closed_at": "2026-06-17T00:55:07Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3879765158,
+      "number": 1398,
+      "state": "closed",
+      "title": "feat(agnocast_kmod, agnocastlib)[need-minor-update]: isolate topics by ROS_DOMAIN_ID",
+      "created_at": "2026-06-17T00:41:12Z",
+      "closed_at": "2026-06-22T03:41:40Z",
+      "merged_at": "2026-06-22T03:41:39Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3873141740,
+      "number": 1397,
+      "state": "closed",
+      "title": "feat(agnocastlib): make perf bridge independent from bridge plugins",
+      "created_at": "2026-06-16T05:27:46Z",
+      "closed_at": "2026-06-16T09:16:47Z",
+      "merged_at": "2026-06-16T09:16:47Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3871547131,
+      "number": 1396,
+      "state": "closed",
+      "title": "receive msg optimization",
+      "created_at": "2026-06-15T22:40:32Z",
+      "closed_at": "2026-06-18T12:45:10Z",
+      "merged_at": null,
+      "user": "scoot-skoot"
+    },
+    {
+      "id": 3866835155,
+      "number": 1395,
+      "state": "closed",
+      "title": "feat(agnocastlib): add `agnocast::GenericPublisher`",
+      "created_at": "2026-06-15T10:05:09Z",
+      "closed_at": "2026-06-16T02:17:49Z",
+      "merged_at": "2026-06-16T02:17:49Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3864759305,
+      "number": 1394,
+      "state": "closed",
+      "title": "refactor(agnocastlib): split publisher class into PublisherBase and BasicPublisher",
+      "created_at": "2026-06-15T02:45:46Z",
+      "closed_at": "2026-06-15T09:46:02Z",
+      "merged_at": "2026-06-15T09:46:02Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3853060669,
+      "number": 1393,
+      "state": "closed",
+      "title": "feat(agnocastlib): add `agnocast::GenericSubscription`",
+      "created_at": "2026-06-12T07:44:18Z",
+      "closed_at": "2026-06-15T05:33:55Z",
+      "merged_at": "2026-06-15T05:33:55Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3846016697,
+      "number": 1391,
+      "state": "closed",
+      "title": "fix(agnocastlib): terminate standard bridge_manager when its parent exits",
+      "created_at": "2026-06-11T09:18:48Z",
+      "closed_at": "2026-06-12T05:58:57Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3844938746,
+      "number": 1390,
+      "state": "closed",
+      "title": "feat(agnocastlib): handle daemon cross-NS bridge requests in performance mode",
+      "created_at": "2026-06-11T06:03:22Z",
+      "closed_at": "2026-06-17T23:23:13Z",
+      "merged_at": "2026-06-17T23:23:13Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3844938615,
+      "number": 1389,
+      "state": "closed",
+      "title": "feat(agnocastlib, ros2agnocast_discovery_agent): add cross-NS daemon bridge MQ and let the discovery agent dispatch bridge requests",
+      "created_at": "2026-06-11T06:03:20Z",
+      "closed_at": "2026-06-17T01:47:04Z",
+      "merged_at": "2026-06-17T01:47:04Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3844380329,
+      "number": 1388,
+      "state": "closed",
+      "title": "refactor(agnocastlib): rename bridge \"request\" APIs to \"registration\"",
+      "created_at": "2026-06-11T03:42:46Z",
+      "closed_at": "2026-06-12T05:35:45Z",
+      "merged_at": "2026-06-12T05:35:45Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3838839336,
+      "number": 1387,
+      "state": "open",
+      "title": "refactor(discovery_agent): optimize discovery agent snapshot",
+      "created_at": "2026-06-10T10:58:23Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 3836050278,
+      "number": 1385,
+      "state": "closed",
+      "title": "feat(agnocastlib): handle daemon cross-NS bridge requests in performance mode",
+      "created_at": "2026-06-10T02:10:01Z",
+      "closed_at": "2026-06-11T06:03:47Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3830640670,
+      "number": 1384,
+      "state": "closed",
+      "title": "release 2.3.5",
+      "created_at": "2026-06-09T10:08:26Z",
+      "closed_at": "2026-06-09T22:29:09Z",
+      "merged_at": "2026-06-09T22:29:09Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3829513712,
+      "number": 1383,
+      "state": "closed",
+      "title": "feat(bridge): add performance-mode A2R service bridging",
+      "created_at": "2026-06-09T07:09:39Z",
+      "closed_at": "2026-07-07T05:14:07Z",
+      "merged_at": "2026-07-07T05:14:07Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3829371549,
+      "number": 1382,
+      "state": "closed",
+      "title": "ci: update GitHub Actions runner from ubuntu-22.04 to ubuntu-24.04",
+      "created_at": "2026-06-09T06:44:21Z",
+      "closed_at": "2026-06-09T09:05:09Z",
+      "merged_at": "2026-06-09T09:05:09Z",
+      "user": "shmpwk"
+    },
+    {
+      "id": 3825747104,
+      "number": 1381,
+      "state": "closed",
+      "title": "Add contribution README",
+      "created_at": "2026-06-08T18:06:26Z",
+      "closed_at": "2026-06-10T00:01:40Z",
+      "merged_at": null,
+      "user": "vinuthnaDepala"
+    },
+    {
+      "id": 3821204368,
+      "number": 1380,
+      "state": "closed",
+      "title": "fix(ros2agnocast_discovery_agent): exit duplicate agent cleanly instead of signal.pause()",
+      "created_at": "2026-06-08T05:04:36Z",
+      "closed_at": "2026-06-08T05:39:46Z",
+      "merged_at": "2026-06-08T05:39:46Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3818787179,
+      "number": 1379,
+      "state": "closed",
+      "title": "fix(agnocastlib): make SignalHandler chain previously registered handlers",
+      "created_at": "2026-06-07T11:51:10Z",
+      "closed_at": "2026-06-08T02:19:46Z",
+      "merged_at": "2026-06-08T02:19:46Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3810102404,
+      "number": 1378,
+      "state": "closed",
+      "title": "refactor(bridge): fixed performance node name",
+      "created_at": "2026-06-05T12:37:39Z",
+      "closed_at": "2026-06-07T22:56:42Z",
+      "merged_at": "2026-06-07T22:56:42Z",
+      "user": "kobayu858"
+    },
+    {
+      "id": 3808571177,
+      "number": 1377,
+      "state": "closed",
+      "title": "feat(ros2agnocast): ros2 bag record_agnocast topic filter",
+      "created_at": "2026-06-05T07:39:09Z",
+      "closed_at": "2026-06-06T17:43:32Z",
+      "merged_at": "2026-06-06T17:43:32Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3807467439,
+      "number": 1376,
+      "state": "closed",
+      "title": "chore(agnocastlib): mark service/client API as officially supported",
+      "created_at": "2026-06-05T03:20:17Z",
+      "closed_at": "2026-06-05T05:45:37Z",
+      "merged_at": "2026-06-05T05:45:37Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3807001739,
+      "number": 1375,
+      "state": "closed",
+      "title": "fix(agnocastlib): allow agnostic node types in service and client creation",
+      "created_at": "2026-06-05T01:10:19Z",
+      "closed_at": "2026-06-05T03:05:34Z",
+      "merged_at": "2026-06-05T03:05:34Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3803199081,
+      "number": 1374,
+      "state": "closed",
+      "title": "refactor(ros2agnocast): reorganize verb directory and extract common logic",
+      "created_at": "2026-06-04T13:07:34Z",
+      "closed_at": "2026-06-05T02:21:57Z",
+      "merged_at": "2026-06-05T02:21:56Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3800091416,
+      "number": 1373,
+      "state": "closed",
+      "title": "feat(ros2agnocast): add `ros2 bag record_agnocast` CLI verb",
+      "created_at": "2026-06-04T02:48:27Z",
+      "closed_at": "2026-06-04T08:27:03Z",
+      "merged_at": "2026-06-04T08:27:03Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3793956166,
+      "number": 1372,
+      "state": "closed",
+      "title": "feat(agnocastlib, ros2agnocast_discovery_agent): auto-generate cross-namespace bridges (standard mode only)",
+      "created_at": "2026-06-03T08:47:26Z",
+      "closed_at": "2026-06-11T06:03:45Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3787050861,
+      "number": 1371,
+      "state": "closed",
+      "title": "feat(cie_thread_configurator): add pure-Rust non-ROS thread notification client",
+      "created_at": "2026-06-02T09:36:51Z",
+      "closed_at": "2026-06-03T08:35:07Z",
+      "merged_at": "2026-06-03T08:35:07Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3786215792,
+      "number": 1370,
+      "state": "closed",
+      "title": "perf(ros2agnocast): return from gossip collection once all publishers report",
+      "created_at": "2026-06-02T07:07:37Z",
+      "closed_at": "2026-06-02T07:26:46Z",
+      "merged_at": "2026-06-02T07:26:46Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3779150882,
+      "number": 1369,
+      "state": "closed",
+      "title": "feat(ros2agnocast): add ros2agnocast verb `ros2 agnocast bridge-daemo…",
+      "created_at": "2026-06-01T06:57:03Z",
+      "closed_at": "2026-06-04T06:17:54Z",
+      "merged_at": "2026-06-04T06:17:54Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3766415451,
+      "number": 1368,
+      "state": "open",
+      "title": "ci(agnocast_kmod): add KUnit gcov coverage job",
+      "created_at": "2026-05-29T04:06:58Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3766132083,
+      "number": 1367,
+      "state": "closed",
+      "title": "fix(agnocastlib): add mutex to protect opened_mqs_ during publish",
+      "created_at": "2026-05-29T02:40:06Z",
+      "closed_at": "2026-06-02T07:34:31Z",
+      "merged_at": "2026-06-02T07:34:31Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3766041978,
+      "number": 1366,
+      "state": "closed",
+      "title": "ci(agnocast_kmod): run KUnit suite under QEMU in CI",
+      "created_at": "2026-05-29T02:15:33Z",
+      "closed_at": "2026-06-18T02:03:44Z",
+      "merged_at": "2026-06-18T02:03:44Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3765957537,
+      "number": 1365,
+      "state": "closed",
+      "title": "feat(agnocastlib): add deferred service callback support",
+      "created_at": "2026-05-29T01:49:29Z",
+      "closed_at": "2026-06-05T00:45:25Z",
+      "merged_at": "2026-06-05T00:45:25Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3761317867,
+      "number": 1364,
+      "state": "open",
+      "title": "feat(agnocastlib): Implement spin_some, spin_all for AgnocastOnlyExecutor",
+      "created_at": "2026-05-28T10:25:39Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "eyr1n"
+    },
+    {
+      "id": 3760709724,
+      "number": 1363,
+      "state": "closed",
+      "title": "feat(ros2agnocast): add discovery_daemon_status verb for daemon liveness",
+      "created_at": "2026-05-28T08:31:44Z",
+      "closed_at": "2026-06-02T07:06:40Z",
+      "merged_at": "2026-06-02T07:06:39Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3760184723,
+      "number": 1362,
+      "state": "closed",
+      "title": "fix(scripts): fix logic for sucessful installation for `switch_kmod.bash`",
+      "created_at": "2026-05-28T06:48:00Z",
+      "closed_at": "2026-05-28T07:21:16Z",
+      "merged_at": "2026-05-28T07:21:16Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3747310838,
+      "number": 1361,
+      "state": "closed",
+      "title": "fix(ros2agnocast,ci): unskip ros2agnocast in colcon test",
+      "created_at": "2026-05-26T09:49:50Z",
+      "closed_at": "2026-05-26T09:50:49Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3745795748,
+      "number": 1360,
+      "state": "closed",
+      "title": "fix(ros2agnocast_discovery_agent): add pytest for test_agent",
+      "created_at": "2026-05-26T04:43:19Z",
+      "closed_at": "2026-05-26T08:52:32Z",
+      "merged_at": "2026-05-26T08:52:32Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3745244095,
+      "number": 1359,
+      "state": "closed",
+      "title": "doc: revise README with additional paper references",
+      "created_at": "2026-05-26T02:14:44Z",
+      "closed_at": "2026-05-26T02:29:26Z",
+      "merged_at": "2026-05-26T02:29:26Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3744926534,
+      "number": 1358,
+      "state": "closed",
+      "title": "refactor(bridge): replace map with unordered_map for standard bridge",
+      "created_at": "2026-05-26T00:47:24Z",
+      "closed_at": "2026-05-26T09:13:42Z",
+      "merged_at": "2026-05-26T09:13:41Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3742406758,
+      "number": 1357,
+      "state": "closed",
+      "title": "feat(ros2agnocast): support ros2 topic hz/echo/delay for Agnocast",
+      "created_at": "2026-05-25T13:58:38Z",
+      "closed_at": "2026-05-31T12:32:01Z",
+      "merged_at": "2026-05-31T12:32:01Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3742138808,
+      "number": 1356,
+      "state": "closed",
+      "title": "feat(ros2agnocast_discovery_agent,agnocastlib): publish Agnocast endpoint types in gossip via tmpfs registry",
+      "created_at": "2026-05-25T13:05:55Z",
+      "closed_at": "2026-05-29T00:23:31Z",
+      "merged_at": "2026-05-29T00:23:31Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3728132937,
+      "number": 1354,
+      "state": "closed",
+      "title": "fix(scripts): handle multi-path COLCON_PREFIX_PATH when locating heaphook",
+      "created_at": "2026-05-22T05:23:35Z",
+      "closed_at": "2026-05-25T08:15:53Z",
+      "merged_at": "2026-05-25T08:15:53Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3721547076,
+      "number": 1353,
+      "state": "closed",
+      "title": "feat(ros2agnocast_discovery_agent): consume tmpfs registry + dispatch bridges by pid + liveness CLI",
+      "created_at": "2026-05-21T06:42:24Z",
+      "closed_at": "2026-06-10T01:10:22Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3721546924,
+      "number": 1352,
+      "state": "closed",
+      "title": "feat(agnocastlib): cross-NS bridge MQ infrastructure + tmpfs type-registry writer",
+      "created_at": "2026-05-21T06:42:22Z",
+      "closed_at": "2026-06-10T01:10:20Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3721546746,
+      "number": 1351,
+      "state": "closed",
+      "title": "feat: ros2agnocast CLI verbs see Agnocast endpoints across IPC namespaces and ECUs",
+      "created_at": "2026-05-21T06:42:20Z",
+      "closed_at": "2026-05-28T02:09:50Z",
+      "merged_at": "2026-05-28T02:09:50Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3721542584,
+      "number": 1350,
+      "state": "closed",
+      "title": "feat: per-IPC-namespace discovery daemon + AgnocastDaemonState msgs (shared base)",
+      "created_at": "2026-05-21T06:41:17Z",
+      "closed_at": "2026-05-25T22:36:09Z",
+      "merged_at": "2026-05-25T22:36:09Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3720584698,
+      "number": 1348,
+      "state": "closed",
+      "title": "release 2.3.4",
+      "created_at": "2026-05-21T02:24:45Z",
+      "closed_at": "2026-05-21T04:38:44Z",
+      "merged_at": "2026-05-21T04:38:44Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3706991816,
+      "number": 1347,
+      "state": "closed",
+      "title": "fix(bridge): suppress bridge plugin compilation warning",
+      "created_at": "2026-05-19T07:02:24Z",
+      "closed_at": "2026-05-19T09:58:25Z",
+      "merged_at": "2026-05-19T09:58:25Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3706455547,
+      "number": 1346,
+      "state": "closed",
+      "title": "fix(AgnocastOnlyExecutor): add `cancel_requested_` to separate the state",
+      "created_at": "2026-05-19T04:54:58Z",
+      "closed_at": "2026-05-19T11:07:36Z",
+      "merged_at": "2026-05-19T11:07:36Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3706277353,
+      "number": 1345,
+      "state": "closed",
+      "title": "fix(agnocastlib): pass `use_global_arguments` to `NodeParameters`",
+      "created_at": "2026-05-19T04:08:38Z",
+      "closed_at": "2026-05-19T04:59:20Z",
+      "merged_at": "2026-05-19T04:59:20Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3706105257,
+      "number": 1344,
+      "state": "closed",
+      "title": "fix: set use_sim_time=false for cie node",
+      "created_at": "2026-05-19T03:10:24Z",
+      "closed_at": "2026-05-19T03:42:24Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 3705999257,
+      "number": 1343,
+      "state": "closed",
+      "title": "fix(agnocastlib): pass `use_clock_thread` to Node constructor",
+      "created_at": "2026-05-19T02:37:10Z",
+      "closed_at": "2026-05-19T03:51:43Z",
+      "merged_at": "2026-05-19T03:51:43Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3701218984,
+      "number": 1341,
+      "state": "closed",
+      "title": "refactor(bridge): introduce a builder class for bridge request messages",
+      "created_at": "2026-05-18T10:34:10Z",
+      "closed_at": "2026-05-29T01:50:12Z",
+      "merged_at": "2026-05-29T01:50:12Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3697827056,
+      "number": 1340,
+      "state": "closed",
+      "title": "fix: e2e stress workaround",
+      "created_at": "2026-05-17T16:52:59Z",
+      "closed_at": "2026-05-18T05:31:58Z",
+      "merged_at": "2026-05-18T05:31:58Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3697647036,
+      "number": 1339,
+      "state": "closed",
+      "title": "fix: ubuntu24.04/jazzy compilation warnings",
+      "created_at": "2026-05-17T15:42:55Z",
+      "closed_at": "2026-05-18T09:15:21Z",
+      "merged_at": "2026-05-18T09:15:21Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3689239604,
+      "number": 1338,
+      "state": "open",
+      "title": "feat(agnocastlib): Implement spin API primitives for AgnocastOnlyExecutor",
+      "created_at": "2026-05-15T11:33:52Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "eyr1n"
+    },
+    {
+      "id": 3689133140,
+      "number": 1337,
+      "state": "closed",
+      "title": "perf(bridge-plugins): make bridge nodes use generic publisher and subscriber",
+      "created_at": "2026-05-15T11:11:38Z",
+      "closed_at": "2026-05-18T04:41:06Z",
+      "merged_at": "2026-05-18T04:41:06Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3688217644,
+      "number": 1336,
+      "state": "closed",
+      "title": "refactor(bridge-plugins): consolidate .so and enable unity/lld build",
+      "created_at": "2026-05-15T08:07:04Z",
+      "closed_at": "2026-05-17T03:08:09Z",
+      "merged_at": "2026-05-17T03:08:09Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3681874741,
+      "number": 1335,
+      "state": "closed",
+      "title": "chore: fix pull request template",
+      "created_at": "2026-05-14T09:20:45Z",
+      "closed_at": "2026-05-15T12:56:12Z",
+      "merged_at": "2026-05-15T12:56:12Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3681871634,
+      "number": 1334,
+      "state": "closed",
+      "title": "fix(kmod): suppress parameter service log",
+      "created_at": "2026-05-14T09:20:17Z",
+      "closed_at": "2026-05-18T12:55:42Z",
+      "merged_at": "2026-05-18T12:55:42Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3681551081,
+      "number": 1333,
+      "state": "closed",
+      "title": "fix(cie): disable unnecessary options for cie client node",
+      "created_at": "2026-05-14T08:20:13Z",
+      "closed_at": "2026-05-14T23:16:04Z",
+      "merged_at": "2026-05-14T23:16:04Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3681248416,
+      "number": 1332,
+      "state": "closed",
+      "title": "test(bridge): add `--bridge-only` option and cleanup bridge process in `e2e_test_2to2.bash`",
+      "created_at": "2026-05-14T07:17:01Z",
+      "closed_at": "2026-05-17T01:53:36Z",
+      "merged_at": "2026-05-17T01:53:36Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3681090286,
+      "number": 1331,
+      "state": "closed",
+      "title": "feat(timer): support `set_period` API",
+      "created_at": "2026-05-14T06:42:05Z",
+      "closed_at": "2026-05-15T08:54:35Z",
+      "merged_at": "2026-05-15T08:54:35Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3680197622,
+      "number": 1329,
+      "state": "closed",
+      "title": "refactor(timer): refactor timer unit tests",
+      "created_at": "2026-05-14T02:43:50Z",
+      "closed_at": "2026-05-14T03:17:17Z",
+      "merged_at": "2026-05-14T03:17:17Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3672980770,
+      "number": 1325,
+      "state": "closed",
+      "title": "fix(agnocastlib): fix infinite recursion (segfault) when calling dlopen() in performance bridge process",
+      "created_at": "2026-05-13T02:24:53Z",
+      "closed_at": "2026-05-13T02:53:51Z",
+      "merged_at": "2026-05-13T02:53:50Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3660665351,
+      "number": 1320,
+      "state": "closed",
+      "title": "Implement on_reset_callback for agnocast Timer",
+      "created_at": "2026-05-11T09:48:52Z",
+      "closed_at": "2026-07-27T02:17:22Z",
+      "merged_at": "2026-07-27T02:17:22Z",
+      "user": "tomiy-0x62"
+    },
+    {
+      "id": 3660118704,
+      "number": 1319,
+      "state": "closed",
+      "title": "fix(sample_application): add agnocast_ prefix to sample app and thread_configurator",
+      "created_at": "2026-05-11T08:05:16Z",
+      "closed_at": "2026-05-12T07:18:33Z",
+      "merged_at": "2026-05-12T07:18:33Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3659765587,
+      "number": 1318,
+      "state": "closed",
+      "title": "fix(service): move warning from Constructor to user API function",
+      "created_at": "2026-05-11T06:57:37Z",
+      "closed_at": "2026-05-13T08:13:28Z",
+      "merged_at": "2026-05-13T08:13:28Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3649923847,
+      "number": 1316,
+      "state": "closed",
+      "title": "fix(kmod): remove redundant zero-initialisation of globals",
+      "created_at": "2026-05-08T13:37:27Z",
+      "closed_at": "2026-05-08T16:37:12Z",
+      "merged_at": "2026-05-08T16:37:12Z",
+      "user": "PeterWrighten"
+    },
+    {
+      "id": 3649913119,
+      "number": 1315,
+      "state": "closed",
+      "title": "fix(kmod): place constants on right side of comparisons",
+      "created_at": "2026-05-08T13:35:25Z",
+      "closed_at": "2026-05-08T16:25:18Z",
+      "merged_at": "2026-05-08T16:25:18Z",
+      "user": "PeterWrighten"
+    },
+    {
+      "id": 3649898094,
+      "number": 1314,
+      "state": "closed",
+      "title": "fix(kmod): use kvcalloc instead of kvzalloc with multiply",
+      "created_at": "2026-05-08T13:32:52Z",
+      "closed_at": "2026-05-08T16:22:41Z",
+      "merged_at": "2026-05-08T16:22:41Z",
+      "user": "PeterWrighten"
+    },
+    {
+      "id": 3649884464,
+      "number": 1313,
+      "state": "closed",
+      "title": "fix(kmod): mark file_operations struct as const",
+      "created_at": "2026-05-08T13:30:31Z",
+      "closed_at": "2026-05-08T16:07:43Z",
+      "merged_at": "2026-05-08T16:07:43Z",
+      "user": "PeterWrighten"
+    },
+    {
+      "id": 3649296149,
+      "number": 1312,
+      "state": "open",
+      "title": "feat(agnocastlib): support dynamic `add_callback_group` / `remove_callback_group` calls",
+      "created_at": "2026-05-08T11:39:30Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 3643274060,
+      "number": 1311,
+      "state": "closed",
+      "title": "fix(kmod): remove redundant OOM messages after allocation failures",
+      "created_at": "2026-05-07T13:13:33Z",
+      "closed_at": "2026-05-07T14:09:54Z",
+      "merged_at": "2026-05-07T14:09:54Z",
+      "user": "PeterWrighten"
+    },
+    {
+      "id": 3643267800,
+      "number": 1310,
+      "state": "closed",
+      "title": "fix(kmod): remove needless null checks before kfree calls",
+      "created_at": "2026-05-07T13:12:25Z",
+      "closed_at": "2026-05-07T14:06:21Z",
+      "merged_at": "2026-05-07T14:06:21Z",
+      "user": "PeterWrighten"
+    },
+    {
+      "id": 3643255790,
+      "number": 1309,
+      "state": "closed",
+      "title": "fix(kmod): add explanatory comments to memory barrier calls",
+      "created_at": "2026-05-07T13:10:26Z",
+      "closed_at": "2026-05-07T22:31:18Z",
+      "merged_at": "2026-05-07T22:31:18Z",
+      "user": "PeterWrighten"
+    },
+    {
+      "id": 3642158413,
+      "number": 1307,
+      "state": "closed",
+      "title": "test(timer): add unit tests for timer internals",
+      "created_at": "2026-05-07T09:43:28Z",
+      "closed_at": "2026-05-11T06:38:29Z",
+      "merged_at": "2026-05-11T06:38:29Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3640476725,
+      "number": 1306,
+      "state": "closed",
+      "title": "feat: introduce diagnostic_updater for agnocast::Node",
+      "created_at": "2026-05-07T02:28:28Z",
+      "closed_at": "2026-05-13T06:49:29Z",
+      "merged_at": "2026-05-13T06:49:29Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3613829253,
+      "number": 1305,
+      "state": "closed",
+      "title": "refactor(ros2agnocast): typo, memory handle",
+      "created_at": "2026-05-01T10:59:31Z",
+      "closed_at": "2026-05-01T11:29:35Z",
+      "merged_at": "2026-05-01T11:29:35Z",
+      "user": "TetsuKawa"
+    },
+    {
+      "id": 3613469198,
+      "number": 1304,
+      "state": "closed",
+      "title": "refactor(cie_thread_configurator): extract ThreadConfig and YAML parser into thread_config.hpp/cpp",
+      "created_at": "2026-05-01T08:49:00Z",
+      "closed_at": "2026-05-01T09:40:55Z",
+      "merged_at": "2026-05-01T09:40:55Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3613406929,
+      "number": 1303,
+      "state": "closed",
+      "title": "feat(cie_thread_configurator): add ~/reapply_config service for runtime YAML reload",
+      "created_at": "2026-05-01T08:24:30Z",
+      "closed_at": "2026-05-01T13:01:06Z",
+      "merged_at": "2026-05-01T13:01:06Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3613320906,
+      "number": 1302,
+      "state": "closed",
+      "title": "chore(.github): install from apt",
+      "created_at": "2026-05-01T07:48:30Z",
+      "closed_at": "2026-05-01T08:22:06Z",
+      "merged_at": "2026-05-01T08:22:06Z",
+      "user": "TetsuKawa"
+    },
+    {
+      "id": 3612914137,
+      "number": 1300,
+      "state": "closed",
+      "title": "feat(bridge): introduce shadow node to Agnocast bridge",
+      "created_at": "2026-05-01T05:12:22Z",
+      "closed_at": "2026-05-15T00:23:18Z",
+      "merged_at": "2026-05-15T00:23:18Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3607052088,
+      "number": 1299,
+      "state": "closed",
+      "title": "chore: arrange CODEOWNERS",
+      "created_at": "2026-04-30T07:14:24Z",
+      "closed_at": "2026-04-30T07:21:49Z",
+      "merged_at": "2026-04-30T07:21:49Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3606728914,
+      "number": 1298,
+      "state": "closed",
+      "title": "Implement unsupported API for agnocast Timer",
+      "created_at": "2026-04-30T06:08:39Z",
+      "closed_at": "2026-05-14T00:48:19Z",
+      "merged_at": "2026-05-14T00:48:19Z",
+      "user": "tomiy-0x62"
+    },
+    {
+      "id": 3606638340,
+      "number": 1297,
+      "state": "closed",
+      "title": "feat(agnocastlib): add support for `agnocast::ok()` and `agnocast::shutdown()`",
+      "created_at": "2026-04-30T05:48:13Z",
+      "closed_at": "2026-05-01T09:52:36Z",
+      "merged_at": "2026-05-01T09:52:36Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3606441886,
+      "number": 1296,
+      "state": "closed",
+      "title": "chore: remove @veqcc from maintainers",
+      "created_at": "2026-04-30T04:52:07Z",
+      "closed_at": "2026-04-30T04:58:55Z",
+      "merged_at": "2026-04-30T04:58:55Z",
+      "user": "veqcc"
+    },
+    {
+      "id": 3596386812,
+      "number": 1295,
+      "state": "closed",
+      "title": "refactor(cie_thread_configurator): migrate non-ROS thread reporting from rclcpp pub/sub to abstract Unix domain socket",
+      "created_at": "2026-04-28T13:56:20Z",
+      "closed_at": "2026-05-01T08:35:38Z",
+      "merged_at": "2026-05-01T08:35:38Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3595802054,
+      "number": 1294,
+      "state": "closed",
+      "title": "refactor(ros2agnocast): drop misleading bridge-label call for service entries",
+      "created_at": "2026-04-28T12:16:15Z",
+      "closed_at": "2026-04-30T02:19:13Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 3595798130,
+      "number": 1293,
+      "state": "closed",
+      "title": "refactor(ros2agnocast): use context manager for ctypes topic arrays",
+      "created_at": "2026-04-28T12:15:30Z",
+      "closed_at": "2026-05-01T08:28:59Z",
+      "merged_at": "2026-05-01T08:28:59Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3595789111,
+      "number": 1292,
+      "state": "closed",
+      "title": "refactor(ros2agnocast): rename node-endpoint helpers and document return shape",
+      "created_at": "2026-04-28T12:13:58Z",
+      "closed_at": "2026-05-01T14:06:49Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 3595763749,
+      "number": 1291,
+      "state": "closed",
+      "title": "fix(ros2agnocast): some minor fixes for `ros2 topic info_agnocast`",
+      "created_at": "2026-04-28T12:08:49Z",
+      "closed_at": "2026-04-28T12:10:30Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 3595022075,
+      "number": 1290,
+      "state": "closed",
+      "title": "refactor(cie_thread_configurator): replace rclcpp pub/sub with abstract UDS for non-ROS thread registration",
+      "created_at": "2026-04-28T09:48:47Z",
+      "closed_at": "2026-04-28T10:40:41Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 3594711134,
+      "number": 1289,
+      "state": "closed",
+      "title": "feat(bridge): add standard-mode R2A service bridge support",
+      "created_at": "2026-04-28T08:46:55Z",
+      "closed_at": "2026-05-09T16:54:02Z",
+      "merged_at": "2026-05-09T16:54:02Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3594207118,
+      "number": 1288,
+      "state": "closed",
+      "title": "refactor(cie_thread_configurator): split callback groups and atomicize shared state",
+      "created_at": "2026-04-28T06:53:46Z",
+      "closed_at": "2026-04-28T07:39:06Z",
+      "merged_at": "2026-04-28T07:39:06Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3593903761,
+      "number": 1287,
+      "state": "closed",
+      "title": "docs: clarify service callback signature and defaults",
+      "created_at": "2026-04-28T05:30:29Z",
+      "closed_at": "2026-05-13T15:25:14Z",
+      "merged_at": "2026-05-13T15:25:14Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3588643733,
+      "number": 1286,
+      "state": "closed",
+      "title": "fix(agnocastlib): initialize parameter services in Node constructor body",
+      "created_at": "2026-04-27T09:20:08Z",
+      "closed_at": "2026-04-30T12:07:30Z",
+      "merged_at": "2026-04-30T12:07:30Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3587827424,
+      "number": 1285,
+      "state": "closed",
+      "title": "fix(agnocastlib): add warning for reliability, `qos_depth==0`, and `avoid_ros_namespace_connventions`",
+      "created_at": "2026-04-27T06:42:00Z",
+      "closed_at": "2026-04-27T09:47:38Z",
+      "merged_at": "2026-04-27T09:47:37Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3587683381,
+      "number": 1284,
+      "state": "closed",
+      "title": "ci: pin clang-tidy to v14 (CI + local pre-commit)",
+      "created_at": "2026-04-27T06:12:36Z",
+      "closed_at": "2026-04-27T07:03:17Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 3587420153,
+      "number": 1283,
+      "state": "closed",
+      "title": "refactor(agnocastlib): move signal handling to a dedicated thread",
+      "created_at": "2026-04-27T04:47:50Z",
+      "closed_at": "2026-04-28T10:57:14Z",
+      "merged_at": "2026-04-28T10:57:14Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3587259801,
+      "number": 1282,
+      "state": "closed",
+      "title": "feat: introduce tf2 broadcaster",
+      "created_at": "2026-04-27T03:55:53Z",
+      "closed_at": "2026-04-28T09:55:35Z",
+      "merged_at": "2026-04-28T09:55:35Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3586905161,
+      "number": 1281,
+      "state": "closed",
+      "title": "feat: introduce tf2 for `agnocast::Node`",
+      "created_at": "2026-04-27T01:22:00Z",
+      "closed_at": "2026-05-12T04:35:43Z",
+      "merged_at": "2026-05-12T04:35:43Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3586716293,
+      "number": 1280,
+      "state": "closed",
+      "title": "refactor(cie_thread_configurator): use abstract UDS for spawn_non_ros2_thread",
+      "created_at": "2026-04-26T23:43:20Z",
+      "closed_at": "2026-04-30T23:25:13Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 3576494430,
+      "number": 1279,
+      "state": "closed",
+      "title": "refactor(agnocastlib): use member initializer list for Node construction",
+      "created_at": "2026-04-24T01:29:44Z",
+      "closed_at": "2026-04-26T14:04:39Z",
+      "merged_at": "2026-04-26T14:04:39Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3569776036,
+      "number": 1278,
+      "state": "closed",
+      "title": "fix(cie): fix cancel_executor race condition",
+      "created_at": "2026-04-22T21:45:49Z",
+      "closed_at": "2026-04-24T06:49:17Z",
+      "merged_at": "2026-04-24T06:49:17Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3569768062,
+      "number": 1277,
+      "state": "closed",
+      "title": "fix(cie_thread_configurator): address misc code quality issues",
+      "created_at": "2026-04-22T21:43:19Z",
+      "closed_at": "2026-04-23T14:35:31Z",
+      "merged_at": "2026-04-23T14:35:31Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3561089445,
+      "number": 1276,
+      "state": "closed",
+      "title": "refactor(bridge): reduce standard bridge manager's memory usage",
+      "created_at": "2026-04-21T10:01:04Z",
+      "closed_at": "2026-04-26T02:25:09Z",
+      "merged_at": "2026-04-26T02:25:09Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3560857248,
+      "number": 1275,
+      "state": "closed",
+      "title": "refactor(agnocastlib): remove event-specific logic from `agnocast_epoll.cpp` and `.hpp`",
+      "created_at": "2026-04-21T09:11:23Z",
+      "closed_at": "2026-05-08T01:28:17Z",
+      "merged_at": "2026-05-08T01:28:17Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3560376396,
+      "number": 1274,
+      "state": "closed",
+      "title": "feat(bridge): add e2e support for R2A service bridges in performance mode",
+      "created_at": "2026-04-21T07:19:56Z",
+      "closed_at": "2026-04-28T05:51:26Z",
+      "merged_at": "2026-04-28T05:51:25Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3559631642,
+      "number": 1273,
+      "state": "closed",
+      "title": "fix(sample_application): use dedicated callback groups",
+      "created_at": "2026-04-21T03:31:07Z",
+      "closed_at": "2026-04-24T01:57:41Z",
+      "merged_at": "2026-04-24T01:57:41Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3554687305,
+      "number": 1272,
+      "state": "closed",
+      "title": "feat[needs minor version update]: replace POSIX MQ publish notification with eventfd",
+      "created_at": "2026-04-20T08:35:08Z",
+      "closed_at": "2026-07-10T05:53:11Z",
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3554096630,
+      "number": 1271,
+      "state": "closed",
+      "title": "refactor(agnocastlib): remove the global variable `need_epoll_updates`",
+      "created_at": "2026-04-20T06:33:48Z",
+      "closed_at": "2026-04-22T02:04:11Z",
+      "merged_at": "2026-04-22T02:04:11Z",
+      "user": "ruth561"
+    },
+    {
+      "id": 3553416798,
+      "number": 1270,
+      "state": "closed",
+      "title": "refactor(scripts): move dev scripts into dev/ and add description",
+      "created_at": "2026-04-20T02:41:56Z",
+      "closed_at": "2026-04-20T05:48:38Z",
+      "merged_at": "2026-04-20T05:48:38Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3551939072,
+      "number": 1269,
+      "state": "closed",
+      "title": "fix: update link to doc",
+      "created_at": "2026-04-19T12:42:06Z",
+      "closed_at": "2026-04-19T12:43:35Z",
+      "merged_at": null,
+      "user": "sykwer"
+    },
+    {
+      "id": 3550753580,
+      "number": 1268,
+      "state": "closed",
+      "title": "feat(cie_thread_configurator): add verify_thread_config.py script",
+      "created_at": "2026-04-18T21:57:52Z",
+      "closed_at": "2026-04-18T23:19:28Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 3549806188,
+      "number": 1267,
+      "state": "open",
+      "title": "fix(cie): upgrade executor when agnocast entities arrive after callback group registration",
+      "created_at": "2026-04-18T13:10:46Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 3549626086,
+      "number": 1266,
+      "state": "closed",
+      "title": "feat(agnocastlib): warn when ROS 2 and Agnocast callbacks share a callback group",
+      "created_at": "2026-04-18T11:40:47Z",
+      "closed_at": "2026-04-20T02:22:05Z",
+      "merged_at": "2026-04-20T02:22:05Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3548871995,
+      "number": 1264,
+      "state": "closed",
+      "title": "test(agnocastlib): add CIE integration tests for dynamic callback groups",
+      "created_at": "2026-04-18T05:37:14Z",
+      "closed_at": "2026-04-26T23:14:05Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 3548465418,
+      "number": 1262,
+      "state": "closed",
+      "title": "fix(cie_thread_configurator): always re-apply configuration regardless of thread_id",
+      "created_at": "2026-04-18T02:31:30Z",
+      "closed_at": "2026-04-20T00:43:32Z",
+      "merged_at": "2026-04-20T00:43:32Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3542902211,
+      "number": 1261,
+      "state": "closed",
+      "title": "fix(doc): refer to autowarefoundation.github.io",
+      "created_at": "2026-04-17T03:01:57Z",
+      "closed_at": "2026-04-19T12:46:23Z",
+      "merged_at": "2026-04-19T12:46:23Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3542800620,
+      "number": 1260,
+      "state": "closed",
+      "title": "doc: add the table for supported ros2 command APIs",
+      "created_at": "2026-04-17T02:23:56Z",
+      "closed_at": "2026-04-17T02:55:06Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 3538046986,
+      "number": 1259,
+      "state": "closed",
+      "title": "fix(kmod): add spdx license for kernel module",
+      "created_at": "2026-04-16T07:27:17Z",
+      "closed_at": "2026-04-16T11:51:38Z",
+      "merged_at": "2026-04-16T11:51:38Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3533546390,
+      "number": 1258,
+      "state": "closed",
+      "title": "feat(kmod): add `scripts/switch_kmod.bash` to switch kmod version",
+      "created_at": "2026-04-15T11:24:35Z",
+      "closed_at": "2026-04-22T01:52:02Z",
+      "merged_at": "2026-04-22T01:52:02Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3533085865,
+      "number": 1257,
+      "state": "closed",
+      "title": "refactor(agnocast_kmod): replace kmalloc with stack buffers for ioctl name copies",
+      "created_at": "2026-04-15T09:40:42Z",
+      "closed_at": "2026-04-16T00:45:24Z",
+      "merged_at": "2026-04-16T00:45:24Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3532642218,
+      "number": 1256,
+      "state": "closed",
+      "title": "feat(agnocastlib): instantiate ParameterService during node construction",
+      "created_at": "2026-04-15T08:15:42Z",
+      "closed_at": "2026-04-22T12:54:33Z",
+      "merged_at": "2026-04-22T12:54:33Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3531930161,
+      "number": 1255,
+      "state": "closed",
+      "title": "fix(agnocastlib): override durability to Volatile in service/client",
+      "created_at": "2026-04-15T05:06:33Z",
+      "closed_at": "2026-04-16T04:27:56Z",
+      "merged_at": "2026-04-16T04:27:56Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3527009097,
+      "number": 1254,
+      "state": "closed",
+      "title": "fix: add missing export dependencies",
+      "created_at": "2026-04-14T07:24:01Z",
+      "closed_at": "2026-04-14T07:39:11Z",
+      "merged_at": "2026-04-14T07:39:11Z",
+      "user": "mitsudome-r"
+    },
+    {
+      "id": 3519382734,
+      "number": 1252,
+      "state": "closed",
+      "title": "fix(kmod): embedded_function_name for checkpatch",
+      "created_at": "2026-04-12T12:50:01Z",
+      "closed_at": "2026-04-16T09:51:32Z",
+      "merged_at": "2026-04-16T09:51:32Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3519354342,
+      "number": 1251,
+      "state": "closed",
+      "title": "chore: validate checkpatch in github workflow",
+      "created_at": "2026-04-12T12:29:41Z",
+      "closed_at": "2026-05-08T00:25:24Z",
+      "merged_at": "2026-05-08T00:25:24Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3519335856,
+      "number": 1250,
+      "state": "closed",
+      "title": "chore: add sparse check for agnocast-kmod",
+      "created_at": "2026-04-12T12:14:55Z",
+      "closed_at": "2026-04-13T08:09:26Z",
+      "merged_at": "2026-04-13T08:09:26Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3519324174,
+      "number": 1249,
+      "state": "closed",
+      "title": "refactor(kmod): move `increment_message_entry_rc` in `KUNIT_BUILD`",
+      "created_at": "2026-04-12T12:06:33Z",
+      "closed_at": "2026-04-13T06:03:19Z",
+      "merged_at": "2026-04-13T06:03:19Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3518531973,
+      "number": 1248,
+      "state": "closed",
+      "title": "refactor(cie_thread_configurator): apply SCHED_DEADLINE immediately with RESET_ON_FORK",
+      "created_at": "2026-04-12T01:46:07Z",
+      "closed_at": "2026-04-17T22:37:11Z",
+      "merged_at": "2026-04-17T22:37:11Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3518444821,
+      "number": 1247,
+      "state": "closed",
+      "title": "feat(scripts): add setup_thread_configurator.bash",
+      "created_at": "2026-04-12T00:14:41Z",
+      "closed_at": "2026-04-13T05:33:53Z",
+      "merged_at": "2026-04-13T05:33:53Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3506941006,
+      "number": 1245,
+      "state": "closed",
+      "title": "refactor(agnocastlib): Refactor epoll processing and clean up hardcoded event-specific logic",
+      "created_at": "2026-04-09T06:16:20Z",
+      "closed_at": "2026-04-21T09:13:13Z",
+      "merged_at": null,
+      "user": "ruth561"
+    },
+    {
+      "id": 3506818011,
+      "number": 1244,
+      "state": "closed",
+      "title": "refactor(agnocastlib): extract event-specific logic from agnocast_epoll",
+      "created_at": "2026-04-09T05:37:47Z",
+      "closed_at": "2026-04-09T06:17:28Z",
+      "merged_at": null,
+      "user": "ruth561"
+    },
+    {
+      "id": 3506410939,
+      "number": 1243,
+      "state": "closed",
+      "title": "fix(cie_thread_configurator): make spawn_non_ros2_thread node name unique using thread_name",
+      "created_at": "2026-04-09T03:01:51Z",
+      "closed_at": "2026-04-09T03:35:58Z",
+      "merged_at": "2026-04-09T03:35:58Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3503058658,
+      "number": 1242,
+      "state": "closed",
+      "title": "fix(bridge): optimize `check_active_bridges()` by removing unnecessary ioctl calls",
+      "created_at": "2026-04-08T12:13:01Z",
+      "closed_at": "2026-04-16T05:06:11Z",
+      "merged_at": null,
+      "user": "eyr1n"
+    },
+    {
+      "id": 3501891342,
+      "number": 1241,
+      "state": "closed",
+      "title": "feat(agnocastlib): add NodeGraphInterface support",
+      "created_at": "2026-04-08T07:39:30Z",
+      "closed_at": "2026-08-28T04:47:00Z",
+      "merged_at": null,
+      "user": "tomiy-0x62"
+    },
+    {
+      "id": 3501393698,
+      "number": 1240,
+      "state": "closed",
+      "title": "fix(test): fail early if agnocast kernel module is not loaded",
+      "created_at": "2026-04-08T05:03:58Z",
+      "closed_at": "2026-04-09T10:50:07Z",
+      "merged_at": "2026-04-09T10:50:07Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3501346307,
+      "number": 1239,
+      "state": "closed",
+      "title": "refactor(agnocast_kmod): extract kunit test object list into Makefile.inc",
+      "created_at": "2026-04-08T04:45:55Z",
+      "closed_at": "2026-04-09T10:53:27Z",
+      "merged_at": "2026-04-09T10:53:27Z",
+      "user": "k1832"
+    },
+    {
+      "id": 3501195452,
+      "number": 1238,
+      "state": "closed",
+      "title": "refactor(agnocast_components): use rclcpp_components_register_nodes for resource index registration",
+      "created_at": "2026-04-08T03:59:57Z",
+      "closed_at": "2026-04-08T06:00:21Z",
+      "merged_at": "2026-04-08T06:00:21Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3501069449,
+      "number": 1237,
+      "state": "closed",
+      "title": "enhance(ros2agnocas): use `get_agnocast_node_topics` in `node info_agnocast`",
+      "created_at": "2026-04-08T03:18:06Z",
+      "closed_at": "2026-05-11T14:34:23Z",
+      "merged_at": "2026-05-11T14:34:23Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3501022627,
+      "number": 1236,
+      "state": "closed",
+      "title": "enhance(ros2agnocast): avoid unnecessary `get_topic_names_and_types` in `topic info_agnocast`",
+      "created_at": "2026-04-08T02:59:46Z",
+      "closed_at": "2026-05-01T11:58:17Z",
+      "merged_at": "2026-05-01T11:58:17Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3500960782,
+      "number": 1235,
+      "state": "closed",
+      "title": "enhance(ros2agnocast): avoid unnecessary `get_publishers/subscriptions_info_by_topic` calls in `topic list_agnocast`",
+      "created_at": "2026-04-08T02:34:11Z",
+      "closed_at": "2026-04-21T00:12:44Z",
+      "merged_at": "2026-04-21T00:12:44Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3500473295,
+      "number": 1234,
+      "state": "closed",
+      "title": "refactor(thread_configurator): split into separate executables and use ROS parameters",
+      "created_at": "2026-04-07T23:10:11Z",
+      "closed_at": "2026-04-10T03:01:21Z",
+      "merged_at": "2026-04-10T03:01:21Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3500292981,
+      "number": 1233,
+      "state": "closed",
+      "title": "fix: thread configurator as launch",
+      "created_at": "2026-04-07T22:04:08Z",
+      "closed_at": "2026-04-08T07:43:15Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 3497184630,
+      "number": 1232,
+      "state": "closed",
+      "title": "refactor(agnocastlib): defer managed bridge table cleanup to check_managed_bridges",
+      "created_at": "2026-04-07T09:51:01Z",
+      "closed_at": "2026-04-16T11:35:58Z",
+      "merged_at": "2026-04-16T11:35:58Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3497092215,
+      "number": 1231,
+      "state": "closed",
+      "title": "feat(agnocastlib): add R2A service bridge request policy for performance mode",
+      "created_at": "2026-04-07T09:29:47Z",
+      "closed_at": "2026-04-20T11:31:16Z",
+      "merged_at": "2026-04-20T11:31:16Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3496655241,
+      "number": 1230,
+      "state": "closed",
+      "title": "fix(agnocast_components): allow agnocast_components_register_node to coexist with rclcpp_components_register_node",
+      "created_at": "2026-04-07T07:38:49Z",
+      "closed_at": "2026-04-08T01:54:23Z",
+      "merged_at": "2026-04-08T01:54:23Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3496550502,
+      "number": 1229,
+      "state": "closed",
+      "title": "refactor(e2e_test): move CIE tests from agnocastlib to agnocast_e2e_test",
+      "created_at": "2026-04-07T07:10:10Z",
+      "closed_at": "2026-04-08T06:13:07Z",
+      "merged_at": "2026-04-08T06:13:07Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3496146915,
+      "number": 1228,
+      "state": "closed",
+      "title": "refactor(e2e_test): move CIE component container test to agnocast_e2e_test",
+      "created_at": "2026-04-07T05:04:24Z",
+      "closed_at": "2026-04-07T06:45:49Z",
+      "merged_at": "2026-04-07T06:45:49Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3496122535,
+      "number": 1227,
+      "state": "closed",
+      "title": "refactor(e2e_test): add CIE test components and launch test to agnocast_e2e_test",
+      "created_at": "2026-04-07T04:56:01Z",
+      "closed_at": "2026-04-07T05:02:27Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 3496056388,
+      "number": 1226,
+      "state": "closed",
+      "title": "fix(test): filter out bridge node from callback info count in CIE test",
+      "created_at": "2026-04-07T04:31:54Z",
+      "closed_at": "2026-04-07T04:46:43Z",
+      "merged_at": "2026-04-07T04:46:43Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3495929949,
+      "number": 1225,
+      "state": "closed",
+      "title": "refactor(test): replace assertSequentialStdout with direct proc_output access",
+      "created_at": "2026-04-07T03:34:35Z",
+      "closed_at": "2026-04-07T03:57:42Z",
+      "merged_at": "2026-04-07T03:57:42Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3495896601,
+      "number": 1224,
+      "state": "closed",
+      "title": "feat:add version check command",
+      "created_at": "2026-04-07T03:17:31Z",
+      "closed_at": "2026-04-08T07:12:09Z",
+      "merged_at": "2026-04-08T07:12:09Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3495878325,
+      "number": 1223,
+      "state": "closed",
+      "title": "refactor(e2e_test): move CIE tests from agnocastlib/agnocast_components to agnocast_e2e_test",
+      "created_at": "2026-04-07T03:08:27Z",
+      "closed_at": "2026-04-07T07:06:31Z",
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 3494621549,
+      "number": 1222,
+      "state": "closed",
+      "title": "test: use ctest label exclude instead of name regex for test filtering",
+      "created_at": "2026-04-06T19:26:37Z",
+      "closed_at": "2026-04-07T07:31:02Z",
+      "merged_at": "2026-04-07T07:31:02Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3491751282,
+      "number": 1221,
+      "state": "closed",
+      "title": "test(e2e_test): add multi_domain_cie_talker integration test",
+      "created_at": "2026-04-06T05:50:15Z",
+      "closed_at": "2026-04-08T02:58:47Z",
+      "merged_at": "2026-04-08T02:58:47Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3491606487,
+      "number": 1220,
+      "state": "closed",
+      "title": "fix(sample_application): rename multi_domain_cie_tailer to talker",
+      "created_at": "2026-04-06T04:41:41Z",
+      "closed_at": "2026-04-06T05:45:38Z",
+      "merged_at": "2026-04-06T05:45:38Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3488782495,
+      "number": 1219,
+      "state": "closed",
+      "title": "fix(bridge): inherit version of ros2agnocast for agnocast bridge plugins",
+      "created_at": "2026-04-04T10:41:36Z",
+      "closed_at": "2026-04-16T12:05:40Z",
+      "merged_at": "2026-04-16T12:05:40Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3484654450,
+      "number": 1218,
+      "state": "closed",
+      "title": "fix(cie_thread_configurator): align QoS settings between ThreadConfiguratorNode and PrerunNode",
+      "created_at": "2026-04-03T01:14:01Z",
+      "closed_at": "2026-04-03T07:26:01Z",
+      "merged_at": "2026-04-03T07:26:01Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3480923675,
+      "number": 1216,
+      "state": "closed",
+      "title": "refine readme and setup script",
+      "created_at": "2026-04-02T07:51:38Z",
+      "closed_at": "2026-04-02T09:22:49Z",
+      "merged_at": "2026-04-02T09:22:49Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3480432614,
+      "number": 1215,
+      "state": "closed",
+      "title": "fix(heaphook): support glibc < 2.35 (Ubuntu 20.04)",
+      "created_at": "2026-04-02T05:10:16Z",
+      "closed_at": "2026-04-11T04:00:37Z",
+      "merged_at": "2026-04-11T04:00:37Z",
+      "user": "wenbin1989"
+    },
+    {
+      "id": 3480394252,
+      "number": 1214,
+      "state": "closed",
+      "title": "release 2.3.3",
+      "created_at": "2026-04-02T04:54:14Z",
+      "closed_at": "2026-04-02T06:41:33Z",
+      "merged_at": "2026-04-02T06:41:33Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3480082845,
+      "number": 1213,
+      "state": "closed",
+      "title": "refactor(kmod): split ioctl handlers by command",
+      "created_at": "2026-04-02T02:41:53Z",
+      "closed_at": "2026-04-21T00:15:30Z",
+      "merged_at": "2026-04-21T00:15:30Z",
+      "user": "eyr1n"
+    },
+    {
+      "id": 3479849979,
+      "number": 1212,
+      "state": "closed",
+      "title": "refactor(kmod): split ioctl handlers by command",
+      "created_at": "2026-04-02T00:46:23Z",
+      "closed_at": "2026-04-02T02:30:57Z",
+      "merged_at": null,
+      "user": "eyr1n"
+    },
+    {
+      "id": 3474633662,
+      "number": 1210,
+      "state": "closed",
+      "title": "chore: update CODEOWNERS",
+      "created_at": "2026-04-01T00:32:28Z",
+      "closed_at": "2026-04-01T00:51:15Z",
+      "merged_at": "2026-04-01T00:51:15Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3465267389,
+      "number": 1208,
+      "state": "closed",
+      "title": "fix: topic list_agnocast warning",
+      "created_at": "2026-03-30T09:07:31Z",
+      "closed_at": "2026-04-01T01:12:44Z",
+      "merged_at": "2026-04-01T01:12:44Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3465203631,
+      "number": 1207,
+      "state": "closed",
+      "title": "refactor(agnocastlib): refine bridge cleanup",
+      "created_at": "2026-03-30T08:54:33Z",
+      "closed_at": "2026-04-04T10:49:04Z",
+      "merged_at": "2026-04-04T10:49:04Z",
+      "user": "bdm-k"
+    },
+    {
+      "id": 3464905495,
+      "number": 1206,
+      "state": "closed",
+      "title": "fix: postinst to avoid package to be destroyed",
+      "created_at": "2026-03-30T07:54:20Z",
+      "closed_at": "2026-04-01T04:03:24Z",
+      "merged_at": "2026-04-01T04:03:24Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3457604623,
+      "number": 1205,
+      "state": "closed",
+      "title": "fix(agnocast_cie_thread_configurator)[needs major version update]: provide launch entrypoint instead of manual argv parsing",
+      "created_at": "2026-03-27T15:41:28Z",
+      "closed_at": "2026-04-08T02:47:13Z",
+      "merged_at": null,
+      "user": "paulsohn"
+    },
+    {
+      "id": 3449956401,
+      "number": 1204,
+      "state": "closed",
+      "title": "feat(agnocastlib): enable file logging for `agnocast::Node`",
+      "created_at": "2026-03-26T08:51:41Z",
+      "closed_at": "2026-03-26T12:01:57Z",
+      "merged_at": "2026-03-26T12:01:57Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3448573895,
+      "number": 1202,
+      "state": "closed",
+      "title": "fix(kmod): add missing linux/module.h include for older kernels",
+      "created_at": "2026-03-26T02:18:17Z",
+      "closed_at": "2026-03-26T02:51:06Z",
+      "merged_at": "2026-03-26T02:51:06Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3443595031,
+      "number": 1201,
+      "state": "closed",
+      "title": "fix(test): filter bridge node messages in agnocast-only CIE test",
+      "created_at": "2026-03-25T07:47:46Z",
+      "closed_at": "2026-03-25T10:27:59Z",
+      "merged_at": "2026-03-25T10:27:59Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3443157784,
+      "number": 1200,
+      "state": "closed",
+      "title": "fix(bridge): fix bridge removal by stopping child executor before destruction",
+      "created_at": "2026-03-25T05:50:14Z",
+      "closed_at": "2026-03-26T06:55:12Z",
+      "merged_at": "2026-03-26T06:55:12Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3442220767,
+      "number": 1199,
+      "state": "closed",
+      "title": "feat(agnocastlib) enable multiple loan in single callback",
+      "created_at": "2026-03-25T00:01:33Z",
+      "closed_at": "2026-03-25T00:59:25Z",
+      "merged_at": "2026-03-25T00:59:25Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3439921807,
+      "number": 1198,
+      "state": "closed",
+      "title": "release 2.3.2",
+      "created_at": "2026-03-24T14:48:49Z",
+      "closed_at": "2026-03-25T01:34:00Z",
+      "merged_at": "2026-03-25T01:34:00Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3439063597,
+      "number": 1197,
+      "state": "closed",
+      "title": "add meta package",
+      "created_at": "2026-03-24T12:06:59Z",
+      "closed_at": "2026-03-24T12:35:16Z",
+      "merged_at": "2026-03-24T12:35:16Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3438404837,
+      "number": 1196,
+      "state": "closed",
+      "title": "R2A service bridge (standard mode)",
+      "created_at": "2026-03-24T09:52:54Z",
+      "closed_at": "2026-04-28T05:56:25Z",
+      "merged_at": null,
+      "user": "bdm-k"
+    },
+    {
+      "id": 3436893998,
+      "number": 1195,
+      "state": "closed",
+      "title": "feat: exposed API reference",
+      "created_at": "2026-03-24T01:23:31Z",
+      "closed_at": "2026-03-24T10:07:13Z",
+      "merged_at": "2026-03-24T10:07:13Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3432791626,
+      "number": 1194,
+      "state": "closed",
+      "title": "R2A service bridge (performance mode)",
+      "created_at": "2026-03-23T08:41:05Z",
+      "closed_at": "2026-04-28T05:56:09Z",
+      "merged_at": null,
+      "user": "bdm-k"
+    },
+    {
+      "id": 3432279593,
+      "number": 1193,
+      "state": "closed",
+      "title": "fix(kmod): prerm script to run dkms remove on package removal/upgrade",
+      "created_at": "2026-03-23T06:03:36Z",
+      "closed_at": "2026-03-23T06:47:30Z",
+      "merged_at": "2026-03-23T06:47:30Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3431817697,
+      "number": 1192,
+      "state": "closed",
+      "title": "feat(sample_application): add sample app for doc tutorial",
+      "created_at": "2026-03-23T02:33:34Z",
+      "closed_at": "2026-03-23T07:06:38Z",
+      "merged_at": "2026-03-23T07:06:38Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3429433657,
+      "number": 1191,
+      "state": "closed",
+      "title": "fix: add Conflicts/Replaces for kmod and clean up stale DKMS on install",
+      "created_at": "2026-03-21T20:50:58Z",
+      "closed_at": "2026-03-23T05:38:21Z",
+      "merged_at": "2026-03-23T05:38:21Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3428758699,
+      "number": 1190,
+      "state": "closed",
+      "title": "dont define sched_attr for glibc 2.42",
+      "created_at": "2026-03-21T15:32:02Z",
+      "closed_at": "2026-03-23T06:43:36Z",
+      "merged_at": "2026-03-23T06:43:36Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 3426807748,
+      "number": 1189,
+      "state": "closed",
+      "title": "feat(agnocastlib): include message_filters headers in agnocast.hpp without circular dependency",
+      "created_at": "2026-03-20T21:00:31Z",
+      "closed_at": "2026-03-23T02:40:32Z",
+      "merged_at": "2026-03-23T02:40:32Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3421420115,
+      "number": 1188,
+      "state": "closed",
+      "title": "fix: correct internal dependency declarations in package.xml",
+      "created_at": "2026-03-19T18:23:33Z",
+      "closed_at": "2026-03-20T11:04:44Z",
+      "merged_at": "2026-03-20T11:04:44Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3408763698,
+      "number": 1185,
+      "state": "closed",
+      "title": "release 2.3.1",
+      "created_at": "2026-03-17T10:23:43Z",
+      "closed_at": "2026-03-17T12:12:41Z",
+      "merged_at": "2026-03-17T12:12:41Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3408360648,
+      "number": 1184,
+      "state": "closed",
+      "title": "fix(agnocastlib): use correct rosdep key libgoogle-glog-dev",
+      "created_at": "2026-03-17T08:58:08Z",
+      "closed_at": "2026-03-17T09:01:31Z",
+      "merged_at": "2026-03-17T09:01:31Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3404230751,
+      "number": 1183,
+      "state": "closed",
+      "title": "fix(README): latest version 2.3.0",
+      "created_at": "2026-03-16T12:31:48Z",
+      "closed_at": "2026-03-16T12:38:11Z",
+      "merged_at": "2026-03-16T12:38:11Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3398904836,
+      "number": 1180,
+      "state": "closed",
+      "title": "fix(ros2agnocast): show Agnocast label for topics that exist in both ROS2 and Agnocast",
+      "created_at": "2026-03-14T11:14:54Z",
+      "closed_at": "2026-03-23T09:20:37Z",
+      "merged_at": "2026-03-23T09:20:37Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3396660457,
+      "number": 1179,
+      "state": "closed",
+      "title": "feat: Agnocast CUDA IPC",
+      "created_at": "2026-03-13T19:08:13Z",
+      "closed_at": "2026-07-29T07:36:14Z",
+      "merged_at": null,
+      "user": "sykwer"
+    },
+    {
+      "id": 3393944459,
+      "number": 1178,
+      "state": "closed",
+      "title": "feat(agnocastlib): add timer init tracepoint",
+      "created_at": "2026-03-13T08:39:51Z",
+      "closed_at": "2026-03-16T11:37:26Z",
+      "merged_at": "2026-03-16T11:37:26Z",
+      "user": "kobayu858"
+    },
+    {
+      "id": 3383598320,
+      "number": 1177,
+      "state": "closed",
+      "title": "refactor(kmod): split agnocast_main.c into init, exit, ioctl",
+      "created_at": "2026-03-11T11:21:42Z",
+      "closed_at": "2026-04-12T11:58:26Z",
+      "merged_at": "2026-04-12T11:58:26Z",
+      "user": "eyr1n"
+    },
+    {
+      "id": 3378258549,
+      "number": 1174,
+      "state": "closed",
+      "title": "feat(agnocastlib): add arg --log-level full support",
+      "created_at": "2026-03-10T11:52:22Z",
+      "closed_at": "2026-05-05T15:56:19Z",
+      "merged_at": "2026-05-05T15:56:19Z",
+      "user": "PeterWrighten"
+    },
+    {
+      "id": 3378242935,
+      "number": 1173,
+      "state": "closed",
+      "title": "feat(agnocastlib, test): add --disable-stdout-logs support with test",
+      "created_at": "2026-03-10T11:48:32Z",
+      "closed_at": "2026-05-11T01:46:46Z",
+      "merged_at": "2026-05-11T01:46:46Z",
+      "user": "PeterWrighten"
+    },
+    {
+      "id": 3378230880,
+      "number": 1172,
+      "state": "open",
+      "title": "feat(agnocastlib): add --enable-rosout-logs full support with test",
+      "created_at": "2026-03-10T11:45:58Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "PeterWrighten"
+    },
+    {
+      "id": 3377760920,
+      "number": 1171,
+      "state": "closed",
+      "title": "fix(bridge): persist callback_group in performance bridge to prevent premature destruction",
+      "created_at": "2026-03-10T09:50:53Z",
+      "closed_at": "2026-03-10T10:45:22Z",
+      "merged_at": "2026-03-10T10:45:22Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3377527009,
+      "number": 1170,
+      "state": "closed",
+      "title": "refactor(bridge): use CallbackIsolatedAgnocastExecutor for bridge callback scheduling",
+      "created_at": "2026-03-10T08:57:32Z",
+      "closed_at": "2026-03-23T09:28:31Z",
+      "merged_at": "2026-03-23T09:28:31Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3373813497,
+      "number": 1168,
+      "state": "closed",
+      "title": "release 2.3.0",
+      "created_at": "2026-03-09T14:42:40Z",
+      "closed_at": "2026-03-10T01:23:56Z",
+      "merged_at": "2026-03-10T01:23:56Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3368819048,
+      "number": 1165,
+      "state": "closed",
+      "title": "fix(kmod): use kvcalloc beside kmalloc_array",
+      "created_at": "2026-03-08T00:58:01Z",
+      "closed_at": "2026-03-08T07:43:21Z",
+      "merged_at": "2026-03-08T07:43:21Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3368799599,
+      "number": 1164,
+      "state": "closed",
+      "title": "fix(bridge): create bridge with checking ros2 pub/sub",
+      "created_at": "2026-03-08T00:48:53Z",
+      "closed_at": "2026-03-09T06:28:46Z",
+      "merged_at": "2026-03-09T06:28:46Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3367248097,
+      "number": 1163,
+      "state": "closed",
+      "title": "docs(kmod): clarify exit PID ring buffer cannot overflow in production",
+      "created_at": "2026-03-07T10:18:54Z",
+      "closed_at": "2026-03-07T10:31:01Z",
+      "merged_at": "2026-03-07T10:31:01Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3367240421,
+      "number": 1162,
+      "state": "closed",
+      "title": "fix(kmod): fix page allocation failure in topic info ioctl",
+      "created_at": "2026-03-07T10:12:53Z",
+      "closed_at": "2026-03-08T08:39:56Z",
+      "merged_at": "2026-03-08T08:39:56Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3367232673,
+      "number": 1161,
+      "state": "closed",
+      "title": "fix(agnocastlib): fix tracepoint bugs introduced in PR #1093",
+      "created_at": "2026-03-07T10:08:10Z",
+      "closed_at": "2026-03-09T07:17:57Z",
+      "merged_at": "2026-03-09T07:17:57Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3365708058,
+      "number": 1160,
+      "state": "closed",
+      "title": "fix(agnocastlib): fix flaky executor no-starvation tests with polling and increased buffer",
+      "created_at": "2026-03-06T21:59:14Z",
+      "closed_at": "2026-03-07T07:54:07Z",
+      "merged_at": "2026-03-07T07:54:07Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3364719423,
+      "number": 1159,
+      "state": "closed",
+      "title": "fix(kmod): add overflow linked list to exit PID queue",
+      "created_at": "2026-03-06T16:59:39Z",
+      "closed_at": "2026-03-07T10:13:43Z",
+      "merged_at": null,
+      "user": "sykwer"
+    },
+    {
+      "id": 3364487034,
+      "number": 1158,
+      "state": "closed",
+      "title": "feat(kmod): skip bridge sub notification when no ROS 2 sub exists",
+      "created_at": "2026-03-06T15:58:30Z",
+      "closed_at": "2026-03-09T07:33:06Z",
+      "merged_at": null,
+      "user": "sykwer"
+    },
+    {
+      "id": 3364311683,
+      "number": 1157,
+      "state": "closed",
+      "title": "docs: update readme about shm and mq",
+      "created_at": "2026-03-06T15:13:05Z",
+      "closed_at": "2026-03-07T06:46:58Z",
+      "merged_at": "2026-03-07T06:46:58Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3363505351,
+      "number": 1156,
+      "state": "closed",
+      "title": "refactor(agnocastlib): use node_base address as node handle in tracepoints",
+      "created_at": "2026-03-06T11:49:31Z",
+      "closed_at": "2026-03-07T08:53:42Z",
+      "merged_at": "2026-03-07T08:53:42Z",
+      "user": "kobayu858"
+    },
+    {
+      "id": 3363494784,
+      "number": 1155,
+      "state": "closed",
+      "title": "fix [need-minor-update]: unlink subscription MQs on abnormal process exit",
+      "created_at": "2026-03-06T11:46:28Z",
+      "closed_at": "2026-03-07T10:02:18Z",
+      "merged_at": "2026-03-07T10:02:18Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3363233186,
+      "number": 1154,
+      "state": "closed",
+      "title": "fix(bridge): skip publishing when there is no ros2 sub in a2r bridge",
+      "created_at": "2026-03-06T10:37:43Z",
+      "closed_at": "2026-03-08T11:43:25Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 3361864760,
+      "number": 1153,
+      "state": "closed",
+      "title": "feat(kmod): add insmod options for mempool_num and mempool_start_addr",
+      "created_at": "2026-03-06T02:50:43Z",
+      "closed_at": "2026-03-06T07:38:44Z",
+      "merged_at": "2026-03-06T07:38:44Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3358310619,
+      "number": 1151,
+      "state": "closed",
+      "title": "feat(kmod): bump capacity constants and default mempool size",
+      "created_at": "2026-03-05T11:32:17Z",
+      "closed_at": "2026-03-06T02:02:21Z",
+      "merged_at": "2026-03-06T02:02:21Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3357980918,
+      "number": 1150,
+      "state": "closed",
+      "title": "fix(agnocastlib): unlink message queue in IpcEventLoopBase cleanup",
+      "created_at": "2026-03-05T10:19:16Z",
+      "closed_at": "2026-03-05T12:06:17Z",
+      "merged_at": "2026-03-05T12:06:17Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3357911759,
+      "number": 1149,
+      "state": "closed",
+      "title": "fix(bridge)[need-minor-update]: fix bridge shutdown contention",
+      "created_at": "2026-03-05T10:04:53Z",
+      "closed_at": "2026-03-06T01:00:00Z",
+      "merged_at": "2026-03-06T01:00:00Z",
+      "user": "kobayu858"
+    },
+    {
+      "id": 3357713996,
+      "number": 1148,
+      "state": "closed",
+      "title": "fix(agnocastlib): use wait_for in CIE spin loop for signal handling",
+      "created_at": "2026-03-05T09:24:21Z",
+      "closed_at": "2026-03-05T11:28:01Z",
+      "merged_at": "2026-03-05T11:28:01Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3357660532,
+      "number": 1147,
+      "state": "closed",
+      "title": "fix(agnocastlib): fix CIE deadlock on join by releasing mutex before thread join",
+      "created_at": "2026-03-05T09:12:36Z",
+      "closed_at": "2026-03-06T00:51:54Z",
+      "merged_at": "2026-03-06T00:51:54Z",
+      "user": "sykwer"
+    },
+    {
+      "id": 3353009571,
+      "number": 1146,
+      "state": "closed",
+      "title": "Revert \"fix(bridge)[need-minor-update]: fix bridge shutdown contention\"",
+      "created_at": "2026-03-04T11:35:49Z",
+      "closed_at": "2026-03-04T11:43:58Z",
+      "merged_at": "2026-03-04T11:43:58Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3352344131,
+      "number": 1145,
+      "state": "closed",
+      "title": "fix(agnocastlib): no exit when in standard bridge",
+      "created_at": "2026-03-04T08:33:52Z",
+      "closed_at": "2026-03-04T11:44:12Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 3347394738,
+      "number": 1144,
+      "state": "closed",
+      "title": "feat(ros2agnocast): add R2A service plugin template",
+      "created_at": "2026-03-03T06:25:46Z",
+      "closed_at": "2026-04-04T16:18:19Z",
+      "merged_at": "2026-04-04T16:18:19Z",
       "user": "bdm-k"
     },
     {
       "id": 3342825739,
       "number": 1143,
       "state": "open",
-      "title": "reuse topic_local_id",
+      "title": "refactor(kmod): reuse topic_local_id",
       "created_at": "2026-03-02T06:53:24Z",
       "closed_at": null,
       "merged_at": null,
@@ -141,20 +4541,20 @@
     {
       "id": 3335752411,
       "number": 1131,
-      "state": "open",
+      "state": "closed",
       "title": "fix(kmod): add error handling for large `mempool_size_gb`",
       "created_at": "2026-02-27T13:29:43Z",
-      "closed_at": null,
+      "closed_at": "2026-03-06T02:13:31Z",
       "merged_at": null,
       "user": "Koichi98"
     },
     {
       "id": 3335350910,
       "number": 1128,
-      "state": "open",
+      "state": "closed",
       "title": "feat(agnocast commandline): research and add supportable commandline args",
       "created_at": "2026-02-27T11:32:38Z",
-      "closed_at": null,
+      "closed_at": "2026-05-07T12:36:30Z",
       "merged_at": null,
       "user": "PeterWrighten"
     },
@@ -421,10 +4821,10 @@
     {
       "id": 3319751396,
       "number": 1099,
-      "state": "open",
+      "state": "closed",
       "title": "demo: R2A service bridge",
       "created_at": "2026-02-24T09:38:10Z",
-      "closed_at": null,
+      "closed_at": "2026-04-07T09:42:41Z",
       "merged_at": null,
       "user": "bdm-k"
     },
@@ -1361,11 +5761,11 @@
     {
       "id": 3249222553,
       "number": 1001,
-      "state": "open",
+      "state": "closed",
       "title": "test(agnocastlib): add unit tests for node base",
       "created_at": "2026-02-05T08:58:54Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-05-08T06:01:57Z",
+      "merged_at": "2026-05-08T06:01:57Z",
       "user": "Koichi98"
     },
     {
@@ -1501,10 +5901,10 @@
     {
       "id": 3234443196,
       "number": 987,
-      "state": "open",
+      "state": "closed",
       "title": "[Not for merged] backport: jazzy support for 2.1.2",
       "created_at": "2026-02-02T01:19:39Z",
-      "closed_at": null,
+      "closed_at": "2026-03-05T08:41:36Z",
       "merged_at": null,
       "user": "sykwer"
     },
@@ -2572,7 +6972,7 @@
       "id": 3125686618,
       "number": 872,
       "state": "closed",
-      "title": "feat(agnocastlib)[needs major version update]:  enable bridge function",
+      "title": "feat(agnocastlib):  enable bridge function",
       "created_at": "2025-12-23T10:40:28Z",
       "closed_at": "2025-12-24T02:24:18Z",
       "merged_at": "2025-12-24T02:24:18Z",
@@ -2671,11 +7071,11 @@
     {
       "id": 3116806505,
       "number": 862,
-      "state": "open",
+      "state": "closed",
       "title": "refactor(agnocastlib): hide message types used in service/client communication",
       "created_at": "2025-12-19T08:32:02Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-04T10:33:23Z",
+      "merged_at": "2026-04-04T10:33:23Z",
       "user": "bdm-k"
     },
     {

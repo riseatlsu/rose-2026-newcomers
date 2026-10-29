@@ -148,9 +148,11 @@ def parse_owner_repo(row: dict):
 # =========================
 # 3) REST + GRAPHQL FETCH
 # =========================
+REQUEST_TIMEOUT = 30  # seconds - requests has no default timeout and will hang forever without one
+
 def fetch_rest(url, params=None):
     time.sleep(REQUEST_SLEEP)
-    r = requests.get(url, headers=HEADERS_REST, params=params)
+    r = requests.get(url, headers=HEADERS_REST, params=params, timeout=REQUEST_TIMEOUT)
     if r.status_code == 200:
         return r.json()
     print(f"[REST] {r.status_code} for {url} :: {r.text[:200]}")
@@ -158,7 +160,7 @@ def fetch_rest(url, params=None):
 
 def fetch_gql(query: str, variables: dict):
     time.sleep(REQUEST_SLEEP)
-    r = requests.post(GRAPHQL_URL, headers=HEADERS_GQL, json={"query": query, "variables": variables})
+    r = requests.post(GRAPHQL_URL, headers=HEADERS_GQL, json={"query": query, "variables": variables}, timeout=REQUEST_TIMEOUT)
     if r.status_code == 200:
         payload = r.json()
         if "errors" in payload:
@@ -255,7 +257,7 @@ def fetch_code_of_conduct(owner, repo):
             content_url = r["download_url"]
             file_size = r.get("size")
             time.sleep(REQUEST_SLEEP)
-            cr = requests.get(content_url, headers=HEADERS_REST)
+            cr = requests.get(content_url, headers=HEADERS_REST, timeout=REQUEST_TIMEOUT)
             if cr.status_code == 200:
                 return {"found": True, "path": path, "download_url": content_url, "preview": cr.text[:500], "size": file_size}
             return {"found": True, "path": path, "download_url": content_url, "preview": None, "size": file_size}
@@ -618,7 +620,7 @@ def fetch_weekly_commit_activity(owner, repo, retries=6, delay=10):
     url = f"https://api.github.com/repos/{owner}/{repo}/stats/commit_activity"
     for attempt in range(retries):
         time.sleep(REQUEST_SLEEP)
-        r = requests.get(url, headers=HEADERS_REST)
+        r = requests.get(url, headers=HEADERS_REST, timeout=REQUEST_TIMEOUT)
         if r.status_code == 200:
             data = r.json() or []
             # normalize weeks into readable date
@@ -683,11 +685,113 @@ def get_missing(repo_dir: str):
             missing.append(f)
     return missing
 
+def refresh_first_commits_if_stale(owner: str, repo: str, repo_dir: str):
+    """
+    Incrementally update first_commits_by_author.json when commits.json has
+    authors the cache doesn't know about yet - i.e. the cache was built
+    before that author's first commit to the repo existed, and has gone
+    stale in the meantime. get_missing()/REQUIRED_FILES only detects a file
+    that's entirely ABSENT; it can't see a file that exists but is out of
+    date, which is exactly how this one silently goes wrong. Found 2026-09-24:
+    332/1,624 true newcomers across the dataset had a stale/missing entry
+    here (docs/PIPELINE_METHODS.md has the full writeup).
+
+    Called for every repo on every run whenever the file already exists (the
+    normal missing-file path below still handles a repo where it's absent).
+    An author's earliest commit is immutable once correctly recorded, so
+    existing entries are reused as-is - only genuinely new authors trigger
+    an API call (via fetch_commit_detail), keeping this cheap on repeat runs.
+    """
+    fcba_path = os.path.join(repo_dir, "first_commits_by_author.json")
+    commits_path = os.path.join(repo_dir, "commits.json")
+
+    if not os.path.exists(fcba_path) or not os.path.exists(commits_path):
+        return
+
+    try:
+        existing = load_snapshot_data(fcba_path)
+        commits = load_snapshot_data(commits_path)
+    except Exception:
+        return
+
+    if not isinstance(existing, list) or not isinstance(commits, list):
+        return
+
+    known_authors = {e.get("author") for e in existing if isinstance(e, dict)}
+
+    from collections import defaultdict
+    commits_by_new_author = defaultdict(list)
+    for c in commits:
+        if not isinstance(c, dict):
+            continue
+        author = c.get("author_login") or c.get("author", "unknown")
+        if author and author not in known_authors:
+            commits_by_new_author[author].append(c)
+
+    if not commits_by_new_author:
+        return
+
+    print(f"[REFRESH] {owner}/{repo}: first_commits_by_author.json cache is stale, "
+          f"{len(commits_by_new_author)} new author(s) found")
+
+    new_entries = []
+    for author, commits_list in commits_by_new_author.items():
+        try:
+            sorted_commits = sorted(commits_list, key=lambda x: x.get("date", ""))
+        except Exception:
+            sorted_commits = commits_list
+        if not sorted_commits:
+            continue
+
+        first = sorted_commits[0]
+        sha = first.get("sha")
+        commit_detail = fetch_commit_detail(owner, repo, sha) if sha else None
+
+        if commit_detail:
+            files = commit_detail.get("files", []) or []
+            files_count = commit_detail.get("files_changed", 0) or 0
+            total_additions = int(commit_detail.get("stats", {}).get("additions", 0) or 0)
+            total_deletions = int(commit_detail.get("stats", {}).get("deletions", 0) or 0)
+        else:
+            files, files_count, total_additions, total_deletions = [], 0, 0, 0
+
+        commit_type, _ = classify_from_files_v2(files)
+        new_entries.append({
+            "author": author,
+            "date": first.get("date"),
+            "sha": sha,
+            "message": first.get("message"),
+            "files_changed": files_count,
+            "additions": total_additions,
+            "deletions": total_deletions,
+            "commit_type": commit_type,
+            "files": files,
+        })
+
+    save_snapshot_json(
+        existing + new_entries,
+        fcba_path,
+        meta={
+            "source": "derived+rest",
+            "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
+            "owner": owner,
+            "repo": repo,
+            "refreshed_at": utc_now_iso(),
+            "refresh_note": f"incrementally added {len(new_entries)} author(s) missing from a prior stale cache",
+        },
+    )
+    print(f"[OK] refreshed first_commits_by_author.json for {owner}/{repo}: +{len(new_entries)} author(s)")
+
+
 def process_repo(owner: str, repo: str):
     repo_dir = os.path.join(OUT_ROOT, f"{owner}__{repo}")
     os.makedirs(repo_dir, exist_ok=True)
 
     missing = get_missing(repo_dir)
+
+    if "first_commits_by_author.json" not in missing:
+        refresh_first_commits_if_stale(owner, repo, repo_dir)
+
     if not missing:
         print(f"[SKIP] {owner}/{repo} already complete")
         return

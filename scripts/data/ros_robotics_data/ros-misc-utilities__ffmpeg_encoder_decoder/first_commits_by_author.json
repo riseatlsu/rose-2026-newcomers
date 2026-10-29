@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:59:46Z",
+    "fetched_at": "2026-09-24T14:52:12Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-misc-utilities",
-    "repo": "ffmpeg_encoder_decoder"
+    "repo": "ffmpeg_encoder_decoder",
+    "refreshed_at": "2026-09-24T14:52:12Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -268,6 +270,42 @@
           "raw_url": "https://github.com/ros-misc-utilities/ffmpeg_encoder_decoder/raw/04ae6493d1f4bda793bb0345ade7d45029fd8a8e/CMakeLists.txt",
           "contents_url": "https://api.github.com/repos/ros-misc-utilities/ffmpeg_encoder_decoder/contents/CMakeLists.txt?ref=04ae6493d1f4bda793bb0345ade7d45029fd8a8e",
           "patch": "@@ -16,7 +16,13 @@\n cmake_minimum_required(VERSION 3.16)\n project(ffmpeg_encoder_decoder)\n \n-add_compile_options(-Wall -Wextra -Wpedantic -Werror)\n+add_compile_options(-Wall -Wextra -Wpedantic)\n+if(${CMAKE_VERSION} VERSION_GREATER_EQUAL \"3.24.0\")\n+  option(CMAKE_COMPILE_WARNING_AS_ERROR \"Treat compiler warnings as errors.\" ON)\n+  mark_as_advanced(CMAKE_COMPILE_WARNING_AS_ERROR)\n+else()\n+  add_compile_options(-Werror)\n+endif()\n \n # find dependencies\n find_package(ament_cmake REQUIRED)\n@@ -148,4 +154,4 @@ ament_export_include_directories(include)\n ament_export_libraries(${PROJECT_NAME})\n ament_export_targets(${PROJECT_NAME}Targets HAS_LIBRARY_TARGET)\n \n-ament_package(CONFIG_EXTRAS cmake/${PROJECT_NAME}-extras.cmake.in)\n\\ No newline at end of file\n+ament_package(CONFIG_EXTRAS cmake/${PROJECT_NAME}-extras.cmake.in)"
+        }
+      ]
+    },
+    {
+      "author": "alistair-english",
+      "date": "2026-03-09T05:13:55Z",
+      "sha": "333cb93fdf8a600f7326f82f5ddb2cc3e4a4dac7",
+      "message": "preserve PKG_CONFIG_PATH instead of overwriting it\n\nSigned-off-by: Alistair English <alistair.e@greenforgelabs.com.au>",
+      "files_changed": 2,
+      "additions": 4,
+      "deletions": 17,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "0974fe8105bf7ff4d46a2b8107d3df4e6c3aee84",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 16,
+          "changes": 17,
+          "blob_url": "https://github.com/ros-misc-utilities/ffmpeg_encoder_decoder/blob/333cb93fdf8a600f7326f82f5ddb2cc3e4a4dac7/CMakeLists.txt",
+          "raw_url": "https://github.com/ros-misc-utilities/ffmpeg_encoder_decoder/raw/333cb93fdf8a600f7326f82f5ddb2cc3e4a4dac7/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-misc-utilities/ffmpeg_encoder_decoder/contents/CMakeLists.txt?ref=333cb93fdf8a600f7326f82f5ddb2cc3e4a4dac7",
+          "patch": "@@ -40,9 +40,9 @@ set(FFMPEG_PKGCONFIG \"\" CACHE STRING \"extra path to pkgconfig\")\n if(\"${FFMPEG_PKGCONFIG}\" STREQUAL \"\")\n else()\n   message(WARNING \"using FFMPEG package from ${FFMPEG_PKGCONFIG}\")\n+  set(ENV{PKG_CONFIG_PATH} \"${FFMPEG_PKGCONFIG}:$ENV{PKG_CONFIG_PATH}\")\n endif()\n \n-set(ENV{PKG_CONFIG_PATH} ${FFMPEG_PKGCONFIG})\n find_package(PkgConfig REQUIRED)\n \n pkg_check_modules(LIBAV REQUIRED IMPORTED_TARGET\n@@ -51,21 +51,6 @@ pkg_check_modules(LIBAV REQUIRED IMPORTED_TARGET\n     libswscale\n     libavutil)\n \n-\n-set(FFMPEG_PKGCONFIG \"\" CACHE STRING \"extra path to pkgconfig\")\n-if(\"${FFMPEG_PKGCONFIG}\" STREQUAL \"\")\n-else()\n-  message(WARNING \"using FFMPEG package from ${FFMPEG_PKGCONFIG}\")\n-endif()\n-\n-set(ENV{PKG_CONFIG_PATH} ${FFMPEG_PKGCONFIG})\n-find_package(PkgConfig REQUIRED)\n-pkg_check_modules(LIBAV REQUIRED IMPORTED_TARGET\n-    libavcodec\n-    libswresample\n-    libswscale\n-    libavutil)\n-\n if(LIBAV_libavcodec_VERSION VERSION_GREATER_EQUAL 60.0.0)\n   add_definitions(-DUSE_AV_FLAGS)\n endif()"
+        },
+        {
+          "sha": "4a6fbd9b3a1f95f23d5c7437caf0309929584817",
+          "filename": "cmake/ffmpeg_encoder_decoder-extras.cmake.in",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "blob_url": "https://github.com/ros-misc-utilities/ffmpeg_encoder_decoder/blob/333cb93fdf8a600f7326f82f5ddb2cc3e4a4dac7/cmake%2Fffmpeg_encoder_decoder-extras.cmake.in",
+          "raw_url": "https://github.com/ros-misc-utilities/ffmpeg_encoder_decoder/raw/333cb93fdf8a600f7326f82f5ddb2cc3e4a4dac7/cmake%2Fffmpeg_encoder_decoder-extras.cmake.in",
+          "contents_url": "https://api.github.com/repos/ros-misc-utilities/ffmpeg_encoder_decoder/contents/cmake%2Fffmpeg_encoder_decoder-extras.cmake.in?ref=333cb93fdf8a600f7326f82f5ddb2cc3e4a4dac7",
+          "patch": "@@ -1,5 +1,7 @@\n set(FFMPEG_PKGCONFIG \"\" CACHE STRING \"extra path to pkgconfig\")\n-set(ENV{PKG_CONFIG_PATH} ${FFMPEG_PKGCONFIG})\n+if(NOT \"${FFMPEG_PKGCONFIG}\" STREQUAL \"\")\n+  set(ENV{PKG_CONFIG_PATH} \"${FFMPEG_PKGCONFIG}:$ENV{PKG_CONFIG_PATH}\")\n+endif()\n \n find_package(PkgConfig REQUIRED)\n "
         }
       ]
     }

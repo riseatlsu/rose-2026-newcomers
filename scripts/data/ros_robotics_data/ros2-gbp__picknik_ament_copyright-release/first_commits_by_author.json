@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:58:01Z",
+    "fetched_at": "2026-09-24T14:52:44Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2-gbp",
-    "repo": "picknik_ament_copyright-release"
+    "repo": "picknik_ament_copyright-release",
+    "refreshed_at": "2026-09-24T14:52:44Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -148,6 +150,30 @@
           "raw_url": "https://github.com/ros2-gbp/picknik_ament_copyright-release/raw/e422fc5d0e339276647fb8addfa95111abdaf00e/tracks.yaml",
           "contents_url": "https://api.github.com/repos/ros2-gbp/picknik_ament_copyright-release/contents/tracks.yaml?ref=e422fc5d0e339276647fb8addfa95111abdaf00e",
           "patch": "@@ -0,0 +1 @@\n+tracks: {}"
+        }
+      ]
+    },
+    {
+      "author": "sloretz",
+      "date": "2026-04-29T20:31:12Z",
+      "sha": "62bc95125784fc07c6667cc014fde4cf18ed1ffc",
+      "message": "Update lyrical track to release the same version as the source distribution.",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "4e41f58054f32f3f9531fde4628d9ab2b8329f92",
+          "filename": "tracks.yaml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2-gbp/picknik_ament_copyright-release/blob/62bc95125784fc07c6667cc014fde4cf18ed1ffc/tracks.yaml",
+          "raw_url": "https://github.com/ros2-gbp/picknik_ament_copyright-release/raw/62bc95125784fc07c6667cc014fde4cf18ed1ffc/tracks.yaml",
+          "contents_url": "https://api.github.com/repos/ros2-gbp/picknik_ament_copyright-release/contents/tracks.yaml?ref=62bc95125784fc07c6667cc014fde4cf18ed1ffc",
+          "patch": "@@ -182,7 +182,8 @@ tracks:\n     ros_distro: lyrical\n     vcs_type: git\n     vcs_uri: git@github.com:PickNikRobotics/picknik_ament_copyright.git\n-    version: :{auto}\n+    version: 0.0.2\n+    version_saved: :{auto}\n   rolling:\n     actions:\n     - bloom-export-upstream :{vcs_local_uri} :{vcs_type} --tag :{release_tag} --display-uri"
         }
       ]
     }

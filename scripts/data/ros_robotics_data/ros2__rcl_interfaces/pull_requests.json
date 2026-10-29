@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:37:24Z",
+    "fetched_at": "2026-10-12T15:06:37Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -9,12 +9,162 @@
   },
   "data": [
     {
+      "id": 4714103813,
+      "number": 204,
+      "state": "closed",
+      "title": "Remove ament_export_include_directories call from test_msgs",
+      "created_at": "2026-10-02T08:00:08Z",
+      "closed_at": "2026-10-05T08:08:04Z",
+      "merged_at": "2026-10-05T08:08:04Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4618306832,
+      "number": 202,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:26:12Z",
+      "closed_at": "2026-10-01T01:52:06Z",
+      "merged_at": "2026-10-01T01:52:06Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 3992738397,
+      "number": 200,
+      "state": "closed",
+      "title": "use C++ 20 in default.",
+      "created_at": "2026-07-05T05:26:32Z",
+      "closed_at": "2026-07-09T08:33:22Z",
+      "merged_at": "2026-07-09T08:33:21Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3760534528,
+      "number": 199,
+      "state": "open",
+      "title": "fix package.xml deps",
+      "created_at": "2026-05-28T07:57:45Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "jay-sridharan"
+    },
+    {
+      "id": 3662502839,
+      "number": 198,
+      "state": "closed",
+      "title": "Actually build the new graph description messages (backport #192)",
+      "created_at": "2026-05-11T15:01:13Z",
+      "closed_at": "2026-05-13T08:35:06Z",
+      "merged_at": "2026-05-13T08:35:06Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3642761969,
+      "number": 197,
+      "state": "closed",
+      "title": "fix(test_msgs): add missing find_package for ament_cmake_mypy",
+      "created_at": "2026-05-07T11:36:23Z",
+      "closed_at": "2026-05-14T21:03:10Z",
+      "merged_at": "2026-05-14T21:03:10Z",
+      "user": "esteve"
+    },
+    {
+      "id": 3606428414,
+      "number": 195,
+      "state": "closed",
+      "title": "Actually build the new graph description messages (backport #192 humble)",
+      "created_at": "2026-04-30T04:47:12Z",
+      "closed_at": "2026-05-13T08:42:55Z",
+      "merged_at": "2026-05-13T08:42:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3606428164,
+      "number": 194,
+      "state": "closed",
+      "title": "Actually build the new graph description messages (backport #192 jazzy)",
+      "created_at": "2026-04-30T04:47:06Z",
+      "closed_at": "2026-05-11T14:55:48Z",
+      "merged_at": "2026-05-11T14:55:48Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3606427841,
+      "number": 193,
+      "state": "closed",
+      "title": "Actually build the new graph description messages (backport #192 kilted)",
+      "created_at": "2026-04-30T04:47:00Z",
+      "closed_at": "2026-05-11T14:55:41Z",
+      "merged_at": "2026-05-11T14:55:41Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3598037685,
+      "number": 192,
+      "state": "closed",
+      "title": "Actually build the new graph description messages",
+      "created_at": "2026-04-28T19:19:39Z",
+      "closed_at": "2026-04-30T04:46:28Z",
+      "merged_at": "2026-04-30T04:46:28Z",
+      "user": "emersonknapp"
+    },
+    {
+      "id": 3515139843,
+      "number": 191,
+      "state": "closed",
+      "title": "Add Graph description messages to rosgraph_msgs (backport #188 kilted)",
+      "created_at": "2026-04-10T17:11:07Z",
+      "closed_at": "2026-04-14T14:01:11Z",
+      "merged_at": "2026-04-14T14:01:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3515139445,
+      "number": 190,
+      "state": "closed",
+      "title": "Add Graph description messages to rosgraph_msgs (backport #188 jazzy)",
+      "created_at": "2026-04-10T17:11:00Z",
+      "closed_at": "2026-04-14T13:03:23Z",
+      "merged_at": "2026-04-14T13:03:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3515138698,
+      "number": 189,
+      "state": "closed",
+      "title": "Add Graph description messages to rosgraph_msgs (backport #188 humble)",
+      "created_at": "2026-04-10T17:10:54Z",
+      "closed_at": "2026-05-11T14:58:27Z",
+      "merged_at": "2026-05-11T14:58:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3416626013,
+      "number": 188,
+      "state": "closed",
+      "title": "Add Graph description messages to rosgraph_msgs",
+      "created_at": "2026-03-18T19:38:58Z",
+      "closed_at": "2026-04-08T17:10:24Z",
+      "merged_at": "2026-04-08T17:10:24Z",
+      "user": "emersonknapp"
+    },
+    {
+      "id": 3396477060,
+      "number": 187,
+      "state": "closed",
+      "title": "[test_msgs] Add ament_cmake_mypy",
+      "created_at": "2026-03-13T18:17:07Z",
+      "closed_at": "2026-03-15T03:33:50Z",
+      "merged_at": "2026-03-15T03:33:50Z",
+      "user": "InvincibleRMC"
+    },
+    {
       "id": 3308058277,
       "number": 186,
-      "state": "open",
+      "state": "closed",
       "title": "Add 'executor_type' and 'thread_num' to LoadNode",
       "created_at": "2026-02-20T14:10:47Z",
-      "closed_at": null,
+      "closed_at": "2026-06-09T09:57:47Z",
       "merged_at": null,
       "user": "armaho"
     },
@@ -36,7 +186,7 @@
       "created_at": "2025-08-30T13:51:23Z",
       "closed_at": null,
       "merged_at": null,
-      "user": "Rahul-K-A"
+      "user": "rahul-k-a"
     },
     {
       "id": 2645894510,

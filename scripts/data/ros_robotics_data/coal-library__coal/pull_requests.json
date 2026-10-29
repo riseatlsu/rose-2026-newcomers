@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T13:04:52Z",
+    "fetched_at": "2026-10-12T15:21:54Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "coal-library",
@@ -9,13 +9,763 @@
   },
   "data": [
     {
-      "id": 3319783422,
-      "number": 813,
+      "id": 4828039603,
+      "number": 905,
       "state": "open",
-      "title": "Enhance patch simplifier",
-      "created_at": "2026-02-24T09:45:06Z",
+      "title": "Add a dedicated capsule-box distance routine",
+      "created_at": "2026-10-12T10:21:31Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "quentinll"
+    },
+    {
+      "id": 4809928268,
+      "number": 904,
+      "state": "open",
+      "title": "fix(mesh_loader): offset triangle indices for nodes with multiple meshes",
+      "created_at": "2026-10-10T08:35:37Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Megaa177"
+    },
+    {
+      "id": 4783487382,
+      "number": 901,
+      "state": "closed",
+      "title": "serialization: fix typo in patch serialization",
+      "created_at": "2026-10-08T07:36:14Z",
+      "closed_at": "2026-10-08T11:45:28Z",
+      "merged_at": "2026-10-08T11:45:28Z",
+      "user": "lmontaut"
+    },
+    {
+      "id": 4759663811,
+      "number": 900,
+      "state": "closed",
+      "title": "pre-commit: Apply hooks",
+      "created_at": "2026-10-06T13:48:03Z",
+      "closed_at": "2026-10-07T07:34:47Z",
+      "merged_at": "2026-10-07T07:34:47Z",
+      "user": "j-matheron"
+    },
+    {
+      "id": 4751559887,
+      "number": 899,
+      "state": "closed",
+      "title": "[pre-commit.ci] pre-commit autoupdate",
+      "created_at": "2026-10-05T22:33:38Z",
+      "closed_at": "2026-10-06T14:32:56Z",
+      "merged_at": null,
+      "user": "pre-commit-ci[bot]"
+    },
+    {
+      "id": 4702988412,
+      "number": 898,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-10-01T11:25:07Z",
+      "closed_at": "2026-10-02T12:16:09Z",
+      "merged_at": "2026-10-02T12:16:09Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 4692468575,
+      "number": 897,
+      "state": "closed",
+      "title": "Fix compiler > 2 migration and move contributing.md",
+      "created_at": "2026-09-30T15:20:43Z",
+      "closed_at": "2026-09-30T20:57:02Z",
+      "merged_at": "2026-09-30T20:57:02Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 4610632068,
+      "number": 896,
+      "state": "closed",
+      "title": "Add Bazel (bzlmod) build for the core coal library",
+      "created_at": "2026-09-23T06:50:45Z",
+      "closed_at": "2026-09-23T10:47:29Z",
+      "merged_at": null,
+      "user": "manumerous"
+    },
+    {
+      "id": 4603346736,
+      "number": 895,
+      "state": "closed",
+      "title": "Fix misuse of `static` in the getShapeSupport(Box) method",
+      "created_at": "2026-09-22T14:34:29Z",
+      "closed_at": "2026-09-25T16:49:55Z",
+      "merged_at": "2026-09-25T16:49:55Z",
+      "user": "SeanCurtis-TRI"
+    },
+    {
+      "id": 4556806281,
+      "number": 893,
+      "state": "closed",
+      "title": "nanobind: Add fixes to allow pinocchio's binding portage",
+      "created_at": "2026-09-17T09:23:16Z",
+      "closed_at": "2026-09-17T16:44:29Z",
+      "merged_at": "2026-09-17T16:44:29Z",
+      "user": "j-matheron"
+    },
+    {
+      "id": 4525004099,
+      "number": 892,
+      "state": "closed",
+      "title": "ci nix: limit concurrent builds",
+      "created_at": "2026-09-14T09:40:39Z",
+      "closed_at": "2026-09-14T11:34:00Z",
+      "merged_at": "2026-09-14T11:34:00Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 4474491774,
+      "number": 891,
+      "state": "closed",
+      "title": "Improve contributing guide, add an AI-assisted policy and a code of conduct",
+      "created_at": "2026-09-08T13:01:25Z",
+      "closed_at": "2026-09-09T07:50:53Z",
+      "merged_at": "2026-09-09T07:50:52Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 4412543018,
+      "number": 890,
+      "state": "closed",
+      "title": "Close the unbalanced diagnostic push in narrowphase.h",
+      "created_at": "2026-09-01T13:20:25Z",
+      "closed_at": "2026-09-01T15:28:57Z",
+      "merged_at": "2026-09-01T15:28:57Z",
+      "user": "rjoomen"
+    },
+    {
+      "id": 4410862296,
+      "number": 889,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-09-01T09:47:45Z",
+      "closed_at": "2026-09-08T09:21:20Z",
+      "merged_at": "2026-09-08T09:21:20Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 4409762420,
+      "number": 888,
+      "state": "closed",
+      "title": "build(deps): bump prefix-dev/setup-pixi from 0.10.0 to 0.10.2",
+      "created_at": "2026-09-01T07:28:43Z",
+      "closed_at": "2026-09-01T09:12:07Z",
+      "merged_at": "2026-09-01T09:12:07Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4371820371,
+      "number": 887,
+      "state": "closed",
+      "title": "nix: update eigenpy cache",
+      "created_at": "2026-08-27T00:50:17Z",
+      "closed_at": "2026-08-27T09:12:10Z",
+      "merged_at": "2026-08-27T09:12:09Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 4355741592,
+      "number": 886,
+      "state": "open",
+      "title": "Replace undefined pointer arithmetic in octree b1/b2 with a node handle",
+      "created_at": "2026-08-25T08:08:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "rjoomen"
+    },
+    {
+      "id": 4352235700,
+      "number": 885,
+      "state": "open",
+      "title": "Fix specialized shape to shape min distance update and enable_signed_distance flag ",
+      "created_at": "2026-08-24T20:42:33Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mjd3"
+    },
+    {
+      "id": 4303712449,
+      "number": 884,
+      "state": "closed",
+      "title": "Fix ContactPatchResult::swapObjects normal and point indexing",
+      "created_at": "2026-08-18T10:25:57Z",
+      "closed_at": "2026-09-14T21:06:00Z",
+      "merged_at": "2026-09-14T21:06:00Z",
+      "user": "rjoomen"
+    },
+    {
+      "id": 4183101813,
+      "number": 882,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-08-01T07:57:41Z",
+      "closed_at": "2026-08-28T12:07:11Z",
+      "merged_at": "2026-08-28T12:07:11Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 4183000968,
+      "number": 881,
+      "state": "closed",
+      "title": "build(deps): bump tarides/changelog-check-action from 3 to 4",
+      "created_at": "2026-08-01T07:25:53Z",
+      "closed_at": "2026-08-28T19:51:36Z",
+      "merged_at": "2026-08-28T19:51:36Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4182998352,
+      "number": 880,
+      "state": "closed",
+      "title": "build(deps): bump actions/setup-python from 6 to 7",
+      "created_at": "2026-08-01T07:25:06Z",
+      "closed_at": "2026-09-08T13:00:49Z",
+      "merged_at": "2026-09-08T13:00:49Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4110824778,
+      "number": 879,
+      "state": "open",
+      "title": "Fix hfield transform",
+      "created_at": "2026-07-22T18:42:45Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "conlain-k"
+    },
+    {
+      "id": 4002003129,
+      "number": 878,
+      "state": "closed",
+      "title": "[pre-commit.ci] pre-commit autoupdate",
+      "created_at": "2026-07-06T20:38:44Z",
+      "closed_at": "2026-07-07T07:54:42Z",
+      "merged_at": "2026-07-07T07:54:42Z",
+      "user": "pre-commit-ci[bot]"
+    },
+    {
+      "id": 3971157453,
+      "number": 877,
+      "state": "closed",
+      "title": "flake.lock: Update",
+      "created_at": "2026-07-01T13:40:20Z",
+      "closed_at": "2026-07-01T14:36:07Z",
+      "merged_at": "2026-07-01T14:36:07Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 3969331894,
+      "number": 876,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-07-01T08:49:59Z",
+      "closed_at": "2026-07-02T12:47:29Z",
+      "merged_at": "2026-07-02T12:47:29Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 3968845532,
+      "number": 875,
+      "state": "closed",
+      "title": "build(deps): bump prefix-dev/setup-pixi from 0.9.6 to 0.10.0",
+      "created_at": "2026-07-01T07:26:07Z",
+      "closed_at": "2026-07-01T20:11:58Z",
+      "merged_at": "2026-07-01T20:11:58Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3968845181,
+      "number": 874,
+      "state": "closed",
+      "title": "build(deps): bump actions/cache from 5 to 6",
+      "created_at": "2026-07-01T07:26:03Z",
+      "closed_at": "2026-07-02T07:36:02Z",
+      "merged_at": "2026-07-02T07:36:02Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3968844665,
+      "number": 873,
+      "state": "closed",
+      "title": "build(deps): bump actions/checkout from 6 to 7",
+      "created_at": "2026-07-01T07:25:57Z",
+      "closed_at": "2026-07-02T00:48:35Z",
+      "merged_at": "2026-07-02T00:48:35Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3963005356,
+      "number": 872,
+      "state": "closed",
+      "title": "Improve pixi build version management",
+      "created_at": "2026-06-30T12:08:27Z",
+      "closed_at": "2026-06-30T13:55:49Z",
+      "merged_at": "2026-06-30T13:55:49Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 3957633453,
+      "number": 871,
+      "state": "closed",
+      "title": "Merge tag 'v3.0.4' into devel",
+      "created_at": "2026-06-29T17:43:46Z",
+      "closed_at": "2026-06-30T09:49:54Z",
+      "merged_at": "2026-06-30T09:49:54Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 3918573397,
+      "number": 869,
+      "state": "closed",
+      "title": "Declare boost needed components",
+      "created_at": "2026-06-23T09:08:17Z",
+      "closed_at": "2026-06-23T11:02:14Z",
+      "merged_at": "2026-06-23T11:02:14Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 3838095430,
+      "number": 865,
+      "state": "closed",
+      "title": "Use VS2022 in CI",
+      "created_at": "2026-06-10T09:03:52Z",
+      "closed_at": "2026-06-10T11:15:07Z",
+      "merged_at": "2026-06-10T11:15:07Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 3784437593,
+      "number": 864,
+      "state": "closed",
+      "title": "build(deps): bump prefix-dev/setup-pixi from 0.9.5 to 0.9.6",
+      "created_at": "2026-06-01T23:46:01Z",
+      "closed_at": "2026-06-02T07:59:06Z",
+      "merged_at": "2026-06-02T07:59:06Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3784437196,
+      "number": 863,
+      "state": "closed",
+      "title": "build(deps): bump ros-industrial/industrial_ci from f3c2dc8b4a9e6215f9c00f83e86ca0692970f81d to 125164b9f1883cdf1858897a7146d1bebf2be5c6",
+      "created_at": "2026-06-01T23:45:53Z",
+      "closed_at": "2026-06-02T13:31:26Z",
+      "merged_at": "2026-06-02T13:31:26Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3780224041,
+      "number": 862,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-06-01T10:20:59Z",
+      "closed_at": "2026-06-01T15:01:05Z",
+      "merged_at": "2026-06-01T15:01:05Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 3722634127,
+      "number": 861,
+      "state": "closed",
+      "title": "Bump",
+      "created_at": "2026-05-21T10:07:20Z",
+      "closed_at": "2026-05-21T10:07:35Z",
+      "merged_at": null,
+      "user": "nim65s"
+    },
+    {
+      "id": 3710123015,
+      "number": 860,
+      "state": "closed",
+      "title": "collision-data: fix disp in QueryRequest",
+      "created_at": "2026-05-19T15:47:48Z",
+      "closed_at": "2026-05-19T20:39:18Z",
+      "merged_at": "2026-05-19T20:39:18Z",
+      "user": "lmontaut"
+    },
+    {
+      "id": 3677860655,
+      "number": 859,
+      "state": "closed",
+      "title": "Enhance equal operator",
+      "created_at": "2026-05-13T17:19:21Z",
+      "closed_at": "2026-05-17T10:14:16Z",
+      "merged_at": "2026-05-17T10:14:16Z",
+      "user": "lmontaut"
+    },
+    {
+      "id": 3677258568,
+      "number": 858,
+      "state": "open",
+      "title": "Improve the performances of BVH-BVH collision detection",
+      "created_at": "2026-05-13T15:33:14Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "lmontaut"
+    },
+    {
+      "id": 3655210795,
+      "number": 856,
+      "state": "closed",
+      "title": "Collision data: fix equality operator",
+      "created_at": "2026-05-09T15:41:11Z",
+      "closed_at": "2026-05-11T07:46:16Z",
+      "merged_at": "2026-05-11T07:46:16Z",
+      "user": "lmontaut"
+    },
+    {
+      "id": 3652544551,
+      "number": 855,
+      "state": "closed",
+      "title": "collision-data: add remap method and use it in serialization test",
+      "created_at": "2026-05-08T22:33:23Z",
+      "closed_at": "2026-05-09T08:45:54Z",
+      "merged_at": "2026-05-09T08:45:54Z",
+      "user": "lmontaut"
+    },
+    {
+      "id": 3648776520,
+      "number": 854,
+      "state": "closed",
+      "title": "Print collision data",
+      "created_at": "2026-05-08T09:54:08Z",
+      "closed_at": "2026-05-08T16:11:24Z",
+      "merged_at": "2026-05-08T16:11:24Z",
+      "user": "lmontaut"
+    },
+    {
+      "id": 3622733720,
+      "number": 852,
+      "state": "closed",
+      "title": "nix: switch to flakoboros",
+      "created_at": "2026-05-04T08:35:14Z",
+      "closed_at": "2026-05-08T13:39:44Z",
+      "merged_at": "2026-05-08T13:39:44Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 3613401911,
+      "number": 851,
+      "state": "closed",
+      "title": "build(deps): bump docker/build-push-action from 6 to 7",
+      "created_at": "2026-05-01T08:22:11Z",
+      "closed_at": "2026-05-02T10:48:05Z",
+      "merged_at": "2026-05-02T10:48:05Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3613401786,
+      "number": 850,
+      "state": "closed",
+      "title": "build(deps): bump ros-industrial/industrial_ci from 0f4bd2d1b926eac95fd6bc5bd1fcb3051a6e927d to c553397753252d630e88e7e91aa69c6c8a478ee0",
+      "created_at": "2026-05-01T08:22:07Z",
+      "closed_at": "2026-05-04T12:57:36Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3613263401,
+      "number": 849,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-05-01T07:25:28Z",
+      "closed_at": "2026-05-05T10:42:39Z",
+      "merged_at": "2026-05-05T10:42:39Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 3611195232,
+      "number": 848,
+      "state": "closed",
+      "title": "build: fix Boost dependency discovery on Ubuntu 26.04",
+      "created_at": "2026-04-30T19:58:00Z",
+      "closed_at": "2026-05-01T13:26:55Z",
+      "merged_at": null,
+      "user": "mjcarroll"
+    },
+    {
+      "id": 3610191741,
+      "number": 847,
+      "state": "closed",
+      "title": "perf: prefetch BVH children before BV-pair SAT in mesh-mesh traversal",
+      "created_at": "2026-04-30T16:36:33Z",
+      "closed_at": "2026-04-30T17:17:41Z",
+      "merged_at": null,
+      "user": "facontidavide"
+    },
+    {
+      "id": 3610174285,
+      "number": 846,
+      "state": "closed",
+      "title": "feat: add Möller 1997 boolean tri-tri fast path with test coverage",
+      "created_at": "2026-04-30T16:33:09Z",
+      "closed_at": "2026-05-13T15:50:25Z",
+      "merged_at": null,
+      "user": "facontidavide"
+    },
+    {
+      "id": 3610144332,
+      "number": 845,
+      "state": "closed",
+      "title": "feat: add SIMD convex support scanning with SoA cache",
+      "created_at": "2026-04-30T16:27:46Z",
+      "closed_at": "2026-05-13T15:52:37Z",
+      "merged_at": null,
+      "user": "facontidavide"
+    },
+    {
+      "id": 3610139665,
+      "number": 844,
+      "state": "closed",
+      "title": "ci: disable industrial_ci PRERELEASE",
+      "created_at": "2026-04-30T16:26:52Z",
+      "closed_at": "2026-05-04T12:54:43Z",
+      "merged_at": "2026-05-04T12:54:43Z",
+      "user": "ahoarau"
+    },
+    {
+      "id": 3610123006,
+      "number": 843,
+      "state": "closed",
+      "title": "perf: hoist GJKSolver out of mesh leaf-collision path",
+      "created_at": "2026-04-30T16:23:27Z",
+      "closed_at": "2026-05-13T15:50:42Z",
+      "merged_at": null,
+      "user": "facontidavide"
+    },
+    {
+      "id": 3610058688,
+      "number": 842,
+      "state": "closed",
+      "title": "perf: optimize oriented BV traversal (precompute transform, early exits)",
+      "created_at": "2026-04-30T16:12:29Z",
+      "closed_at": "2026-05-13T15:50:57Z",
+      "merged_at": null,
+      "user": "facontidavide"
+    },
+    {
+      "id": 3610035511,
+      "number": 841,
+      "state": "closed",
+      "title": "perf: devirtualize BVH traversal via templated collide/distance overloads",
+      "created_at": "2026-04-30T16:08:36Z",
+      "closed_at": "2026-05-13T15:52:51Z",
+      "merged_at": null,
+      "user": "facontidavide"
+    },
+    {
+      "id": 3609985475,
+      "number": 840,
+      "state": "closed",
+      "title": "perf: specialize RSS rectangle distance outputs",
+      "created_at": "2026-04-30T15:59:09Z",
+      "closed_at": "2026-05-13T15:51:15Z",
+      "merged_at": null,
+      "user": "facontidavide"
+    },
+    {
+      "id": 3609931660,
+      "number": 839,
+      "state": "closed",
+      "title": "build: enable native SIMD flags and no-interposition link for performance",
+      "created_at": "2026-04-30T15:49:37Z",
+      "closed_at": "2026-05-13T15:52:23Z",
+      "merged_at": null,
+      "user": "facontidavide"
+    },
+    {
+      "id": 3605639396,
+      "number": 838,
+      "state": "closed",
+      "title": "AI is taking our job (30% speed improvements)",
+      "created_at": "2026-04-30T00:11:32Z",
+      "closed_at": "2026-04-30T17:18:30Z",
+      "merged_at": null,
+      "user": "facontidavide"
+    },
+    {
+      "id": 3519271129,
+      "number": 834,
+      "state": "closed",
+      "title": "flake.lock: Update",
+      "created_at": "2026-04-12T11:32:43Z",
+      "closed_at": "2026-05-02T18:26:31Z",
+      "merged_at": null,
+      "user": "hrp2-14"
+    },
+    {
+      "id": 3509191882,
+      "number": 833,
+      "state": "closed",
+      "title": "Nanobind bindings : fix `shared_ptr<>` for BVH classes",
+      "created_at": "2026-04-09T14:41:22Z",
+      "closed_at": "2026-04-13T12:50:54Z",
+      "merged_at": "2026-04-13T12:50:54Z",
+      "user": "ManifoldFR"
+    },
+    {
+      "id": 3494921078,
+      "number": 830,
+      "state": "closed",
+      "title": "[pre-commit.ci] pre-commit autoupdate",
+      "created_at": "2026-04-06T20:49:08Z",
+      "closed_at": "2026-04-07T11:53:07Z",
+      "merged_at": "2026-04-07T11:53:07Z",
+      "user": "pre-commit-ci[bot]"
+    },
+    {
+      "id": 3475833064,
+      "number": 829,
+      "state": "closed",
+      "title": "build(deps): bump docker/login-action from 3 to 4",
+      "created_at": "2026-04-01T07:58:00Z",
+      "closed_at": "2026-04-01T23:24:21Z",
+      "merged_at": "2026-04-01T23:24:21Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3475832871,
+      "number": 828,
+      "state": "closed",
+      "title": "build(deps): bump cachix/cachix-action from 16 to 17",
+      "created_at": "2026-04-01T07:57:56Z",
+      "closed_at": "2026-04-02T14:48:44Z",
+      "merged_at": "2026-04-02T14:48:44Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3475832679,
+      "number": 827,
+      "state": "closed",
+      "title": "build(deps): bump docker/metadata-action from 5 to 6",
+      "created_at": "2026-04-01T07:57:53Z",
+      "closed_at": "2026-04-02T11:34:00Z",
+      "merged_at": "2026-04-02T11:33:59Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3475832462,
+      "number": 826,
+      "state": "closed",
+      "title": "build(deps): bump actions/create-github-app-token from 2 to 3",
+      "created_at": "2026-04-01T07:57:49Z",
+      "closed_at": "2026-04-02T07:58:27Z",
+      "merged_at": "2026-04-02T07:58:27Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3475832214,
+      "number": 825,
+      "state": "closed",
+      "title": "build(deps): bump prefix-dev/setup-pixi from 0.9.4 to 0.9.5",
+      "created_at": "2026-04-01T07:57:44Z",
+      "closed_at": "2026-04-01T12:51:07Z",
+      "merged_at": "2026-04-01T12:51:07Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3475498056,
+      "number": 824,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-04-01T06:25:55Z",
+      "closed_at": "2026-04-21T07:31:57Z",
+      "merged_at": "2026-04-21T07:31:57Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 3434365889,
+      "number": 822,
+      "state": "open",
+      "title": "Add GEOM_CUSTOM node type for user-defined shapes",
+      "created_at": "2026-03-23T14:32:44Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "rjoomen"
+    },
+    {
+      "id": 3419301365,
+      "number": 821,
+      "state": "closed",
+      "title": "Deactivate pixi build ci#629",
+      "created_at": "2026-03-19T10:20:28Z",
+      "closed_at": "2026-03-19T12:22:00Z",
+      "merged_at": "2026-03-19T12:22:00Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 3410041562,
+      "number": 820,
+      "state": "closed",
+      "title": "Add missing override specifiers",
+      "created_at": "2026-03-17T14:51:58Z",
+      "closed_at": "2026-03-24T09:46:32Z",
+      "merged_at": "2026-03-24T09:46:32Z",
+      "user": "rjoomen"
+    },
+    {
+      "id": 3408035704,
+      "number": 819,
+      "state": "closed",
+      "title": "Add missing calls to computeLocalAABB for internal objects",
+      "created_at": "2026-03-17T07:30:37Z",
+      "closed_at": "2026-03-17T09:35:43Z",
+      "merged_at": "2026-03-17T09:35:43Z",
+      "user": "rjoomen"
+    },
+    {
+      "id": 3389026419,
+      "number": 817,
+      "state": "closed",
+      "title": "flake.lock: Update",
+      "created_at": "2026-03-12T11:30:36Z",
+      "closed_at": "2026-03-14T21:45:02Z",
+      "merged_at": null,
+      "user": "hrp2-14"
+    },
+    {
+      "id": 3363486370,
+      "number": 816,
+      "state": "closed",
+      "title": "Fix condition for negative bounding volume check",
+      "created_at": "2026-03-06T11:44:13Z",
+      "closed_at": "2026-03-09T13:44:33Z",
+      "merged_at": "2026-03-09T13:44:32Z",
+      "user": "rjoomen"
+    },
+    {
+      "id": 3340252410,
+      "number": 815,
+      "state": "closed",
+      "title": "build(deps): bump actions/attest-build-provenance from 3 to 4",
+      "created_at": "2026-03-01T07:27:30Z",
+      "closed_at": "2026-03-16T11:52:46Z",
+      "merged_at": "2026-03-16T11:52:46Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3340100799,
+      "number": 814,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-03-01T05:53:36Z",
+      "closed_at": "2026-03-09T17:42:53Z",
+      "merged_at": "2026-03-09T17:42:53Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 3319783422,
+      "number": 813,
+      "state": "closed",
+      "title": "Enhance patch simplifier",
+      "created_at": "2026-02-24T09:45:06Z",
+      "closed_at": "2026-02-27T13:00:28Z",
+      "merged_at": "2026-02-27T13:00:28Z",
       "user": "lmontaut"
     },
     {

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T07:30:29Z",
+    "fetched_at": "2026-10-12T15:13:09Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -9,13 +9,573 @@
   },
   "data": [
     {
-      "id": 3301665333,
-      "number": 520,
+      "id": 4807266766,
+      "number": 586,
       "state": "open",
-      "title": "Surpressing multi-threaded process warning from flake8.",
-      "created_at": "2026-02-19T06:58:03Z",
+      "title": "Add FindPackageFile substitution for package-relative file paths",
+      "created_at": "2026-10-10T00:19:58Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "sujanchalla0510"
+    },
+    {
+      "id": 4798942214,
+      "number": 585,
+      "state": "open",
+      "title": "Load ROS node parameters from one YAML file with an optional namespace",
+      "created_at": "2026-10-09T10:03:37Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "KoksalBerkay"
+    },
+    {
+      "id": 4712965547,
+      "number": 584,
+      "state": "open",
+      "title": "Add `ros2 launch --dump-params` to export resolved node parameters",
+      "created_at": "2026-10-02T05:17:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "IdiotCoffee"
+    },
+    {
+      "id": 4709136191,
+      "number": 583,
+      "state": "closed",
+      "title": "Explain the signal behavior of --noninteractive in its help text",
+      "created_at": "2026-10-01T20:21:53Z",
+      "closed_at": "2026-10-01T20:32:55Z",
+      "merged_at": "2026-10-01T20:32:55Z",
+      "user": "wjwwood"
+    },
+    {
+      "id": 4627517783,
+      "number": 582,
+      "state": "closed",
+      "title": "added --prefix as an alias for --launch-prefix. Also added --prefix-f…",
+      "created_at": "2026-09-24T15:02:04Z",
+      "closed_at": "2026-09-25T16:59:46Z",
+      "merged_at": "2026-09-25T16:59:46Z",
+      "user": "IdiotCoffee"
+    },
+    {
+      "id": 4620723182,
+      "number": 580,
+      "state": "closed",
+      "title": "Remove unused args parameter from main() in Python files",
+      "created_at": "2026-09-24T02:13:51Z",
+      "closed_at": "2026-10-05T12:49:56Z",
+      "merged_at": "2026-10-05T12:49:56Z",
+      "user": "mahatsafa"
+    },
+    {
+      "id": 4618301263,
+      "number": 578,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:25:38Z",
+      "closed_at": "2026-09-28T18:49:22Z",
+      "merged_at": "2026-09-28T18:49:22Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4585276077,
+      "number": 577,
+      "state": "open",
+      "title": "Fix python files failing is executable on windows",
+      "created_at": "2026-09-20T17:48:27Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "gftabor"
+    },
+    {
+      "id": 4584830815,
+      "number": 576,
+      "state": "closed",
+      "title": "Add ament-index resource substitution (backport #522)",
+      "created_at": "2026-09-20T16:04:39Z",
+      "closed_at": "2026-09-29T06:58:47Z",
+      "merged_at": "2026-09-29T06:58:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4569094860,
+      "number": 575,
+      "state": "closed",
+      "title": "Fix Pytest 8/9 compatibility in launch_testing_ros hooks (backport #540)",
+      "created_at": "2026-09-18T13:14:53Z",
+      "closed_at": "2026-09-18T21:17:41Z",
+      "merged_at": "2026-09-18T21:17:41Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 4569080301,
+      "number": 574,
+      "state": "closed",
+      "title": "Fix Pytest 8/9 compatibility in launch_testing_ros hooks (backport #540)",
+      "created_at": "2026-09-18T13:13:19Z",
+      "closed_at": "2026-09-18T21:53:35Z",
+      "merged_at": "2026-09-18T21:53:35Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 4531262178,
+      "number": 573,
+      "state": "open",
+      "title": "Avoid mutating global PyYAML dumper state",
+      "created_at": "2026-09-14T22:10:22Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dlanov"
+    },
+    {
+      "id": 4480811002,
+      "number": 570,
+      "state": "open",
+      "title": "Add ros2launch CLI interface tests",
+      "created_at": "2026-09-09T03:32:34Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Chuanzong1"
+    },
+    {
+      "id": 4394784262,
+      "number": 569,
+      "state": "closed",
+      "title": "Enable rmw test isolation (backport #567)",
+      "created_at": "2026-08-30T06:39:23Z",
+      "closed_at": "2026-08-31T12:34:26Z",
+      "merged_at": "2026-08-31T12:34:26Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4394784074,
+      "number": 568,
+      "state": "closed",
+      "title": "Enable rmw test isolation (backport #567)",
+      "created_at": "2026-08-30T06:39:18Z",
+      "closed_at": "2026-08-31T13:04:35Z",
+      "merged_at": "2026-08-31T13:04:35Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4388100715,
+      "number": 567,
+      "state": "closed",
+      "title": "Enable rmw test isolation",
+      "created_at": "2026-08-28T21:11:41Z",
+      "closed_at": "2026-08-30T06:38:03Z",
+      "merged_at": "2026-08-30T06:38:03Z",
+      "user": "Yadunund"
+    },
+    {
+      "id": 4330454727,
+      "number": 566,
+      "state": "closed",
+      "title": "Release ROS adapter resources during shutdown",
+      "created_at": "2026-08-21T09:15:33Z",
+      "closed_at": "2026-09-25T12:23:24Z",
+      "merged_at": "2026-09-25T12:23:24Z",
+      "user": "ktyang512"
+    },
+    {
+      "id": 4275653636,
+      "number": 564,
+      "state": "open",
+      "title": "test: add regression test for isolated component_container load race (backport #563)",
+      "created_at": "2026-08-13T23:27:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4254626158,
+      "number": 563,
+      "state": "closed",
+      "title": "test: add regression test for isolated component_container load race",
+      "created_at": "2026-08-11T15:36:00Z",
+      "closed_at": "2026-08-13T16:17:39Z",
+      "merged_at": "2026-08-13T16:17:39Z",
+      "user": "tonynajjar"
+    },
+    {
+      "id": 4222786784,
+      "number": 562,
+      "state": "open",
+      "title": "Disable Fast DDS shared memory transport on Windows",
+      "created_at": "2026-08-06T17:06:41Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4163228899,
+      "number": 560,
+      "state": "closed",
+      "title": "Add RMW isolation to test_launch_ros tests",
+      "created_at": "2026-07-29T18:33:13Z",
+      "closed_at": "2026-08-31T10:21:24Z",
+      "merged_at": null,
+      "user": "JEnoch"
+    },
+    {
+      "id": 4099831841,
+      "number": 559,
+      "state": "open",
+      "title": "Fix race condition",
+      "created_at": "2026-07-21T13:09:00Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 4034485320,
+      "number": 558,
+      "state": "open",
+      "title": "Fix string representations for untyped parameters",
+      "created_at": "2026-07-11T07:28:26Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 4034468535,
+      "number": 557,
+      "state": "open",
+      "title": "Support iterable ROS arguments in Node",
+      "created_at": "2026-07-11T07:21:35Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 4034449547,
+      "number": 556,
+      "state": "open",
+      "title": "Support iterable inputs in LifecycleTransition",
+      "created_at": "2026-07-11T07:14:43Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 4034437652,
+      "number": 555,
+      "state": "open",
+      "title": "Skip autostart for conditionally skipped lifecycle components",
+      "created_at": "2026-07-11T07:10:12Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 4034263978,
+      "number": 554,
+      "state": "open",
+      "title": "Allow unnamed composable nodes in XML and YAML frontends",
+      "created_at": "2026-07-11T06:17:22Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 4034225695,
+      "number": 553,
+      "state": "open",
+      "title": "Allow SetUseSimTime to disable simulated time",
+      "created_at": "2026-07-11T06:05:08Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 4033855332,
+      "number": 552,
+      "state": "open",
+      "title": "Allow substitutions for ParameterFile allow_substs",
+      "created_at": "2026-07-11T03:51:26Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 4031156859,
+      "number": 551,
+      "state": "open",
+      "title": "Fix launch_testing_ros compatibility with legacy hook specs",
+      "created_at": "2026-07-10T17:16:04Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 3657875199,
+      "number": 548,
+      "state": "closed",
+      "title": "fix: reject deprecated node-name frontend key (backport #538)",
+      "created_at": "2026-05-10T17:49:08Z",
+      "closed_at": "2026-05-14T16:43:48Z",
+      "merged_at": "2026-05-14T16:43:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3657874835,
+      "number": 547,
+      "state": "closed",
+      "title": "fix: reject deprecated node-name frontend key (backport #538)",
+      "created_at": "2026-05-10T17:48:55Z",
+      "closed_at": "2026-05-14T16:43:34Z",
+      "merged_at": "2026-05-14T16:43:33Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3657874525,
+      "number": 546,
+      "state": "closed",
+      "title": "fix: reject deprecated node-name frontend key (backport #538)",
+      "created_at": "2026-05-10T17:48:42Z",
+      "closed_at": "2026-05-14T16:43:16Z",
+      "merged_at": "2026-05-14T16:43:16Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3657874168,
+      "number": 545,
+      "state": "closed",
+      "title": "fix: reject deprecated node-name frontend key (backport #538)",
+      "created_at": "2026-05-10T17:48:29Z",
+      "closed_at": "2026-05-14T16:21:44Z",
+      "merged_at": "2026-05-14T16:21:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3633808779,
+      "number": 544,
+      "state": "closed",
+      "title": "Fix launch_testing_ros so it works with pytest 7. (backport #543)",
+      "created_at": "2026-05-06T00:46:23Z",
+      "closed_at": "2026-05-06T17:34:44Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3632808232,
+      "number": 543,
+      "state": "closed",
+      "title": "Fix launch_testing_ros so it works with pytest 7.",
+      "created_at": "2026-05-05T20:05:41Z",
+      "closed_at": "2026-05-06T00:45:53Z",
+      "merged_at": "2026-05-06T00:45:53Z",
+      "user": "clalancette"
+    },
+    {
+      "id": 3630624269,
+      "number": 542,
+      "state": "closed",
+      "title": "Fix unsafe shutdown pattern in test_launch_ros",
+      "created_at": "2026-05-05T13:05:28Z",
+      "closed_at": "2026-05-08T15:05:48Z",
+      "merged_at": null,
+      "user": "mjcarroll"
+    },
+    {
+      "id": 3628951981,
+      "number": 541,
+      "state": "closed",
+      "title": "Fix Pytest 8/9 compatibility in launch_testing_ros hooks (backport #540)",
+      "created_at": "2026-05-05T07:27:29Z",
+      "closed_at": "2026-05-08T00:03:45Z",
+      "merged_at": "2026-05-08T00:03:45Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3626966652,
+      "number": 540,
+      "state": "closed",
+      "title": "Fix Pytest 8/9 compatibility in launch_testing_ros hooks",
+      "created_at": "2026-05-04T22:05:32Z",
+      "closed_at": "2026-05-05T07:26:40Z",
+      "merged_at": "2026-05-05T07:26:40Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 3594466841,
+      "number": 538,
+      "state": "closed",
+      "title": "fix: reject deprecated node-name frontend key",
+      "created_at": "2026-04-28T07:56:18Z",
+      "closed_at": "2026-05-10T17:43:39Z",
+      "merged_at": "2026-05-10T17:43:39Z",
+      "user": "Lidang-Jiang"
+    },
+    {
+      "id": 3551262656,
+      "number": 536,
+      "state": "closed",
+      "title": "Add tests for new component container refactor",
+      "created_at": "2026-04-19T05:02:01Z",
+      "closed_at": "2026-04-20T20:14:14Z",
+      "merged_at": "2026-04-20T20:14:14Z",
+      "user": "skyegalaxy"
+    },
+    {
+      "id": 3549025768,
+      "number": 535,
+      "state": "open",
+      "title": "Feature: support `if` and `else` for `<param>`",
+      "created_at": "2026-04-18T06:44:21Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Timple"
+    },
+    {
+      "id": 3524712751,
+      "number": 534,
+      "state": "closed",
+      "title": "Add tests isolation in launch_testing_ros (backport #528)",
+      "created_at": "2026-04-13T19:17:15Z",
+      "closed_at": "2026-08-21T12:56:40Z",
+      "merged_at": "2026-08-21T12:56:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3519585945,
+      "number": 533,
+      "state": "closed",
+      "title": "Expose lifecycle_node (#327) (with test) (backport #482)",
+      "created_at": "2026-04-12T15:14:38Z",
+      "closed_at": "2026-04-13T07:50:40Z",
+      "merged_at": "2026-04-13T07:50:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3519585835,
+      "number": 532,
+      "state": "closed",
+      "title": "Expose lifecycle_node (#327) (with test) (backport #482)",
+      "created_at": "2026-04-12T15:14:34Z",
+      "closed_at": "2026-04-13T00:22:54Z",
+      "merged_at": "2026-04-13T00:22:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3507284675,
+      "number": 531,
+      "state": "open",
+      "title": "Add per composable node log_level support",
+      "created_at": "2026-04-09T07:37:27Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "penww"
+    },
+    {
+      "id": 3475046064,
+      "number": 530,
+      "state": "open",
+      "title": "[rolling] Combined Parameter Files",
+      "created_at": "2026-04-01T03:29:39Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "DLu"
+    },
+    {
+      "id": 3436906346,
+      "number": 529,
+      "state": "closed",
+      "title": "Fix flake8",
+      "created_at": "2026-03-24T01:29:24Z",
+      "closed_at": "2026-03-24T14:47:26Z",
+      "merged_at": "2026-03-24T14:47:26Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3394715762,
+      "number": 528,
+      "state": "closed",
+      "title": "Add tests isolation in launch_testing_ros",
+      "created_at": "2026-03-13T11:52:57Z",
+      "closed_at": "2026-03-13T16:39:07Z",
+      "merged_at": "2026-03-13T16:39:06Z",
+      "user": "JEnoch"
+    },
+    {
+      "id": 3373092631,
+      "number": 527,
+      "state": "closed",
+      "title": "Correct typos (backport #524)",
+      "created_at": "2026-03-09T11:59:38Z",
+      "closed_at": "2026-03-09T16:10:29Z",
+      "merged_at": "2026-03-09T16:10:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3373092259,
+      "number": 526,
+      "state": "closed",
+      "title": "Correct typos (backport #524)",
+      "created_at": "2026-03-09T11:59:32Z",
+      "closed_at": "2026-03-09T16:10:10Z",
+      "merged_at": "2026-03-09T16:10:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3373091883,
+      "number": 525,
+      "state": "closed",
+      "title": "Correct typos (backport #524)",
+      "created_at": "2026-03-09T11:59:26Z",
+      "closed_at": "2026-03-09T21:53:32Z",
+      "merged_at": "2026-03-09T21:53:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3356922076,
+      "number": 524,
+      "state": "closed",
+      "title": "Correct typos",
+      "created_at": "2026-03-05T06:15:52Z",
+      "closed_at": "2026-03-09T08:15:49Z",
+      "merged_at": "2026-03-09T08:15:49Z",
+      "user": "augustelalande"
+    },
+    {
+      "id": 3349096983,
+      "number": 523,
+      "state": "open",
+      "title": "Add load_node_timeout parameter to ComposableNodeContainer and LoadComposableNodes actions",
+      "created_at": "2026-03-03T14:19:55Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "bjsowa"
+    },
+    {
+      "id": 3347168341,
+      "number": 522,
+      "state": "closed",
+      "title": "Add ament-index resource substitution",
+      "created_at": "2026-03-03T04:48:14Z",
+      "closed_at": "2026-09-20T16:02:56Z",
+      "merged_at": "2026-09-20T16:02:56Z",
+      "user": "nwn"
+    },
+    {
+      "id": 3326651508,
+      "number": 521,
+      "state": "closed",
+      "title": "Fix future flake8 reression",
+      "created_at": "2026-02-25T16:46:00Z",
+      "closed_at": "2026-02-25T21:27:41Z",
+      "merged_at": "2026-02-25T21:27:41Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3301665333,
+      "number": 520,
+      "state": "closed",
+      "title": "Surpressing multi-threaded process warning from flake8.",
+      "created_at": "2026-02-19T06:58:03Z",
+      "closed_at": "2026-03-09T08:33:43Z",
+      "merged_at": "2026-03-09T08:33:43Z",
       "user": "fujitatomoya"
     },
     {
@@ -301,10 +861,10 @@
     {
       "id": 2695465184,
       "number": 476,
-      "state": "open",
+      "state": "closed",
       "title": "[humble] Autostarting lifecycle nodes and example launch file demo (backport #430)",
       "created_at": "2025-07-25T16:42:47Z",
-      "closed_at": null,
+      "closed_at": "2026-10-01T20:03:07Z",
       "merged_at": null,
       "user": "mergify[bot]"
     },

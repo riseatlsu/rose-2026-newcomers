@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T01:21:53Z",
+    "fetched_at": "2026-10-12T15:31:39Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "stack-of-tasks",
@@ -8,6 +8,836 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4823772317,
+      "number": 2968,
+      "state": "open",
+      "title": "build(deps): bump prefix-dev/setup-pixi from 0.10.2 to 0.11.0",
+      "created_at": "2026-10-12T01:13:14Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4761604275,
+      "number": 2966,
+      "state": "closed",
+      "title": "Pre commit ci update config",
+      "created_at": "2026-10-06T16:20:04Z",
+      "closed_at": "2026-10-07T07:47:48Z",
+      "merged_at": "2026-10-07T07:47:48Z",
+      "user": "j-matheron"
+    },
+    {
+      "id": 4750864502,
+      "number": 2965,
+      "state": "closed",
+      "title": "[pre-commit.ci] pre-commit autoupdate",
+      "created_at": "2026-10-05T21:16:54Z",
+      "closed_at": "2026-10-06T16:24:59Z",
+      "merged_at": null,
+      "user": "pre-commit-ci[bot]"
+    },
+    {
+      "id": 4699536837,
+      "number": 2964,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-10-01T05:01:41Z",
+      "closed_at": "2026-10-05T09:31:37Z",
+      "merged_at": "2026-10-05T09:31:37Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 4692568429,
+      "number": 2963,
+      "state": "closed",
+      "title": "Fix compiler > 2 migration and move contributing.md",
+      "created_at": "2026-09-30T15:28:58Z",
+      "closed_at": "2026-09-30T21:24:27Z",
+      "merged_at": "2026-09-30T21:24:27Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 4674185078,
+      "number": 2961,
+      "state": "open",
+      "title": "Fix MJCF body-based connect anchor coordinates",
+      "created_at": "2026-09-29T07:46:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "INo-xious"
+    },
+    {
+      "id": 4674132635,
+      "number": 2960,
+      "state": "open",
+      "title": "Guard model reduction when a locked joint frame cannot be found",
+      "created_at": "2026-09-29T07:40:50Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "INo-xious"
+    },
+    {
+      "id": 4674084948,
+      "number": 2959,
+      "state": "open",
+      "title": "Preserve frame types when resolving frames in buildReducedModel",
+      "created_at": "2026-09-29T07:35:37Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "INo-xious"
+    },
+    {
+      "id": 4662687889,
+      "number": 2957,
+      "state": "closed",
+      "title": "Compare arrays with the same absolute tolerance as scalars",
+      "created_at": "2026-09-28T10:57:41Z",
+      "closed_at": "2026-09-28T12:32:14Z",
+      "merged_at": null,
+      "user": "SashaMIT"
+    },
+    {
+      "id": 4625779931,
+      "number": 2956,
+      "state": "open",
+      "title": "Adding an ellipsoid constraint to the constraint collection",
+      "created_at": "2026-09-24T12:23:17Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Ipuch"
+    },
+    {
+      "id": 4615761052,
+      "number": 2955,
+      "state": "closed",
+      "title": "fix: sign error in beta_alt calculation",
+      "created_at": "2026-09-23T16:01:50Z",
+      "closed_at": "2026-09-24T22:37:23Z",
+      "merged_at": "2026-09-24T22:37:23Z",
+      "user": "BeichenZhuo"
+    },
+    {
+      "id": 4571185767,
+      "number": 2954,
+      "state": "closed",
+      "title": "Add cancel-in-progress to CI workflows that are missing it",
+      "created_at": "2026-09-18T17:19:24Z",
+      "closed_at": "2026-09-21T13:17:34Z",
+      "merged_at": "2026-09-21T13:17:33Z",
+      "user": "sea-bass"
+    },
+    {
+      "id": 4570153020,
+      "number": 2953,
+      "state": "closed",
+      "title": "Topic/data struct allocation",
+      "created_at": "2026-09-18T15:16:15Z",
+      "closed_at": "2026-09-25T13:33:04Z",
+      "merged_at": "2026-09-25T13:33:04Z",
+      "user": "j-matheron"
+    },
+    {
+      "id": 4568410826,
+      "number": 2952,
+      "state": "closed",
+      "title": "Add functions to load MJCF from XML content",
+      "created_at": "2026-09-18T11:48:49Z",
+      "closed_at": "2026-09-24T15:32:10Z",
+      "merged_at": "2026-09-24T15:32:10Z",
+      "user": "sea-bass"
+    },
+    {
+      "id": 4433795786,
+      "number": 2947,
+      "state": "closed",
+      "title": "Improve contributing guide, add an AI-assisted policy and a code of conduct",
+      "created_at": "2026-09-03T14:14:51Z",
+      "closed_at": "2026-09-07T14:31:45Z",
+      "merged_at": "2026-09-07T14:31:45Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 4417960028,
+      "number": 2946,
+      "state": "closed",
+      "title": "Fix CasADi header propagation for legacy CMake exports",
+      "created_at": "2026-09-02T02:02:10Z",
+      "closed_at": "2026-09-02T05:36:14Z",
+      "merged_at": null,
+      "user": "yurekami"
+    },
+    {
+      "id": 4408894231,
+      "number": 2945,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-09-01T05:01:47Z",
+      "closed_at": "2026-09-02T08:03:40Z",
+      "merged_at": "2026-09-02T08:03:40Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 4398168729,
+      "number": 2944,
+      "state": "closed",
+      "title": "build(deps): bump prefix-dev/setup-pixi from 0.10.1 to 0.10.2",
+      "created_at": "2026-08-31T00:17:32Z",
+      "closed_at": "2026-09-03T23:22:38Z",
+      "merged_at": "2026-09-03T23:22:38Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4384291598,
+      "number": 2943,
+      "state": "closed",
+      "title": "Adding a constant length constraint to the constraint collection",
+      "created_at": "2026-08-28T11:25:54Z",
+      "closed_at": "2026-09-23T11:13:18Z",
+      "merged_at": "2026-09-23T11:13:17Z",
+      "user": "Ipuch"
+    },
+    {
+      "id": 4383842186,
+      "number": 2942,
+      "state": "closed",
+      "title": "bindings/python: add float32 bindings",
+      "created_at": "2026-08-28T10:19:55Z",
+      "closed_at": "2026-09-03T08:16:11Z",
+      "merged_at": "2026-09-03T08:16:11Z",
+      "user": "Sergim96"
+    },
+    {
+      "id": 4349519533,
+      "number": 2940,
+      "state": "closed",
+      "title": "Fix aligned map comparison with GCC 10",
+      "created_at": "2026-08-24T14:43:56Z",
+      "closed_at": "2026-08-31T13:11:47Z",
+      "merged_at": "2026-08-31T13:11:47Z",
+      "user": "tandede"
+    },
+    {
+      "id": 4347943827,
+      "number": 2939,
+      "state": "closed",
+      "title": "bindings/python: make bindings scalar-generic",
+      "created_at": "2026-08-24T11:24:15Z",
+      "closed_at": "2026-08-27T23:50:45Z",
+      "merged_at": "2026-08-27T23:50:44Z",
+      "user": "Sergim96"
+    },
+    {
+      "id": 4343538250,
+      "number": 2938,
+      "state": "closed",
+      "title": "Introduced Scalar in Hlog3 to enable codegen",
+      "created_at": "2026-08-23T19:53:24Z",
+      "closed_at": "2026-08-26T01:28:50Z",
+      "merged_at": "2026-08-26T01:28:50Z",
+      "user": "cmastalli"
+    },
+    {
+      "id": 4333460337,
+      "number": 2937,
+      "state": "closed",
+      "title": "Fix GeometryModel::collisionPairMapping not updated on removeGeometryObject",
+      "created_at": "2026-08-21T16:18:59Z",
+      "closed_at": "2026-09-03T15:31:09Z",
+      "merged_at": "2026-09-03T15:31:09Z",
+      "user": "benjiiDELPECH"
+    },
+    {
+      "id": 4323447764,
+      "number": 2936,
+      "state": "closed",
+      "title": "typo: biais is bias in english",
+      "created_at": "2026-08-20T13:53:04Z",
+      "closed_at": "2026-08-28T08:01:08Z",
+      "merged_at": "2026-08-28T08:01:08Z",
+      "user": "Ipuch"
+    },
+    {
+      "id": 4321337772,
+      "number": 2935,
+      "state": "closed",
+      "title": "example: fixing ellipsoid-joint python example",
+      "created_at": "2026-08-20T09:05:55Z",
+      "closed_at": "2026-08-26T23:45:22Z",
+      "merged_at": "2026-08-26T23:45:22Z",
+      "user": "Ipuch"
+    },
+    {
+      "id": 4289600581,
+      "number": 2934,
+      "state": "closed",
+      "title": "fix(mjcf): propagate fixed-base root body pos/quat and inertia",
+      "created_at": "2026-08-16T09:52:38Z",
+      "closed_at": "2026-09-01T21:03:35Z",
+      "merged_at": "2026-09-01T21:03:35Z",
+      "user": "isaka1022"
+    },
+    {
+      "id": 4269680155,
+      "number": 2933,
+      "state": "closed",
+      "title": "doc: update \"How to install Pinocchio\"",
+      "created_at": "2026-08-13T09:08:24Z",
+      "closed_at": "2026-08-25T11:40:12Z",
+      "merged_at": "2026-08-25T11:40:12Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 4252902232,
+      "number": 2932,
+      "state": "closed",
+      "title": "bindings/python: add float32 bindings",
+      "created_at": "2026-08-11T11:53:08Z",
+      "closed_at": "2026-08-31T09:28:12Z",
+      "merged_at": null,
+      "user": "Sergim96"
+    },
+    {
+      "id": 4240765101,
+      "number": 2931,
+      "state": "closed",
+      "title": "build(deps): bump prefix-dev/setup-pixi from 0.10.0 to 0.10.1",
+      "created_at": "2026-08-10T00:17:37Z",
+      "closed_at": "2026-08-11T13:06:07Z",
+      "merged_at": "2026-08-11T13:06:07Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4187804474,
+      "number": 2929,
+      "state": "closed",
+      "title": "Attaching a massless link with a fixed joint changes the parent body's center of mass",
+      "created_at": "2026-08-02T10:08:11Z",
+      "closed_at": "2026-08-06T13:13:22Z",
+      "merged_at": "2026-08-06T13:13:22Z",
+      "user": "sugikazu75"
+    },
+    {
+      "id": 4182712541,
+      "number": 2928,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-08-01T05:57:51Z",
+      "closed_at": "2026-08-24T21:14:29Z",
+      "merged_at": "2026-08-24T21:14:29Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 4098102580,
+      "number": 2927,
+      "state": "closed",
+      "title": "Improve v3 to v4 deprecation documation",
+      "created_at": "2026-07-21T09:04:55Z",
+      "closed_at": "2026-07-22T12:42:16Z",
+      "merged_at": "2026-07-22T12:42:16Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 4087600702,
+      "number": 2925,
+      "state": "closed",
+      "title": "build(deps): bump tarides/changelog-check-action from 3 to 4",
+      "created_at": "2026-07-20T00:17:31Z",
+      "closed_at": "2026-07-21T08:13:32Z",
+      "merged_at": "2026-07-21T08:13:32Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4022036816,
+      "number": 2923,
+      "state": "open",
+      "title": "Port towards jrl-v2",
+      "created_at": "2026-07-09T12:50:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "j-matheron"
+    },
+    {
+      "id": 4005084317,
+      "number": 2921,
+      "state": "closed",
+      "title": "Rewrite changelog before release",
+      "created_at": "2026-07-07T08:10:52Z",
+      "closed_at": "2026-07-07T08:34:37Z",
+      "merged_at": "2026-07-07T08:34:37Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 4001687161,
+      "number": 2920,
+      "state": "closed",
+      "title": "[pre-commit.ci] pre-commit autoupdate",
+      "created_at": "2026-07-06T19:49:12Z",
+      "closed_at": "2026-07-07T07:52:59Z",
+      "merged_at": "2026-07-07T07:52:59Z",
+      "user": "pre-commit-ci[bot]"
+    },
+    {
+      "id": 3995257235,
+      "number": 2919,
+      "state": "closed",
+      "title": "build(deps): bump prefix-dev/setup-pixi from 0.9.6 to 0.10.0",
+      "created_at": "2026-07-06T00:14:30Z",
+      "closed_at": "2026-07-06T08:24:19Z",
+      "merged_at": "2026-07-06T08:24:19Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3968549021,
+      "number": 2916,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-07-01T06:28:31Z",
+      "closed_at": "2026-07-01T09:25:07Z",
+      "merged_at": null,
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 3958467450,
+      "number": 2915,
+      "state": "closed",
+      "title": "CMake: dont require mathjax",
+      "created_at": "2026-06-29T20:18:53Z",
+      "closed_at": "2026-07-06T19:22:00Z",
+      "merged_at": "2026-07-06T19:22:00Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 3952241178,
+      "number": 2914,
+      "state": "closed",
+      "title": "build(deps): bump actions/cache from 5 to 6",
+      "created_at": "2026-06-29T00:13:54Z",
+      "closed_at": "2026-06-30T23:15:11Z",
+      "merged_at": "2026-06-30T23:15:11Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3908299157,
+      "number": 2912,
+      "state": "closed",
+      "title": "build(deps): bump actions/checkout from 6 to 7",
+      "created_at": "2026-06-22T00:13:08Z",
+      "closed_at": "2026-06-23T09:07:40Z",
+      "merged_at": "2026-06-23T09:07:40Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3884807115,
+      "number": 2909,
+      "state": "closed",
+      "title": "Topic/urdf 1.2",
+      "created_at": "2026-06-17T15:41:46Z",
+      "closed_at": "2026-07-01T19:29:40Z",
+      "merged_at": "2026-07-01T19:29:40Z",
+      "user": "j-matheron"
+    },
+    {
+      "id": 3850520883,
+      "number": 2907,
+      "state": "closed",
+      "title": "Fix dangling-reference warning",
+      "created_at": "2026-06-11T21:29:11Z",
+      "closed_at": "2026-06-12T19:28:45Z",
+      "merged_at": "2026-06-12T19:28:45Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 3838113106,
+      "number": 2905,
+      "state": "closed",
+      "title": "Use VS2022 in CI",
+      "created_at": "2026-06-10T09:06:31Z",
+      "closed_at": "2026-06-10T13:49:41Z",
+      "merged_at": "2026-06-10T13:49:41Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 3820383805,
+      "number": 2904,
+      "state": "closed",
+      "title": "build(deps): bump ros-industrial/industrial_ci from c553397753252d630e88e7e91aa69c6c8a478ee0 to 125164b9f1883cdf1858897a7146d1bebf2be5c6",
+      "created_at": "2026-06-08T00:14:45Z",
+      "closed_at": "2026-06-08T07:43:44Z",
+      "merged_at": "2026-06-08T07:43:44Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3796579518,
+      "number": 2903,
+      "state": "closed",
+      "title": "Fix mesh scaling in Viser visualizer",
+      "created_at": "2026-06-03T15:34:57Z",
+      "closed_at": "2026-06-05T09:26:03Z",
+      "merged_at": null,
+      "user": "sea-bass"
+    },
+    {
+      "id": 3788614862,
+      "number": 2900,
+      "state": "closed",
+      "title": "fix: use portable Windows detection macro for compilation on MSVC",
+      "created_at": "2026-06-02T13:59:07Z",
+      "closed_at": "2026-07-03T13:29:30Z",
+      "merged_at": "2026-07-03T13:29:30Z",
+      "user": "onurtuncer"
+    },
+    {
+      "id": 3779039826,
+      "number": 2898,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-06-01T06:34:09Z",
+      "closed_at": "2026-06-01T11:42:33Z",
+      "merged_at": null,
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 3776114544,
+      "number": 2897,
+      "state": "closed",
+      "title": "Fix the useless copy of Model in Python checkers",
+      "created_at": "2026-05-31T10:19:04Z",
+      "closed_at": "2026-06-01T11:33:54Z",
+      "merged_at": "2026-06-01T11:33:54Z",
+      "user": "jcarpent"
+    },
+    {
+      "id": 3739443015,
+      "number": 2895,
+      "state": "closed",
+      "title": "Add ROS 2 Lyrical badge and update Rolling badge to point to Ubuntu Resolute",
+      "created_at": "2026-05-25T02:58:43Z",
+      "closed_at": "2026-05-28T07:07:17Z",
+      "merged_at": "2026-05-28T07:07:17Z",
+      "user": "sea-bass"
+    },
+    {
+      "id": 3739063282,
+      "number": 2894,
+      "state": "closed",
+      "title": "build(deps): bump prefix-dev/setup-pixi from 0.9.5 to 0.9.6",
+      "created_at": "2026-05-25T00:33:21Z",
+      "closed_at": "2026-05-26T08:08:43Z",
+      "merged_at": "2026-05-26T08:08:43Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3705709428,
+      "number": 2891,
+      "state": "open",
+      "title": "Topic/aba second order derivatives",
+      "created_at": "2026-05-19T01:00:15Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "shubhamsingh91"
+    },
+    {
+      "id": 3702356629,
+      "number": 2890,
+      "state": "closed",
+      "title": "Fix build issue with g++ 12",
+      "created_at": "2026-05-18T13:52:04Z",
+      "closed_at": "2026-05-19T08:00:28Z",
+      "merged_at": "2026-05-19T08:00:28Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 3701418243,
+      "number": 2889,
+      "state": "closed",
+      "title": "Add Homebrew macOS CI",
+      "created_at": "2026-05-18T11:10:31Z",
+      "closed_at": "2026-05-18T12:18:49Z",
+      "merged_at": null,
+      "user": "ahoarau"
+    },
+    {
+      "id": 3668786706,
+      "number": 2886,
+      "state": "closed",
+      "title": "Eigen 5 support",
+      "created_at": "2026-05-12T12:48:17Z",
+      "closed_at": "2026-06-30T08:49:53Z",
+      "merged_at": "2026-06-30T08:49:53Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 3627720068,
+      "number": 2883,
+      "state": "closed",
+      "title": "flake.lock: Update",
+      "created_at": "2026-05-05T01:35:21Z",
+      "closed_at": "2026-05-07T12:08:23Z",
+      "merged_at": null,
+      "user": "hrp2-14"
+    },
+    {
+      "id": 3623263799,
+      "number": 2882,
+      "state": "closed",
+      "title": "nix: switch to flakoboros",
+      "created_at": "2026-05-04T10:18:31Z",
+      "closed_at": "2026-05-11T20:10:43Z",
+      "merged_at": "2026-05-11T20:10:42Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 3621280382,
+      "number": 2881,
+      "state": "closed",
+      "title": "build(deps): bump ros-industrial/industrial_ci from c3c2176f065be940a8c3738362f550639cb8d2d3 to c553397753252d630e88e7e91aa69c6c8a478ee0",
+      "created_at": "2026-05-04T00:25:07Z",
+      "closed_at": "2026-05-04T07:55:32Z",
+      "merged_at": "2026-05-04T07:55:32Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3617490977,
+      "number": 2880,
+      "state": "closed",
+      "title": "test cppad: fix scalar type",
+      "created_at": "2026-05-02T08:34:54Z",
+      "closed_at": "2026-09-30T08:55:40Z",
+      "merged_at": "2026-09-30T08:55:40Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 3613034916,
+      "number": 2879,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-05-01T06:00:24Z",
+      "closed_at": "2026-05-12T12:46:22Z",
+      "merged_at": null,
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 3585228719,
+      "number": 2878,
+      "state": "closed",
+      "title": "viser: apply <mesh scale> to vertices instead of translation",
+      "created_at": "2026-04-26T07:50:09Z",
+      "closed_at": "2026-06-05T09:22:43Z",
+      "merged_at": "2026-06-05T09:22:43Z",
+      "user": "tingfan"
+    },
+    {
+      "id": 3553138465,
+      "number": 2877,
+      "state": "closed",
+      "title": "build(deps): bump ros-industrial/industrial_ci from 0f4bd2d1b926eac95fd6bc5bd1fcb3051a6e927d to c3c2176f065be940a8c3738362f550639cb8d2d3",
+      "created_at": "2026-04-20T00:22:25Z",
+      "closed_at": "2026-04-20T09:29:15Z",
+      "merged_at": "2026-04-20T09:29:15Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3529064865,
+      "number": 2876,
+      "state": "closed",
+      "title": "update doc links",
+      "created_at": "2026-04-14T14:58:56Z",
+      "closed_at": "2026-04-17T11:50:53Z",
+      "merged_at": "2026-04-17T11:50:53Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 3527818341,
+      "number": 2875,
+      "state": "closed",
+      "title": "Fix typo in README",
+      "created_at": "2026-04-14T10:34:36Z",
+      "closed_at": "2026-04-14T14:50:36Z",
+      "merged_at": "2026-04-14T14:50:36Z",
+      "user": "ManifoldFR"
+    },
+    {
+      "id": 3523533883,
+      "number": 2874,
+      "state": "closed",
+      "title": "Update sdformat to version 16",
+      "created_at": "2026-04-13T14:58:35Z",
+      "closed_at": "2026-04-14T14:49:36Z",
+      "merged_at": "2026-04-14T14:49:36Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 3523051197,
+      "number": 2873,
+      "state": "open",
+      "title": "Upgrade Pinocchio Python bindings to nanobind",
+      "created_at": "2026-04-13T13:22:44Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ManifoldFR"
+    },
+    {
+      "id": 3520441394,
+      "number": 2872,
+      "state": "closed",
+      "title": "build(deps): bump actions/github-script from 8 to 9",
+      "created_at": "2026-04-13T00:23:33Z",
+      "closed_at": "2026-04-13T08:43:56Z",
+      "merged_at": "2026-04-13T08:43:56Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3494719473,
+      "number": 2870,
+      "state": "closed",
+      "title": "[pre-commit.ci] pre-commit autoupdate",
+      "created_at": "2026-04-06T19:51:59Z",
+      "closed_at": "2026-04-07T09:05:44Z",
+      "merged_at": null,
+      "user": "pre-commit-ci[bot]"
+    },
+    {
+      "id": 3491185160,
+      "number": 2869,
+      "state": "closed",
+      "title": "build(deps): bump prefix-dev/setup-pixi from 0.9.4 to 0.9.5",
+      "created_at": "2026-04-06T00:20:12Z",
+      "closed_at": "2026-04-07T11:51:40Z",
+      "merged_at": "2026-04-07T11:51:40Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3489737801,
+      "number": 2867,
+      "state": "closed",
+      "title": "flake.lock: Update",
+      "created_at": "2026-04-05T01:33:45Z",
+      "closed_at": "2026-04-05T09:33:22Z",
+      "merged_at": "2026-04-05T09:33:22Z",
+      "user": "hrp2-14"
+    },
+    {
+      "id": 3475355969,
+      "number": 2866,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-04-01T05:37:43Z",
+      "closed_at": "2026-04-01T07:38:37Z",
+      "merged_at": null,
+      "user": "update-pixi-lockfile[bot]"
+    },
+    {
+      "id": 3446973161,
+      "number": 2865,
+      "state": "closed",
+      "title": "examples: fix more use of system example-robot-data",
+      "created_at": "2026-03-25T19:00:49Z",
+      "closed_at": "2026-03-26T14:06:33Z",
+      "merged_at": null,
+      "user": "nim65s"
+    },
+    {
+      "id": 3431583224,
+      "number": 2864,
+      "state": "closed",
+      "title": "build(deps): bump cachix/cachix-action from 16 to 17",
+      "created_at": "2026-03-23T00:17:36Z",
+      "closed_at": "2026-03-23T10:40:46Z",
+      "merged_at": "2026-03-23T10:40:46Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3420158428,
+      "number": 2863,
+      "state": "closed",
+      "title": "Deactivate pixi build ci",
+      "created_at": "2026-03-19T13:46:25Z",
+      "closed_at": "2026-03-19T16:13:03Z",
+      "merged_at": "2026-03-19T16:13:03Z",
+      "user": "jorisv"
+    },
+    {
+      "id": 3401994836,
+      "number": 2861,
+      "state": "closed",
+      "title": "build(deps): bump actions/create-github-app-token from 2 to 3",
+      "created_at": "2026-03-16T00:17:23Z",
+      "closed_at": "2026-03-16T09:54:48Z",
+      "merged_at": "2026-03-16T09:54:48Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3370850715,
+      "number": 2859,
+      "state": "closed",
+      "title": "build(deps): bump docker/build-push-action from 6 to 7",
+      "created_at": "2026-03-09T00:19:19Z",
+      "closed_at": "2026-03-17T15:15:49Z",
+      "merged_at": "2026-03-17T15:15:48Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3370850358,
+      "number": 2858,
+      "state": "closed",
+      "title": "build(deps): bump docker/metadata-action from 5 to 6",
+      "created_at": "2026-03-09T00:19:13Z",
+      "closed_at": "2026-03-19T21:46:41Z",
+      "merged_at": "2026-03-19T21:46:41Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3370849951,
+      "number": 2857,
+      "state": "closed",
+      "title": "build(deps): bump docker/login-action from 3 to 4",
+      "created_at": "2026-03-09T00:19:10Z",
+      "closed_at": "2026-03-20T07:48:09Z",
+      "merged_at": "2026-03-20T07:48:09Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3356101158,
+      "number": 2856,
+      "state": "closed",
+      "title": "flake.lock: Update",
+      "created_at": "2026-03-05T01:34:10Z",
+      "closed_at": "2026-03-16T19:24:05Z",
+      "merged_at": "2026-03-16T19:24:05Z",
+      "user": "hrp2-14"
+    },
+    {
+      "id": 3348514590,
+      "number": 2855,
+      "state": "closed",
+      "title": "MJCF constraint loading path with fixed bases",
+      "created_at": "2026-03-03T11:54:21Z",
+      "closed_at": "2026-03-09T12:59:10Z",
+      "merged_at": null,
+      "user": "OscarMrZ"
+    },
+    {
+      "id": 3342022742,
+      "number": 2853,
+      "state": "closed",
+      "title": "build(deps): bump actions/attest-build-provenance from 3 to 4",
+      "created_at": "2026-03-02T00:19:56Z",
+      "closed_at": "2026-03-20T02:26:37Z",
+      "merged_at": "2026-03-20T02:26:36Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3340048723,
+      "number": 2852,
+      "state": "closed",
+      "title": "Update pixi lockfile",
+      "created_at": "2026-03-01T05:23:00Z",
+      "closed_at": "2026-03-10T14:11:58Z",
+      "merged_at": "2026-03-10T14:11:58Z",
+      "user": "update-pixi-lockfile[bot]"
+    },
     {
       "id": 3280462180,
       "number": 2847,
@@ -411,11 +1241,11 @@
     {
       "id": 2903271289,
       "number": 2784,
-      "state": "open",
+      "state": "closed",
       "title": "Adding a spline joint to the joint collection",
       "created_at": "2025-10-10T09:36:35Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-08-31T23:30:55Z",
+      "merged_at": "2026-08-31T23:30:55Z",
       "user": "MegMll"
     },
     {
@@ -441,10 +1271,10 @@
     {
       "id": 2884868517,
       "number": 2779,
-      "state": "open",
+      "state": "closed",
       "title": "Fix Eigen5 support on Pinocchio 3",
       "created_at": "2025-10-03T12:54:38Z",
-      "closed_at": null,
+      "closed_at": "2026-06-30T08:51:48Z",
       "merged_at": null,
       "user": "jcarpent"
     },
@@ -1411,10 +2241,10 @@
     {
       "id": 2329239038,
       "number": 2572,
-      "state": "open",
+      "state": "closed",
       "title": "New header convention",
       "created_at": "2025-02-11T16:50:00Z",
-      "closed_at": null,
+      "closed_at": "2026-03-20T07:49:10Z",
       "merged_at": null,
       "user": "jorisv"
     },

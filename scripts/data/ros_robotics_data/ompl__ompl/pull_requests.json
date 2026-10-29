@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-04T03:24:33Z",
+    "fetched_at": "2026-10-12T15:38:01Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ompl",
@@ -9,32 +9,982 @@
   },
   "data": [
     {
-      "id": 3309767931,
-      "number": 1361,
+      "id": 4669779075,
+      "number": 1476,
       "state": "open",
-      "title": "Fix GitHub actions",
-      "created_at": "2026-02-20T23:00:37Z",
+      "title": "Fix deadlocks in py bindings",
+      "created_at": "2026-09-28T21:56:59Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "taylanisleyici"
+    },
+    {
+      "id": 4669706075,
+      "number": 1475,
+      "state": "open",
+      "title": "fix: stop growing RRTConnect when interpolation gets no nearer",
+      "created_at": "2026-09-28T21:48:49Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "claytonwramsey"
+    },
+    {
+      "id": 4579477027,
+      "number": 1474,
+      "state": "closed",
+      "title": "fix: geometric planners now correctly report their support for asymmetric edge validation",
+      "created_at": "2026-09-19T17:39:20Z",
+      "closed_at": "2026-09-25T23:25:41Z",
+      "merged_at": "2026-09-25T23:25:41Z",
+      "user": "claytonwramsey"
+    },
+    {
+      "id": 4578539751,
+      "number": 1473,
+      "state": "closed",
+      "title": "ci: use available parallelism",
+      "created_at": "2026-09-19T15:13:28Z",
+      "closed_at": "2026-09-20T23:12:13Z",
+      "merged_at": "2026-09-20T23:12:13Z",
+      "user": "claytonwramsey"
+    },
+    {
+      "id": 4578311813,
+      "number": 1472,
+      "state": "open",
+      "title": "feat: Add support for solving kinodynamic planning problems using geometric planners via differential flatness",
+      "created_at": "2026-09-19T14:32:49Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "claytonwramsey"
+    },
+    {
+      "id": 4567277080,
+      "number": 1471,
+      "state": "open",
+      "title": "AOXRRTConnect: fix path starting at the goal, and unbounded growTree loop",
+      "created_at": "2026-09-18T09:14:47Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "chenzhike110"
+    },
+    {
+      "id": 4545059852,
+      "number": 1470,
+      "state": "open",
+      "title": "Dubins airplane paths with asymmetric climb rate constraints",
+      "created_at": "2026-09-16T07:26:27Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Jaeyoung-Lim"
+    },
+    {
+      "id": 4492181226,
+      "number": 1469,
+      "state": "open",
+      "title": "Fix Koules collision updates for wall events",
+      "created_at": "2026-09-10T05:08:44Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "SamDScaread"
+    },
+    {
+      "id": 4464104499,
+      "number": 1468,
+      "state": "closed",
+      "title": "Use eigen3 as Requires:  in .pc file generation",
+      "created_at": "2026-09-07T12:24:37Z",
+      "closed_at": "2026-09-13T18:23:39Z",
+      "merged_at": "2026-09-13T18:23:39Z",
+      "user": "traversaro"
+    },
+    {
+      "id": 4461087158,
+      "number": 1467,
+      "state": "open",
+      "title": "Only install the shared library in Python directory on Wheel builds",
+      "created_at": "2026-09-07T06:52:22Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "traversaro"
+    },
+    {
+      "id": 4417572507,
+      "number": 1466,
+      "state": "closed",
+      "title": "Copy to from reals fix",
+      "created_at": "2026-09-02T00:40:46Z",
+      "closed_at": "2026-09-14T19:12:23Z",
+      "merged_at": "2026-09-14T19:12:23Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 4415485232,
+      "number": 1465,
+      "state": "closed",
+      "title": "Prevent copyToReals and copyFromReals crashes before setup",
+      "created_at": "2026-09-01T19:18:28Z",
+      "closed_at": "2026-09-02T05:36:31Z",
+      "merged_at": null,
+      "user": "yurekami"
+    },
+    {
+      "id": 4346373452,
+      "number": 1463,
+      "state": "closed",
+      "title": "Fix StateSpace real-value copies in Python",
+      "created_at": "2026-08-24T07:41:54Z",
+      "closed_at": "2026-09-14T19:13:40Z",
+      "merged_at": null,
+      "user": "tandede"
+    },
+    {
+      "id": 4289531858,
+      "number": 1462,
+      "state": "open",
+      "title": "Add Pixi package build and CI",
+      "created_at": "2026-08-16T09:24:44Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "wolfv"
+    },
+    {
+      "id": 4289514816,
+      "number": 1461,
+      "state": "open",
+      "title": "Fix Python binding builds with system nanobind and MSVC",
+      "created_at": "2026-08-16T09:17:57Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "wolfv"
+    },
+    {
+      "id": 4275264507,
+      "number": 1460,
+      "state": "closed",
+      "title": "SpaceTimeStatespace and STRRT* improvements ",
+      "created_at": "2026-08-13T22:04:10Z",
+      "closed_at": "2026-08-26T03:02:37Z",
+      "merged_at": "2026-08-26T03:02:37Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 4274578809,
+      "number": 1459,
+      "state": "closed",
+      "title": "Automatically sort package.xml entries",
+      "created_at": "2026-08-13T20:10:10Z",
+      "closed_at": "2026-08-13T20:25:31Z",
+      "merged_at": "2026-08-13T20:25:31Z",
+      "user": "Timple"
+    },
+    {
+      "id": 4274356162,
+      "number": 1458,
+      "state": "closed",
+      "title": "Export Eigen dependency required by omplConfig.cmake",
+      "created_at": "2026-08-13T19:36:32Z",
+      "closed_at": "2026-08-13T19:55:16Z",
+      "merged_at": "2026-08-13T19:55:16Z",
+      "user": "anttix"
+    },
+    {
+      "id": 4272929549,
+      "number": 1456,
+      "state": "closed",
+      "title": "Add build export dependencies for Boost libraries",
+      "created_at": "2026-08-13T16:19:27Z",
+      "closed_at": "2026-08-13T19:43:32Z",
+      "merged_at": "2026-08-13T19:43:32Z",
+      "user": "SteveMacenski"
+    },
+    {
+      "id": 4242661349,
+      "number": 1455,
+      "state": "closed",
+      "title": "Cbf self collision",
+      "created_at": "2026-08-10T07:31:42Z",
+      "closed_at": "2026-08-10T07:32:59Z",
+      "merged_at": null,
+      "user": "mamani828"
+    },
+    {
+      "id": 4197932237,
+      "number": 1453,
+      "state": "closed",
+      "title": "don't overwrite a pre-existing intermediate solution callback in CostConvergenceTerminationCondition",
+      "created_at": "2026-08-03T20:44:22Z",
+      "closed_at": "2026-08-03T21:17:33Z",
+      "merged_at": null,
+      "user": "mamoll"
+    },
+    {
+      "id": 4180321139,
+      "number": 1452,
+      "state": "closed",
+      "title": "Website update",
+      "created_at": "2026-07-31T19:17:56Z",
+      "closed_at": "2026-08-14T18:15:02Z",
+      "merged_at": "2026-08-14T18:15:02Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 4145984423,
+      "number": 1450,
+      "state": "open",
+      "title": "fix check for valid pitch in Vana and Vana-Owen state space",
+      "created_at": "2026-07-27T20:45:07Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mamoll"
+    },
+    {
+      "id": 3980969504,
+      "number": 1449,
+      "state": "open",
+      "title": "Add control planner AORRT",
+      "created_at": "2026-07-02T19:26:16Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ZhuoyunZhong"
+    },
+    {
+      "id": 3980781554,
+      "number": 1448,
+      "state": "open",
+      "title": "Add control planner SSTstar (SST*)",
+      "created_at": "2026-07-02T18:50:58Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ZhuoyunZhong"
+    },
+    {
+      "id": 3980155801,
+      "number": 1447,
+      "state": "closed",
+      "title": "Add controlMotionCost for control planners and paths",
+      "created_at": "2026-07-02T17:09:32Z",
+      "closed_at": "2026-07-10T13:22:16Z",
+      "merged_at": "2026-07-10T13:22:16Z",
+      "user": "ZhuoyunZhong"
+    },
+    {
+      "id": 3922614676,
+      "number": 1446,
+      "state": "closed",
+      "title": "Vendor vamp deps",
+      "created_at": "2026-06-23T19:34:59Z",
+      "closed_at": "2026-07-10T04:18:38Z",
+      "merged_at": "2026-07-10T04:18:38Z",
+      "user": "MarqRazz"
+    },
+    {
+      "id": 3915600483,
+      "number": 1445,
+      "state": "closed",
+      "title": "Fix row/column order restriction in constraint bindings",
+      "created_at": "2026-06-22T22:00:21Z",
+      "closed_at": "2026-06-22T23:02:36Z",
+      "merged_at": "2026-06-22T23:02:36Z",
+      "user": "r4stered"
+    },
+    {
+      "id": 3899838088,
+      "number": 1444,
+      "state": "closed",
+      "title": "add missing pytest dependency",
+      "created_at": "2026-06-19T16:25:24Z",
+      "closed_at": "2026-06-19T17:50:29Z",
+      "merged_at": "2026-06-19T17:50:29Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3899466711,
+      "number": 1443,
+      "state": "closed",
+      "title": "Minor hyperlink fix for Eigen C++ library",
+      "created_at": "2026-06-19T15:12:18Z",
+      "closed_at": "2026-06-19T15:17:05Z",
+      "merged_at": "2026-06-19T15:17:05Z",
+      "user": "JadeGubijev"
+    },
+    {
+      "id": 3863500740,
+      "number": 1442,
+      "state": "open",
+      "title": "feat(pybind): complete missing Python bindings (base, geometric, control, tools, multilevel)",
+      "created_at": "2026-06-14T17:54:36Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "joao-pm-santos96"
+    },
+    {
+      "id": 3844446446,
+      "number": 1441,
+      "state": "closed",
+      "title": "replace m pi with boost pi",
+      "created_at": "2026-06-11T04:03:14Z",
+      "closed_at": "2026-06-11T04:04:37Z",
+      "merged_at": "2026-06-11T04:04:37Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3843147310,
+      "number": 1440,
+      "state": "closed",
+      "title": "Adds bindings for virtual functions",
+      "created_at": "2026-06-10T22:37:20Z",
+      "closed_at": "2026-06-19T15:37:32Z",
+      "merged_at": "2026-06-19T15:37:32Z",
+      "user": "r4stered"
+    },
+    {
+      "id": 3842960555,
+      "number": 1439,
+      "state": "closed",
+      "title": "update citation",
+      "created_at": "2026-06-10T22:01:02Z",
+      "closed_at": "2026-06-11T03:50:53Z",
+      "merged_at": "2026-06-11T03:50:53Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3832816881,
+      "number": 1438,
+      "state": "closed",
+      "title": "Fix null goalState_ dereference in FMT (heuristics + extendedFMT)",
+      "created_at": "2026-06-09T15:54:32Z",
+      "closed_at": "2026-06-09T16:04:27Z",
+      "merged_at": "2026-06-09T16:04:27Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3832526486,
+      "number": 1437,
+      "state": "closed",
+      "title": "fix: make compiled Python bindings optional on import",
+      "created_at": "2026-06-09T15:08:15Z",
+      "closed_at": "2026-06-10T04:33:01Z",
+      "merged_at": "2026-06-10T04:33:01Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3827288790,
+      "number": 1436,
+      "state": "closed",
+      "title": "don't define uninstall target if already defined",
+      "created_at": "2026-06-08T22:40:19Z",
+      "closed_at": "2026-06-09T14:33:34Z",
+      "merged_at": "2026-06-09T14:33:33Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3826264530,
+      "number": 1435,
+      "state": "closed",
+      "title": "Fix null goalState_ dereference in FMT (heuristics + extendedFMT)",
+      "created_at": "2026-06-08T19:28:26Z",
+      "closed_at": "2026-06-09T16:04:48Z",
+      "merged_at": null,
+      "user": "Raphclou14"
+    },
+    {
+      "id": 3771190434,
+      "number": 1433,
+      "state": "closed",
+      "title": "ci: produce release tarball with vendored submodules",
+      "created_at": "2026-05-29T19:35:46Z",
+      "closed_at": "2026-05-31T08:18:24Z",
+      "merged_at": "2026-05-31T08:18:24Z",
+      "user": "MarqRazz"
+    },
+    {
+      "id": 3764748582,
+      "number": 1432,
+      "state": "closed",
+      "title": "PlannerDataStorage: validate deserialized state buffer length",
+      "created_at": "2026-05-28T20:35:17Z",
+      "closed_at": "2026-05-30T09:15:00Z",
+      "merged_at": null,
+      "user": "ikanquit"
+    },
+    {
+      "id": 3749867140,
+      "number": 1430,
+      "state": "closed",
+      "title": "Fix STRRT* Use-after-free in constructSolution + fix rewireGoalTree bugs",
+      "created_at": "2026-05-26T17:34:09Z",
+      "closed_at": "2026-06-10T18:30:46Z",
+      "merged_at": "2026-06-10T18:30:46Z",
+      "user": "kaizer-nurik"
+    },
+    {
+      "id": 3676636017,
+      "number": 1428,
+      "state": "closed",
+      "title": "Remove redundant Boost system dependency",
+      "created_at": "2026-05-13T13:52:39Z",
+      "closed_at": "2026-05-13T13:54:58Z",
+      "merged_at": null,
+      "user": "mjcarroll"
+    },
+    {
+      "id": 3666136380,
+      "number": 1427,
+      "state": "open",
+      "title": "Subgroup planning support: SubspaceStateSpace + VAMP adapters",
+      "created_at": "2026-05-12T04:19:10Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "H-tr"
+    },
+    {
+      "id": 3664489684,
+      "number": 1426,
+      "state": "closed",
+      "title": "enable build of wheels for python3.14",
+      "created_at": "2026-05-11T20:49:10Z",
+      "closed_at": "2026-05-11T21:06:16Z",
+      "merged_at": "2026-05-11T21:06:16Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3653532841,
+      "number": 1424,
+      "state": "closed",
+      "title": "Make OMPL_PYTHON_INSTALL_PREFIX default respect CMAKE_INSTALL_PREFIX",
+      "created_at": "2026-05-09T03:37:20Z",
+      "closed_at": "2026-05-24T03:12:22Z",
+      "merged_at": "2026-05-24T03:12:22Z",
+      "user": "MarqRazz"
+    },
+    {
+      "id": 3647137099,
+      "number": 1422,
+      "state": "closed",
+      "title": "Default VAMP_PORTABLE_BUILD to ON when building Debian packages",
+      "created_at": "2026-05-08T03:34:25Z",
+      "closed_at": "2026-05-26T20:43:12Z",
+      "merged_at": "2026-05-26T20:43:12Z",
+      "user": "MarqRazz"
+    },
+    {
+      "id": 3646673235,
+      "number": 1421,
+      "state": "closed",
+      "title": "Update package.xml for next ROS release",
+      "created_at": "2026-05-08T01:12:24Z",
+      "closed_at": "2026-05-08T21:53:53Z",
+      "merged_at": "2026-05-08T21:53:53Z",
+      "user": "MarqRazz"
+    },
+    {
+      "id": 3582492865,
+      "number": 1418,
+      "state": "closed",
+      "title": "Turn off VAMP integration on unsupported platforms",
+      "created_at": "2026-04-25T03:04:30Z",
+      "closed_at": "2026-04-25T04:51:11Z",
+      "merged_at": "2026-04-25T04:51:11Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3575768570,
+      "number": 1417,
+      "state": "closed",
+      "title": "Python bindings: Add more spaces",
+      "created_at": "2026-04-23T21:35:17Z",
+      "closed_at": "2026-04-23T22:17:46Z",
+      "merged_at": "2026-04-23T22:17:46Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3509078901,
+      "number": 1414,
+      "state": "closed",
+      "title": "update news, developers, and fundings",
+      "created_at": "2026-04-09T14:19:02Z",
+      "closed_at": "2026-04-09T14:25:12Z",
+      "merged_at": "2026-04-09T14:25:12Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3496485566,
+      "number": 1413,
+      "state": "open",
+      "title": "AORRTC: fix memory leak and findNeighbour padding for non-Euclidean costs",
+      "created_at": "2026-04-07T06:51:59Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mlsdpk"
+    },
+    {
+      "id": 3494691026,
+      "number": 1412,
+      "state": "closed",
+      "title": "Format codebase",
+      "created_at": "2026-04-06T19:43:50Z",
+      "closed_at": "2026-04-06T19:45:15Z",
+      "merged_at": "2026-04-06T19:45:15Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3494582524,
+      "number": 1411,
+      "state": "closed",
+      "title": "format codebase",
+      "created_at": "2026-04-06T19:17:21Z",
+      "closed_at": "2026-04-06T19:45:28Z",
+      "merged_at": null,
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3494425004,
+      "number": 1410,
+      "state": "closed",
+      "title": "Fix vamp simd mac",
+      "created_at": "2026-04-06T18:37:15Z",
+      "closed_at": "2026-04-06T19:08:54Z",
+      "merged_at": "2026-04-06T19:08:54Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3489197207,
+      "number": 1409,
+      "state": "closed",
+      "title": "Up VAMP version (NEON bug fix)",
+      "created_at": "2026-04-04T16:50:47Z",
+      "closed_at": "2026-04-06T19:17:31Z",
+      "merged_at": null,
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3488795110,
+      "number": 1408,
+      "state": "closed",
+      "title": "docs: add description about the prerequisite - c++ - for the latest castxml (#1110)",
+      "created_at": "2026-04-04T10:54:08Z",
+      "closed_at": "2026-04-04T13:33:23Z",
+      "merged_at": null,
+      "user": "siruku6"
+    },
+    {
+      "id": 3486886727,
+      "number": 1407,
+      "state": "closed",
+      "title": "make motion_benchmaker create a massive parameterized benchmark db",
+      "created_at": "2026-04-03T16:50:15Z",
+      "closed_at": "2026-04-06T19:06:23Z",
+      "merged_at": "2026-04-06T19:06:22Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3486565397,
+      "number": 1406,
+      "state": "closed",
+      "title": "Pointcloud mbm python",
+      "created_at": "2026-04-03T14:48:02Z",
+      "closed_at": "2026-04-03T14:49:37Z",
+      "merged_at": "2026-04-03T14:49:36Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3479701950,
+      "number": 1405,
+      "state": "closed",
+      "title": "Add minimal VAMP integration test",
+      "created_at": "2026-04-01T23:33:12Z",
+      "closed_at": "2026-04-03T13:56:06Z",
+      "merged_at": "2026-04-03T13:56:06Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3479123974,
+      "number": 1404,
+      "state": "closed",
+      "title": "Relax test runtime requirements",
+      "created_at": "2026-04-01T20:28:21Z",
+      "closed_at": "2026-04-03T13:57:19Z",
+      "merged_at": "2026-04-03T13:57:19Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3473483279,
+      "number": 1403,
+      "state": "closed",
+      "title": "Update mac and linux ci build pipeline to match the windows",
+      "created_at": "2026-03-31T18:47:12Z",
+      "closed_at": "2026-04-01T20:28:30Z",
+      "merged_at": null,
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3473156985,
+      "number": 1402,
+      "state": "closed",
+      "title": "replace dead vamp-ompl.html with actual source references",
+      "created_at": "2026-03-31T17:24:24Z",
+      "closed_at": "2026-04-01T18:37:59Z",
+      "merged_at": "2026-04-01T18:37:59Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3471981518,
+      "number": 1401,
+      "state": "closed",
+      "title": "remove the last refs in the docs to ompl.app",
+      "created_at": "2026-03-31T13:02:30Z",
+      "closed_at": "2026-03-31T14:55:40Z",
+      "merged_at": "2026-03-31T14:55:40Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3469790565,
+      "number": 1400,
+      "state": "closed",
+      "title": "Add vamp sphere cage tutorial",
+      "created_at": "2026-03-31T03:26:45Z",
+      "closed_at": "2026-03-31T14:57:14Z",
+      "merged_at": "2026-03-31T14:57:14Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3469408118,
+      "number": 1399,
+      "state": "closed",
+      "title": "Another pass of documentation synchronization",
+      "created_at": "2026-03-31T00:42:47Z",
+      "closed_at": "2026-03-31T02:27:53Z",
+      "merged_at": "2026-03-31T02:27:53Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3469186664,
+      "number": 1398,
+      "state": "closed",
+      "title": "Update Gallery with MotionBenchmaker and CAPT examples",
+      "created_at": "2026-03-30T23:10:29Z",
+      "closed_at": "2026-03-31T02:30:20Z",
+      "merged_at": "2026-03-31T02:30:20Z",
+      "user": "EmilianoHFlores"
+    },
+    {
+      "id": 3469182513,
+      "number": 1397,
+      "state": "closed",
+      "title": "Add pointcloud support for Motionbenchmaker problems",
+      "created_at": "2026-03-30T23:08:56Z",
+      "closed_at": "2026-04-03T14:49:12Z",
+      "merged_at": null,
+      "user": "EmilianoHFlores"
+    },
+    {
+      "id": 3468393881,
+      "number": 1396,
+      "state": "closed",
+      "title": "Pin VAMP to v0.6.2",
+      "created_at": "2026-03-30T19:34:57Z",
+      "closed_at": "2026-03-30T19:53:18Z",
+      "merged_at": "2026-03-30T19:53:18Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3468150101,
+      "number": 1395,
+      "state": "closed",
+      "title": "add release checklist",
+      "created_at": "2026-03-30T18:44:16Z",
+      "closed_at": "2026-03-30T19:54:01Z",
+      "merged_at": "2026-03-30T19:54:01Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3459567533,
+      "number": 1394,
+      "state": "closed",
+      "title": "Pr docker install fixes",
+      "created_at": "2026-03-28T02:30:51Z",
+      "closed_at": "2026-03-28T16:17:16Z",
+      "merged_at": "2026-03-28T16:17:16Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3457605337,
+      "number": 1393,
+      "state": "closed",
+      "title": "Add pre-commit formatting pipeline",
+      "created_at": "2026-03-27T15:41:39Z",
+      "closed_at": "2026-03-31T14:24:16Z",
+      "merged_at": "2026-03-31T14:24:16Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3454101902,
+      "number": 1392,
+      "state": "closed",
+      "title": "misc build / doc fixes",
+      "created_at": "2026-03-26T22:48:57Z",
+      "closed_at": "2026-03-27T17:09:52Z",
+      "merged_at": "2026-03-27T17:09:52Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3452489354,
+      "number": 1391,
+      "state": "closed",
+      "title": "Remove stale files",
+      "created_at": "2026-03-26T16:27:58Z",
+      "closed_at": "2026-03-26T22:50:29Z",
+      "merged_at": "2026-03-26T22:50:29Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3452479064,
+      "number": 1390,
+      "state": "closed",
+      "title": "Rename nanobinds folder to py-bindings and update python docs",
+      "created_at": "2026-03-26T16:25:41Z",
+      "closed_at": "2026-03-26T20:40:20Z",
+      "merged_at": "2026-03-26T20:40:20Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3448907581,
+      "number": 1389,
+      "state": "closed",
+      "title": "GH pipeline: update pytest path",
+      "created_at": "2026-03-26T04:13:59Z",
+      "closed_at": "2026-03-26T17:58:32Z",
+      "merged_at": "2026-03-26T17:58:32Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3447851458,
+      "number": 1388,
+      "state": "closed",
+      "title": "Update deprecated documentation",
+      "created_at": "2026-03-25T22:21:02Z",
+      "closed_at": "2026-03-26T15:50:05Z",
+      "merged_at": null,
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3445845125,
+      "number": 1387,
+      "state": "closed",
+      "title": "Update readme",
+      "created_at": "2026-03-25T15:21:41Z",
+      "closed_at": "2026-03-31T16:46:33Z",
+      "merged_at": "2026-03-31T16:46:33Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3445638264,
+      "number": 1386,
+      "state": "closed",
+      "title": "Add point cloud obstacle support to VampPlanning",
+      "created_at": "2026-03-25T14:46:39Z",
+      "closed_at": "2026-03-31T21:36:51Z",
+      "merged_at": "2026-03-31T21:36:51Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3441574471,
+      "number": 1385,
+      "state": "closed",
+      "title": "VAMP-OMPL Python MotionBenchmaker ",
+      "created_at": "2026-03-24T20:58:44Z",
+      "closed_at": "2026-03-27T21:48:39Z",
+      "merged_at": "2026-03-27T21:48:39Z",
+      "user": "EmilianoHFlores"
+    },
+    {
+      "id": 3440793743,
+      "number": 1384,
+      "state": "closed",
+      "title": "Reorganize pipelines",
+      "created_at": "2026-03-24T17:50:04Z",
+      "closed_at": "2026-03-26T03:19:31Z",
+      "merged_at": "2026-03-26T03:19:31Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3437279149,
+      "number": 1383,
+      "state": "closed",
+      "title": "Fix MacOS rpath",
+      "created_at": "2026-03-24T04:21:27Z",
+      "closed_at": "2026-03-24T17:50:46Z",
+      "merged_at": null,
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3431759245,
+      "number": 1382,
+      "state": "closed",
+      "title": "update release notes and list of developers, remove 'beta' from version number",
+      "created_at": "2026-03-23T02:01:05Z",
+      "closed_at": "2026-03-26T16:16:33Z",
+      "merged_at": "2026-03-26T16:16:33Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3422014901,
+      "number": 1381,
+      "state": "closed",
+      "title": "VAMP-OMPL C++ MotionBenchmaker",
+      "created_at": "2026-03-19T20:57:52Z",
+      "closed_at": "2026-04-02T01:33:36Z",
+      "merged_at": "2026-04-02T01:33:36Z",
+      "user": "EmilianoHFlores"
+    },
+    {
+      "id": 3420739975,
+      "number": 1380,
+      "state": "closed",
+      "title": "Remove deprecated installation script and update source build instructions",
+      "created_at": "2026-03-19T15:50:52Z",
+      "closed_at": "2026-03-24T21:07:13Z",
+      "merged_at": "2026-03-24T21:07:13Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3420584979,
+      "number": 1379,
+      "state": "closed",
+      "title": "remove nonexisting plotting functions from ompl.tools",
+      "created_at": "2026-03-19T15:18:02Z",
+      "closed_at": "2026-03-19T19:27:21Z",
+      "merged_at": "2026-03-19T19:27:21Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3420571006,
+      "number": 1378,
+      "state": "closed",
+      "title": "Remove invalid imports of old benchmark script functions",
+      "created_at": "2026-03-19T15:15:04Z",
+      "closed_at": "2026-03-19T15:15:28Z",
+      "merged_at": null,
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3420455051,
+      "number": 1377,
+      "state": "closed",
+      "title": "remove R version of plannerarena, point to Python version",
+      "created_at": "2026-03-19T14:49:08Z",
+      "closed_at": "2026-03-19T15:09:02Z",
+      "merged_at": "2026-03-19T15:09:02Z",
+      "user": "mamoll"
+    },
+    {
+      "id": 3420254294,
+      "number": 1376,
+      "state": "closed",
+      "title": "Remove plot generation in benchmark script and update its documentation",
+      "created_at": "2026-03-19T14:06:16Z",
+      "closed_at": "2026-03-19T14:32:47Z",
+      "merged_at": "2026-03-19T14:32:47Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3418328474,
+      "number": 1375,
+      "state": "closed",
+      "title": "Build VAMP with portable flags for distributed wheel builds",
+      "created_at": "2026-03-19T05:16:19Z",
+      "closed_at": "2026-03-19T14:34:47Z",
+      "merged_at": "2026-03-19T14:34:47Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3411814379,
+      "number": 1374,
+      "state": "closed",
+      "title": "Refactored OMPL-Python Demo + Viser Visualization",
+      "created_at": "2026-03-17T21:39:32Z",
+      "closed_at": "2026-03-24T18:14:57Z",
+      "merged_at": "2026-03-24T18:14:57Z",
+      "user": "EmilianoHFlores"
+    },
+    {
+      "id": 3397418189,
+      "number": 1373,
+      "state": "closed",
+      "title": "VAMP-OMPL integration demo",
+      "created_at": "2026-03-13T23:00:52Z",
+      "closed_at": "2026-03-18T01:55:08Z",
+      "merged_at": "2026-03-18T01:55:07Z",
+      "user": "EmilianoHFlores"
+    },
+    {
+      "id": 3396400603,
+      "number": 1372,
+      "state": "closed",
+      "title": "pytest: add `sleep()` call to `is_valid()`",
+      "created_at": "2026-03-13T17:59:25Z",
+      "closed_at": "2026-03-15T21:29:48Z",
+      "merged_at": "2026-03-15T21:29:48Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3392994886,
+      "number": 1367,
+      "state": "closed",
+      "title": "Clean up and deprecate legacy Python bindings",
+      "created_at": "2026-03-13T03:40:38Z",
+      "closed_at": "2026-03-24T22:09:15Z",
+      "merged_at": "2026-03-24T22:09:15Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3391279270,
+      "number": 1366,
+      "state": "closed",
+      "title": "Clean up cmake install directives",
+      "created_at": "2026-03-12T18:55:30Z",
+      "closed_at": "2026-03-15T21:23:04Z",
+      "merged_at": "2026-03-15T21:23:04Z",
+      "user": "Thodoris1999"
+    },
+    {
+      "id": 3368994337,
+      "number": 1364,
+      "state": "closed",
+      "title": "docs: Add citation for OMPL Python bindings.",
+      "created_at": "2026-03-08T02:46:17Z",
+      "closed_at": "2026-03-08T04:54:49Z",
+      "merged_at": "2026-03-08T04:54:49Z",
+      "user": "WeihangGuo"
+    },
+    {
+      "id": 3309767931,
+      "number": 1361,
+      "state": "closed",
+      "title": "Fix GitHub actions",
+      "created_at": "2026-02-20T23:00:37Z",
+      "closed_at": "2026-03-09T14:45:59Z",
+      "merged_at": "2026-03-09T14:45:59Z",
       "user": "Thodoris1999"
     },
     {
       "id": 3282252236,
       "number": 1360,
-      "state": "open",
+      "state": "closed",
       "title": "Vamp integration and benchmark in Python",
       "created_at": "2026-02-13T19:17:42Z",
-      "closed_at": null,
+      "closed_at": "2026-03-13T15:02:51Z",
       "merged_at": null,
       "user": "WeihangGuo"
     },
     {
       "id": 3282208504,
       "number": 1359,
-      "state": "open",
+      "state": "closed",
       "title": "Update Github actions for nanobind",
       "created_at": "2026-02-13T19:07:41Z",
-      "closed_at": null,
+      "closed_at": "2026-03-10T04:20:23Z",
       "merged_at": null,
       "user": "WeihangGuo"
     },
@@ -101,11 +1051,11 @@
     {
       "id": 3182943070,
       "number": 1350,
-      "state": "open",
+      "state": "closed",
       "title": "Benchmark in Python",
       "created_at": "2026-01-16T22:47:42Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-09T13:56:36Z",
+      "merged_at": "2026-03-09T13:56:36Z",
       "user": "WeihangGuo"
     },
     {
@@ -401,10 +1351,10 @@
     {
       "id": 2750550296,
       "number": 1307,
-      "state": "open",
+      "state": "closed",
       "title": "Add windows Build",
       "created_at": "2025-08-16T15:26:55Z",
-      "closed_at": null,
+      "closed_at": "2026-04-12T12:51:32Z",
       "merged_at": null,
       "user": "Puiching-Memory"
     },
@@ -581,10 +1531,10 @@
     {
       "id": 2489785249,
       "number": 1276,
-      "state": "open",
+      "state": "closed",
       "title": "Develop python bindings using Nanobind",
       "created_at": "2025-04-29T19:47:12Z",
-      "closed_at": null,
+      "closed_at": "2026-03-19T16:08:31Z",
       "merged_at": null,
       "user": "saahu27"
     },
@@ -1121,11 +2071,11 @@
     {
       "id": 2156004860,
       "number": 1195,
-      "state": "open",
+      "state": "closed",
       "title": "Fix AIT*/EIT* not respecting termination condition when there are no valid samples",
       "created_at": "2024-10-31T10:50:18Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-05-03T15:12:19Z",
+      "merged_at": "2026-05-03T15:12:19Z",
       "user": "yurirocha15"
     },
     {
@@ -1556,7 +2506,7 @@
       "created_at": "2023-08-02T08:51:33Z",
       "closed_at": "2023-10-26T17:55:38Z",
       "merged_at": null,
-      "user": "felixf4xu"
+      "user": "felixfeixu"
     },
     {
       "id": 1446909736,

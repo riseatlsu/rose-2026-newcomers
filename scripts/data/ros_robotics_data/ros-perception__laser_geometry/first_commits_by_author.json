@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:18:41Z",
+    "fetched_at": "2026-09-24T14:52:29Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-perception",
-    "repo": "laser_geometry"
+    "repo": "laser_geometry",
+    "refreshed_at": "2026-09-24T14:52:29Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1733,6 +1735,90 @@
           "raw_url": "https://github.com/ros-perception/laser_geometry/raw/2175503845a8989096601aba0dff2084439db507/test%2Fprojection_test.cpp",
           "contents_url": "https://api.github.com/repos/ros-perception/laser_geometry/contents/test%2Fprojection_test.cpp?ref=2175503845a8989096601aba0dff2084439db507",
           "patch": "@@ -46,6 +46,8 @@ sensor_msgs::LaserScan build_constant_scan(double range, double intensity,\n                                           double ang_min, double ang_max, double ang_increment,\n                                           ros::Duration scan_time)\n {\n+  if ((ang_max - ang_min) / ang_increment < 0)\n+    throw (std::runtime_error(\"cannnot build a scan with non convergent ends\"));\n   sensor_msgs::LaserScan scan;\n   scan.header.stamp = ros::Time::now();\n   scan.header.frame_id = \"laser_frame\";\n@@ -134,22 +136,31 @@ TEST(laser_geometry, getUnitVectors)\n   angle_increments.push_back(M_PI/180); // one degree\n   angle_increments.push_back(M_PI/360); // half degree\n   angle_increments.push_back(M_PI/720); // quarter degree\n+  angle_increments.push_back(-M_PI/180); // -one degree\n+  angle_increments.push_back(-M_PI/360); // -half degree\n+  angle_increments.push_back(-M_PI/720); // -quarter degree\n   permuter.addOptionSet(angle_increments, &angle_increment);\n \n \n   while (permuter.step())\n   {\n-    try\n-    {\n-      test_getUnitVectors(min_angle, max_angle, angle_increment, round((max_angle - min_angle)/ angle_increment));\n-      test_getUnitVectors(min_angle, max_angle, angle_increment, (max_angle - min_angle)/ angle_increment);\n-      test_getUnitVectors(min_angle, max_angle, angle_increment, (max_angle - min_angle)/ angle_increment + 1);\n-    }\n-    catch (std::runtime_error &ex)\n+    if ((max_angle - min_angle) / angle_increment > 0.0)\n     {\n-      if (min_angle < max_angle)\n+      unsigned int length = round((max_angle - min_angle)/ angle_increment);\n+      try\n+      {\n+        test_getUnitVectors(min_angle, max_angle, angle_increment, length);\n+        test_getUnitVectors(min_angle, max_angle, angle_increment, (max_angle - min_angle)/ angle_increment);\n+        test_getUnitVectors(min_angle, max_angle, angle_increment, (max_angle - min_angle)/ angle_increment + 1);\n+      }\n+      catch (std::runtime_error &ex)\n+      {\n+      if ((max_angle - max_angle) / angle_increment > 0.0)//make sure it is not a false exception\n         EXPECT_FALSE(ex.what());\n+      }\n     }\n+    //else \n+      //printf(\"%f\\n\", (max_angle - min_angle) / angle_increment);\n   }\n }\n \n@@ -205,6 +216,7 @@ TEST(laser_geometry, projectLaser)\n   max_angles.push_back(M_PI/8);\n   permuter.addOptionSet(max_angles, &max_angle);\n \n+  //  angle_increments.push_back(-M_PI/180); // -one degree\n   angle_increments.push_back(M_PI/180); // one degree\n   angle_increments.push_back(M_PI/360); // half degree\n   angle_increments.push_back(M_PI/720); // quarter degree\n@@ -258,7 +270,7 @@ TEST(laser_geometry, projectLaser)\n     }\n     catch (std::runtime_error &ex)\n     {\n-      if (min_angle < max_angle)\n+      if ((max_angle - max_angle) / angle_increment > 0.0) //make sure it is not a false exception\n         EXPECT_FALSE(ex.what());\n     }\n   }\n@@ -319,6 +331,7 @@ TEST(laser_geometry, transformLaserScanToPointCloud)\n   permuter.addOptionSet(min_angles, &min_angle);\n   permuter.addOptionSet(max_angles, &max_angle);\n \n+  angle_increments.push_back(-M_PI/180); // -one degree\n   angle_increments.push_back(M_PI/180); // one degree\n   angle_increments.push_back(M_PI/360); // half degree\n   angle_increments.push_back(M_PI/720); // quarter degree\n@@ -373,7 +386,7 @@ TEST(laser_geometry, transformLaserScanToPointCloud)\n     }\n     catch (std::runtime_error &ex)\n     {\n-      if (min_angle < max_angle)\n+      if ((max_angle - max_angle) / angle_increment > 0.0) //make sure it is not a false exception\n         EXPECT_FALSE(ex.what());\n     }\n   }"
+        }
+      ]
+    },
+    {
+      "author": "emersonknapp",
+      "date": "2026-03-24T15:28:00Z",
+      "sha": "9e25d5bd6459b69957603207360688aebecd5fc2",
+      "message": "Use new ROSIDL aggregate CMake target (#115)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "3cfe485cd885acba1e8db30829be69311a2f6ae4",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-perception/laser_geometry/blob/9e25d5bd6459b69957603207360688aebecd5fc2/CMakeLists.txt",
+          "raw_url": "https://github.com/ros-perception/laser_geometry/raw/9e25d5bd6459b69957603207360688aebecd5fc2/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-perception/laser_geometry/contents/CMakeLists.txt?ref=9e25d5bd6459b69957603207360688aebecd5fc2",
+          "patch": "@@ -25,7 +25,7 @@ target_include_directories(laser_geometry\n     $<INSTALL_INTERFACE:include/${PROJECT_NAME}>\n )\n target_link_libraries(laser_geometry PUBLIC\n-  ${sensor_msgs_TARGETS}\n+  sensor_msgs::sensor_msgs\n   tf2::tf2\n )\n if(TARGET Eigen3::Eigen)"
+        }
+      ]
+    },
+    {
+      "author": "stw-scl",
+      "date": "2025-04-30T18:36:02Z",
+      "sha": "9a62fdc1b5191585160f30875a4ed55b7a3209af",
+      "message": "Remove hard-coded eigen3 header path for linux hosts (#95)\n\nSigned-off-by: Lukas Schäper <lukas.schaeper@wiedemann-group.com>\nCo-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>",
+      "files_changed": 1,
+      "additions": 0,
+      "deletions": 1,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "cb57b577da0bcea5aa8b5a0edaf68a21c66d48d2",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-perception/laser_geometry/blob/9a62fdc1b5191585160f30875a4ed55b7a3209af/CMakeLists.txt",
+          "raw_url": "https://github.com/ros-perception/laser_geometry/raw/9a62fdc1b5191585160f30875a4ed55b7a3209af/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-perception/laser_geometry/contents/CMakeLists.txt?ref=9a62fdc1b5191585160f30875a4ed55b7a3209af",
+          "patch": "@@ -23,7 +23,6 @@ target_include_directories(laser_geometry\n   PUBLIC\n     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>\n     $<INSTALL_INTERFACE:include/${PROJECT_NAME}>\n-  ${Eigen3_INCLUDE_DIRS}\n )\n target_link_libraries(laser_geometry PUBLIC\n   ${sensor_msgs_TARGETS}"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-09-27T13:31:29Z",
+      "sha": "254a8ae89189a72bfb8802cac584e61ff38aabdb",
+      "message": "2.1.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 2,
+      "additions": 6,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "3a09dd5188c453199d3ed66cb29ff6abc6516171",
+          "filename": "CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-perception/laser_geometry/blob/254a8ae89189a72bfb8802cac584e61ff38aabdb/CHANGELOG.rst",
+          "raw_url": "https://github.com/ros-perception/laser_geometry/raw/254a8ae89189a72bfb8802cac584e61ff38aabdb/CHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-perception/laser_geometry/contents/CHANGELOG.rst?ref=254a8ae89189a72bfb8802cac584e61ff38aabdb",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package laser_geometry\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+2.1.0 (2019-09-27)\n+------------------\n+* Merge pull request `#46 <https://github.com/ros-perception/laser_geometry/issues/46>`_ from sloretz/eigen3_cmake_module\n+* Contributors: Jonathan Binney, Shane Loretz\n+\n 2.0.0 (2018-06-27)\n ------------------\n * Removed the ``angle`` dependency as no longer necessary."
+        },
+        {
+          "sha": "d6d80f653ff1e59cd9b1e26bb56f0d363047f6ea",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-perception/laser_geometry/blob/254a8ae89189a72bfb8802cac584e61ff38aabdb/package.xml",
+          "raw_url": "https://github.com/ros-perception/laser_geometry/raw/254a8ae89189a72bfb8802cac584e61ff38aabdb/package.xml",
+          "contents_url": "https://api.github.com/repos/ros-perception/laser_geometry/contents/package.xml?ref=254a8ae89189a72bfb8802cac584e61ff38aabdb",
+          "patch": "@@ -4,7 +4,7 @@\n   schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"2\">\n   <name>laser_geometry</name>\n-  <version>2.0.0</version>\n+  <version>2.1.0</version>\n   <description>\n     This package contains a class for converting from a 2D laser scan as defined by\n     sensor_msgs/LaserScan into a point cloud as defined by sensor_msgs/PointCloud"
         }
       ]
     }

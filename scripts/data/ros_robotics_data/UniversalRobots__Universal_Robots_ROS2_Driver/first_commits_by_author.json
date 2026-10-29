@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:50:33Z",
+    "fetched_at": "2026-09-24T14:49:28Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "UniversalRobots",
-    "repo": "Universal_Robots_ROS2_Driver"
+    "repo": "Universal_Robots_ROS2_Driver",
+    "refreshed_at": "2026-09-24T14:49:28Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -4018,6 +4020,42 @@
           "raw_url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/raw/39e90ad1eb547444bff00f3c35f19bd3b1fe96c4/README.md",
           "contents_url": "https://api.github.com/repos/UniversalRobots/Universal_Robots_ROS2_Driver/contents/README.md?ref=39e90ad1eb547444bff00f3c35f19bd3b1fe96c4",
           "patch": "@@ -1,2 +1,2 @@\n-Alpha version of the ROS2 Universal Robots driver. Should be transferred to the Universal Robots org when ready.\n-\n+Alpha version of the ROS2 Universal Robots driver.\n+Find the development branch [here](https://github.com/PickNikRobotics/Universal_Robots_ROS2_Driver/tree/develop). "
+        }
+      ]
+    },
+    {
+      "author": "srvald",
+      "date": "2026-03-30T14:35:15Z",
+      "sha": "b5e32786c5d2f0731f34b82a784b818d453af69f",
+      "message": "Update driver to use refactored tool communication script (#1721)\n\nForward tool_communication.py from ur_robot_driver  to the ur_client_library. UR control launch modified to point to the new tool_communication.py",
+      "files_changed": 2,
+      "additions": 51,
+      "deletions": 39,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "80aca9a32538e2337dd6971b3a76789befe3baf1",
+          "filename": "ur_robot_driver/launch/ur_control.launch.py",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 13,
+          "changes": 31,
+          "blob_url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/b5e32786c5d2f0731f34b82a784b818d453af69f/ur_robot_driver%2Flaunch%2Fur_control.launch.py",
+          "raw_url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/raw/b5e32786c5d2f0731f34b82a784b818d453af69f/ur_robot_driver%2Flaunch%2Fur_control.launch.py",
+          "contents_url": "https://api.github.com/repos/UniversalRobots/Universal_Robots_ROS2_Driver/contents/ur_robot_driver%2Flaunch%2Fur_control.launch.py?ref=b5e32786c5d2f0731f34b82a784b818d453af69f",
+          "patch": "@@ -34,6 +34,7 @@\n     DeclareLaunchArgument,\n     IncludeLaunchDescription,\n     OpaqueFunction,\n+    ExecuteProcess,\n )\n from launch.conditions import IfCondition, UnlessCondition\n from launch.launch_description_sources import AnyLaunchDescriptionSource\n@@ -45,7 +46,7 @@\n )\n from launch_ros.actions import Node\n from launch_ros.parameter_descriptions import ParameterFile\n-from launch_ros.substitutions import FindPackageShare\n+from launch_ros.substitutions import FindPackagePrefix, FindPackageShare\n \n \n def launch_setup(context):\n@@ -105,19 +106,23 @@ def launch_setup(context):\n         ],\n     )\n \n-    tool_communication_node = Node(\n-        package=\"ur_robot_driver\",\n-        condition=IfCondition(use_tool_communication),\n-        executable=\"tool_communication.py\",\n+    tool_comm_path = PathJoinSubstitution([\n+        FindPackagePrefix(\"ur_client_library\"),\n+        \"lib\",\n+        \"ur_client_library\",\n+        \"tool_communication.py\",\n+    ])\n+\n+    tool_communication_script = ExecuteProcess(\n         name=\"ur_tool_comm\",\n-        output=\"screen\",\n-        parameters=[\n-            {\n-                \"robot_ip\": robot_ip,\n-                \"tcp_port\": tool_tcp_port,\n-                \"device_name\": tool_device_name,\n-            }\n+        condition=IfCondition(use_tool_communication),\n+        cmd=[\n+            tool_comm_path,\n+            robot_ip,\n+            \"--tcp-port\", tool_tcp_port,\n+            \"--device-name\", tool_device_name,\n         ],\n+        output=\"screen\"\n     )\n \n     urscript_interface = Node(\n@@ -236,7 +241,7 @@ def controller_spawner(controllers, active=True):\n         control_node,\n         dashboard_client_node,\n         robot_state_helper_node,\n-        tool_communication_node,\n+        tool_communication_script,\n         controller_stopper_node,\n         urscript_interface,\n         rsp,"
+        },
+        {
+          "sha": "bf68ddd48e4f9bce6b910ef53bba8f7a95ae2067",
+          "filename": "ur_robot_driver/scripts/tool_communication.py",
+          "status": "modified",
+          "additions": 33,
+          "deletions": 26,
+          "changes": 59,
+          "blob_url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/b5e32786c5d2f0731f34b82a784b818d453af69f/ur_robot_driver%2Fscripts%2Ftool_communication.py",
+          "raw_url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/raw/b5e32786c5d2f0731f34b82a784b818d453af69f/ur_robot_driver%2Fscripts%2Ftool_communication.py",
+          "contents_url": "https://api.github.com/repos/UniversalRobots/Universal_Robots_ROS2_Driver/contents/ur_robot_driver%2Fscripts%2Ftool_communication.py?ref=b5e32786c5d2f0731f34b82a784b818d453af69f",
+          "patch": "@@ -1,5 +1,6 @@\n #!/usr/bin/env python3\n-# Copyright (c) 2021 PickNik, Inc.\n+# -- BEGIN LICENSE BLOCK ----------------------------------------------\n+# Copyright 2026 Universal Robots A/S\n #\n # Redistribution and use in source and binary forms, with or without\n # modification, are permitted provided that the following conditions are met:\n@@ -26,54 +27,60 @@\n # CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n # POSSIBILITY OF SUCH DAMAGE.\n-\n-\n-\"\"\"Small helper script to start the tool communication interface.\"\"\"\n+# -- END LICENSE BLOCK ------------------------------------------------\n \n import subprocess\n-\n import rclpy.logging\n from rclpy.node import Node\n-\n+from pathlib import Path\n+from ament_index_python.packages import get_package_prefix\n \n class UrToolCommunication(Node):\n-    \"\"\"Starts socat.\"\"\"\n+    \"\"\"\n+    Wrapper node for tool communication.\n+\n+    This node is kept for backwards compatibility. It reads the ROS parameters\n+    and forwards them to the canonical tool_communication.py script provided\n+    by ur_client_library.\n+    \"\"\"\n \n     def __init__(self):\n         super().__init__(\"ur_tool_communication\")\n+\n+        self.get_logger().info(\"Initializing tool communication wrapper node\")\n+\n         # IP address of the robot\n         self.declare_parameter(\"robot_ip\", \"192.168.56.101\")\n-        robot_ip = self.get_parameter(\"robot_ip\").get_parameter_value().string_value\n-        self.get_logger().info(robot_ip)\n-        # Port on which the remote pc (robot) publishes the interface\n+        # TCP port used by the tool communication forwarder\n         self.declare_parameter(\"tcp_port\", 54321)\n-        tcp_port = self.get_parameter_or(\"tcp_port\", 54321).get_parameter_value().integer_value\n-        # By default, socat will create a pty in /dev/pts/N with n being an increasing number.\n-        # Additionally, a symlink at the given location will be created. Use an absolute path here.\n+        # Path where a symlink to the PTY created by socat (/dev/pts/N) will be generated\n         self.declare_parameter(\"device_name\", \"/tmp/ttyUR\")\n-        local_device = self.get_parameter(\"device_name\").get_parameter_value().string_value\n \n-        self.get_logger().info(\"Remote device is available at '\" + local_device + \"'\")\n+        robot_ip = self.get_parameter(\"robot_ip\").get_parameter_value().string_value\n+        tcp_port = self.get_parameter_or(\"tcp_port\", 54321).get_parameter_value().integer_value\n+        device_name = self.get_parameter(\"device_name\").get_parameter_value().string_value\n+\n+        # Path where the refactored (canonical) tool_communication script is located\n+        ur_client_lib_prefix = get_package_prefix(\"ur_client_library\")\n+        tool_comm_script = Path(ur_client_lib_prefix) / \"lib\" / \"ur_client_library\" / \"tool_communication.py\"\n \n-        cfg_params = [\"pty\"]\n-        cfg_params.append(\"link=\" + local_device)\n-        cfg_params.append(\"raw\")\n-        cfg_params.append(\"ignoreeof\")\n-        cfg_params.append(\"waitslave\")\n+        # Pass the arguments to the refactored script\n+        cmd = [\n+            str(tool_comm_script),\n+            robot_ip,                       \n+            \"--tcp-port\", str(tcp_port),\n+            \"--device-name\", device_name,\n+        ]\n \n-        cmd = [\"socat\"]\n-        cmd.append(\",\".join(cfg_params))\n-        cmd.append(\":\".join([\"tcp\", robot_ip, str(tcp_port)]))\n+        self.get_logger().info(\"Launching tool communication via ur_client_library tool_communication.py\")\n \n-        self.get_logger().info(\"Starting socat with following command:\\n\" + \" \".join(cmd))\n         subprocess.call(cmd)\n \n-\n def main():\n     rclpy.init()\n     node = UrToolCommunication()\n     rclpy.spin(node)\n \n \n if __name__ == \"__main__\":\n-    main()\n+    main()\n\\ No newline at end of file"
         }
       ]
     }

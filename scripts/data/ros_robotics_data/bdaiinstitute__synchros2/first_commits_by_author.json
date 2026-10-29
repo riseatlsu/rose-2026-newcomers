@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:44:29Z",
+    "fetched_at": "2026-09-24T14:51:02Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "bdaiinstitute",
-    "repo": "synchros2"
+    "repo": "synchros2",
+    "refreshed_at": "2026-09-24T14:51:02Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -844,6 +846,30 @@
           "raw_url": "https://github.com/bdaiinstitute/synchros2/raw/c7c4816ad4384e09734306857436df54d03f3d26/.github%2Fworkflows%2Ftest.yml",
           "contents_url": "https://api.github.com/repos/bdaiinstitute/synchros2/contents/.github%2Fworkflows%2Ftest.yml?ref=c7c4816ad4384e09734306857436df54d03f3d26",
           "patch": "@@ -0,0 +1,24 @@\n+name: ros_utilities CI\n+on:\n+  pull_request:\n+  push:\n+    branches:\n+      - main\n+\n+jobs:\n+  build_and_test:\n+    runs-on: ubuntu-latest\n+    defaults:\n+      run:\n+        shell: bash\n+    container:\n+      image: ghcr.io/bdaiinstitute/spot_ros2_jammy_humble:main\n+    steps:\n+    - uses: actions/checkout@v3\n+    - name: Build and run tests\n+      run: |\n+        source /opt/ros/humble/setup.bash\n+        colcon build --symlink-install\n+        source install/setup.bash\n+        colcon test --event-handlers console_direct+\n+        colcon test-result --all --verbose"
+        }
+      ]
+    },
+    {
+      "author": "zmk5",
+      "date": "2026-03-31T21:23:42Z",
+      "sha": "d8b5263df2174ad253e207aa6a0d571afbc18305",
+      "message": "fixed executor issue using wrong task attribute and implementation call (#198)\n\nSigned-off-by: Zahi Kakish <zmkakis@sandia.gov>\nCo-authored-by: mhidalgo-rai <144129882+mhidalgo-rai@users.noreply.github.com>\nCo-authored-by: Tiffany Cappellari <156013635+tcappellari-bdai@users.noreply.github.com>",
+      "files_changed": 1,
+      "additions": 13,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "2eb02a3382027a92e11c1d605cfbd4bb682f0d65",
+          "filename": "synchros2/synchros2/executors.py",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 3,
+          "changes": 16,
+          "blob_url": "https://github.com/rai-opensource/synchros2/blob/d8b5263df2174ad253e207aa6a0d571afbc18305/synchros2%2Fsynchros2%2Fexecutors.py",
+          "raw_url": "https://github.com/rai-opensource/synchros2/raw/d8b5263df2174ad253e207aa6a0d571afbc18305/synchros2%2Fsynchros2%2Fexecutors.py",
+          "contents_url": "https://api.github.com/repos/rai-opensource/synchros2/contents/synchros2%2Fsynchros2%2Fexecutors.py?ref=d8b5263df2174ad253e207aa6a0d571afbc18305",
+          "patch": "@@ -670,6 +670,10 @@ def bind(self, callback_group: rclpy.callback_groups.CallbackGroup, thread_pool:\n             self._logger.debug(f\"Binding {callback_group_name} to thread pool #{thread_pool_index}...\")\n             self._callback_group_affinity[callback_group] = thread_pool\n \n+    def _spin_once_impl(self, *args: typing.Any, **kwargs: typing.Any) -> None:\n+        \"\"\"Spin the executor once (for Jazzy and beyond).\"\"\"\n+        self._do_spin_once(*args, **kwargs)\n+\n     def _do_spin_once(self, *args: typing.Any, **kwargs: typing.Any) -> None:\n         with self._spin_lock:\n             try:\n@@ -787,9 +791,15 @@ def shutdown(self, timeout_sec: typing.Optional[float] = None) -> bool:\n             with self._spin_lock:\n                 # rclpy.executors.Executor base implementation leaves tasks\n                 # unawaited upon shutdown. Do the housekeepng.\n-                known_tasks = [\n-                    AutoScalingMultiThreadedExecutor.Task(task, entity, node) for task, entity, node in self._tasks\n-                ] + list(self._work_in_progress)\n+                if hasattr(self, \"_tasks\"):  # ROS 2 Humble\n+                    known_tasks = [\n+                        AutoScalingMultiThreadedExecutor.Task(task, entity, node) for task, entity, node in self._tasks\n+                    ] + list(self._work_in_progress)\n+                else:  # ROS 2 Jazzy and beyond\n+                    known_tasks = [\n+                        AutoScalingMultiThreadedExecutor.Task(task, task_data.source_entity, task_data.source_node)\n+                        for task, task_data in self._pending_tasks.items()\n+                    ] + list(self._work_in_progress)\n                 for task in known_tasks:\n                     task.cancel()\n         return done"
         }
       ]
     }

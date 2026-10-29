@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:30:44Z",
+    "fetched_at": "2026-09-24T14:50:38Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rclcpp"
+    "repo": "rclcpp",
+    "refreshed_at": "2026-09-24T14:50:38Z",
+    "refresh_note": "incrementally added 11 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -11872,6 +11874,450 @@
           "raw_url": "https://github.com/ros2/rclcpp/raw/81040198e18e79e3a94e85d9c62a6422a0695d91/rclcpp%2Finclude%2Frclcpp%2Fservice.hpp",
           "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fservice.hpp?ref=81040198e18e79e3a94e85d9c62a6422a0695d91",
           "patch": "@@ -0,0 +1,113 @@\n+/* Copyright 2014 Open Source Robotics Foundation, Inc.\n+ *\n+ * Licensed under the Apache License, Version 2.0 (the \"License\");\n+ * you may not use this file except in compliance with the License.\n+ * You may obtain a copy of the License at\n+ *\n+ *    http://www.apache.org/licenses/LICENSE-2.0\n+ *\n+ * Unless required by applicable law or agreed to in writing, software\n+ * distributed under the License is distributed on an \"AS IS\" BASIS,\n+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+ * See the License for the specific language governing permissions and\n+ * limitations under the License.\n+ */\n+\n+#ifndef RCLCPP_RCLCPP_SERVICE_HPP_\n+#define RCLCPP_RCLCPP_SERVICE_HPP_\n+\n+#include <memory>\n+\n+#include <ros_middleware_interface/functions.h>\n+#include <ros_middleware_interface/handles.h>\n+\n+#include <rclcpp/macros.hpp>\n+\n+namespace rclcpp\n+{\n+\n+// Forward declaration for friend statement\n+namespace node {class Node;}\n+\n+namespace service\n+{\n+\n+class ServiceBase\n+{\n+  friend class rclcpp::executor::Executor;\n+public:\n+  RCLCPP_MAKE_SHARED_DEFINITIONS(ServiceBase);\n+\n+  ServiceBase(\n+    ros_middleware_interface::ServiceHandle service_handle,\n+    std::string &service_name)\n+    : service_handle_(service_handle), service_name_(service_name)\n+  {}\n+\n+  std::string get_service_name()\n+  {\n+    return this->service_name_;\n+  }\n+\n+  ros_middleware_interface::ServiceHandle get_service_handle()\n+  {\n+    return this->service_handle_;\n+  }\n+\n+  virtual std::shared_ptr<void> create_request() = 0;\n+  virtual void handle_request(std::shared_ptr<void> &request) = 0;\n+\n+private:\n+  RCLCPP_DISABLE_COPY(ServiceBase);\n+\n+  ros_middleware_interface::ServiceHandle service_handle_;\n+  std::string service_name_;\n+\n+};\n+\n+template<typename ServiceT>\n+class Service : public ServiceBase\n+{\n+public:\n+  typedef std::function<\n+    void(const std::shared_ptr<typename ServiceT::Request> &,\n+         std::shared_ptr<typename ServiceT::Response>&)> CallbackType;\n+  RCLCPP_MAKE_SHARED_DEFINITIONS(Service);\n+\n+  Service(\n+    ros_middleware_interface::ServiceHandle service_handle,\n+    std::string &service_name,\n+    CallbackType callback)\n+    : ServiceBase(service_handle, service_name), callback_(callback)\n+  {}\n+\n+  std::shared_ptr<void> create_request()\n+  {\n+    return std::shared_ptr<void>(new typename ServiceT::Request());\n+  }\n+\n+  void handle_request(std::shared_ptr<void> &request)\n+  {\n+    auto typed_request = std::static_pointer_cast<typename ServiceT::Request>(request);\n+    auto response = std::shared_ptr<typename ServiceT::Response>(new typename ServiceT::Response);\n+    callback_(typed_request, response);\n+    send_response(typed_request, response);\n+  }\n+\n+  void send_response(\n+    std::shared_ptr<typename ServiceT::Request> &request,\n+    std::shared_ptr<typename ServiceT::Response> &response)\n+  {\n+    ::ros_middleware_interface::send_response(get_service_handle(), request.get(), response.get());\n+  }\n+\n+private:\n+  RCLCPP_DISABLE_COPY(Service);\n+\n+  CallbackType callback_;\n+};\n+\n+} /* namespace service */\n+} /* namespace rclcpp */\n+\n+#endif /* RCLCPP_RCLCPP_SERVICE_HPP_ */"
+        }
+      ]
+    },
+    {
+      "author": "jayyoung",
+      "date": "2026-04-20T19:41:13Z",
+      "sha": "59b7c5fc8021a2af83254f23f7223e715b122cf3",
+      "message": "Fix topic statistics for IPC subscriptions (#3130)\n\n* Fix topic statistics for IPC subscriptions\n\nIf use_intra_process_comms is enabled, messages are delivered via\nSubscriptionIntraProcess::execute_impl() which previously never called\nthe topic statistics handler, this causes all statistics to report NaN values.\n\nThe fix here puts a type-erased StatsHandlerFn in SubscriptionIntraProcess\nand wires it up from the Subscription via a  lambda. Using std::function avoids\na circular include chain that would occur if subscription_topic_statistics.hpp\nwere included directly from subscription_intra_process.hpp via\npublisher.hpp/callback_group.hpp.\n\nThe source_timestamp is set to the receive time so that message_age reports\n0ms rather than an un-initialised value. IPC delivery has little/no expected transport\nlatency, by definition so near-zero age is expected.\n\nFixes #2911\n\nSigned-off-by: jayyoung <jay.young@gmail.com>\n\n* Address comment: declare nanos once outside stats_handler_ block and drop now variable.\n\nSigned-off-by: jayyoung <jay.young@gmail.com>\n\n* Address comment: add missing include for chrono\n\nSigned-off-by: jayyoung <jay.young@gmail.com>\n\n* Adds test_stats_with_intra_process_comms to verify that statistics are\ncollected when use_intra_process_comms=true.\n\nSigned-off-by: jayyoung <jay.young@gmail.com>\n\n* Fix trailing whitespace in subscription.hpp\n\nSigned-off-by: jayyoung <jay.young@gmail.com>\n\n---------\n\nSigned-off-by: jayyoung <jay.young@gmail.com>",
+      "files_changed": 3,
+      "additions": 102,
+      "deletions": 8,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "6fbbf5503f3a2e84fe827225f43834c3b5036c28",
+          "filename": "rclcpp/include/rclcpp/experimental/subscription_intra_process.hpp",
+          "status": "modified",
+          "additions": 26,
+          "deletions": 2,
+          "changes": 28,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/59b7c5fc8021a2af83254f23f7223e715b122cf3/rclcpp%2Finclude%2Frclcpp%2Fexperimental%2Fsubscription_intra_process.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/59b7c5fc8021a2af83254f23f7223e715b122cf3/rclcpp%2Finclude%2Frclcpp%2Fexperimental%2Fsubscription_intra_process.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fexperimental%2Fsubscription_intra_process.hpp?ref=59b7c5fc8021a2af83254f23f7223e715b122cf3",
+          "patch": "@@ -17,6 +17,8 @@\n \n #include <rmw/types.h>\n \n+#include <chrono>\n+#include <functional>\n #include <memory>\n #include <stdexcept>\n #include <string>\n@@ -29,7 +31,9 @@\n #include \"rclcpp/context.hpp\"\n #include \"rclcpp/experimental/buffers/intra_process_buffer.hpp\"\n #include \"rclcpp/experimental/subscription_intra_process_buffer.hpp\"\n+#include \"rclcpp/logging.hpp\"\n #include \"rclcpp/qos.hpp\"\n+#include \"rclcpp/time.hpp\"\n #include \"rclcpp/type_support_decl.hpp\"\n #include \"tracetools/tracetools.h\"\n \n@@ -70,22 +74,25 @@ class SubscriptionIntraProcess\n   using ConstMessageSharedPtr = typename SubscriptionIntraProcessBufferT::ConstDataSharedPtr;\n   using MessageUniquePtr = typename SubscriptionIntraProcessBufferT::SubscribedTypeUniquePtr;\n   using BufferUniquePtr = typename SubscriptionIntraProcessBufferT::BufferUniquePtr;\n+  using StatsHandlerFn = std::function<void(const rmw_message_info_t &, const rclcpp::Time &)>;\n \n   SubscriptionIntraProcess(\n     AnySubscriptionCallback<MessageT, Alloc> callback,\n     std::shared_ptr<Alloc> allocator,\n     rclcpp::Context::SharedPtr context,\n     const std::string & topic_name,\n     const rclcpp::QoS & qos_profile,\n-    rclcpp::IntraProcessBufferType buffer_type)\n+    rclcpp::IntraProcessBufferType buffer_type,\n+    StatsHandlerFn stats_handler = nullptr)\n   : SubscriptionIntraProcessBuffer<SubscribedType, SubscribedTypeAlloc,\n       SubscribedTypeDeleter, ROSMessageType>(\n       std::make_shared<SubscribedTypeAlloc>(*allocator),\n       context,\n       topic_name,\n       qos_profile,\n       buffer_type),\n-    any_callback_(callback)\n+    any_callback_(callback),\n+    stats_handler_(std::move(stats_handler))\n   {\n     TRACETOOLS_TRACEPOINT(\n       rclcpp_subscription_callback_added,\n@@ -197,6 +204,18 @@ class SubscriptionIntraProcess\n     msg_info.publisher_gid = {0, {0}};\n     msg_info.from_intra_process = true;\n \n+    const auto nanos = std::chrono::time_point_cast<std::chrono::nanoseconds>(\n+      std::chrono::system_clock::now());\n+    if (stats_handler_) {\n+      RCLCPP_WARN_ONCE(\n+        rclcpp::get_logger(\"rclcpp\"),\n+        \"Intra-process communication does not support accurate message age statistics\");\n+      // Set source_timestamp to \"now\" so that message_age reports 0ms rather than\n+      // an invalid value taken from an un-initialised timestamp. IPC delivery\n+      // has little/no transport latency by definition, so near-zero age is expected.\n+      msg_info.source_timestamp = nanos.time_since_epoch().count();\n+    }\n+\n     auto shared_ptr = std::static_pointer_cast<std::pair<ConstMessageSharedPtr, MessageUniquePtr>>(\n       data);\n \n@@ -208,9 +227,14 @@ class SubscriptionIntraProcess\n       any_callback_.dispatch_intra_process(std::move(unique_msg), msg_info);\n     }\n     shared_ptr.reset();\n+\n+    if (stats_handler_) {\n+      stats_handler_(msg_info, rclcpp::Time(nanos.time_since_epoch().count()));\n+    }\n   }\n \n   AnySubscriptionCallback<MessageT, Alloc> any_callback_;\n+  StatsHandlerFn stats_handler_;\n };\n \n }  // namespace experimental"
+        },
+        {
+          "sha": "1f0a1c51a7347e32661fdb35725088ddf66260e9",
+          "filename": "rclcpp/include/rclcpp/subscription.hpp",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 1,
+          "changes": 15,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/59b7c5fc8021a2af83254f23f7223e715b122cf3/rclcpp%2Finclude%2Frclcpp%2Fsubscription.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/59b7c5fc8021a2af83254f23f7223e715b122cf3/rclcpp%2Finclude%2Frclcpp%2Fsubscription.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fsubscription.hpp?ref=59b7c5fc8021a2af83254f23f7223e715b122cf3",
+          "patch": "@@ -164,6 +164,18 @@ class Subscription : public SubscriptionBase\n         ROSMessageT,\n         AllocatorT>;\n \n+      // Build a type-erased stats handler to avoid a circular include chain\n+      // via publisher.hpp and callback_group.hpp\n+      typename SubscriptionIntraProcessT::StatsHandlerFn stats_handler = nullptr;\n+      if (subscription_topic_statistics) {\n+        stats_handler =\n+          [subscription_topic_statistics](\n+          const rmw_message_info_t & info, const rclcpp::Time & time)\n+          {\n+            subscription_topic_statistics->handle_message(info, time);\n+          };\n+      }\n+\n       // First create a SubscriptionIntraProcess which will be given to the intra-process manager.\n       auto context = node_base->get_context();\n       subscription_intra_process_ = std::make_shared<SubscriptionIntraProcessT>(\n@@ -172,7 +184,8 @@ class Subscription : public SubscriptionBase\n         context,\n         this->get_topic_name(),  // important to get like this, as it has the fully-qualified name\n         qos_profile,\n-        resolve_intra_process_buffer_type(options_.intra_process_buffer_type, callback));\n+        resolve_intra_process_buffer_type(options_.intra_process_buffer_type, callback),\n+        std::move(stats_handler));\n       TRACETOOLS_TRACEPOINT(\n         rclcpp_subscription_init,\n         static_cast<const void *>(get_subscription_handle().get()),"
+        },
+        {
+          "sha": "439fc685e3e3f1554b354e8e256bc42383335f25",
+          "filename": "rclcpp/test/rclcpp/topic_statistics/test_subscription_topic_statistics.cpp",
+          "status": "modified",
+          "additions": 62,
+          "deletions": 5,
+          "changes": 67,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/59b7c5fc8021a2af83254f23f7223e715b122cf3/rclcpp%2Ftest%2Frclcpp%2Ftopic_statistics%2Ftest_subscription_topic_statistics.cpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/59b7c5fc8021a2af83254f23f7223e715b122cf3/rclcpp%2Ftest%2Frclcpp%2Ftopic_statistics%2Ftest_subscription_topic_statistics.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Ftest%2Frclcpp%2Ftopic_statistics%2Ftest_subscription_topic_statistics.cpp?ref=59b7c5fc8021a2af83254f23f7223e715b122cf3",
+          "patch": "@@ -101,8 +101,9 @@ class PublisherNode : public rclcpp::Node\n public:\n   PublisherNode(\n     const std::string & name, const std::string & topic,\n-    const std::chrono::milliseconds & publish_period = std::chrono::milliseconds{100})\n-  : Node(name)\n+    const std::chrono::milliseconds & publish_period = std::chrono::milliseconds{100},\n+    bool use_intra_process_comms = false)\n+  : Node(name, rclcpp::NodeOptions().use_intra_process_comms(use_intra_process_comms))\n   {\n     publisher_ = create_publisher<MessageT>(topic, 10);\n     publish_timer_ = this->create_wall_timer(\n@@ -181,8 +182,9 @@ class SubscriberWithTopicStatistics : public rclcpp::Node\n public:\n   SubscriberWithTopicStatistics(\n     const std::string & name, const std::string & topic,\n-    std::chrono::milliseconds publish_period = defaultStatisticsPublishPeriod)\n-  : Node(name)\n+    std::chrono::milliseconds publish_period = defaultStatisticsPublishPeriod,\n+    bool use_intra_process_comms = false)\n+  : Node(name, rclcpp::NodeOptions().use_intra_process_comms(use_intra_process_comms))\n   {\n     // Manually enable topic statistics via options\n     auto options = rclcpp::SubscriptionOptions();\n@@ -195,7 +197,7 @@ class SubscriberWithTopicStatistics : public rclcpp::Node\n     subscription_ = create_subscription<MessageT,\n         std::function<void(typename MessageT::UniquePtr)>>(\n       topic,\n-      rclcpp::QoS(rclcpp::KeepAll()),\n+      use_intra_process_comms ? rclcpp::QoS(10) : rclcpp::QoS(rclcpp::KeepAll()),\n       callback,\n       options);\n   }\n@@ -421,3 +423,58 @@ TEST_F(TestSubscriptionTopicStatisticsFixture, test_receive_stats_include_window\n     }\n   }\n }\n+\n+/**\n+ * Test topic statistics are collected when use_intra_process_comms is enabled.\n+ * This validates a fix for ros2/rclcpp#2911 where IPC subscriptions never called the\n+ * stat handler causing all statistics to report NaN values.\n+ * Also verifies message_age is non-NaN, validating that source_timestamp is set correctly.\n+ */\n+TEST_F(TestSubscriptionTopicStatisticsFixture, test_stats_with_intra_process_comms)\n+{\n+  auto empty_publisher = std::make_shared<PublisherNode<Empty>>(\n+    kTestPubNodeName,\n+    kTestSubStatsEmptyTopic,\n+    std::chrono::milliseconds{100},\n+    true);\n+\n+  auto statistics_listener = std::make_shared<rclcpp::topic_statistics::MetricsMessageSubscriber>(\n+    \"test_ipc_stats_listener\",\n+    \"/statistics\",\n+    kNumExpectedMessages);\n+\n+  auto empty_subscriber = std::make_shared<SubscriberWithTopicStatistics<Empty>>(\n+    kTestSubNodeName,\n+    kTestSubStatsEmptyTopic,\n+    defaultStatisticsPublishPeriod,\n+    true);\n+\n+  rclcpp::executors::SingleThreadedExecutor ex;\n+  ex.add_node(empty_publisher);\n+  ex.add_node(statistics_listener);\n+  ex.add_node(empty_subscriber);\n+\n+  ex.spin_until_future_complete(statistics_listener->GetFuture(), kTestTimeout);\n+\n+  const auto received_messages = statistics_listener->GetReceivedMessages();\n+  EXPECT_EQ(kNumExpectedMessages, received_messages.size());\n+\n+  uint64_t message_age_count{0};\n+  uint64_t message_period_count{0};\n+\n+  for (const auto & msg : received_messages) {\n+    if (msg.metrics_source == kMessageAgeSourceLabel) {\n+      message_age_count++;\n+      // Verify message_age stats are non-NaN to validates source_timestamp fix\n+      for (const auto & stats_point : msg.statistics) {\n+        EXPECT_FALSE(std::isnan(stats_point.data));\n+      }\n+    }\n+    if (msg.metrics_source == kMessagePeriodSourceLabel) {\n+      message_period_count++;\n+    }\n+  }\n+\n+  EXPECT_EQ(kNumExpectedMessageAgeMessages, message_age_count);\n+  EXPECT_EQ(kNumExpectedMessagePeriodMessages, message_period_count);\n+}"
+        }
+      ]
+    },
+    {
+      "author": "penww",
+      "date": "2026-04-07T09:12:28Z",
+      "sha": "5db3f1173fd7ca551d5c588e27b5b9703405de15",
+      "message": "feat: Add per-node log level support via NodeOptions (#3092)\n\nAdd a log_level option to NodeOptions that allows setting the\ninitial log severity for a node at construction time, enabling\nper-component log level customization in component containers.\n\nSigned-off-by: Peng Wang <penwang@qti.qualcomm.com>",
+      "files_changed": 4,
+      "additions": 50,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "1ef38a763cdb12cc1eae16666e88a3ef2359b179",
+          "filename": "rclcpp/include/rclcpp/node_options.hpp",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/5db3f1173fd7ca551d5c588e27b5b9703405de15/rclcpp%2Finclude%2Frclcpp%2Fnode_options.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/5db3f1173fd7ca551d5c588e27b5b9703405de15/rclcpp%2Finclude%2Frclcpp%2Fnode_options.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fnode_options.hpp?ref=5db3f1173fd7ca551d5c588e27b5b9703405de15",
+          "patch": "@@ -52,6 +52,7 @@ class NodeOptions\n    *   - clock_qos = rclcpp::ClockQoS()\n    *   - use_clock_thread = true\n    *   - enable_logger_service = false\n+   *   - log_level = rclcpp::Logger::Level::Unset\n    *   - rosout_qos = rclcpp::RosoutQoS()\n    *   - parameter_event_qos = rclcpp::ParameterEventQoS\n    *     - with history setting and depth from rmw_qos_profile_parameter_events\n@@ -260,6 +261,22 @@ class NodeOptions\n   NodeOptions &\n   enable_logger_service(bool enable_log_service);\n \n+  /// Return the log_level option.\n+  RCLCPP_PUBLIC\n+  rclcpp::Logger::Level\n+  log_level() const;\n+\n+  /// Set the log_level option, return this for logger idiom.\n+  /**\n+   * This allows to set the initial log level for this node, makes it different\n+   * from global context.\n+   *\n+   * \\param[in] log_level A rclcpp::Logger::Level value.\n+   */\n+  RCLCPP_PUBLIC\n+  NodeOptions &\n+  log_level(rclcpp::Logger::Level log_level);\n+\n   /// Return the start_parameter_event_publisher flag.\n   RCLCPP_PUBLIC\n   bool\n@@ -451,6 +468,8 @@ class NodeOptions\n \n   bool enable_logger_service_ {false};\n \n+  rclcpp::Logger::Level log_level_ {rclcpp::Logger::Level::Unset};\n+\n   rclcpp::QoS parameter_event_qos_ = rclcpp::ParameterEventsQoS(\n     rclcpp::QoSInitialization::from_rmw(rmw_qos_profile_parameter_events)\n   );"
+        },
+        {
+          "sha": "ef7d651556c65152b8a246e4cbc6a32f35c033fc",
+          "filename": "rclcpp/src/rclcpp/node.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/5db3f1173fd7ca551d5c588e27b5b9703405de15/rclcpp%2Fsrc%2Frclcpp%2Fnode.cpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/5db3f1173fd7ca551d5c588e27b5b9703405de15/rclcpp%2Fsrc%2Frclcpp%2Fnode.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Fsrc%2Frclcpp%2Fnode.cpp?ref=5db3f1173fd7ca551d5c588e27b5b9703405de15",
+          "patch": "@@ -250,6 +250,9 @@ Node::Node(\n     options.parameter_event_qos(),\n     rclcpp::detail::PublisherQosParametersTraits{});\n \n+  if (options.log_level() != rclcpp::Logger::Level::Unset) {\n+    node_logging_->get_logger().set_level(options.log_level());\n+  }\n   if (options.enable_logger_service()) {\n     node_logging_->create_logger_services(node_services_);\n   }"
+        },
+        {
+          "sha": "04ebf47079e3470df4839cb3aa8175061924042d",
+          "filename": "rclcpp/src/rclcpp/node_options.cpp",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 0,
+          "changes": 14,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/5db3f1173fd7ca551d5c588e27b5b9703405de15/rclcpp%2Fsrc%2Frclcpp%2Fnode_options.cpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/5db3f1173fd7ca551d5c588e27b5b9703405de15/rclcpp%2Fsrc%2Frclcpp%2Fnode_options.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Fsrc%2Frclcpp%2Fnode_options.cpp?ref=5db3f1173fd7ca551d5c588e27b5b9703405de15",
+          "patch": "@@ -81,6 +81,7 @@ NodeOptions::operator=(const NodeOptions & other)\n     this->clock_qos_ = other.clock_qos_;\n     this->use_clock_thread_ = other.use_clock_thread_;\n     this->enable_logger_service_ = other.enable_logger_service_;\n+    this->log_level_ = other.log_level_;\n     this->parameter_event_qos_ = other.parameter_event_qos_;\n     this->rosout_qos_ = other.rosout_qos_;\n     this->parameter_event_publisher_options_ = other.parameter_event_publisher_options_;\n@@ -262,6 +263,19 @@ NodeOptions::enable_logger_service(bool enable_logger_service)\n   return *this;\n }\n \n+rclcpp::Logger::Level\n+NodeOptions::log_level() const\n+{\n+  return this->log_level_;\n+}\n+\n+NodeOptions &\n+NodeOptions::log_level(rclcpp::Logger::Level log_level)\n+{\n+  this->log_level_ = log_level;\n+  return *this;\n+}\n+\n bool\n NodeOptions::start_parameter_event_publisher() const\n {"
+        },
+        {
+          "sha": "f9793dc307cf8f7e801ed0d25fe19258df44c578",
+          "filename": "rclcpp_components/src/component_manager.cpp",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 0,
+          "changes": 14,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/5db3f1173fd7ca551d5c588e27b5b9703405de15/rclcpp_components%2Fsrc%2Fcomponent_manager.cpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/5db3f1173fd7ca551d5c588e27b5b9703405de15/rclcpp_components%2Fsrc%2Fcomponent_manager.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp_components%2Fsrc%2Fcomponent_manager.cpp?ref=5db3f1173fd7ca551d5c588e27b5b9703405de15",
+          "patch": "@@ -177,6 +177,20 @@ ComponentManager::create_node_options(const std::shared_ptr<LoadNode::Request> r\n     .parameter_overrides(parameters)\n     .arguments(remap_rules);\n \n+  if (request->log_level != static_cast<uint8_t>(rclcpp::Logger::Level::Unset)) {\n+    if (request->log_level != static_cast<uint8_t>(rclcpp::Logger::Level::Debug) &&\n+      request->log_level != static_cast<uint8_t>(rclcpp::Logger::Level::Info) &&\n+      request->log_level != static_cast<uint8_t>(rclcpp::Logger::Level::Warn) &&\n+      request->log_level != static_cast<uint8_t>(rclcpp::Logger::Level::Error) &&\n+      request->log_level != static_cast<uint8_t>(rclcpp::Logger::Level::Fatal))\n+    {\n+      throw ComponentManagerException(\n+        \"Invalid log_level value: \" + std::to_string(request->log_level) +\n+        \". Valid values are DEBUG (10), INFO (20), WARN (30), ERROR (40), FATAL (50).\");\n+    }\n+    options.log_level(static_cast<rclcpp::Logger::Level>(request->log_level));\n+  }\n+\n   for (const auto & a : request->extra_arguments) {\n     const rclcpp::Parameter extra_argument = rclcpp::Parameter::from_parameter_msg(a);\n     if (extra_argument.get_name() == \"forward_global_arguments\") {"
+        }
+      ]
+    },
+    {
+      "author": "yadnyeshwar",
+      "date": "2026-04-06T15:29:06Z",
+      "sha": "487eee15dcad03c3e5a0ad5cf0ce57ab4f19fdc3",
+      "message": "Improve error message when parameter value is missing (#3093)\n\nSigned-off-by: yadnyeshwar <yadnyeshwarasakhare@gmail.com>",
+      "files_changed": 1,
+      "additions": 3,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "057d189a1d30ae80dd93ed3cd218f52dba403159",
+          "filename": "rclcpp/src/rclcpp/parameter_map.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/487eee15dcad03c3e5a0ad5cf0ce57ab4f19fdc3/rclcpp%2Fsrc%2Frclcpp%2Fparameter_map.cpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/487eee15dcad03c3e5a0ad5cf0ce57ab4f19fdc3/rclcpp%2Fsrc%2Frclcpp%2Fparameter_map.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Fsrc%2Frclcpp%2Fparameter_map.cpp?ref=487eee15dcad03c3e5a0ad5cf0ce57ab4f19fdc3",
+          "patch": "@@ -152,7 +152,9 @@ rclcpp::parameter_value_from(const rcl_variant_t * const c_param_value)\n     return ParameterValue(strings);\n   }\n \n-  throw InvalidParameterValueException(\"No parameter value set\");\n+  throw InvalidParameterValueException(\n+        \"Invalid parameter value: rcl parameter structure\"\n+        \"Contains no value\");\n }\n \n ParameterMap"
+        }
+      ]
+    },
+    {
+      "author": "nvcyc",
+      "date": "2026-04-01T16:08:18Z",
+      "sha": "c516367c5904202cb9595a7b0c4a2d37e13761b8",
+      "message": "Add acceptable_buffer_backends field in SubscriptionOptionsBase (#3098)\n\nSigned-off-by: CY Chen <cyc@nvidia.com>",
+      "files_changed": 1,
+      "additions": 19,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "822259289a2dca8f51fce1836ddb6a658217e461",
+          "filename": "rclcpp/include/rclcpp/subscription_options.hpp",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/c516367c5904202cb9595a7b0c4a2d37e13761b8/rclcpp%2Finclude%2Frclcpp%2Fsubscription_options.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/c516367c5904202cb9595a7b0c4a2d37e13761b8/rclcpp%2Finclude%2Frclcpp%2Fsubscription_options.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fsubscription_options.hpp?ref=c516367c5904202cb9595a7b0c4a2d37e13761b8",
+          "patch": "@@ -89,6 +89,15 @@ struct SubscriptionOptionsBase\n   QosOverridingOptions qos_overriding_options;\n \n   ContentFilterOptions content_filter_options;\n+\n+  /// Acceptable buffer backend names for this subscription.\n+  /**\n+   * Empty string or \"cpu\" means CPU-only (default for backward compatibility).\n+   * \"any\" means all installed backends are acceptable.\n+   * Comma-separated for specific backends, e.g. \"cuda,demo\".\n+   * CPU is always implicitly acceptable regardless of this value.\n+   */\n+  std::string acceptable_buffer_backends{\"cpu\"};\n };\n \n /// Structure containing optional configuration for Subscriptions.\n@@ -145,6 +154,16 @@ struct SubscriptionOptionsWithAllocator : public SubscriptionOptionsBase\n       }\n     }\n \n+    if (!acceptable_buffer_backends.empty()) {\n+      rcl_ret_t ret = rcl_subscription_options_set_acceptable_buffer_backends(\n+        acceptable_buffer_backends.c_str(),\n+        &result);\n+      if (RCL_RET_OK != ret) {\n+        rclcpp::exceptions::throw_from_rcl_error(\n+          ret, \"failed to set acceptable_buffer_backends\");\n+      }\n+    }\n+\n     return result;\n   }\n "
+        }
+      ]
+    },
+    {
+      "author": "nightduck",
+      "date": "2026-04-01T07:31:38Z",
+      "sha": "099d71e4b0b14d728fa995439c66a920e363fab9",
+      "message": "Added tracepoint (#3103)\n\nSigned-off-by: Oren Bell <oren.bell@autonomous-teaming.ai>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "90f3277bc74ea1d40475c7ac719f85332a913d03",
+          "filename": "rclcpp/src/rclcpp/executor.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/099d71e4b0b14d728fa995439c66a920e363fab9/rclcpp%2Fsrc%2Frclcpp%2Fexecutor.cpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/099d71e4b0b14d728fa995439c66a920e363fab9/rclcpp%2Fsrc%2Frclcpp%2Fexecutor.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Fsrc%2Frclcpp%2Fexecutor.cpp?ref=099d71e4b0b14d728fa995439c66a920e363fab9",
+          "patch": "@@ -580,6 +580,7 @@ Executor::execute_subscription(const rclcpp::SubscriptionBase::SharedPtr & subsc\n                 &loaned_msg,\n                 &message_info.get_rmw_message_info(),\n                 nullptr);\n+              TRACETOOLS_TRACEPOINT(rclcpp_take, static_cast<const void *>(loaned_msg));\n               if (RCL_RET_SUBSCRIPTION_TAKE_FAILED == ret) {\n                 return false;\n               } else if (RCL_RET_OK != ret) {"
+        }
+      ]
+    },
+    {
+      "author": "Zyrin",
+      "date": "2026-03-21T04:06:30Z",
+      "sha": "af78e01bd63933aaa255677277581f069dc9f0d6",
+      "message": "remove duplicate test cases in TestAnySubscriptionCallback::is_serialized_message_callback (#3104)\n\nSigned-off-by: Ubuntu <ubuntu@ubuntu-2404-ros-rolling.lxd>\nCo-authored-by: Ubuntu <ubuntu@ubuntu-2404-ros-rolling.lxd>",
+      "files_changed": 1,
+      "additions": 0,
+      "deletions": 27,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "d83580fc7b848b822d5672def740068250966926",
+          "filename": "rclcpp/test/rclcpp/test_any_subscription_callback.cpp",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 27,
+          "changes": 27,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/af78e01bd63933aaa255677277581f069dc9f0d6/rclcpp%2Ftest%2Frclcpp%2Ftest_any_subscription_callback.cpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/af78e01bd63933aaa255677277581f069dc9f0d6/rclcpp%2Ftest%2Frclcpp%2Ftest_any_subscription_callback.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Ftest%2Frclcpp%2Ftest_any_subscription_callback.cpp?ref=af78e01bd63933aaa255677277581f069dc9f0d6",
+          "patch": "@@ -111,15 +111,6 @@ TEST_F(TestAnySubscriptionCallback, is_serialized_message_callback) {\n         std::make_shared<rclcpp::SerializedMessage>(),\n         rclcpp::MessageInfo{}));\n   }\n-  {\n-    rclcpp::AnySubscriptionCallback<test_msgs::msg::Empty> asc;\n-    asc.set([](const rclcpp::SerializedMessage &, const rclcpp::MessageInfo &) {});\n-    EXPECT_TRUE(asc.is_serialized_message_callback());\n-    EXPECT_NO_THROW(\n-      asc.dispatch(\n-        std::make_shared<rclcpp::SerializedMessage>(),\n-        rclcpp::MessageInfo{}));\n-  }\n   {\n     rclcpp::AnySubscriptionCallback<test_msgs::msg::Empty> asc;\n     asc.set([](std::unique_ptr<rclcpp::SerializedMessage>) {});\n@@ -177,24 +168,6 @@ TEST_F(TestAnySubscriptionCallback, is_serialized_message_callback) {\n         std::make_shared<rclcpp::SerializedMessage>(),\n         rclcpp::MessageInfo{}));\n   }\n-  {\n-    rclcpp::AnySubscriptionCallback<test_msgs::msg::Empty> asc;\n-    asc.set([](std::shared_ptr<const rclcpp::SerializedMessage>) {});\n-    EXPECT_TRUE(asc.is_serialized_message_callback());\n-    EXPECT_NO_THROW(\n-      asc.dispatch(\n-        std::make_shared<rclcpp::SerializedMessage>(),\n-        rclcpp::MessageInfo{}));\n-  }\n-  {\n-    rclcpp::AnySubscriptionCallback<test_msgs::msg::Empty> asc;\n-    asc.set([](std::shared_ptr<const rclcpp::SerializedMessage>, const rclcpp::MessageInfo &) {});\n-    EXPECT_TRUE(asc.is_serialized_message_callback());\n-    EXPECT_NO_THROW(\n-      asc.dispatch(\n-        std::make_shared<rclcpp::SerializedMessage>(),\n-        rclcpp::MessageInfo{}));\n-  }\n }\n \n TEST_F(TestAnySubscriptionCallback, unset_dispatch_throw) {"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-03-27T21:57:23Z",
+      "sha": "ef17ec624849d269429166fc4b7dca4d93d15895",
+      "message": "Remove ros arguments (#454)\n\n* Mark arguments vector as const.\r\n\r\n* Add C++ version of rcl_remove_ros_arguments",
+      "files_changed": 4,
+      "additions": 141,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "a36d26ed1118107de485d012206f9f4bedc9518e",
+          "filename": "rclcpp/CMakeLists.txt",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/ef17ec624849d269429166fc4b7dca4d93d15895/rclcpp%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/ef17ec624849d269429166fc4b7dca4d93d15895/rclcpp%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2FCMakeLists.txt?ref=ef17ec624849d269429166fc4b7dca4d93d15895",
+          "patch": "@@ -322,6 +322,14 @@ if(BUILD_TESTING)\n       \"rcl\")\n     target_link_libraries(test_time_source ${PROJECT_NAME})\n   endif()\n+\n+  ament_add_gtest(test_utilities test/test_utilities.cpp\n+    APPEND_LIBRARY_DIRS \"${append_library_dirs}\")\n+  if(TARGET test_utilities)\n+    ament_target_dependencies(test_utilities\n+      \"rcl\")\n+    target_link_libraries(test_utilities ${PROJECT_NAME})\n+  endif()\n endif()\n \n ament_package("
+        },
+        {
+          "sha": "3bf8cc13b04ef5771cf1dc4e48ad22547519c6b9",
+          "filename": "rclcpp/include/rclcpp/utilities.hpp",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 2,
+          "changes": 30,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/ef17ec624849d269429166fc4b7dca4d93d15895/rclcpp%2Finclude%2Frclcpp%2Futilities.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/ef17ec624849d269429166fc4b7dca4d93d15895/rclcpp%2Finclude%2Frclcpp%2Futilities.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Futilities.hpp?ref=ef17ec624849d269429166fc4b7dca4d93d15895",
+          "patch": "@@ -18,6 +18,7 @@\n #include <chrono>\n #include <functional>\n #include <limits>\n+#include <vector>\n \n #include \"rclcpp/visibility_control.hpp\"\n \n@@ -45,15 +46,40 @@ std::string to_string(T value)\n \n namespace rclcpp\n {\n-\n /// Initialize communications via the rmw implementation and set up a global signal handler.\n /**\n  * \\param[in] argc Number of arguments.\n  * \\param[in] argv Argument vector. Will eventually be used for passing options to rclcpp.\n  */\n RCLCPP_PUBLIC\n void\n-init(int argc, char * argv[]);\n+init(int argc, char const * const argv[]);\n+\n+/// Initialize communications via the rmw implementation and set up a global signal handler.\n+/**\n+ * Additionally removes ROS-specific arguments from the argument vector.\n+ * \\param[in] argc Number of arguments.\n+ * \\param[in] argv Argument vector.\n+ * \\returns Members of the argument vector that are not ROS arguments.\n+ */\n+RCLCPP_PUBLIC\n+std::vector<std::string>\n+init_and_remove_ros_arguments(int argc, char const * const argv[]);\n+\n+/// Remove ROS-specific arguments from argument vector.\n+/**\n+ * Some arguments may not have been intended as ROS arguments.\n+ * This function populates a the aruments in a vector.\n+ * Since the first argument is always assumed to be a process name, the vector\n+ * will always contain the process name.\n+ *\n+ * \\param[in] argc Number of arguments.\n+ * \\param[in] argv Argument vector.\n+ * \\returns Members of the argument vector that are not ROS arguments.\n+ */\n+RCLCPP_PUBLIC\n+std::vector<std::string>\n+remove_ros_arguments(int argc, char const * const argv[]);\n \n /// Check rclcpp's status.\n /** \\return True if SIGINT hasn't fired yet, false otherwise. */"
+        },
+        {
+          "sha": "2954133ee023bc84490679e7aae3c261b6152b25",
+          "filename": "rclcpp/src/rclcpp/utilities.cpp",
+          "status": "modified",
+          "additions": 54,
+          "deletions": 1,
+          "changes": 55,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/ef17ec624849d269429166fc4b7dca4d93d15895/rclcpp%2Fsrc%2Frclcpp%2Futilities.cpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/ef17ec624849d269429166fc4b7dca4d93d15895/rclcpp%2Fsrc%2Frclcpp%2Futilities.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Fsrc%2Frclcpp%2Futilities.cpp?ref=ef17ec624849d269429166fc4b7dca4d93d15895",
+          "patch": "@@ -24,6 +24,8 @@\n #include <string>\n #include <vector>\n \n+#include \"rclcpp/exceptions.hpp\"\n+\n #include \"rcl/error_handling.h\"\n #include \"rcl/rcl.h\"\n \n@@ -160,7 +162,7 @@ signal_handler(int signal_value)\n }\n \n void\n-rclcpp::init(int argc, char * argv[])\n+rclcpp::init(int argc, char const * const argv[])\n {\n   g_is_interrupted.store(false);\n   if (rcl_init(argc, argv, rcl_get_default_allocator()) != RCL_RET_OK) {\n@@ -191,6 +193,57 @@ rclcpp::init(int argc, char * argv[])\n #endif\n }\n \n+std::vector<std::string>\n+rclcpp::init_and_remove_ros_arguments(int argc, char const * const argv[])\n+{\n+  rclcpp::init(argc, argv);\n+  return rclcpp::remove_ros_arguments(argc, argv);\n+}\n+\n+std::vector<std::string>\n+rclcpp::remove_ros_arguments(int argc, char const * const argv[])\n+{\n+  rcl_allocator_t alloc = rcl_get_default_allocator();\n+  rcl_arguments_t parsed_args;\n+\n+  rcl_ret_t ret;\n+\n+  ret = rcl_parse_arguments(argc, argv, alloc, &parsed_args);\n+  if (RCL_RET_OK != ret) {\n+    exceptions::throw_from_rcl_error(ret, \"Failed to parse arguments\");\n+  }\n+\n+  int nonros_argc = 0;\n+  const char ** nonros_argv = NULL;\n+\n+  ret = rcl_remove_ros_arguments(\n+    argv,\n+    &parsed_args,\n+    alloc,\n+    &nonros_argc,\n+    &nonros_argv);\n+\n+  if (RCL_RET_OK != ret) {\n+    if (NULL != nonros_argv) {\n+      alloc.deallocate(nonros_argv, alloc.state);\n+    }\n+    exceptions::throw_from_rcl_error(ret, \"Failed to remove ROS arguments: \");\n+  }\n+\n+  std::vector<std::string> return_arguments;\n+  return_arguments.resize(nonros_argc);\n+\n+  for (int ii = 0; ii < nonros_argc; ++ii) {\n+    return_arguments[ii] = std::string(nonros_argv[ii]);\n+  }\n+\n+  if (NULL != nonros_argv) {\n+    alloc.deallocate(nonros_argv, alloc.state);\n+  }\n+\n+  return return_arguments;\n+}\n+\n bool\n rclcpp::ok()\n {"
+        },
+        {
+          "sha": "a0feb725a1b5662628716f3e062b946772ea337a",
+          "filename": "rclcpp/test/test_utilities.cpp",
+          "status": "added",
+          "additions": 51,
+          "deletions": 0,
+          "changes": 51,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/ef17ec624849d269429166fc4b7dca4d93d15895/rclcpp%2Ftest%2Ftest_utilities.cpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/ef17ec624849d269429166fc4b7dca4d93d15895/rclcpp%2Ftest%2Ftest_utilities.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Ftest%2Ftest_utilities.cpp?ref=ef17ec624849d269429166fc4b7dca4d93d15895",
+          "patch": "@@ -0,0 +1,51 @@\n+// Copyright 2017 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#include <gtest/gtest.h>\n+\n+#include <string>\n+#include <memory>\n+\n+#include \"rclcpp/exceptions.hpp\"\n+#include \"rclcpp/utilities.hpp\"\n+\n+TEST(TestUtilities, remove_ros_arguments) {\n+  const char * const argv[] = {\"process_name\", \"-d\", \"__ns:=/foo/bar\",\n+    \"__ns:=/fiz/buz\", \"--foo=bar\", \"--baz\"};\n+  int argc = sizeof(argv) / sizeof(const char *);\n+  auto args = rclcpp::remove_ros_arguments(argc, argv);\n+\n+  ASSERT_EQ(4u, args.size());\n+  ASSERT_EQ(std::string{\"process_name\"}, args[0]);\n+  ASSERT_EQ(std::string{\"-d\"}, args[1]);\n+  ASSERT_EQ(std::string{\"--foo=bar\"}, args[2]);\n+  ASSERT_EQ(std::string{\"--baz\"}, args[3]);\n+}\n+\n+TEST(TestUtilities, remove_ros_arguments_null) {\n+  // In the case of a C executable, we would expect to get\n+  // argc=1 and argv = [\"process_name\"], so this is an invalid input.\n+  ASSERT_THROW({\n+    rclcpp::remove_ros_arguments(0, nullptr);\n+  }, rclcpp::exceptions::RCLErrorBase);\n+}\n+\n+TEST(TestUtilities, init_with_args) {\n+  const char * const argv[] = {\"process_name\"};\n+  int argc = sizeof(argv) / sizeof(const char *);\n+  auto other_args = rclcpp::init_and_remove_ros_arguments(argc, argv);\n+\n+  ASSERT_EQ(1u, other_args.size());\n+  ASSERT_EQ(std::string{\"process_name\"}, other_args[0]);\n+}"
+        }
+      ]
+    },
+    {
+      "author": "SayHey",
+      "date": "2026-03-12T16:53:26Z",
+      "sha": "b6e9b4c9b48c48eae09ab79d7b2d4ef95e6c4653",
+      "message": "Expose ServiceType in Service public API (#3088)\n\nSigned-off-by: Danil <danil.nev@gmail.com>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "acb28a157c917e35d8f4d5ec366bf52118a38df6",
+          "filename": "rclcpp/include/rclcpp/service.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/b6e9b4c9b48c48eae09ab79d7b2d4ef95e6c4653/rclcpp%2Finclude%2Frclcpp%2Fservice.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/b6e9b4c9b48c48eae09ab79d7b2d4ef95e6c4653/rclcpp%2Finclude%2Frclcpp%2Fservice.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fservice.hpp?ref=b6e9b4c9b48c48eae09ab79d7b2d4ef95e6c4653",
+          "patch": "@@ -287,6 +287,7 @@ class Service\n   public std::enable_shared_from_this<Service<ServiceT>>\n {\n public:\n+  using ServiceType = ServiceT;\n   using CallbackType = std::function<\n     void (\n       const std::shared_ptr<typename ServiceT::Request>,"
+        }
+      ]
+    },
+    {
+      "author": "solonovamax",
+      "date": "2026-03-12T14:59:22Z",
+      "sha": "8cd4d47ec5c6bfba39002b05a57d026a5455ebd9",
+      "message": "Avoid unecessary creation of MultiThreadedExecutor (#3090)\n\nSigned-off-by: solonovamax <solonovamax@12oclockpoint.com>",
+      "files_changed": 1,
+      "additions": 4,
+      "deletions": 4,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "f752c4d06b99e03cb438c37a358759fefd39f43b",
+          "filename": "rclcpp_components/src/component_container_mt.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/8cd4d47ec5c6bfba39002b05a57d026a5455ebd9/rclcpp_components%2Fsrc%2Fcomponent_container_mt.cpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/8cd4d47ec5c6bfba39002b05a57d026a5455ebd9/rclcpp_components%2Fsrc%2Fcomponent_container_mt.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp_components%2Fsrc%2Fcomponent_container_mt.cpp?ref=8cd4d47ec5c6bfba39002b05a57d026a5455ebd9",
+          "patch": "@@ -24,16 +24,16 @@ int main(int argc, char * argv[])\n   /// Component container with a multi-threaded executor.\n   rclcpp::init(argc, argv);\n \n-  auto exec = std::make_shared<rclcpp::executors::MultiThreadedExecutor>();\n-  auto node = std::make_shared<rclcpp_components::ComponentManager>();\n+  rclcpp::executors::MultiThreadedExecutor::SharedPtr exec = nullptr;\n+  const auto node = std::make_shared<rclcpp_components::ComponentManager>();\n   if (node->has_parameter(\"thread_num\")) {\n     const auto thread_num = node->get_parameter(\"thread_num\").as_int();\n     exec = std::make_shared<rclcpp::executors::MultiThreadedExecutor>(\n       rclcpp::ExecutorOptions{}, thread_num);\n-    node->set_executor(exec);\n   } else {\n-    node->set_executor(exec);\n+    exec = std::make_shared<rclcpp::executors::MultiThreadedExecutor>();\n   }\n+  node->set_executor(exec);\n   exec->add_node(node);\n   exec->spin();\n "
+        }
+      ]
+    },
+    {
+      "author": "Nikolai Morin",
+      "date": "2021-10-19T15:49:54Z",
+      "sha": "0fd866d201fd63e21a84e4c78857217fd884eecc",
+      "message": "Fix unused QoS profile for clock subscription and make ClockQoS the default (#1801)\n\nSigned-off-by: Nikolai Morin <nikolai.morin@apex.ai>",
+      "files_changed": 2,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "1594d5f8e507fa56c485493551b90b0ea8080596",
+          "filename": "rclcpp/include/rclcpp/node_interfaces/node_time_source.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/0fd866d201fd63e21a84e4c78857217fd884eecc/rclcpp%2Finclude%2Frclcpp%2Fnode_interfaces%2Fnode_time_source.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/0fd866d201fd63e21a84e4c78857217fd884eecc/rclcpp%2Finclude%2Frclcpp%2Fnode_interfaces%2Fnode_time_source.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fnode_interfaces%2Fnode_time_source.hpp?ref=0fd866d201fd63e21a84e4c78857217fd884eecc",
+          "patch": "@@ -48,7 +48,7 @@ class NodeTimeSource : public NodeTimeSourceInterface\n     rclcpp::node_interfaces::NodeLoggingInterface::SharedPtr node_logging,\n     rclcpp::node_interfaces::NodeClockInterface::SharedPtr node_clock,\n     rclcpp::node_interfaces::NodeParametersInterface::SharedPtr node_parameters,\n-    const rclcpp::QoS & qos = rclcpp::RosoutQoS(),\n+    const rclcpp::QoS & qos = rclcpp::ClockQoS(),\n     bool use_clock_thread = true\n   );\n "
+        },
+        {
+          "sha": "7e1226e1b2fe455d0ea4c02559b85104a01288ad",
+          "filename": "rclcpp/src/rclcpp/time_source.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/0fd866d201fd63e21a84e4c78857217fd884eecc/rclcpp%2Fsrc%2Frclcpp%2Ftime_source.cpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/0fd866d201fd63e21a84e4c78857217fd884eecc/rclcpp%2Fsrc%2Frclcpp%2Ftime_source.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Fsrc%2Frclcpp%2Ftime_source.cpp?ref=0fd866d201fd63e21a84e4c78857217fd884eecc",
+          "patch": "@@ -420,7 +420,7 @@ class TimeSource::NodeState : public std::enable_shared_from_this<NodeState>\n       node_parameters_,\n       node_topics_,\n       \"/clock\",\n-      rclcpp::QoS(KeepLast(1)).best_effort(),\n+      qos_,\n       [state = std::weak_ptr<NodeState>(this->shared_from_this())](\n         std::shared_ptr<const rosgraph_msgs::msg::Clock> msg) {\n         if (auto state_ptr = state.lock()) {"
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2015-07-15T16:47:24Z",
+      "sha": "5a426d3064c020804e133f0ac1c4c7b0c28d4388",
+      "message": "Merge pull request #56 from ros2/memory_dependency_injection\n\nAdd \"MemoryStrategy\" to Executor with dep. injection",
+      "files_changed": 7,
+      "additions": 395,
+      "deletions": 53,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "001441e1b99954f55d842ecd5116cab17932acd5",
+          "filename": "rclcpp/include/rclcpp/any_executable.hpp",
+          "status": "added",
+          "additions": 47,
+          "deletions": 0,
+          "changes": 47,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fany_executable.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fany_executable.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fany_executable.hpp?ref=5a426d3064c020804e133f0ac1c4c7b0c28d4388",
+          "patch": "@@ -0,0 +1,47 @@\n+// Copyright 2014 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#ifndef RCLCPP_RCLCPP_ANY_EXECUTABLE_HPP_\n+#define RCLCPP_RCLCPP_ANY_EXECUTABLE_HPP_\n+\n+#include <memory>\n+\n+#include <rclcpp/macros.hpp>\n+#include <rclcpp/node.hpp>\n+\n+namespace rclcpp\n+{\n+namespace executor\n+{\n+\n+struct AnyExecutable\n+{\n+  RCLCPP_MAKE_SHARED_DEFINITIONS(AnyExecutable);\n+  AnyExecutable()\n+  : subscription(0), timer(0), callback_group(0), node(0)\n+  {}\n+  // Either the subscription or the timer will be set, but not both\n+  rclcpp::subscription::SubscriptionBase::SharedPtr subscription;\n+  rclcpp::timer::TimerBase::SharedPtr timer;\n+  rclcpp::service::ServiceBase::SharedPtr service;\n+  rclcpp::client::ClientBase::SharedPtr client;\n+  // These are used to keep the scope on the containing items\n+  rclcpp::callback_group::CallbackGroup::SharedPtr callback_group;\n+  rclcpp::node::Node::SharedPtr node;\n+};\n+\n+} /* executor */\n+} /* rclcpp */\n+\n+#endif"
+        },
+        {
+          "sha": "ad6eb61b9e4022d5f29ae5379f7258b8b8b4982d",
+          "filename": "rclcpp/include/rclcpp/executor.hpp",
+          "status": "modified",
+          "additions": 63,
+          "deletions": 52,
+          "changes": 115,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fexecutor.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fexecutor.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fexecutor.hpp?ref=5a426d3064c020804e133f0ac1c4c7b0c28d4388",
+          "patch": "@@ -24,7 +24,9 @@\n #include <memory>\n #include <vector>\n \n+#include <rclcpp/any_executable.hpp>\n #include <rclcpp/macros.hpp>\n+#include <rclcpp/memory_strategy.hpp>\n #include <rclcpp/node.hpp>\n #include <rclcpp/utilities.hpp>\n \n@@ -35,12 +37,17 @@ namespace executor\n \n class Executor\n {\n+  friend class memory_strategy::MemoryStrategy;\n+\n public:\n   RCLCPP_MAKE_SHARED_DEFINITIONS(Executor);\n \n-  Executor()\n-  : interrupt_guard_condition_(rmw_create_guard_condition())\n-  {}\n+  Executor(memory_strategy::MemoryStrategy::SharedPtr ms =\n+    memory_strategy::create_default_strategy())\n+  : interrupt_guard_condition_(rmw_create_guard_condition()),\n+    memory_strategy_(ms)\n+  {\n+  }\n \n   virtual ~Executor()\n   {\n@@ -91,7 +98,7 @@ class Executor\n   {\n     this->add_node(node);\n     // non-blocking = true\n-    std::shared_ptr<AnyExecutable> any_exec = get_next_executable(nonblocking);\n+    auto any_exec = get_next_executable(nonblocking);\n     if (any_exec) {\n       execute_any_executable(any_exec);\n     }\n@@ -102,31 +109,25 @@ class Executor\n   {\n     this->add_node(node);\n     // non-blocking = true\n-    std::shared_ptr<AnyExecutable> any_exec;\n-    while ((any_exec = get_next_executable(true))) {\n+    while (AnyExecutable::SharedPtr any_exec = get_next_executable(true)) {\n       execute_any_executable(any_exec);\n     }\n     this->remove_node(node);\n   }\n \n-protected:\n-  struct AnyExecutable\n-  {\n-    AnyExecutable()\n-    : subscription(0), timer(0), callback_group(0), node(0)\n-    {}\n-    // Either the subscription or the timer will be set, but not both\n-    rclcpp::subscription::SubscriptionBase::SharedPtr subscription;\n-    rclcpp::timer::TimerBase::SharedPtr timer;\n-    rclcpp::service::ServiceBase::SharedPtr service;\n-    rclcpp::client::ClientBase::SharedPtr client;\n-    // These are used to keep the scope on the containing items\n-    rclcpp::callback_group::CallbackGroup::SharedPtr callback_group;\n-    rclcpp::node::Node::SharedPtr node;\n-  };\n+  // Support dynamic switching of memory strategy\n+  void\n+  set_memory_strategy(memory_strategy::MemoryStrategy::SharedPtr memory_strategy)\n+  {\n+    if (memory_strategy == nullptr) {\n+      throw std::runtime_error(\"Received NULL memory strategy in executor.\");\n+    }\n+    memory_strategy_ = memory_strategy;\n+  }\n \n+protected:\n   void\n-  execute_any_executable(std::shared_ptr<AnyExecutable> & any_exec)\n+  execute_any_executable(AnyExecutable::SharedPtr & any_exec)\n   {\n     if (!any_exec) {\n       return;\n@@ -265,8 +266,8 @@ class Executor\n     rmw_subscriptions_t subscriber_handles;\n     subscriber_handles.subscriber_count = number_of_subscriptions;\n     // TODO(wjwwood): Avoid redundant malloc's\n-    subscriber_handles.subscribers = static_cast<void **>(\n-      std::malloc(sizeof(void *) * number_of_subscriptions));\n+    subscriber_handles.subscribers =\n+      memory_strategy_->borrow_handles(HandleType::subscriber_handle, number_of_subscriptions);\n     if (subscriber_handles.subscribers == NULL) {\n       // TODO(wjwwood): Use a different error here? maybe std::bad_alloc?\n       throw std::runtime_error(\"Could not malloc for subscriber pointers.\");\n@@ -283,9 +284,8 @@ class Executor\n     unsigned long number_of_services = services.size();\n     rmw_services_t service_handles;\n     service_handles.service_count = number_of_services;\n-    // TODO(esteve): Avoid redundant malloc's\n-    service_handles.services = static_cast<void **>(\n-      std::malloc(sizeof(void *) * number_of_services));\n+    service_handles.services =\n+      memory_strategy_->borrow_handles(HandleType::service_handle, number_of_services);\n     if (service_handles.services == NULL) {\n       // TODO(esteve): Use a different error here? maybe std::bad_alloc?\n       throw std::runtime_error(\"Could not malloc for service pointers.\");\n@@ -302,9 +302,8 @@ class Executor\n     unsigned long number_of_clients = clients.size();\n     rmw_clients_t client_handles;\n     client_handles.client_count = number_of_clients;\n-    // TODO: Avoid redundant malloc's\n-    client_handles.clients = static_cast<void **>(\n-      std::malloc(sizeof(void *) * number_of_clients));\n+    client_handles.clients =\n+      memory_strategy_->borrow_handles(HandleType::client_handle, number_of_clients);\n     if (client_handles.clients == NULL) {\n       // TODO: Use a different error here? maybe std::bad_alloc?\n       throw std::runtime_error(\"Could not malloc for client pointers.\");\n@@ -324,9 +323,8 @@ class Executor\n       timers.size() + start_of_timer_guard_conds;\n     rmw_guard_conditions_t guard_condition_handles;\n     guard_condition_handles.guard_condition_count = number_of_guard_conds;\n-    // TODO(wjwwood): Avoid redundant malloc's\n-    guard_condition_handles.guard_conditions = static_cast<void **>(\n-      std::malloc(sizeof(void *) * number_of_guard_conds));\n+    guard_condition_handles.guard_conditions =\n+      memory_strategy_->borrow_handles(HandleType::guard_condition_handle, number_of_guard_conds);\n     if (guard_condition_handles.guard_conditions == NULL) {\n       // TODO(wjwwood): Use a different error here? maybe std::bad_alloc?\n       throw std::runtime_error(\"Could not malloc for guard condition pointers.\");\n@@ -355,12 +353,15 @@ class Executor\n       nonblocking);\n     // If ctrl-c guard condition, return directly\n     if (guard_condition_handles.guard_conditions[0] != 0) {\n-      // Make sure to free memory\n-      // TODO(wjwwood): Remove theses when the \"Avoid redundant malloc's\"\n-      //                todo has been addressed.\n-      std::free(subscriber_handles.subscribers);\n-      std::free(service_handles.services);\n-      std::free(guard_condition_handles.guard_conditions);\n+      // Make sure to free or clean memory\n+      memory_strategy_->return_handles(HandleType::subscriber_handle,\n+        subscriber_handles.subscribers);\n+      memory_strategy_->return_handles(HandleType::service_handle,\n+        service_handles.services);\n+      memory_strategy_->return_handles(HandleType::client_handle,\n+        client_handles.clients);\n+      memory_strategy_->return_handles(HandleType::guard_condition_handle,\n+        guard_condition_handles.guard_conditions);\n       return;\n     }\n     // Add the new work to the class's list of things waiting to be executed\n@@ -393,12 +394,15 @@ class Executor\n       }\n     }\n \n-    // Make sure to free memory\n-    // TODO(wjwwood): Remove theses when the \"Avoid redundant malloc's\"\n-    //                todo has been addressed.\n-    std::free(subscriber_handles.subscribers);\n-    std::free(service_handles.services);\n-    std::free(guard_condition_handles.guard_conditions);\n+    memory_strategy_->return_handles(HandleType::subscriber_handle,\n+      subscriber_handles.subscribers);\n+    memory_strategy_->return_handles(HandleType::service_handle,\n+      service_handles.services);\n+    memory_strategy_->return_handles(HandleType::client_handle,\n+      client_handles.clients);\n+    memory_strategy_->return_handles(HandleType::guard_condition_handle,\n+      guard_condition_handles.guard_conditions);\n+\n   }\n \n /******************************/\n@@ -566,7 +570,7 @@ class Executor\n   }\n \n   void\n-  get_next_timer(std::shared_ptr<AnyExecutable> & any_exec)\n+  get_next_timer(AnyExecutable::SharedPtr & any_exec)\n   {\n     for (auto handle : guard_condition_handles_) {\n       auto timer = get_timer_by_handle(handle);\n@@ -618,7 +622,7 @@ class Executor\n   }\n \n   void\n-  get_next_subscription(std::shared_ptr<AnyExecutable> & any_exec)\n+  get_next_subscription(AnyExecutable::SharedPtr & any_exec)\n   {\n     for (auto handle : subscriber_handles_) {\n       auto subscription = get_subscription_by_handle(handle);\n@@ -670,7 +674,7 @@ class Executor\n   }\n \n   void\n-  get_next_service(std::shared_ptr<AnyExecutable> & any_exec)\n+  get_next_service(AnyExecutable::SharedPtr & any_exec)\n   {\n     for (auto handle : service_handles_) {\n       auto service = get_service_by_handle(handle);\n@@ -722,7 +726,7 @@ class Executor\n   }\n \n   void\n-  get_next_client(std::shared_ptr<AnyExecutable> & any_exec)\n+  get_next_client(AnyExecutable::SharedPtr & any_exec)\n   {\n     for (auto handle : client_handles_) {\n       auto client = get_client_by_handle(handle);\n@@ -752,10 +756,15 @@ class Executor\n     }\n   }\n \n-  std::shared_ptr<AnyExecutable>\n+  AnyExecutable::SharedPtr\n   get_next_ready_executable()\n   {\n-    std::shared_ptr<AnyExecutable> any_exec(new AnyExecutable());\n+    return get_next_ready_executable(this->memory_strategy_->instantiate_next_executable());\n+  }\n+\n+  AnyExecutable::SharedPtr\n+  get_next_ready_executable(AnyExecutable::SharedPtr any_exec)\n+  {\n     // Check the timers to see if there are any that are ready, if so return\n     get_next_timer(any_exec);\n     if (any_exec->timer) {\n@@ -781,7 +790,7 @@ class Executor\n     return any_exec;\n   }\n \n-  std::shared_ptr<AnyExecutable>\n+  AnyExecutable::SharedPtr\n   get_next_executable(bool nonblocking = false)\n   {\n     // Check to see if there are any subscriptions or timers needing service\n@@ -813,6 +822,8 @@ class Executor\n \n   rmw_guard_condition_t * interrupt_guard_condition_;\n \n+  memory_strategy::MemoryStrategy::SharedPtr memory_strategy_;\n+\n private:\n   RCLCPP_DISABLE_COPY(Executor);\n "
+        },
+        {
+          "sha": "11a49f4f33db48d15d5cdc4a4264a278029bb1fe",
+          "filename": "rclcpp/include/rclcpp/executors/multi_threaded_executor.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fexecutors%2Fmulti_threaded_executor.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fexecutors%2Fmulti_threaded_executor.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fexecutors%2Fmulti_threaded_executor.hpp?ref=5a426d3064c020804e133f0ac1c4c7b0c28d4388",
+          "patch": "@@ -79,7 +79,7 @@ class MultiThreadedExecutor : public executor::Executor\n   {\n     rclcpp::thread_id = this_thread_id;\n     while (rclcpp::utilities::ok()) {\n-      std::shared_ptr<AnyExecutable> any_exec;\n+      executor::AnyExecutable::SharedPtr any_exec;\n       {\n         std::lock_guard<std::mutex> wait_lock(wait_mutex_);\n         if (!rclcpp::utilities::ok()) {"
+        },
+        {
+          "sha": "e75007f1422e46979fba9a41eea430e379d4d8dd",
+          "filename": "rclcpp/include/rclcpp/executors/single_threaded_executor.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fexecutors%2Fsingle_threaded_executor.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fexecutors%2Fsingle_threaded_executor.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fexecutors%2Fsingle_threaded_executor.hpp?ref=5a426d3064c020804e133f0ac1c4c7b0c28d4388",
+          "patch": "@@ -24,6 +24,7 @@\n \n #include <rclcpp/executor.hpp>\n #include <rclcpp/macros.hpp>\n+#include <rclcpp/memory_strategies.hpp>\n #include <rclcpp/node.hpp>\n #include <rclcpp/utilities.hpp>\n #include <rclcpp/rate.hpp>"
+        },
+        {
+          "sha": "f7c9bd69fec238549cfda36c8dabd4dae5db6ddf",
+          "filename": "rclcpp/include/rclcpp/memory_strategies.hpp",
+          "status": "added",
+          "additions": 30,
+          "deletions": 0,
+          "changes": 30,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fmemory_strategies.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fmemory_strategies.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fmemory_strategies.hpp?ref=5a426d3064c020804e133f0ac1c4c7b0c28d4388",
+          "patch": "@@ -0,0 +1,30 @@\n+// Copyright 2015 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#ifndef RCLCPP_RCLCPP_MEMORY_STRATEGIES_HPP_\n+#define RCLCPP_RCLCPP_MEMORY_STRATEGIES_HPP_\n+\n+#include <rclcpp/strategies/static_memory_strategy.hpp>\n+\n+namespace rclcpp\n+{\n+namespace memory_strategies\n+{\n+\n+using rclcpp::memory_strategies::static_memory_strategy::StaticMemoryStrategy;\n+\n+}  /* memory_strategies */\n+}  /* rclcpp */\n+\n+#endif"
+        },
+        {
+          "sha": "6d81bcee57b5558c5e2748dc84e1c6cb4bee6e4b",
+          "filename": "rclcpp/include/rclcpp/memory_strategy.hpp",
+          "status": "added",
+          "additions": 76,
+          "deletions": 0,
+          "changes": 76,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fmemory_strategy.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fmemory_strategy.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fmemory_strategy.hpp?ref=5a426d3064c020804e133f0ac1c4c7b0c28d4388",
+          "patch": "@@ -0,0 +1,76 @@\n+// Copyright 2015 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#ifndef RCLCPP_RCLCPP_MEMORY_STRATEGY_HPP_\n+#define RCLCPP_RCLCPP_MEMORY_STRATEGY_HPP_\n+#include <rclcpp/any_executable.hpp>\n+\n+namespace rclcpp\n+{\n+\n+// TODO move HandleType somewhere where it makes sense\n+enum class HandleType {subscriber_handle, service_handle, client_handle, guard_condition_handle};\n+\n+namespace executor\n+{\n+class Executor;\n+}\n+\n+namespace memory_strategy\n+{\n+\n+class MemoryStrategy\n+{\n+\n+  friend class executor::Executor;\n+\n+public:\n+  RCLCPP_MAKE_SHARED_DEFINITIONS(MemoryStrategy);\n+  virtual void ** borrow_handles(HandleType type, size_t number_of_handles)\n+  {\n+    return static_cast<void **>(alloc(sizeof(void *) * number_of_handles));\n+  }\n+\n+  virtual void return_handles(HandleType type, void ** handles)\n+  {\n+    this->free(handles);\n+  }\n+\n+  virtual executor::AnyExecutable::SharedPtr instantiate_next_executable()\n+  {\n+    return executor::AnyExecutable::SharedPtr(new executor::AnyExecutable);\n+  }\n+\n+  virtual void * alloc(size_t size)\n+  {\n+    return std::malloc(size);\n+  }\n+\n+  virtual void free(void * ptr)\n+  {\n+    return std::free(ptr);\n+  }\n+};\n+\n+\n+MemoryStrategy::SharedPtr create_default_strategy()\n+{\n+  return std::make_shared<MemoryStrategy>(MemoryStrategy());\n+}\n+\n+}  /* memory_strategy */\n+\n+}  /* rclcpp */\n+\n+#endif"
+        },
+        {
+          "sha": "627ab1cbf566498483216f358a5a1c1829522f7c",
+          "filename": "rclcpp/include/rclcpp/strategies/static_memory_strategy.hpp",
+          "status": "added",
+          "additions": 177,
+          "deletions": 0,
+          "changes": 177,
+          "blob_url": "https://github.com/ros2/rclcpp/blob/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fstrategies%2Fstatic_memory_strategy.hpp",
+          "raw_url": "https://github.com/ros2/rclcpp/raw/5a426d3064c020804e133f0ac1c4c7b0c28d4388/rclcpp%2Finclude%2Frclcpp%2Fstrategies%2Fstatic_memory_strategy.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclcpp/contents/rclcpp%2Finclude%2Frclcpp%2Fstrategies%2Fstatic_memory_strategy.hpp?ref=5a426d3064c020804e133f0ac1c4c7b0c28d4388",
+          "patch": "@@ -0,0 +1,177 @@\n+// Copyright 2015 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#ifndef RCLCPP_RCLCPP_STATIC_MEMORY_STRATEGY_HPP_\n+#define RCLCPP_RCLCPP_STATIC_MEMORY_STRATEGY_HPP_\n+\n+#include <unordered_map>\n+\n+#include <rclcpp/memory_strategy.hpp>\n+\n+namespace rclcpp\n+{\n+\n+namespace memory_strategies\n+{\n+\n+namespace static_memory_strategy\n+{\n+\n+class StaticMemoryStrategy : public memory_strategy::MemoryStrategy\n+{\n+\n+public:\n+  StaticMemoryStrategy()\n+  {\n+    memset(memory_pool_, 0, pool_size_);\n+    memset(subscriber_pool_, 0, max_subscribers_);\n+    memset(service_pool_, 0, max_services_);\n+    memset(client_pool_, 0, max_clients_);\n+    memset(guard_condition_pool_, 0, max_guard_conditions_);\n+    pool_seq_ = 0;\n+    exec_seq_ = 0;\n+\n+    // Reserve pool_size_ buckets in the memory map.\n+    memory_map_.reserve(pool_size_);\n+    for (size_t i = 0; i < pool_size_; ++i) {\n+      memory_map_[memory_pool_[i]] = 0;\n+    }\n+\n+    for (size_t i = 0; i < max_executables_; ++i) {\n+      executable_pool_[i] = std::make_shared<executor::AnyExecutable>(executor::AnyExecutable());\n+    }\n+  }\n+\n+  void ** borrow_handles(HandleType type, size_t number_of_handles)\n+  {\n+    switch (type) {\n+      case HandleType::subscriber_handle:\n+        if (number_of_handles > max_subscribers_) {\n+          throw std::runtime_error(\"Requested size exceeded maximum subscribers.\");\n+        }\n+\n+        return subscriber_pool_;\n+      case HandleType::service_handle:\n+        if (number_of_handles > max_services_) {\n+          throw std::runtime_error(\"Requested size exceeded maximum services.\");\n+        }\n+\n+        return service_pool_;\n+      case HandleType::client_handle:\n+        if (number_of_handles > max_clients_) {\n+          throw std::runtime_error(\"Requested size exceeded maximum clients.\");\n+        }\n+\n+        return client_pool_;\n+      case HandleType::guard_condition_handle:\n+        if (number_of_handles > max_guard_conditions_) {\n+          throw std::runtime_error(\"Requested size exceeded maximum guard conditions.\");\n+        }\n+\n+        return guard_condition_pool_;\n+      default:\n+        break;\n+    }\n+    throw std::runtime_error(\"Unrecognized enum, could not borrow handle memory.\");\n+  }\n+\n+  void return_handles(HandleType type, void ** handles)\n+  {\n+    switch (type) {\n+      case HandleType::subscriber_handle:\n+        memset(subscriber_pool_, 0, max_subscribers_);\n+        break;\n+      case HandleType::service_handle:\n+        memset(service_pool_, 0, max_services_);\n+        break;\n+      case HandleType::client_handle:\n+        memset(client_pool_, 0, max_clients_);\n+        break;\n+      case HandleType::guard_condition_handle:\n+        memset(guard_condition_pool_, 0, max_guard_conditions_);\n+        break;\n+      default:\n+        throw std::runtime_error(\"Unrecognized enum, could not return handle memory.\");\n+    }\n+  }\n+\n+  executor::AnyExecutable::SharedPtr instantiate_next_executable()\n+  {\n+    if (exec_seq_ >= max_executables_) {\n+      // wrap around\n+      exec_seq_ = 0;\n+    }\n+    size_t prev_exec_seq_ = exec_seq_;\n+    ++exec_seq_;\n+\n+    return executable_pool_[prev_exec_seq_];\n+  }\n+\n+  void * alloc(size_t size)\n+  {\n+    // Extremely naive static allocation strategy\n+    // Keep track of block size at a given pointer\n+    if (pool_seq_ + size > pool_size_) {\n+      // Start at 0\n+      pool_seq_ = 0;\n+    }\n+    void * ptr = memory_pool_[pool_seq_];\n+    if (memory_map_.count(ptr) == 0) {\n+      // We expect to have the state for all blocks pre-mapped into memory_map_\n+      throw std::runtime_error(\"Unexpected pointer in rcl_malloc.\");\n+    }\n+    memory_map_[ptr] = size;\n+    size_t prev_pool_seq = pool_seq_;\n+    pool_seq_ += size;\n+    return memory_pool_[prev_pool_seq];\n+  }\n+\n+  void free(void * ptr)\n+  {\n+    if (memory_map_.count(ptr) == 0) {\n+      // We expect to have the state for all blocks pre-mapped into memory_map_\n+      throw std::runtime_error(\"Unexpected pointer in rcl_free.\");\n+    }\n+\n+    memset(ptr, 0, memory_map_[ptr]);\n+  }\n+\n+private:\n+  static const size_t pool_size_ = 1024;\n+  static const size_t max_subscribers_ = 10;\n+  static const size_t max_services_ = 5;\n+  static const size_t max_clients_ = 10;\n+  static const size_t max_guard_conditions_ = 50;\n+  static const size_t max_executables_ = 1;\n+\n+  void * memory_pool_[pool_size_];\n+  void * subscriber_pool_[max_subscribers_];\n+  void * service_pool_[max_services_];\n+  void * client_pool_[max_clients_];\n+  void * guard_condition_pool_[max_guard_conditions_];\n+  executor::AnyExecutable::SharedPtr executable_pool_[max_executables_];\n+\n+  size_t pool_seq_;\n+  size_t exec_seq_;\n+\n+  std::unordered_map<void *, size_t> memory_map_;\n+};\n+\n+}  /* static_memory_strategy */\n+\n+}  /* memory_strategies */\n+\n+}  /* rclcpp */\n+\n+#endif"
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:00:24Z",
+    "fetched_at": "2026-10-12T15:10:26Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros",
@@ -9,13 +9,1133 @@
   },
   "data": [
     {
-      "id": 3288945177,
-      "number": 550,
+      "id": 4619549983,
+      "number": 672,
       "state": "open",
-      "title": "Fix selftest_example relative path",
-      "created_at": "2026-02-16T08:36:47Z",
+      "title": "Report zero timestamps even when no valid timestamp arrived",
+      "created_at": "2026-09-23T22:58:24Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "tomek89wo-ops"
+    },
+    {
+      "id": 4514331461,
+      "number": 669,
+      "state": "open",
+      "title": "diagnostics_updater Windows crash fix",
+      "created_at": "2026-09-12T16:41:59Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "micmzr"
+    },
+    {
+      "id": 4491680284,
+      "number": 668,
+      "state": "open",
+      "title": "Bump boschresearch/ros_license_toolkit from 2.0.3 to 2.1.0",
+      "created_at": "2026-09-10T03:43:37Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4470552391,
+      "number": 667,
+      "state": "open",
+      "title": "Set hardware ID on startup and broadcast diagnostics",
+      "created_at": "2026-09-08T05:14:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "vpfkfl753"
+    },
+    {
+      "id": 4399007576,
+      "number": 665,
+      "state": "open",
+      "title": "Bump prefix-dev/setup-pixi from 0.9.6 to 0.10.2",
+      "created_at": "2026-08-31T03:45:35Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4273845946,
+      "number": 662,
+      "state": "open",
+      "title": "Port diagnostic_analysis to ROS2",
+      "created_at": "2026-08-13T18:23:00Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "wirthual"
+    },
+    {
+      "id": 4241551077,
+      "number": 661,
+      "state": "closed",
+      "title": "Bump prefix-dev/setup-pixi from 0.9.6 to 0.10.1",
+      "created_at": "2026-08-10T03:45:24Z",
+      "closed_at": "2026-08-31T03:45:37Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4085475434,
+      "number": 659,
+      "state": "open",
+      "title": "Define WIN32_LEAN_AND_MEAN for remote logging",
+      "created_at": "2026-07-19T10:05:02Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 3971741594,
+      "number": 655,
+      "state": "open",
+      "title": "Fix expected matcher never populating expected_ in GenericAnalyzer",
+      "created_at": "2026-07-01T15:04:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "matthew-t-watson"
+    },
+    {
+      "id": 3960307924,
+      "number": 654,
+      "state": "closed",
+      "title": "Bump prefix-dev/setup-pixi from 0.9.6 to 0.10.0",
+      "created_at": "2026-06-30T03:43:28Z",
+      "closed_at": "2026-08-10T03:45:26Z",
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3954146653,
+      "number": 653,
+      "state": "closed",
+      "title": "Sync nobleo ros2 june 2026",
+      "created_at": "2026-06-29T08:21:54Z",
+      "closed_at": "2026-06-29T08:28:20Z",
+      "merged_at": null,
+      "user": "MCFurry"
+    },
+    {
+      "id": 3924759392,
+      "number": 652,
+      "state": "open",
+      "title": "Bump actions/cache from 5 to 6",
+      "created_at": "2026-06-24T03:43:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3897074284,
+      "number": 651,
+      "state": "closed",
+      "title": "Bump actions/checkout from 6 to 7 (backport #647 to ros2-lyrical)",
+      "created_at": "2026-06-19T08:05:46Z",
+      "closed_at": "2026-06-23T11:16:45Z",
+      "merged_at": "2026-06-23T11:16:45Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3897073610,
+      "number": 650,
+      "state": "closed",
+      "title": "Bump actions/checkout from 6 to 7 (backport #647 to ros2-kilted)",
+      "created_at": "2026-06-19T08:05:40Z",
+      "closed_at": "2026-06-19T08:14:46Z",
+      "merged_at": "2026-06-19T08:14:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3897072910,
+      "number": 649,
+      "state": "closed",
+      "title": "Bump actions/checkout from 6 to 7 (backport #647 to ros2-jazzy)",
+      "created_at": "2026-06-19T08:05:33Z",
+      "closed_at": "2026-06-19T08:14:36Z",
+      "merged_at": "2026-06-19T08:14:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3897072249,
+      "number": 648,
+      "state": "closed",
+      "title": "Bump actions/checkout from 6 to 7 (backport #647 to ros2-humble)",
+      "created_at": "2026-06-19T08:05:27Z",
+      "closed_at": "2026-06-19T08:15:17Z",
+      "merged_at": "2026-06-19T08:15:16Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3895978220,
+      "number": 647,
+      "state": "closed",
+      "title": "Bump actions/checkout from 6 to 7",
+      "created_at": "2026-06-19T03:43:50Z",
+      "closed_at": "2026-06-19T08:04:40Z",
+      "merged_at": "2026-06-19T08:04:40Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3849132003,
+      "number": 646,
+      "state": "closed",
+      "title": "Bump ros-tooling/setup-ros from 0.7.18 to 0.7.19 (backport #642 to ros2-lyrical)",
+      "created_at": "2026-06-11T17:23:24Z",
+      "closed_at": "2026-06-12T15:12:40Z",
+      "merged_at": "2026-06-12T15:12:39Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3849131274,
+      "number": 645,
+      "state": "closed",
+      "title": "Bump ros-tooling/setup-ros from 0.7.18 to 0.7.19 (backport #642 to ros2-kilted)",
+      "created_at": "2026-06-11T17:23:18Z",
+      "closed_at": "2026-06-11T17:33:08Z",
+      "merged_at": "2026-06-11T17:33:08Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3849130734,
+      "number": 644,
+      "state": "closed",
+      "title": "Bump ros-tooling/setup-ros from 0.7.18 to 0.7.19 (backport #642 to ros2-jazzy)",
+      "created_at": "2026-06-11T17:23:11Z",
+      "closed_at": "2026-06-11T17:34:04Z",
+      "merged_at": "2026-06-11T17:34:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3849130121,
+      "number": 643,
+      "state": "closed",
+      "title": "Bump ros-tooling/setup-ros from 0.7.18 to 0.7.19 (backport #642 to ros2-humble)",
+      "created_at": "2026-06-11T17:23:04Z",
+      "closed_at": "2026-06-11T17:37:27Z",
+      "merged_at": "2026-06-11T17:37:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3844383389,
+      "number": 642,
+      "state": "closed",
+      "title": "Bump ros-tooling/setup-ros from 0.7.18 to 0.7.19",
+      "created_at": "2026-06-11T03:43:47Z",
+      "closed_at": "2026-06-11T17:22:43Z",
+      "merged_at": "2026-06-11T17:22:43Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3765299257,
+      "number": 641,
+      "state": "closed",
+      "title": "Also backporting to lyrical automatically",
+      "created_at": "2026-05-28T22:30:35Z",
+      "closed_at": "2026-05-28T22:31:20Z",
+      "merged_at": null,
+      "user": "ct2034"
+    },
+    {
+      "id": 3765297704,
+      "number": 640,
+      "state": "closed",
+      "title": "Also backporting to lyrical automatically",
+      "created_at": "2026-05-28T22:30:07Z",
+      "closed_at": "2026-05-28T22:30:51Z",
+      "merged_at": null,
+      "user": "ct2034"
+    },
+    {
+      "id": 3765296160,
+      "number": 639,
+      "state": "closed",
+      "title": "Also backporting to lyrical automatically",
+      "created_at": "2026-05-28T22:29:36Z",
+      "closed_at": "2026-05-28T22:30:13Z",
+      "merged_at": null,
+      "user": "ct2034"
+    },
+    {
+      "id": 3765293591,
+      "number": 638,
+      "state": "closed",
+      "title": "Also backporting to lyrical automatically",
+      "created_at": "2026-05-28T22:28:46Z",
+      "closed_at": "2026-05-28T22:29:22Z",
+      "merged_at": null,
+      "user": "ct2034"
+    },
+    {
+      "id": 3765246639,
+      "number": 637,
+      "state": "closed",
+      "title": "Bump boschresearch/ros_license_toolkit from 2.0.2 to 2.0.3 (backport #634 to ros2-kilted)",
+      "created_at": "2026-05-28T22:16:04Z",
+      "closed_at": "2026-05-28T22:26:22Z",
+      "merged_at": "2026-05-28T22:26:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3765245702,
+      "number": 636,
+      "state": "closed",
+      "title": "Bump boschresearch/ros_license_toolkit from 2.0.2 to 2.0.3 (backport #634 to ros2-jazzy)",
+      "created_at": "2026-05-28T22:15:52Z",
+      "closed_at": "2026-05-28T22:25:57Z",
+      "merged_at": "2026-05-28T22:25:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3765244785,
+      "number": 635,
+      "state": "closed",
+      "title": "Bump boschresearch/ros_license_toolkit from 2.0.2 to 2.0.3 (backport #634 to ros2-humble)",
+      "created_at": "2026-05-28T22:15:38Z",
+      "closed_at": "2026-05-28T22:26:46Z",
+      "merged_at": "2026-05-28T22:26:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3752870886,
+      "number": 634,
+      "state": "closed",
+      "title": "Bump boschresearch/ros_license_toolkit from 2.0.2 to 2.0.3",
+      "created_at": "2026-05-27T05:25:28Z",
+      "closed_at": "2026-05-28T22:15:16Z",
+      "merged_at": "2026-05-28T22:15:16Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3750060426,
+      "number": 633,
+      "state": "open",
+      "title": "Feature topic monitor",
+      "created_at": "2026-05-26T18:13:16Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ct2034"
+    },
+    {
+      "id": 3749241099,
+      "number": 632,
+      "state": "closed",
+      "title": "updating package.xml s (backport #616 to ros2-kilted)",
+      "created_at": "2026-05-26T15:39:24Z",
+      "closed_at": "2026-05-26T15:51:34Z",
+      "merged_at": "2026-05-26T15:51:34Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3749239334,
+      "number": 631,
+      "state": "closed",
+      "title": "updating package.xml s (backport #616 to ros2-jazzy)",
+      "created_at": "2026-05-26T15:39:06Z",
+      "closed_at": "2026-05-26T15:47:43Z",
+      "merged_at": "2026-05-26T15:47:43Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3749237446,
+      "number": 630,
+      "state": "closed",
+      "title": "ON_HOLD updating package.xml s (backport #616 to ros2-humble)",
+      "created_at": "2026-05-26T15:38:48Z",
+      "closed_at": "2026-05-26T15:44:01Z",
+      "merged_at": "2026-05-26T15:44:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3749224780,
+      "number": 629,
+      "state": "closed",
+      "title": "Bump ros-tooling/setup-ros from 0.7.17 to 0.7.18 (backport #626 to ros2-kilted)",
+      "created_at": "2026-05-26T15:36:37Z",
+      "closed_at": "2026-05-26T15:38:57Z",
+      "merged_at": "2026-05-26T15:38:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3749223464,
+      "number": 628,
+      "state": "closed",
+      "title": "Bump ros-tooling/setup-ros from 0.7.17 to 0.7.18 (backport #626 to ros2-jazzy)",
+      "created_at": "2026-05-26T15:36:23Z",
+      "closed_at": "2026-05-26T15:38:47Z",
+      "merged_at": "2026-05-26T15:38:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3749222429,
+      "number": 627,
+      "state": "closed",
+      "title": "Bump ros-tooling/setup-ros from 0.7.17 to 0.7.18 (backport #626 to ros2-humble)",
+      "created_at": "2026-05-26T15:36:13Z",
+      "closed_at": "2026-05-26T15:38:36Z",
+      "merged_at": "2026-05-26T15:38:35Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3739697344,
+      "number": 626,
+      "state": "closed",
+      "title": "Bump ros-tooling/setup-ros from 0.7.17 to 0.7.18",
+      "created_at": "2026-05-25T04:21:48Z",
+      "closed_at": "2026-05-26T15:35:50Z",
+      "merged_at": "2026-05-26T15:35:50Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3729279030,
+      "number": 625,
+      "state": "closed",
+      "title": "Ignore startup msgs in tests",
+      "created_at": "2026-05-22T09:11:53Z",
+      "closed_at": "2026-05-26T15:34:12Z",
+      "merged_at": null,
+      "user": "ct2034"
+    },
+    {
+      "id": 3729072712,
+      "number": 624,
+      "state": "closed",
+      "title": "Bump prefix-dev/setup-pixi from 0.9.5 to 0.9.6 (backport #617 to ros2-kilted)",
+      "created_at": "2026-05-22T08:34:32Z",
+      "closed_at": "2026-05-22T08:40:39Z",
+      "merged_at": "2026-05-22T08:40:39Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3729071806,
+      "number": 623,
+      "state": "closed",
+      "title": "Bump prefix-dev/setup-pixi from 0.9.5 to 0.9.6 (backport #617 to ros2-jazzy)",
+      "created_at": "2026-05-22T08:34:22Z",
+      "closed_at": "2026-05-22T08:40:34Z",
+      "merged_at": "2026-05-22T08:40:34Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3729070840,
+      "number": 622,
+      "state": "closed",
+      "title": "Bump prefix-dev/setup-pixi from 0.9.5 to 0.9.6 (backport #617 to ros2-humble)",
+      "created_at": "2026-05-22T08:34:12Z",
+      "closed_at": "2026-05-22T08:40:28Z",
+      "merged_at": "2026-05-22T08:40:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3729067872,
+      "number": 621,
+      "state": "closed",
+      "title": "cpu monitor test fix (backport #618 to ros2-kilted)",
+      "created_at": "2026-05-22T08:33:38Z",
+      "closed_at": "2026-05-22T08:40:23Z",
+      "merged_at": "2026-05-22T08:40:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3729066985,
+      "number": 620,
+      "state": "closed",
+      "title": "cpu monitor test fix (backport #618 to ros2-jazzy)",
+      "created_at": "2026-05-22T08:33:27Z",
+      "closed_at": "2026-05-22T08:40:12Z",
+      "merged_at": "2026-05-22T08:40:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3729065684,
+      "number": 619,
+      "state": "closed",
+      "title": "cpu monitor test fix (backport #618 to ros2-humble)",
+      "created_at": "2026-05-22T08:33:13Z",
+      "closed_at": "2026-05-22T08:40:06Z",
+      "merged_at": "2026-05-22T08:40:06Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3728770392,
+      "number": 618,
+      "state": "closed",
+      "title": "cpu monitor test fix",
+      "created_at": "2026-05-22T07:38:20Z",
+      "closed_at": "2026-05-22T08:32:55Z",
+      "merged_at": "2026-05-22T08:32:55Z",
+      "user": "ct2034"
+    },
+    {
+      "id": 3727793696,
+      "number": 617,
+      "state": "closed",
+      "title": "Bump prefix-dev/setup-pixi from 0.9.5 to 0.9.6",
+      "created_at": "2026-05-22T03:46:38Z",
+      "closed_at": "2026-05-22T08:33:43Z",
+      "merged_at": "2026-05-22T08:33:43Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3724768672,
+      "number": 616,
+      "state": "closed",
+      "title": "ON_HOLD updating package.xml s",
+      "created_at": "2026-05-21T16:07:01Z",
+      "closed_at": "2026-05-26T15:38:16Z",
+      "merged_at": "2026-05-26T15:38:16Z",
+      "user": "ct2034"
+    },
+    {
+      "id": 3724368979,
+      "number": 615,
+      "state": "closed",
+      "title": "Stop flooding the terminal by default with all matches, switch to debug if desired (backport #364 to ros2-kilted)",
+      "created_at": "2026-05-21T15:04:58Z",
+      "closed_at": "2026-05-21T15:25:02Z",
+      "merged_at": "2026-05-21T15:25:02Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3724367411,
+      "number": 614,
+      "state": "closed",
+      "title": "Stop flooding the terminal by default with all matches, switch to debug if desired (backport #364 to ros2-jazzy)",
+      "created_at": "2026-05-21T15:04:45Z",
+      "closed_at": "2026-05-21T15:32:04Z",
+      "merged_at": "2026-05-21T15:32:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3724365585,
+      "number": 613,
+      "state": "closed",
+      "title": "Stop flooding the terminal by default with all matches, switch to debug if desired (backport #364 to ros2-humble)",
+      "created_at": "2026-05-21T15:04:28Z",
+      "closed_at": "2026-05-21T15:26:54Z",
+      "merged_at": "2026-05-21T15:26:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3723978850,
+      "number": 612,
+      "state": "closed",
+      "title": "Some fixes that came apparent when building for lyrical / resolute (backport #609 to ros2-kilted)",
+      "created_at": "2026-05-21T14:04:47Z",
+      "closed_at": "2026-05-21T14:26:35Z",
+      "merged_at": "2026-05-21T14:26:35Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3723976600,
+      "number": 611,
+      "state": "closed",
+      "title": "Some fixes that came apparent when building for lyrical / resolute (backport #609 to ros2-jazzy)",
+      "created_at": "2026-05-21T14:04:28Z",
+      "closed_at": "2026-05-21T14:34:10Z",
+      "merged_at": "2026-05-21T14:34:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3723974610,
+      "number": 610,
+      "state": "closed",
+      "title": "Some fixes that came apparent when building for lyrical / resolute (backport #609 to ros2-humble)",
+      "created_at": "2026-05-21T14:04:08Z",
+      "closed_at": "2026-05-21T15:19:20Z",
+      "merged_at": "2026-05-21T15:19:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3722871905,
+      "number": 609,
+      "state": "closed",
+      "title": "Some fixes that came apparent when building for lyrical / resolute",
+      "created_at": "2026-05-21T10:50:37Z",
+      "closed_at": "2026-05-21T14:03:40Z",
+      "merged_at": "2026-05-21T14:03:40Z",
+      "user": "ct2034"
+    },
+    {
+      "id": 3722626387,
+      "number": 608,
+      "state": "closed",
+      "title": "Feature topic monitor (backport #605 to ros2-kilted)",
+      "created_at": "2026-05-21T10:05:58Z",
+      "closed_at": "2026-05-26T15:34:47Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3722625192,
+      "number": 607,
+      "state": "closed",
+      "title": "Feature topic monitor (backport #605 to ros2-jazzy)",
+      "created_at": "2026-05-21T10:05:46Z",
+      "closed_at": "2026-05-26T15:34:46Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3722623600,
+      "number": 606,
+      "state": "closed",
+      "title": "Feature topic monitor (backport #605 to ros2-humble)",
+      "created_at": "2026-05-21T10:05:29Z",
+      "closed_at": "2026-05-26T15:34:45Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3721703414,
+      "number": 605,
+      "state": "closed",
+      "title": "Feature topic monitor",
+      "created_at": "2026-05-21T07:15:27Z",
+      "closed_at": "2026-05-21T10:04:45Z",
+      "merged_at": "2026-05-21T10:04:45Z",
+      "user": "ct2034"
+    },
+    {
+      "id": 3720222186,
+      "number": 604,
+      "state": "closed",
+      "title": "Feature topic monitor (backport #601 to ros2-kilted)",
+      "created_at": "2026-05-21T00:23:32Z",
+      "closed_at": "2026-05-21T00:33:13Z",
+      "merged_at": "2026-05-21T00:33:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3720221497,
+      "number": 603,
+      "state": "closed",
+      "title": "Feature topic monitor (backport #601 to ros2-jazzy)",
+      "created_at": "2026-05-21T00:23:16Z",
+      "closed_at": "2026-05-21T00:43:09Z",
+      "merged_at": "2026-05-21T00:43:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3720220785,
+      "number": 602,
+      "state": "closed",
+      "title": "Feature topic monitor (backport #601 to ros2-humble)",
+      "created_at": "2026-05-21T00:23:00Z",
+      "closed_at": "2026-05-21T00:34:20Z",
+      "merged_at": "2026-05-21T00:34:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3719926407,
+      "number": 601,
+      "state": "closed",
+      "title": "Feature topic monitor",
+      "created_at": "2026-05-20T22:47:56Z",
+      "closed_at": "2026-05-21T00:22:23Z",
+      "merged_at": "2026-05-21T00:22:23Z",
+      "user": "ct2034"
+    },
+    {
+      "id": 3719814035,
+      "number": 600,
+      "state": "closed",
+      "title": "Feat/add publish values (backport #597 to ros2-kilted)",
+      "created_at": "2026-05-20T22:15:23Z",
+      "closed_at": "2026-05-20T22:25:51Z",
+      "merged_at": "2026-05-20T22:25:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3719813251,
+      "number": 599,
+      "state": "closed",
+      "title": "Feat/add publish values (backport #597 to ros2-jazzy)",
+      "created_at": "2026-05-20T22:15:11Z",
+      "closed_at": "2026-05-20T22:25:06Z",
+      "merged_at": "2026-05-20T22:25:06Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3719812496,
+      "number": 598,
+      "state": "closed",
+      "title": "Feat/add publish values (backport #597 to ros2-humble)",
+      "created_at": "2026-05-20T22:15:00Z",
+      "closed_at": "2026-05-20T22:24:23Z",
+      "merged_at": "2026-05-20T22:24:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3719677502,
+      "number": 597,
+      "state": "closed",
+      "title": "Feat/add publish values",
+      "created_at": "2026-05-20T21:41:31Z",
+      "closed_at": "2026-05-20T22:14:30Z",
+      "merged_at": "2026-05-20T22:14:30Z",
+      "user": "ct2034"
+    },
+    {
+      "id": 3719181357,
+      "number": 596,
+      "state": "closed",
+      "title": "Feature/report stale if one stale (backport #593 to ros2-kilted)",
+      "created_at": "2026-05-20T19:58:50Z",
+      "closed_at": "2026-05-20T20:07:32Z",
+      "merged_at": "2026-05-20T20:07:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3719180310,
+      "number": 595,
+      "state": "closed",
+      "title": "Feature/report stale if one stale (backport #593 to ros2-jazzy)",
+      "created_at": "2026-05-20T19:58:37Z",
+      "closed_at": "2026-05-20T20:08:17Z",
+      "merged_at": "2026-05-20T20:08:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3719179077,
+      "number": 594,
+      "state": "closed",
+      "title": "Feature/report stale if one stale (backport #593 to ros2-humble)",
+      "created_at": "2026-05-20T19:58:21Z",
+      "closed_at": "2026-05-20T20:20:29Z",
+      "merged_at": "2026-05-20T20:20:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3719169617,
+      "number": 593,
+      "state": "closed",
+      "title": "Feature/report stale if one stale",
+      "created_at": "2026-05-20T19:56:28Z",
+      "closed_at": "2026-05-20T19:57:58Z",
+      "merged_at": "2026-05-20T19:57:58Z",
+      "user": "ct2034"
+    },
+    {
+      "id": 3718380938,
+      "number": 591,
+      "state": "closed",
+      "title": "Bump prefix-dev/setup-pixi from 0.9.4 to 0.9.5 (backport #578 to ros2-kilted)",
+      "created_at": "2026-05-20T17:27:19Z",
+      "closed_at": "2026-05-20T17:36:13Z",
+      "merged_at": "2026-05-20T17:36:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718380179,
+      "number": 590,
+      "state": "closed",
+      "title": "Bump prefix-dev/setup-pixi from 0.9.4 to 0.9.5 (backport #578 to ros2-jazzy)",
+      "created_at": "2026-05-20T17:27:09Z",
+      "closed_at": "2026-05-20T17:36:18Z",
+      "merged_at": "2026-05-20T17:36:18Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718379337,
+      "number": 589,
+      "state": "closed",
+      "title": "Bump prefix-dev/setup-pixi from 0.9.4 to 0.9.5 (backport #578 to ros2-humble)",
+      "created_at": "2026-05-20T17:26:59Z",
+      "closed_at": "2026-05-20T17:36:21Z",
+      "merged_at": "2026-05-20T17:36:21Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718377928,
+      "number": 588,
+      "state": "closed",
+      "title": "Bump actions/upload-artifact from 5 to 7 (backport #579 to ros2-kilted)",
+      "created_at": "2026-05-20T17:26:42Z",
+      "closed_at": "2026-05-20T17:36:27Z",
+      "merged_at": "2026-05-20T17:36:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718376707,
+      "number": 587,
+      "state": "closed",
+      "title": "Bump actions/upload-artifact from 5 to 7 (backport #579 to ros2-jazzy)",
+      "created_at": "2026-05-20T17:26:31Z",
+      "closed_at": "2026-05-20T17:36:32Z",
+      "merged_at": "2026-05-20T17:36:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718375854,
+      "number": 586,
+      "state": "closed",
+      "title": "Bump actions/upload-artifact from 5 to 7 (backport #579 to ros2-humble)",
+      "created_at": "2026-05-20T17:26:19Z",
+      "closed_at": "2026-05-20T17:36:37Z",
+      "merged_at": "2026-05-20T17:36:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718197092,
+      "number": 585,
+      "state": "closed",
+      "title": "Add starting_up_state parameter to Updater (backport #354 to ros2-kilted)",
+      "created_at": "2026-05-20T16:50:50Z",
+      "closed_at": "2026-05-20T17:20:16Z",
+      "merged_at": "2026-05-20T17:20:16Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718195515,
+      "number": 584,
+      "state": "closed",
+      "title": "Add starting_up_state parameter to Updater (backport #354 to ros2-jazzy)",
+      "created_at": "2026-05-20T16:50:34Z",
+      "closed_at": "2026-05-20T17:20:58Z",
+      "merged_at": "2026-05-20T17:20:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718194070,
+      "number": 583,
+      "state": "closed",
+      "title": "Add starting_up_state parameter to Updater (backport #354 to ros2-humble)",
+      "created_at": "2026-05-20T16:50:19Z",
+      "closed_at": "2026-05-20T17:20:49Z",
+      "merged_at": "2026-05-20T17:20:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718164739,
+      "number": 582,
+      "state": "closed",
+      "title": "Backport config (backport #577 to ros2-kilted)",
+      "created_at": "2026-05-20T16:44:42Z",
+      "closed_at": "2026-05-20T16:53:01Z",
+      "merged_at": "2026-05-20T16:53:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718163328,
+      "number": 581,
+      "state": "closed",
+      "title": "Backport config (backport #577 to ros2-jazzy)",
+      "created_at": "2026-05-20T16:44:25Z",
+      "closed_at": "2026-05-20T16:53:51Z",
+      "merged_at": "2026-05-20T16:53:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718161844,
+      "number": 580,
+      "state": "closed",
+      "title": "Backport config (backport #577 to ros2-humble)",
+      "created_at": "2026-05-20T16:44:08Z",
+      "closed_at": "2026-05-20T16:57:57Z",
+      "merged_at": "2026-05-20T16:57:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718160614,
+      "number": 579,
+      "state": "closed",
+      "title": "Bump actions/upload-artifact from 5 to 7",
+      "created_at": "2026-05-20T16:43:51Z",
+      "closed_at": "2026-05-20T17:25:51Z",
+      "merged_at": "2026-05-20T17:25:51Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3718160112,
+      "number": 578,
+      "state": "closed",
+      "title": "Bump prefix-dev/setup-pixi from 0.9.4 to 0.9.5",
+      "created_at": "2026-05-20T16:43:45Z",
+      "closed_at": "2026-05-20T17:26:00Z",
+      "merged_at": "2026-05-20T17:26:00Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3717712570,
+      "number": 577,
+      "state": "closed",
+      "title": "Backport config",
+      "created_at": "2026-05-20T15:28:55Z",
+      "closed_at": "2026-05-20T16:43:11Z",
+      "merged_at": "2026-05-20T16:43:11Z",
+      "user": "ct2034"
+    },
+    {
+      "id": 3717669886,
+      "number": 576,
+      "state": "closed",
+      "title": "Get rid of deprecated rclcpp::spin_some() (backport #563)",
+      "created_at": "2026-05-20T15:21:54Z",
+      "closed_at": "2026-05-20T15:34:47Z",
+      "merged_at": "2026-05-20T15:34:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3717668423,
+      "number": 575,
+      "state": "closed",
+      "title": "Get rid of deprecated rclcpp::spin_some() (backport #563)",
+      "created_at": "2026-05-20T15:21:39Z",
+      "closed_at": "2026-05-20T15:39:48Z",
+      "merged_at": "2026-05-20T15:39:48Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3717666751,
+      "number": 574,
+      "state": "closed",
+      "title": "Get rid of deprecated rclcpp::spin_some() (backport #563)",
+      "created_at": "2026-05-20T15:21:24Z",
+      "closed_at": "2026-05-20T15:31:44Z",
+      "merged_at": "2026-05-20T15:31:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3707328662,
+      "number": 573,
+      "state": "closed",
+      "title": "Implement onParametersSet for handling only analyzers node parameters (backport #551)",
+      "created_at": "2026-05-19T08:02:54Z",
+      "closed_at": "2026-05-19T08:14:32Z",
+      "merged_at": "2026-05-19T08:14:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3707327757,
+      "number": 572,
+      "state": "closed",
+      "title": "Implement onParametersSet for handling only analyzers node parameters (backport #551)",
+      "created_at": "2026-05-19T08:02:43Z",
+      "closed_at": "2026-05-19T08:13:41Z",
+      "merged_at": "2026-05-19T08:13:41Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3707326642,
+      "number": 571,
+      "state": "closed",
+      "title": "Implement onParametersSet for handling only analyzers node parameters (backport #551)",
+      "created_at": "2026-05-19T08:02:31Z",
+      "closed_at": "2026-05-19T08:13:06Z",
+      "merged_at": "2026-05-19T08:13:06Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3637351927,
+      "number": 570,
+      "state": "closed",
+      "title": "Fix selftest_example relative path (backport #550)",
+      "created_at": "2026-05-06T14:18:44Z",
+      "closed_at": "2026-05-06T14:34:39Z",
+      "merged_at": "2026-05-06T14:34:39Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3637350943,
+      "number": 569,
+      "state": "closed",
+      "title": "Fix selftest_example relative path (backport #550)",
+      "created_at": "2026-05-06T14:18:35Z",
+      "closed_at": "2026-05-06T14:35:16Z",
+      "merged_at": "2026-05-06T14:35:16Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3637349887,
+      "number": 568,
+      "state": "closed",
+      "title": "Fix selftest_example relative path (backport #550)",
+      "created_at": "2026-05-06T14:18:25Z",
+      "closed_at": "2026-05-06T14:31:41Z",
+      "merged_at": "2026-05-06T14:31:41Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3556129690,
+      "number": 567,
+      "state": "closed",
+      "title": "Change node name from influxdb to influxdb_connector (backport #547)",
+      "created_at": "2026-04-20T13:19:04Z",
+      "closed_at": "2026-04-20T13:31:01Z",
+      "merged_at": "2026-04-20T13:31:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3556128102,
+      "number": 566,
+      "state": "closed",
+      "title": "Change node name from influxdb to influxdb_connector (backport #547)",
+      "created_at": "2026-04-20T13:18:49Z",
+      "closed_at": "2026-04-20T13:18:53Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3556127329,
+      "number": 565,
+      "state": "closed",
+      "title": "Change node name from influxdb to influxdb_connector (backport #547)",
+      "created_at": "2026-04-20T13:18:41Z",
+      "closed_at": "2026-04-20T13:32:35Z",
+      "merged_at": "2026-04-20T13:32:35Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3556126315,
+      "number": 564,
+      "state": "closed",
+      "title": "Change node name from influxdb to influxdb_connector (backport #547)",
+      "created_at": "2026-04-20T13:18:32Z",
+      "closed_at": "2026-04-20T13:28:27Z",
+      "merged_at": "2026-04-20T13:28:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3552514535,
+      "number": 563,
+      "state": "closed",
+      "title": "Get rid of deprecated rclcpp::spin_some()",
+      "created_at": "2026-04-19T18:01:24Z",
+      "closed_at": "2026-05-20T15:20:43Z",
+      "merged_at": "2026-05-20T15:20:42Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 3471400381,
+      "number": 562,
+      "state": "closed",
+      "title": "Add analyzer tests (backport #555)",
+      "created_at": "2026-03-31T10:53:11Z",
+      "closed_at": "2026-03-31T11:09:09Z",
+      "merged_at": "2026-03-31T11:09:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3471399058,
+      "number": 561,
+      "state": "closed",
+      "title": "Add analyzer tests (backport #555)",
+      "created_at": "2026-03-31T10:52:51Z",
+      "closed_at": "2026-03-31T11:08:09Z",
+      "merged_at": "2026-03-31T11:08:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3471398317,
+      "number": 560,
+      "state": "closed",
+      "title": "Add analyzer tests (backport #555)",
+      "created_at": "2026-03-31T10:52:42Z",
+      "closed_at": "2026-03-31T11:07:58Z",
+      "merged_at": "2026-03-31T11:07:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3471138342,
+      "number": 559,
+      "state": "closed",
+      "title": "Windows workflow updates (backport #556)",
+      "created_at": "2026-03-31T09:52:42Z",
+      "closed_at": "2026-03-31T11:09:12Z",
+      "merged_at": "2026-03-31T11:09:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3471137218,
+      "number": 558,
+      "state": "closed",
+      "title": "Windows workflow updates (backport #556)",
+      "created_at": "2026-03-31T09:52:27Z",
+      "closed_at": "2026-03-31T10:13:29Z",
+      "merged_at": "2026-03-31T10:13:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3471136750,
+      "number": 557,
+      "state": "closed",
+      "title": "Windows workflow updates (backport #556)",
+      "created_at": "2026-03-31T09:52:20Z",
+      "closed_at": "2026-03-31T10:06:56Z",
+      "merged_at": "2026-03-31T10:06:56Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3466324981,
+      "number": 556,
+      "state": "closed",
+      "title": "Windows workflow updates",
+      "created_at": "2026-03-30T12:44:07Z",
+      "closed_at": "2026-03-31T09:52:11Z",
+      "merged_at": "2026-03-31T09:52:11Z",
+      "user": "ct2034"
+    },
+    {
+      "id": 3466321480,
+      "number": 555,
+      "state": "closed",
+      "title": "Add analyzer tests",
+      "created_at": "2026-03-30T12:43:16Z",
+      "closed_at": "2026-03-31T10:52:28Z",
+      "merged_at": "2026-03-31T10:52:28Z",
+      "user": "ct2034"
+    },
+    {
+      "id": 3465896664,
+      "number": 554,
+      "state": "closed",
+      "title": "Adding aggregator tests again (backport #467)",
+      "created_at": "2026-03-30T11:16:52Z",
+      "closed_at": "2026-03-30T12:04:34Z",
+      "merged_at": "2026-03-30T12:04:34Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3465895530,
+      "number": 553,
+      "state": "closed",
+      "title": "Adding aggregator tests again (backport #467)",
+      "created_at": "2026-03-30T11:16:41Z",
+      "closed_at": "2026-03-30T12:25:01Z",
+      "merged_at": "2026-03-30T12:25:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3465894758,
+      "number": 552,
+      "state": "closed",
+      "title": "Adding aggregator tests again (backport #467)",
+      "created_at": "2026-03-30T11:16:32Z",
+      "closed_at": "2026-03-30T12:31:46Z",
+      "merged_at": "2026-03-30T12:31:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3358766819,
+      "number": 551,
+      "state": "closed",
+      "title": "Implement onParametersSet for handling only analyzers node parameters",
+      "created_at": "2026-03-05T13:18:37Z",
+      "closed_at": "2026-05-19T08:01:52Z",
+      "merged_at": "2026-05-19T08:01:52Z",
+      "user": "Noel215"
+    },
+    {
+      "id": 3288945177,
+      "number": 550,
+      "state": "closed",
+      "title": "Fix selftest_example relative path",
+      "created_at": "2026-02-16T08:36:47Z",
+      "closed_at": "2026-05-06T14:18:04Z",
+      "merged_at": "2026-05-06T14:18:04Z",
       "user": "Noel215"
     },
     {
@@ -31,11 +1151,11 @@
     {
       "id": 3103220252,
       "number": 547,
-      "state": "open",
+      "state": "closed",
       "title": "Change node name from influxdb to influxdb_connector",
       "created_at": "2025-12-15T16:33:40Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-20T13:17:23Z",
+      "merged_at": "2026-04-20T13:17:23Z",
       "user": "dwffls"
     },
     {
@@ -46,7 +1166,7 @@
       "created_at": "2025-12-02T05:59:46Z",
       "closed_at": "2025-12-02T06:11:03Z",
       "merged_at": null,
-      "user": "felixf4xu"
+      "user": "felixfeixu"
     },
     {
       "id": 3047237150,
@@ -306,7 +1426,7 @@
       "created_at": "2025-06-23T13:31:12Z",
       "closed_at": null,
       "merged_at": null,
-      "user": "Omega3395"
+      "user": "albgcln"
     },
     {
       "id": 2543961894,
@@ -381,10 +1501,10 @@
     {
       "id": 2539704220,
       "number": 506,
-      "state": "open",
+      "state": "closed",
       "title": "Feature/report stale if one stale",
       "created_at": "2025-05-23T12:17:47Z",
-      "closed_at": null,
+      "closed_at": "2026-05-20T19:56:56Z",
       "merged_at": null,
       "user": "Timple"
     },
@@ -681,10 +1801,10 @@
     {
       "id": 2521185169,
       "number": 476,
-      "state": "open",
+      "state": "closed",
       "title": "Add generic topic monitor components",
       "created_at": "2025-05-15T07:18:46Z",
-      "closed_at": null,
+      "closed_at": "2026-05-21T00:22:44Z",
       "merged_at": null,
       "user": "iluetkeb"
     },
@@ -761,11 +1881,11 @@
     {
       "id": 2459750479,
       "number": 467,
-      "state": "open",
+      "state": "closed",
       "title": "Adding aggregator tests again",
       "created_at": "2025-04-15T06:57:35Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-30T11:15:33Z",
+      "merged_at": "2026-03-30T11:15:33Z",
       "user": "ct2034"
     },
     {
@@ -1231,10 +2351,10 @@
     {
       "id": 2232739027,
       "number": 418,
-      "state": "open",
+      "state": "closed",
       "title": "feat: add `publish_values` parameter",
       "created_at": "2024-12-12T23:45:47Z",
-      "closed_at": null,
+      "closed_at": "2026-05-20T22:14:41Z",
       "merged_at": null,
       "user": "MrBlenny"
     },
@@ -1721,11 +2841,11 @@
     {
       "id": 1941698645,
       "number": 364,
-      "state": "open",
+      "state": "closed",
       "title": "Stop flooding the terminal by default with all matches, switch to debug if desired",
       "created_at": "2024-06-27T07:49:14Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-05-21T15:04:01Z",
+      "merged_at": "2026-05-21T15:04:01Z",
       "user": "MCFurry"
     },
     {
@@ -1821,11 +2941,11 @@
     {
       "id": 1924366415,
       "number": 354,
-      "state": "open",
+      "state": "closed",
       "title": "Add starting_up_state parameter to Updater",
       "created_at": "2024-06-17T14:21:17Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-05-20T16:49:49Z",
+      "merged_at": "2026-05-20T16:49:49Z",
       "user": "redvinaa"
     },
     {
@@ -2061,10 +3181,10 @@
     {
       "id": 1688546992,
       "number": 328,
-      "state": "open",
+      "state": "closed",
       "title": "Ros2cli diagnostics tool",
       "created_at": "2024-01-21T06:11:39Z",
-      "closed_at": null,
+      "closed_at": "2026-04-20T14:51:08Z",
       "merged_at": null,
       "user": "russkel"
     },
@@ -2211,10 +3331,10 @@
     {
       "id": 1329194784,
       "number": 301,
-      "state": "open",
+      "state": "closed",
       "title": "Ros2cli diagnostics",
       "created_at": "2023-04-26T18:27:57Z",
-      "closed_at": null,
+      "closed_at": "2026-04-20T14:50:37Z",
       "merged_at": null,
       "user": "robobe"
     },

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:02:41Z",
+    "fetched_at": "2026-09-24T14:53:00Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "PlotJuggler",
-    "repo": "plotjuggler-ros-plugins"
+    "repo": "plotjuggler-ros-plugins",
+    "refreshed_at": "2026-09-24T14:53:00Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2095,6 +2097,102 @@
           "raw_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/raw/e71f0df1175ac851fce209b8f6013800436eef87/README.md",
           "contents_url": "https://api.github.com/repos/PlotJuggler/plotjuggler-ros-plugins/contents/README.md?ref=e71f0df1175ac851fce209b8f6013800436eef87",
           "patch": "@@ -16,7 +16,7 @@ ROS is supported through external plugins that can be found in this [repository]\n \n Install PlotJuggler and its ROS plugins with:\n \n-    sudo apt install ros-${ROS_DISTRO}-plotjuggler-ros\n+    sudo apt install ros-${ROS_DISTRO}-plotjuggler\n     \n And launch it with:\n     "
+        }
+      ]
+    },
+    {
+      "author": "authaldo",
+      "date": "2026-04-20T19:37:27Z",
+      "sha": "63e6e287d943da8de83b79a19da70a07609bb1dd",
+      "message": "Replace rosbag2_cpp typesupport helpers with rclcpp typesupport helpers (#105)\n\n* use rclcpp type support helpers instead of rosbag2_cpp ones\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>\n\n* use rclcpp::get_message_typesupport_handle instead of deprecated rclcpp::get_typesupport_handle\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>\n\n* fixed minor unused warnings\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>\n\n* fix humble compatibility using typesupport wrapper\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>\n\n* clang-format\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>\n\n---------\n\nSigned-off-by: Dominik Authaler <dominik.authaler@uni-ulm.de>",
+      "files_changed": 7,
+      "additions": 74,
+      "deletions": 16,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "0bce0c443d0364ae73d7c082b4e8ae81f837a5c0",
+          "filename": "src/CMakeLists.txt",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "blob_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/blob/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2FCMakeLists.txt",
+          "raw_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/raw/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/plotjuggler-ros-plugins/contents/src%2FCMakeLists.txt?ref=63e6e287d943da8de83b79a19da70a07609bb1dd",
+          "patch": "@@ -10,13 +10,14 @@ QT5_WRAP_UI ( COMMON_UI_SRC\n \n \n add_library( commonROS STATIC\n-   dialog_select_ros_topics.h\n+    dialog_select_ros_topics.h\n     dialog_select_ros_topics.cpp\n     dialog_with_itemlist.h\n     publisher_select_dialog.h\n     parser_configuration.cpp\n     parser_configuration.h\n     ros_parsers/ros2_parser.cpp\n+    typesupport_wrapper.cpp\n     ${COMMON_UI_SRC}\n )\n \n@@ -51,6 +52,7 @@ if(\"$ENV{ROS_DISTRO}\" STREQUAL \"humble\")\n         message(STATUS \"Detected Humble\")\n         target_compile_definitions(DataLoadROS2 PUBLIC ROS_HUMBLE)\n         target_compile_definitions(TopicPublisherROS2 PUBLIC ROS_HUMBLE)\n+        target_compile_definitions(commonROS PUBLIC ROS_HUMBLE)\n endif()\n \n #######################################################################"
+        },
+        {
+          "sha": "4c89d59186b4644f8ec1b0efd113ff147e451c8c",
+          "filename": "src/DataLoadROS2/dataload_ros2.cpp",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 2,
+          "changes": 2,
+          "blob_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/blob/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2FDataLoadROS2%2Fdataload_ros2.cpp",
+          "raw_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/raw/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2FDataLoadROS2%2Fdataload_ros2.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/plotjuggler-ros-plugins/contents/src%2FDataLoadROS2%2Fdataload_ros2.cpp?ref=63e6e287d943da8de83b79a19da70a07609bb1dd",
+          "patch": "@@ -17,7 +17,6 @@\n #include <rosidl_typesupport_introspection_cpp/message_introspection.hpp>\n #include <rosidl_typesupport_introspection_cpp/field_types.hpp>\n #include <rosidl_typesupport_cpp/identifier.hpp>\n-#include <rosbag2_cpp/typesupport_helpers.hpp>\n #include <rosbag2_cpp/types/introspection_message.hpp>\n #include <unordered_map>\n #include <rclcpp/rclcpp.hpp>\n@@ -94,7 +93,6 @@ bool DataLoadROS2::readDataFromFile(PJ::FileLoadInfo* info, PJ::PlotDataMapRef&\n     all_topics_qt.push_back({ QString::fromStdString(topic.name), QString::fromStdString(topic.type) });\n     topicTypesByName.emplace(topic.name, topic.type);\n \n-    const auto& typesupport_identifier = rosidl_typesupport_cpp::typesupport_identifier;\n     try\n     {\n       topics_info.emplace_back(CreateTopicInfo(topic.name, topic.type));"
+        },
+        {
+          "sha": "686b15a8ec8f512301602e3dfa123e7ad53f2b8d",
+          "filename": "src/TopicPublisherROS2/generic_publisher.h",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2,
+          "changes": 6,
+          "blob_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/blob/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2FTopicPublisherROS2%2Fgeneric_publisher.h",
+          "raw_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/raw/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2FTopicPublisherROS2%2Fgeneric_publisher.h",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/plotjuggler-ros-plugins/contents/src%2FTopicPublisherROS2%2Fgeneric_publisher.h?ref=63e6e287d943da8de83b79a19da70a07609bb1dd",
+          "patch": "@@ -20,6 +20,8 @@\n #include <rclcpp/rclcpp.hpp>\n #include <rclcpp/publisher_base.hpp>\n \n+#include \"typesupport_wrapper.h\"\n+\n class GenericPublisher : public rclcpp::PublisherBase\n {\n public:\n@@ -48,8 +50,8 @@ class GenericPublisher : public rclcpp::PublisherBase\n   static std::shared_ptr<GenericPublisher> create(rclcpp::Node& node, const std::string& topic_name,\n                                                   const std::string& topic_type)\n   {\n-    auto library = std::move(rosbag2_cpp::get_typesupport_library(topic_type, \"rosidl_typesupport_cpp\"));\n-    auto type_support = rosbag2_cpp::get_typesupport_handle(topic_type, \"rosidl_typesupport_cpp\", library);\n+    auto library = std::move(wrapper::get_typesupport_library(topic_type, \"rosidl_typesupport_cpp\"));\n+    auto type_support = wrapper::get_message_typesupport_handle(topic_type, \"rosidl_typesupport_cpp\", library);\n \n     return std::make_shared<GenericPublisher>(node.get_node_base_interface().get(), topic_name, *type_support);\n   }"
+        },
+        {
+          "sha": "d6ee8be05b2f28cab85cf0d969705073553bbad3",
+          "filename": "src/ros_parsers/ros2_parser.cpp",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 10,
+          "changes": 20,
+          "blob_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/blob/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2Fros_parsers%2Fros2_parser.cpp",
+          "raw_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/raw/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2Fros_parsers%2Fros2_parser.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/plotjuggler-ros-plugins/contents/src%2Fros_parsers%2Fros2_parser.cpp?ref=63e6e287d943da8de83b79a19da70a07609bb1dd",
+          "patch": "@@ -10,6 +10,8 @@\n #include <rosidl_typesupport_introspection_cpp/identifier.hpp>\n #include <fmt/core.h>\n \n+#include \"typesupport_wrapper.h\"\n+\n bool TypeHasHeader(const rosidl_message_type_support_t* type_support)\n {\n   auto members = static_cast<const rosidl_typesupport_introspection_cpp::MessageMembers*>(type_support->data);\n@@ -35,17 +37,15 @@ bool TypeHasHeader(const rosidl_message_type_support_t* type_support)\n std::string CreateSchema(const std::string& base_type)\n {\n   std::string schema;\n-  using TypeSupport = rosidl_message_type_support_t;\n   using namespace rosidl_typesupport_introspection_cpp;\n \n   std::set<std::string> secondary_types_pending;\n   std::set<std::string> secondary_types_done;\n \n   auto addTypeToSchema = [&](const std::string& type_name, bool add_header) {\n-    auto introspection_library =\n-        rosbag2_cpp::get_typesupport_library(type_name, \"rosidl_typesupport_introspection_cpp\");\n-    auto introspection_support =\n-        rosbag2_cpp::get_typesupport_handle(type_name, \"rosidl_typesupport_introspection_cpp\", introspection_library);\n+    auto introspection_library = wrapper::get_typesupport_library(type_name, \"rosidl_typesupport_introspection_cpp\");\n+    auto introspection_support = wrapper::get_message_typesupport_handle(\n+        type_name, \"rosidl_typesupport_introspection_cpp\", introspection_library);\n \n     if (add_header)\n     {\n@@ -147,13 +147,13 @@ TopicInfo CreateTopicInfo(const std::string& topic_name, const std::string& type\n   info.topic_name = topic_name;\n   info.type = type_name;\n \n-  info.introspection_library = rosbag2_cpp::get_typesupport_library(type_name, \"rosidl_typesupport_introspection_cpp\");\n-  info.introspection_support = rosbag2_cpp::get_typesupport_handle(type_name, \"rosidl_typesupport_introspection_cpp\",\n-                                                                   info.introspection_library);\n+  info.introspection_library = wrapper::get_typesupport_library(type_name, \"rosidl_typesupport_introspection_cpp\");\n+  info.introspection_support = wrapper::get_message_typesupport_handle(\n+      type_name, \"rosidl_typesupport_introspection_cpp\", info.introspection_library);\n \n   auto identifier = rosidl_typesupport_cpp::typesupport_identifier;\n-  info.support_library = rosbag2_cpp::get_typesupport_library(type_name, identifier);\n-  info.type_support = rosbag2_cpp::get_typesupport_handle(type_name, identifier, info.support_library);\n+  info.support_library = wrapper::get_typesupport_library(type_name, identifier);\n+  info.type_support = wrapper::get_message_typesupport_handle(type_name, identifier, info.support_library);\n \n   info.has_header_stamp = TypeHasHeader(info.introspection_support);\n   return info;"
+        },
+        {
+          "sha": "a32c8bd7353fc7dfc781e6290b997dc5971a98fb",
+          "filename": "src/ros_parsers/ros2_parser.h",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/blob/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2Fros_parsers%2Fros2_parser.h",
+          "raw_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/raw/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2Fros_parsers%2Fros2_parser.h",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/plotjuggler-ros-plugins/contents/src%2Fros_parsers%2Fros2_parser.h?ref=63e6e287d943da8de83b79a19da70a07609bb1dd",
+          "patch": "@@ -3,7 +3,6 @@\n #include \"rclcpp/rclcpp.hpp\"\n #include \"rmw/rmw.h\"\n #include \"rmw/types.h\"\n-#include \"rosbag2_cpp/typesupport_helpers.hpp\"\n #include \"rosidl_typesupport_introspection_cpp/message_introspection.hpp\"\n \n #include <PlotJuggler/plotdata.h>"
+        },
+        {
+          "sha": "82ebbea3296dbdea0f3e1d34373584ca9847822d",
+          "filename": "src/typesupport_wrapper.cpp",
+          "status": "added",
+          "additions": 34,
+          "deletions": 0,
+          "changes": 34,
+          "blob_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/blob/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2Ftypesupport_wrapper.cpp",
+          "raw_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/raw/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2Ftypesupport_wrapper.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/plotjuggler-ros-plugins/contents/src%2Ftypesupport_wrapper.cpp?ref=63e6e287d943da8de83b79a19da70a07609bb1dd",
+          "patch": "@@ -0,0 +1,34 @@\n+\n+\n+#include \"typesupport_wrapper.h\"\n+#include \"rosidl_runtime_cpp/message_type_support_decl.hpp\"\n+\n+#ifdef ROS_HUMBLE\n+#include \"rosbag2_cpp/typesupport_helpers.hpp\"\n+#else\n+#include \"rclcpp/typesupport_helpers.hpp\"\n+#endif\n+\n+namespace wrapper\n+{\n+std::shared_ptr<rcpputils::SharedLibrary> get_typesupport_library(const std::string& type,\n+                                                                  const std::string& typesupport_identifier)\n+{\n+#ifdef ROS_HUMBLE\n+  return rosbag2_cpp::get_typesupport_library(type, typesupport_identifier);\n+#else\n+  return rclcpp::get_typesupport_library(type, typesupport_identifier);\n+#endif\n+}\n+\n+const rosidl_message_type_support_t* get_message_typesupport_handle(const std::string& type,\n+                                                                    const std::string& typesupport_identifier,\n+                                                                    std::shared_ptr<rcpputils::SharedLibrary> library)\n+{\n+#ifdef ROS_HUMBLE\n+  return rosbag2_cpp::get_typesupport_handle(type, typesupport_identifier, library);\n+#else\n+  return rclcpp::get_message_typesupport_handle(type, typesupport_identifier, *library);\n+#endif\n+}\n+}  // namespace wrapper"
+        },
+        {
+          "sha": "925f6cc0507d68acc30ce1900795fe7caae21df9",
+          "filename": "src/typesupport_wrapper.h",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "blob_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/blob/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2Ftypesupport_wrapper.h",
+          "raw_url": "https://github.com/PlotJuggler/plotjuggler-ros-plugins/raw/63e6e287d943da8de83b79a19da70a07609bb1dd/src%2Ftypesupport_wrapper.h",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/plotjuggler-ros-plugins/contents/src%2Ftypesupport_wrapper.h?ref=63e6e287d943da8de83b79a19da70a07609bb1dd",
+          "patch": "@@ -0,0 +1,23 @@\n+/*\n+ * Wrappers to keep compatibility with all active ROS versions as of 01/2026 (Kilted, Jazzy, Humble). Dropping of\n+ * this file should be reevaluated once Humble goes end of life (07/2027).\n+ */\n+\n+#ifndef TYPESUPPORT_WRAPPER_H\n+#define TYPESUPPORT_WRAPPER_H\n+\n+#include <memory>\n+#include \"rcpputils/shared_library.hpp\"\n+#include \"rosidl_runtime_cpp/message_type_support_decl.hpp\"\n+\n+namespace wrapper\n+{\n+std::shared_ptr<rcpputils::SharedLibrary> get_typesupport_library(const std::string& type,\n+                                                                  const std::string& typesupport_identifier);\n+\n+const rosidl_message_type_support_t* get_message_typesupport_handle(const std::string& type,\n+                                                                    const std::string& typesupport_identifier,\n+                                                                    std::shared_ptr<rcpputils::SharedLibrary> library);\n+}  // namespace wrapper\n+\n+#endif  // TYPESUPPORT_WRAPPER_H"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:29:29Z",
+    "fetched_at": "2026-09-24T14:53:28Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-visualization",
-    "repo": "rqt_graph"
+    "repo": "rqt_graph",
+    "refreshed_at": "2026-09-24T14:53:28Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1154,6 +1156,30 @@
           "raw_url": "https://github.com/ros-visualization/rqt_graph/raw/d1a5fcad1c37a47d08611b8f8a47d914f5363a15/rqt%2Frqt_graph%2Fsrc%2Frqt_graph%2Fros_graph.py",
           "contents_url": "https://api.github.com/repos/ros-visualization/rqt_graph/contents/rqt%2Frqt_graph%2Fsrc%2Frqt_graph%2Fros_graph.py?ref=d1a5fcad1c37a47d08611b8f8a47d914f5363a15",
           "patch": "@@ -280,7 +280,9 @@ def _redraw_graph_view(self):\n             highlight_level = 1\n \n         # layout graph and create qt items\n-        (nodes, edges) = self.dot_to_qt.dotcode_to_qt_items(self._current_dotcode, highlight_level)\n+        (nodes, edges) = self.dot_to_qt.dotcode_to_qt_items(self._current_dotcode,\n+                                                            highlight_level=highlight_level,\n+                                                            same_label_siblings = True)\n \n         for node_item in nodes.itervalues():\n             self._scene.addItem(node_item)"
+        }
+      ]
+    },
+    {
+      "author": "mjforan",
+      "date": "2026-04-06T10:48:08Z",
+      "sha": "475988b5a78ecfb4782d387fc9faf4387957996c",
+      "message": "Fix: broken dependency (#115)",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "20a4c82dee23f3874228fa33c1b26da649d65647",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-visualization/rqt_graph/blob/475988b5a78ecfb4782d387fc9faf4387957996c/package.xml",
+          "raw_url": "https://github.com/ros-visualization/rqt_graph/raw/475988b5a78ecfb4782d387fc9faf4387957996c/package.xml",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt_graph/contents/package.xml?ref=475988b5a78ecfb4782d387fc9faf4387957996c",
+          "patch": "@@ -22,7 +22,7 @@\n \n   <exec_depend>ament_index_python</exec_depend>\n   <exec_depend>python_qt_binding</exec_depend>\n-  <exec_depend>python3-pyqt6.qtsvg</exec_depend>\n+  <exec_depend>python3-qt-bindings</exec_depend>\n   <exec_depend version_gte=\"1.1.2\">qt_dotgraph</exec_depend>\n   <exec_depend>rclpy</exec_depend>\n   <exec_depend>rqt_gui</exec_depend>"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:31:25Z",
+    "fetched_at": "2026-09-24T14:51:43Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-tooling",
-    "repo": "topic_tools"
+    "repo": "topic_tools",
+    "refreshed_at": "2026-09-24T14:51:43Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1300,6 +1302,78 @@
           "raw_url": "https://github.com/ros-tooling/topic_tools/raw/8478af094ffedbf91e108063582f24278aef87fd/package.xml",
           "contents_url": "https://api.github.com/repos/ros-tooling/topic_tools/contents/package.xml?ref=8478af094ffedbf91e108063582f24278aef87fd",
           "patch": "@@ -0,0 +1,22 @@\n+<?xml version=\"1.0\"?>\n+<?xml-model href=\"http://download.ros.org/schema/package_format3.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n+<package format=\"3\">\n+  <name>topic_tools</name>\n+  <version>0.0.0</version>\n+  <description>TODO: Package description</description>\n+  <maintainer email=\"me@emersonknapp.com\">Emerson Knapp</maintainer>\n+  <maintainer email=\"ros-tooling@googlegroups.com\">ROS Tooling Working Group</maintainer>\n+  <license>Apache License 2.0</license>\n+\n+  <buildtool_depend>ament_cmake</buildtool_depend>\n+\n+  <depend>rclcpp</depend>\n+  <depend>rclcpp_components</depend>\n+\n+  <test_depend>ament_lint_auto</test_depend>\n+  <test_depend>ament_lint_common</test_depend>\n+\n+  <export>\n+    <build_type>ament_cmake</build_type>\n+  </export>\n+</package>"
+        }
+      ]
+    },
+    {
+      "author": "MarqRazz",
+      "date": "2026-04-21T16:50:51Z",
+      "sha": "f40f5be74677fbd2a47ebdc38f5a5982177e49ee",
+      "message": "Fix race condition on shutdown in try_discover_source() (#143)\n\nSigned-off-by: MarqRazz <marq.razz@gmail.com>",
+      "files_changed": 1,
+      "additions": 6,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "5d52a111db7e5ae5080ca32a33148e0de99349b2",
+          "filename": "topic_tools/src/tool_base_node.cpp",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "blob_url": "https://github.com/ros-tooling/topic_tools/blob/f40f5be74677fbd2a47ebdc38f5a5982177e49ee/topic_tools%2Fsrc%2Ftool_base_node.cpp",
+          "raw_url": "https://github.com/ros-tooling/topic_tools/raw/f40f5be74677fbd2a47ebdc38f5a5982177e49ee/topic_tools%2Fsrc%2Ftool_base_node.cpp",
+          "contents_url": "https://api.github.com/repos/ros-tooling/topic_tools/contents/topic_tools%2Fsrc%2Ftool_base_node.cpp?ref=f40f5be74677fbd2a47ebdc38f5a5982177e49ee",
+          "patch": "@@ -103,6 +103,12 @@ void ToolBaseNode::make_subscribe_unsubscribe_decisions()\n \n std::optional<std::pair<std::string, rclcpp::QoS>> ToolBaseNode::try_discover_source()\n {\n+  // Guard against calls that race with rclcpp::shutdown(): after the context is\n+  // invalidated get_publishers_info_by_topic() will throw an RCLError.\n+  if (!rclcpp::ok(this->get_node_base_interface()->get_context())) {\n+    return {};\n+  }\n+\n   // borrowed this from domain bridge\n   // (https://github.com/ros2/domain_bridge/blob/main/src/domain_bridge/wait_for_graph_events.hpp)\n   // Query QoS info for publishers"
+        }
+      ]
+    },
+    {
+      "author": "christophfroehlich",
+      "date": "2026-03-28T17:03:19Z",
+      "sha": "ffdac33817721fc37c29a56dd02f1898324a671e",
+      "message": "Replace deprecated rclcpp::spin_some (#144)\n\n* Replace deprecated rclcpp::spin_some\n\nSigned-off-by: Christoph Froehlich <christoph.froehlich@ait.ac.at>\n\n* Use spin_until_future_complete pattern instead\n\nSigned-off-by: Christoph Froehlich <christoph.froehlich@ait.ac.at>\n\n---------\n\nSigned-off-by: Christoph Froehlich <christoph.froehlich@ait.ac.at>",
+      "files_changed": 3,
+      "additions": 27,
+      "deletions": 10,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "ad2300b768acb7adf11c58565afc502ee56b9cea",
+          "filename": "topic_tools/test/test_demux.cpp",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 2,
+          "changes": 8,
+          "blob_url": "https://github.com/ros-tooling/topic_tools/blob/ffdac33817721fc37c29a56dd02f1898324a671e/topic_tools%2Ftest%2Ftest_demux.cpp",
+          "raw_url": "https://github.com/ros-tooling/topic_tools/raw/ffdac33817721fc37c29a56dd02f1898324a671e/topic_tools%2Ftest%2Ftest_demux.cpp",
+          "contents_url": "https://api.github.com/repos/ros-tooling/topic_tools/contents/topic_tools%2Ftest%2Ftest_demux.cpp?ref=ffdac33817721fc37c29a56dd02f1898324a671e",
+          "patch": "@@ -56,8 +56,11 @@ class DemuxTest : public TestTopicToolMultiPub\n       }\n     }\n \n-    auto result = srv_client_->async_send_request(request);\n-    rclcpp::spin_some(target_node_);\n+    auto future = srv_client_->async_send_request(request);\n+    executor_->spin_node_all(target_node_, std::chrono::nanoseconds(0));\n+    const auto ret = executor_->spin_until_future_complete(future, service_call_timeout_);\n+    ASSERT_EQ(ret, rclcpp::FutureReturnCode::SUCCESS);\n+    ASSERT_TRUE(future.get()->success);\n   }\n \n   void publish_and_check(std::string msg_content)\n@@ -66,6 +69,7 @@ class DemuxTest : public TestTopicToolMultiPub\n   }\n \n private:\n+  const std::chrono::seconds service_call_timeout_{10};\n   rclcpp::Client<topic_tools_interfaces::srv::DemuxSelect>::SharedPtr srv_client_;\n   std::shared_ptr<rclcpp::Node> target_node_;\n };"
+        },
+        {
+          "sha": "17a0f02a658b9d1a416a7595c13773a1c6faa7ef",
+          "filename": "topic_tools/test/test_mux.cpp",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 2,
+          "changes": 8,
+          "blob_url": "https://github.com/ros-tooling/topic_tools/blob/ffdac33817721fc37c29a56dd02f1898324a671e/topic_tools%2Ftest%2Ftest_mux.cpp",
+          "raw_url": "https://github.com/ros-tooling/topic_tools/raw/ffdac33817721fc37c29a56dd02f1898324a671e/topic_tools%2Ftest%2Ftest_mux.cpp",
+          "contents_url": "https://api.github.com/repos/ros-tooling/topic_tools/contents/topic_tools%2Ftest%2Ftest_mux.cpp?ref=ffdac33817721fc37c29a56dd02f1898324a671e",
+          "patch": "@@ -61,8 +61,11 @@ class MuxTest : public TestTopicToolMultiSub\n       }\n     }\n \n-    auto result = srv_client_->async_send_request(request);\n-    rclcpp::spin_some(target_node_);\n+    auto future = srv_client_->async_send_request(request);\n+    executor_->spin_node_all(target_node_, std::chrono::nanoseconds(0));\n+    const auto ret = executor_->spin_until_future_complete(future, service_call_timeout_);\n+    ASSERT_EQ(ret, rclcpp::FutureReturnCode::SUCCESS);\n+    ASSERT_TRUE(future.get()->success);\n   }\n \n   void publish_and_check(\n@@ -73,6 +76,7 @@ class MuxTest : public TestTopicToolMultiSub\n   }\n \n private:\n+  const std::chrono::seconds service_call_timeout_{10};\n   rclcpp::Client<topic_tools_interfaces::srv::MuxSelect>::SharedPtr srv_client_;\n   std::shared_ptr<rclcpp::Node> target_node_;\n };"
+        },
+        {
+          "sha": "54f9790c0c6653c7253141d19158a7f8fae5b69c",
+          "filename": "topic_tools/test/test_topic_tool.hpp",
+          "status": "modified",
+          "additions": 15,
+          "deletions": 6,
+          "changes": 21,
+          "blob_url": "https://github.com/ros-tooling/topic_tools/blob/ffdac33817721fc37c29a56dd02f1898324a671e/topic_tools%2Ftest%2Ftest_topic_tool.hpp",
+          "raw_url": "https://github.com/ros-tooling/topic_tools/raw/ffdac33817721fc37c29a56dd02f1898324a671e/topic_tools%2Ftest%2Ftest_topic_tool.hpp",
+          "contents_url": "https://api.github.com/repos/ros-tooling/topic_tools/contents/topic_tools%2Ftest%2Ftest_topic_tool.hpp?ref=ffdac33817721fc37c29a56dd02f1898324a671e",
+          "patch": "@@ -71,6 +71,8 @@ class TestTopicToolSingleSub : public TestTopicTool\n     const std::string test_name =\n       ::testing::UnitTest::GetInstance()->current_test_info()->name();\n     test_node_ = rclcpp::Node::make_shared(test_name);\n+    executor_ = std::make_shared<rclcpp::executors::SingleThreadedExecutor>();\n+    executor_->add_node(test_node_);\n     target_input_topic_ = \"/\" + test_name + \"/input\";\n     target_output_topic_ = \"/\" + test_name + \"/output\";\n     subscription_ = test_node_->create_subscription<std_msgs::msg::String>(\n@@ -94,8 +96,8 @@ class TestTopicToolSingleSub : public TestTopicTool\n     auto message = std_msgs::msg::String();\n     message.data = msg_content;\n     publisher_->publish(message);\n-    rclcpp::spin_some(target_node);\n-    rclcpp::spin_some(test_node_);\n+    executor_->spin_node_all(target_node, std::chrono::nanoseconds(0));\n+    executor_->spin_some();\n   }\n \n   std::string get_target_input_topic()\n@@ -112,6 +114,7 @@ class TestTopicToolSingleSub : public TestTopicTool\n   std::shared_ptr<rclcpp::Node> test_node_;\n   rclcpp::Subscription<std_msgs::msg::String>::SharedPtr subscription_;\n   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr publisher_;\n+  std::shared_ptr<rclcpp::executors::SingleThreadedExecutor> executor_;\n   std::string target_input_topic_;\n   std::string target_output_topic_;\n };\n@@ -125,6 +128,8 @@ class TestTopicToolMultiSub : public TestTopicTool\n     const std::string test_name =\n       ::testing::UnitTest::GetInstance()->current_test_info()->name();\n     test_node_ = rclcpp::Node::make_shared(test_name);\n+    executor_ = std::make_shared<rclcpp::executors::SingleThreadedExecutor>();\n+    executor_->add_node(test_node_);\n     target_input_topic_prefix_ = \"/\" + test_name + \"/input\";\n     target_output_topic_ = \"/\" + test_name + \"/output\";\n     subscription_ = test_node_->create_subscription<std_msgs::msg::String>(\n@@ -155,8 +160,8 @@ class TestTopicToolMultiSub : public TestTopicTool\n     message.data = msg_content;\n     assert(publisher_index < num_target_input_topics_);\n     publishers_[publisher_index]->publish(message);\n-    rclcpp::spin_some(target_node);\n-    rclcpp::spin_some(test_node_);\n+    executor_->spin_node_all(target_node, std::chrono::nanoseconds(0));\n+    executor_->spin_some();\n   }\n \n   std::vector<std::string> get_target_input_topics()\n@@ -175,6 +180,7 @@ class TestTopicToolMultiSub : public TestTopicTool\n \n protected:\n   std::shared_ptr<rclcpp::Node> test_node_;\n+  std::shared_ptr<rclcpp::executors::SingleThreadedExecutor> executor_;\n \n private:\n   rclcpp::Subscription<std_msgs::msg::String>::SharedPtr subscription_;\n@@ -193,6 +199,8 @@ class TestTopicToolMultiPub : public TestTopicTool\n     using std::placeholders::_1;\n     const std::string test_name = ::testing::UnitTest::GetInstance()->current_test_info()->name();\n     test_node_ = rclcpp::Node::make_shared(test_name);\n+    executor_ = std::make_shared<rclcpp::executors::SingleThreadedExecutor>();\n+    executor_->add_node(test_node_);\n     target_input_topic_ = \"/\" + test_name + \"/input\";\n     target_output_topic_prefix_ = \"/\" + test_name + \"/output\";\n     publisher_ = test_node_->create_publisher<std_msgs::msg::String>(target_input_topic_, 10);\n@@ -219,8 +227,8 @@ class TestTopicToolMultiPub : public TestTopicTool\n     auto message = std_msgs::msg::String();\n     message.data = msg_content;\n     publisher_->publish(message);\n-    rclcpp::spin_some(target_node);\n-    rclcpp::spin_some(test_node_);\n+    executor_->spin_node_all(target_node, std::chrono::nanoseconds(0));\n+    executor_->spin_some();\n   }\n \n   std::vector<std::string> get_target_output_topics()\n@@ -236,6 +244,7 @@ class TestTopicToolMultiPub : public TestTopicTool\n \n protected:\n   std::shared_ptr<rclcpp::Node> test_node_;\n+  std::shared_ptr<rclcpp::executors::SingleThreadedExecutor> executor_;\n \n private:\n   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr publisher_;"
         }
       ]
     }

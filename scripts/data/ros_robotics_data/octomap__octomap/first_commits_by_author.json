@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:40:25Z",
+    "fetched_at": "2026-09-24T14:50:46Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
-    "owner": "octomap",
-    "repo": "octomap"
+    "owner": "OctoMap",
+    "repo": "octomap",
+    "refreshed_at": "2026-09-24T14:50:46Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -5863,6 +5865,30 @@
           "blob_url": "https://github.com/OctoMap/octomap/blob/df04d9f77815b7f4216cb2747362e9c0ea682759/src%2Fviewer%2Fmain.cpp",
           "raw_url": "https://github.com/OctoMap/octomap/raw/df04d9f77815b7f4216cb2747362e9c0ea682759/src%2Fviewer%2Fmain.cpp",
           "contents_url": "https://api.github.com/repos/OctoMap/octomap/contents/src%2Fviewer%2Fmain.cpp?ref=df04d9f77815b7f4216cb2747362e9c0ea682759"
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2016-08-28T12:21:32Z",
+      "sha": "e19c1f33f92495e546175d64eb88fc40f16b62da",
+      "message": "use static_cast in KeyHash (#128)",
+      "files_changed": 1,
+      "additions": 3,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "fca29a77fad860276c9996238dbf36720489ae84",
+          "filename": "octomap/include/octomap/OcTreeKey.h",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "blob_url": "https://github.com/OctoMap/octomap/blob/e19c1f33f92495e546175d64eb88fc40f16b62da/octomap%2Finclude%2Foctomap%2FOcTreeKey.h",
+          "raw_url": "https://github.com/OctoMap/octomap/raw/e19c1f33f92495e546175d64eb88fc40f16b62da/octomap%2Finclude%2Foctomap%2FOcTreeKey.h",
+          "contents_url": "https://api.github.com/repos/OctoMap/octomap/contents/octomap%2Finclude%2Foctomap%2FOcTreeKey.h?ref=e19c1f33f92495e546175d64eb88fc40f16b62da",
+          "patch": "@@ -113,7 +113,9 @@ namespace octomap {\n         // a simple hashing function \n \t// explicit casts to size_t to operate on the complete range\n \t// constanst will be promoted according to C++ standard\n-        return size_t(key.k[0]) + 1447*size_t(key.k[1]) + 345637*size_t(key.k[2]);\n+        return static_cast<size_t>(key.k[0])\n+          + 1447*static_cast<size_t>(key.k[1])\n+          + 345637*static_cast<size_t>(key.k[2]);\n       }\n     };\n     "
         }
       ]
     }

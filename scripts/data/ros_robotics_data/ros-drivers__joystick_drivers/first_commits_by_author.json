@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:56:53Z",
+    "fetched_at": "2026-09-24T14:49:42Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-drivers",
-    "repo": "joystick_drivers"
+    "repo": "joystick_drivers",
+    "refreshed_at": "2026-09-24T14:49:42Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -3101,6 +3103,90 @@
           "raw_url": "https://github.com/ros-drivers/joystick_drivers/raw/d6a3fe42e24ad768937dd50d346e41e23e050f27/stack.xml",
           "contents_url": "https://api.github.com/repos/ros-drivers/joystick_drivers/contents/stack.xml?ref=d6a3fe42e24ad768937dd50d346e41e23e050f27",
           "patch": "@@ -0,0 +1,13 @@\n+<stack name=\"joystick_drivers\" version=\"0.1.0\">\n+  <description brief=\"joystick_drivers\">\n+\n+     joystick_drivers\n+\n+  </description>\n+  <author>Blaise Gassend</author>\n+  <license>BSD</license>  \n+  <review status=\"unreviewed\" notes=\"\"/>\n+  <url>http://pr.willowgarage.com/wiki/joystick_drivers</url>\n+  <depend stack=\"ros\"/> <!-- roscpp --> \n+\n+</stack>"
+        }
+      ]
+    },
+    {
+      "author": "peci1",
+      "date": "2026-03-08T17:42:41Z",
+      "sha": "c6e6e8cdaa024d644024b0fd784d54fcf6add091",
+      "message": "Merge pull request #309 from andreas-loeffler/fix/launch_parameter\n\nfix node args used to launch joy nodes via launch file",
+      "files_changed": 3,
+      "additions": 7,
+      "deletions": 7,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "9fb0673f595102a72f159be816219d6efd2c3019",
+          "filename": "joy/config/joy-params.yaml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-drivers/joystick_drivers/blob/c6e6e8cdaa024d644024b0fd784d54fcf6add091/joy%2Fconfig%2Fjoy-params.yaml",
+          "raw_url": "https://github.com/ros-drivers/joystick_drivers/raw/c6e6e8cdaa024d644024b0fd784d54fcf6add091/joy%2Fconfig%2Fjoy-params.yaml",
+          "contents_url": "https://api.github.com/repos/ros-drivers/joystick_drivers/contents/joy%2Fconfig%2Fjoy-params.yaml?ref=c6e6e8cdaa024d644024b0fd784d54fcf6add091",
+          "patch": "@@ -1,7 +1,7 @@\n joy_node:\n     ros__parameters:\n         device_id: 0\n-        device_name: \"''\"\n+        device_name: \"\"\n         deadzone: 0.5\n         autorepeat_rate: 20.0\n         sticky_buttons: false"
+        },
+        {
+          "sha": "ee73f7bc2170ba79c8f762a8bb65f0a6b461a2cb",
+          "filename": "joy/launch/joy-composed-launch.py",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5,
+          "changes": 10,
+          "blob_url": "https://github.com/ros-drivers/joystick_drivers/blob/c6e6e8cdaa024d644024b0fd784d54fcf6add091/joy%2Flaunch%2Fjoy-composed-launch.py",
+          "raw_url": "https://github.com/ros-drivers/joystick_drivers/raw/c6e6e8cdaa024d644024b0fd784d54fcf6add091/joy%2Flaunch%2Fjoy-composed-launch.py",
+          "contents_url": "https://api.github.com/repos/ros-drivers/joystick_drivers/contents/joy%2Flaunch%2Fjoy-composed-launch.py?ref=c6e6e8cdaa024d644024b0fd784d54fcf6add091",
+          "patch": "@@ -47,15 +47,15 @@ def generate_launch_description():\n         params = yaml.safe_load(f)['joy_node']['ros__parameters']\n \n     container = ComposableNodeContainer(\n-            node_name='joy_container',\n-            node_namespace='',\n+            name='joy_container',\n+            namespace='',\n             package='rclcpp_components',\n-            node_executable='component_container',\n+            executable='component_container',\n             composable_node_descriptions=[\n                 ComposableNode(\n                     package='joy',\n-                    node_plugin='joy::Joy',\n-                    node_name='joy_node',\n+                    plugin='joy::Joy',\n+                    name='joy_node',\n                     parameters=[params])\n             ],\n             output='both',"
+        },
+        {
+          "sha": "00e53918a6cd0ffc284a460ac8478d0ba4e74149",
+          "filename": "joy/launch/joy-launch.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-drivers/joystick_drivers/blob/c6e6e8cdaa024d644024b0fd784d54fcf6add091/joy%2Flaunch%2Fjoy-launch.py",
+          "raw_url": "https://github.com/ros-drivers/joystick_drivers/raw/c6e6e8cdaa024d644024b0fd784d54fcf6add091/joy%2Flaunch%2Fjoy-launch.py",
+          "contents_url": "https://api.github.com/repos/ros-drivers/joystick_drivers/contents/joy%2Flaunch%2Fjoy-launch.py?ref=c6e6e8cdaa024d644024b0fd784d54fcf6add091",
+          "patch": "@@ -40,7 +40,7 @@ def generate_launch_description():\n         'config')\n     params = os.path.join(config_directory, 'joy-params.yaml')\n     joy_node = launch_ros.actions.Node(package='joy',\n-                                       node_executable='joy_node',\n+                                       executable='joy_node',\n                                        output='both',\n                                        parameters=[params])\n "
+        }
+      ]
+    },
+    {
+      "author": "andreas-loeffler",
+      "date": "2026-02-13T13:48:35Z",
+      "sha": "1fbd33b7bb05fafd8906bc0ac48815eb913f661b",
+      "message": "fix node params used to launch joy nodes via launch file\n\nSigned-off-by: Andreas Loeffler <73336148+andreas-loeffler@users.noreply.github.com>",
+      "files_changed": 2,
+      "additions": 6,
+      "deletions": 6,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "ee73f7bc2170ba79c8f762a8bb65f0a6b461a2cb",
+          "filename": "joy/launch/joy-composed-launch.py",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5,
+          "changes": 10,
+          "blob_url": "https://github.com/ros-drivers/joystick_drivers/blob/1fbd33b7bb05fafd8906bc0ac48815eb913f661b/joy%2Flaunch%2Fjoy-composed-launch.py",
+          "raw_url": "https://github.com/ros-drivers/joystick_drivers/raw/1fbd33b7bb05fafd8906bc0ac48815eb913f661b/joy%2Flaunch%2Fjoy-composed-launch.py",
+          "contents_url": "https://api.github.com/repos/ros-drivers/joystick_drivers/contents/joy%2Flaunch%2Fjoy-composed-launch.py?ref=1fbd33b7bb05fafd8906bc0ac48815eb913f661b",
+          "patch": "@@ -47,15 +47,15 @@ def generate_launch_description():\n         params = yaml.safe_load(f)['joy_node']['ros__parameters']\n \n     container = ComposableNodeContainer(\n-            node_name='joy_container',\n-            node_namespace='',\n+            name='joy_container',\n+            namespace='',\n             package='rclcpp_components',\n-            node_executable='component_container',\n+            executable='component_container',\n             composable_node_descriptions=[\n                 ComposableNode(\n                     package='joy',\n-                    node_plugin='joy::Joy',\n-                    node_name='joy_node',\n+                    plugin='joy::Joy',\n+                    name='joy_node',\n                     parameters=[params])\n             ],\n             output='both',"
+        },
+        {
+          "sha": "00e53918a6cd0ffc284a460ac8478d0ba4e74149",
+          "filename": "joy/launch/joy-launch.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-drivers/joystick_drivers/blob/1fbd33b7bb05fafd8906bc0ac48815eb913f661b/joy%2Flaunch%2Fjoy-launch.py",
+          "raw_url": "https://github.com/ros-drivers/joystick_drivers/raw/1fbd33b7bb05fafd8906bc0ac48815eb913f661b/joy%2Flaunch%2Fjoy-launch.py",
+          "contents_url": "https://api.github.com/repos/ros-drivers/joystick_drivers/contents/joy%2Flaunch%2Fjoy-launch.py?ref=1fbd33b7bb05fafd8906bc0ac48815eb913f661b",
+          "patch": "@@ -40,7 +40,7 @@ def generate_launch_description():\n         'config')\n     params = os.path.join(config_directory, 'joy-params.yaml')\n     joy_node = launch_ros.actions.Node(package='joy',\n-                                       node_executable='joy_node',\n+                                       executable='joy_node',\n                                        output='both',\n                                        parameters=[params])\n "
         }
       ]
     }

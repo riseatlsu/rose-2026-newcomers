@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T21:04:45Z",
+    "fetched_at": "2026-10-12T15:35:36Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "SteveMacenski",
@@ -8,6 +8,336 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4572670397,
+      "number": 899,
+      "state": "closed",
+      "title": "Use SPDX license identifier in package.xml",
+      "created_at": "2026-09-18T20:01:52Z",
+      "closed_at": "2026-09-21T18:22:46Z",
+      "merged_at": "2026-09-21T18:22:46Z",
+      "user": "wentasah"
+    },
+    {
+      "id": 4568147871,
+      "number": 898,
+      "state": "closed",
+      "title": "Fix/scan filter state",
+      "created_at": "2026-09-18T11:12:38Z",
+      "closed_at": "2026-09-21T18:26:53Z",
+      "merged_at": "2026-09-21T18:26:53Z",
+      "user": "sabeeh-saad"
+    },
+    {
+      "id": 4559403693,
+      "number": 897,
+      "state": "closed",
+      "title": "Apply the laser mounting yaw to the interactive scan preview",
+      "created_at": "2026-09-17T14:10:15Z",
+      "closed_at": "2026-09-21T18:29:54Z",
+      "merged_at": "2026-09-21T18:29:54Z",
+      "user": "yugeeklab"
+    },
+    {
+      "id": 4547927682,
+      "number": 896,
+      "state": "closed",
+      "title": "Fix scan_header data race",
+      "created_at": "2026-09-16T13:05:37Z",
+      "closed_at": "2026-09-21T18:23:50Z",
+      "merged_at": "2026-09-21T18:23:49Z",
+      "user": "hu1097007701"
+    },
+    {
+      "id": 4545361177,
+      "number": 894,
+      "state": "closed",
+      "title": "Fix uninitialised read leaving upside-down lasers undetected",
+      "created_at": "2026-09-16T08:04:10Z",
+      "closed_at": "2026-09-17T17:50:45Z",
+      "merged_at": "2026-09-17T17:50:45Z",
+      "user": "yugeeklab"
+    },
+    {
+      "id": 4523947916,
+      "number": 892,
+      "state": "closed",
+      "title": "[kilted backport] Fix map_start_at_dock & map_start_pose parsing (#843)",
+      "created_at": "2026-09-14T07:26:21Z",
+      "closed_at": "2026-09-14T14:52:49Z",
+      "merged_at": "2026-09-14T14:52:49Z",
+      "user": "KR-Ravindra"
+    },
+    {
+      "id": 4483518534,
+      "number": 890,
+      "state": "closed",
+      "title": "[humble backport] Validate save_map name against shell injection (#864)",
+      "created_at": "2026-09-09T09:47:54Z",
+      "closed_at": "2026-09-09T16:24:16Z",
+      "merged_at": "2026-09-09T16:24:16Z",
+      "user": "KR-Ravindra"
+    },
+    {
+      "id": 4415038052,
+      "number": 889,
+      "state": "closed",
+      "title": "Transform initial poses consistently into the map frame",
+      "created_at": "2026-09-01T18:22:14Z",
+      "closed_at": "2026-09-02T05:36:40Z",
+      "merged_at": null,
+      "user": "yurekami"
+    },
+    {
+      "id": 4355824427,
+      "number": 888,
+      "state": "open",
+      "title": "Fix minimum_travel_heading being ignored by shouldProcessScan; unify with Mapper::HasMovedEnough",
+      "created_at": "2026-08-25T08:20:21Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ErikOrjehag"
+    },
+    {
+      "id": 4313204602,
+      "number": 887,
+      "state": "closed",
+      "title": "[lyrical] Reset PausedState on lifecycle configure",
+      "created_at": "2026-08-19T11:14:06Z",
+      "closed_at": "2026-08-19T15:11:12Z",
+      "merged_at": "2026-08-19T15:11:12Z",
+      "user": "satwik-ugo"
+    },
+    {
+      "id": 4289761459,
+      "number": 886,
+      "state": "closed",
+      "title": "Reset PausedState on lifecycle configure",
+      "created_at": "2026-08-16T10:53:52Z",
+      "closed_at": "2026-08-17T19:21:30Z",
+      "merged_at": "2026-08-17T19:21:30Z",
+      "user": "satwik-ugo"
+    },
+    {
+      "id": 4289759345,
+      "number": 885,
+      "state": "closed",
+      "title": "[jazzy] Reset PausedState on lifecycle configure",
+      "created_at": "2026-08-16T10:53:12Z",
+      "closed_at": "2026-08-17T19:21:32Z",
+      "merged_at": "2026-08-17T19:21:31Z",
+      "user": "satwik-ugo"
+    },
+    {
+      "id": 4190062069,
+      "number": 877,
+      "state": "closed",
+      "title": "Initial runtime_disable_scan_matching",
+      "created_at": "2026-08-02T22:10:43Z",
+      "closed_at": "2026-08-03T05:46:03Z",
+      "merged_at": null,
+      "user": "coderkarl"
+    },
+    {
+      "id": 4110997801,
+      "number": 876,
+      "state": "closed",
+      "title": "rviz plugin & localization node: transform initial pose into map frame before using it (#863)",
+      "created_at": "2026-07-22T19:07:03Z",
+      "closed_at": "2026-07-22T23:16:32Z",
+      "merged_at": "2026-07-22T23:16:32Z",
+      "user": "shinobi-wolf"
+    },
+    {
+      "id": 4101843476,
+      "number": 875,
+      "state": "closed",
+      "title": "Fixes for Lyrical Release",
+      "created_at": "2026-07-21T17:37:35Z",
+      "closed_at": "2026-07-21T17:37:49Z",
+      "merged_at": "2026-07-21T17:37:49Z",
+      "user": "SteveMacenski"
+    },
+    {
+      "id": 4088993406,
+      "number": 874,
+      "state": "closed",
+      "title": "Improve Windows portability",
+      "created_at": "2026-07-20T07:01:51Z",
+      "closed_at": "2026-07-20T17:16:23Z",
+      "merged_at": "2026-07-20T17:16:23Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4084084112,
+      "number": 873,
+      "state": "closed",
+      "title": "Fix map serialization crashes in slam_toolbox (Boost registration + runtime listeners)",
+      "created_at": "2026-07-18T23:36:16Z",
+      "closed_at": "2026-07-20T20:30:31Z",
+      "merged_at": "2026-07-20T20:30:31Z",
+      "user": "Skinnyytallboy"
+    },
+    {
+      "id": 4079596974,
+      "number": 872,
+      "state": "closed",
+      "title": "rviz plugin: transform initial pose into map frame before using it (#863)",
+      "created_at": "2026-07-17T21:43:20Z",
+      "closed_at": "2026-07-21T20:42:44Z",
+      "merged_at": "2026-07-21T20:42:44Z",
+      "user": "shinobi-wolf"
+    },
+    {
+      "id": 4039433977,
+      "number": 871,
+      "state": "closed",
+      "title": "Add clear_max_range param to opt in to REP117 +Inf clearing (#662)",
+      "created_at": "2026-07-12T15:46:15Z",
+      "closed_at": "2026-07-13T23:15:47Z",
+      "merged_at": null,
+      "user": "shinobi-wolf"
+    },
+    {
+      "id": 4036639345,
+      "number": 870,
+      "state": "closed",
+      "title": "[jazzy backport] Add substitutions to all launches (#824)",
+      "created_at": "2026-07-11T19:31:02Z",
+      "closed_at": "2026-07-12T01:52:10Z",
+      "merged_at": "2026-07-12T01:52:10Z",
+      "user": "sea-bass"
+    },
+    {
+      "id": 4036636917,
+      "number": 869,
+      "state": "closed",
+      "title": "[kilted backport] Add substitutions to all launches (#824)",
+      "created_at": "2026-07-11T19:30:07Z",
+      "closed_at": "2026-07-12T01:52:35Z",
+      "merged_at": "2026-07-12T01:52:35Z",
+      "user": "sea-bass"
+    },
+    {
+      "id": 3892523074,
+      "number": 864,
+      "state": "closed",
+      "title": "feat:add save_map request name validation to prevent os command injec…",
+      "created_at": "2026-06-18T15:21:27Z",
+      "closed_at": "2026-06-21T16:27:54Z",
+      "merged_at": "2026-06-21T16:27:54Z",
+      "user": "jangseop-sec"
+    },
+    {
+      "id": 3859570530,
+      "number": 862,
+      "state": "closed",
+      "title": "feat:add save_map request name validation to prevent os command injec…",
+      "created_at": "2026-06-13T09:36:26Z",
+      "closed_at": "2026-06-21T16:27:52Z",
+      "merged_at": "2026-06-21T16:27:52Z",
+      "user": "jangseop-sec"
+    },
+    {
+      "id": 3847614030,
+      "number": 860,
+      "state": "closed",
+      "title": "feat: add validation for Mapper correlation configs to check if it is in normal bound",
+      "created_at": "2026-06-11T13:35:07Z",
+      "closed_at": "2026-06-21T16:29:08Z",
+      "merged_at": "2026-06-21T16:29:08Z",
+      "user": "jangseop-sec"
+    },
+    {
+      "id": 3801940699,
+      "number": 858,
+      "state": "open",
+      "title": "Completed Manual Loop Closure",
+      "created_at": "2026-06-04T09:25:37Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ThilaganP1413"
+    },
+    {
+      "id": 3801241624,
+      "number": 857,
+      "state": "closed",
+      "title": "Added Debug Logs in Karto SDK",
+      "created_at": "2026-06-04T07:16:39Z",
+      "closed_at": "2026-10-05T20:50:08Z",
+      "merged_at": "2026-10-05T20:50:08Z",
+      "user": "ThilaganP1413"
+    },
+    {
+      "id": 3712653691,
+      "number": 854,
+      "state": "closed",
+      "title": "CMake: fix boost system",
+      "created_at": "2026-05-19T23:18:14Z",
+      "closed_at": "2026-05-20T02:40:10Z",
+      "merged_at": "2026-05-20T02:40:09Z",
+      "user": "nim65s"
+    },
+    {
+      "id": 3682398345,
+      "number": 853,
+      "state": "closed",
+      "title": "Protect clear_queue service with queue mutex",
+      "created_at": "2026-05-14T11:00:01Z",
+      "closed_at": "2026-05-15T16:55:33Z",
+      "merged_at": "2026-05-15T16:55:33Z",
+      "user": "zhiygotthatsauce"
+    },
+    {
+      "id": 3680881886,
+      "number": 852,
+      "state": "closed",
+      "title": "Fix UAF in sync mode during deserialize_map runtime reload",
+      "created_at": "2026-05-14T05:50:44Z",
+      "closed_at": "2026-05-20T17:10:19Z",
+      "merged_at": "2026-05-20T17:10:19Z",
+      "user": "zhiygotthatsauce"
+    },
+    {
+      "id": 3680843207,
+      "number": 851,
+      "state": "closed",
+      "title": "Fix UAF in sync mode during deserialize_map runtime reload",
+      "created_at": "2026-05-14T05:40:53Z",
+      "closed_at": "2026-05-14T05:45:17Z",
+      "merged_at": null,
+      "user": "zhiygotthatsauce"
+    },
+    {
+      "id": 3605358334,
+      "number": 847,
+      "state": "closed",
+      "title": "Jazzy sync April 29, 2026",
+      "created_at": "2026-04-29T22:37:34Z",
+      "closed_at": "2026-04-29T22:37:43Z",
+      "merged_at": "2026-04-29T22:37:43Z",
+      "user": "SteveMacenski"
+    },
+    {
+      "id": 3496629393,
+      "number": 845,
+      "state": "closed",
+      "title": "publish scan queue size",
+      "created_at": "2026-04-07T07:32:17Z",
+      "closed_at": "2026-04-07T07:32:35Z",
+      "merged_at": null,
+      "user": "martinlucan"
+    },
+    {
+      "id": 3462982642,
+      "number": 843,
+      "state": "closed",
+      "title": "Fix map_start_at_dock & map_start_at_dock parsing",
+      "created_at": "2026-03-29T18:17:58Z",
+      "closed_at": "2026-04-06T21:01:56Z",
+      "merged_at": "2026-04-06T21:01:56Z",
+      "user": "nxdefiant"
+    },
     {
       "id": 3169251891,
       "number": 832,

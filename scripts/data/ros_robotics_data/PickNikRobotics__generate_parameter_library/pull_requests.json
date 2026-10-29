@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T07:21:21Z",
+    "fetched_at": "2026-10-12T15:08:35Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "PickNikRobotics",
@@ -9,13 +9,653 @@
   },
   "data": [
     {
-      "id": 3319666005,
-      "number": 314,
+      "id": 4778079807,
+      "number": 393,
       "state": "open",
-      "title": "Branch for rolling, add additional CI jobs and tests",
-      "created_at": "2026-02-24T09:16:27Z",
+      "title": "Marq/fix/python install paths",
+      "created_at": "2026-10-07T20:27:29Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "MarqRazz"
+    },
+    {
+      "id": 4665018296,
+      "number": 391,
+      "state": "open",
+      "title": "docs: add mdBook documentation and GitHub Pages publishing",
+      "created_at": "2026-09-28T14:24:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "tylerjw"
+    },
+    {
+      "id": 4633994089,
+      "number": 390,
+      "state": "open",
+      "title": "Support math expressions in numeric YAML parameters",
+      "created_at": "2026-09-25T04:16:26Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "tylerjw"
+    },
+    {
+      "id": 4557517095,
+      "number": 388,
+      "state": "open",
+      "title": "Add a standalone configuration validator (#312)",
+      "created_at": "2026-09-17T10:45:48Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "facontidavide"
+    },
+    {
+      "id": 4510266144,
+      "number": 387,
+      "state": "closed",
+      "title": "Silence CMake deprecation warning for transitive inclusions",
+      "created_at": "2026-09-11T22:46:13Z",
+      "closed_at": "2026-09-12T06:46:08Z",
+      "merged_at": "2026-09-12T06:46:08Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4503508733,
+      "number": 386,
+      "state": "closed",
+      "title": "fix that if no parameter is updated, the user callback is not called (backport #383)",
+      "created_at": "2026-09-11T07:17:28Z",
+      "closed_at": "2026-09-11T11:02:27Z",
+      "merged_at": "2026-09-11T11:02:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4499494023,
+      "number": 385,
+      "state": "closed",
+      "title": "Simplify win build",
+      "created_at": "2026-09-10T19:56:50Z",
+      "closed_at": "2026-09-10T20:46:48Z",
+      "merged_at": null,
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4416538573,
+      "number": 384,
+      "state": "closed",
+      "title": "tl_expected is deprecated",
+      "created_at": "2026-09-01T21:38:47Z",
+      "closed_at": "2026-09-02T05:37:16Z",
+      "merged_at": null,
+      "user": "mosfet80"
+    },
+    {
+      "id": 4384048016,
+      "number": 383,
+      "state": "closed",
+      "title": "fix that if no parameter is updated, the user callback is not called",
+      "created_at": "2026-08-28T10:49:24Z",
+      "closed_at": "2026-09-11T07:16:51Z",
+      "merged_at": "2026-09-11T07:16:51Z",
+      "user": "fabianhirmann"
+    },
+    {
+      "id": 4384020039,
+      "number": 382,
+      "state": "closed",
+      "title": "fix that if no parameter is updated, the user callback is not called",
+      "created_at": "2026-08-28T10:45:20Z",
+      "closed_at": "2026-08-28T10:48:41Z",
+      "merged_at": null,
+      "user": "fabianhirmann"
+    },
+    {
+      "id": 4295574298,
+      "number": 380,
+      "state": "closed",
+      "title": "Add <fmt/format.h> for fmt 11+ compatibility (backport #379)",
+      "created_at": "2026-08-17T10:51:40Z",
+      "closed_at": "2026-08-17T10:54:56Z",
+      "merged_at": "2026-08-17T10:54:56Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4278728527,
+      "number": 379,
+      "state": "closed",
+      "title": "Add <fmt/format.h> for fmt 11+ compatibility",
+      "created_at": "2026-08-14T09:45:55Z",
+      "closed_at": "2026-08-17T10:51:26Z",
+      "merged_at": "2026-08-17T10:51:26Z",
+      "user": "idesign0"
+    },
+    {
+      "id": 4238639215,
+      "number": 378,
+      "state": "open",
+      "title": "replace lowest/max double bounds with +/- infinity",
+      "created_at": "2026-08-09T13:30:35Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "christianrauch"
+    },
+    {
+      "id": 4231774928,
+      "number": 375,
+      "state": "closed",
+      "title": "Silence CMake deprecation warning",
+      "created_at": "2026-08-07T21:34:44Z",
+      "closed_at": "2026-08-08T06:35:57Z",
+      "merged_at": "2026-08-08T06:35:57Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4226053738,
+      "number": 374,
+      "state": "closed",
+      "title": "Validate fixed-size parameter defaults during generation",
+      "created_at": "2026-08-07T06:02:01Z",
+      "closed_at": "2026-10-06T20:27:46Z",
+      "merged_at": "2026-10-06T20:27:46Z",
+      "user": "Daniiiil1"
+    },
+    {
+      "id": 4225668240,
+      "number": 373,
+      "state": "open",
+      "title": "Validate bound validators against parameter types",
+      "created_at": "2026-08-07T04:31:21Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Daniiiil1"
+    },
+    {
+      "id": 4123647905,
+      "number": 372,
+      "state": "closed",
+      "title": "Accept quotes in description and additional constraints (backport #357)",
+      "created_at": "2026-07-24T09:41:32Z",
+      "closed_at": "2026-07-24T09:48:30Z",
+      "merged_at": "2026-07-24T09:48:30Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4059161424,
+      "number": 371,
+      "state": "closed",
+      "title": "Use a shared symlinked parameter file in all examples (backport #361)",
+      "created_at": "2026-07-15T09:06:02Z",
+      "closed_at": "2026-07-24T09:40:58Z",
+      "merged_at": "2026-07-24T09:40:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4050957993,
+      "number": 370,
+      "state": "closed",
+      "title": "Fix mergify settings (backport #369)",
+      "created_at": "2026-07-14T08:41:53Z",
+      "closed_at": "2026-07-14T08:58:59Z",
+      "merged_at": "2026-07-14T08:58:59Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4050889655,
+      "number": 369,
+      "state": "closed",
+      "title": "Fix mergify settings",
+      "created_at": "2026-07-14T08:29:48Z",
+      "closed_at": "2026-07-14T08:41:42Z",
+      "merged_at": "2026-07-14T08:41:42Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4050781289,
+      "number": 368,
+      "state": "closed",
+      "title": "Deactivate rolling-main CI job (backport #367)",
+      "created_at": "2026-07-14T08:12:33Z",
+      "closed_at": "2026-07-14T08:25:43Z",
+      "merged_at": "2026-07-14T08:25:43Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4050659623,
+      "number": 367,
+      "state": "closed",
+      "title": "Deactivate rolling-main CI job",
+      "created_at": "2026-07-14T07:51:22Z",
+      "closed_at": "2026-07-14T08:09:50Z",
+      "merged_at": "2026-07-14T08:09:50Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4009633469,
+      "number": 366,
+      "state": "closed",
+      "title": "Create SECURITY.md for security policy",
+      "created_at": "2026-07-07T20:11:48Z",
+      "closed_at": "2026-07-14T09:17:34Z",
+      "merged_at": null,
+      "user": "tiffanydawnatkins-cloud"
+    },
+    {
+      "id": 3941078262,
+      "number": 365,
+      "state": "open",
+      "title": "Improve Python custom validator example",
+      "created_at": "2026-06-26T08:48:56Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "aryanputta"
+    },
+    {
+      "id": 3840466432,
+      "number": 362,
+      "state": "closed",
+      "title": "Fix CI on humble branch",
+      "created_at": "2026-06-10T14:57:23Z",
+      "closed_at": "2026-06-10T15:00:28Z",
+      "merged_at": "2026-06-10T15:00:28Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3833346023,
+      "number": 361,
+      "state": "closed",
+      "title": "Use a shared symlinked parameter file in all examples",
+      "created_at": "2026-06-09T17:25:46Z",
+      "closed_at": "2026-07-15T09:05:44Z",
+      "merged_at": "2026-07-15T09:05:44Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3833205643,
+      "number": 360,
+      "state": "closed",
+      "title": "Fix floating_point_range numerical values",
+      "created_at": "2026-06-09T17:03:00Z",
+      "closed_at": "2026-06-10T14:53:27Z",
+      "merged_at": "2026-06-10T14:53:27Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3833161806,
+      "number": 359,
+      "state": "closed",
+      "title": "Cleanup CI workflow files",
+      "created_at": "2026-06-09T16:55:18Z",
+      "closed_at": "2026-06-09T16:59:36Z",
+      "merged_at": "2026-06-09T16:59:36Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3833151768,
+      "number": 358,
+      "state": "closed",
+      "title": "[CI] Add compatibility CI build",
+      "created_at": "2026-06-09T16:53:36Z",
+      "closed_at": "2026-06-09T17:00:46Z",
+      "merged_at": "2026-06-09T17:00:46Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3794348941,
+      "number": 357,
+      "state": "closed",
+      "title": "Accept quotes in description and additional constraints",
+      "created_at": "2026-06-03T09:54:03Z",
+      "closed_at": "2026-07-24T09:41:19Z",
+      "merged_at": "2026-07-24T09:41:18Z",
+      "user": "Hugal31"
+    },
+    {
+      "id": 3760881969,
+      "number": 356,
+      "state": "closed",
+      "title": "add gitignore for generated files in example_python",
+      "created_at": "2026-05-28T09:05:58Z",
+      "closed_at": "2026-05-31T07:33:02Z",
+      "merged_at": "2026-05-31T07:33:02Z",
+      "user": "ottojo"
+    },
+    {
+      "id": 3669924729,
+      "number": 355,
+      "state": "closed",
+      "title": "Remove deprecated tl_expected dependency",
+      "created_at": "2026-05-12T15:43:45Z",
+      "closed_at": "2026-05-13T11:58:07Z",
+      "merged_at": "2026-05-13T11:58:07Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3660469887,
+      "number": 354,
+      "state": "open",
+      "title": "No need to have generate_parameter_library at runtime",
+      "created_at": "2026-05-11T09:12:11Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Timple"
+    },
+    {
+      "id": 3618588682,
+      "number": 352,
+      "state": "closed",
+      "title": "Add lyrical workflows and update README",
+      "created_at": "2026-05-02T20:12:08Z",
+      "closed_at": "2026-05-06T20:35:02Z",
+      "merged_at": "2026-05-06T20:35:02Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3615728128,
+      "number": 351,
+      "state": "closed",
+      "title": "Made fields in python structs assigned per-instance instead of at the class scope",
+      "created_at": "2026-05-01T19:37:28Z",
+      "closed_at": "2026-05-17T09:42:09Z",
+      "merged_at": "2026-05-17T09:42:08Z",
+      "user": "alexnavtt"
+    },
+    {
+      "id": 3583161867,
+      "number": 350,
+      "state": "closed",
+      "title": "Silence deprecation warning for tl_expected",
+      "created_at": "2026-04-25T09:27:41Z",
+      "closed_at": "2026-04-25T19:35:47Z",
+      "merged_at": "2026-04-25T19:35:47Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3547380863,
+      "number": 348,
+      "state": "open",
+      "title": "Fix install paths",
+      "created_at": "2026-04-17T20:24:11Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3529258608,
+      "number": 346,
+      "state": "closed",
+      "title": "Apply input name change of reusable wf",
+      "created_at": "2026-04-14T15:39:10Z",
+      "closed_at": "2026-04-14T15:45:21Z",
+      "merged_at": "2026-04-14T15:45:21Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3520170675,
+      "number": 345,
+      "state": "closed",
+      "title": "Generate markdown documentation also for none type",
+      "created_at": "2026-04-12T20:57:22Z",
+      "closed_at": "2026-04-16T18:28:20Z",
+      "merged_at": "2026-04-16T18:28:19Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3520121479,
+      "number": 344,
+      "state": "closed",
+      "title": "Warn on conflicting validators",
+      "created_at": "2026-04-12T20:20:54Z",
+      "closed_at": "2026-04-13T07:27:48Z",
+      "merged_at": "2026-04-13T07:27:48Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3518376506,
+      "number": 343,
+      "state": "open",
+      "title": "replace rsl::StaticVector by std::array",
+      "created_at": "2026-04-11T23:02:45Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "christianrauch"
+    },
+    {
+      "id": 3518323801,
+      "number": 341,
+      "state": "closed",
+      "title": "Implement string_array_fixed_XX",
+      "created_at": "2026-04-11T22:12:32Z",
+      "closed_at": "2026-04-12T20:03:14Z",
+      "merged_at": "2026-04-12T20:03:14Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3500151229,
+      "number": 339,
+      "state": "closed",
+      "title": "Fix ParameterDescription of exclusive bounds",
+      "created_at": "2026-04-07T21:21:59Z",
+      "closed_at": "2026-05-16T16:49:59Z",
+      "merged_at": "2026-05-16T16:49:59Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3499467298,
+      "number": 338,
+      "state": "closed",
+      "title": "Fix rst syntax",
+      "created_at": "2026-04-07T18:24:18Z",
+      "closed_at": "2026-04-07T18:44:42Z",
+      "merged_at": "2026-04-07T18:44:42Z",
+      "user": "Mat198"
+    },
+    {
+      "id": 3468663556,
+      "number": 337,
+      "state": "closed",
+      "title": "Fix markdown generation for bounds/element-bounds",
+      "created_at": "2026-03-30T20:29:36Z",
+      "closed_at": "2026-04-17T18:19:24Z",
+      "merged_at": "2026-04-17T18:19:23Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3466672930,
+      "number": 336,
+      "state": "closed",
+      "title": "Fix conflicting validators",
+      "created_at": "2026-03-30T13:52:54Z",
+      "closed_at": "2026-04-08T11:46:19Z",
+      "merged_at": "2026-04-08T11:46:18Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3465055579,
+      "number": 335,
+      "state": "closed",
+      "title": "Fix/334",
+      "created_at": "2026-03-30T08:23:59Z",
+      "closed_at": "2026-03-30T13:52:40Z",
+      "merged_at": null,
+      "user": "vincent-daniele"
+    },
+    {
+      "id": 3444224922,
+      "number": 333,
+      "state": "closed",
+      "title": "Use libexpected-dev instead of tl_expected (backport #322)",
+      "created_at": "2026-03-25T10:04:57Z",
+      "closed_at": "2026-03-26T07:16:44Z",
+      "merged_at": "2026-03-26T07:16:44Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3441516672,
+      "number": 332,
+      "state": "closed",
+      "title": "(win): Remove ninja_packages input",
+      "created_at": "2026-03-24T20:44:53Z",
+      "closed_at": "2026-03-24T20:51:40Z",
+      "merged_at": "2026-03-24T20:51:40Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3431357842,
+      "number": 331,
+      "state": "closed",
+      "title": "Fix nested mappings double dot bug and add tests (backport #327 #329)",
+      "created_at": "2026-03-22T21:20:05Z",
+      "closed_at": "2026-03-22T21:25:53Z",
+      "merged_at": "2026-03-22T21:25:53Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3431353919,
+      "number": 330,
+      "state": "closed",
+      "title": "Remove deprecated parameter_traits (#294)",
+      "created_at": "2026-03-22T21:16:46Z",
+      "closed_at": "2026-03-22T21:41:39Z",
+      "merged_at": "2026-03-22T21:41:39Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3431341798,
+      "number": 329,
+      "state": "closed",
+      "title": "Fix nested mappings double dot bug",
+      "created_at": "2026-03-22T21:07:48Z",
+      "closed_at": "2026-03-22T21:17:21Z",
+      "merged_at": "2026-03-22T21:17:21Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3431331186,
+      "number": 328,
+      "state": "closed",
+      "title": "Revert \"Remove deprecated parameter_traits (#294)\"",
+      "created_at": "2026-03-22T21:00:05Z",
+      "closed_at": "2026-03-22T21:12:04Z",
+      "merged_at": "2026-03-22T21:12:04Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3426422153,
+      "number": 327,
+      "state": "closed",
+      "title": "Testing consistency of parameters update (Python)",
+      "created_at": "2026-03-20T19:05:39Z",
+      "closed_at": "2026-03-22T21:01:25Z",
+      "merged_at": "2026-03-22T21:01:25Z",
+      "user": "Mat198"
+    },
+    {
+      "id": 3396293435,
+      "number": 325,
+      "state": "closed",
+      "title": "Bump actions/upload-artifact from 6 to 7",
+      "created_at": "2026-03-13T17:36:13Z",
+      "closed_at": "2026-03-13T17:45:25Z",
+      "merged_at": "2026-03-13T17:45:25Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3393795018,
+      "number": 324,
+      "state": "closed",
+      "title": "Fix pre-commit on humble",
+      "created_at": "2026-03-13T08:04:19Z",
+      "closed_at": "2026-03-13T08:26:27Z",
+      "merged_at": "2026-03-13T08:26:27Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3385996475,
+      "number": 323,
+      "state": "closed",
+      "title": "fix: Improve custom validors in python example and document its u",
+      "created_at": "2026-03-11T20:05:19Z",
+      "closed_at": "2026-03-12T14:15:12Z",
+      "merged_at": null,
+      "user": "Xanoutas"
+    },
+    {
+      "id": 3385874975,
+      "number": 322,
+      "state": "closed",
+      "title": "Use libexpected-dev instead of tl_expected",
+      "created_at": "2026-03-11T19:36:09Z",
+      "closed_at": "2026-03-12T07:44:48Z",
+      "merged_at": "2026-03-12T07:44:48Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3385832452,
+      "number": 320,
+      "state": "closed",
+      "title": "Document usage of custom validator in cmake",
+      "created_at": "2026-03-11T19:25:36Z",
+      "closed_at": "2026-03-11T19:30:24Z",
+      "merged_at": "2026-03-11T19:30:24Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3380670736,
+      "number": 319,
+      "state": "closed",
+      "title": "Remove installation to deprecated include path",
+      "created_at": "2026-03-10T20:45:45Z",
+      "closed_at": "2026-03-22T21:33:26Z",
+      "merged_at": "2026-03-22T21:33:26Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3380655775,
+      "number": 318,
+      "state": "closed",
+      "title": "Fix windows workflow",
+      "created_at": "2026-03-10T20:41:59Z",
+      "closed_at": "2026-03-10T20:56:32Z",
+      "merged_at": "2026-03-10T20:56:32Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3380653869,
+      "number": 317,
+      "state": "closed",
+      "title": "Remove unused variables in test",
+      "created_at": "2026-03-10T20:41:28Z",
+      "closed_at": "2026-03-11T06:33:19Z",
+      "merged_at": "2026-03-11T06:33:19Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3336592819,
+      "number": 316,
+      "state": "closed",
+      "title": "Bump actions/upload-artifact from 6 to 7",
+      "created_at": "2026-02-27T17:13:10Z",
+      "closed_at": "2026-02-27T17:43:10Z",
+      "merged_at": "2026-02-27T17:43:10Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3336592137,
+      "number": 315,
+      "state": "closed",
+      "title": "Bump actions/upload-artifact from 6 to 7",
+      "created_at": "2026-02-27T17:13:01Z",
+      "closed_at": "2026-02-27T17:42:53Z",
+      "merged_at": "2026-02-27T17:42:53Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3319666005,
+      "number": 314,
+      "state": "closed",
+      "title": "Branch for rolling, add additional CI jobs and tests",
+      "created_at": "2026-02-24T09:16:27Z",
+      "closed_at": "2026-02-27T17:12:28Z",
+      "merged_at": "2026-02-27T17:12:28Z",
       "user": "christophfroehlich"
     },
     {
@@ -51,11 +691,11 @@
     {
       "id": 3180417951,
       "number": 306,
-      "state": "open",
+      "state": "closed",
       "title": "Fix nested mapped parameters map",
       "created_at": "2026-01-16T09:02:02Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-14T10:15:21Z",
+      "merged_at": "2026-03-14T10:15:20Z",
       "user": "NickLaurenson-Visionick"
     },
     {
@@ -121,21 +761,21 @@
     {
       "id": 3056470056,
       "number": 296,
-      "state": "open",
+      "state": "closed",
       "title": "Add repository README.md to generate_parameter_library package docs",
       "created_at": "2025-11-30T14:49:16Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-30T08:38:30Z",
+      "merged_at": "2026-03-30T08:38:30Z",
       "user": "ottojo"
     },
     {
       "id": 3035277881,
       "number": 294,
-      "state": "open",
+      "state": "closed",
       "title": "Remove deprecated parameter_traits",
       "created_at": "2025-11-21T23:25:46Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-04T07:19:56Z",
+      "merged_at": "2026-03-04T07:19:56Z",
       "user": "christophfroehlich"
     },
     {
@@ -251,10 +891,10 @@
     {
       "id": 2791667264,
       "number": 275,
-      "state": "open",
+      "state": "closed",
       "title": "fix(generate_parameter_library_py): nested mappings double dot bug",
       "created_at": "2025-09-02T08:01:10Z",
-      "closed_at": null,
+      "closed_at": "2026-03-22T21:08:45Z",
       "merged_at": null,
       "user": "natrad100"
     },
@@ -861,10 +1501,10 @@
     {
       "id": 1677442151,
       "number": 169,
-      "state": "open",
+      "state": "closed",
       "title": "Change default max of floating point to infinity from max",
       "created_at": "2024-01-13T00:32:08Z",
-      "closed_at": null,
+      "closed_at": "2026-08-11T14:02:32Z",
       "merged_at": null,
       "user": "griswaldbrooks"
     },

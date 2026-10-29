@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:03:52Z",
+    "fetched_at": "2026-09-24T14:48:18Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rosbag2"
+    "repo": "rosbag2",
+    "refreshed_at": "2026-09-24T14:48:18Z",
+    "refresh_note": "incrementally added 4 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -11299,6 +11301,210 @@
           "raw_url": "https://github.com/ros2/rosbag2/raw/779eaaedd80dcd8384bacd8004c14898e7e1611a/rosbag2_storage_evaluation%2Fsrc%2Fwriter%2Fstream%2Fmessage_stream_writer.h",
           "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_storage_evaluation%2Fsrc%2Fwriter%2Fstream%2Fmessage_stream_writer.h?ref=779eaaedd80dcd8384bacd8004c14898e7e1611a",
           "patch": "@@ -0,0 +1,55 @@\n+/*\n+ *  Copyright (c) 2018,  Bosch Software Innovations GmbH.\n+ *\n+ *  Licensed under the Apache License, Version 2.0 (the \"License\");\n+ *  you may not use this file except in compliance with the License.\n+ *  You may obtain a copy of the License at\n+ *\n+ *      http://www.apache.org/licenses/LICENSE-2.0\n+ *\n+ *  Unless required by applicable law or agreed to in writing, software\n+ *  distributed under the License is distributed on an \"AS IS\" BASIS,\n+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+ *  See the License for the specific language governing permissions and\n+ *  limitations under the License.\n+ */\n+\n+#ifndef ROS2_ROSBAG_EVALUATION_MESSAGE_STREAM_WRITER_H\n+#define ROS2_ROSBAG_EVALUATION_MESSAGE_STREAM_WRITER_H\n+\n+#include <ostream>\n+\n+#include \"writer/message_writer.h\"\n+\n+namespace ros2bag\n+{\n+\n+class MessageStreamWriter : public MessageWriter\n+{\n+public:\n+  explicit MessageStreamWriter(std::ostream & output_stream) : output_stream_(output_stream)\n+  {}\n+\n+  ~MessageStreamWriter() override = default;\n+\n+  void open() override\n+  {}\n+\n+  void close() override\n+  {}\n+\n+  void write(MessagePtr message) override;\n+\n+  void create_index() override\n+  {}\n+\n+  void reset() override\n+  {}\n+\n+private:\n+  std::ostream & output_stream_;\n+};\n+\n+}\n+\n+#endif //ROS2_ROSBAG_EVALUATION_MESSAGE_STREAM_WRITER_H"
+        }
+      ]
+    },
+    {
+      "author": "jmackay2",
+      "date": "2026-05-04T19:06:26Z",
+      "sha": "5f5c922c55642755aed3e4db273c0baa38b89c76",
+      "message": "Update README.md with updated topic recording (#2418)\n\nSigned-off-by: jmackay2 <1.732mackay@gmail.com>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "85b56968e35099bd9f218a265079bef42846ec1b",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/5f5c922c55642755aed3e4db273c0baa38b89c76/README.md",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/5f5c922c55642755aed3e4db273c0baa38b89c76/README.md",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/README.md?ref=5f5c922c55642755aed3e4db273c0baa38b89c76",
+          "patch": "@@ -67,7 +67,7 @@ This auto-discovery of new topics can be disabled by given the command line argu\n To record a set of predefined topics, one can specify them on the command line explicitly.\n \n ```\n-$ ros2 bag record <topic1> <topic2> … <topicN>\n+$ ros2 bag record --topics <topic1> <topic2> … <topicN>\n ```\n \n Press `Ctrl+C` to stop the recording."
+        }
+      ]
+    },
+    {
+      "author": "lakhmanisahil",
+      "date": "2026-04-16T17:00:39Z",
+      "sha": "d2c4d6de80dc0a15f313a447ea341206255ed3fd",
+      "message": "Fix QoS overrides ignored when topic name has no leading slash (#2394)\n\n* Fix QoS overrides ignored when topic name has no leading slash\n\nSigned-off-by: root <lakhmanisahil8@gmail.com>\n\n* Address review feedback\n\nSigned-off-by: root <lakhmanisahil8@gmail.com>\nCo-authored-by: Michael Orlov <morlovmr@gmail.com>\n\n* change timeout to 5s\n\nSigned-off-by: root <lakhmanisahil8@gmail.com>\nCo-authored-by: Michael Orlov <morlovmr@gmail.com>\n\n* Use expanded_topic_name for logging in subscription_qos_for_topic\n\nAlso fixed code alignment in a couple other places with topic names are\nexpanded.\n\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\n\n---------\n\nSigned-off-by: root <lakhmanisahil8@gmail.com>\nSigned-off-by: Michael Orlov <morlovmr@gmail.com>\nCo-authored-by: Michael Orlov <morlovmr@gmail.com>",
+      "files_changed": 3,
+      "additions": 50,
+      "deletions": 8,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "b15ca4dd78e92b340a91d5ee130cce840603045c",
+          "filename": "rosbag2_transport/src/rosbag2_transport/player.cpp",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 1,
+          "changes": 11,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/d2c4d6de80dc0a15f313a447ea341206255ed3fd/rosbag2_transport%2Fsrc%2Frosbag2_transport%2Fplayer.cpp",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/d2c4d6de80dc0a15f313a447ea341206255ed3fd/rosbag2_transport%2Fsrc%2Frosbag2_transport%2Fplayer.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_transport%2Fsrc%2Frosbag2_transport%2Fplayer.cpp?ref=d2c4d6de80dc0a15f313a447ea341206255ed3fd",
+          "patch": "@@ -547,7 +547,16 @@ PlayerImpl::PlayerImpl(\n     starting_time_, std::chrono::steady_clock::now,\n     std::chrono::milliseconds{100}, play_options_.start_paused);\n   set_rate(play_options_.rate);\n-  topic_qos_profile_overrides_ = play_options_.topic_qos_profile_overrides;\n+\n+  // Expand topic names for overriding QoS profiles\n+  for (const auto & [topic_name, qos] : play_options_.topic_qos_profile_overrides) {\n+    auto expanded_topic_name =\n+      rclcpp::expand_topic_or_service_name(topic_name,\n+                                           owner_->get_name(),\n+                                           owner_->get_namespace(),\n+                                           false);\n+    topic_qos_profile_overrides_.emplace(expanded_topic_name, qos);\n+  }\n   prepare_publishers();\n   configure_play_until_timestamp();\n "
+        },
+        {
+          "sha": "6ae39116f91358d0cbb81d9f127b03ea747e2358",
+          "filename": "rosbag2_transport/src/rosbag2_transport/recorder.cpp",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 7,
+          "changes": 25,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/d2c4d6de80dc0a15f313a447ea341206255ed3fd/rosbag2_transport%2Fsrc%2Frosbag2_transport%2Frecorder.cpp",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/d2c4d6de80dc0a15f313a447ea341206255ed3fd/rosbag2_transport%2Fsrc%2Frosbag2_transport%2Frecorder.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_transport%2Fsrc%2Frosbag2_transport%2Frecorder.cpp?ref=d2c4d6de80dc0a15f313a447ea341206255ed3fd",
+          "patch": "@@ -598,6 +598,16 @@ RecorderImpl::RecorderImpl(\n       node->get_namespace(), false);\n   }\n \n+  // Expand topic names for overriding qos profiles\n+  for (const auto & [topic_name, qos] : record_options_.topic_qos_profile_overrides) {\n+    auto expanded_topic_name =\n+      rclcpp::expand_topic_or_service_name(topic_name,\n+                                           node->get_name(),\n+                                           node->get_namespace(),\n+                                           false);\n+    topic_qos_profile_overrides_.emplace(expanded_topic_name, qos);\n+  }\n+\n   topic_filter_ = std::make_unique<TopicFilter>(record_options, node->get_node_graph_interface(),\n       false, static_topics_);\n \n@@ -676,7 +686,6 @@ bool RecorderImpl::record(const std::string & uri)\n   }\n   RCLCPP_INFO(node->get_logger(), \"Starting recording to '%s'\", storage_options_.uri.c_str());\n \n-  topic_qos_profile_overrides_ = record_options_.topic_qos_profile_overrides;\n   // Check serialization format options\n   if (!record_options_.rmw_serialization_format.empty() &&\n     record_options_.output_serialization_format.empty())\n@@ -1856,22 +1865,24 @@ std::string type_description_hash_for_topic(\n \n rclcpp::QoS RecorderImpl::subscription_qos_for_topic(const std::string & topic_name) const\n {\n-  if (topic_qos_profile_overrides_.count(topic_name)) {\n+  const auto expanded_topic_name = rclcpp::expand_topic_or_service_name(\n+    topic_name, node->get_name(), node->get_namespace(), false);\n+  if (topic_qos_profile_overrides_.count(expanded_topic_name)) {\n     RCLCPP_INFO_STREAM(\n       node->get_logger(),\n-      \"Overriding subscription profile for \" << topic_name);\n-    if (record_options_.repeat_transient_local_messages.count(topic_name) > 0 &&\n-      topic_qos_profile_overrides_.at(topic_name).get_rmw_qos_profile().durability !=\n+      \"Overriding subscription profile for \" << expanded_topic_name);\n+    if (record_options_.repeat_transient_local_messages.count(expanded_topic_name) > 0 &&\n+      topic_qos_profile_overrides_.at(expanded_topic_name).get_rmw_qos_profile().durability !=\n       RMW_QOS_POLICY_DURABILITY_TRANSIENT_LOCAL)\n     {\n       RCLCPP_WARN_STREAM(\n         node->get_logger(),\n-        \"Topic '\" << topic_name << \"' has a QoS profile override without transient_local \"\n+        \"Topic '\" << expanded_topic_name << \"' has a QoS profile override without transient_local \"\n           \"durability, but repeat-transient-local is enabled. The QoS override takes precedence; \"\n           \"repeat-transient-local will not work unless the override includes transient_local \"\n           \"durability.\");\n     }\n-    return topic_qos_profile_overrides_.at(topic_name);\n+    return topic_qos_profile_overrides_.at(expanded_topic_name);\n   }\n \n   auto qos = rosbag2_storage::Rosbag2QoS::adapt_request_to_offers("
+        },
+        {
+          "sha": "e40a1bc4cc6dc5dab0d42f6d05ec8c8f9fc431c1",
+          "filename": "rosbag2_transport/test/rosbag2_transport/test_play.cpp",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/d2c4d6de80dc0a15f313a447ea341206255ed3fd/rosbag2_transport%2Ftest%2Frosbag2_transport%2Ftest_play.cpp",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/d2c4d6de80dc0a15f313a447ea341206255ed3fd/rosbag2_transport%2Ftest%2Frosbag2_transport%2Ftest_play.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_transport%2Ftest%2Frosbag2_transport%2Ftest_play.cpp?ref=d2c4d6de80dc0a15f313a447ea341206255ed3fd",
+          "patch": "@@ -2503,6 +2503,28 @@ TEST_F(RosBag2PlayQosOverrideTestFixture, topic_qos_profiles_overridden)\n   play_and_wait(timeout);\n }\n \n+TEST_F(RosBag2PlayQosOverrideTestFixture, topic_qos_profile_override_matches_unqualified_name)\n+{\n+  // Bag topic is stored as \"/topic\" (with slash), but the override key uses the\n+  // unqualified form \"topic\" (no slash).\n+  const auto qos_request = rclcpp::QoS{rclcpp::KeepAll()}.reliable().transient_local();\n+  const auto qos_playback_override = rclcpp::QoS{rclcpp::KeepAll()}.reliable().transient_local();\n+  // Strip the leading slash to simulate a user writing \"my_topic\" instead of \"/my_topic\" in YAML\n+  ASSERT_FALSE(topic_name_.empty());\n+  ASSERT_EQ(topic_name_.front(), '/');\n+  const std::string unqualified_name = topic_name_.substr(1);\n+  const auto topic_qos_profile_overrides = std::unordered_map<std::string, rclcpp::QoS>{\n+    std::pair<std::string, rclcpp::QoS>{unqualified_name, qos_playback_override},\n+  };\n+  const auto timeout = 10s;\n+  initialize({});\n+  sub_->add_subscription<test_msgs::msg::BasicTypes>(\n+    topic_name_, num_msgs_to_wait_for_, qos_request);\n+  play_options_.topic_qos_profile_overrides = topic_qos_profile_overrides;\n+  // Fails if times out - override must apply even with unqualified topic name\n+  play_and_wait(timeout);\n+}\n+\n TEST_F(RosBag2PlayQosOverrideTestFixture, topic_qos_profiles_overridden_incompatible)\n {\n   // By default playback offers RELIABILITY_RELIABLE"
+        }
+      ]
+    },
+    {
+      "author": "tonynajjar",
+      "date": "2026-03-29T22:01:01Z",
+      "sha": "be0c6f47701b28814d2458ec8fcd58f244c20d84",
+      "message": "[1/3] Repeat transient-local topics: Core cache and RecordOptions (#2385)\n\n* feat: add TransientLocalMessagesCache and RecordOptions field\n\nAdd the core data structures for repeating transient-local messages\non bag split and snapshot:\n\n- TransientLocalMessagesCache: per-topic FIFO queues with configurable\n  depth, thread-safe push/retrieval, timestamp-sorted output\n- RecordOptions: new repeat_transient_local_messages map field with\n  YAML serialization/deserialization support\n- Unit tests for cache behavior (eviction, sorting, unregistered topics)\n- YAML roundtrip test for RecordOptions\n\nPart 1 of 3 for ros2/rosbag2#1159, ros2/rosbag2#1886\nDesign document: ros2/rosbag2#2327\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* refactor: optimize message retrieval by reserving vector capacity\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n* feat: add YAML conversion support for unordered_map<string, size_t>\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>\n\n---------\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>",
+      "files_changed": 8,
+      "additions": 334,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "727c03b08f9546aefd26ef2905bcc3bffd4cb8f2",
+          "filename": "rosbag2_cpp/CMakeLists.txt",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_cpp%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_cpp%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_cpp%2FCMakeLists.txt?ref=be0c6f47701b28814d2458ec8fcd58f244c20d84",
+          "patch": "@@ -59,6 +59,7 @@ add_library(${PROJECT_NAME} SHARED\n   src/rosbag2_cpp/cache/message_cache_circular_buffer.cpp\n   src/rosbag2_cpp/cache/message_cache.cpp\n   src/rosbag2_cpp/cache/circular_message_cache.cpp\n+  src/rosbag2_cpp/cache/transient_local_messages_cache.cpp\n   src/rosbag2_cpp/clocks/time_controller_clock.cpp\n   src/rosbag2_cpp/converter.cpp\n   src/rosbag2_cpp/info.cpp\n@@ -211,6 +212,12 @@ if(BUILD_TESTING)\n     )\n   endif()\n \n+  ament_add_gmock(test_transient_local_messages_cache\n+    test/rosbag2_cpp/test_transient_local_messages_cache.cpp)\n+  if(TARGET test_transient_local_messages_cache)\n+    target_link_libraries(test_transient_local_messages_cache ${PROJECT_NAME})\n+  endif()\n+\n   # If compiling with gcc, run this test with sanitizers enabled\n   ament_add_gmock(test_ros2_message\n     test/rosbag2_cpp/types/test_ros2_message.cpp"
+        },
+        {
+          "sha": "7c8fa3ba1b19715ae9b083f22364d48efc505a35",
+          "filename": "rosbag2_cpp/include/rosbag2_cpp/cache/transient_local_messages_cache.hpp",
+          "status": "added",
+          "additions": 94,
+          "deletions": 0,
+          "changes": 94,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_cpp%2Finclude%2Frosbag2_cpp%2Fcache%2Ftransient_local_messages_cache.hpp",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_cpp%2Finclude%2Frosbag2_cpp%2Fcache%2Ftransient_local_messages_cache.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_cpp%2Finclude%2Frosbag2_cpp%2Fcache%2Ftransient_local_messages_cache.hpp?ref=be0c6f47701b28814d2458ec8fcd58f244c20d84",
+          "patch": "@@ -0,0 +1,94 @@\n+// Copyright 2026 Dexory\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#ifndef ROSBAG2_CPP__CACHE__TRANSIENT_LOCAL_MESSAGES_CACHE_HPP_\n+#define ROSBAG2_CPP__CACHE__TRANSIENT_LOCAL_MESSAGES_CACHE_HPP_\n+\n+#include <cstddef>\n+#include <deque>\n+#include <memory>\n+#include <mutex>\n+#include <string>\n+#include <unordered_map>\n+#include <vector>\n+\n+#include \"rosbag2_cpp/visibility_control.hpp\"\n+#include \"rosbag2_storage/serialized_bag_message.hpp\"\n+\n+namespace rosbag2_cpp\n+{\n+namespace cache\n+{\n+\n+/// \\brief Thread-safe cache for transient-local messages with per-topic FIFO queues.\n+///\n+/// Maintains per-topic circular queues of the last N messages, where N is a configurable\n+/// depth per topic. Used to prepend transient-local messages on bag splits and snapshots.\n+class ROSBAG2_CPP_PUBLIC TransientLocalMessagesCache\n+{\n+public:\n+  /// \\brief Add a topic to the cache with a specified queue depth.\n+  /// If the topic already exists, its queue depth will be updated. If the new depth is smaller\n+  /// than the current number of cached messages, the oldest messages will be discarded.\n+  /// \\param topic_name The name of the topic.\n+  /// \\param queue_depth The maximum number of messages to store for this topic.\n+  /// \\throws std::invalid_argument if the queue depth is zero.\n+  void add_topic(const std::string & topic_name, size_t queue_depth);\n+\n+  /// \\brief Remove a topic and all its cached messages from the cache.\n+  /// \\param topic_name The name of the topic to remove. No-op if the topic does not exist.\n+  void remove_topic(const std::string & topic_name);\n+\n+  /// \\brief Check whether a topic is registered in the cache.\n+  /// \\param topic_name The name of the topic.\n+  /// \\return true if the topic exists in the cache, false otherwise.\n+  bool has_topic(const std::string & topic_name) const;\n+\n+  /// \\brief Push a message into the cache for a given topic.\n+  /// If the queue is full, the oldest message will be discarded.\n+  /// \\param topic_name The name of the topic.\n+  /// \\param message The serialized message to cache.\n+  /// \\throws std::runtime_error if the topic has not been registered via add_topic().\n+  void push(\n+    const std::string & topic_name,\n+    rosbag2_storage::SerializedBagMessageConstSharedPtr message);\n+\n+  /// \\brief Retrieve all cached messages across all topics, sorted by timestamp.\n+  /// Messages are sorted by recv_timestamp first, then send_timestamp, then topic_name.\n+  /// \\return A vector of cached messages sorted by timestamp.\n+  std::vector<rosbag2_storage::SerializedBagMessageConstSharedPtr>\n+  get_messages_sorted_by_timestamp() const;\n+\n+  /// \\brief Clear all cached messages from all topics without removing the topic registrations.\n+  void clear();\n+\n+  /// \\brief Get the total number of cached messages across all topics.\n+  /// \\return The total number of cached messages.\n+  size_t size() const;\n+\n+private:\n+  struct TopicQueue\n+  {\n+    size_t max_depth{0};\n+    std::deque<rosbag2_storage::SerializedBagMessageConstSharedPtr> messages;\n+  };\n+\n+  mutable std::mutex mutex_;\n+  std::unordered_map<std::string, TopicQueue> topic_queues_;\n+};\n+\n+}  // namespace cache\n+}  // namespace rosbag2_cpp\n+\n+#endif  // ROSBAG2_CPP__CACHE__TRANSIENT_LOCAL_MESSAGES_CACHE_HPP_"
+        },
+        {
+          "sha": "3dc4810e643c76a008a092e017563c56da626525",
+          "filename": "rosbag2_cpp/src/rosbag2_cpp/cache/transient_local_messages_cache.cpp",
+          "status": "added",
+          "additions": 117,
+          "deletions": 0,
+          "changes": 117,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_cpp%2Fsrc%2Frosbag2_cpp%2Fcache%2Ftransient_local_messages_cache.cpp",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_cpp%2Fsrc%2Frosbag2_cpp%2Fcache%2Ftransient_local_messages_cache.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_cpp%2Fsrc%2Frosbag2_cpp%2Fcache%2Ftransient_local_messages_cache.cpp?ref=be0c6f47701b28814d2458ec8fcd58f244c20d84",
+          "patch": "@@ -0,0 +1,117 @@\n+// Copyright 2026 Dexory\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#include \"rosbag2_cpp/cache/transient_local_messages_cache.hpp\"\n+\n+#include <algorithm>\n+#include <stdexcept>\n+#include <utility>\n+\n+namespace rosbag2_cpp\n+{\n+namespace cache\n+{\n+\n+void TransientLocalMessagesCache::add_topic(const std::string & topic_name, size_t queue_depth)\n+{\n+  if (queue_depth == 0) {\n+    throw std::invalid_argument(\"Transient-local queue depth must be greater than 0\");\n+  }\n+\n+  std::lock_guard<std::mutex> lock(mutex_);\n+  auto & topic_queue = topic_queues_[topic_name];\n+  topic_queue.max_depth = queue_depth;\n+  while (topic_queue.messages.size() > topic_queue.max_depth) {\n+    topic_queue.messages.pop_front();\n+  }\n+}\n+\n+void TransientLocalMessagesCache::remove_topic(const std::string & topic_name)\n+{\n+  std::lock_guard<std::mutex> lock(mutex_);\n+  topic_queues_.erase(topic_name);\n+}\n+\n+bool TransientLocalMessagesCache::has_topic(const std::string & topic_name) const\n+{\n+  std::lock_guard<std::mutex> lock(mutex_);\n+  return topic_queues_.count(topic_name) > 0;\n+}\n+\n+void TransientLocalMessagesCache::push(\n+  const std::string & topic_name,\n+  rosbag2_storage::SerializedBagMessageConstSharedPtr message)\n+{\n+  std::lock_guard<std::mutex> lock(mutex_);\n+  auto it = topic_queues_.find(topic_name);\n+  if (it == topic_queues_.end()) {\n+    throw std::runtime_error(\n+            \"Cannot push message to unregistered topic '\" + topic_name +\n+            \"'. Call add_topic() first.\");\n+  }\n+\n+  auto & queue = it->second;\n+  queue.messages.push_back(std::move(message));\n+  while (queue.messages.size() > queue.max_depth) {\n+    queue.messages.pop_front();\n+  }\n+}\n+\n+std::vector<rosbag2_storage::SerializedBagMessageConstSharedPtr>\n+TransientLocalMessagesCache::get_messages_sorted_by_timestamp() const\n+{\n+  std::vector<rosbag2_storage::SerializedBagMessageConstSharedPtr> messages;\n+  messages.reserve(this->size());\n+  {\n+    std::lock_guard<std::mutex> lock(mutex_);\n+    for (const auto & [_, topic_queue] : topic_queues_) {\n+      messages.insert(messages.end(), topic_queue.messages.begin(), topic_queue.messages.end());\n+    }\n+  }\n+\n+  std::stable_sort(\n+    messages.begin(), messages.end(),\n+    [](const auto & left, const auto & right) {\n+      if (left->recv_timestamp != right->recv_timestamp) {\n+        return left->recv_timestamp < right->recv_timestamp;\n+      }\n+      if (left->send_timestamp != right->send_timestamp) {\n+        return left->send_timestamp < right->send_timestamp;\n+      }\n+      return left->topic_name < right->topic_name;\n+    });\n+\n+  return messages;\n+}\n+\n+void TransientLocalMessagesCache::clear()\n+{\n+  std::lock_guard<std::mutex> lock(mutex_);\n+  for (auto & [_, topic_queue] : topic_queues_) {\n+    topic_queue.messages.clear();\n+  }\n+}\n+\n+size_t TransientLocalMessagesCache::size() const\n+{\n+  std::lock_guard<std::mutex> lock(mutex_);\n+  size_t total_size = 0;\n+  for (const auto & [_, topic_queue] : topic_queues_) {\n+    total_size += topic_queue.messages.size();\n+  }\n+  return total_size;\n+}\n+\n+}  // namespace cache\n+}  // namespace rosbag2_cpp"
+        },
+        {
+          "sha": "3584dedacaf60f95cfa00db52550d192863dd7da",
+          "filename": "rosbag2_cpp/test/rosbag2_cpp/test_transient_local_messages_cache.cpp",
+          "status": "added",
+          "additions": 84,
+          "deletions": 0,
+          "changes": 84,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_cpp%2Ftest%2Frosbag2_cpp%2Ftest_transient_local_messages_cache.cpp",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_cpp%2Ftest%2Frosbag2_cpp%2Ftest_transient_local_messages_cache.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_cpp%2Ftest%2Frosbag2_cpp%2Ftest_transient_local_messages_cache.cpp?ref=be0c6f47701b28814d2458ec8fcd58f244c20d84",
+          "patch": "@@ -0,0 +1,84 @@\n+// Copyright 2026 Dexory\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#include <gmock/gmock.h>\n+\n+#include <memory>\n+#include <string>\n+#include <vector>\n+\n+#include \"rosbag2_cpp/cache/transient_local_messages_cache.hpp\"\n+#include \"rosbag2_storage/serialized_bag_message.hpp\"\n+\n+using namespace testing;  // NOLINT\n+\n+namespace\n+{\n+std::shared_ptr<rosbag2_storage::SerializedBagMessage> make_message(\n+  const std::string & topic,\n+  rcutils_time_point_value_t recv_timestamp,\n+  rcutils_time_point_value_t send_timestamp)\n+{\n+  auto message = std::make_shared<rosbag2_storage::SerializedBagMessage>();\n+  message->topic_name = topic;\n+  message->recv_timestamp = recv_timestamp;\n+  message->send_timestamp = send_timestamp;\n+  return message;\n+}\n+}  // namespace\n+\n+TEST(TransientLocalMessagesCacheTest, keeps_only_last_n_messages_per_topic)\n+{\n+  rosbag2_cpp::cache::TransientLocalMessagesCache cache;\n+  cache.add_topic(\"/map\", 2);\n+\n+  cache.push(\"/map\", make_message(\"/map\", 1, 1));\n+  cache.push(\"/map\", make_message(\"/map\", 2, 2));\n+  cache.push(\"/map\", make_message(\"/map\", 3, 3));\n+\n+  auto messages = cache.get_messages_sorted_by_timestamp();\n+  ASSERT_THAT(messages.size(), Eq(2u));\n+  EXPECT_THAT(messages[0]->recv_timestamp, Eq(2));\n+  EXPECT_THAT(messages[1]->recv_timestamp, Eq(3));\n+}\n+\n+TEST(TransientLocalMessagesCacheTest, returns_messages_sorted_across_topics)\n+{\n+  rosbag2_cpp::cache::TransientLocalMessagesCache cache;\n+  cache.add_topic(\"/tf_static\", 2);\n+  cache.add_topic(\"/map\", 2);\n+\n+  cache.push(\"/tf_static\", make_message(\"/tf_static\", 30, 30));\n+  cache.push(\"/map\", make_message(\"/map\", 10, 10));\n+  cache.push(\"/tf_static\", make_message(\"/tf_static\", 20, 20));\n+\n+  auto messages = cache.get_messages_sorted_by_timestamp();\n+  ASSERT_THAT(messages.size(), Eq(3u));\n+  EXPECT_THAT(messages[0]->recv_timestamp, Eq(10));\n+  EXPECT_THAT(messages[1]->recv_timestamp, Eq(20));\n+  EXPECT_THAT(messages[2]->recv_timestamp, Eq(30));\n+}\n+\n+TEST(TransientLocalMessagesCacheTest, throws_on_push_to_unregistered_topic)\n+{\n+  rosbag2_cpp::cache::TransientLocalMessagesCache cache;\n+  cache.add_topic(\"/tf_static\", 1);\n+\n+  EXPECT_THROW(\n+    cache.push(\"/map\", make_message(\"/map\", 1, 1)),\n+    std::runtime_error);\n+\n+  auto messages = cache.get_messages_sorted_by_timestamp();\n+  EXPECT_THAT(messages, IsEmpty());\n+}"
+        },
+        {
+          "sha": "0f27160686f9097582fb3863ab2d44c230a239e0",
+          "filename": "rosbag2_storage/include/rosbag2_storage/yaml.hpp",
+          "status": "modified",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_storage%2Finclude%2Frosbag2_storage%2Fyaml.hpp",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_storage%2Finclude%2Frosbag2_storage%2Fyaml.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_storage%2Finclude%2Frosbag2_storage%2Fyaml.hpp?ref=be0c6f47701b28814d2458ec8fcd58f244c20d84",
+          "patch": "@@ -78,6 +78,27 @@ struct convert<std::unordered_map<std::string, std::string>>\n   }\n };\n \n+template<>\n+struct convert<std::unordered_map<std::string, size_t>>\n+{\n+  static Node encode(const std::unordered_map<std::string, size_t> & map)\n+  {\n+    Node node;\n+    for (const auto & it : map) {\n+      node[it.first] = it.second;\n+    }\n+    return node;\n+  }\n+\n+  static bool decode(const Node & node, std::unordered_map<std::string, size_t> & map)\n+  {\n+    for (YAML::const_iterator it = node.begin(); it != node.end(); ++it) {\n+      map.emplace(it->first.as<std::string>(), it->second.as<size_t>());\n+    }\n+    return true;\n+  }\n+};\n+\n template<>\n struct convert<rclcpp::Duration>\n {"
+        },
+        {
+          "sha": "7163b141286c37630c8b0ed56b7b6d417cf4f158",
+          "filename": "rosbag2_transport/include/rosbag2_transport/record_options.hpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_transport%2Finclude%2Frosbag2_transport%2Frecord_options.hpp",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_transport%2Finclude%2Frosbag2_transport%2Frecord_options.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_transport%2Finclude%2Frosbag2_transport%2Frecord_options.hpp?ref=be0c6f47701b28814d2458ec8fcd58f244c20d84",
+          "patch": "@@ -91,6 +91,10 @@ struct RecordOptions\n   /// than or equal to 0 and less than or equal to 1000.\n   float statistics_max_publishing_rate = 1.0f;\n \n+  /// \\brief Per-topic retention depth for repeating transient-local messages on split/snapshot.\n+  /// Empty map disables the feature.\n+  std::unordered_map<std::string, size_t> repeat_transient_local_messages{};\n+\n   /// Note: Please don't forget to update the YAML serialization and deserialization logic in\n   /// `record_options.cpp` and the test case `test_yaml_serialization_deserialization`\n   /// in `test_record_options.cpp` when updating the fields in RecordOptions."
+        },
+        {
+          "sha": "7fa2152c1bc718c6ef7d83d6ec771a8685f89641",
+          "filename": "rosbag2_transport/src/rosbag2_transport/record_options.cpp",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 2,
+          "changes": 7,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_transport%2Fsrc%2Frosbag2_transport%2Frecord_options.cpp",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_transport%2Fsrc%2Frosbag2_transport%2Frecord_options.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_transport%2Fsrc%2Frosbag2_transport%2Frecord_options.cpp?ref=be0c6f47701b28814d2458ec8fcd58f244c20d84",
+          "patch": "@@ -39,7 +39,7 @@ Node convert<rosbag2_transport::RecordOptions>::encode(\n     compression_threads_priority, topic_qos_profile_overrides,\n     include_hidden_topics, include_unpublished_topics, ignore_leaf_topics,\n     start_paused, use_sim_time, static_topics_uri, disable_keyboard_controls,\n-    statistics_max_publishing_rate] = record_options;\n+    statistics_max_publishing_rate, repeat_transient_local_messages] = record_options;\n   Node node;\n   node[\"all_topics\"] = all_topics;\n   node[\"all_services\"] = all_services;\n@@ -75,6 +75,7 @@ Node convert<rosbag2_transport::RecordOptions>::encode(\n   node[\"static_topics_uri\"] = static_topics_uri;\n   node[\"disable_keyboard_controls\"] = disable_keyboard_controls;\n   node[\"statistics_max_publishing_rate\"] = statistics_max_publishing_rate;\n+  node[\"repeat_transient_local_messages\"] = repeat_transient_local_messages;\n   return node;\n }\n \n@@ -94,7 +95,7 @@ bool convert<rosbag2_transport::RecordOptions>::decode(\n     compression_threads_priority, topic_qos_profile_overrides,\n     include_hidden_topics, include_unpublished_topics, ignore_leaf_topics,\n     start_paused, use_sim_time, static_topics_uri, disable_keyboard_controls,\n-    statistics_max_publishing_rate] = record_options;\n+    statistics_max_publishing_rate, repeat_transient_local_messages] = record_options;\n \n   optional_assign<bool>(node, \"all_topics\", all_topics);\n   optional_assign<bool>(node, \"all_services\", all_services);\n@@ -152,6 +153,8 @@ bool convert<rosbag2_transport::RecordOptions>::decode(\n   optional_assign<std::string>(node, \"static_topics_uri\", static_topics_uri);\n   optional_assign<bool>(node, \"disable_keyboard_controls\", disable_keyboard_controls);\n   optional_assign<float>(node, \"statistics_max_publishing_rate\", statistics_max_publishing_rate);\n+  optional_assign<std::unordered_map<std::string, size_t>>(\n+    node, \"repeat_transient_local_messages\", repeat_transient_local_messages);\n   return true;\n }\n "
+        },
+        {
+          "sha": "3b101b1539e87876ed5aa7dbb21805a101c8a391",
+          "filename": "rosbag2_transport/test/rosbag2_transport/test_record_options.cpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_transport%2Ftest%2Frosbag2_transport%2Ftest_record_options.cpp",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/be0c6f47701b28814d2458ec8fcd58f244c20d84/rosbag2_transport%2Ftest%2Frosbag2_transport%2Ftest_record_options.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_transport%2Ftest%2Frosbag2_transport%2Ftest_record_options.cpp?ref=be0c6f47701b28814d2458ec8fcd58f244c20d84",
+          "patch": "@@ -56,6 +56,7 @@ TEST(record_options, test_yaml_serialization_deserialization)\n   original.static_topics_uri = \"/static/topics.yaml\";\n   original.disable_keyboard_controls = true;\n   original.statistics_max_publishing_rate = 5.0f;\n+  original.repeat_transient_local_messages = {{\"/map\", 1}, {\"/tf_static\", 5}};\n \n   auto node = YAML::convert<rosbag2_transport::RecordOptions>::encode(original);\n \n@@ -97,6 +98,7 @@ TEST(record_options, test_yaml_serialization_deserialization)\n   CHECK(use_sim_time);\n   CHECK(static_topics_uri);\n   CHECK(disable_keyboard_controls);\n+  CHECK(repeat_transient_local_messages);\n   #undef CHECK\n   ASSERT_FLOAT_EQ(original.statistics_max_publishing_rate,\n                   reconstructed.statistics_max_publishing_rate);"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-05-16T14:25:14Z",
+      "sha": "9d4e258e16b7a2a06395603114b503ade2b07edc",
+      "message": "Update troubleshooting reference to index.ros.org (#120)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "f8087f749488a21f8d10c9f104b118d571890caa",
+          "filename": "rosbag2_transport/rosbag2_transport/__init__.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/rosbag2/blob/9d4e258e16b7a2a06395603114b503ade2b07edc/rosbag2_transport%2Frosbag2_transport%2F__init__.py",
+          "raw_url": "https://github.com/ros2/rosbag2/raw/9d4e258e16b7a2a06395603114b503ade2b07edc/rosbag2_transport%2Frosbag2_transport%2F__init__.py",
+          "contents_url": "https://api.github.com/repos/ros2/rosbag2/contents/rosbag2_transport%2Frosbag2_transport%2F__init__.py?ref=9d4e258e16b7a2a06395603114b503ade2b07edc",
+          "patch": "@@ -24,7 +24,8 @@ def _import(name):\n             e.msg += \\\n                 \"\\nThe C extension '%s' failed to be imported while being present on the system.\" \\\n                 \" Please refer to '%s' for possible solutions\" % \\\n-                (e.path, 'https://github.com/ros2/ros2/wiki/Rclpy-Import-error-hint')\n+                (e.path, 'https://index.ros.org/doc/ros2/Troubleshooting/'\n+                         '#import-failing-even-with-library-present-on-the-system')\n         raise\n \n "
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T12:41:59Z",
+    "fetched_at": "2026-10-12T15:21:26Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "tier4",
@@ -8,6 +8,276 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4544132852,
+      "number": 612,
+      "state": "closed",
+      "title": "ci(deploy-docs): remove pull_request_target-triggered docs deployment",
+      "created_at": "2026-09-16T05:02:08Z",
+      "closed_at": "2026-09-16T06:46:02Z",
+      "merged_at": "2026-09-16T06:46:02Z",
+      "user": "interimadd"
+    },
+    {
+      "id": 4392029745,
+      "number": 611,
+      "state": "open",
+      "title": "fix: jazzy empty callback group filter",
+      "created_at": "2026-08-29T14:38:10Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "xygyo77"
+    },
+    {
+      "id": 4345807790,
+      "number": 610,
+      "state": "open",
+      "title": "chore: set ci to jazzy",
+      "created_at": "2026-08-24T06:05:13Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "xygyo77"
+    },
+    {
+      "id": 4263286547,
+      "number": 609,
+      "state": "open",
+      "title": "fix: remove setuptools in requirements.txt",
+      "created_at": "2026-08-12T14:40:55Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "xygyo77"
+    },
+    {
+      "id": 4184366897,
+      "number": 608,
+      "state": "open",
+      "title": "chore(deps): bump actions/checkout from 3 to 7",
+      "created_at": "2026-08-01T15:22:20Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4154562509,
+      "number": 607,
+      "state": "open",
+      "title": "chore: sync files",
+      "created_at": "2026-07-28T19:31:42Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "system-tools-actions-public[bot]"
+    },
+    {
+      "id": 4105182136,
+      "number": 606,
+      "state": "closed",
+      "title": "fix: add a maintainer for the build farm",
+      "created_at": "2026-07-22T04:32:03Z",
+      "closed_at": "2026-07-22T05:36:51Z",
+      "merged_at": "2026-07-22T05:36:51Z",
+      "user": "miyakoshi-dev"
+    },
+    {
+      "id": 3932686820,
+      "number": 605,
+      "state": "closed",
+      "title": "fix: sync-files ci error",
+      "created_at": "2026-06-25T05:00:46Z",
+      "closed_at": "2026-06-25T05:35:42Z",
+      "merged_at": "2026-06-25T05:35:42Z",
+      "user": "xygyo77"
+    },
+    {
+      "id": 3904526786,
+      "number": 604,
+      "state": "closed",
+      "title": "fix: require tag:deploy-docs label only for doc-related PRs",
+      "created_at": "2026-06-20T17:26:01Z",
+      "closed_at": "2026-06-22T18:02:02Z",
+      "merged_at": "2026-06-22T18:02:02Z",
+      "user": "xygyo77"
+    },
+    {
+      "id": 3904182092,
+      "number": 603,
+      "state": "closed",
+      "title": "chore: fix mypy error for update to bokeh 3.8.2",
+      "created_at": "2026-06-20T15:35:38Z",
+      "closed_at": "2026-06-22T05:53:01Z",
+      "merged_at": "2026-06-22T05:53:01Z",
+      "user": "xygyo77"
+    },
+    {
+      "id": 3892326138,
+      "number": 602,
+      "state": "closed",
+      "title": "fix: update dependencies for security (bokeh, mkdocs-markdown)",
+      "created_at": "2026-06-18T14:54:47Z",
+      "closed_at": "2026-06-19T03:51:30Z",
+      "merged_at": "2026-06-19T03:51:30Z",
+      "user": "xygyo77"
+    },
+    {
+      "id": 3882440489,
+      "number": 601,
+      "state": "closed",
+      "title": "fix: add reorder-versions.yaml to workflow from autoware-documentation",
+      "created_at": "2026-06-17T09:53:14Z",
+      "closed_at": "2026-06-18T03:46:37Z",
+      "merged_at": "2026-06-18T03:46:37Z",
+      "user": "xygyo77"
+    },
+    {
+      "id": 3873254686,
+      "number": 600,
+      "state": "closed",
+      "title": "chore: stop sync-files sync to resolve YAML configuration conflicts",
+      "created_at": "2026-06-16T05:57:16Z",
+      "closed_at": "2026-06-17T05:07:14Z",
+      "merged_at": "2026-06-17T05:07:14Z",
+      "user": "xygyo77"
+    },
+    {
+      "id": 3842231263,
+      "number": 599,
+      "state": "closed",
+      "title": "chore: sync files",
+      "created_at": "2026-06-10T19:49:09Z",
+      "closed_at": "2026-06-12T19:40:46Z",
+      "merged_at": null,
+      "user": "system-tools-actions-public[bot]"
+    },
+    {
+      "id": 3841371608,
+      "number": 598,
+      "state": "closed",
+      "title": "chore: comment out deploy-docs.yaml configuration",
+      "created_at": "2026-06-10T17:27:08Z",
+      "closed_at": "2026-06-12T03:29:21Z",
+      "merged_at": "2026-06-12T03:29:21Z",
+      "user": "xygyo77"
+    },
+    {
+      "id": 3841106202,
+      "number": 597,
+      "state": "closed",
+      "title": "chore: update caret role dependencies",
+      "created_at": "2026-06-10T16:44:01Z",
+      "closed_at": "2026-06-12T03:48:44Z",
+      "merged_at": "2026-06-12T03:48:44Z",
+      "user": "xygyo77"
+    },
+    {
+      "id": 3834143197,
+      "number": 596,
+      "state": "closed",
+      "title": "chore: sync files",
+      "created_at": "2026-06-09T19:42:38Z",
+      "closed_at": "2026-06-10T03:44:35Z",
+      "merged_at": null,
+      "user": "system-tools-actions-public[bot]"
+    },
+    {
+      "id": 3821494440,
+      "number": 595,
+      "state": "closed",
+      "title": "fix(ci): remove duplicated keys and non-existent reorder-versions call",
+      "created_at": "2026-06-08T06:22:51Z",
+      "closed_at": "2026-06-08T21:56:53Z",
+      "merged_at": "2026-06-08T21:56:53Z",
+      "user": "xygyo77"
+    },
+    {
+      "id": 3803616033,
+      "number": 594,
+      "state": "closed",
+      "title": "chore: update version to v0.7.3",
+      "created_at": "2026-06-04T14:14:40Z",
+      "closed_at": "2026-06-09T08:19:48Z",
+      "merged_at": "2026-06-09T08:19:48Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 3777282785,
+      "number": 593,
+      "state": "closed",
+      "title": "chore: sync files",
+      "created_at": "2026-05-31T19:31:47Z",
+      "closed_at": "2026-06-08T05:56:26Z",
+      "merged_at": "2026-06-08T05:56:26Z",
+      "user": "system-tools-actions-public[bot]"
+    },
+    {
+      "id": 3740493324,
+      "number": 592,
+      "state": "closed",
+      "title": "fix: restrict pandas to <2.2 to prevent environment conflicts with numpy 2.x",
+      "created_at": "2026-05-25T07:40:29Z",
+      "closed_at": "2026-05-27T03:39:48Z",
+      "merged_at": "2026-05-27T03:39:48Z",
+      "user": "xygyo77"
+    },
+    {
+      "id": 3496301043,
+      "number": 591,
+      "state": "closed",
+      "title": "chore: update version to v0.7.2",
+      "created_at": "2026-04-07T05:55:06Z",
+      "closed_at": "2026-04-08T03:12:07Z",
+      "merged_at": "2026-04-08T03:12:07Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 3490471286,
+      "number": 590,
+      "state": "closed",
+      "title": "chore: fix singleton mypy",
+      "created_at": "2026-04-05T14:04:39Z",
+      "closed_at": "2026-04-06T01:48:21Z",
+      "merged_at": "2026-04-06T01:48:21Z",
+      "user": "xygyo77"
+    },
+    {
+      "id": 3481066274,
+      "number": 589,
+      "state": "closed",
+      "title": "chore: dummy changes",
+      "created_at": "2026-04-02T08:26:59Z",
+      "closed_at": "2026-04-02T08:34:01Z",
+      "merged_at": null,
+      "user": "iwatake2222"
+    },
+    {
+      "id": 3480841681,
+      "number": 588,
+      "state": "closed",
+      "title": "fix: handle pd.NA in node_id comparison to avoid TypeError",
+      "created_at": "2026-04-02T07:29:07Z",
+      "closed_at": "2026-04-06T03:13:50Z",
+      "merged_at": "2026-04-06T03:13:50Z",
+      "user": "iwatake2222"
+    },
+    {
+      "id": 3408969840,
+      "number": 587,
+      "state": "closed",
+      "title": "feat: add agnocast node tracepoints",
+      "created_at": "2026-03-17T11:06:23Z",
+      "closed_at": "2026-03-24T05:24:43Z",
+      "merged_at": "2026-03-24T05:24:42Z",
+      "user": "kobayu858"
+    },
+    {
+      "id": 3371865875,
+      "number": 586,
+      "state": "closed",
+      "title": "chore: update version to v0.7.1",
+      "created_at": "2026-03-09T07:04:27Z",
+      "closed_at": "2026-03-10T08:12:06Z",
+      "merged_at": "2026-03-10T08:12:06Z",
+      "user": "github-actions[bot]"
+    },
     {
       "id": 3261560115,
       "number": 585,
@@ -51,10 +321,10 @@
     {
       "id": 3128805886,
       "number": 581,
-      "state": "open",
+      "state": "closed",
       "title": "chore(deps): bump actions/cache from 4 to 5",
       "created_at": "2025-12-24T15:02:52Z",
-      "closed_at": null,
+      "closed_at": "2026-07-28T08:07:57Z",
       "merged_at": null,
       "user": "dependabot[bot]"
     },
@@ -471,10 +741,10 @@
     {
       "id": 2136662005,
       "number": 539,
-      "state": "open",
+      "state": "closed",
       "title": "ci(pre-commit): autoupdate",
       "created_at": "2024-10-21T17:30:23Z",
-      "closed_at": null,
+      "closed_at": "2026-07-28T08:07:45Z",
       "merged_at": null,
       "user": "pre-commit-ci[bot]"
     },
@@ -1491,11 +1761,11 @@
     {
       "id": 1609665218,
       "number": 437,
-      "state": "open",
+      "state": "closed",
       "title": "chore: sync files",
       "created_at": "2023-11-20T19:04:28Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-05-28T02:47:10Z",
+      "merged_at": "2026-05-28T02:47:10Z",
       "user": "system-tools-actions-public[bot]"
     },
     {
@@ -1856,7 +2126,7 @@
       "created_at": "2023-10-18T02:34:08Z",
       "closed_at": "2023-10-23T07:18:49Z",
       "merged_at": "2023-10-23T07:18:49Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 1561152836,
@@ -2186,7 +2456,7 @@
       "created_at": "2023-09-28T05:19:34Z",
       "closed_at": "2023-10-05T04:14:06Z",
       "merged_at": "2023-10-05T04:14:06Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1532957890,
@@ -2236,7 +2506,7 @@
       "created_at": "2023-09-26T04:13:43Z",
       "closed_at": "2023-09-26T09:10:02Z",
       "merged_at": "2023-09-26T09:10:02Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1529441359,
@@ -2526,7 +2796,7 @@
       "created_at": "2023-09-08T09:57:58Z",
       "closed_at": "2023-09-08T10:09:58Z",
       "merged_at": "2023-09-08T10:09:58Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1504895857,
@@ -2586,7 +2856,7 @@
       "created_at": "2023-09-01T08:42:47Z",
       "closed_at": "2023-09-04T00:04:37Z",
       "merged_at": "2023-09-04T00:04:37Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1498224322,
@@ -3096,7 +3366,7 @@
       "created_at": "2023-03-30T05:29:35Z",
       "closed_at": "2023-03-31T00:25:25Z",
       "merged_at": "2023-03-31T00:25:25Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1295626747,
@@ -3106,7 +3376,7 @@
       "created_at": "2023-03-30T05:12:14Z",
       "closed_at": "2023-03-30T07:17:43Z",
       "merged_at": "2023-03-30T07:17:43Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1291845612,
@@ -3176,7 +3446,7 @@
       "created_at": "2023-03-10T07:41:53Z",
       "closed_at": "2023-03-15T00:24:44Z",
       "merged_at": "2023-03-15T00:24:44Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1269064855,
@@ -3266,7 +3536,7 @@
       "created_at": "2023-02-10T05:12:47Z",
       "closed_at": "2023-02-15T01:49:04Z",
       "merged_at": "2023-02-15T01:49:04Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1230041973,
@@ -3296,7 +3566,7 @@
       "created_at": "2023-02-02T10:08:00Z",
       "closed_at": "2023-02-03T06:47:38Z",
       "merged_at": "2023-02-03T06:47:38Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1222574683,
@@ -3336,7 +3606,7 @@
       "created_at": "2023-01-24T11:51:16Z",
       "closed_at": "2023-01-25T00:03:49Z",
       "merged_at": "2023-01-25T00:03:49Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1212788055,
@@ -3646,7 +3916,7 @@
       "created_at": "2022-12-08T06:30:27Z",
       "closed_at": "2022-12-12T04:48:57Z",
       "merged_at": "2022-12-12T04:48:57Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1142287364,
@@ -3926,7 +4196,7 @@
       "created_at": "2022-11-04T06:41:14Z",
       "closed_at": "2022-11-06T22:52:26Z",
       "merged_at": "2022-11-06T22:52:26Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1110404261,
@@ -3966,7 +4236,7 @@
       "created_at": "2022-11-01T06:10:19Z",
       "closed_at": "2022-11-01T06:19:54Z",
       "merged_at": "2022-11-01T06:19:54Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1106143364,
@@ -4146,7 +4416,7 @@
       "created_at": "2022-10-18T06:31:40Z",
       "closed_at": "2022-10-31T10:32:44Z",
       "merged_at": "2022-10-31T10:32:44Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 1089723718,
@@ -4276,7 +4546,7 @@
       "created_at": "2022-09-27T09:16:27Z",
       "closed_at": "2022-09-27T09:22:05Z",
       "merged_at": "2022-09-27T09:22:05Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1067579007,
@@ -4436,7 +4706,7 @@
       "created_at": "2022-09-14T08:50:21Z",
       "closed_at": "2022-09-21T07:03:20Z",
       "merged_at": "2022-09-21T07:03:20Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 1054016052,
@@ -4496,7 +4766,7 @@
       "created_at": "2022-09-08T05:12:13Z",
       "closed_at": "2022-09-08T05:51:25Z",
       "merged_at": "2022-09-08T05:51:25Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1048319929,
@@ -4506,7 +4776,7 @@
       "created_at": "2022-09-07T06:29:03Z",
       "closed_at": "2022-09-12T23:24:39Z",
       "merged_at": "2022-09-12T23:24:39Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 1048222336,
@@ -4586,7 +4856,7 @@
       "created_at": "2022-09-02T04:12:06Z",
       "closed_at": "2022-09-05T03:21:45Z",
       "merged_at": "2022-09-05T03:21:45Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 1044462478,
@@ -4666,7 +4936,7 @@
       "created_at": "2022-08-22T10:12:35Z",
       "closed_at": "2022-08-23T06:16:29Z",
       "merged_at": "2022-08-23T06:16:29Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1032308066,
@@ -4696,7 +4966,7 @@
       "created_at": "2022-08-09T07:40:33Z",
       "closed_at": "2022-08-12T01:16:16Z",
       "merged_at": "2022-08-12T01:16:16Z",
-      "user": "takeshi-iwanari"
+      "user": "ghost"
     },
     {
       "id": 1019895849,
@@ -4886,7 +5156,7 @@
       "created_at": "2022-07-19T07:44:43Z",
       "closed_at": "2022-07-24T10:08:24Z",
       "merged_at": "2022-07-24T10:08:24Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 998536146,
@@ -4906,7 +5176,7 @@
       "created_at": "2022-07-16T15:35:02Z",
       "closed_at": "2022-07-19T07:43:43Z",
       "merged_at": null,
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 997600390,
@@ -4996,7 +5266,7 @@
       "created_at": "2022-06-30T06:13:09Z",
       "closed_at": "2022-07-05T01:35:51Z",
       "merged_at": "2022-07-05T01:35:51Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 980822178,
@@ -5016,7 +5286,7 @@
       "created_at": "2022-06-27T07:40:54Z",
       "closed_at": "2022-06-30T05:54:47Z",
       "merged_at": "2022-06-30T05:54:47Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 979502139,
@@ -5256,7 +5526,7 @@
       "created_at": "2022-05-27T02:40:40Z",
       "closed_at": "2022-06-01T10:15:23Z",
       "merged_at": "2022-06-01T10:15:23Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 946198480,
@@ -5336,7 +5606,7 @@
       "created_at": "2022-05-18T02:10:18Z",
       "closed_at": "2022-05-23T09:27:57Z",
       "merged_at": "2022-05-23T09:27:57Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 938398422,
@@ -5346,7 +5616,7 @@
       "created_at": "2022-05-17T07:02:18Z",
       "closed_at": "2022-05-17T07:06:31Z",
       "merged_at": null,
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 938364841,
@@ -5576,7 +5846,7 @@
       "created_at": "2022-03-03T02:37:33Z",
       "closed_at": "2022-03-07T07:09:56Z",
       "merged_at": "2022-03-07T07:09:56Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 867553625,
@@ -5616,7 +5886,7 @@
       "created_at": "2021-12-15T09:40:47Z",
       "closed_at": "2021-12-20T05:10:19Z",
       "merged_at": "2021-12-20T05:10:19Z",
-      "user": "bopeng-saitama"
+      "user": "ver033"
     },
     {
       "id": 802069734,

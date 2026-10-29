@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:05:31Z",
+    "fetched_at": "2026-10-12T15:05:17Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "introlab",
@@ -8,6 +8,276 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4822688099,
+      "number": 1464,
+      "state": "open",
+      "title": "Stereo exposure compensation",
+      "created_at": "2026-10-11T21:59:43Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "matlabbe"
+    },
+    {
+      "id": 4815792313,
+      "number": 1463,
+      "state": "open",
+      "title": "icp_odometry IMU deskewing",
+      "created_at": "2026-10-11T01:34:06Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "matlabbe"
+    },
+    {
+      "id": 4736749409,
+      "number": 1462,
+      "state": "closed",
+      "title": "rtabmap_demos tests and docs",
+      "created_at": "2026-10-04T18:49:28Z",
+      "closed_at": "2026-10-10T19:23:49Z",
+      "merged_at": "2026-10-10T19:23:49Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4729980310,
+      "number": 1461,
+      "state": "closed",
+      "title": "Supporting image compression formats passthrough",
+      "created_at": "2026-10-03T21:59:39Z",
+      "closed_at": "2026-10-10T23:05:09Z",
+      "merged_at": "2026-10-10T23:05:09Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4651534329,
+      "number": 1460,
+      "state": "closed",
+      "title": "rtabmap_slam tests and doc",
+      "created_at": "2026-09-27T04:11:31Z",
+      "closed_at": "2026-09-28T20:09:51Z",
+      "merged_at": "2026-09-28T20:09:51Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4606553506,
+      "number": 1459,
+      "state": "closed",
+      "title": "fix(rtabmap_slam): release scan mutex on conversion failure",
+      "created_at": "2026-09-22T20:27:03Z",
+      "closed_at": "2026-09-23T00:50:04Z",
+      "merged_at": "2026-09-23T00:50:04Z",
+      "user": "Matt95"
+    },
+    {
+      "id": 4598000884,
+      "number": 1458,
+      "state": "closed",
+      "title": "CI: removed QEMU, use ubuntu arm runners",
+      "created_at": "2026-09-22T02:48:32Z",
+      "closed_at": "2026-09-23T00:04:35Z",
+      "merged_at": "2026-09-23T00:04:35Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4566909375,
+      "number": 1457,
+      "state": "closed",
+      "title": "Fix conversions of compressed depth image and add compressed images pass through (ROS2)",
+      "created_at": "2026-09-18T08:25:54Z",
+      "closed_at": "2026-10-10T23:07:13Z",
+      "merged_at": null,
+      "user": "borongyuan"
+    },
+    {
+      "id": 4522467904,
+      "number": 1456,
+      "state": "closed",
+      "title": "rtabmap_odom tests and doc",
+      "created_at": "2026-09-14T03:11:04Z",
+      "closed_at": "2026-09-22T00:02:45Z",
+      "merged_at": "2026-09-22T00:02:45Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4520247803,
+      "number": 1455,
+      "state": "closed",
+      "title": "rtabmap_python tests and doc",
+      "created_at": "2026-09-13T18:40:33Z",
+      "closed_at": "2026-09-13T19:20:18Z",
+      "merged_at": "2026-09-13T19:20:18Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4516340471,
+      "number": 1454,
+      "state": "closed",
+      "title": "rtabmap_sync tests and doc",
+      "created_at": "2026-09-13T00:53:34Z",
+      "closed_at": "2026-09-13T18:25:32Z",
+      "merged_at": "2026-09-13T18:25:32Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4492101797,
+      "number": 1451,
+      "state": "closed",
+      "title": "Fix conversions of compressed depth image and add compressed images pass through",
+      "created_at": "2026-09-10T04:56:20Z",
+      "closed_at": "2026-10-10T23:06:20Z",
+      "merged_at": null,
+      "user": "borongyuan"
+    },
+    {
+      "id": 4459230173,
+      "number": 1450,
+      "state": "closed",
+      "title": "rtabmap_util tests and doc",
+      "created_at": "2026-09-07T01:12:36Z",
+      "closed_at": "2026-09-08T04:23:22Z",
+      "merged_at": "2026-09-08T04:23:22Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4457994142,
+      "number": 1449,
+      "state": "closed",
+      "title": "rtabmap_conversions tests and doc",
+      "created_at": "2026-09-06T19:59:34Z",
+      "closed_at": "2026-09-07T00:23:42Z",
+      "merged_at": "2026-09-07T00:23:42Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4457576728,
+      "number": 1448,
+      "state": "closed",
+      "title": "camera info conversion from ROS:  detect null K R P correctly",
+      "created_at": "2026-09-06T18:17:18Z",
+      "closed_at": "2026-09-08T04:14:33Z",
+      "merged_at": "2026-09-08T04:14:33Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4413989330,
+      "number": 1446,
+      "state": "closed",
+      "title": "Keep odometry-only arguments out of the RTAB-Map node",
+      "created_at": "2026-09-01T16:04:05Z",
+      "closed_at": "2026-09-02T05:36:53Z",
+      "merged_at": null,
+      "user": "yurekami"
+    },
+    {
+      "id": 4299456630,
+      "number": 1445,
+      "state": "open",
+      "title": "Multithreaded rtabmap node (ROS1 port of #1214)",
+      "created_at": "2026-08-17T21:41:25Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "matlabbe"
+    },
+    {
+      "id": 4231318313,
+      "number": 1443,
+      "state": "closed",
+      "title": "Fixing TransformBroadcaster *this on rolling",
+      "created_at": "2026-08-07T20:06:04Z",
+      "closed_at": "2026-08-07T21:03:56Z",
+      "merged_at": "2026-08-07T21:03:56Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4205963454,
+      "number": 1442,
+      "state": "closed",
+      "title": "Update for rtabmap 0.23.10",
+      "created_at": "2026-08-04T18:10:43Z",
+      "closed_at": "2026-08-06T21:50:23Z",
+      "merged_at": "2026-08-06T21:50:23Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 4175414008,
+      "number": 1441,
+      "state": "closed",
+      "title": "feat(odom): log features and local map size",
+      "created_at": "2026-07-31T05:56:47Z",
+      "closed_at": "2026-08-09T03:48:54Z",
+      "merged_at": null,
+      "user": "sun-under-bird"
+    },
+    {
+      "id": 3864623434,
+      "number": 1433,
+      "state": "closed",
+      "title": "Lyrical support",
+      "created_at": "2026-06-15T01:56:32Z",
+      "closed_at": "2026-06-21T19:55:28Z",
+      "merged_at": "2026-06-21T19:55:28Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 3726326344,
+      "number": 1425,
+      "state": "closed",
+      "title": "ros1: Migrating tf to tf2",
+      "created_at": "2026-05-21T21:06:50Z",
+      "closed_at": "2026-05-23T22:08:21Z",
+      "merged_at": "2026-05-23T22:08:21Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 3638255009,
+      "number": 1424,
+      "state": "closed",
+      "title": "Removing ament_target_dependencies",
+      "created_at": "2026-05-06T17:09:23Z",
+      "closed_at": "2026-05-07T05:56:41Z",
+      "merged_at": "2026-05-07T05:56:41Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 3628430237,
+      "number": 1422,
+      "state": "closed",
+      "title": "Fixing turtlebot3 demos on Jazzy",
+      "created_at": "2026-05-05T05:15:16Z",
+      "closed_at": "2026-05-06T05:23:02Z",
+      "merged_at": "2026-05-06T05:23:02Z",
+      "user": "matlabbe"
+    },
+    {
+      "id": 3616689400,
+      "number": 1419,
+      "state": "closed",
+      "title": "demo(turtlebot3): FusionCore + icp_odometry feedback loop (issue #1418 Option A)",
+      "created_at": "2026-05-02T01:33:38Z",
+      "closed_at": "2026-05-14T05:26:25Z",
+      "merged_at": "2026-05-14T05:26:25Z",
+      "user": "manankharwar"
+    },
+    {
+      "id": 3520374743,
+      "number": 1415,
+      "state": "open",
+      "title": "LIO-SAM datasets launch file example",
+      "created_at": "2026-04-12T23:39:36Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "matlabbe"
+    },
+    {
+      "id": 3455312128,
+      "number": 1412,
+      "state": "closed",
+      "title": "Fix remappings for camera topics in launch file",
+      "created_at": "2026-03-27T06:13:49Z",
+      "closed_at": "2026-03-27T06:21:45Z",
+      "merged_at": null,
+      "user": "seng1010"
+    },
     {
       "id": 3201383321,
       "number": 1397,

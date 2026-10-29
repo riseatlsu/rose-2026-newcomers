@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:14:46Z",
+    "fetched_at": "2026-10-12T15:33:15Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -8,6 +8,596 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4784469769,
+      "number": 609,
+      "state": "open",
+      "title": "Speed up shared library path lookup on macOS",
+      "created_at": "2026-10-08T09:09:51Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mini-1235"
+    },
+    {
+      "id": 4702015866,
+      "number": 608,
+      "state": "closed",
+      "title": "Fix date_time_with_ms millisecond formatting (backport #570)",
+      "created_at": "2026-10-01T09:45:56Z",
+      "closed_at": "2026-10-05T08:16:05Z",
+      "merged_at": "2026-10-05T08:16:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4680110634,
+      "number": 607,
+      "state": "closed",
+      "title": "[Debug] Test ghprb",
+      "created_at": "2026-09-29T16:56:22Z",
+      "closed_at": "2026-09-29T21:08:46Z",
+      "merged_at": null,
+      "user": "Crola1702"
+    },
+    {
+      "id": 4642142372,
+      "number": 606,
+      "state": "closed",
+      "title": "deleted old-style cmake export variables",
+      "created_at": "2026-09-25T20:01:42Z",
+      "closed_at": "2026-09-28T16:26:36Z",
+      "merged_at": "2026-09-28T16:26:36Z",
+      "user": "EkenoSamson"
+    },
+    {
+      "id": 4618339612,
+      "number": 604,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:30:06Z",
+      "closed_at": "2026-09-25T15:12:05Z",
+      "merged_at": "2026-09-25T15:12:05Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4595989119,
+      "number": 603,
+      "state": "open",
+      "title": "Fix data race in concurrent first-time logging initialization",
+      "created_at": "2026-09-21T20:48:53Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "thomasmoore-torc"
+    },
+    {
+      "id": 4534736275,
+      "number": 601,
+      "state": "closed",
+      "title": "Add emscripten guards to shared_library.c's dlopen path (backport #591)",
+      "created_at": "2026-09-15T08:04:30Z",
+      "closed_at": "2026-09-16T07:33:51Z",
+      "merged_at": "2026-09-16T07:33:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4534735502,
+      "number": 600,
+      "state": "closed",
+      "title": "Add emscripten guards to shared_library.c's dlopen path (backport #591)",
+      "created_at": "2026-09-15T08:04:25Z",
+      "closed_at": "2026-09-16T07:34:03Z",
+      "merged_at": "2026-09-16T07:34:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4534734759,
+      "number": 599,
+      "state": "closed",
+      "title": "Add emscripten guards to shared_library.c's dlopen path (backport #591)",
+      "created_at": "2026-09-15T08:04:21Z",
+      "closed_at": "2026-09-16T07:34:49Z",
+      "merged_at": "2026-09-16T07:34:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4534734074,
+      "number": 598,
+      "state": "closed",
+      "title": "Add emscripten guards to shared_library.c's dlopen path (backport #591)",
+      "created_at": "2026-09-15T08:04:16Z",
+      "closed_at": "2026-09-16T07:35:18Z",
+      "merged_at": "2026-09-16T07:35:18Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4534590002,
+      "number": 597,
+      "state": "closed",
+      "title": "Reset string array size when allocation fails in init (backport #593)",
+      "created_at": "2026-09-15T07:46:41Z",
+      "closed_at": "2026-09-16T07:35:37Z",
+      "merged_at": "2026-09-16T07:35:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4534589281,
+      "number": 596,
+      "state": "closed",
+      "title": "Reset string array size when allocation fails in init (backport #593)",
+      "created_at": "2026-09-15T07:46:37Z",
+      "closed_at": "2026-10-05T08:25:05Z",
+      "merged_at": "2026-10-05T08:25:05Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4534588732,
+      "number": 595,
+      "state": "closed",
+      "title": "Reset string array size when allocation fails in init (backport #593)",
+      "created_at": "2026-09-15T07:46:32Z",
+      "closed_at": "2026-10-05T08:24:42Z",
+      "merged_at": "2026-10-05T08:24:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4534587500,
+      "number": 594,
+      "state": "closed",
+      "title": "Reset string array size when allocation fails in init (backport #593)",
+      "created_at": "2026-09-15T07:46:22Z",
+      "closed_at": "2026-09-17T17:08:00Z",
+      "merged_at": "2026-09-17T17:08:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4510184105,
+      "number": 593,
+      "state": "closed",
+      "title": "Reset string array size when allocation fails in init",
+      "created_at": "2026-09-11T22:29:07Z",
+      "closed_at": "2026-09-15T07:27:48Z",
+      "merged_at": "2026-09-15T07:27:48Z",
+      "user": "Dev-next-gen"
+    },
+    {
+      "id": 4484127324,
+      "number": 592,
+      "state": "open",
+      "title": "Include what you use",
+      "created_at": "2026-09-09T10:59:40Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 4481221312,
+      "number": 591,
+      "state": "closed",
+      "title": "Add emscripten guards to shared_library.c's dlopen path",
+      "created_at": "2026-09-09T04:45:53Z",
+      "closed_at": "2026-09-15T07:50:39Z",
+      "merged_at": "2026-09-15T07:50:39Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4358680665,
+      "number": 590,
+      "state": "closed",
+      "title": "an explicit platform split matching the helper header's own condition. (backport #587)",
+      "created_at": "2026-08-25T14:27:13Z",
+      "closed_at": "2026-08-26T11:58:00Z",
+      "merged_at": "2026-08-26T11:57:59Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4342837389,
+      "number": 589,
+      "state": "closed",
+      "title": "Remove the bundled gcc stdatomic compatibility header",
+      "created_at": "2026-08-23T16:28:50Z",
+      "closed_at": "2026-08-25T07:52:08Z",
+      "merged_at": "2026-08-25T07:52:08Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4339283700,
+      "number": 588,
+      "state": "closed",
+      "title": "Add RCUTILS_ATOMIC_INIT for portable static initialisation",
+      "created_at": "2026-08-22T18:10:45Z",
+      "closed_at": "2026-08-24T00:20:51Z",
+      "merged_at": null,
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4310565514,
+      "number": 587,
+      "state": "closed",
+      "title": "an explicit platform split matching the helper header's own condition.",
+      "created_at": "2026-08-19T04:21:08Z",
+      "closed_at": "2026-08-24T10:54:15Z",
+      "merged_at": "2026-08-24T10:54:15Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4279664981,
+      "number": 586,
+      "state": "closed",
+      "title": "Fix atomic assignment for clang on MacOS",
+      "created_at": "2026-08-14T12:18:22Z",
+      "closed_at": "2026-08-20T13:36:11Z",
+      "merged_at": null,
+      "user": "wentasah"
+    },
+    {
+      "id": 4244160279,
+      "number": 585,
+      "state": "closed",
+      "title": "Normalize extern \"C\" guards to #ifdef __cplusplus",
+      "created_at": "2026-08-10T11:18:27Z",
+      "closed_at": "2026-08-13T16:40:29Z",
+      "merged_at": "2026-08-13T16:40:29Z",
+      "user": "zacheryasc"
+    },
+    {
+      "id": 4167271627,
+      "number": 584,
+      "state": "closed",
+      "title": "Added missing headers (backport #580)",
+      "created_at": "2026-07-30T07:21:29Z",
+      "closed_at": "2026-07-31T06:52:33Z",
+      "merged_at": "2026-07-31T06:52:33Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4167270997,
+      "number": 583,
+      "state": "closed",
+      "title": "Added missing headers (backport #580)",
+      "created_at": "2026-07-30T07:21:24Z",
+      "closed_at": "2026-07-31T06:52:05Z",
+      "merged_at": "2026-07-31T06:52:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4167270503,
+      "number": 582,
+      "state": "closed",
+      "title": "Added missing headers (backport #580)",
+      "created_at": "2026-07-30T07:21:18Z",
+      "closed_at": "2026-07-31T06:51:36Z",
+      "merged_at": "2026-07-31T06:51:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4167269842,
+      "number": 581,
+      "state": "closed",
+      "title": "Added missing headers (backport #580)",
+      "created_at": "2026-07-30T07:21:10Z",
+      "closed_at": "2026-07-31T06:51:41Z",
+      "merged_at": "2026-07-31T06:51:41Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4158007017,
+      "number": 580,
+      "state": "closed",
+      "title": "Added missing headers",
+      "created_at": "2026-07-29T07:04:10Z",
+      "closed_at": "2026-07-30T07:06:31Z",
+      "merged_at": "2026-07-30T07:06:31Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4088569220,
+      "number": 579,
+      "state": "closed",
+      "title": "Link rcutils against Threads",
+      "created_at": "2026-07-20T05:33:58Z",
+      "closed_at": "2026-07-22T07:45:24Z",
+      "merged_at": "2026-07-22T07:45:23Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4036325565,
+      "number": 578,
+      "state": "open",
+      "title": "Reject array list capacity overflows",
+      "created_at": "2026-07-11T17:36:32Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 4034593308,
+      "number": 577,
+      "state": "open",
+      "title": "Reject overflowing hash map capacities",
+      "created_at": "2026-07-11T08:07:14Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 4034550365,
+      "number": 576,
+      "state": "open",
+      "title": "Fix bounded concatenation in char arrays",
+      "created_at": "2026-07-11T07:52:36Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 4034102836,
+      "number": 575,
+      "state": "open",
+      "title": "Fix glibc detection",
+      "created_at": "2026-07-11T05:17:48Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Old-Ding"
+    },
+    {
+      "id": 3802715642,
+      "number": 573,
+      "state": "closed",
+      "title": "Add SUCCESS severity level between INFO and WARN",
+      "created_at": "2026-06-04T11:42:09Z",
+      "closed_at": "2026-06-05T03:59:12Z",
+      "merged_at": null,
+      "user": "sutharsan-311"
+    },
+    {
+      "id": 3781086079,
+      "number": 572,
+      "state": "open",
+      "title": "Fix backtrace call and variable setting in CMake",
+      "created_at": "2026-06-01T12:59:45Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "AviaAv"
+    },
+    {
+      "id": 3760116650,
+      "number": 571,
+      "state": "closed",
+      "title": "Fix date_time_with_ms millisecond formatting",
+      "created_at": "2026-05-28T06:31:56Z",
+      "closed_at": "2026-07-24T06:53:44Z",
+      "merged_at": null,
+      "user": "ahuazuipiaoliang"
+    },
+    {
+      "id": 3759884024,
+      "number": 570,
+      "state": "closed",
+      "title": "Fix date_time_with_ms millisecond formatting",
+      "created_at": "2026-05-28T05:30:19Z",
+      "closed_at": "2026-07-31T01:11:21Z",
+      "merged_at": "2026-07-31T01:11:20Z",
+      "user": "ahuazuipiaoliang"
+    },
+    {
+      "id": 3736515206,
+      "number": 568,
+      "state": "closed",
+      "title": "skip libatomic if mac (backport #565)",
+      "created_at": "2026-05-24T01:55:37Z",
+      "closed_at": "2026-05-26T08:12:09Z",
+      "merged_at": "2026-05-26T08:12:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3736515016,
+      "number": 567,
+      "state": "closed",
+      "title": "skip libatomic if mac (backport #565)",
+      "created_at": "2026-05-24T01:55:28Z",
+      "closed_at": "2026-05-26T08:11:45Z",
+      "merged_at": "2026-05-26T08:11:45Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3736514860,
+      "number": 566,
+      "state": "closed",
+      "title": "skip libatomic if mac (backport #565)",
+      "created_at": "2026-05-24T01:55:20Z",
+      "closed_at": "2026-05-25T16:15:08Z",
+      "merged_at": "2026-05-25T16:15:08Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3724097575,
+      "number": 565,
+      "state": "closed",
+      "title": "skip libatomic if mac",
+      "created_at": "2026-05-21T14:23:25Z",
+      "closed_at": "2026-05-21T16:36:52Z",
+      "merged_at": "2026-05-21T16:36:52Z",
+      "user": "gftabor"
+    },
+    {
+      "id": 3712653612,
+      "number": 564,
+      "state": "open",
+      "title": "Fix process exit crash in Clang builds by using RTLD_NODELETE for shared libraries",
+      "created_at": "2026-05-19T23:18:13Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "kbrameld"
+    },
+    {
+      "id": 3665625340,
+      "number": 563,
+      "state": "closed",
+      "title": "address warning: statement with no effect. (backport #559)",
+      "created_at": "2026-05-12T01:43:28Z",
+      "closed_at": "2026-07-13T18:42:12Z",
+      "merged_at": "2026-07-13T18:42:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3665624845,
+      "number": 562,
+      "state": "closed",
+      "title": "address warning: statement with no effect. (backport #559)",
+      "created_at": "2026-05-12T01:43:16Z",
+      "closed_at": "2026-05-14T20:58:40Z",
+      "merged_at": "2026-05-14T20:58:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3665624362,
+      "number": 561,
+      "state": "closed",
+      "title": "address warning: statement with no effect. (backport #559)",
+      "created_at": "2026-05-12T01:43:06Z",
+      "closed_at": "2026-05-12T20:42:29Z",
+      "merged_at": "2026-05-12T20:42:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3663159243,
+      "number": 560,
+      "state": "closed",
+      "title": "address warning: statement with no effect. (backport #559)",
+      "created_at": "2026-05-11T16:52:13Z",
+      "closed_at": "2026-05-14T21:06:24Z",
+      "merged_at": "2026-05-14T21:06:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3659234357,
+      "number": 559,
+      "state": "closed",
+      "title": "address warning: statement with no effect.",
+      "created_at": "2026-05-11T04:30:33Z",
+      "closed_at": "2026-05-11T16:51:36Z",
+      "merged_at": "2026-05-11T16:51:36Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3570006310,
+      "number": 558,
+      "state": "closed",
+      "title": "Add buildtool_export_depend on ament_cmake_ros_core",
+      "created_at": "2026-04-22T23:05:53Z",
+      "closed_at": "2026-04-22T23:20:32Z",
+      "merged_at": "2026-04-22T23:20:32Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3567763061,
+      "number": 557,
+      "state": "closed",
+      "title": "fix: typo in parameter documentation for overwrite",
+      "created_at": "2026-04-22T14:22:46Z",
+      "closed_at": "2026-04-22T15:11:51Z",
+      "merged_at": "2026-04-22T15:11:51Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3563631874,
+      "number": 556,
+      "state": "closed",
+      "title": "Remove ATOMIC_VAR_INIT",
+      "created_at": "2026-04-21T19:17:36Z",
+      "closed_at": "2026-04-21T20:51:05Z",
+      "merged_at": "2026-04-21T20:51:05Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3560138463,
+      "number": 555,
+      "state": "closed",
+      "title": "move __STDC_WANT_LIB_EXT1__ macro to CMakeLists.txt.",
+      "created_at": "2026-04-21T06:21:17Z",
+      "closed_at": "2026-05-25T13:49:56Z",
+      "merged_at": "2026-05-25T13:49:56Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3549832071,
+      "number": 554,
+      "state": "closed",
+      "title": "Change fault injection count initialization method",
+      "created_at": "2026-04-18T13:23:02Z",
+      "closed_at": "2026-04-21T23:16:31Z",
+      "merged_at": null,
+      "user": "mosfet80"
+    },
+    {
+      "id": 3530979578,
+      "number": 551,
+      "state": "closed",
+      "title": "use uncommon variable name in macro to avoid being overwritten.",
+      "created_at": "2026-04-14T22:59:36Z",
+      "closed_at": "2026-04-15T15:22:49Z",
+      "merged_at": "2026-04-15T15:22:49Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3511396721,
+      "number": 550,
+      "state": "closed",
+      "title": "Use less common variable name in macro",
+      "created_at": "2026-04-10T00:27:08Z",
+      "closed_at": "2026-04-10T00:31:24Z",
+      "merged_at": "2026-04-10T00:31:24Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3484953145,
+      "number": 549,
+      "state": "closed",
+      "title": "Fix missing include for std::get_time",
+      "created_at": "2026-04-03T04:00:04Z",
+      "closed_at": "2026-04-03T12:38:09Z",
+      "merged_at": "2026-04-03T12:38:09Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3434690857,
+      "number": 548,
+      "state": "closed",
+      "title": "Use ament_set_default_language_standards from ament_cmake_core",
+      "created_at": "2026-03-23T15:39:09Z",
+      "closed_at": "2026-04-17T21:35:20Z",
+      "merged_at": "2026-04-17T21:35:20Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3403735016,
+      "number": 547,
+      "state": "closed",
+      "title": "Fix gcc 15.2.1 warning for discarding 'const' qualifier",
+      "created_at": "2026-03-16T10:33:56Z",
+      "closed_at": "2026-03-16T16:43:02Z",
+      "merged_at": "2026-03-16T16:43:02Z",
+      "user": "EddyGharib"
+    },
+    {
+      "id": 3379722986,
+      "number": 546,
+      "state": "closed",
+      "title": "Asymingt/fix macos",
+      "created_at": "2026-03-10T16:59:35Z",
+      "closed_at": "2026-03-10T16:59:45Z",
+      "merged_at": null,
+      "user": "asymingt"
+    },
+    {
+      "id": 3367028975,
+      "number": 545,
+      "state": "closed",
+      "title": "Fix gcc 15.2.1 warning for discarding 'const' qualifier",
+      "created_at": "2026-03-07T08:37:36Z",
+      "closed_at": "2026-03-16T10:31:37Z",
+      "merged_at": null,
+      "user": "EddyGharib"
+    },
     {
       "id": 3323857216,
       "number": 544,
@@ -151,11 +741,11 @@
     {
       "id": 3098265594,
       "number": 528,
-      "state": "open",
+      "state": "closed",
       "title": "remove ament_export_link_flags() for atomic operations.",
       "created_at": "2025-12-13T03:02:31Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-11T23:05:26Z",
+      "merged_at": "2026-04-11T23:05:26Z",
       "user": "fujitatomoya"
     },
     {
@@ -311,10 +901,10 @@
     {
       "id": 2687238354,
       "number": 508,
-      "state": "open",
+      "state": "closed",
       "title": "feat: ability to override the default allocator",
       "created_at": "2025-07-23T01:49:28Z",
-      "closed_at": null,
+      "closed_at": "2026-03-05T17:52:16Z",
       "merged_at": null,
       "user": "russkel"
     },
@@ -586,7 +1176,7 @@
       "created_at": "2024-06-12T06:57:04Z",
       "closed_at": "2024-06-17T08:24:50Z",
       "merged_at": "2024-06-17T08:24:50Z",
-      "user": "felixf4xu"
+      "user": "felixfeixu"
     },
     {
       "id": 1903172398,
@@ -606,7 +1196,7 @@
       "created_at": "2024-06-04T00:11:23Z",
       "closed_at": "2024-06-05T08:27:00Z",
       "merged_at": "2024-06-05T08:27:00Z",
-      "user": "felixf4xu"
+      "user": "felixfeixu"
     },
     {
       "id": 1899363116,
@@ -616,7 +1206,7 @@
       "created_at": "2024-06-02T03:04:50Z",
       "closed_at": "2024-06-04T00:12:09Z",
       "merged_at": null,
-      "user": "felixf4xu"
+      "user": "felixfeixu"
     },
     {
       "id": 1843273771,

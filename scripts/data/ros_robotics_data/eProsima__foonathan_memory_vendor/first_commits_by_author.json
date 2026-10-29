@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:01:49Z",
+    "fetched_at": "2026-09-24T14:52:13Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "eProsima",
-    "repo": "foonathan_memory_vendor"
+    "repo": "foonathan_memory_vendor",
+    "refreshed_at": "2026-09-24T14:52:13Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -844,6 +846,30 @@
           "raw_url": "https://github.com/eProsima/foonathan_memory_vendor/raw/a81253c3d671f6ff3541a45ac8b1736fc5294b2f/foonathan_memory-config.cmake",
           "contents_url": "https://api.github.com/repos/eProsima/foonathan_memory_vendor/contents/foonathan_memory-config.cmake?ref=a81253c3d671f6ff3541a45ac8b1736fc5294b2f",
           "patch": "@@ -0,0 +1,29 @@\n+# Copyright 2016 Proyectos y Sistemas de Mantenimiento SL (eProsima).\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+if(MSVC_VERSION EQUAL 1900)\n+    if(CMAKE_CL_64)\n+        include(\"${CMAKE_CURRENT_LIST_DIR}/../share/foonathan_memory-x64Win64VS2015/cmake/foonathan_memory-config.cmake\")\n+    else()\n+        include(\"${CMAKE_CURRENT_LIST_DIR}/../share/foonathan_memory-i86Win32VS2015/cmake/foonathan_memory-config.cmake\")\n+    endif()\n+elseif(MSVC_VERSION GREATER 1900)\n+    if(CMAKE_CL_64)\n+        include(\"${CMAKE_CURRENT_LIST_DIR}/../share/foonathan_memory-x64Win64VS2017/cmake/foonathan_memory-config.cmake\")\n+    else()\n+        include(\"${CMAKE_CURRENT_LIST_DIR}/../share/foonathan_memory-i86Win32VS2017/cmake/foonathan_memory-config.cmake\")\n+    endif()\n+else()\n+    message(FATAL_ERROR \"Not supported version of Visual Studio\")\n+endif()"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2020-04-10T06:04:17Z",
+      "sha": "a0ea39265ba23eea5fcd5772df5f3a99aa15bebc",
+      "message": "Use a specific revision of foonathan/memory (#24)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "17c8b82ca79081046c34292990d9b7185adb022a",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/eProsima/foonathan_memory_vendor/blob/a0ea39265ba23eea5fcd5772df5f3a99aa15bebc/CMakeLists.txt",
+          "raw_url": "https://github.com/eProsima/foonathan_memory_vendor/raw/a0ea39265ba23eea5fcd5772df5f3a99aa15bebc/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/eProsima/foonathan_memory_vendor/contents/CMakeLists.txt?ref=a0ea39265ba23eea5fcd5772df5f3a99aa15bebc",
+          "patch": "@@ -56,7 +56,7 @@ if(NOT foonathan_memory_FOUND)\n \n   externalproject_add(foo_mem-ext\n   GIT_REPOSITORY https://github.com/foonathan/memory.git\n-  GIT_TAG master\n+  GIT_TAG c619113\n   TIMEOUT 600\n   # Avoid the update (git pull) and so the recompilation of foonathan_memory library each time.\n   UPDATE_COMMAND \"\""
         }
       ]
     }

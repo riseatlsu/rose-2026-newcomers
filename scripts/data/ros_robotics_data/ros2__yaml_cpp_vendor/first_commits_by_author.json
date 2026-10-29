@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T07:00:40Z",
+    "fetched_at": "2026-09-24T14:53:52Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "yaml_cpp_vendor"
+    "repo": "yaml_cpp_vendor",
+    "refreshed_at": "2026-09-24T14:53:52Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -799,6 +801,129 @@
           "raw_url": "https://github.com/ros2/yaml_cpp_vendor/raw/1b0922381417f77077d89c308b68da8d91daff21/env_hook%2Frviz_yaml_cpp_vendor_library_path.bat",
           "contents_url": "https://api.github.com/repos/ros2/yaml_cpp_vendor/contents/env_hook%2Frviz_yaml_cpp_vendor_library_path.bat?ref=1b0922381417f77077d89c308b68da8d91daff21",
           "patch": "@@ -0,0 +1,41 @@\n+:: copied from rviz_yaml_cpp_vendor/env_hook/rviz_yaml_cpp_vendor_library_path.bat\n+@echo off\n+\n+call:ament_prepend_unique_value PATH \"%AMENT_CURRENT_PREFIX%\\opt\\rviz_yaml_cpp_vendor\\bin\"\n+\n+goto:eof\n+\n+:: Prepend non-duplicate values to environment variables\n+:: using semicolons as separators and avoiding trailing separators.\n+:: first argument: the name of the result variable\n+:: second argument: the value\n+:ament_prepend_unique_value\n+  setlocal enabledelayedexpansion\n+  :: arguments\n+  set \"listname=%~1\"\n+  set \"value=%~2\"\n+  :: skip if path doesn't exist\n+  if NOT EXIST \"%value%\" (\n+    goto:eof\n+  )\n+  :: expand the list variable\n+  set \"list=!%listname%!\"\n+  :: check if the list contains the value\n+  set \"is_duplicate=\"\n+  if \"%list%\" NEQ \"\" (\n+    for %%v in (\"%list:;=\";\"%\") do (\n+      if \"%%~v\" == \"%value%\" set \"is_duplicate=1\"\n+    )\n+  )\n+  :: if it is not a duplicate prepend it\n+  if \"%is_duplicate%\" == \"\" (\n+    :: if not empty, prepend a semi-colon\n+    if \"!list!\" NEQ \"\" set \"list=;!list!\"\n+    :: prepend the value\n+    set \"list=%value%!list!\"\n+  )\n+  endlocal & (\n+    :: set result variable in parent scope\n+    set \"%~1=%list%\"\n+  )\n+goto:eof"
+        }
+      ]
+    },
+    {
+      "author": "sloretz",
+      "date": "2026-04-14T03:37:14Z",
+      "sha": "47d916a33edf04cae857abcc651b36f44a442bd4",
+      "message": "9.2.1\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>",
+      "files_changed": 2,
+      "additions": 8,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "1170c4bc5dd11a94e3cb5234bba2d806c9d9a822",
+          "filename": "CHANGELOG.rst",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "blob_url": "https://github.com/ros2/yaml_cpp_vendor/blob/47d916a33edf04cae857abcc651b36f44a442bd4/CHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/yaml_cpp_vendor/raw/47d916a33edf04cae857abcc651b36f44a442bd4/CHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/yaml_cpp_vendor/contents/CHANGELOG.rst?ref=47d916a33edf04cae857abcc651b36f44a442bd4",
+          "patch": "@@ -2,6 +2,13 @@\n Changelog for package yaml_cpp_vendor\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+9.2.1 (2026-04-14)\n+------------------\n+\n+* Replace ament_vendor with cmake modules (`#56 <https://github.com/ros2/yaml_cpp_vendor/issues/56>`_)\n+\n+* Contributors: Alejandro Hernández Cordero\n+\n 9.2.0 (2025-04-25)\n ------------------\n * Remove CODEOWNERS and mirror-rolling-to-master workflow. (`#52 <https://github.com/ros2/yaml_cpp_vendor/issues/52>`_)"
+        },
+        {
+          "sha": "13857088cb531b184bc9c63958f0a7b32a65b692",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/yaml_cpp_vendor/blob/47d916a33edf04cae857abcc651b36f44a442bd4/package.xml",
+          "raw_url": "https://github.com/ros2/yaml_cpp_vendor/raw/47d916a33edf04cae857abcc651b36f44a442bd4/package.xml",
+          "contents_url": "https://api.github.com/repos/ros2/yaml_cpp_vendor/contents/package.xml?ref=47d916a33edf04cae857abcc651b36f44a442bd4",
+          "patch": "@@ -4,7 +4,7 @@\n   schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"2\">\n   <name>yaml_cpp_vendor</name>\n-  <version>9.2.0</version>\n+  <version>9.2.1</version>\n   <description>\n     Wrapper around yaml-cpp, it provides a fixed CMake module and an ExternalProject build of it.\n   </description>"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-10-11T18:05:33Z",
+      "sha": "3ae1d76816f701fcd090e718468f2bd0456d8df2",
+      "message": "Renaming rviz_yaml_cpp_vendor to yaml_cpp_vendor (#1)\n\n* Change names from rviz_yaml_cpp to yaml_cpp.",
+      "files_changed": 6,
+      "additions": 18,
+      "deletions": 18,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "c9b0a6abec0598cf17e1b02d249ca179a6436c95",
+          "filename": "CHANGELOG.rst",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "blob_url": "https://github.com/ros2/yaml_cpp_vendor/blob/3ae1d76816f701fcd090e718468f2bd0456d8df2/CHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/yaml_cpp_vendor/raw/3ae1d76816f701fcd090e718468f2bd0456d8df2/CHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/yaml_cpp_vendor/contents/CHANGELOG.rst?ref=3ae1d76816f701fcd090e718468f2bd0456d8df2",
+          "patch": "@@ -1,6 +1,6 @@\n-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n-Changelog for package rviz_yaml_cpp_vendor\n-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n+Changelog for package yaml_cpp_vendor\n+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n 4.0.1 (2018-06-28)\n ------------------"
+        },
+        {
+          "sha": "7252975d5cce82c31ad16613ad9f727f55dac72c",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5,
+          "changes": 10,
+          "blob_url": "https://github.com/ros2/yaml_cpp_vendor/blob/3ae1d76816f701fcd090e718468f2bd0456d8df2/CMakeLists.txt",
+          "raw_url": "https://github.com/ros2/yaml_cpp_vendor/raw/3ae1d76816f701fcd090e718468f2bd0456d8df2/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/yaml_cpp_vendor/contents/CMakeLists.txt?ref=3ae1d76816f701fcd090e718468f2bd0456d8df2",
+          "patch": "@@ -1,6 +1,6 @@\n cmake_minimum_required(VERSION 3.5)\n \n-project(rviz_yaml_cpp_vendor)\n+project(yaml_cpp_vendor)\n \n find_package(ament_cmake REQUIRED)\n \n@@ -50,18 +50,18 @@ macro(build_yaml_cpp)\n     DIRECTORY\n       ${CMAKE_CURRENT_BINARY_DIR}/yaml_cpp_install/\n     DESTINATION\n-      ${CMAKE_INSTALL_PREFIX}/opt/rviz_yaml_cpp_vendor\n+      ${CMAKE_INSTALL_PREFIX}/opt/yaml_cpp_vendor\n   )\n endmacro()\n \n build_yaml_cpp()\n \n if(WIN32)\n-  ament_environment_hooks(env_hook/rviz_yaml_cpp_vendor_library_path.bat)\n+  ament_environment_hooks(env_hook/yaml_cpp_vendor_library_path.bat)\n else()\n-  ament_environment_hooks(env_hook/rviz_yaml_cpp_vendor_library_path.sh)\n+  ament_environment_hooks(env_hook/yaml_cpp_vendor_library_path.sh)\n endif()\n \n ament_package(\n-  CONFIG_EXTRAS \"rviz_yaml_cpp_vendor-extras.cmake.in\"\n+  CONFIG_EXTRAS \"yaml_cpp_vendor-extras.cmake.in\"\n )"
+        },
+        {
+          "sha": "e5dba3d48678618d973a052ab859c0a2dfcaff80",
+          "filename": "env_hook/yaml_cpp_vendor_library_path.bat",
+          "status": "renamed",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/yaml_cpp_vendor/blob/3ae1d76816f701fcd090e718468f2bd0456d8df2/env_hook%2Fyaml_cpp_vendor_library_path.bat",
+          "raw_url": "https://github.com/ros2/yaml_cpp_vendor/raw/3ae1d76816f701fcd090e718468f2bd0456d8df2/env_hook%2Fyaml_cpp_vendor_library_path.bat",
+          "contents_url": "https://api.github.com/repos/ros2/yaml_cpp_vendor/contents/env_hook%2Fyaml_cpp_vendor_library_path.bat?ref=3ae1d76816f701fcd090e718468f2bd0456d8df2",
+          "patch": "@@ -1,7 +1,7 @@\n-:: copied from rviz_yaml_cpp_vendor/env_hook/rviz_yaml_cpp_vendor_library_path.bat\n+:: copied from yaml_cpp_vendor/env_hook/yaml_cpp_vendor_library_path.bat\n @echo off\n \n-call:ament_prepend_unique_value PATH \"%AMENT_CURRENT_PREFIX%\\opt\\rviz_yaml_cpp_vendor\\bin\"\n+call:ament_prepend_unique_value PATH \"%AMENT_CURRENT_PREFIX%\\opt\\yaml_cpp_vendor\\bin\"\n \n goto:eof\n ",
+          "previous_filename": "env_hook/rviz_yaml_cpp_vendor_library_path.bat"
+        },
+        {
+          "sha": "f58b48c17fd660fc3173c6a796a2ee48d25ea1e7",
+          "filename": "env_hook/yaml_cpp_vendor_library_path.sh",
+          "status": "renamed",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "blob_url": "https://github.com/ros2/yaml_cpp_vendor/blob/3ae1d76816f701fcd090e718468f2bd0456d8df2/env_hook%2Fyaml_cpp_vendor_library_path.sh",
+          "raw_url": "https://github.com/ros2/yaml_cpp_vendor/raw/3ae1d76816f701fcd090e718468f2bd0456d8df2/env_hook%2Fyaml_cpp_vendor_library_path.sh",
+          "contents_url": "https://api.github.com/repos/ros2/yaml_cpp_vendor/contents/env_hook%2Fyaml_cpp_vendor_library_path.sh?ref=3ae1d76816f701fcd090e718468f2bd0456d8df2",
+          "patch": "@@ -1,4 +1,4 @@\n-# copied from rviz_yaml_cpp_vendor/env_hook/rviz_yaml_cpp_vendor_library_path.sh\n+# copied from yaml_cpp_vendor/env_hook/yaml_cpp_vendor_library_path.sh\n \n # detect if running on Darwin platform\n _UNAME=`uname -s`\n@@ -9,8 +9,8 @@ fi\n unset _UNAME\n \n if [ $_IS_DARWIN -eq 0 ]; then\n-  ament_prepend_unique_value LD_LIBRARY_PATH \"$AMENT_CURRENT_PREFIX/opt/rviz_yaml_cpp_vendor/lib\"\n+  ament_prepend_unique_value LD_LIBRARY_PATH \"$AMENT_CURRENT_PREFIX/opt/yaml_cpp_vendor/lib\"\n else\n-  ament_prepend_unique_value DYLD_LIBRARY_PATH \"$AMENT_CURRENT_PREFIX/opt/rviz_yaml_cpp_vendor/lib\"\n+  ament_prepend_unique_value DYLD_LIBRARY_PATH \"$AMENT_CURRENT_PREFIX/opt/yaml_cpp_vendor/lib\"\n fi\n unset _IS_DARWIN",
+          "previous_filename": "env_hook/rviz_yaml_cpp_vendor_library_path.sh"
+        },
+        {
+          "sha": "f6432ca74a11d27f48aabbc32ea4cbad8ca97727",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/yaml_cpp_vendor/blob/3ae1d76816f701fcd090e718468f2bd0456d8df2/package.xml",
+          "raw_url": "https://github.com/ros2/yaml_cpp_vendor/raw/3ae1d76816f701fcd090e718468f2bd0456d8df2/package.xml",
+          "contents_url": "https://api.github.com/repos/ros2/yaml_cpp_vendor/contents/package.xml?ref=3ae1d76816f701fcd090e718468f2bd0456d8df2",
+          "patch": "@@ -3,7 +3,7 @@\n   href=\"http://download.ros.org/schema/package_format2.xsd\"\n   schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"2\">\n-  <name>rviz_yaml_cpp_vendor</name>\n+  <name>yaml_cpp_vendor</name>\n   <version>4.0.1</version>\n   <description>\n     Wrapper around yaml-cpp, it provides a fixed CMake module and an ExternalProject build of it."
+        },
+        {
+          "sha": "7526149c30f39241f7daf8e55a6546b1004da3e9",
+          "filename": "yaml_cpp_vendor-extras.cmake.in",
+          "status": "renamed",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2/yaml_cpp_vendor/blob/3ae1d76816f701fcd090e718468f2bd0456d8df2/yaml_cpp_vendor-extras.cmake.in",
+          "raw_url": "https://github.com/ros2/yaml_cpp_vendor/raw/3ae1d76816f701fcd090e718468f2bd0456d8df2/yaml_cpp_vendor-extras.cmake.in",
+          "contents_url": "https://api.github.com/repos/ros2/yaml_cpp_vendor/contents/yaml_cpp_vendor-extras.cmake.in?ref=3ae1d76816f701fcd090e718468f2bd0456d8df2",
+          "patch": "@@ -5,14 +5,14 @@\n # if(NOT yaml-cpp_FOUND)\n   # add the local Modules directory to the modules path\n   if(WIN32)\n-    set(yaml-cpp_DIR \"${@PROJECT_NAME@_DIR}/../../../opt/rviz_yaml_cpp_vendor/CMake\")\n+    set(yaml-cpp_DIR \"${@PROJECT_NAME@_DIR}/../../../opt/yaml_cpp_vendor/CMake\")\n   else()\n-    set(yaml-cpp_DIR \"${@PROJECT_NAME@_DIR}/../../../opt/rviz_yaml_cpp_vendor/lib/cmake/yaml-cpp\")\n+    set(yaml-cpp_DIR \"${@PROJECT_NAME@_DIR}/../../../opt/yaml_cpp_vendor/lib/cmake/yaml-cpp\")\n   endif()\n   message(STATUS \"Setting yaml-cpp_DIR to: '${yaml-cpp_DIR}'\")\n # endif()\n \n find_package(yaml-cpp CONFIG REQUIRED QUIET)\n \n-set(rviz_yaml_cpp_vendor_LIBRARIES ${YAML_CPP_LIBRARIES})\n-set(rviz_yaml_cpp_vendor_INCLUDE_DIRS ${YAML_CPP_INCLUDE_DIR})\n+set(yaml_cpp_vendor_LIBRARIES ${YAML_CPP_LIBRARIES})\n+set(yaml_cpp_vendor_INCLUDE_DIRS ${YAML_CPP_INCLUDE_DIR})",
+          "previous_filename": "rviz_yaml_cpp_vendor-extras.cmake.in"
         }
       ]
     }

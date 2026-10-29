@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:09:21Z",
+    "fetched_at": "2026-09-24T14:48:30Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "PlanSys2",
-    "repo": "ros2_planning_system"
+    "repo": "ros2_planning_system",
+    "refreshed_at": "2026-09-24T14:48:30Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2740,6 +2742,30 @@
           "raw_url": "https://github.com/PlanSys2/ros2_planning_system/raw/4a8ffa89283e0e21eb72d9cbaed24e02e36cac97/plansys2_domain_expert%2FREADME.md",
           "contents_url": "https://api.github.com/repos/PlanSys2/ros2_planning_system/contents/plansys2_domain_expert%2FREADME.md?ref=4a8ffa89283e0e21eb72d9cbaed24e02e36cac97",
           "patch": "@@ -0,0 +1,19 @@\n+# Domain Expert\n+\n+The Domain Expert module is responsible for maintaining the PDDL domain. \n+\n+The main class is [`plansys2::DomainExpertNode`](include/include/plansys2_domain_expert/DomainExpertNode.hpp), which is instantiated from [`domain_expert_node.cpp`](src/domain_expert_node.cpp). `plansys2:: DomainExpertNode` is a `rclcpp_lifecycle::LifecycleNode`, and in its configuration phase reads the `model_file` parameter, which contains the .pddl file from which to read the model.\n+\n+The class responsible for maintaining this domain is [`plansys2::DomainExpert`](include/include/plansys2_domain_expert/DomainExpert.hpp), which is independent of ROS2.\n+\n+The Domain Expert does not change while active, accessing its functionality through ROS2 services. To facilitate the task of the application developer, an [`plansys2::DomainExpertClient`](include/include/plansys2_domain_expert/DomainExpertClient.hpp) class has been implemented that hides the complexity of handling ROS2 messages and services. Its API is similar to that of [`plansys2::DomainExpert`](include/include/plansys2_domain_expert/DomainExpert.hpp), since both have to implement the [`plansys2:: DomainExpertInterface`](include/include/plansys2_domain_expert/DomainExpertInterface.hpp) interface.\n+\n+## Services:\n+\n+- `/domain_expert/get_domain_types` [[`plansys2_msgs::srv::GetDomainTypes`](../plansys_msgs/srv/GetDomainTypes.srv)]\n+- `/domain_expert/get_domain_actions` [[`plansys2_msgs::srv::GetDomainActions`](../plansys_msgs/srv/GetDomainActions.srv)]\n+- `/domain_expert/get_domain_action_details` [[`plansys2_msgs::srv::GetDomainActionDetails `](../plansys_msgs/srv/GetDomainActionDetails.srv)]\n+- `/domain_expert/get_domain_predicates` [[`plansys2_msgs::srv::GetDomainPredicates`](../plansys_msgs/srv/GetDomainPredicates.srv)]\n+- `/domain_expert/get_domain_predicate_details` [[`plansys2_msgs::srv::GetDomainPredicateDetails `](../plansys_msgs/srv/GetDomainPredicateDetails.srv)]\n+- `/domain_expert/get_domain` [[`plansys2_msgs::srv:: GetDomain `](../plansys_msgs/srv/GetDomain.srv)]\n+"
+        }
+      ]
+    },
+    {
+      "author": "avalen2022",
+      "date": "2026-04-15T10:14:55Z",
+      "sha": "17f8dfc357dbe5193ded9b280ca74162a8642553",
+      "message": "Support custom messages in BTAction via out_msg blackboard\n\nRead out_msg from the BT blackboard and use it as the status string\nin send_feedback() and finish() calls. Falls back to the default\ngeneric messages when out_msg is empty. This allows BT action nodes\nto forward custom context (e.g. perception events) through the\naction hub.\n\nSigned-off-by: avalen2022 <a.valencia.2022@alumnos.urjc.es>",
+      "files_changed": 1,
+      "additions": 11,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "b9371ce9aa5e26be52b32ebac0a07775384b472e",
+          "filename": "plansys2_bt_actions/src/plansys2_bt_actions/BTAction.cpp",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 3,
+          "changes": 14,
+          "blob_url": "https://github.com/PlanSys2/ros2_planning_system/blob/17f8dfc357dbe5193ded9b280ca74162a8642553/plansys2_bt_actions%2Fsrc%2Fplansys2_bt_actions%2FBTAction.cpp",
+          "raw_url": "https://github.com/PlanSys2/ros2_planning_system/raw/17f8dfc357dbe5193ded9b280ca74162a8642553/plansys2_bt_actions%2Fsrc%2Fplansys2_bt_actions%2FBTAction.cpp",
+          "contents_url": "https://api.github.com/repos/PlanSys2/ros2_planning_system/contents/plansys2_bt_actions%2Fsrc%2Fplansys2_bt_actions%2FBTAction.cpp?ref=17f8dfc357dbe5193ded9b280ca74162a8642553",
+          "patch": "@@ -206,9 +206,15 @@ void BTAction::do_work()\n       finish(false, 0.0, \"BTAction behavior tree threw an unknown exception\");\n     }\n \n+    std::string out_msg;\n+    if (!blackboard_->get(\"out_msg\", out_msg)) {\n+      out_msg = \"\";\n+    }\n+\n     switch (result) {\n       case BT::NodeStatus::SUCCESS:\n-        finish(true, 1.0, \"BTAction behavior tree returned SUCCESS\");\n+        finish(true, 1.0,\n+          out_msg.empty() ? \"BTAction behavior tree returned SUCCESS\" : out_msg);\n         finished_ = true;\n         break;\n       case BT::NodeStatus::RUNNING:\n@@ -231,11 +237,13 @@ void BTAction::do_work()\n         // Overall: (fully-done nodes + fraction of current node) / total nodes\n           float overall = (static_cast<float>(completed_nodes) + node_completion) /\n             static_cast<float>(total_action_nodes_);\n-          send_feedback(overall, \"BTAction behavior tree returned RUNNING\");\n+          send_feedback(overall,\n+            out_msg.empty() ? \"BTAction behavior tree returned RUNNING\" : out_msg);\n           break;\n         }\n       case BT::NodeStatus::FAILURE:\n-        finish(false, 1.0, \"BTAction behavior tree returned FAILURE\");\n+        finish(false, 1.0,\n+          out_msg.empty() ? \"BTAction behavior tree returned FAILURE\" : out_msg);\n         finished_ = true;\n         break;\n       case BT::NodeStatus::IDLE:"
         }
       ]
     }

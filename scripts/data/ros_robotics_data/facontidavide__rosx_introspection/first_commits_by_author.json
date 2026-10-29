@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:25:58Z",
+    "fetched_at": "2026-09-24T14:53:26Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "facontidavide",
-    "repo": "rosx_introspection"
+    "repo": "rosx_introspection",
+    "refreshed_at": "2026-09-24T14:53:26Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1187,6 +1189,66 @@
           "raw_url": "https://github.com/facontidavide/rosx_introspection/raw/da4044f2cc19999ccef541a83ab9d4be28e00ede/CONTRIBUTORS.md",
           "contents_url": "https://api.github.com/repos/facontidavide/rosx_introspection/contents/CONTRIBUTORS.md?ref=da4044f2cc19999ccef541a83ab9d4be28e00ede",
           "patch": "@@ -0,0 +1,5 @@\n+# Contributors\n+\n+## Special thanks for all the people who had helped this project so far:\n+\n+* [ahmad_ra](https://github.com/ahmad-ra)"
+        }
+      ]
+    },
+    {
+      "author": "gasmith",
+      "date": "2026-03-21T15:51:51Z",
+      "sha": "afd39eeb53228fa81e2dc3626d39d24da5bce71c",
+      "message": "cmake: Don't export test dependencies to downstream consumers\n\nThere are two fixes here:\n\n- sensor_msgs/geometry_msgs was being linked PUBLIC to the\n  rosx_introspection library, polluting its public interface. Now they\n  are only linked to the rosx_integration_test executable where they are\n  used.\n\n- Test dependencies were exported to downstream consumers:\n  ament_export_dependencies was including ${TESTING_DEPENDENCIES}, which\n  caused any package doing find_package(rosx_introspection) to\n  transitively require them.",
+      "files_changed": 1,
+      "additions": 3,
+      "deletions": 5,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "3cde0ceb983e935404ceb1f0da192293d7e4c9d4",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 5,
+          "changes": 8,
+          "blob_url": "https://github.com/facontidavide/rosx_introspection/blob/afd39eeb53228fa81e2dc3626d39d24da5bce71c/CMakeLists.txt",
+          "raw_url": "https://github.com/facontidavide/rosx_introspection/raw/afd39eeb53228fa81e2dc3626d39d24da5bce71c/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/facontidavide/rosx_introspection/contents/CMakeLists.txt?ref=afd39eeb53228fa81e2dc3626d39d24da5bce71c",
+          "patch": "@@ -86,17 +86,15 @@ if(BUILD_TESTING)\n         find_package(geometry_msgs REQUIRED)\n         find_package(ament_cmake_gtest REQUIRED)\n \n-        set(TESTING_DEPENDENCIES sensor_msgs geometry_msgs)\n-\n         ament_add_gtest(rosx_introspection_test\n             test/test_parser.cpp\n             test/test_ros2.cpp )\n \n-        target_link_libraries(rosx_introspection PUBLIC\n+        target_link_libraries(rosx_introspection_test\n+            rosx_introspection\n             ${sensor_msgs_TARGETS}\n             ${geometry_msgs_TARGETS}\n             )\n-        target_link_libraries(rosx_introspection_test rosx_introspection)\n \n         target_include_directories(rosx_introspection_test PUBLIC\n                 $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)\n@@ -126,7 +124,7 @@ endif()\n \n if(USING_ROS2)\n     ament_export_targets(rosx_introspectionTargets HAS_LIBRARY_TARGET)\n-    ament_export_dependencies(ament_index_cpp rosbag2_cpp ${TESTING_DEPENDENCIES})\n+    ament_export_dependencies(ament_index_cpp rosbag2_cpp)\n     ament_package()\n endif(USING_ROS2)\n "
+        }
+      ]
+    },
+    {
+      "author": "clalancette",
+      "date": "2026-03-05T15:33:04Z",
+      "sha": "d00f999722a83c6136864ddb46abf331ebb89461",
+      "message": "Fix build errors on latest Rolling.\n\nWe do this by utilizing the RCLCPP_VERSION_GTE and the\nAMENT_INDEX_CPP_VERSION_GTE macros to use the old APIs\nwhere appropriate, and the new ones for Rolling.\n\nSigned-off-by: Chris Lalancette <clalancette@gmail.com>",
+      "files_changed": 2,
+      "additions": 22,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "847ec9dff1b865a5326b525ae58c5fc5ce4f0b28",
+          "filename": "include/rosx_introspection/ros_utils/ros2_helpers.hpp",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "blob_url": "https://github.com/facontidavide/rosx_introspection/blob/d00f999722a83c6136864ddb46abf331ebb89461/include%2Frosx_introspection%2Fros_utils%2Fros2_helpers.hpp",
+          "raw_url": "https://github.com/facontidavide/rosx_introspection/raw/d00f999722a83c6136864ddb46abf331ebb89461/include%2Frosx_introspection%2Fros_utils%2Fros2_helpers.hpp",
+          "contents_url": "https://api.github.com/repos/facontidavide/rosx_introspection/contents/include%2Frosx_introspection%2Fros_utils%2Fros2_helpers.hpp?ref=d00f999722a83c6136864ddb46abf331ebb89461",
+          "patch": "@@ -1,6 +1,7 @@\n #pragma once\n \n #include <rclcpp/rclcpp.hpp>\n+#include <rclcpp/version.h>\n #include <rosbag2_cpp/types/introspection_message.hpp>\n #include <rclcpp/typesupport_helpers.hpp>\n #include <rosidl_typesupport_cpp/identifier.hpp>\n@@ -56,8 +57,13 @@ inline std::vector<uint8_t> BuildMessageBuffer(const T& msg, const std::string&\n   {\n     throw std::runtime_error(\"Failed to load typesupport library\");\n   }\n+#if RCLCPP_VERSION_GTE(25, 0, 0)\n+  auto typesupport =\n+      rclcpp::get_message_typesupport_handle(topic_type, ts_identifier, *ts_library);\n+#else\n   auto typesupport =\n       rclcpp::get_typesupport_handle(topic_type, ts_identifier, *ts_library);\n+#endif\n \n   RmwInterface rmw;\n   auto serialized_msg = rmw.serialize_message(msg, typesupport);\n@@ -76,8 +82,13 @@ inline T BufferToMessage(const void* bufferPtr, size_t bufferSize) {\n   {\n     throw std::runtime_error(\"Failed to load typesupport library\");\n   }\n+#if RCLCPP_VERSION_GTE(25, 0, 0)\n+  auto type_support =\n+      rclcpp::get_message_typesupport_handle(topic_type, ts_identifier, *ts_library);\n+#else\n   auto type_support =\n       rclcpp::get_typesupport_handle(topic_type, ts_identifier, *ts_library);\n+#endif\n \n   rmw_serialized_message_t serialized_msg;\n   serialized_msg.buffer_capacity = bufferSize;"
+        },
+        {
+          "sha": "5fcb8bf5021aeb14325a0e1babd9574f3b497399",
+          "filename": "src/ros_utils/message_definition_cache.cpp",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 1,
+          "changes": 12,
+          "blob_url": "https://github.com/facontidavide/rosx_introspection/blob/d00f999722a83c6136864ddb46abf331ebb89461/src%2Fros_utils%2Fmessage_definition_cache.cpp",
+          "raw_url": "https://github.com/facontidavide/rosx_introspection/raw/d00f999722a83c6136864ddb46abf331ebb89461/src%2Fros_utils%2Fmessage_definition_cache.cpp",
+          "contents_url": "https://api.github.com/repos/facontidavide/rosx_introspection/contents/src%2Fros_utils%2Fmessage_definition_cache.cpp?ref=d00f999722a83c6136864ddb46abf331ebb89461",
+          "patch": "@@ -14,7 +14,12 @@\n \n #include \"message_definition_cache.hpp\"\n \n+#include <ament_index_cpp/version.h>\n+#if AMENT_INDEX_CPP_VERSION_GTE(1, 13, 2)\n+#include <ament_index_cpp/get_package_share_path.hpp>\n+#else\n #include <ament_index_cpp/get_package_share_directory.hpp>\n+#endif\n #include <ament_index_cpp/get_resource.hpp>\n #include <ament_index_cpp/get_resources.hpp>\n #include <fstream>\n@@ -66,7 +71,12 @@ const MessageSpec& MessageDefinitionCache::load_message_spec(const std::string&\n     throw std::invalid_argument(\"Invalid datatype name: \" + datatype);\n   }\n   std::string package = match[1];\n-  std::string share_dir = ament_index_cpp::get_package_share_directory(package);\n+  std::string share_dir;\n+#if AMENT_INDEX_CPP_VERSION_GTE(1, 13, 2)\n+  share_dir = ament_index_cpp::get_package_share_path(package);\n+#else\n+  share_dir = ament_index_cpp::get_package_share_directory(package);\n+#endif\n   std::ifstream file{share_dir + \"/msg/\" + match[2].str() + \".msg\"};\n \n   std::string contents{std::istreambuf_iterator(file), {}};"
         }
       ]
     }

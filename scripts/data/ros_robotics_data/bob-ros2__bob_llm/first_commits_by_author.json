@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:44:31Z",
+    "fetched_at": "2026-09-24T14:52:00Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "bob-ros2",
-    "repo": "bob_llm"
+    "repo": "bob_llm",
+    "refreshed_at": "2026-09-24T14:52:00Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -159,6 +161,42 @@
           "raw_url": "https://github.com/bob-ros2/bob_llm/raw/e7f671307ea3240d2ac22685fd2e6294a57bba4c/scripts%2Fquery.sh",
           "contents_url": "https://api.github.com/repos/bob-ros2/bob_llm/contents/scripts%2Fquery.sh?ref=e7f671307ea3240d2ac22685fd2e6294a57bba4c",
           "patch": "@@ -0,0 +1,36 @@\n+#!/bin/bash\n+\n+PROMPT_TOPIC=${1:-\"llm_prompt\"}\n+RESULT_TOPIC=${2:-\"llm_response\"}\n+\n+[ $# -gt 2 -o \"$1\" = \"-h\" ] \\\n+  && echo \"Simple String topic chat\" \\\n+  && echo \"Usage: $(basename $0) [<input-topic> [<output-topic>]]\" \\\n+  && exit\n+\n+cleanup() {\n+    echo -e \"\\n\\nShutting down listener and exiting...\"\n+    if kill -0 \"$LISTENER_PID\" 2>/dev/null; then\n+        kill \"$LISTENER_PID\"\n+    fi\n+    exit 0\n+}\n+\n+trap cleanup SIGINT\n+\n+# Start listening to the result topic in the background\n+echo \"--- Listening for results on $RESULT_TOPIC ---\"\n+ros2 topic echo -f \"$RESULT_TOPIC\" std_msgs/msg/String &\n+LISTENER_PID=$!\n+\n+echo \"--- Enter your prompt below (Press Ctrl+C to exit) ---\"\n+while true; do\n+    # Prompt the user for input\n+    read -p \"> \" prompt\n+\n+    if [[ -z \"$prompt\" ]]; then\n+        continue\n+    fi\n+\n+    ros2 topic pub --keep-alive 1.0 --once \"$PROMPT_TOPIC\" std_msgs/msg/String \"data: '$prompt'\"\n+done\n\\ No newline at end of file"
+        }
+      ]
+    },
+    {
+      "author": "Bob Ros",
+      "date": "2026-03-21T14:53:18Z",
+      "sha": "8b83210277a64a3fd31e816cd4d751cb3e12f32b",
+      "message": "Fix prompt input handling for dictionaries without role and update changelog",
+      "files_changed": 2,
+      "additions": 45,
+      "deletions": 38,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "ae1b3bfe190154e8573b8a3785771fb910d7d82f",
+          "filename": "CHANGELOG.rst",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/bob-ros2/bob_llm/blob/8b83210277a64a3fd31e816cd4d751cb3e12f32b/CHANGELOG.rst",
+          "raw_url": "https://github.com/bob-ros2/bob_llm/raw/8b83210277a64a3fd31e816cd4d751cb3e12f32b/CHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/bob-ros2/bob_llm/contents/CHANGELOG.rst?ref=8b83210277a64a3fd31e816cd4d751cb3e12f32b",
+          "patch": "@@ -4,6 +4,7 @@ Changelog for package bob_llm\n \n 1.0.3 (2026-02-10)\n ------------------\n+* Fixed prompt input to handle JSON dictionaries without a role by wrapping them as user messages and improved log extraction\n * Added support for loading system_prompt from files and new system_prompt_file parameter\n * Implemented dynamic parameter reconfiguration for LLM client and system prompt\n * Added optional `eof` parameter to signal the end of a stream on `llm_stream`"
+        },
+        {
+          "sha": "5a32064004452d9f949c7ca20f809b82e5d82673",
+          "filename": "bob_llm/llm_node.py",
+          "status": "modified",
+          "additions": 44,
+          "deletions": 38,
+          "changes": 82,
+          "blob_url": "https://github.com/bob-ros2/bob_llm/blob/8b83210277a64a3fd31e816cd4d751cb3e12f32b/bob_llm%2Fllm_node.py",
+          "raw_url": "https://github.com/bob-ros2/bob_llm/raw/8b83210277a64a3fd31e816cd4d751cb3e12f32b/bob_llm%2Fllm_node.py",
+          "contents_url": "https://api.github.com/repos/bob-ros2/bob_llm/contents/bob_llm%2Fllm_node.py?ref=8b83210277a64a3fd31e816cd4d751cb3e12f32b",
+          "patch": "@@ -582,45 +582,51 @@ def prompt_callback(self, msg):\n                                 prompt_text_for_log = c\n                             break\n                 elif isinstance(json_data, dict):\n-                    user_content = json_data\n-                    if json_data.get('role') == 'user':\n-                        c = json_data.get('content', '')\n-                        if isinstance(c, str):\n-                            prompt_text_for_log = c\n-\n-                        process_img = self.get_parameter('process_image_urls').value\n-                        if process_img and 'image_url' in json_data:\n-                            image_url = json_data['image_url']\n-                            try:\n-                                image_data = None\n-                                if image_url.startswith('file://'):\n-                                    file_path = image_url[7:]\n-                                    with open(file_path, 'rb') as image_file:\n-                                        mime_type, _ = mimetypes.guess_type(file_path)\n-                                        if not mime_type:\n-                                            mime_type = 'image/jpeg'\n-                                        b64 = base64.b64encode(\n-                                            image_file.read()).decode('utf-8')\n-                                        image_data = f'data:{mime_type};base64,{b64}'\n-                                elif image_url.startswith('http'):\n-                                    response = requests.get(image_url, timeout=10.0)\n-                                    response.raise_for_status()\n-                                    m_t = response.headers.get(\n-                                        'Content-Type', 'image/jpeg')\n+                    if 'role' in json_data:\n+                        user_content = json_data\n+                    else:\n+                        # If its a dict without a role, its a structured content,\n+                        # wrap it as a user message.\n+                        user_content = {'role': 'user', 'content': msg.data}\n+\n+                    # Extract log text\n+                    c = user_content.get('content', '')\n+                    if isinstance(c, str):\n+                        prompt_text_for_log = c\n+\n+                    process_img = self.get_parameter('process_image_urls').value\n+                    if process_img and 'image_url' in json_data:\n+                        image_url = json_data['image_url']\n+                        try:\n+                            image_data = None\n+                            if image_url.startswith('file://'):\n+                                file_path = image_url[7:]\n+                                with open(file_path, 'rb') as image_file:\n+                                    mime_type, _ = mimetypes.guess_type(file_path)\n+                                    if not mime_type:\n+                                        mime_type = 'image/jpeg'\n                                     b64 = base64.b64encode(\n-                                        response.content).decode('utf-8')\n-                                    image_data = f'data:{m_t};base64,{b64}'\n-\n-                                if image_data:\n-                                    user_content = {\n-                                        'role': 'user',\n-                                        'content': [\n-                                            {'type': 'text', 'text': json_data.get('content', '')},\n-                                            {'type': 'image_url', 'image_url': {'url': image_data}}\n-                                        ]\n-                                    }\n-                            except Exception as e:\n-                                self.get_logger().error(f'Image processing failed: {e}')\n+                                        image_file.read()).decode('utf-8')\n+                                    image_data = f'data:{mime_type};base64,{b64}'\n+                            elif image_url.startswith('http'):\n+                                response = requests.get(image_url, timeout=10.0)\n+                                response.raise_for_status()\n+                                m_t = response.headers.get(\n+                                    'Content-Type', 'image/jpeg')\n+                                b64 = base64.b64encode(\n+                                    response.content).decode('utf-8')\n+                                image_data = f'data:{m_t};base64,{b64}'\n+\n+                            if image_data:\n+                                user_content = {\n+                                    'role': 'user',\n+                                    'content': [\n+                                        {'type': 'text', 'text': json_data.get('content', '')},\n+                                        {'type': 'image_url', 'image_url': {'url': image_data}}\n+                                    ]\n+                                }\n+                        except Exception as e:\n+                            self.get_logger().error(f'Image processing failed: {e}')\n \n                     new_messages = [user_content]\n                 else:"
         }
       ]
     }

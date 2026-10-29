@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:28:27Z",
+    "fetched_at": "2026-09-24T14:51:40Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "teamspatzenhirn",
-    "repo": "rviz_2d_overlay_plugins"
+    "repo": "rviz_2d_overlay_plugins",
+    "refreshed_at": "2026-09-24T14:51:40Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -436,6 +438,78 @@
           "raw_url": "https://github.com/teamspatzenhirn/rviz_2d_overlay_plugins/raw/66b17e4063a7405aa59fd42d812a65a96ce40ca4/README.md",
           "contents_url": "https://api.github.com/repos/teamspatzenhirn/rviz_2d_overlay_plugins/contents/README.md?ref=66b17e4063a7405aa59fd42d812a65a96ce40ca4",
           "patch": "@@ -0,0 +1 @@\n+# rviz2_text_overlay_plugin\n\\ No newline at end of file"
+        }
+      ]
+    },
+    {
+      "author": "Henning-Klatt",
+      "date": "2026-03-12T15:20:26Z",
+      "sha": "c11a344d9d8d0dae74a994c4ced8b3d8fb698136",
+      "message": "enable automoc",
+      "files_changed": 2,
+      "additions": 2,
+      "deletions": 4,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "59205d023269118890518d4c33a6a6ac672a51de",
+          "filename": "rviz_2d_overlay_plugins/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 3,
+          "changes": 4,
+          "blob_url": "https://github.com/teamspatzenhirn/rviz_2d_overlay_plugins/blob/c11a344d9d8d0dae74a994c4ced8b3d8fb698136/rviz_2d_overlay_plugins%2FCMakeLists.txt",
+          "raw_url": "https://github.com/teamspatzenhirn/rviz_2d_overlay_plugins/raw/c11a344d9d8d0dae74a994c4ced8b3d8fb698136/rviz_2d_overlay_plugins%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/teamspatzenhirn/rviz_2d_overlay_plugins/contents/rviz_2d_overlay_plugins%2FCMakeLists.txt?ref=c11a344d9d8d0dae74a994c4ced8b3d8fb698136",
+          "patch": "@@ -17,9 +17,7 @@ set(\n         include/rviz_2d_overlay_plugins/pie_chart_display.h\n )\n \n-foreach (header \"${headers_to_moc}\")\n-    qt5_wrap_cpp(display_moc_files \"${header}\")\n-endforeach ()\n+set(CMAKE_AUTOMOC ON)\n \n set(\n         display_source_files"
+        },
+        {
+          "sha": "7a404ac4e05e193911870eccb4b68e6baee8d3a1",
+          "filename": "rviz_2d_overlay_plugins/src/overlay_text_display.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/teamspatzenhirn/rviz_2d_overlay_plugins/blob/c11a344d9d8d0dae74a994c4ced8b3d8fb698136/rviz_2d_overlay_plugins%2Fsrc%2Foverlay_text_display.cpp",
+          "raw_url": "https://github.com/teamspatzenhirn/rviz_2d_overlay_plugins/raw/c11a344d9d8d0dae74a994c4ced8b3d8fb698136/rviz_2d_overlay_plugins%2Fsrc%2Foverlay_text_display.cpp",
+          "contents_url": "https://api.github.com/repos/teamspatzenhirn/rviz_2d_overlay_plugins/contents/rviz_2d_overlay_plugins%2Fsrc%2Foverlay_text_display.cpp?ref=c11a344d9d8d0dae74a994c4ced8b3d8fb698136",
+          "patch": "@@ -241,7 +241,7 @@ namespace rviz_2d_overlay_plugins {\n                     QStaticText only_wrapped_text(color_wrapped_text.c_str());\n                     QFontMetrics fm(painter.fontMetrics());\n                     QRect text_rect = fm.boundingRect(0, 0, w, h, Qt::TextWordWrap | Qt::AlignLeft | Qt::AlignTop,\n-                                                      only_wrapped_text.text().remove(QRegExp(\"<[^>]*>\")));\n+                                                      only_wrapped_text.text().remove(QRegularExpression(\"<[^>]*>\")));\n                     painter.drawStaticText(1, h - text_rect.height() + 1, static_shadow);\n                     painter.drawStaticText(0, h - text_rect.height(), static_text);\n                 }"
+        }
+      ]
+    },
+    {
+      "author": "maximilian-glumann",
+      "date": "2026-03-15T17:22:35Z",
+      "sha": "e73444bf1f0ac61683945e02a06afeb60c179cc7",
+      "message": "add moc output to sources (for automoc) | create compatibility with Qt6 (and Qt5)",
+      "files_changed": 2,
+      "additions": 23,
+      "deletions": 14,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "f71db732309188076af315f01533c428dc830d71",
+          "filename": "rviz_2d_overlay_plugins/CMakeLists.txt",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 2,
+          "changes": 9,
+          "blob_url": "https://github.com/teamspatzenhirn/rviz_2d_overlay_plugins/blob/e73444bf1f0ac61683945e02a06afeb60c179cc7/rviz_2d_overlay_plugins%2FCMakeLists.txt",
+          "raw_url": "https://github.com/teamspatzenhirn/rviz_2d_overlay_plugins/raw/e73444bf1f0ac61683945e02a06afeb60c179cc7/rviz_2d_overlay_plugins%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/teamspatzenhirn/rviz_2d_overlay_plugins/contents/rviz_2d_overlay_plugins%2FCMakeLists.txt?ref=e73444bf1f0ac61683945e02a06afeb60c179cc7",
+          "patch": "@@ -6,6 +6,11 @@ find_package(ament_cmake REQUIRED)\n \n find_package(rviz_2d_overlay_msgs REQUIRED)\n \n+find_package(Qt6 COMPONENTS Widgets)\n+if (NOT QT6_FOUND)\n+    find_package(Qt5 REQUIRED COMPONENTS Widgets)\n+endif()\n+\n find_package(rviz_common REQUIRED)\n find_package(rviz_rendering REQUIRED)\n find_package(rviz_ogre_vendor REQUIRED)\n@@ -18,6 +23,8 @@ set(\n         src/overlay_text_display.cpp\n         src/overlay_utils.cpp\n         src/pie_chart_display.cpp\n+        include/rviz_2d_overlay_plugins/overlay_text_display.hpp\n+        include/rviz_2d_overlay_plugins/pie_chart_display.h\n )\n \n add_executable(string_to_overlay_text src/string_to_overlay_text.cpp)\n@@ -29,7 +36,6 @@ target_link_libraries(string_to_overlay_text\n \n add_library(\n         ${PROJECT_NAME} SHARED\n-        ${display_moc_files}\n         ${display_source_files}\n )\n \n@@ -40,7 +46,6 @@ target_include_directories(\n         ${PROJECT_NAME} PUBLIC\n         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>\n         $<INSTALL_INTERFACE:include>\n-        ${Qt5Widgets_INCLUDE_DIRS}\n         ${OpenCV_INCLUDE_DIRS}\n )\n "
+        },
+        {
+          "sha": "13c0ac6314f66bb51cc0a2d0ca955597b2e5e73c",
+          "filename": "rviz_2d_overlay_plugins/rviz_2d_overlay_plugins-extras.cmake",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 12,
+          "changes": 28,
+          "blob_url": "https://github.com/teamspatzenhirn/rviz_2d_overlay_plugins/blob/e73444bf1f0ac61683945e02a06afeb60c179cc7/rviz_2d_overlay_plugins%2Frviz_2d_overlay_plugins-extras.cmake",
+          "raw_url": "https://github.com/teamspatzenhirn/rviz_2d_overlay_plugins/raw/e73444bf1f0ac61683945e02a06afeb60c179cc7/rviz_2d_overlay_plugins%2Frviz_2d_overlay_plugins-extras.cmake",
+          "contents_url": "https://api.github.com/repos/teamspatzenhirn/rviz_2d_overlay_plugins/contents/rviz_2d_overlay_plugins%2Frviz_2d_overlay_plugins-extras.cmake?ref=e73444bf1f0ac61683945e02a06afeb60c179cc7",
+          "patch": "@@ -1,22 +1,24 @@\n-# Copyright (c) 2021, Open Source Robotics Foundation, Inc.\n+# Copyright (c) 2017, Open Source Robotics Foundation, Inc.\n # All rights reserved.\n #\n # Redistribution and use in source and binary forms, with or without\n # modification, are permitted provided that the following conditions are met:\n #\n-#     * Redistributions of source code must retain the above copyright\n-#       notice, this list of conditions and the following disclaimer.\n-#     * Redistributions in binary form must reproduce the above copyright\n-#       notice, this list of conditions and the following disclaimer in the\n-#       documentation and/or other materials provided with the distribution.\n-#     * Neither the name of the Willow Garage, Inc. nor the names of its\n-#       contributors may be used to endorse or promote products derived from\n-#       this software without specific prior written permission.\n+#    * Redistributions of source code must retain the above copyright\n+#      notice, this list of conditions and the following disclaimer.\n+#\n+#    * Redistributions in binary form must reproduce the above copyright\n+#      notice, this list of conditions and the following disclaimer in the\n+#      documentation and/or other materials provided with the distribution.\n+#\n+#    * Neither the name of the copyright holder nor the names of its\n+#      contributors may be used to endorse or promote products derived from\n+#      this software without specific prior written permission.\n #\n # THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\n # AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n # IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\n-# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE\n+# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE\n # LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\n # CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\n # SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\n@@ -25,6 +27,8 @@\n # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n # POSSIBILITY OF SUCH DAMAGE.\n \n-# find package Qt5 because otherwise using the rviz_default_plugins::rviz_default_plugins\n+\n+# find package Qt5 because otherwise using the rviz_common::rviz_common\n # exported target will complain that the Qt5::Widgets target does not exist\n-find_package(Qt5 REQUIRED QUIET COMPONENTS Widgets)\n\\ No newline at end of file\n+find_package(QT NAMES Qt6 Qt5 QUIET COMPONENTS Widgets)\n+find_package(Qt${QT_VERSION_MAJOR} QUIET COMPONENTS Widgets)\n\\ No newline at end of file"
         }
       ]
     }

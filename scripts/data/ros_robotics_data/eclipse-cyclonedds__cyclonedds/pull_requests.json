@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T13:24:17Z",
+    "fetched_at": "2026-10-12T15:25:42Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "eclipse-cyclonedds",
@@ -8,6 +8,796 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4826787983,
+      "number": 2471,
+      "state": "open",
+      "title": "Some XCDR deserialization improvements",
+      "created_at": "2026-10-12T08:22:53Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "eboasson"
+    },
+    {
+      "id": 4653420018,
+      "number": 2468,
+      "state": "open",
+      "title": "Fix iOS and Android hostname reporting and iOS raw Ethernet support",
+      "created_at": "2026-09-27T11:04:17Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "trittsv"
+    },
+    {
+      "id": 4599947782,
+      "number": 2467,
+      "state": "closed",
+      "title": "OpenSSL4 compatibility",
+      "created_at": "2026-09-22T08:21:40Z",
+      "closed_at": "2026-09-25T14:03:59Z",
+      "merged_at": "2026-09-25T14:03:59Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4549359764,
+      "number": 2465,
+      "state": "open",
+      "title": "Reject invalid type metadata hex in the sysdef parser",
+      "created_at": "2026-09-16T15:34:19Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "SashaMIT"
+    },
+    {
+      "id": 4506082532,
+      "number": 2462,
+      "state": "closed",
+      "title": "Improve logging when multiple domains in process",
+      "created_at": "2026-09-11T13:02:14Z",
+      "closed_at": "2026-09-21T14:03:25Z",
+      "merged_at": "2026-09-21T14:03:25Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4501781226,
+      "number": 2461,
+      "state": "open",
+      "title": "ports/zephyr: update the Zephyr port to Zephyr v4.3+",
+      "created_at": "2026-09-11T02:04:18Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "axrbl"
+    },
+    {
+      "id": 4472538598,
+      "number": 2460,
+      "state": "closed",
+      "title": "Generate sample free macros for topic aliases",
+      "created_at": "2026-09-08T09:13:03Z",
+      "closed_at": "2026-09-08T11:56:11Z",
+      "merged_at": "2026-09-08T11:56:11Z",
+      "user": "vpfkfl753"
+    },
+    {
+      "id": 4471429910,
+      "number": 2459,
+      "state": "closed",
+      "title": "Reject system definitions without a root element",
+      "created_at": "2026-09-08T07:09:16Z",
+      "closed_at": "2026-09-08T09:00:24Z",
+      "merged_at": "2026-09-08T09:00:24Z",
+      "user": "vpfkfl753"
+    },
+    {
+      "id": 4463468945,
+      "number": 2457,
+      "state": "closed",
+      "title": "Default to accepting SPDP received over loopback",
+      "created_at": "2026-09-07T11:15:28Z",
+      "closed_at": "2026-09-08T13:48:13Z",
+      "merged_at": "2026-09-08T13:48:13Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4433439753,
+      "number": 2456,
+      "state": "closed",
+      "title": "OSS-Fuzz: Fix fuzzer build path error",
+      "created_at": "2026-09-03T13:34:00Z",
+      "closed_at": "2026-09-04T13:56:19Z",
+      "merged_at": "2026-09-04T13:56:19Z",
+      "user": "arthurscchan"
+    },
+    {
+      "id": 4413337888,
+      "number": 2455,
+      "state": "closed",
+      "title": "Stricter bounds checking on input sequences",
+      "created_at": "2026-09-01T14:48:34Z",
+      "closed_at": "2026-09-02T14:35:57Z",
+      "merged_at": "2026-09-02T14:35:57Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4390983906,
+      "number": 2454,
+      "state": "closed",
+      "title": "Fix out-of-bounds base64 decode reads",
+      "created_at": "2026-08-29T09:49:19Z",
+      "closed_at": "2026-08-31T14:16:28Z",
+      "merged_at": "2026-08-31T14:16:27Z",
+      "user": "timothyanderson096-ocdealcheck"
+    },
+    {
+      "id": 4313029662,
+      "number": 2451,
+      "state": "closed",
+      "title": "Support \"prevent type widening\"",
+      "created_at": "2026-08-19T10:50:45Z",
+      "closed_at": "2026-08-24T10:26:39Z",
+      "merged_at": "2026-08-24T10:26:39Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4306395205,
+      "number": 2450,
+      "state": "closed",
+      "title": "Replace `bison` parser with a recursive-descent parser",
+      "created_at": "2026-08-18T16:13:55Z",
+      "closed_at": "2026-08-26T09:32:53Z",
+      "merged_at": "2026-08-26T09:32:53Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4278469329,
+      "number": 2449,
+      "state": "closed",
+      "title": "XCDR1 hardening and fuzzing",
+      "created_at": "2026-08-14T09:04:27Z",
+      "closed_at": "2026-08-18T09:19:43Z",
+      "merged_at": "2026-08-18T09:19:43Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4262066106,
+      "number": 2448,
+      "state": "closed",
+      "title": "Check generated sources in CI",
+      "created_at": "2026-08-12T12:02:16Z",
+      "closed_at": "2026-08-14T08:20:45Z",
+      "merged_at": "2026-08-14T08:20:45Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4260970968,
+      "number": 2447,
+      "state": "closed",
+      "title": "Some testing / µCUnit improvements",
+      "created_at": "2026-08-12T09:29:27Z",
+      "closed_at": "2026-08-12T10:39:30Z",
+      "merged_at": "2026-08-12T10:39:30Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4244620952,
+      "number": 2446,
+      "state": "closed",
+      "title": "Extend support for unions",
+      "created_at": "2026-08-10T12:26:48Z",
+      "closed_at": "2026-08-11T12:33:46Z",
+      "merged_at": "2026-08-11T12:33:46Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4228692753,
+      "number": 2444,
+      "state": "closed",
+      "title": "Move the dynamic type support functions into a helper library",
+      "created_at": "2026-08-07T13:11:28Z",
+      "closed_at": "2026-08-10T10:07:35Z",
+      "merged_at": "2026-08-10T10:07:35Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4227539697,
+      "number": 2443,
+      "state": "closed",
+      "title": "Fix appendable and sparse enum handling",
+      "created_at": "2026-08-07T10:16:32Z",
+      "closed_at": "2026-08-07T13:01:30Z",
+      "merged_at": "2026-08-07T13:01:30Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4216492307,
+      "number": 2442,
+      "state": "open",
+      "title": "fuzz: add fuzz_qos_provider target for the sysdef XML parser",
+      "created_at": "2026-08-05T22:59:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "glaziermag"
+    },
+    {
+      "id": 4216061855,
+      "number": 2439,
+      "state": "closed",
+      "title": "fix: CMake for third party usage",
+      "created_at": "2026-08-05T21:36:25Z",
+      "closed_at": "2026-08-17T13:17:52Z",
+      "merged_at": "2026-08-17T13:17:52Z",
+      "user": "Davide-1998"
+    },
+    {
+      "id": 4215787179,
+      "number": 2438,
+      "state": "closed",
+      "title": "fix: tls_callback_func already defined",
+      "created_at": "2026-08-05T20:51:41Z",
+      "closed_at": "2026-08-12T08:20:44Z",
+      "merged_at": "2026-08-12T08:20:44Z",
+      "user": "Davide-1998"
+    },
+    {
+      "id": 4210456653,
+      "number": 2437,
+      "state": "closed",
+      "title": "Predictable UDP source ports",
+      "created_at": "2026-08-05T08:14:45Z",
+      "closed_at": "2026-08-07T09:36:53Z",
+      "merged_at": "2026-08-07T09:36:52Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 4144983946,
+      "number": 2434,
+      "state": "closed",
+      "title": "detach sysdef_parser priv. from qos_provider pub.",
+      "created_at": "2026-07-27T18:18:11Z",
+      "closed_at": "2026-07-28T07:28:10Z",
+      "merged_at": null,
+      "user": "Splinter1984"
+    },
+    {
+      "id": 4143239774,
+      "number": 2433,
+      "state": "closed",
+      "title": "Fix build when ENABLE_QOS_PROVIDER=OFF",
+      "created_at": "2026-07-27T14:23:37Z",
+      "closed_at": "2026-07-28T08:15:28Z",
+      "merged_at": "2026-07-28T08:15:28Z",
+      "user": "banburybill"
+    },
+    {
+      "id": 4121897856,
+      "number": 2431,
+      "state": "closed",
+      "title": "Fix HelloWorld key steps heading",
+      "created_at": "2026-07-24T04:26:29Z",
+      "closed_at": "2026-07-24T04:32:07Z",
+      "merged_at": null,
+      "user": "tylergibbs1"
+    },
+    {
+      "id": 4106266189,
+      "number": 2430,
+      "state": "open",
+      "title": "fix: xsd IgnoreTypeInformation type and pattern",
+      "created_at": "2026-07-22T07:54:19Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "carlocorradini"
+    },
+    {
+      "id": 4037696921,
+      "number": 2425,
+      "state": "closed",
+      "title": "Fix signal mask not restored when pthread_create fails",
+      "created_at": "2026-07-12T03:04:04Z",
+      "closed_at": "2026-07-13T14:57:06Z",
+      "merged_at": "2026-07-13T14:57:06Z",
+      "user": "Functionhx"
+    },
+    {
+      "id": 4023165095,
+      "number": 2424,
+      "state": "closed",
+      "title": "Guard short RTPS messages in the DDSI security scan",
+      "created_at": "2026-07-09T15:37:16Z",
+      "closed_at": "2026-08-12T08:22:14Z",
+      "merged_at": "2026-08-12T08:22:14Z",
+      "user": "xiao-yang25"
+    },
+    {
+      "id": 3970132599,
+      "number": 2420,
+      "state": "closed",
+      "title": "Roll back failed SCC suffix attachment",
+      "created_at": "2026-07-01T11:03:21Z",
+      "closed_at": "2026-07-01T12:25:16Z",
+      "merged_at": "2026-07-01T12:25:15Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3955107956,
+      "number": 2419,
+      "state": "closed",
+      "title": "Fix keyholder and type object sequence cleanup",
+      "created_at": "2026-06-29T10:55:02Z",
+      "closed_at": "2026-06-29T13:04:00Z",
+      "merged_at": "2026-06-29T13:04:00Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3919730819,
+      "number": 2418,
+      "state": "closed",
+      "title": "Fix `dds_get_guid` to return unsupported error for topics",
+      "created_at": "2026-06-23T12:09:01Z",
+      "closed_at": "2026-06-23T12:52:37Z",
+      "merged_at": "2026-06-23T12:52:36Z",
+      "user": "noxpardalis"
+    },
+    {
+      "id": 3894116254,
+      "number": 2417,
+      "state": "closed",
+      "title": "OSS-Fuzz: Fix build for CXX17 requirements",
+      "created_at": "2026-06-18T19:58:56Z",
+      "closed_at": "2026-06-22T10:22:45Z",
+      "merged_at": "2026-06-22T10:22:45Z",
+      "user": "arthurscchan"
+    },
+    {
+      "id": 3875066907,
+      "number": 2416,
+      "state": "closed",
+      "title": "resolve qos_profile base ref. for qos-provider.",
+      "created_at": "2026-06-16T11:10:23Z",
+      "closed_at": "2026-06-16T15:16:49Z",
+      "merged_at": "2026-06-16T15:16:49Z",
+      "user": "Splinter1984"
+    },
+    {
+      "id": 3867140396,
+      "number": 2415,
+      "state": "closed",
+      "title": "Support recursive types",
+      "created_at": "2026-06-15T10:54:45Z",
+      "closed_at": "2026-06-26T09:05:25Z",
+      "merged_at": "2026-06-26T09:05:25Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3866509217,
+      "number": 2414,
+      "state": "closed",
+      "title": "resolve qos_lib scope profiles reference",
+      "created_at": "2026-06-15T09:15:04Z",
+      "closed_at": "2026-06-16T09:34:47Z",
+      "merged_at": "2026-06-16T09:34:47Z",
+      "user": "Splinter1984"
+    },
+    {
+      "id": 3853694817,
+      "number": 2412,
+      "state": "closed",
+      "title": "cmake: limit exported OpenSSL dependency",
+      "created_at": "2026-06-12T09:42:18Z",
+      "closed_at": "2026-06-12T15:54:14Z",
+      "merged_at": "2026-06-12T15:54:14Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3853276481,
+      "number": 2411,
+      "state": "closed",
+      "title": "Iceoryx2 API changes again",
+      "created_at": "2026-06-12T08:26:13Z",
+      "closed_at": "2026-06-12T09:53:16Z",
+      "merged_at": "2026-06-12T09:53:16Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3848080472,
+      "number": 2410,
+      "state": "closed",
+      "title": "Fix thread-local storage section name under Windows",
+      "created_at": "2026-06-11T14:39:39Z",
+      "closed_at": "2026-06-12T11:19:23Z",
+      "merged_at": "2026-06-12T11:19:23Z",
+      "user": "noxpardalis"
+    },
+    {
+      "id": 3830934876,
+      "number": 2409,
+      "state": "closed",
+      "title": "Add support for building under `aarch64` for Windows",
+      "created_at": "2026-06-09T11:01:01Z",
+      "closed_at": "2026-06-12T08:15:34Z",
+      "merged_at": "2026-06-12T08:15:34Z",
+      "user": "noxpardalis"
+    },
+    {
+      "id": 3787142641,
+      "number": 2408,
+      "state": "closed",
+      "title": "Add precisions to the RTX64 ReadMe file.",
+      "created_at": "2026-06-02T09:51:32Z",
+      "closed_at": "2026-06-02T09:59:01Z",
+      "merged_at": "2026-06-02T09:59:01Z",
+      "user": "MI-IntervalZero"
+    },
+    {
+      "id": 3786796105,
+      "number": 2407,
+      "state": "closed",
+      "title": "Add precisions to the RTX64 ReadMe file.",
+      "created_at": "2026-06-02T08:52:15Z",
+      "closed_at": "2026-06-02T09:53:56Z",
+      "merged_at": null,
+      "user": "MI-IntervalZero"
+    },
+    {
+      "id": 3781034813,
+      "number": 2406,
+      "state": "closed",
+      "title": "Replace call to strdup by call to ddsrt_strdup.",
+      "created_at": "2026-06-01T12:50:52Z",
+      "closed_at": "2026-06-01T13:35:26Z",
+      "merged_at": "2026-06-01T13:35:26Z",
+      "user": "MI-IntervalZero"
+    },
+    {
+      "id": 3776686640,
+      "number": 2405,
+      "state": "closed",
+      "title": "feature/add-dst-port-as-send-port",
+      "created_at": "2026-05-31T15:08:39Z",
+      "closed_at": "2026-06-10T19:58:18Z",
+      "merged_at": null,
+      "user": "trittsv"
+    },
+    {
+      "id": 3748251410,
+      "number": 2401,
+      "state": "closed",
+      "title": "Reduce stack size usage in ddsperf.",
+      "created_at": "2026-05-26T13:03:09Z",
+      "closed_at": "2026-05-26T14:03:44Z",
+      "merged_at": "2026-05-26T14:03:44Z",
+      "user": "MI-IntervalZero"
+    },
+    {
+      "id": 3742378666,
+      "number": 2399,
+      "state": "closed",
+      "title": "Fix take_next_instance for invalid samples",
+      "created_at": "2026-05-25T13:53:16Z",
+      "closed_at": "2026-05-26T09:25:37Z",
+      "merged_at": "2026-05-26T09:25:37Z",
+      "user": "disganaitis"
+    },
+    {
+      "id": 3731276850,
+      "number": 2398,
+      "state": "closed",
+      "title": "Add support for IntervalZero's RTX64 platform.",
+      "created_at": "2026-05-22T15:25:10Z",
+      "closed_at": "2026-05-26T11:25:12Z",
+      "merged_at": "2026-05-26T11:25:12Z",
+      "user": "MI-IntervalZero"
+    },
+    {
+      "id": 3724655512,
+      "number": 2397,
+      "state": "closed",
+      "title": "typebuilder: free correct entries in key descriptor cleanup",
+      "created_at": "2026-05-21T15:48:50Z",
+      "closed_at": "2026-06-01T11:53:15Z",
+      "merged_at": "2026-06-01T11:53:15Z",
+      "user": "rootvector2"
+    },
+    {
+      "id": 3708699259,
+      "number": 2395,
+      "state": "closed",
+      "title": "More idlc typebuilder fixes",
+      "created_at": "2026-05-19T12:05:38Z",
+      "closed_at": "2026-05-19T13:44:12Z",
+      "merged_at": "2026-05-19T13:44:12Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3702583391,
+      "number": 2394,
+      "state": "closed",
+      "title": "Type validation improvements and assignability fixes",
+      "created_at": "2026-05-18T14:27:45Z",
+      "closed_at": "2026-05-18T17:52:59Z",
+      "merged_at": "2026-05-18T17:52:59Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3702564003,
+      "number": 2393,
+      "state": "closed",
+      "title": "Some improvements to `xmltype`",
+      "created_at": "2026-05-18T14:24:40Z",
+      "closed_at": "2026-05-18T17:52:41Z",
+      "merged_at": "2026-05-18T17:52:41Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3702537126,
+      "number": 2392,
+      "state": "closed",
+      "title": "Improve test coverage",
+      "created_at": "2026-05-18T14:20:37Z",
+      "closed_at": "2026-05-18T17:51:47Z",
+      "merged_at": "2026-05-18T17:51:47Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3702527473,
+      "number": 2391,
+      "state": "closed",
+      "title": "Fix CMake package and language setup",
+      "created_at": "2026-05-18T14:18:57Z",
+      "closed_at": "2026-05-19T08:01:01Z",
+      "merged_at": "2026-05-19T08:01:01Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3702514200,
+      "number": 2390,
+      "state": "closed",
+      "title": "Document implicit reader and writer entities",
+      "created_at": "2026-05-18T14:16:53Z",
+      "closed_at": "2026-05-18T17:50:30Z",
+      "merged_at": "2026-05-18T17:50:30Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3649918301,
+      "number": 2387,
+      "state": "closed",
+      "title": "Fix base64 encoder in qosprovider test",
+      "created_at": "2026-05-08T13:36:27Z",
+      "closed_at": "2026-05-08T13:53:38Z",
+      "merged_at": "2026-05-08T13:53:38Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3637695833,
+      "number": 2386,
+      "state": "closed",
+      "title": "Fix OSS-Fuzz crash in vnet_write and address some coverity issues",
+      "created_at": "2026-05-06T15:15:11Z",
+      "closed_at": "2026-05-06T15:47:31Z",
+      "merged_at": "2026-05-06T15:47:31Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3629690463,
+      "number": 2385,
+      "state": "closed",
+      "title": "Refactor cdrstream normalize",
+      "created_at": "2026-05-05T10:01:39Z",
+      "closed_at": "2026-05-06T14:56:04Z",
+      "merged_at": "2026-05-06T14:56:04Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3602480862,
+      "number": 2384,
+      "state": "closed",
+      "title": "Treat OpenSplice writers as liveliness AUTO+inf",
+      "created_at": "2026-04-29T13:09:00Z",
+      "closed_at": "2026-04-30T08:56:29Z",
+      "merged_at": "2026-04-30T08:56:29Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3601319936,
+      "number": 2383,
+      "state": "open",
+      "title": " add md for dds",
+      "created_at": "2026-04-29T09:44:08Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "caojiebao"
+    },
+    {
+      "id": 3533331412,
+      "number": 2382,
+      "state": "closed",
+      "title": "Fix broken OSS-Fuzz set up",
+      "created_at": "2026-04-15T10:35:57Z",
+      "closed_at": "2026-04-20T15:49:07Z",
+      "merged_at": "2026-04-20T15:49:07Z",
+      "user": "DavidKorczynski"
+    },
+    {
+      "id": 3492316485,
+      "number": 2381,
+      "state": "closed",
+      "title": "export set_log_sink functions",
+      "created_at": "2026-04-06T09:05:20Z",
+      "closed_at": "2026-04-08T12:03:21Z",
+      "merged_at": "2026-04-08T12:03:21Z",
+      "user": "trittsv"
+    },
+    {
+      "id": 3489285739,
+      "number": 2380,
+      "state": "open",
+      "title": "ddsi: optionally emit related_sample_identity in inline QoS",
+      "created_at": "2026-04-04T18:03:01Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Yu1iWoowah"
+    },
+    {
+      "id": 3481636168,
+      "number": 2379,
+      "state": "closed",
+      "title": "Fix CoreDX malformed warning",
+      "created_at": "2026-04-02T10:48:00Z",
+      "closed_at": "2026-04-02T11:16:41Z",
+      "merged_at": "2026-04-02T11:16:41Z",
+      "user": "trittsv"
+    },
+    {
+      "id": 3473248293,
+      "number": 2378,
+      "state": "closed",
+      "title": "feature/rhc-statistics",
+      "created_at": "2026-03-31T17:45:17Z",
+      "closed_at": "2026-04-01T10:51:48Z",
+      "merged_at": "2026-04-01T10:51:48Z",
+      "user": "trittsv"
+    },
+    {
+      "id": 3472810679,
+      "number": 2377,
+      "state": "closed",
+      "title": "Add support for try construct",
+      "created_at": "2026-03-31T15:55:29Z",
+      "closed_at": "2026-05-04T09:50:54Z",
+      "merged_at": "2026-05-04T09:50:54Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3470840161,
+      "number": 2376,
+      "state": "closed",
+      "title": "Implementation of Take/Read/Peek_next_instance",
+      "created_at": "2026-03-31T08:50:37Z",
+      "closed_at": "2026-03-31T12:04:58Z",
+      "merged_at": "2026-03-31T12:04:58Z",
+      "user": "disganaitis"
+    },
+    {
+      "id": 3466913987,
+      "number": 2375,
+      "state": "closed",
+      "title": "dds_read/take/peek next instance implementation",
+      "created_at": "2026-03-30T14:35:17Z",
+      "closed_at": "2026-03-31T09:05:53Z",
+      "merged_at": null,
+      "user": "disganaitis"
+    },
+    {
+      "id": 3430986300,
+      "number": 2373,
+      "state": "closed",
+      "title": "MSBuild VS 2022 cmakelist suppression of warning  5286 5287 4319",
+      "created_at": "2026-03-22T16:59:02Z",
+      "closed_at": "2026-03-23T10:38:34Z",
+      "merged_at": "2026-03-23T10:38:34Z",
+      "user": "knmcguire"
+    },
+    {
+      "id": 3425038963,
+      "number": 2371,
+      "state": "closed",
+      "title": "Fix for issue 2368",
+      "created_at": "2026-03-20T13:35:29Z",
+      "closed_at": "2026-03-24T10:48:25Z",
+      "merged_at": "2026-03-24T10:48:25Z",
+      "user": "reicheratwork"
+    },
+    {
+      "id": 3423930171,
+      "number": 2370,
+      "state": "closed",
+      "title": "Fix \"unknown type name 'ddsrt_thread_list_id_t'\"",
+      "created_at": "2026-03-20T08:26:45Z",
+      "closed_at": "2026-03-20T08:39:56Z",
+      "merged_at": "2026-03-20T08:39:56Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3423119560,
+      "number": 2369,
+      "state": "closed",
+      "title": "Bump version to 11.0.1",
+      "created_at": "2026-03-20T03:57:48Z",
+      "closed_at": "2026-03-20T08:29:49Z",
+      "merged_at": "2026-03-20T08:29:49Z",
+      "user": "trittsv"
+    },
+    {
+      "id": 3392317416,
+      "number": 2367,
+      "state": "closed",
+      "title": "Github Actions Support",
+      "created_at": "2026-03-12T23:16:40Z",
+      "closed_at": "2026-05-15T11:33:18Z",
+      "merged_at": "2026-05-15T11:33:18Z",
+      "user": "Davide-1998"
+    },
+    {
+      "id": 3379071800,
+      "number": 2365,
+      "state": "closed",
+      "title": "Fix outdated developer hint about shm and psmx",
+      "created_at": "2026-03-10T14:41:04Z",
+      "closed_at": "2026-03-16T11:48:01Z",
+      "merged_at": "2026-03-16T11:48:01Z",
+      "user": "poetinger"
+    },
+    {
+      "id": 3363093707,
+      "number": 2364,
+      "state": "closed",
+      "title": "Add pkcs11 documentation",
+      "created_at": "2026-03-06T10:02:28Z",
+      "closed_at": "2026-03-06T13:18:17Z",
+      "merged_at": "2026-03-06T13:18:17Z",
+      "user": "poetinger"
+    },
+    {
+      "id": 3353912328,
+      "number": 2363,
+      "state": "closed",
+      "title": "Fix typelookup request/reply headers",
+      "created_at": "2026-03-04T15:27:41Z",
+      "closed_at": "2026-03-04T15:29:02Z",
+      "merged_at": "2026-03-04T15:29:02Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3352595300,
+      "number": 2362,
+      "state": "closed",
+      "title": "Fix UAF computing wraddrset w/ UDPv4MCGEN locators",
+      "created_at": "2026-03-04T09:45:03Z",
+      "closed_at": "2026-03-04T14:24:40Z",
+      "merged_at": "2026-03-04T14:24:40Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3334998372,
+      "number": 2360,
+      "state": "closed",
+      "title": "Never set PKTINFO if packet info not supported",
+      "created_at": "2026-02-27T09:58:52Z",
+      "closed_at": "2026-03-03T14:03:03Z",
+      "merged_at": "2026-03-03T14:03:03Z",
+      "user": "eboasson"
+    },
+    {
+      "id": 3329563570,
+      "number": 2358,
+      "state": "closed",
+      "title": "fix vs2022 and ubuntu20 builds",
+      "created_at": "2026-02-26T07:54:29Z",
+      "closed_at": "2026-02-27T16:09:04Z",
+      "merged_at": "2026-02-27T16:09:04Z",
+      "user": "trittsv"
+    },
     {
       "id": 3321205715,
       "number": 2353,
@@ -104,7 +894,7 @@
       "state": "closed",
       "title": "Fix of enum warnings for MSVC 2022 ROS2 windows rolling build",
       "created_at": "2026-02-03T14:03:13Z",
-      "closed_at": "2026-02-19T13:23:51Z",
+      "closed_at": "2026-03-23T13:07:18Z",
       "merged_at": null,
       "user": "knmcguire"
     },
@@ -351,10 +1141,10 @@
     {
       "id": 2917071043,
       "number": 2303,
-      "state": "open",
+      "state": "closed",
       "title": "dds content filtered topic",
       "created_at": "2025-10-15T12:17:40Z",
-      "closed_at": null,
+      "closed_at": "2026-05-21T07:43:12Z",
       "merged_at": null,
       "user": "Splinter1984"
     },
@@ -401,10 +1191,10 @@
     {
       "id": 2877284062,
       "number": 2298,
-      "state": "open",
+      "state": "closed",
       "title": "feat: improved library build system when building as third party",
       "created_at": "2025-10-01T08:06:36Z",
-      "closed_at": null,
+      "closed_at": "2026-08-05T21:38:30Z",
       "merged_at": null,
       "user": "Davide-1998"
     },
@@ -752,7 +1542,7 @@
       "id": 2688141052,
       "number": 2250,
       "state": "open",
-      "title": "fix typos",
+      "title": "Documentation improvements",
       "created_at": "2025-07-23T09:12:28Z",
       "closed_at": null,
       "merged_at": null,
@@ -4491,10 +5281,10 @@
     {
       "id": 1119053957,
       "number": 1478,
-      "state": "open",
+      "state": "closed",
       "title": "Coverity fix",
       "created_at": "2022-11-11T12:40:08Z",
-      "closed_at": null,
+      "closed_at": "2026-03-19T12:39:31Z",
       "merged_at": null,
       "user": "reicheratwork"
     },

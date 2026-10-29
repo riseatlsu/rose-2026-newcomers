@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T10:41:36Z",
+    "fetched_at": "2026-10-12T15:20:05Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -8,6 +8,166 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4641608129,
+      "number": 153,
+      "state": "closed",
+      "title": "chore: use ament_cmake_ros_core for C++ default standard selection",
+      "created_at": "2026-09-25T18:55:30Z",
+      "closed_at": "2026-09-30T14:01:13Z",
+      "merged_at": "2026-09-30T14:01:13Z",
+      "user": "beniaminopozzan"
+    },
+    {
+      "id": 4413757600,
+      "number": 151,
+      "state": "closed",
+      "title": "Granular rclcpp/rclcpp.hpp",
+      "created_at": "2026-09-01T15:35:59Z",
+      "closed_at": "2026-09-03T07:15:51Z",
+      "merged_at": "2026-09-03T07:15:51Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3883051582,
+      "number": 150,
+      "state": "closed",
+      "title": "constrain calculate_stddev with std::ranges::input_range + std::is_arithmetic_v",
+      "created_at": "2026-06-17T11:29:10Z",
+      "closed_at": "2026-06-23T07:24:18Z",
+      "merged_at": "2026-06-23T07:24:18Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3882966553,
+      "number": 149,
+      "state": "closed",
+      "title": "replacing NULL with nullptr and atoi with from_chars",
+      "created_at": "2026-06-17T11:15:33Z",
+      "closed_at": "2026-06-19T20:02:41Z",
+      "merged_at": "2026-06-19T20:02:41Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3877052670,
+      "number": 148,
+      "state": "closed",
+      "title": "Modernize rttest and tlsf_cpp for C++20 part 2",
+      "created_at": "2026-06-16T15:59:46Z",
+      "closed_at": "2026-06-19T14:28:28Z",
+      "merged_at": "2026-06-19T14:28:28Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3876979959,
+      "number": 147,
+      "state": "closed",
+      "title": "Modernize rttest and tlsf_cpp for C++20",
+      "created_at": "2026-06-16T15:48:27Z",
+      "closed_at": "2026-06-19T07:11:39Z",
+      "merged_at": "2026-06-19T07:11:39Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3876922055,
+      "number": 146,
+      "state": "closed",
+      "title": "fixed page-fault accumulator and removed non-deducible converting con…",
+      "created_at": "2026-06-16T15:39:53Z",
+      "closed_at": "2026-06-18T10:25:54Z",
+      "merged_at": "2026-06-18T10:25:54Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3689357558,
+      "number": 145,
+      "state": "closed",
+      "title": "Call rclcpp::shutdown at the end of the example.",
+      "created_at": "2026-05-15T11:56:10Z",
+      "closed_at": "2026-05-15T18:51:22Z",
+      "merged_at": "2026-05-15T18:51:22Z",
+      "user": "clalancette"
+    },
+    {
+      "id": 3637525473,
+      "number": 144,
+      "state": "closed",
+      "title": "cleanups and removed dead code (backport #141)",
+      "created_at": "2026-05-06T14:47:24Z",
+      "closed_at": "2026-05-06T19:59:20Z",
+      "merged_at": "2026-05-06T19:59:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3624167325,
+      "number": 143,
+      "state": "closed",
+      "title": "fix: remove newly added overloads of AllocatorMemoryStrategy",
+      "created_at": "2026-05-04T12:57:43Z",
+      "closed_at": "2026-05-04T14:11:23Z",
+      "merged_at": "2026-05-04T14:11:23Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3623041577,
+      "number": 142,
+      "state": "closed",
+      "title": "fix: Removed AllocatorMemoryStrategy (backport #140)",
+      "created_at": "2026-05-04T09:37:07Z",
+      "closed_at": "2026-05-05T08:12:17Z",
+      "merged_at": "2026-05-05T08:12:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3615959529,
+      "number": 141,
+      "state": "closed",
+      "title": "cleanups and removed dead code",
+      "created_at": "2026-05-01T20:41:40Z",
+      "closed_at": "2026-05-06T14:45:11Z",
+      "merged_at": "2026-05-06T14:45:11Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3557132875,
+      "number": 140,
+      "state": "closed",
+      "title": "fix: Removed AllocatorMemoryStrategy",
+      "created_at": "2026-04-20T16:22:26Z",
+      "closed_at": "2026-05-04T09:35:56Z",
+      "merged_at": "2026-05-04T09:35:56Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3539750889,
+      "number": 139,
+      "state": "closed",
+      "title": "Removed deprecation warnings",
+      "created_at": "2026-04-16T13:48:13Z",
+      "closed_at": "2026-04-20T13:55:23Z",
+      "merged_at": "2026-04-20T13:55:23Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3524711611,
+      "number": 138,
+      "state": "closed",
+      "title": "tlsf_cpp: add test isolation (backport #136)",
+      "created_at": "2026-04-13T19:16:57Z",
+      "closed_at": "2026-04-16T21:18:04Z",
+      "merged_at": "2026-04-16T21:18:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3427042820,
+      "number": 137,
+      "state": "closed",
+      "title": "Use new ROSIDL aggregate CMake target",
+      "created_at": "2026-03-20T22:18:00Z",
+      "closed_at": "2026-03-24T08:59:20Z",
+      "merged_at": "2026-03-24T08:59:20Z",
+      "user": "emersonknapp"
+    },
     {
       "id": 3321196176,
       "number": 136,
@@ -826,7 +986,7 @@
       "created_at": "2016-06-07T01:33:41Z",
       "closed_at": "2016-06-15T04:59:39Z",
       "merged_at": "2016-06-15T04:59:39Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 70450806,
@@ -866,7 +1026,7 @@
       "created_at": "2016-04-13T16:37:26Z",
       "closed_at": "2016-05-03T20:39:50Z",
       "merged_at": "2016-05-03T20:39:50Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 64555903,
@@ -876,7 +1036,7 @@
       "created_at": "2016-03-30T00:34:33Z",
       "closed_at": "2016-03-30T05:07:58Z",
       "merged_at": "2016-03-30T05:07:58Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 61326429,
@@ -906,7 +1066,7 @@
       "created_at": "2016-02-17T23:48:28Z",
       "closed_at": "2016-02-18T00:14:50Z",
       "merged_at": "2016-02-18T00:14:50Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 59723281,
@@ -916,7 +1076,7 @@
       "created_at": "2016-02-17T22:56:41Z",
       "closed_at": "2016-02-17T23:24:23Z",
       "merged_at": "2016-02-17T23:24:23Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 55517531,
@@ -926,7 +1086,7 @@
       "created_at": "2016-01-08T22:12:38Z",
       "closed_at": "2016-02-03T17:36:22Z",
       "merged_at": "2016-02-03T17:36:22Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 54877119,
@@ -976,7 +1136,7 @@
       "created_at": "2015-12-21T17:34:52Z",
       "closed_at": "2015-12-22T01:10:56Z",
       "merged_at": "2015-12-22T01:10:56Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 54159925,
@@ -1026,7 +1186,7 @@
       "created_at": "2015-12-18T00:57:06Z",
       "closed_at": "2016-01-13T01:48:22Z",
       "merged_at": "2016-01-13T01:48:22Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 52924210,
@@ -1036,7 +1196,7 @@
       "created_at": "2015-12-08T00:55:42Z",
       "closed_at": "2015-12-18T00:14:09Z",
       "merged_at": "2015-12-18T00:14:09Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 49764954,
@@ -1076,7 +1236,7 @@
       "created_at": "2015-10-26T18:39:02Z",
       "closed_at": "2015-11-02T21:53:14Z",
       "merged_at": "2015-11-02T21:53:14Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 48778169,
@@ -1086,7 +1246,7 @@
       "created_at": "2015-10-26T18:26:35Z",
       "closed_at": "2015-10-26T18:34:44Z",
       "merged_at": null,
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 46935092,
@@ -1096,7 +1256,7 @@
       "created_at": "2015-10-06T17:51:02Z",
       "closed_at": "2015-10-26T18:34:18Z",
       "merged_at": "2015-10-26T18:34:18Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 43581393,
@@ -1106,7 +1266,7 @@
       "created_at": "2015-08-28T00:07:36Z",
       "closed_at": "2015-08-28T17:47:19Z",
       "merged_at": "2015-08-28T17:47:19Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 43570570,
@@ -1116,7 +1276,7 @@
       "created_at": "2015-08-27T21:43:13Z",
       "closed_at": "2015-08-27T22:19:41Z",
       "merged_at": "2015-08-27T22:19:41Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 43328805,
@@ -1126,7 +1286,7 @@
       "created_at": "2015-08-25T19:52:54Z",
       "closed_at": "2015-08-26T16:13:09Z",
       "merged_at": "2015-08-26T16:13:09Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 43220992,
@@ -1146,7 +1306,7 @@
       "created_at": "2015-08-21T18:44:46Z",
       "closed_at": "2015-08-22T00:41:26Z",
       "merged_at": "2015-08-22T00:41:26Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 42873701,
@@ -1156,7 +1316,7 @@
       "created_at": "2015-08-19T22:49:40Z",
       "closed_at": "2015-08-21T17:30:32Z",
       "merged_at": "2015-08-21T17:30:32Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 39528662,
@@ -1166,7 +1326,7 @@
       "created_at": "2015-07-08T22:03:44Z",
       "closed_at": "2015-07-14T21:01:06Z",
       "merged_at": "2015-07-14T21:01:06Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     }
   ]
 }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:41:04Z",
+    "fetched_at": "2026-09-24T14:52:37Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "message_filters"
+    "repo": "message_filters",
+    "refreshed_at": "2026-09-24T14:52:37Z",
+    "refresh_note": "incrementally added 4 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -3772,6 +3774,474 @@
           "raw_url": "https://github.com/ros2/message_filters/raw/012c8d0ecb8def65f38419aea57565ccad2a47e2/include%2Fmessage_filters%2Fsynchronizer.h",
           "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fsynchronizer.h?ref=012c8d0ecb8def65f38419aea57565ccad2a47e2",
           "patch": "@@ -49,8 +49,6 @@\n #include <boost/function_types/function_arity.hpp>\n #include <boost/function_types/is_nonmember_callable_builtin.hpp>\n \n-#include <roslib/Header.h>\n-\n #include \"connection.h\"\n #include \"null_types.h\"\n #include \"signal9.h\""
+        }
+      ]
+    },
+    {
+      "author": "dvorak0",
+      "date": "2026-05-04T13:31:31Z",
+      "sha": "e8277a60558b32e39beaf4ab98c6312439b03b1c",
+      "message": "feat(python): add python implementation of InputAligner  (#283)\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\nSigned-off-by: YANG Zhenfei <yangzhenfei0@gmail.com>\nCo-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\nCo-authored-by: Pavel Esipov <38457822+EsipovPA@users.noreply.github.com>",
+      "files_changed": 6,
+      "additions": 611,
+      "deletions": 22,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "66d021162201a3089b9937113b33a2bf1080ef13",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/message_filters/blob/e8277a60558b32e39beaf4ab98c6312439b03b1c/CMakeLists.txt",
+          "raw_url": "https://github.com/ros2/message_filters/raw/e8277a60558b32e39beaf4ab98c6312439b03b1c/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/CMakeLists.txt?ref=e8277a60558b32e39beaf4ab98c6312439b03b1c",
+          "patch": "@@ -148,6 +148,7 @@ if(BUILD_TESTING)\n   ament_add_pytest_test(test_approxsync.py \"test/test_approxsync.py\")\n   ament_add_pytest_test(test_message_filters_cache.py \"test/test_message_filters_cache.py\")\n   ament_add_pytest_test(test_message_filters_chain.py \"test/test_message_filters_chain.py\")\n+  ament_add_pytest_test(test_input_aligner.py \"test/test_input_aligner.py\")\n endif()\n \n ament_package()"
+        },
+        {
+          "sha": "1e7e0cd21b81e76835b999c09e3902da64125b8f",
+          "filename": "src/message_filters/__init__.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 21,
+          "changes": 22,
+          "blob_url": "https://github.com/ros2/message_filters/blob/e8277a60558b32e39beaf4ab98c6312439b03b1c/src%2Fmessage_filters%2F__init__.py",
+          "raw_url": "https://github.com/ros2/message_filters/raw/e8277a60558b32e39beaf4ab98c6312439b03b1c/src%2Fmessage_filters%2F__init__.py",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/src%2Fmessage_filters%2F__init__.py?ref=e8277a60558b32e39beaf4ab98c6312439b03b1c",
+          "patch": "@@ -50,27 +50,7 @@\n from rclpy.time import Time\n from rclpy.type_support import MsgT\n \n-\n-class SimpleFilter(object):\n-\n-    def __init__(self):\n-        self.callbacks = {}\n-\n-    def registerCallback(self, cb, *args):\n-        \"\"\"\n-        Register a callback `cb` to be called when this filter has output.\n-\n-        The filter calls the function ``cb`` with a filter-dependent.\n-\n-        list of arguments,followed by the call-supplied arguments ``args.``.\n-        \"\"\"\n-        conn = len(self.callbacks)\n-        self.callbacks[conn] = (cb, args)\n-        return conn\n-\n-    def signalMessage(self, *msg):\n-        for (cb, args) in self.callbacks.values():\n-            cb(*(msg + args))\n+from .simple_filter import SimpleFilter\n \n \n class Subscriber(SimpleFilter):"
+        },
+        {
+          "sha": "83b84abfe9c6b6bff8aa1bd084eec61d5a36333d",
+          "filename": "src/message_filters/delta_filter.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/message_filters/blob/e8277a60558b32e39beaf4ab98c6312439b03b1c/src%2Fmessage_filters%2Fdelta_filter.py",
+          "raw_url": "https://github.com/ros2/message_filters/raw/e8277a60558b32e39beaf4ab98c6312439b03b1c/src%2Fmessage_filters%2Fdelta_filter.py",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/src%2Fmessage_filters%2Fdelta_filter.py?ref=e8277a60558b32e39beaf4ab98c6312439b03b1c",
+          "patch": "@@ -31,7 +31,7 @@\n from functools import partial\n from typing import Any, Callable\n \n-from message_filters import SimpleFilter\n+from message_filters.simple_filter import SimpleFilter\n from rclpy.type_support import MsgT\n \n "
+        },
+        {
+          "sha": "489d449bde0f6261cef52cca48633e6cffcfe2e0",
+          "filename": "src/message_filters/input_aligner.py",
+          "status": "added",
+          "additions": 222,
+          "deletions": 0,
+          "changes": 222,
+          "blob_url": "https://github.com/ros2/message_filters/blob/e8277a60558b32e39beaf4ab98c6312439b03b1c/src%2Fmessage_filters%2Finput_aligner.py",
+          "raw_url": "https://github.com/ros2/message_filters/raw/e8277a60558b32e39beaf4ab98c6312439b03b1c/src%2Fmessage_filters%2Finput_aligner.py",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/src%2Fmessage_filters%2Finput_aligner.py?ref=e8277a60558b32e39beaf4ab98c6312439b03b1c",
+          "patch": "@@ -0,0 +1,222 @@\n+# Copyright 2026, Open Source Robotics Foundation, Inc. All rights reserved.\n+#\n+# Redistribution and use in source and binary forms, with or without\n+# modification, are permitted provided that the following conditions are met:\n+#\n+#    * Redistributions of source code must retain the above copyright\n+#      notice, this list of conditions and the following disclaimer.\n+#\n+#    * Redistributions in binary form must reproduce the above copyright\n+#      notice, this list of conditions and the following disclaimer in the\n+#      documentation and/or other materials provided with the distribution.\n+#\n+#    * Neither the name of the Willow Garage nor the names of its\n+#      contributors may be used to endorse or promote products derived from\n+#      this software without specific prior written permission.\n+#\n+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\n+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\n+# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE\n+# LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\n+# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\n+# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\n+# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\n+# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n+# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n+# POSSIBILITY OF SUCH DAMAGE.\n+\n+\"\"\"Input aligner for synchronizing messages from multiple sources based on their timestamps.\"\"\"\n+\n+from dataclasses import dataclass\n+import heapq\n+import threading\n+import typing as tp\n+\n+from builtin_interfaces.msg import Time as TimeMsg\n+from rclpy.duration import Duration\n+from rclpy.node import Node\n+from rclpy.time import Time\n+\n+from .simple_filter import SimpleFilter\n+\n+\n+@dataclass\n+class QueueStatus:\n+    active: bool\n+    queue_size: int\n+    msgs_processed: int\n+    msgs_dropped: int\n+\n+\n+def _ros_zero_time() -> Time:\n+    return Time.from_msg(TimeMsg())\n+\n+\n+def _ros_max_time() -> Time:\n+    return Time(\n+        nanoseconds=9223372036854775807,\n+        clock_type=_ros_zero_time().clock_type,\n+    )\n+\n+\n+class InputAligner:\n+    \"\"\"\n+    Align N inputs by timestamp and forward each to its own output signal.\n+\n+    Unlike a single-output filter, ``InputAligner`` exposes one signal per\n+    input, so it does not extend :class:`SimpleFilter`. Register downstream\n+    callbacks via :meth:`registerCallback` with an explicit ``index``.\n+    \"\"\"\n+\n+    class _EventQueue:\n+\n+        def __init__(self) -> None:\n+            self.events: list[tuple[Time, int, tp.Any]] = []\n+            self.next_ts: Time = _ros_max_time()\n+            self.period: Duration = Duration(seconds=0)\n+            self.active: bool = False\n+            self.msgs_processed: int = 0\n+            self.msgs_dropped: int = 0\n+            self.seq_id: int = 0\n+\n+        def push(self, stamp: Time, msg: tp.Any) -> None:\n+            # seq_id is a strictly-increasing tie-breaker so messages with\n+            # equal timestamps stay orderable (heap items are tuples).\n+            heapq.heappush(self.events, (stamp, self.seq_id, msg))\n+            self.seq_id += 1\n+\n+        def first_timestamp(self) -> Time:\n+            if self.events:\n+                first_ts = self.events[0][0]\n+                self.next_ts = first_ts + self.period\n+                self.active = True\n+                return first_ts\n+            if self.active:\n+                return self.next_ts\n+            return _ros_max_time()\n+\n+        def pop_first(self) -> tuple[Time, tp.Any]:\n+            stamp, _, msg = heapq.heappop(self.events)\n+            self.msgs_processed += 1\n+            return stamp, msg\n+\n+        def msg_dropped(self) -> None:\n+            self.msgs_dropped += 1\n+\n+        def set_period(self, period: Duration) -> None:\n+            self.period = period\n+\n+        def set_active(self, active: bool) -> None:\n+            self.active = active\n+\n+        def get_status(self) -> QueueStatus:\n+            return QueueStatus(\n+                active=self.active,\n+                queue_size=len(self.events),\n+                msgs_processed=self.msgs_processed,\n+                msgs_dropped=self.msgs_dropped\n+            )\n+\n+    def __init__(\n+        self,\n+        timeout: Duration,\n+        filters: tp.Sequence[SimpleFilter] | None = None,\n+    ) -> None:\n+        self.timeout: Duration = timeout\n+        zero_time = _ros_zero_time()\n+        self.last_in_ts: Time = zero_time\n+        self.last_out_ts: Time = zero_time\n+        self.name: str = ''\n+        self.lock: threading.RLock = threading.RLock()\n+        self.event_queues: list[InputAligner._EventQueue] = []\n+        self.input_connections: list[tuple[SimpleFilter, int]] = []\n+        self.signals: list[SimpleFilter] = []\n+        self.dispatch_timer: tp.Any = None\n+        if filters is not None:\n+            self.connectInput(filters=filters)\n+\n+    def connectInput(\n+        self,\n+        filters: tp.Sequence[SimpleFilter],\n+    ) -> None:\n+        \"\"\"\n+        Connect ``filters`` as inputs, replacing any existing inputs.\n+\n+        Note: previously-registered downstream callbacks are also dropped,\n+        since the per-input signals are recreated.\n+        \"\"\"\n+        with self.lock:\n+            self._disconnect_all_locked()\n+            self.event_queues = [InputAligner._EventQueue() for _ in filters]\n+            self.signals = [SimpleFilter() for _ in filters]\n+            # SimpleFilter.registerCallback appends extra args after the message,\n+            # so registering ``self.add`` with ``idx`` invokes ``add(msg, idx)``.\n+            self.input_connections = [\n+                (f, f.registerCallback(self.add, idx)) for idx, f in enumerate(filters)\n+            ]\n+\n+    def disconnectAll(self) -> None:\n+        with self.lock:\n+            self._disconnect_all_locked()\n+\n+    def _disconnect_all_locked(self) -> None:\n+        for input_filter, conn in self.input_connections:\n+            input_filter.unregisterCallback(conn)\n+        self.input_connections = []\n+\n+    def registerCallback(\n+        self,\n+        index: int,\n+        callback: tp.Callable,  # TODO: @EsipovPA Fix typing for callable\n+        *args: tp.Any,\n+    ) -> int:\n+        return self.signals[index].registerCallback(callback, *args)\n+\n+    def setName(self, name: str) -> None:\n+        self.name = name\n+\n+    def getName(self) -> str:\n+        return self.name\n+\n+    def add(self, msg: tp.Any, queue_index: int) -> None:\n+        msg_timestamp = Time.from_msg(msg.header.stamp)\n+        with self.lock:\n+            queue = self.event_queues[queue_index]\n+            if msg_timestamp < self.last_out_ts:\n+                queue.msg_dropped()\n+                return\n+            if msg_timestamp > self.last_in_ts:\n+                self.last_in_ts = msg_timestamp\n+            queue.push(msg_timestamp, msg)\n+\n+    def setInputPeriod(self, index: int, period: Duration) -> None:\n+        self.event_queues[index].set_period(period)\n+\n+    def getQueueStatus(self, index: int) -> QueueStatus:\n+        return self.event_queues[index].get_status()\n+\n+    def setupDispatchTimer(self, node: Node, update_rate: Duration) -> None:\n+        self.dispatch_timer = node.create_timer(\n+            update_rate.nanoseconds / 1e9, self.dispatchMessages)\n+\n+    def dispatchMessages(self) -> None:\n+        with self.lock:\n+            if not any(queue.events for queue in self.event_queues):\n+                return\n+            while self._dispatch_first_message():\n+                pass\n+\n+    def _dispatch_first_message(self) -> bool:\n+        timestamps = [queue.first_timestamp() for queue in self.event_queues]\n+        idx = min(range(len(timestamps)), key=lambda i: timestamps[i].nanoseconds)\n+        queue = self.event_queues[idx]\n+        if queue.events:\n+            stamp, msg = queue.pop_first()\n+            self.last_out_ts = stamp\n+            self.signals[idx].signalMessage(msg)\n+            return True\n+        if (self.last_in_ts - queue.first_timestamp()) >= self.timeout:\n+            queue.set_active(False)\n+            return True\n+        return False"
+        },
+        {
+          "sha": "3b8ae014ce6a2dd853522c70121a764337778161",
+          "filename": "src/message_filters/simple_filter.py",
+          "status": "added",
+          "additions": 52,
+          "deletions": 0,
+          "changes": 52,
+          "blob_url": "https://github.com/ros2/message_filters/blob/e8277a60558b32e39beaf4ab98c6312439b03b1c/src%2Fmessage_filters%2Fsimple_filter.py",
+          "raw_url": "https://github.com/ros2/message_filters/raw/e8277a60558b32e39beaf4ab98c6312439b03b1c/src%2Fmessage_filters%2Fsimple_filter.py",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/src%2Fmessage_filters%2Fsimple_filter.py?ref=e8277a60558b32e39beaf4ab98c6312439b03b1c",
+          "patch": "@@ -0,0 +1,52 @@\n+# Copyright 2026, Open Source Robotics Foundation, Inc. All rights reserved.\n+#\n+# Redistribution and use in source and binary forms, with or without\n+# modification, are permitted provided that the following conditions are met:\n+#\n+#    * Redistributions of source code must retain the above copyright\n+#      notice, this list of conditions and the following disclaimer.\n+#\n+#    * Redistributions in binary form must reproduce the above copyright\n+#      notice, this list of conditions and the following disclaimer in the\n+#      documentation and/or other materials provided with the distribution.\n+#\n+#    * Neither the name of the Willow Garage nor the names of its\n+#      contributors may be used to endorse or promote products derived from\n+#      this software without specific prior written permission.\n+#\n+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\n+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\n+# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE\n+# LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\n+# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\n+# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\n+# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\n+# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n+# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n+# POSSIBILITY OF SUCH DAMAGE.\n+\n+\n+class SimpleFilter:\n+\n+    def __init__(self):\n+        self.callbacks = {}\n+\n+    def registerCallback(self, callback, *args):\n+        \"\"\"\n+        Register a callback `callback` to be called when this filter has output.\n+\n+        The filter calls the function ``callback`` with a filter-dependent.\n+\n+        list of arguments,followed by the call-supplied arguments ``args.``.\n+        \"\"\"\n+        conn = len(self.callbacks)\n+        self.callbacks[conn] = (callback, args)\n+        return conn\n+\n+    def signalMessage(self, *msg):\n+        for (callback, args) in self.callbacks.values():\n+            callback(*(msg + args))\n+\n+    def unregisterCallback(self, conn):\n+        self.callbacks.pop(conn, None)"
+        },
+        {
+          "sha": "a2411369682b09251330068735904c2c54ca4cff",
+          "filename": "test/test_input_aligner.py",
+          "status": "added",
+          "additions": 334,
+          "deletions": 0,
+          "changes": 334,
+          "blob_url": "https://github.com/ros2/message_filters/blob/e8277a60558b32e39beaf4ab98c6312439b03b1c/test%2Ftest_input_aligner.py",
+          "raw_url": "https://github.com/ros2/message_filters/raw/e8277a60558b32e39beaf4ab98c6312439b03b1c/test%2Ftest_input_aligner.py",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/test%2Ftest_input_aligner.py?ref=e8277a60558b32e39beaf4ab98c6312439b03b1c",
+          "patch": "@@ -0,0 +1,334 @@\n+# Copyright 2026, Open Source Robotics Foundation, Inc. All rights reserved.\n+#\n+# Redistribution and use in source and binary forms, with or without\n+# modification, are permitted provided that the following conditions are met:\n+#\n+#    * Redistributions of source code must retain the above copyright\n+#      notice, this list of conditions and the following disclaimer.\n+#\n+#    * Redistributions in binary form must reproduce the above copyright\n+#      notice, this list of conditions and the following disclaimer in the\n+#      documentation and/or other materials provided with the distribution.\n+#\n+#    * Neither the name of the Willow Garage nor the names of its\n+#      contributors may be used to endorse or promote products derived from\n+#      this software without specific prior written permission.\n+#\n+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\n+# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n+# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\n+# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE\n+# LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\n+# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\n+# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\n+# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\n+# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n+# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n+# POSSIBILITY OF SUCH DAMAGE.\n+\n+\n+import time\n+import unittest\n+\n+from builtin_interfaces.msg import Time as TimeMsg\n+from message_filters import SimpleFilter\n+from message_filters.input_aligner import InputAligner\n+import rclpy\n+from rclpy.duration import Duration\n+from rclpy.time import Time\n+\n+\n+class Header:\n+\n+    def __init__(self, stamp=None):\n+        self.stamp = stamp if stamp is not None else TimeMsg()\n+\n+\n+class Msg1:\n+\n+    def __init__(self, stamp=None, data=None):\n+        self.header = Header(stamp)\n+        self.data = data\n+\n+\n+class Msg2:\n+\n+    def __init__(self, stamp=None, data=None):\n+        self.header = Header(stamp)\n+        self.data = data\n+\n+\n+class TestInputAligner(unittest.TestCase):\n+\n+    @classmethod\n+    def setUpClass(cls):\n+        rclpy.init()\n+        cls.node = rclpy.create_node('test_input_aligner_node')\n+\n+    @classmethod\n+    def tearDownClass(cls):\n+        cls.node.destroy_node()\n+        rclpy.shutdown()\n+\n+    def setUp(self):\n+        self.timeout = Duration(seconds=1.0)\n+        self.update_rate = Duration(nanoseconds=10000000)\n+        self.callback_content = []\n+\n+    def callback(self, msg):\n+        self.callback_content.append(msg.data)\n+\n+    def create_msg(self, cls, milliseconds, data):\n+        return cls(stamp=Time(nanoseconds=int(milliseconds * 1e6)).to_msg(), data=data)\n+\n+    def test_init(self):\n+        f0, f1, f2, f3 = SimpleFilter(), SimpleFilter(), SimpleFilter(), SimpleFilter()\n+        aligner1 = InputAligner(self.timeout, filters=[f0, f1, f2, f3])\n+        self.assertEqual(len(aligner1.event_queues), 4)\n+        aligner2 = InputAligner(self.timeout)\n+        aligner2.connectInput(filters=[f0, f2, f3])\n+        self.assertEqual(len(aligner2.event_queues), 3)\n+\n+    def test_set_and_get_name(self):\n+        aligner = InputAligner(self.timeout)\n+        self.assertEqual(aligner.getName(), '')\n+        aligner.setName('camera_aligner')\n+        self.assertEqual(aligner.getName(), 'camera_aligner')\n+\n+    def test_dispatch_inputs_in_order(self):\n+        aligner = InputAligner(self.timeout)\n+        aligner.connectInput(\n+            filters=[SimpleFilter(), SimpleFilter(), SimpleFilter(), SimpleFilter()])\n+        for i in range(4):\n+            aligner.registerCallback(i, self.callback)\n+            aligner.setInputPeriod(i, Duration(nanoseconds=int(4e6)))\n+        aligner.add(self.create_msg(Msg1, 3, 3), 2)\n+        aligner.add(self.create_msg(Msg1, 1, 1), 0)\n+        aligner.add(self.create_msg(Msg1, 7, 7), 2)\n+        aligner.add(self.create_msg(Msg1, 5, 5), 0)\n+        aligner.add(self.create_msg(Msg2, 2, 2), 3)\n+        aligner.add(self.create_msg(Msg1, 9, 9), 0)\n+        aligner.add(self.create_msg(Msg2, 4, 4), 1)\n+        aligner.add(self.create_msg(Msg2, 8, 8), 1)\n+        aligner.add(self.create_msg(Msg2, 6, 6), 3)\n+        aligner.dispatchMessages()\n+        self.assertEqual(self.callback_content, list(range(1, 10)))\n+\n+    def test_dispatch_inputs_with_duplicate_timestamps(self):\n+        aligner = InputAligner(self.timeout)\n+        aligner.connectInput(\n+            filters=[SimpleFilter(), SimpleFilter(), SimpleFilter(), SimpleFilter()])\n+        for i in range(4):\n+            aligner.registerCallback(i, self.callback)\n+            aligner.setInputPeriod(i, Duration(nanoseconds=int(4e6)))\n+        aligner.add(self.create_msg(Msg1, 3, 3), 2)\n+        aligner.add(self.create_msg(Msg1, 1, 1), 0)\n+        aligner.add(self.create_msg(Msg1, 7, 7), 2)\n+        aligner.add(self.create_msg(Msg1, 5, 5), 0)\n+        aligner.add(self.create_msg(Msg2, 2, 2), 3)\n+        aligner.add(self.create_msg(Msg1, 9, 9), 0)\n+        # Two messages with identical timestamp on the same queue should\n+        # dispatch in insertion order via the seq_id tie-breaker.\n+        aligner.add(self.create_msg(Msg1, 9, 9), 0)\n+        aligner.add(self.create_msg(Msg2, 4, 4), 1)\n+        aligner.add(self.create_msg(Msg2, 8, 8), 1)\n+        aligner.add(self.create_msg(Msg2, 6, 6), 3)\n+        aligner.dispatchMessages()\n+        self.assertEqual(self.callback_content, [1, 2, 3, 4, 5, 6, 7, 8, 9, 9])\n+\n+    def test_reconnect_input_disconnects_old_upstream(self):\n+        f0, f1, f2 = SimpleFilter(), SimpleFilter(), SimpleFilter()\n+        aligner = InputAligner(self.timeout)\n+        aligner.connectInput(filters=[f0, f1, f2])\n+        aligner.connectInput(filters=[f0, f1])\n+        for i in range(2):\n+            aligner.registerCallback(i, self.callback)\n+            aligner.setInputPeriod(i, Duration(nanoseconds=int(2e6)))\n+        # f2 was dropped on reconnect; messages from it must be ignored.\n+        f2.signalMessage(self.create_msg(Msg1, 1, 1))\n+        f0.signalMessage(self.create_msg(Msg1, 2, 2))\n+        f1.signalMessage(self.create_msg(Msg2, 3, 3))\n+        aligner.dispatchMessages()\n+        self.assertEqual(self.callback_content, [2, 3])\n+\n+    def test_reconnect_input_drops_old_downstream_callbacks(self):\n+        # Callbacks registered before reconnect should be discarded along with\n+        # the per-input signals they were attached to.\n+        stale = []\n+        fresh = []\n+        f0, f1 = SimpleFilter(), SimpleFilter()\n+        aligner = InputAligner(self.timeout)\n+        aligner.connectInput(filters=[f0, f1])\n+        aligner.registerCallback(0, lambda m: stale.append(m.data))\n+        aligner.registerCallback(1, lambda m: stale.append(m.data))\n+        aligner.connectInput(filters=[f0, f1])\n+        aligner.registerCallback(0, lambda m: fresh.append(m.data))\n+        aligner.registerCallback(1, lambda m: fresh.append(m.data))\n+        for i in range(2):\n+            aligner.setInputPeriod(i, Duration(nanoseconds=int(2e6)))\n+        aligner.add(self.create_msg(Msg1, 1, 1), 0)\n+        aligner.add(self.create_msg(Msg2, 2, 2), 1)\n+        aligner.dispatchMessages()\n+        self.assertEqual(stale, [])\n+        self.assertEqual(fresh, [1, 2])\n+\n+    def test_disconnect_all_stops_upstream_delivery(self):\n+        f0, f1 = SimpleFilter(), SimpleFilter()\n+        aligner = InputAligner(self.timeout)\n+        aligner.connectInput(filters=[f0, f1])\n+        for i in range(2):\n+            aligner.registerCallback(i, self.callback)\n+            aligner.setInputPeriod(i, Duration(nanoseconds=int(2e6)))\n+        aligner.disconnectAll()\n+        f0.signalMessage(self.create_msg(Msg1, 1, 1))\n+        f1.signalMessage(self.create_msg(Msg2, 2, 2))\n+        aligner.dispatchMessages()\n+        self.assertEqual(self.callback_content, [])\n+\n+    def test_simple_filter_unregister_callback(self):\n+        received = []\n+        f = SimpleFilter()\n+        conn_a = f.registerCallback(lambda m: received.append(('a', m)))\n+        f.registerCallback(lambda m: received.append(('b', m)))\n+        f.signalMessage(1)\n+        self.assertEqual(received, [('a', 1), ('b', 1)])\n+        f.unregisterCallback(conn_a)\n+        f.signalMessage(2)\n+        self.assertEqual(received, [('a', 1), ('b', 1), ('b', 2)])\n+        # Unregistering an unknown id must be a no-op.\n+        f.unregisterCallback(conn_a)\n+        f.unregisterCallback(9999)\n+        f.signalMessage(3)\n+        self.assertEqual(received, [('a', 1), ('b', 1), ('b', 2), ('b', 3)])\n+\n+    def test_ignores_inactive_inputs(self):\n+        aligner = InputAligner(self.timeout)\n+        aligner.connectInput(filters=[SimpleFilter(), SimpleFilter(), SimpleFilter()])\n+        for i in range(3):\n+            aligner.registerCallback(i, self.callback)\n+            aligner.setInputPeriod(i, Duration(nanoseconds=int(2e6)))\n+        aligner.add(self.create_msg(Msg1, 2, 2), 2)\n+        aligner.add(self.create_msg(Msg2, 1, 1), 1)\n+        aligner.add(self.create_msg(Msg1, 4, 4), 2)\n+        aligner.add(self.create_msg(Msg2, 3, 3), 1)\n+        aligner.add(self.create_msg(Msg2, 5, 5), 1)\n+        aligner.dispatchMessages()\n+        self.assertEqual(self.callback_content, [1, 2, 3, 4, 5])\n+\n+    def test_input_timeout(self):\n+        self.timeout = Duration(nanoseconds=int(1e7))\n+        aligner = InputAligner(self.timeout)\n+        aligner.connectInput(filters=[SimpleFilter(), SimpleFilter()])\n+        for i in range(2):\n+            aligner.registerCallback(i, self.callback)\n+            aligner.setInputPeriod(i, Duration(nanoseconds=int(2e6)))\n+        for i in range(1, 17, 2):\n+            aligner.add(self.create_msg(Msg1, i, i), 0)\n+        aligner.add(self.create_msg(Msg2, 2, 2), 1)\n+        aligner.add(self.create_msg(Msg2, 4, 4), 1)\n+        aligner.dispatchMessages()\n+        self.assertEqual(self.callback_content, [1, 2, 3, 4, 5])\n+        aligner.add(self.create_msg(Msg1, 17, 17), 0)\n+        aligner.dispatchMessages()\n+        self.assertEqual(self.callback_content, [1, 2, 3, 4, 5, 7, 9, 11, 13, 15, 17])\n+\n+    def test_drops_msgs(self):\n+        aligner = InputAligner(self.timeout)\n+        aligner.connectInput(filters=[SimpleFilter(), SimpleFilter()])\n+        for i in range(2):\n+            aligner.registerCallback(i, self.callback)\n+            aligner.setInputPeriod(i, Duration(nanoseconds=int(2e6)))\n+        aligner.add(self.create_msg(Msg2, 4, 4), 1)\n+        aligner.add(self.create_msg(Msg1, 3, 3), 0)\n+        aligner.dispatchMessages()\n+        self.assertEqual(self.callback_content, [3, 4])\n+        aligner.add(self.create_msg(Msg1, 1, 1), 0)\n+        aligner.add(self.create_msg(Msg1, 5, 5), 0)\n+        aligner.add(self.create_msg(Msg1, 7, 7), 0)\n+        aligner.add(self.create_msg(Msg2, 2, 2), 1)\n+        aligner.add(self.create_msg(Msg2, 6, 6), 1)\n+        aligner.dispatchMessages()\n+        self.assertEqual(self.callback_content, [3, 4, 5, 6, 7])\n+\n+    def test_dispatch_by_timer(self):\n+        aligner = InputAligner(self.timeout)\n+        aligner.connectInput(filters=[SimpleFilter(), SimpleFilter()])\n+        aligner.setupDispatchTimer(self.node, self.update_rate)\n+        for i in range(2):\n+            aligner.registerCallback(i, self.callback)\n+            aligner.setInputPeriod(i, Duration(nanoseconds=int(2e6)))\n+        aligner.add(self.create_msg(Msg2, 2, 2), 1)\n+        aligner.add(self.create_msg(Msg1, 1, 1), 0)\n+        # Spin until the timer fires and both messages flow through, with a\n+        # generous deadline so this is not flaky on slow CI runners.\n+        deadline = time.monotonic() + 2.0\n+        while len(self.callback_content) < 2 and time.monotonic() < deadline:\n+            rclpy.spin_once(self.node, timeout_sec=0.05)\n+        self.assertEqual(self.callback_content, [1, 2])\n+\n+    def test_no_period_information(self):\n+        self.timeout = Duration(nanoseconds=int(1e7))\n+        aligner = InputAligner(self.timeout)\n+        aligner.connectInput(filters=[SimpleFilter(), SimpleFilter(), SimpleFilter()])\n+        for i in range(3):\n+            aligner.registerCallback(i, self.callback)\n+        aligner.add(self.create_msg(Msg1, 6, 6), 0)\n+        aligner.add(self.create_msg(Msg1, 2, 2), 2)\n+        aligner.add(self.create_msg(Msg1, 4, 4), 2)\n+        aligner.add(self.create_msg(Msg2, 1, 1), 1)\n+        aligner.add(self.create_msg(Msg2, 3, 3), 1)\n+        aligner.add(self.create_msg(Msg2, 5, 5), 1)\n+        aligner.dispatchMessages()\n+        self.assertEqual(self.callback_content, [1, 2, 3, 4])\n+        aligner.add(self.create_msg(Msg1, 16, 16), 0)\n+        aligner.dispatchMessages()\n+        self.assertEqual(self.callback_content, [1, 2, 3, 4, 5, 6, 16])\n+\n+    def test_get_queue_status(self):\n+        self.timeout = Duration(nanoseconds=int(1e7))\n+        aligner = InputAligner(self.timeout)\n+        aligner.connectInput(filters=[SimpleFilter(), SimpleFilter()])\n+        for i in range(2):\n+            aligner.registerCallback(i, self.callback)\n+            aligner.setInputPeriod(i, Duration(nanoseconds=int(2e6)))\n+        aligner.add(self.create_msg(Msg2, 2, 2), 1)\n+        aligner.add(self.create_msg(Msg1, 3, 3), 0)\n+        aligner.add(self.create_msg(Msg1, 5, 5), 0)\n+        status_0 = aligner.getQueueStatus(0)\n+        self.assertFalse(status_0.active)\n+        self.assertEqual(status_0.queue_size, 2)\n+        self.assertEqual(status_0.msgs_processed, 0)\n+        self.assertEqual(status_0.msgs_dropped, 0)\n+        status_1 = aligner.getQueueStatus(1)\n+        self.assertFalse(status_1.active)\n+        self.assertEqual(status_1.queue_size, 1)\n+        self.assertEqual(status_1.msgs_processed, 0)\n+        self.assertEqual(status_1.msgs_dropped, 0)\n+        aligner.dispatchMessages()\n+        status_0 = aligner.getQueueStatus(0)\n+        self.assertTrue(status_0.active)\n+        self.assertEqual(status_0.queue_size, 1)\n+        self.assertEqual(status_0.msgs_processed, 1)\n+        self.assertEqual(status_0.msgs_dropped, 0)\n+        status_1 = aligner.getQueueStatus(1)\n+        self.assertTrue(status_1.active)\n+        self.assertEqual(status_1.queue_size, 0)\n+        self.assertEqual(status_1.msgs_processed, 1)\n+        self.assertEqual(status_1.msgs_dropped, 0)\n+        aligner.add(self.create_msg(Msg1, 1, 1), 0)\n+        aligner.add(self.create_msg(Msg1, 17, 17), 0)\n+        aligner.dispatchMessages()\n+        status_0 = aligner.getQueueStatus(0)\n+        self.assertTrue(status_0.active)\n+        self.assertEqual(status_0.queue_size, 0)\n+        self.assertEqual(status_0.msgs_processed, 3)\n+        self.assertEqual(status_0.msgs_dropped, 1)\n+        status_1 = aligner.getQueueStatus(1)\n+        self.assertFalse(status_1.active)\n+        self.assertEqual(status_1.queue_size, 0)\n+        self.assertEqual(status_1.msgs_processed, 1)\n+        self.assertEqual(status_1.msgs_dropped, 0)\n+\n+\n+if __name__ == '__main__':\n+    unittest.main()"
+        }
+      ]
+    },
+    {
+      "author": "emersonknapp",
+      "date": "2026-03-20T16:59:10Z",
+      "sha": "65943979c604a8cdc3190c3681d0bf496665b02b",
+      "message": "Use new ROSIDL aggregate CMake target\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>",
+      "files_changed": 3,
+      "additions": 6,
+      "deletions": 6,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "8ea7422176ad9c7a50ef179e1ca761bbd76bfe45",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2/message_filters/blob/65943979c604a8cdc3190c3681d0bf496665b02b/CMakeLists.txt",
+          "raw_url": "https://github.com/ros2/message_filters/raw/65943979c604a8cdc3190c3681d0bf496665b02b/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/CMakeLists.txt?ref=65943979c604a8cdc3190c3681d0bf496665b02b",
+          "patch": "@@ -29,7 +29,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC\n target_link_libraries(${PROJECT_NAME} PUBLIC\n   rclcpp::rclcpp\n   rcutils::rcutils\n-  ${std_msgs_TARGETS}\n+  std_msgs::std_msgs\n )\n \n install(\n@@ -89,7 +89,7 @@ if(BUILD_TESTING)\n   ament_add_gtest(${PROJECT_NAME}-test_subscriber test/test_subscriber.cpp)\n   if(TARGET ${PROJECT_NAME}-test_subscriber)\n     target_link_libraries(${PROJECT_NAME}-test_subscriber ${PROJECT_NAME} rclcpp::rclcpp\n-    rclcpp_lifecycle::rclcpp_lifecycle ${sensor_msgs_TARGETS})\n+    rclcpp_lifecycle::rclcpp_lifecycle sensor_msgs::sensor_msgs)\n   endif()\n \n   ament_add_gtest(${PROJECT_NAME}-test_synchronizer test/test_synchronizer.cpp)\n@@ -124,12 +124,12 @@ if(BUILD_TESTING)\n \n   ament_add_gtest(${PROJECT_NAME}-test_fuzz test/test_fuzz.cpp SKIP_TEST)\n   if(TARGET ${PROJECT_NAME}-test_fuzz)\n-    target_link_libraries(${PROJECT_NAME}-test_fuzz ${PROJECT_NAME} rclcpp::rclcpp ${sensor_msgs_TARGETS})\n+    target_link_libraries(${PROJECT_NAME}-test_fuzz ${PROJECT_NAME} rclcpp::rclcpp sensor_msgs::sensor_msgs)\n   endif()\n \n   ament_add_gtest(${PROJECT_NAME}-test_message_traits test/test_message_traits.cpp)\n   if(TARGET ${PROJECT_NAME}-test_message_traits)\n-    target_link_libraries(${PROJECT_NAME}-test_message_traits ${PROJECT_NAME} rclcpp::rclcpp ${std_msgs_TARGETS})\n+    target_link_libraries(${PROJECT_NAME}-test_message_traits ${PROJECT_NAME} rclcpp::rclcpp std_msgs::std_msgs)\n   endif()\n \n   ament_add_gtest(${PROJECT_NAME}-test_input_aligner test/test_input_aligner.cpp)"
+        },
+        {
+          "sha": "b2e1164d2274be89fc2728bd73fedc1ec495f304",
+          "filename": "doc/Tutorials/Approximate-Synchronizer-Cpp.rst",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/message_filters/blob/65943979c604a8cdc3190c3681d0bf496665b02b/doc%2FTutorials%2FApproximate-Synchronizer-Cpp.rst",
+          "raw_url": "https://github.com/ros2/message_filters/raw/65943979c604a8cdc3190c3681d0bf496665b02b/doc%2FTutorials%2FApproximate-Synchronizer-Cpp.rst",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/doc%2FTutorials%2FApproximate-Synchronizer-Cpp.rst?ref=65943979c604a8cdc3190c3681d0bf496665b02b",
+          "patch": "@@ -166,7 +166,7 @@ Now open the ``CMakeLists.txt`` add the executable and name it ``approximate_tim\n    find_package(message_filters REQUIRED)\n \n    add_executable(approximate_time_sync src/approximate_time_synchronizer.cpp)\n-   target_link_libraries(approximate_time_sync PUBLIC rclcpp::rclcpp ${sensor_msgs_TARGETS} message_filters::message_filters)\n+   target_link_libraries(approximate_time_sync PUBLIC rclcpp::rclcpp sensor_msgs::sensor_msgs message_filters::message_filters)\n \n Finally, add the ``install(TARGETS…)`` section so ``ros2 run`` can find your executable:\n "
+        },
+        {
+          "sha": "054a01c214ddcf96b4364fa038924c479c88f5a4",
+          "filename": "doc/Tutorials/Writing-A-Time-Synchronizer-Cpp.rst",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/message_filters/blob/65943979c604a8cdc3190c3681d0bf496665b02b/doc%2FTutorials%2FWriting-A-Time-Synchronizer-Cpp.rst",
+          "raw_url": "https://github.com/ros2/message_filters/raw/65943979c604a8cdc3190c3681d0bf496665b02b/doc%2FTutorials%2FWriting-A-Time-Synchronizer-Cpp.rst",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/doc%2FTutorials%2FWriting-A-Time-Synchronizer-Cpp.rst?ref=65943979c604a8cdc3190c3681d0bf496665b02b",
+          "patch": "@@ -153,7 +153,7 @@ Now open the ``CMakeLists.txt`` add the executable and name it ``time_sync``, wh\n    find_package(message_filters REQUIRED)\n \n    add_executable(time_sync src/time_synchronizer.cpp)\n-   target_link_libraries(time_sync PUBLIC rclcpp::rclcpp ${sensor_msgs_TARGETS} message_filters::message_filters)\n+   target_link_libraries(time_sync PUBLIC rclcpp::rclcpp sensor_msgs::sensor_msgs message_filters::message_filters)\n \n Finally, add the ``install(TARGETS…)`` section so ``ros2 run`` can find your executable:\n "
+        }
+      ]
+    },
+    {
+      "author": "InvincibleRMC",
+      "date": "2026-03-09T08:34:04Z",
+      "sha": "873b4a0042e3be0b67b6c931f2b20c92287946cf",
+      "message": "remove setup.py (#257)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>",
+      "files_changed": 1,
+      "additions": 0,
+      "deletions": 15,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "f700539122fe0cbddf91187ec474dc726b0955e2",
+          "filename": "setup.py",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 15,
+          "changes": 15,
+          "blob_url": "https://github.com/ros2/message_filters/blob/26caf0444bf61c3c03e7192c46fd23e2cfe227ba/setup.py",
+          "raw_url": "https://github.com/ros2/message_filters/raw/26caf0444bf61c3c03e7192c46fd23e2cfe227ba/setup.py",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/setup.py?ref=26caf0444bf61c3c03e7192c46fd23e2cfe227ba",
+          "patch": "@@ -1,15 +0,0 @@\n-#!/usr/bin/env python\n-\n-from distutils.core import setup\n-\n-from catkin_pkg.python_setup import generate_distutils_setup\n-\n-d = generate_distutils_setup(\n-    packages=['message_filters'],\n-    package_dir={'': 'src'},\n-    requires=['genmsg', 'genpy', 'roslib', 'rospkg'],\n-    maintainer='Geoffrey Biggs',\n-    maintainer_email='geoff@openrobotics.org',\n-)\n-\n-setup(**d)"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-10-16T14:26:18Z",
+      "sha": "337c93a87f5323f21b34d1ff6170e135180111d6",
+      "message": "Merge pull request #10 from ros2/fix_windows\n\nFix test linking issues on Windows",
+      "files_changed": 25,
+      "additions": 242,
+      "deletions": 219,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "87e1a4c1935f32f5453050b61418246b089d2f79",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 6,
+          "changes": 16,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/CMakeLists.txt",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/CMakeLists.txt?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -12,14 +12,19 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES \"Clang\")\n endif()\n \n find_package(ament_cmake_python REQUIRED)\n-find_package(ament_cmake REQUIRED)\n+find_package(ament_cmake_ros REQUIRED)\n find_package(rclcpp REQUIRED)\n find_package(rcutils)\n find_package(builtin_interfaces REQUIRED)\n find_package(sensor_msgs REQUIRED)\n \n-include_directories(include)\n-add_library(${PROJECT_NAME} SHARED src/connection.cpp)\n+add_library(${PROJECT_NAME} src/connection.cpp)\n+if(WIN32)\n+  target_compile_definitions(${PROJECT_NAME}\n+    PRIVATE \"MESSAGE_FILTERS_BUILDING_DLL\")\n+endif()\n+target_include_directories(${PROJECT_NAME} PUBLIC include)\n+\n ament_target_dependencies(${PROJECT_NAME}\n   \"rclcpp\"\n   \"rcutils\"\n@@ -34,8 +39,8 @@ install(\n )\n \n install(\n-DIRECTORY \"include/\"\n-DESTINATION include\n+  DIRECTORY \"include/\"\n+  DESTINATION include\n )\n \n find_package(python_cmake_module REQUIRED)\n@@ -62,7 +67,6 @@ if(BUILD_TESTING)\n     target_link_libraries(${PROJECT_NAME}-test_simple ${PROJECT_NAME})\n   endif()\n \n-\n   ament_add_gtest(${PROJECT_NAME}-msg_cache_unittest test/msg_cache_unittest.cpp)\n   if(TARGET ${PROJECT_NAME}-msg_cache_unittest)\n     target_link_libraries(${PROJECT_NAME}-msg_cache_unittest ${PROJECT_NAME})"
+        },
+        {
+          "sha": "43a3b5a23f351cf6646f05bcd8d1c181d3a4f55b",
+          "filename": "include/message_filters/cache.h",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 17,
+          "changes": 33,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fcache.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fcache.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fcache.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,18 +32,18 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_CACHE_H_\n-#define MESSAGE_FILTERS_CACHE_H_\n+#ifndef MESSAGE_FILTERS__CACHE_H_\n+#define MESSAGE_FILTERS__CACHE_H_\n \n #include <deque>\n #include <memory>\n #include <functional>\n \n #include <rclcpp/rclcpp.hpp>\n \n-#include \"connection.h\"\n-#include \"simple_filter.h\"\n-#include \"message_traits.h\"\n+#include \"message_filters/connection.h\"\n+#include \"message_filters/simple_filter.h\"\n+#include \"message_filters/message_traits.h\"\n \n namespace message_filters\n {\n@@ -170,15 +170,15 @@ class Cache : public SimpleFilter<M>\n     std::lock_guard<std::mutex> lock(cache_lock_);\n \n     // Find the starting index. (Find the first index after [or at] the start of the interval)\n-    unsigned int start_index = 0 ;\n+    size_t start_index = 0 ;\n     while(start_index < cache_.size() &&\n           mt::TimeStamp<M>::value(*cache_[start_index].getMessage()) < start)\n     {\n       start_index++ ;\n     }\n \n     // Find the ending index. (Find the first index after the end of interval)\n-    unsigned int end_index = start_index ;\n+    size_t end_index = start_index ;\n     while(end_index < cache_.size() &&\n           mt::TimeStamp<M>::value(*cache_[end_index].getMessage()) <= end)\n     {\n@@ -187,7 +187,7 @@ class Cache : public SimpleFilter<M>\n \n     std::vector<MConstPtr> interval_elems ;\n     interval_elems.reserve(end_index - start_index) ;\n-    for (unsigned int i=start_index; i<end_index; i++)\n+    for (size_t i=start_index; i<end_index; i++)\n     {\n       interval_elems.push_back(cache_[i].getMessage()) ;\n     }\n@@ -208,22 +208,23 @@ class Cache : public SimpleFilter<M>\n \n     std::lock_guard<std::mutex> lock(cache_lock_);\n     // Find the starting index. (Find the first index after [or at] the start of the interval)\n-    unsigned int start_index = cache_.size()-1;\n+    int start_index = static_cast<int>(cache_.size()) - 1;\n     while(start_index > 0 &&\n           mt::TimeStamp<M>::value(*cache_[start_index].getMessage()) > start)\n     {\n       start_index--;\n     }\n-    unsigned int end_index = start_index;\n-    while(end_index < cache_.size()-1 &&\n+\n+    int end_index = start_index;\n+    while(end_index < static_cast<int>(cache_.size()) - 1 &&\n           mt::TimeStamp<M>::value(*cache_[end_index].getMessage()) < end)\n     {\n       end_index++;\n     }\n \n     std::vector<MConstPtr> interval_elems;\n     interval_elems.reserve(end_index - start_index + 1) ;\n-    for (unsigned int i=start_index; i<=end_index; i++)\n+    for (int i=start_index; i<=end_index; i++)\n     {\n       interval_elems.push_back(cache_[i].getMessage()) ;\n     }\n@@ -272,7 +273,7 @@ class Cache : public SimpleFilter<M>\n \n     MConstPtr out ;\n \n-    int i=cache_.size()-1 ;\n+    int i = static_cast<int>(cache_.size()) - 1 ;\n     int elem_index = -1 ;\n     while (i>=0 &&\n         mt::TimeStamp<M>::value(*cache_[i].getMessage()) > time)\n@@ -336,8 +337,6 @@ class Cache : public SimpleFilter<M>\n \n   Connection incoming_connection_;\n };\n+}  // namespace message_filters;\n \n-}\n-\n-\n-#endif /* MESSAGE_FILTERS_CACHE_H_ */\n+#endif  // MESSAGE_FILTERS__CACHE_H_"
+        },
+        {
+          "sha": "f2a77b27f9a1bc1cf072900d57e028a4fc063e0e",
+          "filename": "include/message_filters/chain.h",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 8,
+          "changes": 16,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fchain.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fchain.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fchain.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,14 +32,14 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_CHAIN_H\n-#define MESSAGE_FILTERS_CHAIN_H\n-\n-#include \"simple_filter.h\"\n-#include \"pass_through.h\"\n+#ifndef MESSAGE_FILTERS__CHAIN_H\n+#define MESSAGE_FILTERS__CHAIN_H\n \n #include <vector>\n \n+#include \"message_filters/simple_filter.h\"\n+#include \"message_filters/pass_through.h\"\n+\n namespace message_filters\n {\n /**\n@@ -165,7 +165,7 @@ class Chain : public ChainBase, public SimpleFilter<M>\n       filter->connectInput(*filters_.back().passthrough);\n     }\n \n-    uint32_t count = filters_.size();\n+    size_t count = filters_.size();\n     filters_.push_back(info);\n     return count;\n   }\n@@ -249,6 +249,6 @@ class Chain : public ChainBase, public SimpleFilter<M>\n   Connection incoming_connection_;\n   Connection last_filter_connection_;\n };\n-}\n+}  // namespace message_filters\n \n-#endif // MESSAGE_FILTERS_CHAIN_H\n+#endif  // MESSAGE_FILTERS__CHAIN_H_"
+        },
+        {
+          "sha": "29b2aa9989cd384470c0ff6752b59090458b81e5",
+          "filename": "include/message_filters/connection.h",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 11,
+          "changes": 23,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fconnection.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fconnection.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fconnection.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,12 +32,13 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_CONNECTION_H\n-#define MESSAGE_FILTERS_CONNECTION_H\n+#ifndef MESSAGE_FILTERS__CONNECTION_H_\n+#define MESSAGE_FILTERS__CONNECTION_H_\n \n #include <functional>\n #include <memory>\n-#include \"macros.h\"\n+\n+#include \"message_filters/visibility_control.h\"\n \n namespace message_filters\n {\n@@ -54,24 +55,24 @@ class noncopyable\n /**\n  * \\brief Encapsulates a connection from one filter to another (or to a user-specified callback)\n  */\n-class MESSAGE_FILTERS_DECL Connection\n+class Connection\n {\n public:\n-  typedef std::function<void(void)> VoidDisconnectFunction;\n-  typedef std::function<void(const Connection&)> WithConnectionDisconnectFunction;\n-  Connection() {}\n-  Connection(const VoidDisconnectFunction& func);\n+  using VoidDisconnectFunction = std::function<void(void)>;\n+  using WithConnectionDisconnectFunction = std::function<void(const Connection&)>;\n+  MESSAGE_FILTERS_PUBLIC Connection() {}\n+  MESSAGE_FILTERS_PUBLIC Connection(const VoidDisconnectFunction& func);\n \n   /**\n    * \\brief disconnects this connection\n    */\n-  void disconnect();\n+  MESSAGE_FILTERS_PUBLIC void disconnect();\n \n private:\n   VoidDisconnectFunction void_disconnect_;\n   WithConnectionDisconnectFunction connection_disconnect_;\n };\n \n-}\n+}  // namespace message_filters\n \n-#endif // MESSAGE_FILTERS_CONNECTION_H\n+#endif  // MESSAGE_FILTERS__CONNECTION_H_"
+        },
+        {
+          "sha": "a025edbb92d7b33bdcc3347eb70bf7a69bf01795",
+          "filename": "include/message_filters/macros.h",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 44,
+          "changes": 44,
+          "blob_url": "https://github.com/ros2/message_filters/blob/3bfc64acdeb153f9633f59d23b4b97700e6e9548/include%2Fmessage_filters%2Fmacros.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/3bfc64acdeb153f9633f59d23b4b97700e6e9548/include%2Fmessage_filters%2Fmacros.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fmacros.h?ref=3bfc64acdeb153f9633f59d23b4b97700e6e9548",
+          "patch": "@@ -1,44 +0,0 @@\n-/*\n- * Copyright (C) 2008, Willow Garage, Inc.\n- *\n- * Redistribution and use in source and binary forms, with or without\n- * modification, are permitted provided that the following conditions are met:\n- *   * Redistributions of source code must retain the above copyright notice,\n- *     this list of conditions and the following disclaimer.\n- *   * Redistributions in binary form must reproduce the above copyright\n- *     notice, this list of conditions and the following disclaimer in the\n- *     documentation and/or other materials provided with the distribution.\n- *   * Neither the names of Stanford University or Willow Garage, Inc. nor the names of its\n- *     contributors may be used to endorse or promote products derived from\n- *     this software without specific prior written permission.\n- *\n- * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\n- * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n- * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\n- * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE\n- * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\n- * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\n- * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\n- * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\n- * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n- * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n- * POSSIBILITY OF SUCH DAMAGE.\n- */\n-\n-#ifndef MESSAGE_FILTERS_MACROS_H_\n-#define MESSAGE_FILTERS_MACROS_H_\n-\n-#include <rclcpp/visibility_control.hpp>\n-// Import/export for windows dll's and visibility for gcc shared libraries.\n-\n-#ifdef ROS_BUILD_SHARED_LIBS // ros is being built around shared libraries\n-  #ifdef message_filters_EXPORTS // we are building a shared lib/dll\n-    #define MESSAGE_FILTERS_DECL RCLCPP_EXPORT\n-  #else // we are using shared lib/dll\n-    #define MESSAGE_FILTERS_DECL RCLCPP_IMPORT\n-  #endif\n-#else // ros is being built around static libraries\n-  #define MESSAGE_FILTERS_DECL\n-#endif\n-\n-#endif /* MESSAGE_FILTERS_MACROS_H_ */"
+        },
+        {
+          "sha": "28c4cf32223868d3be8b1047ac01c6eaa8b1aa5f",
+          "filename": "include/message_filters/message_event.h",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 5,
+          "changes": 11,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fmessage_event.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fmessage_event.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fmessage_event.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -26,13 +26,14 @@\n  * POSSIBILITY OF SUCH DAMAGE.\n  */\n \n-#ifndef RCLCPP_MESSAGE_EVENT_H\n-#define RCLCPP_MESSAGE_EVENT_H\n+#ifndef MESSAGE_FILTERS__MESSAGE_EVENT_H_\n+#define MESSAGE_FILTERS__MESSAGE_EVENT_H_\n \n-#include <rclcpp/rclcpp.hpp>\n #include <type_traits>\n #include <memory>\n \n+#include <rclcpp/rclcpp.hpp>\n+\n #ifndef RCUTILS_ASSERT\n // TODO(tfoote) remove this after it's implemented upstream\n // https://github.com/ros2/rcutils/pull/112\n@@ -235,7 +236,7 @@ class MessageEvent\n \n template<typename M> const std::string MessageEvent<M>::s_unknown_publisher_string_(\"unknown_publisher\");\n \n+}  // namespace message_filters\n \n-}\n+#endif  // MESSAGE_FILTERS__MESSAGE_EVENT_H_\n \n-#endif // RCLCPP_MESSAGE_EVENT_H"
+        },
+        {
+          "sha": "bdbea0217e47650bdb69102e0f4e6d2a79de04be",
+          "filename": "include/message_filters/message_traits.h",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 5,
+          "changes": 12,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fmessage_traits.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fmessage_traits.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fmessage_traits.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -25,10 +25,11 @@\n  * POSSIBILITY OF SUCH DAMAGE.\n  */\n \n-#ifndef ROSLIB_MESSAGE_TRAITS_H\n-#define ROSLIB_MESSAGE_TRAITS_H\n+#ifndef MESSAGE_FILTERS__MESSAGE_TRAITS_H_\n+#define MESSAGE_FILTERS__MESSAGE_TRAITS_H_\n \n #include <type_traits>\n+\n #include <rclcpp/rclcpp.hpp>\n \n namespace message_filters\n@@ -67,7 +68,8 @@ struct TimeStamp<M, typename std::enable_if<HasHeader<M>::value>::type >\n   }\n };\n \n-} // namespace message_traits\n-} // namespace message_filters\n+}  // namespace message_traits\n+}  // namespace message_filters\n+\n+#endif  // MESSAGE_FILTERS__MESSAGE_TRAITS_H_\n \n-#endif // ROSLIB_MESSAGE_TRAITS_H"
+        },
+        {
+          "sha": "a58c77bfcd05ab9a940712c322a5dd2a0657e47e",
+          "filename": "include/message_filters/null_types.h",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 8,
+          "changes": 17,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fnull_types.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fnull_types.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fnull_types.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,14 +32,15 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_NULL_TYPES_H\n-#define MESSAGE_FILTERS_NULL_TYPES_H\n+#ifndef MESSAGE_FILTERS__NULL_TYPES_H_\n+#define MESSAGE_FILTERS__NULL_TYPES_H_\n \n-#include \"connection.h\"\n+#include <memory>\n \n-#include \"message_filters/message_traits.h\"\n #include <rclcpp/rclcpp.hpp>\n-#include <memory>\n+\n+#include \"message_filters/connection.h\"\n+#include \"message_filters/message_traits.h\"\n \n namespace message_filters\n {\n@@ -75,7 +76,7 @@ struct TimeStamp<message_filters::NullType>\n     return rclcpp::Time();\n   }\n };\n-}\n-}\n+}  // namespace message_traits\n+}  // namespace message_filters\n \n-#endif // MESSAGE_FILTERS_NULL_TYPES_H\n+#endif  // MESSAGE_FILTERS__NULL_TYPES_H_"
+        },
+        {
+          "sha": "9edfd23c8901099f69183d6617f60c4f8065b25f",
+          "filename": "include/message_filters/parameter_adapter.h",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 5,
+          "changes": 11,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fparameter_adapter.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fparameter_adapter.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fparameter_adapter.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -25,13 +25,14 @@\n  * POSSIBILITY OF SUCH DAMAGE.\n  */\n \n-#ifndef MESSAGE_FILTERS_PARAMETER_ADAPTER_H\n-#define MESSAGE_FILTERS_PARAMETER_ADAPTER_H\n+#ifndef MESSAGE_FILTERS__PARAMETER_ADAPTER_H_\n+#define MESSAGE_FILTERS__PARAMETER_ADAPTER_H_\n \n-#include \"message_event.h\"\n #include <memory>\n #include <type_traits>\n \n+#include \"message_filters/message_event.h\"\n+\n namespace message_filters\n {\n \n@@ -173,6 +174,6 @@ struct ParameterAdapter<const MessageEvent<M>& >\n   }\n };\n \n-}\n+}  // namespace message_filters\n \n-#endif // MESSAGE_FILTERS_PARAMETER_ADAPTER_H\n+#endif // MESSAGE_FILTERS__PARAMETER_ADAPTER_H_"
+        },
+        {
+          "sha": "2f28ef3fadd0a0132ec72b9dbe9265d3c40ac899",
+          "filename": "include/message_filters/pass_through.h",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fpass_through.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fpass_through.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fpass_through.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,13 +32,13 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_PASSTHROUGH_H\n-#define MESSAGE_FILTERS_PASSTHROUGH_H\n-\n-#include \"simple_filter.h\"\n+#ifndef MESSAGE_FILTERS__PASS_THROUGH_H_\n+#define MESSAGE_FILTERS__PASS_THROUGH_H_\n \n #include <vector>\n \n+#include \"message_filters/simple_filter.h\"\n+\n namespace message_filters\n {\n /**\n@@ -87,6 +87,6 @@ class PassThrough : public SimpleFilter<M>\n   Connection incoming_connection_;\n };\n \n-} // namespace message_filters\n+}  // namespace message_filters\n \n-#endif // MESSAGE_FILTERS_PASSTHROUGH_H\n+#endif  // MESSAGE_FILTERS__PASS_THROUGH_H_"
+        },
+        {
+          "sha": "e1b33a525586696750c835c8c4456b51ebd35a09",
+          "filename": "include/message_filters/signal1.h",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 11,
+          "changes": 19,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsignal1.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsignal1.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fsignal1.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,16 +32,16 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_SIGNAL1_H\n-#define MESSAGE_FILTERS_SIGNAL1_H\n+#ifndef MESSAGE_FILTERS__SIGNAL1_H_\n+#define MESSAGE_FILTERS__SIGNAL1_H_\n \n #include <memory>\n-#include \"connection.h\"\n-#include \"message_event.h\"\n-#include \"parameter_adapter.h\"\n-\n #include <mutex>\n \n+#include \"message_filters/connection.h\"\n+#include \"message_filters/message_event.h\"\n+#include \"message_filters/parameter_adapter.h\"\n+\n namespace message_filters\n {\n template<class M>\n@@ -122,9 +122,6 @@ class Signal1\n   std::mutex mutex_;\n   V_CallbackHelper1 callbacks_;\n };\n+}  // message_filters\n \n-} // message_filters\n-\n-#endif // MESSAGE_FILTERS_SIGNAL1_H\n-\n-\n+#endif  // MESSAGE_FILTERS__SIGNAL1_H_"
+        },
+        {
+          "sha": "ffb5c555c1b36dfacabf1fe4635087a2ddf05c6b",
+          "filename": "include/message_filters/signal9.h",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 8,
+          "changes": 17,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsignal9.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsignal9.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fsignal9.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,16 +32,17 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_SIGNAL9_H\n-#define MESSAGE_FILTERS_SIGNAL9_H\n+#ifndef MESSAGE_FILTERS__SIGNAL9_H_\n+#define MESSAGE_FILTERS__SIGNAL9_H_\n \n \n #include <functional>\n #include <mutex>\n-#include \"connection.h\"\n-#include \"null_types.h\"\n-#include \"message_event.h\"\n-#include \"parameter_adapter.h\"\n+\n+#include \"message_filters/connection.h\"\n+#include \"message_filters/null_types.h\"\n+#include \"message_filters/message_event.h\"\n+#include \"message_filters/parameter_adapter.h\"\n \n namespace message_filters\n {\n@@ -324,6 +325,6 @@ class Signal9\n   V_CallbackHelper9 callbacks_;\n };\n \n-} // message_filters\n+}  // namespace message_filters\n \n-#endif // MESSAGE_FILTERS_SIGNAL9_H\n+#endif // MESSAGE_FILTERS__SIGNAL9_H_"
+        },
+        {
+          "sha": "a2569474ba1bab47469942064578da89e3509dcd",
+          "filename": "include/message_filters/simple_filter.h",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 7,
+          "changes": 16,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsimple_filter.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsimple_filter.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fsimple_filter.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,15 +32,17 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_SIMPLE_FILTER_H\n-#define MESSAGE_FILTERS_SIMPLE_FILTER_H\n+#ifndef MESSAGE_FILTERS__SIMPLE_FILTER_H_\n+#define MESSAGE_FILTERS__SIMPLE_FILTER_H_\n+\n #include <functional>\n #include <memory>\n-#include \"connection.h\"\n-#include \"signal1.h\"\n-#include \"message_event.h\"\n #include <string>\n \n+#include \"message_filters/connection.h\"\n+#include \"message_filters/signal1.h\"\n+#include \"message_filters/message_event.h\"\n+\n namespace message_filters\n {\n \n@@ -139,6 +141,6 @@ class SimpleFilter : public noncopyable\n   std::string name_;\n };\n \n-}\n+}  // namespace message_filters\n \n-#endif\n+#endif  // MESSAGE_FILTERS__SIMPLE_FILTER_H_"
+        },
+        {
+          "sha": "bf45bbbd83bbbb7bead5f0d58116474413a75d6e",
+          "filename": "include/message_filters/subscriber.h",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsubscriber.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsubscriber.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fsubscriber.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,13 +32,13 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_SUBSCRIBER_H\n-#define MESSAGE_FILTERS_SUBSCRIBER_H\n+#ifndef MESSAGE_FILTERS__SUBSCRIBER_H_\n+#define MESSAGE_FILTERS__SUBSCRIBER_H_\n \n #include <rclcpp/rclcpp.hpp>\n \n-#include \"connection.h\"\n-#include \"simple_filter.h\"\n+#include \"message_filters/connection.h\"\n+#include \"message_filters/simple_filter.h\"\n \n namespace message_filters\n {\n@@ -205,6 +205,6 @@ class Subscriber : public SubscriberBase, public SimpleFilter<M>\n   rmw_qos_profile_t qos_;\n };\n \n-}\n+}  // namespace message_filters\n \n-#endif\n+#endif  // MESSAGE_FILTERS__SUBSCRIBER_H_"
+        },
+        {
+          "sha": "0acc06760d073e0d1896e638f39c94ed475d7756",
+          "filename": "include/message_filters/sync_policies/approximate_time.h",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 13,
+          "changes": 26,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsync_policies%2Fapproximate_time.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsync_policies%2Fapproximate_time.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fsync_policies%2Fapproximate_time.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,24 +32,24 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_SYNC_APPROXIMATE_TIME_H\n-#define MESSAGE_FILTERS_SYNC_APPROXIMATE_TIME_H\n+#ifndef MESSAGE_FILTERS__SYNC_APPROXIMATE_TIME_H_\n+#define MESSAGE_FILTERS__SYNC_APPROXIMATE_TIME_H_\n \n-#include \"message_filters/synchronizer.h\"\n-#include \"message_filters/connection.h\"\n-#include \"message_filters/null_types.h\"\n-#include \"message_filters/signal9.h\"\n-#include \"message_filters/message_traits.h\"\n-\n-#include <rclcpp/rclcpp.hpp>\n #include <cassert>\n #include <deque>\n-#include <vector>\n #include <string>\n #include <tuple>\n+#include <vector>\n \n+#include <rclcpp/rclcpp.hpp>\n #include <rcutils/logging_macros.h>\n \n+#include \"message_filters/connection.h\"\n+#include \"message_filters/message_traits.h\"\n+#include \"message_filters/null_types.h\"\n+#include \"message_filters/signal9.h\"\n+#include \"message_filters/synchronizer.h\"\n+\n \n #ifndef RCUTILS_ASSERT\n // TODO(tfoote) remove this after it's implemented upstream\n@@ -855,7 +855,7 @@ struct ApproximateTime : public PolicyBase<M0, M1, M2, M3, M4, M5, M6, M7, M8>\n   std::vector<bool> warned_about_incorrect_bound_;\n };\n \n-} // namespace sync\n-} // namespace message_filters\n+}  // namespace sync\n+}  // namespace message_filters\n \n-#endif // MESSAGE_FILTERS_SYNC_APPROXIMATE_TIME_H\n+#endif // MESSAGE_FILTERS__SYNC_APPROXIMATE_TIME_H_"
+        },
+        {
+          "sha": "64e561227182348e6ef9caf240315fe2b3547b3a",
+          "filename": "include/message_filters/sync_policies/exact_time.h",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 16,
+          "changes": 33,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsync_policies%2Fexact_time.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsync_policies%2Fexact_time.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fsync_policies%2Fexact_time.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,20 +32,21 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_SYNC_EXACT_TIME_H\n-#define MESSAGE_FILTERS_SYNC_EXACT_TIME_H\n+#ifndef MESSAGE_FILTERS__SYNC_EXACT_TIME_H_\n+#define MESSAGE_FILTERS__SYNC_EXACT_TIME_H_\n \n-#include \"message_filters/synchronizer.h\"\n-#include \"message_filters/connection.h\"\n-#include \"message_filters/null_types.h\"\n-#include \"message_filters/signal9.h\"\n-#include \"message_filters/message_traits.h\"\n-\n-#include <rclcpp/rclcpp.hpp>\n #include <deque>\n #include <string>\n #include <tuple>\n \n+#include <rclcpp/rclcpp.hpp>\n+\n+#include \"message_filters/connection.h\"\n+#include \"message_filters/message_traits.h\"\n+#include \"message_filters/null_types.h\"\n+#include \"message_filters/signal9.h\"\n+#include \"message_filters/synchronizer.h\"\n+\n namespace message_filters\n {\n namespace sync_policies\n@@ -116,25 +117,25 @@ struct ExactTime : public PolicyBase<M0, M1, M2, M3, M4, M5, M6, M7, M8>\n   template<class C>\n   Connection registerDropCallback(const C& callback)\n   {\n-    return drop_signal_.template addCallback(callback);\n+    return drop_signal_.addCallback(callback);\n   }\n \n   template<class C>\n   Connection registerDropCallback(C& callback)\n   {\n-    return drop_signal_.template addCallback(callback);\n+    return drop_signal_.addCallback(callback);\n   }\n \n   template<class C, typename T>\n   Connection registerDropCallback(const C& callback, T* t)\n   {\n-    return drop_signal_.template addCallback(callback, t);\n+    return drop_signal_.addCallback(callback, t);\n   }\n \n   template<class C, typename T>\n   Connection registerDropCallback(C& callback, T* t)\n   {\n-    return drop_signal_.template addCallback(callback, t);\n+    return drop_signal_.addCallback(callback, t);\n   }\n \n private:\n@@ -220,8 +221,8 @@ struct ExactTime : public PolicyBase<M0, M1, M2, M3, M4, M5, M6, M7, M8>\n   std::mutex mutex_;\n };\n \n-} // namespace sync\n-} // namespace message_filters\n+}  // namespace sync_policies\n+}  // namespace message_filters\n \n-#endif // MESSAGE_FILTERS_SYNC_EXACT_TIME_H\n+#endif  // MESSAGE_FILTERS__SYNC_EXACT_TIME_H_\n "
+        },
+        {
+          "sha": "2efe7305a52d87b8a2b5fb3b847824e36fc16196",
+          "filename": "include/message_filters/synchronizer.h",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 11,
+          "changes": 22,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsynchronizer.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fsynchronizer.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fsynchronizer.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,19 +32,19 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_SYNCHRONIZER_H\n-#define MESSAGE_FILTERS_SYNCHRONIZER_H\n+#ifndef MESSAGE_FILTERS__SYNCHRONIZER_H_\n+#define MESSAGE_FILTERS__SYNCHRONIZER_H_\n \n-#include \"connection.h\"\n-#include \"null_types.h\"\n-#include \"signal9.h\"\n-#include \"message_event.h\"\n-\n-#include <type_traits>\n #include <deque>\n+#include <string>\n #include <tuple>\n+#include <type_traits>\n #include <vector>\n-#include <string>\n+\n+#include \"message_filters/connection.h\"\n+#include \"message_filters/null_types.h\"\n+#include \"message_filters/message_event.h\"\n+#include \"message_filters/signal9.h\"\n \n namespace message_filters\n {\n@@ -396,6 +396,6 @@ struct PolicyBase\n   typedef typename std::tuple_element<8, Events>::type M8Event;\n };\n \n-} // namespace message_filters\n+}  // namespace message_filters\n \n-#endif // MESSAGE_FILTERS_SYNCHRONIZER_H\n+#endif  // MESSAGE_FILTERS__SYNCHRONIZER_H_"
+        },
+        {
+          "sha": "1ff75ec620feeb98d975b5fc3e0ecd13b1ae9ae2",
+          "filename": "include/message_filters/time_sequencer.h",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 7,
+          "changes": 14,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Ftime_sequencer.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Ftime_sequencer.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Ftime_sequencer.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -32,14 +32,14 @@\n *  POSSIBILITY OF SUCH DAMAGE.\n *********************************************************************/\n \n-#ifndef MESSAGE_FILTERS_TIME_SEQUENCER_H\n-#define MESSAGE_FILTERS_TIME_SEQUENCER_H\n+#ifndef MESSAGE_FILTERS__TIME_SEQUENCER_H_\n+#define MESSAGE_FILTERS__TIME_SEQUENCER_H_\n \n #include <rclcpp/rclcpp.hpp>\n \n-#include \"connection.h\"\n-#include \"simple_filter.h\"\n-#include \"message_traits.h\"\n+#include \"message_filters/connection.h\"\n+#include \"message_filters/message_traits.h\"\n+#include \"message_filters/simple_filter.h\"\n \n namespace message_filters\n {\n@@ -234,6 +234,6 @@ class TimeSequencer : public SimpleFilter<M>\n   rclcpp::Time last_time_;\n };\n \n-}\n+}  // namespace message_filters\n \n-#endif\n+#endif  // MESSAGE_FILTERS__TIME_SEQUENCER_H_"
+        },
+        {
+          "sha": "b120104aa07d4f613b6a4a112db173b8a2a803e1",
+          "filename": "include/message_filters/time_synchronizer.h",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Ftime_synchronizer.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Ftime_synchronizer.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Ftime_synchronizer.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -35,11 +35,11 @@\n #ifndef MESSAGE_FILTERS_TIME_SYNCHRONIZER_H\n #define MESSAGE_FILTERS_TIME_SYNCHRONIZER_H\n \n-#include \"synchronizer.h\"\n-#include \"sync_policies/exact_time.h\"\n-\n #include <memory>\n-#include \"message_event.h\"\n+\n+#include \"message_filters/message_event.h\"\n+#include \"message_filters/synchronizer.h\"\n+#include \"message_filters/sync_policies/exact_time.h\"\n \n namespace message_filters\n {\n@@ -221,6 +221,6 @@ class TimeSynchronizer : public Synchronizer<sync_policies::ExactTime<M0, M1, M2\n   }\n };\n \n-}\n+}  // namespace message_filters\n \n-#endif // MESSAGE_FILTERS_TIME_SYNCHRONIZER_H\n+#endif  // MESSAGE_FILTERS__TIME_SYNCHRONIZER_H_"
+        },
+        {
+          "sha": "72875bacd7f29c573fec765a9d003116907388aa",
+          "filename": "include/message_filters/visibility_control.h",
+          "status": "added",
+          "additions": 57,
+          "deletions": 0,
+          "changes": 57,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fvisibility_control.h",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/include%2Fmessage_filters%2Fvisibility_control.h",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/include%2Fmessage_filters%2Fvisibility_control.h?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -0,0 +1,57 @@\n+// Copyright 2018 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#ifndef MESSAGE_FILTERS__VISIBILITY_CONTROL_H_\n+#define MESSAGE_FILTERS__VISIBILITY_CONTROL_H_\n+\n+#ifdef __cplusplus\n+extern \"C\"\n+{\n+#endif\n+\n+// This logic was borrowed (then namespaced) from the examples on the gcc wiki:\n+//     https://gcc.gnu.org/wiki/Visibility\n+\n+#if defined _WIN32 || defined __CYGWIN__\n+  #ifdef __GNUC__\n+    #define MESSAGE_FILTERS_EXPORT __attribute__ ((dllexport))\n+    #define MESSAGE_FILTERS_IMPORT __attribute__ ((dllimport))\n+  #else\n+    #define MESSAGE_FILTERS_EXPORT __declspec(dllexport)\n+    #define MESSAGE_FILTERS_IMPORT __declspec(dllimport)\n+  #endif\n+  #ifdef MESSAGE_FILTERS_BUILDING_DLL\n+    #define MESSAGE_FILTERS_PUBLIC MESSAGE_FILTERS_EXPORT\n+  #else\n+    #define MESSAGE_FILTERS_PUBLIC MESSAGE_FILTERS_IMPORT\n+  #endif\n+  #define MESSAGE_FILTERS_LOCAL\n+#else\n+  #define MESSAGE_FILTERS_EXPORT __attribute__ ((visibility(\"default\")))\n+  #define MESSAGE_FILTERS_IMPORT\n+  #if __GNUC__ >= 4\n+    #define MESSAGE_FILTERS_PUBLIC __attribute__ ((visibility(\"default\")))\n+    #define MESSAGE_FILTERS_LOCAL  __attribute__ ((visibility(\"hidden\")))\n+  #else\n+    #define MESSAGE_FILTERS_PUBLIC\n+    #define MESSAGE_FILTERS_LOCAL\n+  #endif\n+#endif\n+\n+#ifdef __cplusplus\n+}\n+#endif\n+\n+#endif  // MESSAGE_FILTERS__VISIBILITY_CONTROL_H_\n+"
+        },
+        {
+          "sha": "9c63522802b9a51551b141545b4465ff422ea7d1",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/package.xml",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/package.xml",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/package.xml?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -14,7 +14,8 @@\n   <author>Dirk Thomas</author>\n   <author>Jing Wang</author>\n \n-  <buildtool_depend>ament_cmake</buildtool_depend>\n+  <buildtool_depend>ament_cmake_ros</buildtool_depend>\n+  <buildtool_depend>ament_cmake_python</buildtool_depend>\n \n   <build_depend>builtin_interfaces</build_depend>\n   <build_depend>rclcpp</build_depend>"
+        },
+        {
+          "sha": "312e0a2a3056082080d913ef5065a4b85558a96c",
+          "filename": "src/connection.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 2,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/src%2Fconnection.cpp",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/src%2Fconnection.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/src%2Fconnection.cpp?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -37,7 +37,6 @@\n namespace message_filters\n {\n \n-\n Connection::Connection(const VoidDisconnectFunction& func)\n : void_disconnect_(func)\n {\n@@ -55,4 +54,4 @@ void Connection::disconnect()\n   }\n }\n \n-}\n+}  // namespace message_filters"
+        },
+        {
+          "sha": "f7ab5c5a72d673a20f81c505aa5b563ddfa99b24",
+          "filename": "test/msg_cache_unittest.cpp",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 10,
+          "changes": 20,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/test%2Fmsg_cache_unittest.cpp",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/test%2Fmsg_cache_unittest.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/test%2Fmsg_cache_unittest.cpp?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -135,11 +135,11 @@ TEST(Cache, easySurroundingInterval)\n }\n \n \n-std::shared_ptr<Msg const> buildMsg(double time, int data)\n+std::shared_ptr<Msg const> buildMsg(int32_t seconds, int data)\n {\n   Msg* msg = new Msg ;\n   msg->data = data ;\n-  msg->header.stamp = rclcpp::Time(time, 0) ;\n+  msg->header.stamp = rclcpp::Time(seconds, 0) ;\n \n   std::shared_ptr<Msg const> msg_ptr(msg) ;\n   return msg_ptr ;\n@@ -149,11 +149,11 @@ TEST(Cache, easyUnsorted)\n {\n   Cache<Msg> cache(10) ;\n \n-  cache.add(buildMsg(10.0, 1)) ;\n-  cache.add(buildMsg(30.0, 3)) ;\n-  cache.add(buildMsg(70.0, 7)) ;\n-  cache.add(buildMsg( 5.0, 0)) ;\n-  cache.add(buildMsg(20.0, 2)) ;\n+  cache.add(buildMsg(10, 1)) ;\n+  cache.add(buildMsg(30, 3)) ;\n+  cache.add(buildMsg(70, 7)) ;\n+  cache.add(buildMsg( 5, 0)) ;\n+  cache.add(buildMsg(20, 2)) ;\n \n   vector<std::shared_ptr<Msg const> > interval_data = cache.getInterval(rclcpp::Time(3, 0), rclcpp::Time(15, 0)) ;\n \n@@ -179,16 +179,16 @@ TEST(Cache, easyElemBeforeAfter)\n \n   fillCacheEasy(cache, 5, 10) ;\n \n-  elem_ptr = cache.getElemAfterTime( rclcpp::Time(85.0, 0)) ;\n+  elem_ptr = cache.getElemAfterTime( rclcpp::Time(85, 0)) ;\n \n   ASSERT_FALSE(!elem_ptr) ;\n   EXPECT_EQ(elem_ptr->data, 9) ;\n \n-  elem_ptr = cache.getElemBeforeTime( rclcpp::Time(85.0, 0)) ;\n+  elem_ptr = cache.getElemBeforeTime( rclcpp::Time(85, 0)) ;\n   ASSERT_FALSE(!elem_ptr) ;\n   EXPECT_EQ(elem_ptr->data, 8) ;\n \n-  elem_ptr = cache.getElemBeforeTime( rclcpp::Time(45.0, 0)) ;\n+  elem_ptr = cache.getElemBeforeTime( rclcpp::Time(45, 0)) ;\n   EXPECT_TRUE(!elem_ptr) ;\n }\n "
+        },
+        {
+          "sha": "80e99dd40ef0faf648550d92cac9243ea1b14f6b",
+          "filename": "test/test_fuzz.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/test%2Ftest_fuzz.cpp",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/test%2Ftest_fuzz.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/test%2Ftest_fuzz.cpp?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -85,7 +85,7 @@ TEST(TimeSequencer, fuzz_sequencer)\n   rclcpp::Clock ros_clock;\n   auto start = ros_clock.now();\n   auto msg = std::make_shared<Msg>();\n-  while ((ros_clock.now() - start) < rclcpp::Duration(5.0, 0)) {\n+  while ((ros_clock.now() - start) < rclcpp::Duration(5, 0)) {\n     h.count_ = 0;\n     fuzz_msg(msg);\n     msg->header.stamp = ros_clock.now();\n@@ -110,7 +110,7 @@ TEST(TimeSynchronizer, fuzz_synchronizer)\n   auto start = ros_clock.now();\n   auto msg1 = std::make_shared<Msg>();\n   auto msg2 = std::make_shared<Msg>();\n-  while ((ros_clock.now() - start) < rclcpp::Duration(5.0, 0))\n+  while ((ros_clock.now() - start) < rclcpp::Duration(5, 0))\n   {\n     h.count_ = 0;\n     fuzz_msg(msg1);\n@@ -135,7 +135,7 @@ TEST(Subscriber, fuzz_subscriber)\n   rclcpp::Clock ros_clock;\n   auto start = ros_clock.now();\n   auto msg = std::make_shared<Msg>();\n-  while ((ros_clock.now() - start) < rclcpp::Duration(5.0, 0))\n+  while ((ros_clock.now() - start) < rclcpp::Duration(5, 0))\n   {\n     h.count_ = 0;\n     fuzz_msg(msg);"
+        },
+        {
+          "sha": "e4e210a52e965d82f256a03572a33b196fa0f854",
+          "filename": "test/test_subscriber.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "blob_url": "https://github.com/ros2/message_filters/blob/337c93a87f5323f21b34d1ff6170e135180111d6/test%2Ftest_subscriber.cpp",
+          "raw_url": "https://github.com/ros2/message_filters/raw/337c93a87f5323f21b34d1ff6170e135180111d6/test%2Ftest_subscriber.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/message_filters/contents/test%2Ftest_subscriber.cpp?ref=337c93a87f5323f21b34d1ff6170e135180111d6",
+          "patch": "@@ -68,7 +68,7 @@ TEST(Subscriber, simple)\n   auto pub = node->create_publisher<Msg>(\"test_topic\");\n   rclcpp::Clock ros_clock;\n   auto start = ros_clock.now();\n-  while (h.count_ == 0 && (ros_clock.now() - start) < rclcpp::Duration(1.0, 0))\n+  while (h.count_ == 0 && (ros_clock.now() - start) < rclcpp::Duration(1, 0))\n   {\n     pub->publish(std::make_shared<Msg>());\n     rclcpp::Rate(50).sleep();\n@@ -91,7 +91,7 @@ TEST(Subscriber, subUnsubSub)\n \n   rclcpp::Clock ros_clock;\n   auto start = ros_clock.now();\n-  while (h.count_ == 0 && (ros_clock.now() - start) < rclcpp::Duration(1.0, 0))\n+  while (h.count_ == 0 && (ros_clock.now() - start) < rclcpp::Duration(1, 0))\n   {\n     pub->publish(std::make_shared<Msg>());\n     rclcpp::Rate(50).sleep();\n@@ -112,7 +112,7 @@ TEST(Subscriber, subInChain)\n \n   rclcpp::Clock ros_clock;\n   auto start = ros_clock.now();\n-  while (h.count_ == 0 && (ros_clock.now() - start) < rclcpp::Duration(1.0, 0))\n+  while (h.count_ == 0 && (ros_clock.now() - start) < rclcpp::Duration(1, 0))\n   {\n     pub->publish(std::make_shared<Msg>());\n     rclcpp::Rate(50).sleep();"
         }
       ]
     }

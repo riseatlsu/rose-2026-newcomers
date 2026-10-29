@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:58:30Z",
+    "fetched_at": "2026-09-24T14:52:10Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "stack-of-tasks",
-    "repo": "eiquadprog"
+    "repo": "eiquadprog",
+    "refreshed_at": "2026-09-24T14:52:10Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -556,6 +558,30 @@
           "raw_url": null,
           "contents_url": "https://api.github.com/repos/stack-of-tasks/eiquadprog/contents/cmake?ref=d2ff84e985a3018ae74950035a7a88a0d4f1ceea",
           "patch": "@@ -0,0 +1 @@\n+Subproject commit b58bd669f6567662eefb8a410e8e40aeba4f1060"
+        }
+      ]
+    },
+    {
+      "author": "hrp2-14",
+      "date": "2026-04-27T06:08:09Z",
+      "sha": "d3d1fa4a5a7c6ca52965c422e8b3261a69a65233",
+      "message": "Update flake input: gepetto\n\n• Updated input 'gepetto':\n    'github:gepetto/nix/20b24c29f89877ff627e1a3e1c9cede1d5febcb4?narHash=sha256-7mrCYnNjgnB5wVjL2Mk6ND0mgrkgSM3A%2BdbjqbXp31s%3D' (2026-04-14)\n  → 'github:gepetto/nix/ebaa7b983e0a2a951e5ae32b6882fec63af2c0e2?narHash=sha256-7hkG1vydt%2BGY4AFi4L1YETxB2N8ug/jhkfho51APyBg%3D' (2026-04-26)\n• Updated input 'gepetto/gazebros2nix':\n    'github:gepetto/gazebros2nix/43783392a112e894b857bdb56ede7044437069f4?narHash=sha256-VtzAiez4xLmUY/TrQ31ECKjnOFDrnorQcu6WfsAF2nk%3D' (2026-04-13)\n  → 'github:gepetto/gazebros2nix/03c3edd8f78619100adeafb92041c168cfd54994?narHash=sha256-isDE7E0qeMYIp53/hZSVD8kcKtkodeysx0nkk2bzrdA%3D' (2026-04-25)\n• Updated input 'gepetto/gazebros2nix/pyproject-build-systems':\n    'github:pyproject-nix/build-system-pkgs/b6e74f433b02fa4b8a7965ee24680f4867e2926f?narHash=sha256-ZoTdqZP03DcdoyxvpFHCAek4bkPUTUPUF3oCCgc3dP4%3D' (2026-03-18)\n  → 'github:pyproject-nix/build-system-pkgs/ffaa2161dd5d63e0e94591f86b54fc239660fb2e?narHash=sha256-qapCOQmR%2B%2ByZSY43dzrp3wCrkOTLpod%2BONtJWBk6iKU%3D' (2026-04-20)\n• Updated input 'gepetto/gazebros2nix/pyproject-nix':\n    'github:pyproject-nix/pyproject.nix/fb6b728260f3f32761367e9fd1e1a25b4245bcd0?narHash=sha256-NHY9SJNU019n%2B8NCabBDtmuzRFeE2gZlYKHowp9bV24%3D' (2026-04-06)\n  → 'github:pyproject-nix/pyproject.nix/69f57f27e52a87c54e28138a75ec741cd46663c9?narHash=sha256-Gs1VnEkCkkRZxJQAC/Dhz0Jbfi22mFXChbtNg9w/Ybg%3D' (2026-04-20)\n• Updated input 'gepetto/gazebros2nix/uv2nix':\n    'github:pyproject-nix/uv2nix/5707df99097375896a3dda811d492a2fabe63500?narHash=sha256-BTb4sydzX2B5/oNbvCdQFeSbk97xEnbb8bk84CiKCOs%3D' (2026-04-09)\n  → 'github:pyproject-nix/uv2nix/60982c30e16db3e0cba6c0ed13f0894b06ab2bf1?narHash=sha256-XeGmo/BhkFXd8vVyendr3X4mQmw7CEkeQcpy7AHbVcg%3D' (2026-04-20)\n• Updated input 'gepetto/system-manager':\n    'github:numtide/system-manager/e028253c2f1ea1b3eba2ce84ae8f770d823fe4ac?narHash=sha256-QDa17vvigUyEAk/kTkDHOBFqmbWIe7aZDCjSgl9BG2c%3D' (2026-04-13)\n  → 'github:numtide/system-manager/6e8da9de4c937d5f8c2211406e2790c2cd219bb7?narHash=sha256-reaI3djQIIbTFRbnVVdvmOO7dwUN9PoboJIsIe12HY0%3D' (2026-04-23)\n\nSigned-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
+      "files_changed": 1,
+      "additions": 18,
+      "deletions": 18,
+      "commit_type": "other",
+      "files": [
+        {
+          "sha": "7e28469a888d7a81e7710141a5482d3e73339506",
+          "filename": "flake.lock",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 18,
+          "changes": 36,
+          "blob_url": "https://github.com/stack-of-tasks/eiquadprog/blob/d3d1fa4a5a7c6ca52965c422e8b3261a69a65233/flake.lock",
+          "raw_url": "https://github.com/stack-of-tasks/eiquadprog/raw/d3d1fa4a5a7c6ca52965c422e8b3261a69a65233/flake.lock",
+          "contents_url": "https://api.github.com/repos/stack-of-tasks/eiquadprog/contents/flake.lock?ref=d3d1fa4a5a7c6ca52965c422e8b3261a69a65233",
+          "patch": "@@ -148,11 +148,11 @@\n         \"uv2nix\": \"uv2nix\"\n       },\n       \"locked\": {\n-        \"lastModified\": 1776113232,\n-        \"narHash\": \"sha256-VtzAiez4xLmUY/TrQ31ECKjnOFDrnorQcu6WfsAF2nk=\",\n+        \"lastModified\": 1777121546,\n+        \"narHash\": \"sha256-isDE7E0qeMYIp53/hZSVD8kcKtkodeysx0nkk2bzrdA=\",\n         \"owner\": \"gepetto\",\n         \"repo\": \"gazebros2nix\",\n-        \"rev\": \"43783392a112e894b857bdb56ede7044437069f4\",\n+        \"rev\": \"03c3edd8f78619100adeafb92041c168cfd54994\",\n         \"type\": \"github\"\n       },\n       \"original\": {\n@@ -199,11 +199,11 @@\n         ]\n       },\n       \"locked\": {\n-        \"lastModified\": 1776179705,\n-        \"narHash\": \"sha256-7mrCYnNjgnB5wVjL2Mk6ND0mgrkgSM3A+dbjqbXp31s=\",\n+        \"lastModified\": 1777168187,\n+        \"narHash\": \"sha256-7hkG1vydt+GY4AFi4L1YETxB2N8ug/jhkfho51APyBg=\",\n         \"owner\": \"gepetto\",\n         \"repo\": \"nix\",\n-        \"rev\": \"20b24c29f89877ff627e1a3e1c9cede1d5febcb4\",\n+        \"rev\": \"ebaa7b983e0a2a951e5ae32b6882fec63af2c0e2\",\n         \"type\": \"github\"\n       },\n       \"original\": {\n@@ -379,11 +379,11 @@\n         ]\n       },\n       \"locked\": {\n-        \"lastModified\": 1773870109,\n-        \"narHash\": \"sha256-ZoTdqZP03DcdoyxvpFHCAek4bkPUTUPUF3oCCgc3dP4=\",\n+        \"lastModified\": 1776659114,\n+        \"narHash\": \"sha256-qapCOQmR++yZSY43dzrp3wCrkOTLpod+ONtJWBk6iKU=\",\n         \"owner\": \"pyproject-nix\",\n         \"repo\": \"build-system-pkgs\",\n-        \"rev\": \"b6e74f433b02fa4b8a7965ee24680f4867e2926f\",\n+        \"rev\": \"ffaa2161dd5d63e0e94591f86b54fc239660fb2e\",\n         \"type\": \"github\"\n       },\n       \"original\": {\n@@ -401,11 +401,11 @@\n         ]\n       },\n       \"locked\": {\n-        \"lastModified\": 1775439158,\n-        \"narHash\": \"sha256-NHY9SJNU019n+8NCabBDtmuzRFeE2gZlYKHowp9bV24=\",\n+        \"lastModified\": 1776715674,\n+        \"narHash\": \"sha256-Gs1VnEkCkkRZxJQAC/Dhz0Jbfi22mFXChbtNg9w/Ybg=\",\n         \"owner\": \"pyproject-nix\",\n         \"repo\": \"pyproject.nix\",\n-        \"rev\": \"fb6b728260f3f32761367e9fd1e1a25b4245bcd0\",\n+        \"rev\": \"69f57f27e52a87c54e28138a75ec741cd46663c9\",\n         \"type\": \"github\"\n       },\n       \"original\": {\n@@ -429,11 +429,11 @@\n         \"userborn\": \"userborn\"\n       },\n       \"locked\": {\n-        \"lastModified\": 1776108115,\n-        \"narHash\": \"sha256-QDa17vvigUyEAk/kTkDHOBFqmbWIe7aZDCjSgl9BG2c=\",\n+        \"lastModified\": 1776960992,\n+        \"narHash\": \"sha256-reaI3djQIIbTFRbnVVdvmOO7dwUN9PoboJIsIe12HY0=\",\n         \"owner\": \"numtide\",\n         \"repo\": \"system-manager\",\n-        \"rev\": \"e028253c2f1ea1b3eba2ce84ae8f770d823fe4ac\",\n+        \"rev\": \"6e8da9de4c937d5f8c2211406e2790c2cd219bb7\",\n         \"type\": \"github\"\n       },\n       \"original\": {\n@@ -540,11 +540,11 @@\n         ]\n       },\n       \"locked\": {\n-        \"lastModified\": 1775706324,\n-        \"narHash\": \"sha256-BTb4sydzX2B5/oNbvCdQFeSbk97xEnbb8bk84CiKCOs=\",\n+        \"lastModified\": 1776718528,\n+        \"narHash\": \"sha256-XeGmo/BhkFXd8vVyendr3X4mQmw7CEkeQcpy7AHbVcg=\",\n         \"owner\": \"pyproject-nix\",\n         \"repo\": \"uv2nix\",\n-        \"rev\": \"5707df99097375896a3dda811d492a2fabe63500\",\n+        \"rev\": \"60982c30e16db3e0cba6c0ed13f0894b06ab2bf1\",\n         \"type\": \"github\"\n       },\n       \"original\": {"
         }
       ]
     }

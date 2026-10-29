@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:12:22Z",
+    "fetched_at": "2026-09-24T14:48:39Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "ros2cli"
+    "repo": "ros2cli",
+    "refreshed_at": "2026-09-24T14:48:39Z",
+    "refresh_note": "incrementally added 4 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -5670,6 +5672,162 @@
           "raw_url": "https://github.com/ros2/ros2cli/raw/fcd7c74126c0c159195be403d85c7519d8042ea7/ros2run%2Fros2run%2Fcommand%2Frun.py",
           "contents_url": "https://api.github.com/repos/ros2/ros2cli/contents/ros2run%2Fros2run%2Fcommand%2Frun.py?ref=fcd7c74126c0c159195be403d85c7519d8042ea7",
           "patch": "@@ -13,7 +13,6 @@\n # limitations under the License.\n \n from ros2cli.command import CommandExtension\n-from ros2cli.node.strategy import NodeStrategy\n from ros2pkg.api import package_name_completer\n from ros2run.api import ExecutableNameCompleter\n from ros2run.api import get_executable_path\n@@ -42,20 +41,19 @@ def add_arguments(self, parser, cli_name):\n                  \"command)\")\n \n     def main(self, *, parser, args):\n-        with NodeStrategy(args) as node:\n-            try:\n-                path = get_executable_path(\n-                    node=node, package_name=args.package_name,\n-                    executable_name=args.executable_name)\n-            except PackageNotFound:\n-                raise RuntimeError(\n-                    \"Package '{args.package_name}' not found\"\n-                    .format_map(locals()))\n-            except MultipleExecutables as e:\n-                msg = 'Multiple executables found:'\n-                for p in e.paths:\n-                    msg += '\\n- {p}'.format_map(locals())\n-                raise RuntimeError(msg)\n+        try:\n+            path = get_executable_path(\n+                package_name=args.package_name,\n+                executable_name=args.executable_name)\n+        except PackageNotFound:\n+            raise RuntimeError(\n+                \"Package '{args.package_name}' not found\"\n+                .format_map(locals()))\n+        except MultipleExecutables as e:\n+            msg = 'Multiple executables found:'\n+            for p in e.paths:\n+                msg += '\\n- {p}'.format_map(locals())\n+            raise RuntimeError(msg)\n         if path is None:\n             return 'No executable found'\n         return run_executable(path=path, argv=args.argv)"
+        }
+      ]
+    },
+    {
+      "author": "YuanYuYuan",
+      "date": "2026-03-27T15:27:31Z",
+      "sha": "8cf474907f3eccff55aa85a34139bd6d34e31e77",
+      "message": "fix(test_ros2cli_daemon): add RMW isolation fixture for zenoh router (#1216)\n\ntest_ros2cli_daemon.py spawns a daemon subprocess with no explicit env=,\nso the daemon inherits os.environ.  When running with rmw_zenoh_cpp, the\ndaemon and the test node cannot discover each other without a router.\n\nAdd an autouse session fixture that calls rmw_test_isolation_start() when\navailable; this starts an in-process router and sets ZENOH_CONFIG_OVERRIDE\nso the daemon inherits the connection endpoint.\n\nSigned-off-by: yuanyuyuan <az6980522@gmail.com>",
+      "files_changed": 2,
+      "additions": 18,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "8a13e286eb9840c5a2b121ec29625095e38c1cc0",
+          "filename": "ros2cli/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/ros2cli/blob/8cf474907f3eccff55aa85a34139bd6d34e31e77/ros2cli%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/ros2cli/raw/8cf474907f3eccff55aa85a34139bd6d34e31e77/ros2cli%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/ros2cli/contents/ros2cli%2Fpackage.xml?ref=8cf474907f3eccff55aa85a34139bd6d34e31e77",
+          "patch": "@@ -23,6 +23,7 @@\n   <exec_depend>rclpy</exec_depend>\n   <exec_depend>fzf</exec_depend>\n \n+  <test_depend>rmw_test_fixture_implementation</test_depend>\n   <test_depend>ament_copyright</test_depend>\n   <test_depend>ament_flake8</test_depend>\n   <test_depend>ament_pep257</test_depend>"
+        },
+        {
+          "sha": "fbfd4766a3a7971236478835559f3c18a69b1799",
+          "filename": "ros2cli/test/test_ros2cli_daemon.py",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 0,
+          "changes": 17,
+          "blob_url": "https://github.com/ros2/ros2cli/blob/8cf474907f3eccff55aa85a34139bd6d34e31e77/ros2cli%2Ftest%2Ftest_ros2cli_daemon.py",
+          "raw_url": "https://github.com/ros2/ros2cli/raw/8cf474907f3eccff55aa85a34139bd6d34e31e77/ros2cli%2Ftest%2Ftest_ros2cli_daemon.py",
+          "contents_url": "https://api.github.com/repos/ros2/ros2cli/contents/ros2cli%2Ftest%2Ftest_ros2cli_daemon.py?ref=8cf474907f3eccff55aa85a34139bd6d34e31e77",
+          "patch": "@@ -27,6 +27,13 @@\n from ros2cli.node.daemon import shutdown_daemon\n from ros2cli.node.daemon import spawn_daemon\n \n+try:\n+    from rmw_test_fixture_implementation import rmw_test_isolation_start\n+    from rmw_test_fixture_implementation import rmw_test_isolation_stop\n+    _HAS_RMW_ISOLATION = True\n+except ImportError:\n+    _HAS_RMW_ISOLATION = False\n+\n import test_msgs.action\n import test_msgs.msg\n import test_msgs.srv\n@@ -56,6 +63,16 @@\n TEST_ACTION_TYPE = 'test_msgs/action/Fibonacci'\n \n \n+@pytest.fixture(autouse=True, scope='session')\n+def rmw_isolation():\n+    \"\"\"Start RMW isolation before spawning the daemon.\"\"\"\n+    if _HAS_RMW_ISOLATION:\n+        rmw_test_isolation_start()\n+    yield\n+    if _HAS_RMW_ISOLATION:\n+        rmw_test_isolation_stop()\n+\n+\n @pytest.fixture(autouse=True, scope='module')\n def local_node():\n     with rclpy.init():"
+        }
+      ]
+    },
+    {
+      "author": "Sunrisepeak",
+      "date": "2026-03-25T17:15:39Z",
+      "sha": "e88f0eb569b407764fe5507675ad39455110482d",
+      "message": "feat: add support for fish (#1211)\n\n- https://github.com/ament/ament_package/pull/164\n- https://github.com/ros2/ros2cli/pull/1211\n\nSigned-off-by: sunrisepeak <speakshen@163.com>",
+      "files_changed": 4,
+      "additions": 24,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "b361b7948fe9cea9c6c9bacdf73fd253178e238f",
+          "filename": "ros2cli/colcon.pkg",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/ros2cli/blob/e88f0eb569b407764fe5507675ad39455110482d/ros2cli%2Fcolcon.pkg",
+          "raw_url": "https://github.com/ros2/ros2cli/raw/e88f0eb569b407764fe5507675ad39455110482d/ros2cli%2Fcolcon.pkg",
+          "contents_url": "https://api.github.com/repos/ros2/ros2cli/contents/ros2cli%2Fcolcon.pkg?ref=e88f0eb569b407764fe5507675ad39455110482d",
+          "patch": "@@ -1,6 +1,7 @@\n {\n     \"hooks\": [\n         \"share/ros2cli/environment/ros2-argcomplete.bash\",\n+        \"share/ros2cli/environment/ros2-argcomplete.fish\",\n         \"share/ros2cli/environment/ros2-argcomplete.zsh\"\n     ]\n }"
+        },
+        {
+          "sha": "59cca33e8ff14f1fc13bf06f98516877b4b666c5",
+          "filename": "ros2cli/completion/ros2-argcomplete.fish",
+          "status": "added",
+          "additions": 20,
+          "deletions": 0,
+          "changes": 20,
+          "blob_url": "https://github.com/ros2/ros2cli/blob/e88f0eb569b407764fe5507675ad39455110482d/ros2cli%2Fcompletion%2Fros2-argcomplete.fish",
+          "raw_url": "https://github.com/ros2/ros2cli/raw/e88f0eb569b407764fe5507675ad39455110482d/ros2cli%2Fcompletion%2Fros2-argcomplete.fish",
+          "contents_url": "https://api.github.com/repos/ros2/ros2cli/contents/ros2cli%2Fcompletion%2Fros2-argcomplete.fish?ref=e88f0eb569b407764fe5507675ad39455110482d",
+          "patch": "@@ -0,0 +1,20 @@\n+# Copyright 2017-2026 Open Source Robotics Foundation, Inc.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+# Register ros2 tab-completion for fish shell via argcomplete.\n+if type -q register-python-argcomplete\n+    register-python-argcomplete --shell fish ros2 | source\n+else if type -q register-python-argcomplete3\n+    register-python-argcomplete3 --shell fish ros2 | source\n+end"
+        },
+        {
+          "sha": "3adfa957afccce08781ae69ff2be4452a86b86ef",
+          "filename": "ros2cli/resource/package.dsv",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/ros2cli/blob/e88f0eb569b407764fe5507675ad39455110482d/ros2cli%2Fresource%2Fpackage.dsv",
+          "raw_url": "https://github.com/ros2/ros2cli/raw/e88f0eb569b407764fe5507675ad39455110482d/ros2cli%2Fresource%2Fpackage.dsv",
+          "contents_url": "https://api.github.com/repos/ros2/ros2cli/contents/ros2cli%2Fresource%2Fpackage.dsv?ref=e88f0eb569b407764fe5507675ad39455110482d",
+          "patch": "@@ -1,2 +1,3 @@\n source;share/ros2cli/environment/ros2-argcomplete.bash\n+source;share/ros2cli/environment/ros2-argcomplete.fish\n source;share/ros2cli/environment/ros2-argcomplete.zsh"
+        },
+        {
+          "sha": "d1de8426b3f940747c6625f7667e2dd2b94a4fbc",
+          "filename": "ros2cli/setup.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/ros2cli/blob/e88f0eb569b407764fe5507675ad39455110482d/ros2cli%2Fsetup.py",
+          "raw_url": "https://github.com/ros2/ros2cli/raw/e88f0eb569b407764fe5507675ad39455110482d/ros2cli%2Fsetup.py",
+          "contents_url": "https://api.github.com/repos/ros2/ros2cli/contents/ros2cli%2Fsetup.py?ref=e88f0eb569b407764fe5507675ad39455110482d",
+          "patch": "@@ -21,7 +21,8 @@\n         ]),\n         ('share/ros2cli/environment', [\n             'completion/ros2-argcomplete.bash',\n-            'completion/ros2-argcomplete.zsh'\n+            'completion/ros2-argcomplete.fish',\n+            'completion/ros2-argcomplete.zsh',\n         ]),\n     ],\n     package_data={'': ['py.typed']},"
+        }
+      ]
+    },
+    {
+      "author": "styczen",
+      "date": "2026-02-26T08:05:10Z",
+      "sha": "e7bb62e9e55db2b2ac411406577c87c2648fce94",
+      "message": "Remove \"rclrs\" duplicate dependency (#1197)\n\nSigned-off-by: Bartlomiej Styczen <styczen.bartlomiej@gmail.com>",
+      "files_changed": 1,
+      "additions": 0,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "8832af5e94e43a1b2297c7e260c032288b61f7da",
+          "filename": "ros2pkg/ros2pkg/verb/create.py",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/ros2cli/blob/e7bb62e9e55db2b2ac411406577c87c2648fce94/ros2pkg%2Fros2pkg%2Fverb%2Fcreate.py",
+          "raw_url": "https://github.com/ros2/ros2cli/raw/e7bb62e9e55db2b2ac411406577c87c2648fce94/ros2pkg%2Fros2pkg%2Fverb%2Fcreate.py",
+          "contents_url": "https://api.github.com/repos/ros2/ros2cli/contents/ros2pkg%2Fros2pkg%2Fverb%2Fcreate.py?ref=e7bb62e9e55db2b2ac411406577c87c2648fce94",
+          "patch": "@@ -145,7 +145,6 @@ def get_git_config(key: str) -> Optional[str]:\n \n         if args.build_type == 'ament_cargo':\n             buildtool_depends = ['ament_cargo']\n-            args.dependencies.append('rclrs')\n \n         test_dependencies = []\n         if args.build_type == 'ament_cmake':"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-04-16T20:19:37Z",
+      "sha": "930dea5c8de47d47ac0b3814ee1c08bac8a70c22",
+      "message": "Fix component arguments to be inline with service. (#220)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 2,
+      "additions": 6,
+      "deletions": 6,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "c4054efb6c7540d0fde35f6b9f4afa5fa70db038",
+          "filename": "ros2component/ros2component/api/__init__.py",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2/ros2cli/blob/930dea5c8de47d47ac0b3814ee1c08bac8a70c22/ros2component%2Fros2component%2Fapi%2F__init__.py",
+          "raw_url": "https://github.com/ros2/ros2cli/raw/930dea5c8de47d47ac0b3814ee1c08bac8a70c22/ros2component%2Fros2component%2Fapi%2F__init__.py",
+          "contents_url": "https://api.github.com/repos/ros2/ros2cli/contents/ros2component%2Fros2component%2Fapi%2F__init__.py?ref=930dea5c8de47d47ac0b3814ee1c08bac8a70c22",
+          "patch": "@@ -101,7 +101,7 @@ def load_component_into_container(\n     package_name,\n     plugin_name,\n     node_name=None,\n-    namespace_name=None,\n+    node_namespace=None,\n     log_level=None,\n     remap_rules=None,\n     parameters=None,\n@@ -115,7 +115,7 @@ def load_component_into_container(\n     :param package_name: where the component node plugin is to be found\n     :param plugin_name: of the component plugin to load\n     :param node_name: name for the component node\n-    :param namespace_name: namespace for the component node\n+    :param node_namespace: namespace for the component node\n     :param log_level: log level for the component node\n     :param remap_rules: remapping rules for the component node, in the 'from:=to' form\n     :param parameters: optional parameters for the component node, in the 'name:=value' form\n@@ -132,8 +132,8 @@ def load_component_into_container(\n         request.plugin_name = plugin_name\n         if node_name is not None:\n             request.node_name = node_name\n-        if namespace_name is not None:\n-            request.namespace_name = namespace_name\n+        if node_namespace is not None:\n+            request.node_namespace = node_namespace\n         if log_level is not None:\n             request.log_level = log_level\n         if remap_rules is not None:"
+        },
+        {
+          "sha": "8d5adf4018e607bc1b5a91dab737b321eaac5f42",
+          "filename": "ros2component/ros2component/verb/load.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/ros2cli/blob/930dea5c8de47d47ac0b3814ee1c08bac8a70c22/ros2component%2Fros2component%2Fverb%2Fload.py",
+          "raw_url": "https://github.com/ros2/ros2cli/raw/930dea5c8de47d47ac0b3814ee1c08bac8a70c22/ros2component%2Fros2component%2Fverb%2Fload.py",
+          "contents_url": "https://api.github.com/repos/ros2/ros2cli/contents/ros2component%2Fros2component%2Fverb%2Fload.py?ref=930dea5c8de47d47ac0b3814ee1c08bac8a70c22",
+          "patch": "@@ -47,7 +47,7 @@ def add_arguments(self, parser, cli_name):\n         )\n         argument.completer = ComponentTypeNameCompleter(package_name_key='package_name')\n         parser.add_argument('-n', '--node-name', default=None, help='Component node name')\n-        parser.add_argument('--namespace-name', default=None, help='Component node namespace')\n+        parser.add_argument('--node-namespace', default=None, help='Component node namespace')\n         parser.add_argument('--log-level', default=None, help='Component node log level')\n         parser.add_argument(\n             '-r', '--remap-rule', action='append', default=None, dest='remap_rules',\n@@ -74,7 +74,7 @@ def main(self, *, args):\n                 return load_component_into_container(\n                     node=node, remote_container_node_name=args.container_node_name,\n                     package_name=args.package_name, plugin_name=args.plugin_name,\n-                    node_name=args.node_name, namespace_name=args.namespace_name,\n+                    node_name=args.node_name, node_namespace=args.node_namespace,\n                     log_level=args.log_level, remap_rules=args.remap_rules,\n                     parameters=args.parameters, extra_arguments=args.extra_arguments\n                 )"
         }
       ]
     }

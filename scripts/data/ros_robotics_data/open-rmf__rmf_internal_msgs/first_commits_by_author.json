@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:19:51Z",
+    "fetched_at": "2026-09-24T14:48:50Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "open-rmf",
-    "repo": "rmf_internal_msgs"
+    "repo": "rmf_internal_msgs",
+    "refreshed_at": "2026-09-24T14:48:50Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1215,6 +1217,42 @@
           "raw_url": "https://github.com/open-rmf/rmf_internal_msgs/raw/058323b2eea50d1610601962c3d48634b6714303/rmf_task_msgs%2Fmsg%2FDelivery.msg",
           "contents_url": "https://api.github.com/repos/open-rmf/rmf_internal_msgs/contents/rmf_task_msgs%2Fmsg%2FDelivery.msg?ref=058323b2eea50d1610601962c3d48634b6714303",
           "patch": "@@ -10,5 +10,5 @@ string pickup_dispenser\n Behavior pickup_behavior\n \n string dropoff_place_name\n-string dropoff_dispenser\n+string dropoff_ingestor\n Behavior dropoff_behavior"
+        }
+      ]
+    },
+    {
+      "author": "yenode",
+      "date": "2026-04-14T05:43:10Z",
+      "sha": "87ff928f4bf2c69d6028797055dea1b67ff73198",
+      "message": "feat: add RobotCollision.msg to rmf_fleet_msgs (#90)\n\nSigned-off-by: Aditya Pachauri <adi.pachauri.444@gmail.com>",
+      "files_changed": 2,
+      "additions": 6,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "6af9c32c07a0a0faf2cb34f1707c55d33a27ed9e",
+          "filename": "rmf_fleet_msgs/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/open-rmf/rmf_internal_msgs/blob/87ff928f4bf2c69d6028797055dea1b67ff73198/rmf_fleet_msgs%2FCMakeLists.txt",
+          "raw_url": "https://github.com/open-rmf/rmf_internal_msgs/raw/87ff928f4bf2c69d6028797055dea1b67ff73198/rmf_fleet_msgs%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/open-rmf/rmf_internal_msgs/contents/rmf_fleet_msgs%2FCMakeLists.txt?ref=87ff928f4bf2c69d6028797055dea1b67ff73198",
+          "patch": "@@ -47,6 +47,7 @@ set(msg_files\n   \"msg/DeliveryAlertCategory.msg\"\n   \"msg/DeliveryAlertTier.msg\"\n   \"msg/EmergencySignal.msg\"\n+  \"msg/RobotCollision.msg\"\n )\n \n set(srv_files"
+        },
+        {
+          "sha": "6ba24c04585295fa601993e2676f05cf59eadd5a",
+          "filename": "rmf_fleet_msgs/msg/RobotCollision.msg",
+          "status": "added",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/open-rmf/rmf_internal_msgs/blob/87ff928f4bf2c69d6028797055dea1b67ff73198/rmf_fleet_msgs%2Fmsg%2FRobotCollision.msg",
+          "raw_url": "https://github.com/open-rmf/rmf_internal_msgs/raw/87ff928f4bf2c69d6028797055dea1b67ff73198/rmf_fleet_msgs%2Fmsg%2FRobotCollision.msg",
+          "contents_url": "https://api.github.com/repos/open-rmf/rmf_internal_msgs/contents/rmf_fleet_msgs%2Fmsg%2FRobotCollision.msg?ref=87ff928f4bf2c69d6028797055dea1b67ff73198",
+          "patch": "@@ -0,0 +1,5 @@\n+# name of the robot that triggered the collision/emergency stop\n+string robot_name\n+\n+# location of the robot at the time of the collision\n+rmf_fleet_msgs/Location location\n\\ No newline at end of file"
         }
       ]
     }

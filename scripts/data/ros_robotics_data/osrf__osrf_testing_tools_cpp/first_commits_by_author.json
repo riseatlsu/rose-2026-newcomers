@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:54:11Z",
+    "fetched_at": "2026-09-24T14:51:25Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "osrf",
-    "repo": "osrf_testing_tools_cpp"
+    "repo": "osrf_testing_tools_cpp",
+    "refreshed_at": "2026-09-24T14:51:25Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1004,6 +1006,30 @@
           "raw_url": "https://github.com/osrf/osrf_testing_tools_cpp/raw/ceb437e556f8a9de9b58803fca1fb0785a8d0918/test_osrf_testing_tools_cpp%2FCMakeLists.txt",
           "contents_url": "https://api.github.com/repos/osrf/osrf_testing_tools_cpp/contents/test_osrf_testing_tools_cpp%2FCMakeLists.txt?ref=ceb437e556f8a9de9b58803fca1fb0785a8d0918",
           "patch": "@@ -11,8 +11,8 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES \"Clang\")\n   add_compile_options(-Wall -Wextra -Wpedantic -Werror)\n endif()\n \n+include(CTest)\n if(BUILD_TESTING)\n-  include(CTest)\n   find_package(osrf_testing_tools_cpp REQUIRED)\n   osrf_testing_tools_cpp_require_googletest(VERSION_GTE 1.8)  # ensures target gtest_main exists\n "
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-11-21T16:20:22Z",
+      "sha": "0d5e9765f627cc51855ff0392177cafec0af9e23",
+      "message": "Add support for BFD when present. (#20)",
+      "files_changed": 1,
+      "additions": 22,
+      "deletions": 1,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "3cc7bef9437ccb9704a6523c3e01d32ce8b20d9c",
+          "filename": "osrf_testing_tools_cpp/src/memory_tools/CMakeLists.txt",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 1,
+          "changes": 23,
+          "blob_url": "https://github.com/osrf/osrf_testing_tools_cpp/blob/0d5e9765f627cc51855ff0392177cafec0af9e23/osrf_testing_tools_cpp%2Fsrc%2Fmemory_tools%2FCMakeLists.txt",
+          "raw_url": "https://github.com/osrf/osrf_testing_tools_cpp/raw/0d5e9765f627cc51855ff0392177cafec0af9e23/osrf_testing_tools_cpp%2Fsrc%2Fmemory_tools%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/osrf/osrf_testing_tools_cpp/contents/osrf_testing_tools_cpp%2Fsrc%2Fmemory_tools%2FCMakeLists.txt?ref=0d5e9765f627cc51855ff0392177cafec0af9e23",
+          "patch": "@@ -10,14 +10,31 @@ add_library(memory_tools SHARED\n   testing_helpers.cpp\n   verbosity.cpp\n )\n+\n target_include_directories(memory_tools\n   PUBLIC\n     $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>\n     $<INSTALL_INTERFACE:include>\n )\n+\n+find_library(DL_LIBRARY NAMES dl)\n+find_library(BFD_LIBRARY NAMES bfd)\n+\n+if(DL_LIBRARY AND BFD_LIBRARY)\n+  message(STATUS \"Found bfd: ${BFD_LIBRARY}\")\n+endif()\n+\n if(UNIX AND NOT APPLE)\n   # On Linux like systems, add dl and use the normal library and LD_PRELOAD.\n-  target_link_libraries(memory_tools dl)\n+\n+  if(DL_LIBRARY)\n+    target_link_libraries(memory_tools ${DL_LIBRARY})\n+  endif()\n+\n+  if(BFD_LIBRARY)\n+    target_link_libraries(memory_tools ${BFD_LIBRARY})\n+    target_compile_definitions(memory_tools PRIVATE BACKWARD_HAS_BFD=1)\n+  endif()\n endif()\n target_compile_definitions(memory_tools\n   PRIVATE \"OSRF_TESTING_TOOLS_CPP_MEMORY_TOOLS_BUILDING_DLL\")\n@@ -27,6 +44,10 @@ add_library(memory_tools_interpose SHARED\n )\n target_link_libraries(memory_tools_interpose memory_tools)\n \n+if(BFD_LIBRARY)\n+  target_compile_definitions(memory_tools_interpose PRIVATE BACKWARD_HAS_BFD=1)\n+endif()\n+\n # TODO(wjwwood): If on aarch64, so not set the preload environment variables, until fixed.\n # see: https://github.com/osrf/osrf_testing_tools_cpp/issues/3\n if(NOT CMAKE_SYSTEM_PROCESSOR STREQUAL \"aarch64\")"
         }
       ]
     }

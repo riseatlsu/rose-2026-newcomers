@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:56:11Z",
+    "fetched_at": "2026-10-12T15:07:53Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "mrpt-ros-pkg",
@@ -8,6 +8,286 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4829597411,
+      "number": 188,
+      "state": "open",
+      "title": "mrpt_trajectory_follower: fall back to the latest pose for obstacle clouds",
+      "created_at": "2026-10-12T12:45:12Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4826625957,
+      "number": 187,
+      "state": "closed",
+      "title": "mrpt_trajectory_follower: integration test for aisle maneuvers in mvsim",
+      "created_at": "2026-10-12T08:06:46Z",
+      "closed_at": "2026-10-12T09:01:59Z",
+      "merged_at": "2026-10-12T09:01:59Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4818632861,
+      "number": 186,
+      "state": "closed",
+      "title": "Navigation tests: ideal mvsim twist controllers, optional traces and a script to plot them",
+      "created_at": "2026-10-11T11:12:47Z",
+      "closed_at": "2026-10-12T11:15:21Z",
+      "merged_at": "2026-10-12T11:15:20Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4818295263,
+      "number": 185,
+      "state": "closed",
+      "title": "Faster TPS-A* planning on long paths, debounce off-path faults, per-goal collisions in the nav test",
+      "created_at": "2026-10-11T10:12:05Z",
+      "closed_at": "2026-10-11T14:23:57Z",
+      "merged_at": "2026-10-11T14:23:57Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4817613956,
+      "number": 184,
+      "state": "closed",
+      "title": "CI: allow Humble stable to fail until its MRPT 3 sync; nav test: ignore stale statuses and report localization errors",
+      "created_at": "2026-10-11T08:06:57Z",
+      "closed_at": "2026-10-11T08:44:33Z",
+      "merged_at": "2026-10-11T08:44:33Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4817166747,
+      "number": 183,
+      "state": "closed",
+      "title": "mrpt_tps_astar_planner: drop includes of headers removed from mrpt_path_planning",
+      "created_at": "2026-10-11T06:44:35Z",
+      "closed_at": "2026-10-11T07:26:00Z",
+      "merged_at": "2026-10-11T07:26:00Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4729105161,
+      "number": 182,
+      "state": "closed",
+      "title": "Make mrpt_tps_astar_planner and mrpt_trajectory_follower composable nodes",
+      "created_at": "2026-10-03T19:25:45Z",
+      "closed_at": "2026-10-03T20:33:57Z",
+      "merged_at": "2026-10-03T20:33:57Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4728861797,
+      "number": 181,
+      "state": "closed",
+      "title": "Build PTG lookup tables in background and warn about goals received meanwhile",
+      "created_at": "2026-10-03T18:45:24Z",
+      "closed_at": "2026-10-03T20:24:48Z",
+      "merged_at": "2026-10-03T20:24:48Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4713966676,
+      "number": 180,
+      "state": "closed",
+      "title": "Navigation safety and speed: collision guard, off-path stop, replanning, consistent robot descriptions, end-to-end tests",
+      "created_at": "2026-10-02T07:42:58Z",
+      "closed_at": "2026-10-02T14:22:08Z",
+      "merged_at": "2026-10-02T14:22:08Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4692611885,
+      "number": 178,
+      "state": "closed",
+      "title": "README: ROS build farm badge tables as in MRPT",
+      "created_at": "2026-09-30T15:32:59Z",
+      "closed_at": "2026-09-30T16:21:22Z",
+      "merged_at": "2026-09-30T16:21:22Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4692570184,
+      "number": 177,
+      "state": "closed",
+      "title": "CI: build unreleased mrpt_path_planning from source",
+      "created_at": "2026-09-30T15:29:08Z",
+      "closed_at": "2026-09-30T16:21:14Z",
+      "merged_at": "2026-09-30T16:21:13Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4691300723,
+      "number": 176,
+      "state": "closed",
+      "title": "mrpt_tps_astar_planner: document the weighted-A* and Reeds-Shepp planner options",
+      "created_at": "2026-09-30T13:43:56Z",
+      "closed_at": "2026-09-30T16:21:18Z",
+      "merged_at": "2026-09-30T16:21:18Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4576608300,
+      "number": 175,
+      "state": "closed",
+      "title": "Port to MRPT 3.x",
+      "created_at": "2026-09-19T08:32:21Z",
+      "closed_at": "2026-09-19T08:56:17Z",
+      "merged_at": "2026-09-19T08:56:17Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4247711160,
+      "number": 174,
+      "state": "closed",
+      "title": "fix(tps_astar_planner): properly SFINAE-guard windowTitle and ptgStepIndex",
+      "created_at": "2026-08-10T19:36:07Z",
+      "closed_at": "2026-08-10T19:46:38Z",
+      "merged_at": "2026-08-10T19:46:38Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4039920359,
+      "number": 172,
+      "state": "closed",
+      "title": "trajectory_follower: only publish cmd_vel while actively driving",
+      "created_at": "2026-07-12T18:44:34Z",
+      "closed_at": "2026-07-12T18:50:59Z",
+      "merged_at": "2026-07-12T18:50:59Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4036416650,
+      "number": 171,
+      "state": "closed",
+      "title": "feat(trajectory_follower): expose arrival_radius param",
+      "created_at": "2026-07-11T18:06:20Z",
+      "closed_at": "2026-07-11T18:55:37Z",
+      "merged_at": "2026-07-11T18:55:37Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4035864672,
+      "number": 170,
+      "state": "closed",
+      "title": "feat(trajectory_follower): new node wrapping mpp::TrajectoryFollower",
+      "created_at": "2026-07-11T15:11:41Z",
+      "closed_at": "2026-07-11T16:02:15Z",
+      "merged_at": "2026-07-11T16:02:15Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4035159460,
+      "number": 169,
+      "state": "closed",
+      "title": "feat(tps_astar_planner): pass robot shape to the clearance costmap",
+      "created_at": "2026-07-11T11:21:15Z",
+      "closed_at": "2026-07-11T11:51:18Z",
+      "merged_at": "2026-07-11T11:51:18Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4017105943,
+      "number": 168,
+      "state": "closed",
+      "title": "fix(tps_astar_planner): serialize planning to avoid concurrent PTG corruption",
+      "created_at": "2026-07-08T19:39:37Z",
+      "closed_at": "2026-07-08T20:16:29Z",
+      "merged_at": "2026-07-08T20:16:29Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3997491415,
+      "number": 167,
+      "state": "closed",
+      "title": "Feat/pf external pose",
+      "created_at": "2026-07-06T09:15:19Z",
+      "closed_at": "2026-08-10T19:25:42Z",
+      "merged_at": "2026-08-10T19:25:42Z",
+      "user": "T1moha5"
+    },
+    {
+      "id": 3997487612,
+      "number": 166,
+      "state": "closed",
+      "title": "Feat/pf map viz topics",
+      "created_at": "2026-07-06T09:14:44Z",
+      "closed_at": "2026-08-10T19:17:50Z",
+      "merged_at": null,
+      "user": "T1moha5"
+    },
+    {
+      "id": 3997483694,
+      "number": 165,
+      "state": "closed",
+      "title": "Feat/pf simplemap startup",
+      "created_at": "2026-07-06T09:14:08Z",
+      "closed_at": "2026-08-10T19:17:47Z",
+      "merged_at": null,
+      "user": "T1moha5"
+    },
+    {
+      "id": 3997465644,
+      "number": 164,
+      "state": "closed",
+      "title": "Add publish_tf parameter",
+      "created_at": "2026-07-06T09:11:50Z",
+      "closed_at": "2026-07-24T06:25:21Z",
+      "merged_at": "2026-07-24T06:25:21Z",
+      "user": "T1moha5"
+    },
+    {
+      "id": 3959357725,
+      "number": 163,
+      "state": "closed",
+      "title": "build: enable ccache in all packages when available",
+      "created_at": "2026-06-29T23:27:17Z",
+      "closed_at": "2026-06-29T23:33:16Z",
+      "merged_at": "2026-06-29T23:33:16Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3657022263,
+      "number": 162,
+      "state": "closed",
+      "title": "CI: simplify clang-format helpers and use ros: docker images for stable builds",
+      "created_at": "2026-05-10T09:43:49Z",
+      "closed_at": "2026-05-10T14:42:40Z",
+      "merged_at": "2026-05-10T14:42:40Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3650244121,
+      "number": 161,
+      "state": "closed",
+      "title": "Fix threads",
+      "created_at": "2026-05-08T14:35:06Z",
+      "closed_at": "2026-05-08T19:42:35Z",
+      "merged_at": "2026-05-08T19:42:35Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3641862424,
+      "number": 159,
+      "state": "closed",
+      "title": "bump min req cmake version to 3.22",
+      "created_at": "2026-05-07T08:48:11Z",
+      "closed_at": "2026-05-07T09:22:05Z",
+      "merged_at": "2026-05-07T09:22:05Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3550791213,
+      "number": 158,
+      "state": "closed",
+      "title": "Implement parallel A* planner; misc bug and style fixes",
+      "created_at": "2026-04-18T22:21:49Z",
+      "closed_at": "2026-04-18T22:43:41Z",
+      "merged_at": "2026-04-18T22:43:41Z",
+      "user": "jlblancoc"
+    },
     {
       "id": 3322666937,
       "number": 157,

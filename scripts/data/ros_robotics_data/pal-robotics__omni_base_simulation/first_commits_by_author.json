@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:18:00Z",
+    "fetched_at": "2026-09-24T14:51:24Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "pal-robotics",
-    "repo": "omni_base_simulation"
+    "repo": "omni_base_simulation",
+    "refreshed_at": "2026-09-24T14:51:24Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -664,6 +666,78 @@
           "raw_url": "https://github.com/pal-robotics/omni_base_simulation/raw/40692bddfac11e6232f92cce493bd936cbac854b/omni_base_2dnav_gazebo%2Flaunch%2Fnavigation.launch",
           "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_simulation/contents/omni_base_2dnav_gazebo%2Flaunch%2Fnavigation.launch?ref=40692bddfac11e6232f92cce493bd936cbac854b",
           "patch": "@@ -36,7 +36,6 @@\n     <arg name=\"robot_prefix\"      value=\"$(arg robot_namespace)\"/>\n   </include>\n   \n-  <!-- Laser filter (empty for public sim) -->\n   <!-- Laser Scan Merger -->\n   <node pkg=\"ira_laser_tools\" name=\"laserscan_multi_merger\" type=\"laserscan_multi_merger\" output=\"screen\"\n     launch-prefix=\"bash -c 'sleep 5; $0 $@' \">\n@@ -53,8 +52,11 @@\n     <param name=\"angle_increment\" value =\"0.005769\" /> \n   </node>\n \n+  <!-- Laser filter (empty for public sim) -->\n   <node name=\"laser_filter\" pkg=\"laser_filters\" type=\"scan_to_scan_filter_chain\">\n-    <rosparam file=\"$(find omni_base_laser_sensors)/config/$(arg laser_model)_filter.yaml\" command=\"load\"/>\n+    <rosparam file=\"$(find omni_base_laser_sensors)/config/$(arg laser_model)_filter.yaml\"\n+              command=\"load\"\n+              unless=\"$(arg public_sim)\"/>\n     <remap from=\"scan\"          to=\"scan_raw\"/>\n     <remap from=\"scan_filtered\" to=\"scan\"/>\n   </node>"
+        }
+      ]
+    },
+    {
+      "author": "tomkimsour",
+      "date": "2026-02-23T10:21:23Z",
+      "sha": "dcb58b2158cc66c6b733d1792931c8ee551abfb6",
+      "message": "add parameters for gazebo version",
+      "files_changed": 5,
+      "additions": 112,
+      "deletions": 22,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "1eb0fd974ac1cacbc9e302e7a9f80312106452e6",
+          "filename": "omni_base_gazebo/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/pal-robotics/omni_base_simulation/blob/dcb58b2158cc66c6b733d1792931c8ee551abfb6/omni_base_gazebo%2FCMakeLists.txt",
+          "raw_url": "https://github.com/pal-robotics/omni_base_simulation/raw/dcb58b2158cc66c6b733d1792931c8ee551abfb6/omni_base_gazebo%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_simulation/contents/omni_base_gazebo%2FCMakeLists.txt?ref=dcb58b2158cc66c6b733d1792931c8ee551abfb6",
+          "patch": "@@ -11,4 +11,4 @@ if(BUILD_TESTING)\n   ament_lint_auto_find_test_dependencies()\n endif()\n \n-ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR INSTALL_TO_SHARE launch)\n+ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR INSTALL_TO_SHARE launch config)"
+        },
+        {
+          "sha": "cfde8df4ee46953a39921053aeb26294948f207d",
+          "filename": "omni_base_gazebo/config/omni_base_gz_bridge.yaml",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "blob_url": "https://github.com/pal-robotics/omni_base_simulation/blob/dcb58b2158cc66c6b733d1792931c8ee551abfb6/omni_base_gazebo%2Fconfig%2Fomni_base_gz_bridge.yaml",
+          "raw_url": "https://github.com/pal-robotics/omni_base_simulation/raw/dcb58b2158cc66c6b733d1792931c8ee551abfb6/omni_base_gazebo%2Fconfig%2Fomni_base_gz_bridge.yaml",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_simulation/contents/omni_base_gazebo%2Fconfig%2Fomni_base_gz_bridge.yaml?ref=dcb58b2158cc66c6b733d1792931c8ee551abfb6",
+          "patch": "@@ -0,0 +1,32 @@\n+# gz topic published by the simulator core\n+- ros_topic_name: \"clock\"\n+  gz_topic_name: \"/clock\"\n+  ros_type_name: \"rosgraph_msgs/msg/Clock\"\n+  gz_type_name: \"gz.msgs.Clock\"\n+  direction: GZ_TO_ROS\n+\n+# gz topic published by IMU plugin\n+- ros_topic_name: \"base_imu\"\n+  gz_topic_name: \"base_imu\"\n+  ros_type_name: \"sensor_msgs/msg/Imu\"\n+  gz_type_name: \"gz.msgs.IMU\"\n+  direction: GZ_TO_ROS\n+\n+  # gz topic published by Sensors plugin\n+- ros_topic_name: \"scan_rear_raw\"\n+  gz_topic_name: \"/scan_rear_raw\"\n+  ros_type_name: \"sensor_msgs/msg/LaserScan\"\n+  gz_type_name: \"gz.msgs.LaserScan\"\n+  direction: GZ_TO_ROS\n+\n+- ros_topic_name: \"scan_front_raw\"\n+  gz_topic_name: \"/scan_front_raw\"\n+  ros_type_name: \"sensor_msgs/msg/LaserScan\"\n+  gz_type_name: \"gz.msgs.LaserScan\"\n+  direction: GZ_TO_ROS\n+\n+- ros_topic_name: \"odom\"\n+  gz_topic_name: \"odom\"\n+  ros_type_name: \"nav_msgs/msg/Odometry\"\n+  gz_type_name: \"gz.msgs.Odometry\"\n+  direction: GZ_TO_ROS"
+        },
+        {
+          "sha": "4b94c4b841a29a2ffd6426aeb3b5a526b8dadd3e",
+          "filename": "omni_base_gazebo/launch/navigation_public_sim.launch.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/pal-robotics/omni_base_simulation/blob/dcb58b2158cc66c6b733d1792931c8ee551abfb6/omni_base_gazebo%2Flaunch%2Fnavigation_public_sim.launch.py",
+          "raw_url": "https://github.com/pal-robotics/omni_base_simulation/raw/dcb58b2158cc66c6b733d1792931c8ee551abfb6/omni_base_gazebo%2Flaunch%2Fnavigation_public_sim.launch.py",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_simulation/contents/omni_base_gazebo%2Flaunch%2Fnavigation_public_sim.launch.py?ref=dcb58b2158cc66c6b733d1792931c8ee551abfb6",
+          "patch": "@@ -32,6 +32,7 @@ class LaunchArguments(LaunchArgumentsBase):\n     slam: DeclareLaunchArgument = CommonArgs.slam\n     use_sim_time: DeclareLaunchArgument = CommonArgs.use_sim_time\n     rviz: DeclareLaunchArgument = CommonArgs.rviz\n+    gazebo_version: DeclareLaunchArgument = CommonArgs.gazebo_version\n \n \n def generate_launch_description():"
+        },
+        {
+          "sha": "59bd0bcd0e36e5639179882469261f9ef6ccf12f",
+          "filename": "omni_base_gazebo/launch/omni_base_gazebo.launch.py",
+          "status": "modified",
+          "additions": 39,
+          "deletions": 20,
+          "changes": 59,
+          "blob_url": "https://github.com/pal-robotics/omni_base_simulation/blob/dcb58b2158cc66c6b733d1792931c8ee551abfb6/omni_base_gazebo%2Flaunch%2Fomni_base_gazebo.launch.py",
+          "raw_url": "https://github.com/pal-robotics/omni_base_simulation/raw/dcb58b2158cc66c6b733d1792931c8ee551abfb6/omni_base_gazebo%2Flaunch%2Fomni_base_gazebo.launch.py",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_simulation/contents/omni_base_gazebo%2Flaunch%2Fomni_base_gazebo.launch.py?ref=dcb58b2158cc66c6b733d1792931c8ee551abfb6",
+          "patch": "@@ -21,6 +21,7 @@\n from launch import LaunchDescription\n from launch.actions import (\n     DeclareLaunchArgument,\n+    OpaqueFunction,\n     SetEnvironmentVariable,\n     SetLaunchConfiguration,\n )\n@@ -33,7 +34,7 @@\n from launch_pal.actions import CheckPublicSim\n from launch_pal.conditions import UnlessNodeRunning\n from launch_pal.robot_arguments import CommonArgs\n-from launch_pal.arg_utils import LaunchArgumentsBase\n+from launch_pal.arg_utils import LaunchArgumentsBase, read_launch_argument\n from launch_pal.include_utils import include_scoped_launch_py_description\n from omni_base_description.launch_arguments import OmniBaseArgs\n \n@@ -57,6 +58,7 @@ class LaunchArguments(LaunchArgumentsBase):\n     namespace: DeclareLaunchArgument = CommonArgs.namespace\n     rviz: DeclareLaunchArgument = CommonArgs.rviz\n     gzclient: DeclareLaunchArgument = CommonArgs.gzclient\n+    gazebo_version: DeclareLaunchArgument = CommonArgs.gazebo_version\n \n \n def generate_launch_description():\n@@ -71,6 +73,39 @@ def generate_launch_description():\n \n     return ld\n \n+def start_gazebo(context, *args, **kwargs):\n+    world_name = read_launch_argument('world_name', context)\n+    gzclient = read_launch_argument('gzclient', context)\n+    gazebo_version = read_launch_argument('gazebo_version', context)\n+\n+    packages = ['omni_base_description', 'pal_urdf_utils']\n+    model_path = get_model_paths(packages)\n+\n+    if gazebo_version == 'gazebo':\n+        PATH = 'GZ_SIM_RESOURCE_PATH'\n+    else:\n+        PATH = 'GAZEBO_MODEL_PATH'\n+\n+    if PATH in environ:\n+        model_path += pathsep + environ[PATH]\n+\n+    gazebo_model_path_env_var = SetEnvironmentVariable(PATH, model_path)\n+\n+    gazebo = include_scoped_launch_py_description(\n+        pkg_name='pal_gazebo_worlds',\n+        paths=['launch', 'pal_gazebo.launch.py'],\n+        env_vars=[gazebo_model_path_env_var],\n+        launch_arguments={\n+            'world_name': world_name,\n+            'model_paths': packages,\n+            'resource_paths': packages,\n+            'gzclient': gzclient,\n+            'gazebo_version': gazebo_version,\n+        },\n+        condition=UnlessNodeRunning('gazebo'),\n+    )\n+    return [gazebo]\n+\n \n def declare_actions(\n     launch_description: LaunchDescription, launch_args: LaunchArguments\n@@ -85,27 +120,9 @@ def declare_actions(\n     launch_description.add_action(public_sim_check)\n \n     robot_name = 'omni_base'\n-    packages = ['omni_base_description', 'pal_urdf_utils']\n-\n-    model_path = get_model_paths(packages)\n-\n-    gazebo_model_path_env_var = SetEnvironmentVariable(\n-        'GAZEBO_MODEL_PATH', model_path)\n \n-    gazebo = include_scoped_launch_py_description(\n-        pkg_name='pal_gazebo_worlds',\n-        paths=['launch', 'pal_gazebo.launch.py'],\n-        env_vars=[gazebo_model_path_env_var],\n-        launch_arguments={\n-            'world_name':  launch_args.world_name,\n-            'model_paths': packages,\n-            'resource_paths': packages,\n-            'gzclient': launch_args.gzclient,\n-        },\n-        condition=UnlessNodeRunning(\"gazebo\"),\n-    )\n+    launch_description.add_action(OpaqueFunction(function=start_gazebo))\n \n-    launch_description.add_action(gazebo)\n \n     robot_spawn = include_scoped_launch_py_description(\n         pkg_name='omni_base_gazebo',\n@@ -117,6 +134,7 @@ def declare_actions(\n             'y': launch_args.y,\n             'z': launch_args.z,\n             'yaw': launch_args.yaw,\n+            'gazebo_version': launch_args.gazebo_version,\n         }\n     )\n \n@@ -131,6 +149,7 @@ def declare_actions(\n             'add_on_module': launch_args.add_on_module,\n             'camera_model': launch_args.camera_model,\n             'use_sim_time': LaunchConfiguration('use_sim_time'),\n+            'gazebo_version': launch_args.gazebo_version,\n             'is_public_sim': launch_args.is_public_sim,\n         }\n     )"
+        },
+        {
+          "sha": "b237729f41c05bcd4afa83e2d5a30187b894794b",
+          "filename": "omni_base_gazebo/launch/robot_spawn.launch.py",
+          "status": "modified",
+          "additions": 39,
+          "deletions": 1,
+          "changes": 40,
+          "blob_url": "https://github.com/pal-robotics/omni_base_simulation/blob/dcb58b2158cc66c6b733d1792931c8ee551abfb6/omni_base_gazebo%2Flaunch%2Frobot_spawn.launch.py",
+          "raw_url": "https://github.com/pal-robotics/omni_base_simulation/raw/dcb58b2158cc66c6b733d1792931c8ee551abfb6/omni_base_gazebo%2Flaunch%2Frobot_spawn.launch.py",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_simulation/contents/omni_base_gazebo%2Flaunch%2Frobot_spawn.launch.py?ref=dcb58b2158cc66c6b733d1792931c8ee551abfb6",
+          "patch": "@@ -12,11 +12,14 @@\n # See the License for the specific language governing permissions and\n # limitations under the License.\n \n+import os\n \n from dataclasses import dataclass\n \n+from ament_index_python import get_package_share_directory\n from launch import LaunchDescription\n from launch.actions import DeclareLaunchArgument\n+from launch.conditions import LaunchConfigurationEquals\n from launch.substitutions import LaunchConfiguration, PythonExpression\n from launch_pal.robot_arguments import CommonArgs\n from launch_pal.arg_utils import LaunchArgumentsBase\n@@ -34,6 +37,7 @@ class LaunchArguments(LaunchArgumentsBase):\n     z: DeclareLaunchArgument = CommonArgs.z\n     yaw: DeclareLaunchArgument = CommonArgs.yaw\n     namespace: DeclareLaunchArgument = CommonArgs.namespace\n+    gazebo_version: DeclareLaunchArgument = CommonArgs.gazebo_version\n \n \n def generate_launch_description():\n@@ -79,9 +83,43 @@ def declare_actions(\n             '-z', LaunchConfiguration('z'),\n             '-Y', LaunchConfiguration('yaw'),\n         ],\n-\n+        condition=LaunchConfigurationEquals('gazebo_version', 'classic'),\n         output='screen',\n     )\n     launch_description.add_action(robot_entity)\n \n+    gazebo_spawn_robot = Node(\n+        package='ros_gz_sim',\n+        executable='create',\n+        output='screen',\n+        arguments=[\n+            '-model',\n+            LaunchConfiguration('robot_name'),\n+            '-topic',\n+            'robot_description',\n+        ],\n+        condition=LaunchConfigurationEquals('gazebo_version', 'gazebo'),\n+    )\n+    launch_description.add_action(gazebo_spawn_robot)\n+\n+    # TODO: Add support for namespace\n+    bridge = Node(\n+        package='ros_gz_bridge',\n+        executable='parameter_bridge',\n+        name='bridge_ros_gz',\n+        parameters=[\n+            {\n+                'config_file': os.path.join(\n+                    get_package_share_directory('omni_base_gazebo'),\n+                    'config',\n+                    'omni_base_gz_bridge.yaml',\n+                ),\n+                'use_sim_time': True,\n+            }\n+        ],\n+        output='screen',\n+        condition=LaunchConfigurationEquals('gazebo_version', 'gazebo'),\n+    )\n+    launch_description.add_action(bridge)\n+\n     return"
         }
       ]
     }

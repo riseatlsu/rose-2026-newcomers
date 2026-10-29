@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:41:13Z",
+    "fetched_at": "2026-09-24T14:49:20Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rviz"
+    "repo": "rviz",
+    "refreshed_at": "2026-09-24T14:49:20Z",
+    "refresh_note": "incrementally added 8 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -17160,6 +17162,426 @@
           "raw_url": "https://github.com/ros2/rviz/raw/2d8e37a1e0f60a136efde82bd55105d854b0f9d2/src%2Frviz%2Fdisplays%2Fpolygonal_map_display.h",
           "contents_url": "https://api.github.com/repos/ros2/rviz/contents/src%2Frviz%2Fdisplays%2Fpolygonal_map_display.h?ref=2d8e37a1e0f60a136efde82bd55105d854b0f9d2",
           "patch": "@@ -157,7 +157,7 @@ namespace rviz\n       BoolProperty *override_color_property_;\n       EnumProperty *render_operation_property_;\n       FloatProperty *point_size_property_;\n-      FloatProperty* z_position_property_;\n+      FloatProperty *z_position_property_;\n       FloatProperty *alpha_property_;\n   };\n "
+        }
+      ]
+    },
+    {
+      "author": "jmachowinski",
+      "date": "2026-04-15T19:32:10Z",
+      "sha": "1bd65dda571c428dc068981888500cbf7d92e47c",
+      "message": "fix: Fixed compilation on MSVC 2022 (#1706)\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "fe0f39162cb7a45dcba8bcebc4c1d70b49f5d31c",
+          "filename": "rviz_common/src/rviz_common/visualization_frame.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rviz/blob/1bd65dda571c428dc068981888500cbf7d92e47c/rviz_common%2Fsrc%2Frviz_common%2Fvisualization_frame.cpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/1bd65dda571c428dc068981888500cbf7d92e47c/rviz_common%2Fsrc%2Frviz_common%2Fvisualization_frame.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_common%2Fsrc%2Frviz_common%2Fvisualization_frame.cpp?ref=1bd65dda571c428dc068981888500cbf7d92e47c",
+          "patch": "@@ -708,7 +708,7 @@ void VisualizationFrame::loadDisplayConfig(const QString & qpath)\n     if (!std::filesystem::exists(actual_load_path)) {\n       RVIZ_COMMON_LOG_ERROR_STREAM(\n         \"Default display config '\" <<\n-          actual_load_path.c_str() << \"' not found.  RViz will be very empty at first.\");\n+          actual_load_path.string() << \"' not found.  RViz will be very empty at first.\");\n       return;\n     }\n   }"
+        }
+      ]
+    },
+    {
+      "author": "sgayda2",
+      "date": "2026-04-10T20:06:40Z",
+      "sha": "7190270e0c32f531a6d4b12a3623bc0cace3e9e0",
+      "message": "Switch the rviz service based resource retriever to use the code in the newly added repo. (#1698)\n\nThis new repo holds updated code similar to the one being deleted here\n\nCo-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>",
+      "files_changed": 8,
+      "additions": 19,
+      "deletions": 366,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "11ea5b2050fef490ab8e2c4481bd4fefcb71f6eb",
+          "filename": "rviz_default_plugins/CMakeLists.txt",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 4,
+          "changes": 7,
+          "blob_url": "https://github.com/ros2/rviz/blob/7190270e0c32f531a6d4b12a3623bc0cace3e9e0/rviz_default_plugins%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rviz/raw/7190270e0c32f531a6d4b12a3623bc0cace3e9e0/rviz_default_plugins%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2FCMakeLists.txt?ref=7190270e0c32f531a6d4b12a3623bc0cace3e9e0",
+          "patch": "@@ -87,7 +87,7 @@ find_package(pluginlib REQUIRED)\n find_package(point_cloud_transport REQUIRED)\n find_package(rclcpp REQUIRED)\n find_package(resource_retriever REQUIRED)\n-find_package(rviz_resource_interfaces REQUIRED)\n+find_package(resource_retriever_service_plugin REQUIRED)\n find_package(sensor_msgs REQUIRED)\n find_package(tf2 REQUIRED)\n find_package(tf2_geometry_msgs REQUIRED)\n@@ -247,7 +247,6 @@ set(rviz_default_plugins_source_files\n   src/rviz_default_plugins/view_controllers/orbit/orbit_view_controller.cpp\n   src/rviz_default_plugins/view_controllers/ortho/fixed_orientation_ortho_view_controller.cpp\n   src/rviz_default_plugins/view_controllers/xy_orbit/xy_orbit_view_controller.cpp\n-  src/rviz_default_plugins/ros_resource_retriever.cpp\n )\n \n add_library(rviz_default_plugins SHARED\n@@ -281,7 +280,7 @@ target_link_libraries(rviz_default_plugins PUBLIC\n   urdf::urdf\n   visualization_msgs::visualization_msgs\n   resource_retriever::resource_retriever\n-  rviz_resource_interfaces::rviz_resource_interfaces\n+  resource_retriever_service_plugin::resource_retriever_service_plugin\n )\n \n target_link_libraries(rviz_default_plugins PRIVATE\n@@ -320,7 +319,7 @@ ament_export_dependencies(\n   urdf\n   visualization_msgs\n   resource_retriever\n-  rviz_resource_interfaces\n+  resource_retriever_service_plugin\n )\n \n install("
+        },
+        {
+          "sha": "0f1f64d6bf9b876940deedaa17c490a0c14b8a86",
+          "filename": "rviz_default_plugins/include/rviz_default_plugins/ros_resource_retriever.hpp",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 87,
+          "changes": 87,
+          "blob_url": "https://github.com/ros2/rviz/blob/7efc9085804cb6f35607b9e1758396b3ae9aab27/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Fros_resource_retriever.hpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/7efc9085804cb6f35607b9e1758396b3ae9aab27/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Fros_resource_retriever.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Fros_resource_retriever.hpp?ref=7efc9085804cb6f35607b9e1758396b3ae9aab27",
+          "patch": "@@ -1,87 +0,0 @@\n-// Copyright 2025 Open Source Robotics Foundation, Inc.\n-// All rights reserved.\n-//\n-// Redistribution and use in source and binary forms, with or without\n-// modification, are permitted provided that the following conditions are met:\n-//\n-//    * Redistributions of source code must retain the above copyright\n-//      notice, this list of conditions and the following disclaimer.\n-//\n-//    * Redistributions in binary form must reproduce the above copyright\n-//      notice, this list of conditions and the following disclaimer in the\n-//      documentation and/or other materials provided with the distribution.\n-//\n-//    * Neither the name of the copyright holder nor the names of its\n-//      contributors may be used to endorse or promote products derived from\n-//      this software without specific prior written permission.\n-//\n-// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\n-// AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n-// IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\n-// ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE\n-// LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\n-// CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\n-// SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\n-// INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\n-// CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n-// ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n-// POSSIBILITY OF SUCH DAMAGE.\n-\n-#ifndef RVIZ_DEFAULT_PLUGINS__ROS_RESOURCE_RETRIEVER_HPP_\n-#define RVIZ_DEFAULT_PLUGINS__ROS_RESOURCE_RETRIEVER_HPP_\n-\n-#include <string>\n-#include <string_view>\n-#include <unordered_map>\n-#include <utility>\n-\n-#include <rclcpp/callback_group.hpp>\n-#include <rclcpp/client.hpp>\n-#include <rclcpp/executors/single_threaded_executor.hpp>\n-#include <rclcpp/logger.hpp>\n-#include <rclcpp/node.hpp>\n-#include <resource_retriever/plugins/retriever_plugin.hpp>\n-#include <rviz_common/ros_integration/ros_node_abstraction_iface.hpp>\n-#include <rviz_resource_interfaces/srv/get_resource.hpp>\n-\n-/// Plugin for resource_retriever that loads resources from a ROS interface.\n-class RosResourceRetriever : public resource_retriever::plugins::RetrieverPlugin\n-{\n-  using GetResource = rviz_resource_interfaces::srv::GetResource;\n-\n-  RosResourceRetriever() = delete;\n-\n-  static constexpr std::string_view service_name = \"/rviz/get_resource\";\n-\n-public:\n-  explicit RosResourceRetriever(\n-    rviz_common::ros_integration::RosNodeAbstractionIface::WeakPtr weak_ros_iface);\n-\n-  ~RosResourceRetriever() override = default;\n-\n-  std::string name() override;\n-\n-  bool can_handle(const std::string & url) override;\n-\n-  resource_retriever::ResourceSharedPtr get_shared(const std::string & url) override;\n-\n-private:\n-  // It should be safe to keep a shared pointer to the node here, because this\n-  // plugin will be destroyed with the resource retriever in the marker display,\n-  // which should be destroyed along before the node abstraction is destroyed.\n-  // Also, since we're keeping callback groups and clients around, we need to\n-  // ensure the node stays around too.\n-  rclcpp::Node::SharedPtr ros_node_;\n-  rclcpp::CallbackGroup::SharedPtr callback_group_;\n-  rclcpp::Client<GetResource>::SharedPtr client_;\n-  rclcpp::executors::SingleThreadedExecutor executor_;\n-  rclcpp::Logger logger_;\n-\n-  // Map of the resource path to a pair with the etag value and the memory resource that is cached.\n-  std::unordered_map<\n-    std::string,\n-    std::pair<std::string, resource_retriever::ResourceSharedPtr>\n-  > cached_resources_;\n-};\n-\n-#endif  // RVIZ_DEFAULT_PLUGINS__ROS_RESOURCE_RETRIEVER_HPP_"
+        },
+        {
+          "sha": "14460f73dfcd6e25da416246eaaabaf1538369e6",
+          "filename": "rviz_default_plugins/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rviz/blob/7190270e0c32f531a6d4b12a3623bc0cace3e9e0/rviz_default_plugins%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/rviz/raw/7190270e0c32f531a6d4b12a3623bc0cace3e9e0/rviz_default_plugins%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2Fpackage.xml?ref=7190270e0c32f531a6d4b12a3623bc0cace3e9e0",
+          "patch": "@@ -48,7 +48,7 @@\n   <depend>point_cloud_transport</depend>\n   <depend>rclcpp</depend>\n   <depend>resource_retriever</depend>\n-  <depend>rviz_resource_interfaces</depend>\n+  <depend>resource_retriever_service_plugin</depend>\n   <depend>rviz_common</depend>\n   <depend>rviz_rendering</depend>\n   <depend>tf2</depend>"
+        },
+        {
+          "sha": "db8463a96822cb94e8bdbadd2e7f70d8a0413d40",
+          "filename": "rviz_default_plugins/src/rviz_default_plugins/displays/marker/marker_common.cpp",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 5,
+          "changes": 16,
+          "blob_url": "https://github.com/ros2/rviz/blob/7190270e0c32f531a6d4b12a3623bc0cace3e9e0/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Fdisplays%2Fmarker%2Fmarker_common.cpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/7190270e0c32f531a6d4b12a3623bc0cace3e9e0/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Fdisplays%2Fmarker%2Fmarker_common.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Fdisplays%2Fmarker%2Fmarker_common.cpp?ref=7190270e0c32f531a6d4b12a3623bc0cace3e9e0",
+          "patch": "@@ -50,13 +50,16 @@\n \n #include \"rviz_default_plugins/displays/marker/markers/marker_factory.hpp\"\n \n-#include \"rviz_default_plugins/ros_resource_retriever.hpp\"\n+#include \"resource_retriever/retriever.hpp\"\n+#include \"resource_retriever_service_plugin/resource_retriever_service_plugin.hpp\"\n \n namespace rviz_default_plugins\n {\n namespace displays\n {\n \n+using ::resource_retriever_service_plugin::RosServiceResourceRetriever;\n+\n MarkerCommon::MarkerCommon(rviz_common::Display * display)\n : display_(display)\n {\n@@ -75,10 +78,13 @@ void MarkerCommon::initialize(rviz_common::DisplayContext * context, Ogre::Scene\n   context_ = context;\n   scene_node_ = scene_node;\n \n-  resource_retriever::RetrieverVec plugins;\n-  plugins.push_back(std::make_shared<RosResourceRetriever>(context_->getRosNodeAbstraction()));\n-  for (const auto & plugin : resource_retriever::default_plugins()) {\n-    plugins.push_back(plugin);\n+  resource_retriever::RetrieverVec plugins = resource_retriever::default_plugins();\n+\n+  auto ros_iface = context_->getRosNodeAbstraction().lock();\n+  if (ros_iface) {\n+    plugins.push_back(std::make_shared<RosServiceResourceRetriever>(*ros_iface->get_raw_node()));\n+  } else {\n+    throw std::invalid_argument(\"ROS node abstraction interface not valid\");\n   }\n   retriever_ = resource_retriever::Retriever(plugins);\n "
+        },
+        {
+          "sha": "3cdf70f95f3049c18d35515f7d6b358d42b2e803",
+          "filename": "rviz_default_plugins/src/rviz_default_plugins/robot/robot_link.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 7,
+          "changes": 11,
+          "blob_url": "https://github.com/ros2/rviz/blob/7190270e0c32f531a6d4b12a3623bc0cace3e9e0/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Frobot%2Frobot_link.cpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/7190270e0c32f531a6d4b12a3623bc0cace3e9e0/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Frobot%2Frobot_link.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Frobot%2Frobot_link.cpp?ref=7190270e0c32f531a6d4b12a3623bc0cace3e9e0",
+          "patch": "@@ -59,6 +59,7 @@\n #include <gz/math/Vector3.hh>\n \n #include \"resource_retriever/retriever.hpp\"\n+#include \"resource_retriever_service_plugin/resource_retriever_service_plugin.hpp\"\n \n #include \"rviz_default_plugins/robot/robot_joint.hpp\"\n #include \"rviz_default_plugins/robot/robot.hpp\"\n@@ -78,8 +79,6 @@\n #include \"rviz_common/properties/vector_property.hpp\"\n #include \"rviz_common/interaction/selection_manager.hpp\"\n \n-#include \"rviz_default_plugins/ros_resource_retriever.hpp\"\n-\n #define RVIZ_RESOURCE_GROUP \"rviz_rendering\"\n \n using rviz_rendering::Axes;\n@@ -94,6 +93,7 @@ using rviz_common::properties::Property;\n using rviz_common::properties::FloatProperty;\n using rviz_common::properties::QuaternionProperty;\n using rviz_common::properties::VectorProperty;\n+using ::resource_retriever_service_plugin::RosServiceResourceRetriever;\n \n class RobotLinkSelectionHandler : public rviz_common::interaction::SelectionHandler\n {\n@@ -228,16 +228,13 @@ RobotLink::RobotLink(\n   color_material_ =\n     rviz_rendering::MaterialManager::createMaterialWithLighting(color_material_name);\n \n-  resource_retriever::RetrieverVec plugins;\n+  resource_retriever::RetrieverVec plugins = resource_retriever::default_plugins();\n   if (context_ != nullptr) {\n     std::shared_ptr node_ptr = context_->getRosNodeAbstraction().lock();\n     if (node_ptr != nullptr) {\n-      plugins.push_back(std::make_shared<RosResourceRetriever>(context_->getRosNodeAbstraction()));\n+      plugins.push_back(std::make_shared<RosServiceResourceRetriever>(*node_ptr->get_raw_node()));\n     }\n   }\n-  for (const auto & plugin : resource_retriever::default_plugins()) {\n-    plugins.push_back(plugin);\n-  }\n   retriever_ = resource_retriever::Retriever(plugins);\n \n   // create the ogre objects to display"
+        },
+        {
+          "sha": "2ad2d4326bd80d0e8608497ea5ff2ba786955613",
+          "filename": "rviz_default_plugins/src/rviz_default_plugins/ros_resource_retriever.cpp",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 183,
+          "changes": 183,
+          "blob_url": "https://github.com/ros2/rviz/blob/7efc9085804cb6f35607b9e1758396b3ae9aab27/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Fros_resource_retriever.cpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/7efc9085804cb6f35607b9e1758396b3ae9aab27/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Fros_resource_retriever.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Fros_resource_retriever.cpp?ref=7efc9085804cb6f35607b9e1758396b3ae9aab27",
+          "patch": "@@ -1,183 +0,0 @@\n-// Copyright 2025 Open Source Robotics Foundation, Inc.\n-// All rights reserved.\n-//\n-// Redistribution and use in source and binary forms, with or without\n-// modification, are permitted provided that the following conditions are met:\n-//\n-//    * Redistributions of source code must retain the above copyright\n-//      notice, this list of conditions and the following disclaimer.\n-//\n-//    * Redistributions in binary form must reproduce the above copyright\n-//      notice, this list of conditions and the following disclaimer in the\n-//      documentation and/or other materials provided with the distribution.\n-//\n-//    * Neither the name of the copyright holder nor the names of its\n-//      contributors may be used to endorse or promote products derived from\n-//      this software without specific prior written permission.\n-//\n-// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\n-// AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n-// IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\n-// ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE\n-// LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\n-// CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\n-// SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\n-// INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\n-// CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n-// ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n-// POSSIBILITY OF SUCH DAMAGE.\n-\n-#include \"rviz_default_plugins/ros_resource_retriever.hpp\"\n-\n-#include <cinttypes>\n-#include <memory>\n-#include <stdexcept>\n-#include <string>\n-#include <string_view>\n-#include <unordered_map>\n-#include <utility>\n-\n-#include <rclcpp/callback_group.hpp>\n-#include <rclcpp/client.hpp>\n-#include <rclcpp/executors/single_threaded_executor.hpp>\n-#include <rclcpp/logger.hpp>\n-#include <rclcpp/node.hpp>\n-#include <resource_retriever/plugins/retriever_plugin.hpp>\n-#include <rviz_common/ros_integration/ros_node_abstraction_iface.hpp>\n-#include <rviz_resource_interfaces/srv/get_resource.hpp>\n-\n-rclcpp::Node::SharedPtr\n-get_ros_node_from(\n-  const rviz_common::ros_integration::RosNodeAbstractionIface::WeakPtr & weak_ros_iface)\n-{\n-  auto ros_iface = weak_ros_iface.lock();\n-  if (!ros_iface) {\n-    throw std::invalid_argument(\"ROS node abstraction interface not valid\");\n-  }\n-  return ros_iface->get_raw_node();\n-}\n-\n-RosResourceRetriever::RosResourceRetriever(\n-  rviz_common::ros_integration::RosNodeAbstractionIface::WeakPtr weak_ros_iface)\n-: ros_node_(get_ros_node_from(weak_ros_iface)),\n-  logger_(ros_node_->get_logger().get_child(\"ros_resource_retriever\"))\n-{\n-  this->logger_ = ros_node_->get_logger().get_child(\"ros_resource_retriever\");\n-\n-  // Create a client with a custom callback group that will not be included in the main executor.\n-  callback_group_ = ros_node_->create_callback_group(\n-    rclcpp::CallbackGroupType::MutuallyExclusive,\n-    false);\n-  this->client_ = ros_node_->create_client<GetResource>(\n-    service_name.data(),\n-    rclcpp::ServicesQoS(),\n-    callback_group_);\n-\n-  // Add the callback group to the executor so we can spin on it later.\n-  executor_.add_callback_group(callback_group_, ros_node_->get_node_base_interface());\n-}\n-\n-std::string RosResourceRetriever::name()\n-{\n-  return \"rviz_default_plugins::RosResourceRetriever\";\n-}\n-\n-bool RosResourceRetriever::can_handle(const std::string & url)\n-{\n-  return !url.empty();\n-}\n-\n-resource_retriever::ResourceSharedPtr\n-RosResourceRetriever::get_shared(const std::string & url)\n-{\n-  RCLCPP_DEBUG(this->logger_, \"Getting resource: %s\", url.c_str());\n-\n-  // First check for a cache hit.\n-  std::string etag;\n-  auto it = cached_resources_.find(url);\n-  if (it != cached_resources_.end()) {\n-    etag = it->second.first;\n-    // If the etag was not set, then the server doesn't do caching, just return what we have.\n-    if (etag.empty()) {\n-      RCLCPP_DEBUG(this->logger_, \"Resource '%s' cached without etag, returning.\", url.c_str());\n-      return it->second.second;\n-    }\n-  }\n-\n-  if (!this->client_->service_is_ready()) {\n-    return nullptr;\n-  }\n-\n-  // Request the resource with an etag, if it is set.\n-  RCLCPP_DEBUG(\n-    this->logger_,\n-    \"Requesting resource '%s'%s.\",\n-    url.c_str(),\n-    etag.empty() ? \"\" : (\" with etag '\" + etag + \"'\").c_str());\n-  auto req = std::make_shared<GetResource::Request>();\n-  req->path = url;\n-  req->etag = etag;\n-  auto result = this->client_->async_send_request(req);\n-\n-  using namespace std::chrono_literals;\n-  auto maximum_wait_time = 3s;\n-\n-  if (executor_.spin_until_future_complete(result, maximum_wait_time) !=\n-    rclcpp::FutureReturnCode::SUCCESS)\n-  {\n-    RCLCPP_ERROR(this->logger_, \"Timeout: Not able to call the service %s\", service_name.data());\n-    this->client_->remove_pending_request(result);\n-    return nullptr;\n-  }\n-\n-  auto res = result.get();\n-  std::shared_ptr<resource_retriever::Resource> memory_resource = nullptr;\n-  switch (res->status_code) {\n-    case rviz_resource_interfaces::srv::GetResource::Response::OK:\n-      RCLCPP_DEBUG(\n-        this->logger_,\n-        \"Received resource '%s' with etag '%s', caching and returning %zu bytes.\",\n-        res->expanded_path.c_str(),\n-        res->etag.c_str(),\n-        res->body.size());\n-      memory_resource =\n-        std::make_shared<resource_retriever::Resource>(url, res->expanded_path, res->body);\n-      cached_resources_.insert({url, {res->etag, memory_resource}});\n-      return memory_resource;\n-    case rviz_resource_interfaces::srv::GetResource::Response::NOT_MODIFIED:\n-      RCLCPP_DEBUG(\n-        this->logger_,\n-        \"Resource '%s' with etag '%s' was not modified, returning cached value.\",\n-        res->expanded_path.c_str(),\n-        res->etag.c_str());\n-      if (etag != res->etag) {\n-        RCLCPP_WARN(\n-          this->logger_,\n-          \"Unexpectedly got a different etag values ('%s' vs '%s') for resource '%s' \"\n-          \"with a NOT_MODIFIED status_code. This will not stop the resource \"\n-          \"from loading, but indicates some issue with the caching logic.\",\n-          res->expanded_path.c_str(),\n-          etag.c_str(),\n-          res->etag.c_str());\n-      }\n-      return it->second.second;\n-      break;\n-    case rviz_resource_interfaces::srv::GetResource::Response::ERROR:\n-      RCLCPP_DEBUG(\n-        this->logger_,\n-        \"Received an unexpected error when getting resource '%s': %s\",\n-        url.c_str(),\n-        res->error_reason.c_str());\n-      return nullptr;\n-      break;\n-    default:\n-      RCLCPP_ERROR(\n-        this->logger_,\n-        \"Unexpected status_code from resource ROS Service '%s' for resource '%s': %\" PRId32,\n-        service_name.data(),\n-        url.c_str(),\n-        res->status_code);\n-      return nullptr;\n-      break;\n-  }\n-}"
+        },
+        {
+          "sha": "fca2dc5862787e70c805dd0b88ee4def307c48cb",
+          "filename": "rviz_resource_interfaces/CMakeLists.txt",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 17,
+          "changes": 17,
+          "blob_url": "https://github.com/ros2/rviz/blob/7efc9085804cb6f35607b9e1758396b3ae9aab27/rviz_resource_interfaces%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rviz/raw/7efc9085804cb6f35607b9e1758396b3ae9aab27/rviz_resource_interfaces%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_resource_interfaces%2FCMakeLists.txt?ref=7efc9085804cb6f35607b9e1758396b3ae9aab27",
+          "patch": "@@ -1,17 +0,0 @@\n-cmake_minimum_required(VERSION 3.20)\n-project(rviz_resource_interfaces)\n-\n-if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES \"Clang\")\n-  add_compile_options(-Wall -Wextra -Wpedantic)\n-endif()\n-\n-# find dependencies\n-find_package(ament_cmake REQUIRED)\n-find_package(rosidl_default_generators REQUIRED)\n-\n-rosidl_generate_interfaces(${PROJECT_NAME}\n-  \"srv/GetResource.srv\"\n-)\n-\n-ament_export_dependencies(rosidl_default_runtime)\n-ament_package()"
+        },
+        {
+          "sha": "4a0828174bcd4257bda2a60221467a4729d4af4b",
+          "filename": "rviz_resource_interfaces/srv/GetResource.srv",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 62,
+          "changes": 62,
+          "blob_url": "https://github.com/ros2/rviz/blob/7efc9085804cb6f35607b9e1758396b3ae9aab27/rviz_resource_interfaces%2Fsrv%2FGetResource.srv",
+          "raw_url": "https://github.com/ros2/rviz/raw/7efc9085804cb6f35607b9e1758396b3ae9aab27/rviz_resource_interfaces%2Fsrv%2FGetResource.srv",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_resource_interfaces%2Fsrv%2FGetResource.srv?ref=7efc9085804cb6f35607b9e1758396b3ae9aab27",
+          "patch": "@@ -1,62 +0,0 @@\n-# Resource path of the requested resource.\n-string path\n-\n-# HTTP-style ETag value for the requested resource.\n-# See: https://en.wikipedia.org/wiki/HTTP_ETag\n-#\n-# If this value is empty, then the server shall respond with the current\n-# version of the resource and the ETag value, if it can be loaded.\n-# If this value is not-empty, then the server may respond with a new resource\n-# and ETag value.\n-# However, if the ETag value for the resource has not changed, then the server\n-# may respond with NOT_MODIFIED as the status_code, similar to\n-# \"HTTP 304: Not Modified\".\n-# See: https://en.wikipedia.org/wiki/List_of_HTTP_status_codes#304\n-# The server may also ignore this value and always send the current version\n-# of the resource and its ETag value, if caching is not implemented.\n-string etag\n-\n----\n-\n-# An unspecified error occurred, check the error_reason string.\n-int32 ERROR=0\n-\n-# The request was successful, etag and body will be set with valid values,\n-# though etag may be empty.\n-# The error_reason will be empty.\n-int32 OK=1\n-\n-# The request was successful, but the etag value has not changed.\n-# The etag value will be set to the requested etag value, but the body value\n-# will be empty.\n-# The error_reason should also be empty.\n-int32 NOT_MODIFIED=2\n-\n-# Status code for the request, can be one of the above options.\n-int32 status_code\n-\n-# Optionally set error reason string.\n-string error_reason\n-\n-# Expanded path, which may or may not be different from the given path.\n-# The Service may expand, extend, or otherwise further qualify the path as it\n-# resolves it, any of which would be reflected in this expanded path.\n-string expanded_path\n-\n-# HTTP-style ETag value for the requested resource.\n-# See: https://en.wikipedia.org/wiki/HTTP_ETag\n-#\n-# As with the HTTP ETag, the value is unspecified, but it is described as:\n-#\n-# > Common methods of ETag generation include using a collision-resistant hash\n-# > function of the resource's content, a hash of the last modification\n-# > timestamp, or even just a revision number.\n-#\n-# This value may be empty if the server does not implement cache checking.\n-#\n-# This can be sent on subsequent requests to avoid getting the same unchanged\n-# resource multiple times.\n-string etag\n-\n-# Opaque value of the resource.\n-uint8[] body"
+        }
+      ]
+    },
+    {
+      "author": "InvincibleRMC",
+      "date": "2026-03-30T07:21:53Z",
+      "sha": "2a7947c0bee94d11c2694ce61339ae56ef26fa5e",
+      "message": "fix for ubuntu 26 (#1694)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>",
+      "files_changed": 1,
+      "additions": 3,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "30fcf43c825e5a306bdab255af3783f8e707dd85",
+          "filename": "rviz_rendering/test/rviz_rendering/mesh_shape_test.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/rviz/blob/2a7947c0bee94d11c2694ce61339ae56ef26fa5e/rviz_rendering%2Ftest%2Frviz_rendering%2Fmesh_shape_test.cpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/2a7947c0bee94d11c2694ce61339ae56ef26fa5e/rviz_rendering%2Ftest%2Frviz_rendering%2Fmesh_shape_test.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_rendering%2Ftest%2Frviz_rendering%2Fmesh_shape_test.cpp?ref=2a7947c0bee94d11c2694ce61339ae56ef26fa5e",
+          "patch": "@@ -81,6 +81,9 @@ TEST_F(MeshShapeTestFixture, mesh_shape_test) {\n   };\n \n   std::vector<Ogre::Vector3> normals = {\n+    {0.0f, 0.0f, 1.0f},\n+    {0.0f, 0.0f, 1.0f},\n+    {0.0f, 0.0f, 1.0f},\n     {0.0f, 0.0f, 1.0f},\n     {0.0f, 0.0f, 1.0f}\n   };"
+        }
+      ]
+    },
+    {
+      "author": "idesign0",
+      "date": "2026-03-26T20:02:03Z",
+      "sha": "e808c6a04a667a16a42292164f95c9c258bf02f8",
+      "message": "added 0006-remove-binary_function.patch (#1691)\n\nSigned-off-by: Dhruv Patel <dhruvpatel2991998@gmail.com>",
+      "files_changed": 1,
+      "additions": 24,
+      "deletions": 0,
+      "commit_type": "other",
+      "files": [
+        {
+          "sha": "a008a859a8e52c3386ca4e496d70225f5635af4f",
+          "filename": "rviz_ogre_vendor/patches/0006-remove-binary_function.patch",
+          "status": "added",
+          "additions": 24,
+          "deletions": 0,
+          "changes": 24,
+          "blob_url": "https://github.com/ros2/rviz/blob/e808c6a04a667a16a42292164f95c9c258bf02f8/rviz_ogre_vendor%2Fpatches%2F0006-remove-binary_function.patch",
+          "raw_url": "https://github.com/ros2/rviz/raw/e808c6a04a667a16a42292164f95c9c258bf02f8/rviz_ogre_vendor%2Fpatches%2F0006-remove-binary_function.patch",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_ogre_vendor%2Fpatches%2F0006-remove-binary_function.patch?ref=e808c6a04a667a16a42292164f95c9c258bf02f8",
+          "patch": "@@ -0,0 +1,24 @@\n+diff --git a/OgreMain/src/OgreLodStrategy.cpp b/OgreMain/src/OgreLodStrategy.cpp\n+index bce3d3e6d..9c4b0c814 100644\n+--- a/OgreMain/src/OgreLodStrategy.cpp\n++++ b/OgreMain/src/OgreLodStrategy.cpp\n+@@ -85,8 +85,7 @@ namespace Ogre {\n+         return true;\n+     }\n+     //---------------------------------------------------------------------\n+-    struct LodUsageSortLess :\n+-    public std::binary_function<const MeshLodUsage&, const MeshLodUsage&, bool>\n++    struct LodUsageSortLess\n+     {\n+         bool operator() (const MeshLodUsage& mesh1, const MeshLodUsage& mesh2)\n+         {\n+@@ -100,8 +99,7 @@ namespace Ogre {\n+         std::sort(meshLodUsageList.begin(), meshLodUsageList.end(), LodUsageSortLess());\n+     }\n+     //---------------------------------------------------------------------\n+-    struct LodUsageSortGreater :\n+-    public std::binary_function<const MeshLodUsage&, const MeshLodUsage&, bool>\n++    struct LodUsageSortGreater\n+     {\n+         bool operator() (const MeshLodUsage& mesh1, const MeshLodUsage& mesh2)\n+         {"
+        }
+      ]
+    },
+    {
+      "author": "XINJIANGMO",
+      "date": "2026-03-10T15:22:49Z",
+      "sha": "525af805c03af114fa18cd73c8428d3cda1ca8e2",
+      "message": "Add tests for shallow and deep copy in Config (#1682)\n\nSigned-off-by: momo <2438833481@qq.com>",
+      "files_changed": 1,
+      "additions": 42,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "477d82bb49b9a91535c05f6e4637905e57bc2920",
+          "filename": "rviz_common/test/config_test.cpp",
+          "status": "modified",
+          "additions": 42,
+          "deletions": 0,
+          "changes": 42,
+          "blob_url": "https://github.com/ros2/rviz/blob/525af805c03af114fa18cd73c8428d3cda1ca8e2/rviz_common%2Ftest%2Fconfig_test.cpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/525af805c03af114fa18cd73c8428d3cda1ca8e2/rviz_common%2Ftest%2Fconfig_test.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_common%2Ftest%2Fconfig_test.cpp?ref=525af805c03af114fa18cd73c8428d3cda1ca8e2",
+          "patch": "@@ -91,3 +91,45 @@ TEST(Config, handle_mixed_type_values_for_keys) {\n   EXPECT_TRUE(c.mapGetString(\"mixed_key\", &string_value));\n   EXPECT_EQ(string_value, \"123abc\");\n }\n+\n+TEST(Config, config_constructor_shallow_copy_check) {\n+  rviz_common::Config c1;\n+  c1.mapSetValue(\"key\", \"value\");\n+  rviz_common::Config c2 = c1;\n+  c1.mapSetValue(\"key\", \"new_value\");\n+  QString value;\n+  EXPECT_TRUE(c2.mapGetString(\"key\", &value));\n+  EXPECT_EQ(value, \"new_value\");\n+}\n+\n+TEST(Config, config_deep_copy_check) {\n+  rviz_common::Config source;\n+  source.mapSetValue(\"name\", \"before\");\n+\n+  rviz_common::Config child = source.mapMakeChild(\"child\");\n+  child.mapSetValue(\"leaf\", \"leaf_before\");\n+\n+  rviz_common::Config list = source.mapMakeChild(\"list\");\n+  list.listAppendNew().setValue(\"item0\");\n+  list.listAppendNew().setValue(\"item1\");\n+\n+  rviz_common::Config copied;\n+  copied.copy(source);\n+\n+  source.mapSetValue(\"name\", \"after\");\n+  child.mapSetValue(\"leaf\", \"leaf_after\");\n+  list.listChildAt(0).setValue(\"changed_item0\");\n+\n+  QString name_value;\n+  EXPECT_TRUE(copied.mapGetString(\"name\", &name_value));\n+  EXPECT_EQ(name_value, \"before\");\n+\n+  QString leaf_value;\n+  EXPECT_TRUE(copied.mapGetChild(\"child\").mapGetString(\"leaf\", &leaf_value));\n+  EXPECT_EQ(leaf_value, \"leaf_before\");\n+\n+  rviz_common::Config copied_list = copied.mapGetChild(\"list\");\n+  ASSERT_EQ(copied_list.listLength(), 2);\n+  EXPECT_EQ(copied_list.listChildAt(0).getValue().toString(), \"item0\");\n+  EXPECT_EQ(copied_list.listChildAt(1).getValue().toString(), \"item1\");\n+}"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-10-11T18:09:26Z",
+      "sha": "42e3c4b47bc6acd90ed690b884bcc385555c382c",
+      "message": "Split rviz_yaml_cpp_vendor into it's own repo (#361)\n\n* Split yaml_cpp_vendor into it's own package.",
+      "files_changed": 8,
+      "additions": 5,
+      "deletions": 403,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "4a460c49d2eb386eb7fd6365f4136516c0e12731",
+          "filename": "rviz_common/CMakeLists.txt",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2/rviz/blob/42e3c4b47bc6acd90ed690b884bcc385555c382c/rviz_common%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rviz/raw/42e3c4b47bc6acd90ed690b884bcc385555c382c/rviz_common%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_common%2FCMakeLists.txt?ref=42e3c4b47bc6acd90ed690b884bcc385555c382c",
+          "patch": "@@ -48,14 +48,14 @@ find_package(rclcpp REQUIRED)\n find_package(resource_retriever REQUIRED)\n find_package(rviz_assimp_vendor REQUIRED)\n find_package(rviz_rendering REQUIRED)\n-find_package(rviz_yaml_cpp_vendor REQUIRED)\n find_package(sensor_msgs REQUIRED)\n find_package(std_msgs REQUIRED)\n find_package(tinyxml_vendor REQUIRED)\n find_package(tf2 REQUIRED)\n find_package(tf2_geometry_msgs REQUIRED)\n find_package(tf2_ros REQUIRED)\n find_package(urdf REQUIRED)\n+find_package(yaml_cpp_vendor REQUIRED)\n \n find_package(TinyXML REQUIRED)  # provided by tinyxml_vendor\n \n@@ -263,13 +263,13 @@ ament_target_dependencies(rviz_common\n   rclcpp\n   resource_retriever\n   rviz_assimp_vendor\n-  rviz_yaml_cpp_vendor\n   sensor_msgs\n   std_msgs\n   tf2\n   tf2_geometry_msgs\n   tf2_ros\n   urdf\n+  yaml_cpp_vendor\n )\n # prevent pluginlib from using boost\n target_compile_definitions(rviz_common PUBLIC \"PLUGINLIB__DISABLE_BOOST_FUNCTIONS\")\n@@ -283,12 +283,12 @@ ament_export_dependencies(\n   geometry_msgs\n   pluginlib\n   rclcpp\n-  rviz_yaml_cpp_vendor\n   sensor_msgs\n   std_msgs\n   tf2\n   tf2_geometry_msgs\n   tf2_ros\n+  yaml_cpp_vendor\n )\n ament_export_include_directories(include)\n ament_export_libraries(rviz_common)\n@@ -443,7 +443,7 @@ if(BUILD_TESTING)\n     ${SKIP_DISPLAY_TESTS})\n   if(TARGET rviz_common_display_test)\n     target_link_libraries(rviz_common_display_test rviz_common Qt5::Widgets)\n-    ament_target_dependencies(rviz_common_display_test rviz_yaml_cpp_vendor)\n+    ament_target_dependencies(rviz_common_display_test yaml_cpp_vendor)\n   endif()\n endif()\n "
+        },
+        {
+          "sha": "7168497c5c6d2af5392e5c36301bc74b89ca315e",
+          "filename": "rviz_common/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rviz/blob/42e3c4b47bc6acd90ed690b884bcc385555c382c/rviz_common%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/rviz/raw/42e3c4b47bc6acd90ed690b884bcc385555c382c/rviz_common%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_common%2Fpackage.xml?ref=42e3c4b47bc6acd90ed690b884bcc385555c382c",
+          "patch": "@@ -34,14 +34,14 @@\n   <depend>resource_retriever</depend>\n   <depend>rviz_ogre_vendor</depend>\n   <depend>rviz_rendering</depend>\n-  <depend>rviz_yaml_cpp_vendor</depend>\n   <depend>sensor_msgs</depend>\n   <depend>std_msgs</depend>\n   <depend>tf2</depend>\n   <depend>tf2_geometry_msgs</depend>\n   <depend>tf2_ros</depend>\n   <depend>tinyxml_vendor</depend>\n   <depend>urdf</depend>\n+  <depend>yaml_cpp_vendor</depend>\n \n   <test_depend>ament_cmake_cppcheck</test_depend>\n   <test_depend>ament_cmake_cpplint</test_depend>"
+        },
+        {
+          "sha": "c79d06bf1ec117f891727f21fa09f16486f56801",
+          "filename": "rviz_yaml_cpp_vendor/CHANGELOG.rst",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 234,
+          "changes": 234,
+          "blob_url": "https://github.com/ros2/rviz/blob/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/rviz/raw/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_yaml_cpp_vendor%2FCHANGELOG.rst?ref=3fc5e3f647820d2acd1ea07c8516360c77a7867b",
+          "patch": "@@ -1,234 +0,0 @@\n-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n-Changelog for package rviz_yaml_cpp_vendor\n-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n-\n-4.0.1 (2018-06-28)\n-------------------\n-\n-4.0.0 (2018-06-27)\n-------------------\n-* Fixed build with yaml-cpp installed system-wide. (`#160 <https://github.com/ros2/rviz/issues/160>`_)\n-* Contributors: Martin Idel, mjbogusz\n-\n-3.0.0 (2018-02-07)\n-------------------\n-* Numerous changes to support Windows.\n-* Contributors: William Woodall\n-\n-2.0.0 (2017-12-08)\n-------------------\n-* First version for ROS 2.\n-* Contributors: Steven! Ragnarok, William Woodall\n-\n-1.12.11 (2017-08-02)\n---------------------\n-\n-1.12.10 (2017-06-05 17:37)\n---------------------------\n-\n-1.12.9 (2017-06-05 14:23)\n--------------------------\n-\n-1.12.8 (2017-05-07)\n--------------------\n-\n-1.12.7 (2017-05-05)\n--------------------\n-\n-1.12.6 (2017-05-02)\n--------------------\n-\n-1.12.5 (2017-05-01)\n--------------------\n-\n-1.12.4 (2016-10-27)\n--------------------\n-\n-1.12.3 (2016-10-19)\n--------------------\n-\n-1.12.2 (2016-10-18)\n--------------------\n-\n-1.12.1 (2016-04-20)\n--------------------\n-\n-1.12.0 (2016-04-11)\n--------------------\n-\n-1.11.14 (2016-04-03)\n---------------------\n-\n-1.11.13 (2016-03-23)\n---------------------\n-\n-1.11.12 (2016-03-22 19:58)\n---------------------------\n-\n-1.11.11 (2016-03-22 18:16)\n---------------------------\n-\n-1.11.10 (2015-10-13)\n---------------------\n-\n-1.11.9 (2015-09-21)\n--------------------\n-\n-1.11.8 (2015-08-05)\n--------------------\n-\n-1.11.7 (2015-03-02)\n--------------------\n-\n-1.11.6 (2015-02-13)\n--------------------\n-\n-1.11.5 (2015-02-11)\n--------------------\n-\n-1.11.4 (2014-10-30)\n--------------------\n-\n-1.11.3 (2014-06-26)\n--------------------\n-\n-1.11.2 (2014-05-13)\n--------------------\n-\n-1.11.1 (2014-05-01)\n--------------------\n-\n-1.11.0 (2014-03-04 21:40)\n--------------------------\n-\n-1.10.14 (2014-03-04 21:35)\n---------------------------\n-\n-1.10.13 (2014-02-26)\n---------------------\n-\n-1.10.12 (2014-02-25)\n---------------------\n-\n-1.10.11 (2014-01-26)\n---------------------\n-\n-1.10.10 (2013-12-22)\n---------------------\n-\n-1.10.9 (2013-10-15)\n--------------------\n-\n-1.10.7 (2013-09-16)\n--------------------\n-\n-1.10.6 (2013-09-03)\n--------------------\n-\n-1.10.5 (2013-08-28 03:50)\n--------------------------\n-\n-1.10.4 (2013-08-28 03:13)\n--------------------------\n-\n-1.10.3 (2013-08-14)\n--------------------\n-\n-1.10.2 (2013-07-26)\n--------------------\n-\n-1.10.1 (2013-07-16)\n--------------------\n-\n-1.10.0 (2013-06-27)\n--------------------\n-\n-1.9.30 (2013-05-30)\n--------------------\n-\n-1.9.29 (2013-04-15)\n--------------------\n-\n-1.9.27 (2013-03-15 13:23)\n--------------------------\n-\n-1.9.26 (2013-03-15 10:38)\n--------------------------\n-\n-1.9.25 (2013-03-07)\n--------------------\n-\n-1.9.24 (2013-02-16)\n--------------------\n-\n-1.9.23 (2013-02-13)\n--------------------\n-\n-1.9.22 (2013-02-12 16:30)\n--------------------------\n-\n-1.9.21 (2013-02-12 14:00)\n--------------------------\n-\n-1.9.20 (2013-01-21)\n--------------------\n-\n-1.9.19 (2013-01-13)\n--------------------\n-\n-1.9.18 (2012-12-18)\n--------------------\n-\n-1.9.17 (2012-12-14)\n--------------------\n-\n-1.9.16 (2012-11-14 15:49)\n--------------------------\n-\n-1.9.15 (2012-11-13)\n--------------------\n-\n-1.9.14 (2012-11-14 02:20)\n--------------------------\n-\n-1.9.13 (2012-11-14 00:58)\n--------------------------\n-\n-1.9.12 (2012-11-06)\n--------------------\n-\n-1.9.11 (2012-11-02)\n--------------------\n-\n-1.9.10 (2012-11-01 11:10)\n--------------------------\n-\n-1.9.9 (2012-11-01 11:01)\n-------------------------\n-\n-1.9.8 (2012-11-01 10:52)\n-------------------------\n-\n-1.9.7 (2012-11-01 10:40)\n-------------------------\n-\n-1.9.6 (2012-10-31)\n-------------------\n-\n-1.9.5 (2012-10-19)\n-------------------\n-\n-1.9.4 (2012-10-15 15:00)\n-------------------------\n-\n-1.9.3 (2012-10-15 10:41)\n-------------------------\n-\n-1.9.2 (2012-10-12 13:38)\n-------------------------\n-\n-1.9.1 (2012-10-12 11:57)\n-------------------------\n-\n-1.9.0 (2012-10-10)\n-------------------"
+        },
+        {
+          "sha": "91694abc36fddce02b05c559476db19e0a05aa21",
+          "filename": "rviz_yaml_cpp_vendor/CMakeLists.txt",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 67,
+          "changes": 67,
+          "blob_url": "https://github.com/ros2/rviz/blob/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rviz/raw/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_yaml_cpp_vendor%2FCMakeLists.txt?ref=3fc5e3f647820d2acd1ea07c8516360c77a7867b",
+          "patch": "@@ -1,67 +0,0 @@\n-cmake_minimum_required(VERSION 3.5)\n-\n-project(rviz_yaml_cpp_vendor)\n-\n-find_package(ament_cmake REQUIRED)\n-\n-set(PACKAGE_VERSION \"1.0.0\")\n-\n-macro(build_yaml_cpp)\n-  set(extra_cmake_args)\n-  if(DEFINED CMAKE_BUILD_TYPE)\n-    list(APPEND extra_cmake_args -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE})\n-  endif()\n-  if(NOT WIN32)\n-    list(APPEND extra_cmake_args \"-DCMAKE_CXX_FLAGS=-std=c++14 -w\")\n-    list(APPEND extra_cmake_args \"-DCMAKE_C_FLAGS=-w\")\n-  endif()\n-\n-  list(APPEND extra_cmake_args \"-DYAML_CPP_BUILD_TESTS=OFF\")\n-  list(APPEND extra_cmake_args \"-DYAML_CPP_BUILD_TOOLS=OFF\")\n-  list(APPEND extra_cmake_args \"-DYAML_CPP_BUILD_CONTRIB=OFF\")\n-  list(APPEND extra_cmake_args \"-DBUILD_SHARED_LIBS=ON\")\n-\n-  if(WIN32 AND NOT ${CMAKE_VERBOSE_MAKEFILE})\n-    set(should_log ON)  # prevent warnings in Windows CI\n-  else()\n-    set(should_log OFF)\n-  endif()\n-\n-  include(ExternalProject)\n-  # This specific version (past the current latest release of 0.5.3) is required to make\n-  # yaml-cpp relocatable, hopefully it is released again soon.\n-  # See: https://github.com/jbeder/yaml-cpp/pull/538\n-  # Latest release fails to compile on recent visual studio (VS2017 v15.8.1)\n-  # See: https://github.com/jbeder/yaml-cpp/pull/597\n-  ExternalProject_Add(yaml_cpp-0f9a586\n-    URL https://github.com/jbeder/yaml-cpp/archive/0f9a586ca1dc29c2ecb8dd715a315b93e3f40f79.zip\n-    URL_MD5 ec76c27ebd07d5178cbe85b773df8e62\n-    TIMEOUT 600\n-    LOG_CONFIGURE ${should_log}\n-    LOG_BUILD ${should_log}\n-    CMAKE_ARGS\n-      -DCMAKE_INSTALL_PREFIX=${CMAKE_CURRENT_BINARY_DIR}/yaml_cpp_install\n-      ${extra_cmake_args}\n-      -Wno-dev\n-  )\n-\n-  # The external project will install to the build folder, but we'll install that on make install.\n-  install(\n-    DIRECTORY\n-      ${CMAKE_CURRENT_BINARY_DIR}/yaml_cpp_install/\n-    DESTINATION\n-      ${CMAKE_INSTALL_PREFIX}/opt/rviz_yaml_cpp_vendor\n-  )\n-endmacro()\n-\n-build_yaml_cpp()\n-\n-if(WIN32)\n-  ament_environment_hooks(env_hook/rviz_yaml_cpp_vendor_library_path.bat)\n-else()\n-  ament_environment_hooks(env_hook/rviz_yaml_cpp_vendor_library_path.sh)\n-endif()\n-\n-ament_package(\n-  CONFIG_EXTRAS \"rviz_yaml_cpp_vendor-extras.cmake.in\"\n-)"
+        },
+        {
+          "sha": "bfffd2e23de6bf7db9d759403476bda51cc4529f",
+          "filename": "rviz_yaml_cpp_vendor/env_hook/rviz_yaml_cpp_vendor_library_path.bat",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 41,
+          "changes": 41,
+          "blob_url": "https://github.com/ros2/rviz/blob/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2Fenv_hook%2Frviz_yaml_cpp_vendor_library_path.bat",
+          "raw_url": "https://github.com/ros2/rviz/raw/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2Fenv_hook%2Frviz_yaml_cpp_vendor_library_path.bat",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_yaml_cpp_vendor%2Fenv_hook%2Frviz_yaml_cpp_vendor_library_path.bat?ref=3fc5e3f647820d2acd1ea07c8516360c77a7867b",
+          "patch": "@@ -1,41 +0,0 @@\n-:: copied from rviz_yaml_cpp_vendor/env_hook/rviz_yaml_cpp_vendor_library_path.bat\n-@echo off\n-\n-call:ament_prepend_unique_value PATH \"%AMENT_CURRENT_PREFIX%\\opt\\rviz_yaml_cpp_vendor\\bin\"\n-\n-goto:eof\n-\n-:: Prepend non-duplicate values to environment variables\n-:: using semicolons as separators and avoiding trailing separators.\n-:: first argument: the name of the result variable\n-:: second argument: the value\n-:ament_prepend_unique_value\n-  setlocal enabledelayedexpansion\n-  :: arguments\n-  set \"listname=%~1\"\n-  set \"value=%~2\"\n-  :: skip if path doesn't exist\n-  if NOT EXIST \"%value%\" (\n-    goto:eof\n-  )\n-  :: expand the list variable\n-  set \"list=!%listname%!\"\n-  :: check if the list contains the value\n-  set \"is_duplicate=\"\n-  if \"%list%\" NEQ \"\" (\n-    for %%v in (\"%list:;=\";\"%\") do (\n-      if \"%%~v\" == \"%value%\" set \"is_duplicate=1\"\n-    )\n-  )\n-  :: if it is not a duplicate prepend it\n-  if \"%is_duplicate%\" == \"\" (\n-    :: if not empty, prepend a semi-colon\n-    if \"!list!\" NEQ \"\" set \"list=;!list!\"\n-    :: prepend the value\n-    set \"list=%value%!list!\"\n-  )\n-  endlocal & (\n-    :: set result variable in parent scope\n-    set \"%~1=%list%\"\n-  )\n-goto:eof"
+        },
+        {
+          "sha": "05532a411105be909e4148a61d18068ee8207811",
+          "filename": "rviz_yaml_cpp_vendor/env_hook/rviz_yaml_cpp_vendor_library_path.sh",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 16,
+          "changes": 16,
+          "blob_url": "https://github.com/ros2/rviz/blob/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2Fenv_hook%2Frviz_yaml_cpp_vendor_library_path.sh",
+          "raw_url": "https://github.com/ros2/rviz/raw/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2Fenv_hook%2Frviz_yaml_cpp_vendor_library_path.sh",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_yaml_cpp_vendor%2Fenv_hook%2Frviz_yaml_cpp_vendor_library_path.sh?ref=3fc5e3f647820d2acd1ea07c8516360c77a7867b",
+          "patch": "@@ -1,16 +0,0 @@\n-# copied from rviz_yaml_cpp_vendor/env_hook/rviz_yaml_cpp_vendor_library_path.sh\n-\n-# detect if running on Darwin platform\n-_UNAME=`uname -s`\n-_IS_DARWIN=0\n-if [ \"$_UNAME\" = \"Darwin\" ]; then\n-  _IS_DARWIN=1\n-fi\n-unset _UNAME\n-\n-if [ $_IS_DARWIN -eq 0 ]; then\n-  ament_prepend_unique_value LD_LIBRARY_PATH \"$AMENT_CURRENT_PREFIX/opt/rviz_yaml_cpp_vendor/lib\"\n-else\n-  ament_prepend_unique_value DYLD_LIBRARY_PATH \"$AMENT_CURRENT_PREFIX/opt/rviz_yaml_cpp_vendor/lib\"\n-fi\n-unset _IS_DARWIN"
+        },
+        {
+          "sha": "bffc436f45e1459e7209d457e7964b5b725688c9",
+          "filename": "rviz_yaml_cpp_vendor/package.xml",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 22,
+          "changes": 22,
+          "blob_url": "https://github.com/ros2/rviz/blob/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/rviz/raw/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_yaml_cpp_vendor%2Fpackage.xml?ref=3fc5e3f647820d2acd1ea07c8516360c77a7867b",
+          "patch": "@@ -1,22 +0,0 @@\n-<?xml version=\"1.0\"?>\n-<?xml-model\n-  href=\"http://download.ros.org/schema/package_format2.xsd\"\n-  schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n-<package format=\"2\">\n-  <name>rviz_yaml_cpp_vendor</name>\n-  <version>4.0.1</version>\n-  <description>\n-    Wrapper around yaml-cpp, it provides a fixed CMake module and an ExternalProject build of it.\n-  </description>\n-  <maintainer email=\"william@osrfoundation.org\">William Woodall</maintainer>\n-  <license>Apache License 2.0</license>  <!-- the contents of this package are Apache 2.0 -->\n-  <license>MIT</license>  <!-- yaml-cpp is MIT -->\n-\n-  <url type=\"website\">https://github.com/jbeder/yaml-cpp</url>\n-\n-  <buildtool_depend>ament_cmake</buildtool_depend>\n-\n-  <export>\n-    <build_type>ament_cmake</build_type>\n-  </export>\n-</package>"
+        },
+        {
+          "sha": "3cbb55ca3107c15c4af69846ba9e51663f06733c",
+          "filename": "rviz_yaml_cpp_vendor/rviz_yaml_cpp_vendor-extras.cmake.in",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 18,
+          "changes": 18,
+          "blob_url": "https://github.com/ros2/rviz/blob/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2Frviz_yaml_cpp_vendor-extras.cmake.in",
+          "raw_url": "https://github.com/ros2/rviz/raw/3fc5e3f647820d2acd1ea07c8516360c77a7867b/rviz_yaml_cpp_vendor%2Frviz_yaml_cpp_vendor-extras.cmake.in",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_yaml_cpp_vendor%2Frviz_yaml_cpp_vendor-extras.cmake.in?ref=3fc5e3f647820d2acd1ea07c8516360c77a7867b",
+          "patch": "@@ -1,18 +0,0 @@\n-## mjbogusz: find_package() and if() disabled until ament can handle complex paths resolving to /usr/include\n-## always use locally built yaml-cpp for now\n-# find_package(yaml-cpp QUIET)\n-\n-# if(NOT yaml-cpp_FOUND)\n-  # add the local Modules directory to the modules path\n-  if(WIN32)\n-    set(yaml-cpp_DIR \"${@PROJECT_NAME@_DIR}/../../../opt/rviz_yaml_cpp_vendor/CMake\")\n-  else()\n-    set(yaml-cpp_DIR \"${@PROJECT_NAME@_DIR}/../../../opt/rviz_yaml_cpp_vendor/lib/cmake/yaml-cpp\")\n-  endif()\n-  message(STATUS \"Setting yaml-cpp_DIR to: '${yaml-cpp_DIR}'\")\n-# endif()\n-\n-find_package(yaml-cpp CONFIG REQUIRED QUIET)\n-\n-set(rviz_yaml_cpp_vendor_LIBRARIES ${YAML_CPP_LIBRARIES})\n-set(rviz_yaml_cpp_vendor_INCLUDE_DIRS ${YAML_CPP_INCLUDE_DIR})"
+        }
+      ]
+    },
+    {
+      "author": "bsoe-flexiv",
+      "date": "2021-07-19T15:33:01Z",
+      "sha": "2b551f808e8e8c9bd29bc006d06a549c00db4861",
+      "message": "mass property visualization (#714)\n\n* Add mass properties to robot model display, robot, and robot link.\r\nVisual representation is based on gazebo,\r\ni.e. visualize mass as equivalent lead ball and inertia as box.\r\n\r\n* revert mock_view_picker\r\n\r\n* fix whitespace\r\n\r\n* fix whitespace\r\n\r\n* fix whitespace\r\n\r\n* add definition for M_PI on windows",
+      "files_changed": 6,
+      "additions": 220,
+      "deletions": 15,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "e57cd787ca2dd5916717976145ff0b1f67cf9445",
+          "filename": "rviz_default_plugins/include/rviz_default_plugins/displays/robot_model/robot_model_display.hpp",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "blob_url": "https://github.com/ros2/rviz/blob/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Fdisplays%2Frobot_model%2Frobot_model_display.hpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Fdisplays%2Frobot_model%2Frobot_model_display.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Fdisplays%2Frobot_model%2Frobot_model_display.hpp?ref=2b551f808e8e8c9bd29bc006d06a549c00db4861",
+          "patch": "@@ -107,6 +107,8 @@ private Q_SLOTS:\n   void updateAlpha();\n   void updatePropertyVisibility();\n   void updateRobotDescription();\n+  void updateMassVisible();\n+  void updateInertiaVisible();\n \n   void updateTopic() override;\n \n@@ -143,6 +145,10 @@ private Q_SLOTS:\n   rviz_common::properties::FloatProperty * alpha_property_;\n   rviz_common::properties::StringProperty * tf_prefix_property_;\n \n+  rviz_common::properties::Property * mass_properties_;\n+  rviz_common::properties::Property * mass_enabled_property_;\n+  rviz_common::properties::Property * inertia_enabled_property_;\n+\n   std::unique_ptr<rviz_default_plugins::transformation::TransformerGuard<\n       rviz_default_plugins::transformation::TFFrameTransformer>> transformer_guard_;\n };"
+        },
+        {
+          "sha": "9bf8cd4f2022647d7814912d295c98666f69069c",
+          "filename": "rviz_default_plugins/include/rviz_default_plugins/robot/robot.hpp",
+          "status": "modified",
+          "additions": 44,
+          "deletions": 3,
+          "changes": 47,
+          "blob_url": "https://github.com/ros2/rviz/blob/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Frobot%2Frobot.hpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Frobot%2Frobot.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Frobot%2Frobot.hpp?ref=2b551f808e8e8c9bd29bc006d06a549c00db4861",
+          "patch": "@@ -110,8 +110,15 @@ class RVIZ_DEFAULT_PLUGINS_PUBLIC Robot : public QObject\n    * @param urdf The robot description to read from\n    * @param visual Whether or not to load the visual representation\n    * @param collision Whether or not to load the collision representation\n+   * @param mass Whether or not to load the mass representation\n+   * @param inertia Whether or not to load the inertia representation\n    */\n-  virtual void load(const urdf::ModelInterface & urdf, bool visual = true, bool collision = true);\n+  virtual void load(\n+    const urdf::ModelInterface & urdf,\n+    bool visual = true,\n+    bool collision = true,\n+    bool mass = true,\n+    bool inertia = true);\n \n   /**\n    * \\brief Clears all data loaded from a URDF\n@@ -138,6 +145,18 @@ class RVIZ_DEFAULT_PLUGINS_PUBLIC Robot : public QObject\n    */\n   void setCollisionVisible(bool visible);\n \n+  /**\n+   * \\brief Set whether the mass of each part is visible\n+   * @param visible Whether the mass of each link is visible\n+   */\n+  void setMassVisible(bool visible);\n+\n+  /**\n+   * \\brief Set whether the inertia of each part is visible\n+   * @param visible Whether the inertia of each link is visible\n+   */\n+  void setInertiaVisible(bool visible);\n+\n   /**\n    * \\brief Returns whether anything is visible\n    */\n@@ -153,6 +172,18 @@ class RVIZ_DEFAULT_PLUGINS_PUBLIC Robot : public QObject\n    */\n   bool isCollisionVisible();\n \n+  /**\n+   * \\brief Returns whether or not mass of each link is visible.\n+   * To be visible this and isVisible() must both be true\n+   */\n+  bool isMassVisible();\n+\n+  /**\n+   * \\brief Returns whether or not inertia of each link is visible.\n+   * To be visible this and isVisible() must both be true\n+   */\n+  bool isInertiaVisible();\n+\n   void setAlpha(float a);\n   float getAlpha() {return alpha_;}\n \n@@ -190,7 +221,9 @@ class RVIZ_DEFAULT_PLUGINS_PUBLIC Robot : public QObject\n       const urdf::LinkConstSharedPtr & link,\n       const std::string & parent_joint_name,\n       bool visual,\n-      bool collision);\n+      bool collision,\n+      bool mass,\n+      bool inertia);\n     virtual RobotJoint * createJoint(\n       Robot * robot,\n       const urdf::JointConstSharedPtr & joint);\n@@ -280,6 +313,9 @@ private Q_SLOTS:\n   bool visual_visible_;                         ///< Should we show the visual representation?\n   bool collision_visible_;                      ///< Should we show the collision representation?\n \n+  bool mass_visible_;                           ///< Should we show mass of each link?\n+  bool inertia_visible_;                        ///< Should we show inertia of each link?\n+\n   rviz_common::DisplayContext * context_;\n   rviz_common::properties::Property * link_tree_;\n   rviz_common::properties::EnumProperty * link_tree_style_;\n@@ -300,7 +336,12 @@ private Q_SLOTS:\n   float alpha_;\n \n private:\n-  void createLinkProperties(const urdf::ModelInterface & urdf, bool visual, bool collision);\n+  void createLinkProperties(\n+    const urdf::ModelInterface & urdf,\n+    bool visual,\n+    bool collision,\n+    bool mass,\n+    bool inertia);\n   void createJointProperties(const urdf::ModelInterface & urdf);\n   void log_error(\n     const RobotLink * link,"
+        },
+        {
+          "sha": "c88661b8eeb3385fc350b87a7249687eca0fdda0",
+          "filename": "rviz_default_plugins/include/rviz_default_plugins/robot/robot_link.hpp",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 5,
+          "changes": 16,
+          "blob_url": "https://github.com/ros2/rviz/blob/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Frobot%2Frobot_link.hpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Frobot%2Frobot_link.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2Finclude%2Frviz_default_plugins%2Frobot%2Frobot_link.hpp?ref=2b551f808e8e8c9bd29bc006d06a549c00db4861",
+          "patch": "@@ -112,7 +112,9 @@ class RVIZ_DEFAULT_PLUGINS_PUBLIC RobotLink : public RobotElementBaseClass\n     const urdf::LinkConstSharedPtr & link,\n     const std::string & parent_joint_name,\n     bool visual,\n-    bool collision);\n+    bool collision,\n+    bool mass,\n+    bool inertia);\n   ~RobotLink() override;\n \n   virtual void setRobotAlpha(float a);\n@@ -188,6 +190,8 @@ private Q_SLOTS:\n \n   void createCollision(const urdf::LinkConstSharedPtr & link);\n   void createVisual(const urdf::LinkConstSharedPtr & link);\n+  void createMass(const urdf::LinkConstSharedPtr & link);\n+  void createInertia(const urdf::LinkConstSharedPtr & link);\n   void createSelection();\n \n   template<typename T>\n@@ -243,10 +247,12 @@ private Q_SLOTS:\n   std::vector<Ogre::Entity *> collision_meshes_;  ///< The entities representing the\n ///< collision mesh of this link (if they exist)\n \n-  Ogre::SceneNode * visual_node_;              ///< The scene node the visual meshes\n-///< are attached to\n-  Ogre::SceneNode * collision_node_;           ///< The scene node the collision meshes\n-///< are attached to\n+  Ogre::SceneNode * visual_node_;          ///< The scene node the visual meshes are attached to\n+  Ogre::SceneNode * collision_node_;       ///< The scene node the collision meshes are attached to\n+  Ogre::SceneNode * mass_node_;            ///< The scene node the visual meshes are attached to\n+  Ogre::SceneNode * inertia_node_;         ///< The scene node the collision meshes are attached to\n+  rviz_rendering::Shape * mass_shape_;     ///< The shape representing the mass\n+  rviz_rendering::Shape * inertia_shape_;  ///< The shape representing the inertia\n \n   Ogre::RibbonTrail * trail_;\n "
+        },
+        {
+          "sha": "78431c2b534e201f507810ae719b525b8cbc8fa4",
+          "filename": "rviz_default_plugins/src/rviz_default_plugins/displays/robot_model/robot_model_display.cpp",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "blob_url": "https://github.com/ros2/rviz/blob/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Fdisplays%2Frobot_model%2Frobot_model_display.cpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Fdisplays%2Frobot_model%2Frobot_model_display.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Fdisplays%2Frobot_model%2Frobot_model_display.cpp?ref=2b551f808e8e8c9bd29bc006d06a549c00db4861",
+          "patch": "@@ -94,6 +94,17 @@ RobotModelDisplay::RobotModelDisplay()\n     \"Whether to display the collision representation of the robot.\",\n     this, SLOT(updateCollisionVisible()));\n \n+  mass_properties_ = new Property(\"Mass Properties\", QVariant(), \"\", this);\n+  mass_enabled_property_ = new Property(\n+    \"Mass\", false,\n+    \"Whether to display the visual representation of the mass of each link.\",\n+    mass_properties_, SLOT(updateMassVisible()), this);\n+  inertia_enabled_property_ = new Property(\n+    \"Inertia\", false,\n+    \"Whether to display the visual representation of the inertia of each link.\",\n+    mass_properties_, SLOT(updateInertiaVisible()), this);\n+  mass_properties_->collapse();\n+\n   update_rate_property_ = new FloatProperty(\n     \"Update Interval\", 0,\n     \"Interval at which to update the links, in seconds. \"\n@@ -202,6 +213,18 @@ void RobotModelDisplay::updateTfPrefix()\n   context_->queueRender();\n }\n \n+void RobotModelDisplay::updateMassVisible()\n+{\n+  robot_->setMassVisible(mass_enabled_property_->getValue().toBool());\n+  context_->queueRender();\n+}\n+\n+void RobotModelDisplay::updateInertiaVisible()\n+{\n+  robot_->setInertiaVisible(inertia_enabled_property_->getValue().toBool());\n+  context_->queueRender();\n+}\n+\n void RobotModelDisplay::load_urdf()\n {\n   if (!transformer_guard_->checkTransformer()) {"
+        },
+        {
+          "sha": "c4fc3e50d845d1b4c07c3337fb732805522d0290",
+          "filename": "rviz_default_plugins/src/rviz_default_plugins/robot/robot.cpp",
+          "status": "modified",
+          "additions": 46,
+          "deletions": 6,
+          "changes": 52,
+          "blob_url": "https://github.com/ros2/rviz/blob/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Frobot%2Frobot.cpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Frobot%2Frobot.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Frobot%2Frobot.cpp?ref=2b551f808e8e8c9bd29bc006d06a549c00db4861",
+          "patch": "@@ -69,6 +69,8 @@ Robot::Robot(\n   visible_(true),\n   visual_visible_(true),\n   collision_visible_(false),\n+  mass_visible_(false),\n+  inertia_visible_(false),\n   context_(context),\n   doing_set_checkbox_(false),\n   robot_loaded_(false),\n@@ -83,6 +85,8 @@ Robot::Robot(\n \n   setVisualVisible(visual_visible_);\n   setCollisionVisible(collision_visible_);\n+  setMassVisible(mass_visible_);\n+  setInertiaVisible(inertia_visible_);\n   setAlpha(1.0f);\n \n   link_tree_ = new Property(\"Links\", QVariant(), \"\", parent_property);\n@@ -136,7 +140,12 @@ Robot::~Robot()\n   delete link_factory_;\n }\n \n-void Robot::load(const urdf::ModelInterface & urdf, bool visual, bool collision)\n+void Robot::load(\n+  const urdf::ModelInterface & urdf,\n+  bool visual,\n+  bool collision,\n+  bool mass,\n+  bool inertia)\n {\n   link_tree_->hide();  // hide until loaded\n   robot_loaded_ = false;\n@@ -148,7 +157,7 @@ void Robot::load(const urdf::ModelInterface & urdf, bool visual, bool collision)\n   root_link_ = nullptr;\n \n   // Properties are not added to display until changedLinkTreeStyle() is called (below).\n-  createLinkProperties(urdf, visual, collision);\n+  createLinkProperties(urdf, visual, collision, mass, inertia);\n   createJointProperties(urdf);\n \n   // robot is now loaded\n@@ -164,6 +173,8 @@ void Robot::load(const urdf::ModelInterface & urdf, bool visual, bool collision)\n \n   setVisualVisible(isVisualVisible() );\n   setCollisionVisible(isCollisionVisible() );\n+  setMassVisible(isMassVisible());\n+  setInertiaVisible(isInertiaVisible());\n }\n \n void Robot::clear()\n@@ -279,6 +290,18 @@ void Robot::setCollisionVisible(bool visible)\n   updateLinkVisibilities();\n }\n \n+void Robot::setMassVisible(bool visible)\n+{\n+  mass_visible_ = visible;\n+  updateLinkVisibilities();\n+}\n+\n+void Robot::setInertiaVisible(bool visible)\n+{\n+  inertia_visible_ = visible;\n+  updateLinkVisibilities();\n+}\n+\n void Robot::updateLinkVisibilities()\n {\n   for (auto & link_map_entry : links_) {\n@@ -302,6 +325,16 @@ bool Robot::isCollisionVisible()\n   return collision_visible_;\n }\n \n+bool Robot::isMassVisible()\n+{\n+  return mass_visible_;\n+}\n+\n+bool Robot::isInertiaVisible()\n+{\n+  return inertia_visible_;\n+}\n+\n void Robot::setAlpha(float a)\n {\n   alpha_ = a;\n@@ -410,9 +443,11 @@ RobotLink * Robot::LinkFactory::createLink(\n   const urdf::LinkConstSharedPtr & link,\n   const std::string & parent_joint_name,\n   bool visual,\n-  bool collision)\n+  bool collision,\n+  bool mass,\n+  bool inertia)\n {\n-  return new RobotLink(robot, link, parent_joint_name, visual, collision);\n+  return new RobotLink(robot, link, parent_joint_name, visual, collision, mass, inertia);\n }\n \n RobotJoint * Robot::LinkFactory::createJoint(\n@@ -422,7 +457,12 @@ RobotJoint * Robot::LinkFactory::createJoint(\n   return new RobotJoint(robot, joint);\n }\n \n-void Robot::createLinkProperties(const urdf::ModelInterface & urdf, bool visual, bool collision)\n+void Robot::createLinkProperties(\n+  const urdf::ModelInterface & urdf,\n+  bool visual,\n+  bool collision,\n+  bool mass,\n+  bool inertia)\n {\n   for (const auto & link_entry : urdf.links_) {\n     const urdf::LinkConstSharedPtr & urdf_link = link_entry.second;\n@@ -433,7 +473,7 @@ void Robot::createLinkProperties(const urdf::ModelInterface & urdf, bool visual,\n     }\n \n     RobotLink * link = link_factory_->createLink(\n-      this, urdf_link, parent_joint_name, visual, collision);\n+      this, urdf_link, parent_joint_name, visual, collision, mass, inertia);\n \n     if (urdf_link == urdf.getRoot()) {\n       root_link_ = link;"
+        },
+        {
+          "sha": "587e6ca2159617f4816f952a251816fd20396f37",
+          "filename": "rviz_default_plugins/src/rviz_default_plugins/robot/robot_link.cpp",
+          "status": "modified",
+          "additions": 90,
+          "deletions": 1,
+          "changes": 91,
+          "blob_url": "https://github.com/ros2/rviz/blob/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Frobot%2Frobot_link.cpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/2b551f808e8e8c9bd29bc006d06a549c00db4861/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Frobot%2Frobot_link.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/rviz_default_plugins%2Fsrc%2Frviz_default_plugins%2Frobot%2Frobot_link.cpp?ref=2b551f808e8e8c9bd29bc006d06a549c00db4861",
+          "patch": "@@ -30,6 +30,8 @@\n \n #include \"rviz_default_plugins/robot/robot_link.hpp\"\n \n+#define _USE_MATH_DEFINES\n+#include <cmath>\n #include <map>\n #include <memory>\n #include <string>\n@@ -154,6 +156,12 @@ void RobotLinkSelectionHandler::preRenderPass(uint32_t pass)\n     if (link_->collision_node_) {\n       link_->collision_node_->setVisible(false);\n     }\n+    if (link_->mass_node_) {\n+      link_->mass_node_->setVisible(false);\n+    }\n+    if (link_->inertia_node_) {\n+      link_->inertia_node_->setVisible(false);\n+    }\n     if (link_->trail_) {\n       link_->trail_->setVisible(false);\n     }\n@@ -176,13 +184,19 @@ RobotLink::RobotLink(\n   const urdf::LinkConstSharedPtr & link,\n   const std::string & parent_joint_name,\n   bool visual,\n-  bool collision)\n+  bool collision,\n+  bool mass,\n+  bool inertia)\n : RobotElementBaseClass(robot, link->name),\n   scene_manager_(robot->getDisplayContext()->getSceneManager()),\n   context_(robot->getDisplayContext()),\n   parent_joint_name_(parent_joint_name),\n   visual_node_(nullptr),\n   collision_node_(nullptr),\n+  mass_node_(nullptr),\n+  inertia_node_(nullptr),\n+  mass_shape_(nullptr),\n+  inertia_shape_(nullptr),\n   trail_(nullptr),\n   material_alpha_(1.0),\n   robot_alpha_(1.0),\n@@ -194,6 +208,8 @@ RobotLink::RobotLink(\n \n   visual_node_ = robot_->getVisualNode()->createChildSceneNode();\n   collision_node_ = robot_->getCollisionNode()->createChildSceneNode();\n+  mass_node_ = robot_->getOtherNode()->createChildSceneNode();\n+  inertia_node_ = robot_->getOtherNode()->createChildSceneNode();\n \n   // create material for coloring links\n   static int count = 1;\n@@ -211,6 +227,14 @@ RobotLink::RobotLink(\n     createCollision(link);\n   }\n \n+  if (mass) {\n+    createMass(link);\n+  }\n+\n+  if (inertia) {\n+    createInertia(link);\n+  }\n+\n   if (collision || visual) {\n     createSelection();\n   }\n@@ -323,6 +347,8 @@ RobotLink::~RobotLink()\n \n   scene_manager_->destroySceneNode(visual_node_);\n   scene_manager_->destroySceneNode(collision_node_);\n+  scene_manager_->destroySceneNode(mass_node_);\n+  scene_manager_->destroySceneNode(inertia_node_);\n \n   if (trail_) {\n     scene_manager_->destroyRibbonTrail(trail_);\n@@ -352,6 +378,16 @@ void RobotLink::setTransforms(\n     collision_node_->setOrientation(collision_orientation);\n   }\n \n+  if (mass_node_) {\n+    mass_node_->setPosition(visual_position);\n+    mass_node_->setOrientation(visual_orientation);\n+  }\n+\n+  if (inertia_node_) {\n+    inertia_node_->setPosition(visual_position);\n+    inertia_node_->setOrientation(visual_orientation);\n+  }\n+\n   position_property_->setVector(visual_position);\n   orientation_property_->setQuaternion(visual_orientation);\n \n@@ -442,6 +478,12 @@ void RobotLink::updateVisibility()\n   if (collision_node_) {\n     collision_node_->setVisible(enabled && robot_->isVisible() && robot_->isCollisionVisible());\n   }\n+  if (mass_node_) {\n+    mass_node_->setVisible(enabled && robot_->isVisible() && robot_->isMassVisible());\n+  }\n+  if (inertia_node_) {\n+    inertia_node_->setVisible(enabled && robot_->isVisible() && robot_->isInertiaVisible());\n+  }\n   if (trail_) {\n     trail_->setVisible(enabled && robot_->isVisible());\n   }\n@@ -778,6 +820,53 @@ void RobotLink::createVisual(const urdf::LinkConstSharedPtr & link)\n   visual_node_->setVisible(getEnabled());\n }\n \n+void RobotLink::createMass(const urdf::LinkConstSharedPtr & link)\n+{\n+  if (link->inertial) {\n+    // display a sphere sized as if it were a ball of lead\n+    // with the same mass as the link\n+    // mass = 4/3 pi r^3 density\n+    urdf::Pose pose = link->inertial->origin;\n+    Ogre::Vector3 translate(pose.position.x, pose.position.y, pose.position.z);\n+    Ogre::SceneNode * offset_node = mass_node_->createChildSceneNode(translate);\n+    mass_shape_ = new Shape(Shape::Sphere, scene_manager_, offset_node);\n+\n+    double density_of_lead = 11340;\n+    double diameter = 2 * cbrt((0.75 * link->inertial->mass) / (M_PI * density_of_lead));\n+    mass_shape_->setColor(1, 0, 0, 1);\n+    mass_shape_->setScale(Ogre::Vector3(diameter, diameter, diameter));\n+  }\n+}\n+\n+void RobotLink::createInertia(const urdf::LinkConstSharedPtr & link)\n+{\n+  if (link->inertial) {\n+    // display a box sized as if it were a box of uniform density\n+    // with the same inertia as the link\n+    // Ixx = mass/12 (ly^2 + lz^2)\n+    // Iyy = mass/12 (lx^2 + lz^2)\n+    // Izz = mass/12 (lx^2 + ly^2)\n+    urdf::Pose pose = link->inertial->origin;\n+    Ogre::Vector3 translate(pose.position.x, pose.position.y, pose.position.z);\n+    Ogre::Quaternion rotate(pose.rotation.w, pose.rotation.x, pose.rotation.y, pose.rotation.z);\n+    Ogre::SceneNode * offset_node = inertia_node_->createChildSceneNode(translate, rotate);\n+    inertia_shape_ = new Shape(Shape::Cube, scene_manager_, offset_node);\n+\n+    double length_x = sqrt(\n+      6 / link->inertial->mass * (link->inertial->iyy + link->inertial->izz -\n+      link->inertial->ixx));\n+    double length_y = sqrt(\n+      6 / link->inertial->mass * (link->inertial->ixx + link->inertial->izz -\n+      link->inertial->iyy));\n+    double length_z = sqrt(\n+      6 / link->inertial->mass * (link->inertial->ixx + link->inertial->iyy -\n+      link->inertial->izz));\n+\n+    inertia_shape_->setColor(1, 0, 0, 1);\n+    inertia_shape_->setScale(Ogre::Vector3(length_x, length_y, length_z));\n+  }\n+}\n+\n void RobotLink::createSelection()\n {\n   selection_handler_ = rviz_common::interaction::createSelectionHandler<RobotLinkSelectionHandler>("
+        }
+      ]
+    },
+    {
+      "author": "axx-man",
+      "date": "2017-04-29T01:36:25Z",
+      "sha": "54a1e956611f467abc25645b8f5af3c40ab908e3",
+      "message": "Update display if empty pointcloud2 is published (#1073)\n\nDo not show last point cloud any more, if published point cloud message does not contain any points",
+      "files_changed": 1,
+      "additions": 33,
+      "deletions": 32,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "19c4d390fddb195d764ed6fe55d90e534bcb6758",
+          "filename": "src/rviz/default_plugin/point_cloud2_display.cpp",
+          "status": "modified",
+          "additions": 33,
+          "deletions": 32,
+          "changes": 65,
+          "blob_url": "https://github.com/ros2/rviz/blob/54a1e956611f467abc25645b8f5af3c40ab908e3/src%2Frviz%2Fdefault_plugin%2Fpoint_cloud2_display.cpp",
+          "raw_url": "https://github.com/ros2/rviz/raw/54a1e956611f467abc25645b8f5af3c40ab908e3/src%2Frviz%2Fdefault_plugin%2Fpoint_cloud2_display.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rviz/contents/src%2Frviz%2Fdefault_plugin%2Fpoint_cloud2_display.cpp?ref=54a1e956611f467abc25645b8f5af3c40ab908e3",
+          "patch": "@@ -106,50 +106,51 @@ void PointCloud2Display::processMessage( const sensor_msgs::PointCloud2ConstPtr&\n   }\n \n   filtered->data.resize(cloud->data.size());\n+  uint32_t output_count;\n   if (point_count == 0)\n   {\n-    return;\n-  }\n-\n-  uint8_t* output_ptr = &filtered->data.front();\n-  const uint8_t* ptr = &cloud->data.front(), *ptr_end = &cloud->data.back(), *ptr_init;\n-  size_t points_to_copy = 0;\n-  for (; ptr < ptr_end; ptr += point_step)\n-  {\n-    float x = *reinterpret_cast<const float*>(ptr + xoff);\n-    float y = *reinterpret_cast<const float*>(ptr + yoff);\n-    float z = *reinterpret_cast<const float*>(ptr + zoff);\n-    if (validateFloats(x) && validateFloats(y) && validateFloats(z))\n+    output_count = 0;\n+  } else {\n+    uint8_t* output_ptr = &filtered->data.front();\n+    const uint8_t* ptr = &cloud->data.front(), *ptr_end = &cloud->data.back(), *ptr_init;\n+    size_t points_to_copy = 0;\n+    for (; ptr < ptr_end; ptr += point_step)\n     {\n-      if (points_to_copy == 0)\n+      float x = *reinterpret_cast<const float*>(ptr + xoff);\n+      float y = *reinterpret_cast<const float*>(ptr + yoff);\n+      float z = *reinterpret_cast<const float*>(ptr + zoff);\n+      if (validateFloats(x) && validateFloats(y) && validateFloats(z))\n       {\n-        // Only memorize where to start copying from\n-        ptr_init = ptr;\n-        points_to_copy = 1;\n+        if (points_to_copy == 0)\n+        {\n+          // Only memorize where to start copying from\n+          ptr_init = ptr;\n+          points_to_copy = 1;\n+        }\n+        else\n+        {\n+          ++points_to_copy;\n+        }\n       }\n       else\n       {\n-        ++points_to_copy;\n+        if (points_to_copy)\n+        {\n+          // Copy all the points that need to be copied\n+          memcpy(output_ptr, ptr_init, point_step*points_to_copy);\n+          output_ptr += point_step*points_to_copy;\n+          points_to_copy = 0;\n+        }\n       }\n     }\n-    else\n+    // Don't forget to flush what needs to be copied\n+    if (points_to_copy)\n     {\n-      if (points_to_copy)\n-      {\n-        // Copy all the points that need to be copied\n-        memcpy(output_ptr, ptr_init, point_step*points_to_copy);\n-        output_ptr += point_step*points_to_copy;\n-        points_to_copy = 0;\n-      }\n+      memcpy(output_ptr, ptr_init, point_step*points_to_copy);\n+      output_ptr += point_step*points_to_copy;\n     }\n+    output_count = (output_ptr - &filtered->data.front()) / point_step;\n   }\n-  // Don't forget to flush what needs to be copied\n-  if (points_to_copy)\n-  {\n-    memcpy(output_ptr, ptr_init, point_step*points_to_copy);\n-    output_ptr += point_step*points_to_copy;\n-  }\n-  uint32_t output_count = (output_ptr - &filtered->data.front()) / point_step;\n \n   filtered->header = cloud->header;\n   filtered->fields = cloud->fields;"
         }
       ]
     }

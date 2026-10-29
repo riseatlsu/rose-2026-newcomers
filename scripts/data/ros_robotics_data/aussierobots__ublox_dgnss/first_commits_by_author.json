@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:59:17Z",
+    "fetched_at": "2026-09-24T14:49:44Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "aussierobots",
-    "repo": "ublox_dgnss"
+    "repo": "ublox_dgnss",
+    "refreshed_at": "2026-09-24T14:49:44Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -352,6 +354,78 @@
           "raw_url": "https://github.com/aussierobots/ublox_dgnss/raw/f200dc23c631a441fca30f29804de029acb6ca90/ublox_dgnss_node%2Finclude%2Fublox_dgnss_node%2Fubx%2Fubx_msg.hpp",
           "contents_url": "https://api.github.com/repos/aussierobots/ublox_dgnss/contents/ublox_dgnss_node%2Finclude%2Fublox_dgnss_node%2Fubx%2Fubx_msg.hpp?ref=f200dc23c631a441fca30f29804de029acb6ca90",
           "patch": "@@ -58,6 +58,13 @@ const msg_id_t UBX_NAV_RELPOSNED = 0x3c;\n \n const msg_class_t UBX_RXM = 0x02;\n const msg_id_t UBX_RXM_RTCM = 0x32;\n+\n+const msg_class_t UBX_ESF = 0x10;\n+const msg_id_t UBX_ESF_ALG = 0x14;\n+const msg_id_t UBX_ESF_INS = 0x15;\n+const msg_id_t UBX_ESF_MEAS = 0x02;\n+const msg_id_t UBX_ESF_RAW = 0x03;\n+const msg_id_t UBX_ESF_STATUS = 0x10;  \n }  // namespace ubx\n \n #endif  // UBLOX_DGNSS_NODE__UBX__UBX_MSG_HPP_"
+        }
+      ]
+    },
+    {
+      "author": "gakutasu",
+      "date": "2026-03-31T07:29:38Z",
+      "sha": "5fa55efd58f77c59f559aea646c7498e9862ec01",
+      "message": "fix init",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "e25261365c93730de81ba4173883350b6b5de524",
+          "filename": "ublox_dgnss_node/src/usb.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/aussierobots/ublox_dgnss/blob/5fa55efd58f77c59f559aea646c7498e9862ec01/ublox_dgnss_node%2Fsrc%2Fusb.cpp",
+          "raw_url": "https://github.com/aussierobots/ublox_dgnss/raw/5fa55efd58f77c59f559aea646c7498e9862ec01/ublox_dgnss_node%2Fsrc%2Fusb.cpp",
+          "contents_url": "https://api.github.com/repos/aussierobots/ublox_dgnss/contents/ublox_dgnss_node%2Fsrc%2Fusb.cpp?ref=5fa55efd58f77c59f559aea646c7498e9862ec01",
+          "patch": "@@ -44,6 +44,7 @@ Connection::Connection(\n   timeout_ms_ = 250;\n   timeout_tv_ = {1, 0};       // default the timeout to 1 seconds\n   keep_running_ = true;\n+  attached_ = false;\n \n   driver_state_ = USBDriverState::DISCONNECTED;\n "
+        }
+      ]
+    },
+    {
+      "author": "SayedMuhamad",
+      "date": "2026-03-25T18:49:06Z",
+      "sha": "c406af262b9cb52c41f28ce68161a720fc41a99a",
+      "message": "fix(rtcm_callback): replace resize() with reserve() to prevent leading zero bytes\n\nIn rtcm_callback(), the output buffer was built using:\n\n  data_out.resize(N);          // pre-fills N zero bytes at indices [0..N-1]\n  for (auto b : msg.message)\n    data_out.push_back(b);     // appends real bytes at indices [N..2N-1]\n\nThis produced a 2N-byte buffer starting with N zero bytes, which\ncorrupts SPARTN/RTCM3 framing. The u-blox F9P USB parser scans for\nthe 0x73 (SPARTN) or 0xD3 (RTCM3) preamble at byte 0; with leading\nzeros it never found a valid frame start and silently discarded every\ncorrection message.\n\nFix: replace resize() with reserve(). This pre-allocates capacity\nwithout filling, so push_back() places the real data at indices\n[0..N-1] and the resulting buffer is exactly N bytes with the\npreamble byte at index 0.\n\nFixes: corrections delivered via /ntrip_client/rtcm having zero\neffect on receiver positioning accuracy.",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "3452a6f742e867502624efbfa5c8a0c522f58d63",
+          "filename": "ublox_dgnss_node/src/ublox_dgnss_node.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/aussierobots/ublox_dgnss/blob/c406af262b9cb52c41f28ce68161a720fc41a99a/ublox_dgnss_node%2Fsrc%2Fublox_dgnss_node.cpp",
+          "raw_url": "https://github.com/aussierobots/ublox_dgnss/raw/c406af262b9cb52c41f28ce68161a720fc41a99a/ublox_dgnss_node%2Fsrc%2Fublox_dgnss_node.cpp",
+          "contents_url": "https://api.github.com/repos/aussierobots/ublox_dgnss/contents/ublox_dgnss_node%2Fsrc%2Fublox_dgnss_node.cpp?ref=c406af262b9cb52c41f28ce68161a720fc41a99a",
+          "patch": "@@ -1384,7 +1384,7 @@ class UbloxDGNSSNode : public rclcpp::Node\n     }\n     std::ostringstream oss;\n     std::vector<u_char> data_out;\n-    data_out.resize(msg.message.size());\n+    data_out.reserve(msg.message.size());\n     for (auto b : msg.message) {\n       oss << std::hex << std::setfill('0') << std::setw(2) << +b;\n       data_out.push_back(b);"
+        }
+      ]
+    },
+    {
+      "author": "wentasah",
+      "date": "2026-03-20T18:06:52Z",
+      "sha": "08b42d1c0282b5b9eb5e4c7c64637687087bfdde",
+      "message": "Fix missing include with GCC 14\n\nWithout this, the compiler complains with:\n\ninclude/ublox_dgnss_node/ubx/utils.hpp:188:8: error: 'reverse_copy' is not a member of 'std'",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "3d829ff4762c701da669c4f99feef290e524812f",
+          "filename": "ublox_dgnss_node/include/ublox_dgnss_node/ubx/utils.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/aussierobots/ublox_dgnss/blob/08b42d1c0282b5b9eb5e4c7c64637687087bfdde/ublox_dgnss_node%2Finclude%2Fublox_dgnss_node%2Fubx%2Futils.hpp",
+          "raw_url": "https://github.com/aussierobots/ublox_dgnss/raw/08b42d1c0282b5b9eb5e4c7c64637687087bfdde/ublox_dgnss_node%2Finclude%2Fublox_dgnss_node%2Fubx%2Futils.hpp",
+          "contents_url": "https://api.github.com/repos/aussierobots/ublox_dgnss/contents/ublox_dgnss_node%2Finclude%2Fublox_dgnss_node%2Fubx%2Futils.hpp?ref=08b42d1c0282b5b9eb5e4c7c64637687087bfdde",
+          "patch": "@@ -14,6 +14,7 @@\n \n #ifndef UBLOX_DGNSS_NODE__UBX__UTILS_HPP_\n #define UBLOX_DGNSS_NODE__UBX__UTILS_HPP_\n+#include <algorithm>\n #include <string>\n #include <sstream>\n #include <vector>"
         }
       ]
     }

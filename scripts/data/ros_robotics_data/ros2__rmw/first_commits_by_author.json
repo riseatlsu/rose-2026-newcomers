@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:53:00Z",
+    "fetched_at": "2026-09-24T14:50:55Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rmw"
+    "repo": "rmw",
+    "refreshed_at": "2026-09-24T14:50:55Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2619,6 +2621,282 @@
           "raw_url": "https://github.com/ros2/rmw/raw/de77667c239bccb2e3813ef026c9dac8c5df93fe/rmw%2Finclude%2Frmw%2Fvisibility_control.h",
           "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fvisibility_control.h?ref=de77667c239bccb2e3813ef026c9dac8c5df93fe",
           "patch": "@@ -12,8 +12,8 @@\n // See the License for the specific language governing permissions and\n // limitations under the License.\n \n-#ifndef ROS_MIDDLEWARE_INTERFACE_ROS_MIDDLEWARE_INTERFACE_VISIBILITY_CONTROL_H_\n-#define ROS_MIDDLEWARE_INTERFACE_ROS_MIDDLEWARE_INTERFACE_VISIBILITY_CONTROL_H_\n+#ifndef RMW_RMW_VISIBILITY_CONTROL_H_\n+#define RMW_RMW_VISIBILITY_CONTROL_H_\n \n #if __cplusplus\n extern \"C\"\n@@ -55,4 +55,4 @@ extern \"C\"\n }\n #endif\n \n-#endif  /* ROS_MIDDLEWARE_INTERFACE_ROS_MIDDLEWARE_INTERFACE_VISIBILITY_CONTROL_H_ */\n+#endif  /* RMW_RMW_VISIBILITY_CONTROL_H_ */"
+        }
+      ]
+    },
+    {
+      "author": "nvcyc",
+      "date": "2026-03-27T08:18:50Z",
+      "sha": "fe0c75db6020fbaae99aeb31daf80960b280d7d8",
+      "message": "Add acceptable_buffer_backends field in rmw_subscription_options_s (#416)\n\nSigned-off-by: CY Chen <cyc@nvidia.com>",
+      "files_changed": 3,
+      "additions": 13,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "e1e2368aad55006a5ae18b62331fb35c310ad612",
+          "filename": "rmw/include/rmw/types.h",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "blob_url": "https://github.com/ros2/rmw/blob/fe0c75db6020fbaae99aeb31daf80960b280d7d8/rmw%2Finclude%2Frmw%2Ftypes.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/fe0c75db6020fbaae99aeb31daf80960b280d7d8/rmw%2Finclude%2Frmw%2Ftypes.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Ftypes.h?ref=fe0c75db6020fbaae99aeb31daf80960b280d7d8",
+          "patch": "@@ -184,6 +184,17 @@ typedef struct RMW_PUBLIC_TYPE rmw_subscription_options_s\n \n   /// Used to create a content filter options during subscription creation.\n   rmw_subscription_content_filter_options_t * content_filter_options;\n+\n+  /// Comma-separated list of acceptable buffer backend names for this endpoint.\n+  /**\n+   * NULL, empty string, or \"cpu\" all mean CPU-only (default for backward compat).\n+   * \"any\" means all installed backends are acceptable.\n+   * Comma-separated for specific backends, e.g. \"cuda,demo\".\n+   * CPU is always implicitly acceptable regardless of this value.\n+   * The RMW will validate that each specified backend is installed and will\n+   * report an error if any are not available.\n+   */\n+  const char * acceptable_buffer_backends;\n } rmw_subscription_options_t;\n \n typedef struct RMW_PUBLIC_TYPE rmw_subscription_s"
+        },
+        {
+          "sha": "cfc6c9735d680c66dec5f6d00f0baa7a9142f07b",
+          "filename": "rmw/src/subscription_options.c",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/rmw/blob/fe0c75db6020fbaae99aeb31daf80960b280d7d8/rmw%2Fsrc%2Fsubscription_options.c",
+          "raw_url": "https://github.com/ros2/rmw/raw/fe0c75db6020fbaae99aeb31daf80960b280d7d8/rmw%2Fsrc%2Fsubscription_options.c",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Fsrc%2Fsubscription_options.c?ref=fe0c75db6020fbaae99aeb31daf80960b280d7d8",
+          "patch": "@@ -27,6 +27,7 @@ rmw_get_default_subscription_options(void)\n     .ignore_local_publications = false,\n     .require_unique_network_flow_endpoints = RMW_UNIQUE_NETWORK_FLOW_ENDPOINTS_NOT_REQUIRED,\n     .content_filter_options = NULL,\n+    .acceptable_buffer_backends = NULL,\n   };\n   return subscription_options;\n }"
+        },
+        {
+          "sha": "8f61522f112dc92c833f440de2e84472786ffa77",
+          "filename": "rmw/test/test_subscription_options.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/rmw/blob/fe0c75db6020fbaae99aeb31daf80960b280d7d8/rmw%2Ftest%2Ftest_subscription_options.cpp",
+          "raw_url": "https://github.com/ros2/rmw/raw/fe0c75db6020fbaae99aeb31daf80960b280d7d8/rmw%2Ftest%2Ftest_subscription_options.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Ftest%2Ftest_subscription_options.cpp?ref=fe0c75db6020fbaae99aeb31daf80960b280d7d8",
+          "patch": "@@ -25,4 +25,5 @@ TEST(rmw_subscription_options, get_default_subscription_options)\n     options.require_unique_network_flow_endpoints,\n     RMW_UNIQUE_NETWORK_FLOW_ENDPOINTS_NOT_REQUIRED);\n   EXPECT_EQ(options.content_filter_options, nullptr);\n+  EXPECT_EQ(options.acceptable_buffer_backends, nullptr);\n }"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-04-23T15:35:02Z",
+      "sha": "2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+      "message": "Change #if to #ifdef.\n\nNeeded because you can't use preprocessor on undefined variables in\nMISRA.",
+      "files_changed": 15,
+      "additions": 30,
+      "deletions": 30,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "3eec025d555e2a9ede3ebe2d50385ea6db8ce07e",
+          "filename": "rmw/include/rmw/allocators.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fallocators.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fallocators.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fallocators.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__ALLOCATORS_H_\n #define RMW__ALLOCATORS_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -87,7 +87,7 @@ RMW_PUBLIC\n void\n rmw_wait_set_free(rmw_wait_set_t * wait_set);\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "f59a44c27586e3e1ffd82a9bd08da674c4d08684",
+          "filename": "rmw/include/rmw/convert_rcutils_ret_to_rmw_ret.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fconvert_rcutils_ret_to_rmw_ret.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fconvert_rcutils_ret_to_rmw_ret.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fconvert_rcutils_ret_to_rmw_ret.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__CONVERT_RCUTILS_RET_TO_RMW_RET_H_\n #define RMW__CONVERT_RCUTILS_RET_TO_RMW_RET_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -30,7 +30,7 @@ RMW_WARN_UNUSED\n rmw_ret_t\n rmw_convert_rcutils_ret_to_rmw_ret(rcutils_ret_t rcutils_ret);\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }  // extern \"C\"\n #endif\n "
+        },
+        {
+          "sha": "4599c25746e444812d2ee9897ffebd476813a4d3",
+          "filename": "rmw/include/rmw/error_handling.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Ferror_handling.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Ferror_handling.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Ferror_handling.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__ERROR_HANDLING_H_\n #define RMW__ERROR_HANDLING_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -64,7 +64,7 @@ rmw_set_error_state(const char * error_msg, const char * file, size_t line_numbe\n \n #define rmw_reset_error rcutils_reset_error\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "21a85681a495109437f73fa978b258baccfd0dd3",
+          "filename": "rmw/include/rmw/get_service_names_and_types.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fget_service_names_and_types.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fget_service_names_and_types.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fget_service_names_and_types.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__GET_SERVICE_NAMES_AND_TYPES_H_\n #define RMW__GET_SERVICE_NAMES_AND_TYPES_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -55,7 +55,7 @@ rmw_get_service_names_and_types(\n   rcutils_allocator_t * allocator,\n   rmw_names_and_types_t * service_names_and_types);\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "b4fbe46b58afe535beb16c01e3f5dc5f61e69ca0",
+          "filename": "rmw/include/rmw/get_topic_names_and_types.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fget_topic_names_and_types.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fget_topic_names_and_types.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fget_topic_names_and_types.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__GET_TOPIC_NAMES_AND_TYPES_H_\n #define RMW__GET_TOPIC_NAMES_AND_TYPES_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -80,7 +80,7 @@ rmw_get_topic_names_and_types(\n   bool no_demangle,\n   rmw_names_and_types_t * topic_names_and_types);\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "87447e7671a74a455bef315013962da5c33fc214",
+          "filename": "rmw/include/rmw/names_and_types.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fnames_and_types.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fnames_and_types.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fnames_and_types.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__NAMES_AND_TYPES_H_\n #define RMW__NAMES_AND_TYPES_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -92,7 +92,7 @@ RMW_WARN_UNUSED\n rmw_ret_t\n rmw_names_and_types_fini(rmw_names_and_types_t * names_and_types);\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "fafc55436bb0eca5566a2c3d9ecca7c5f5703ac0",
+          "filename": "rmw/include/rmw/node_security_options.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fnode_security_options.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fnode_security_options.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fnode_security_options.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__NODE_SECURITY_OPTIONS_H_\n #define RMW__NODE_SECURITY_OPTIONS_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -30,7 +30,7 @@ RMW_PUBLIC\n rmw_node_security_options_t\n rmw_get_default_node_security_options();\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "6902ef790363b368e3421cb8cc7aaebb8702f825",
+          "filename": "rmw/include/rmw/qos_profiles.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fqos_profiles.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fqos_profiles.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fqos_profiles.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__QOS_PROFILES_H_\n #define RMW__QOS_PROFILES_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -76,7 +76,7 @@ static const rmw_qos_profile_t rmw_qos_profile_system_default =\n   false\n };\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "fdb47ce30f4bc386f10bcefe97ef07bc736637c9",
+          "filename": "rmw/include/rmw/rmw.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Frmw.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Frmw.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Frmw.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -76,7 +76,7 @@\n #ifndef RMW__RMW_H_\n #define RMW__RMW_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -415,7 +415,7 @@ RMW_WARN_UNUSED\n rmw_ret_t\n rmw_set_log_severity(rmw_log_severity_t severity);\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "6182331f8e0a00b10fab2c2f06225dcda253e997",
+          "filename": "rmw/include/rmw/sanity_checks.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fsanity_checks.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fsanity_checks.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fsanity_checks.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__SANITY_CHECKS_H_\n #define RMW__SANITY_CHECKS_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -32,7 +32,7 @@ RMW_WARN_UNUSED\n rmw_ret_t\n rmw_check_zero_rmw_string_array(rcutils_string_array_t * array);\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "e304fffc66a7d16da03e647139edcec3eeac27cf",
+          "filename": "rmw/include/rmw/types.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Ftypes.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Ftypes.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Ftypes.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__TYPES_H_\n #define RMW__TYPES_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -241,7 +241,7 @@ typedef enum RWM_PUBLIC_TYPE\n   RMW_LOG_SEVERITY_FATAL = RCUTILS_LOG_SEVERITY_FATAL\n } rmw_log_severity_t;\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "40cc88e185c22c96e045374a8af5e9526c7664cc",
+          "filename": "rmw/include/rmw/validate_full_topic_name.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fvalidate_full_topic_name.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fvalidate_full_topic_name.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fvalidate_full_topic_name.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__VALIDATE_FULL_TOPIC_NAME_H_\n #define RMW__VALIDATE_FULL_TOPIC_NAME_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -111,7 +111,7 @@ RMW_WARN_UNUSED\n const char *\n rmw_full_topic_name_validation_result_string(int validation_result);\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "d4a083a1891ed0a1ea6a9c3f4389d48b4e6c36a3",
+          "filename": "rmw/include/rmw/validate_namespace.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fvalidate_namespace.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fvalidate_namespace.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fvalidate_namespace.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__VALIDATE_NAMESPACE_H_\n #define RMW__VALIDATE_NAMESPACE_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -117,7 +117,7 @@ RMW_WARN_UNUSED\n const char *\n rmw_namespace_validation_result_string(int validation_result);\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "b3a3b0385fcbf9edb33935794cabaefa3bf9d65a",
+          "filename": "rmw/include/rmw/validate_node_name.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fvalidate_node_name.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fvalidate_node_name.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fvalidate_node_name.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__VALIDATE_NODE_NAME_H_\n #define RMW__VALIDATE_NODE_NAME_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -105,7 +105,7 @@ RMW_WARN_UNUSED\n const char *\n rmw_node_name_validation_result_string(int validation_result);\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "e8de8d3633309c18cbc9cc64eeb9de2c27a93c46",
+          "filename": "rmw/include/rmw/visibility_control.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rmw/blob/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fvisibility_control.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d/rmw%2Finclude%2Frmw%2Fvisibility_control.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Fvisibility_control.h?ref=2b2651e3b17b0d142cbfe4a5c5ca39db69f09e6d",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef RMW__VISIBILITY_CONTROL_H_\n #define RMW__VISIBILITY_CONTROL_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -51,7 +51,7 @@ extern \"C\"\n   #define RMW_PUBLIC_TYPE\n #endif\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2015-08-05T02:24:53Z",
+      "sha": "d5bd0c27972a32b6136735eb69d51edcb4ddc678",
+      "message": "Merge pull request #25 from ros2/wait_timeout\n\nintroduce time struct, add timeout duration to rmw_wait",
+      "files_changed": 2,
+      "additions": 8,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "35797bfaa5a46e15d5783c4952f483cfbaa952eb",
+          "filename": "rmw/include/rmw/rmw.h",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rmw/blob/d5bd0c27972a32b6136735eb69d51edcb4ddc678/rmw%2Finclude%2Frmw%2Frmw.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/d5bd0c27972a32b6136735eb69d51edcb4ddc678/rmw%2Finclude%2Frmw%2Frmw.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Frmw.h?ref=d5bd0c27972a32b6136735eb69d51edcb4ddc678",
+          "patch": "@@ -178,7 +178,7 @@ rmw_wait(\n   rmw_guard_conditions_t * guard_conditions,\n   rmw_services_t * services,\n   rmw_clients_t * clients,\n-  bool non_blocking);\n+  rmw_time_t * wait_timeout);\n \n #if __cplusplus\n }"
+        },
+        {
+          "sha": "fb0df068f7644484eb48262443e026e53eafbf23",
+          "filename": "rmw/include/rmw/types.h",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "blob_url": "https://github.com/ros2/rmw/blob/d5bd0c27972a32b6136735eb69d51edcb4ddc678/rmw%2Finclude%2Frmw%2Ftypes.h",
+          "raw_url": "https://github.com/ros2/rmw/raw/d5bd0c27972a32b6136735eb69d51edcb4ddc678/rmw%2Finclude%2Frmw%2Ftypes.h",
+          "contents_url": "https://api.github.com/repos/ros2/rmw/contents/rmw%2Finclude%2Frmw%2Ftypes.h?ref=d5bd0c27972a32b6136735eb69d51edcb4ddc678",
+          "patch": "@@ -28,6 +28,7 @@ extern \"C\"\n typedef int rmw_ret_t;\n #define RMW_RET_OK 0\n #define RMW_RET_ERROR 1\n+#define RMW_RET_TIMEOUT 2\n \n typedef struct RMW_PUBLIC_TYPE rmw_node_t\n {\n@@ -95,6 +96,12 @@ typedef struct RMW_PUBLIC_TYPE rmw_request_id_t\n   int64_t sequence_number;\n } rmw_request_id_t;\n \n+typedef struct RMW_PUBLIC_TYPE rmw_time_t\n+{\n+  uint64_t sec;\n+  uint64_t nsec;\n+} rmw_time_t;\n+\n #if __cplusplus\n }\n #endif"
         }
       ]
     }

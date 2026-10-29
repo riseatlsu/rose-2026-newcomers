@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T00:55:34Z",
+    "fetched_at": "2026-10-12T15:02:03Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "aerostack2",
@@ -8,6 +8,696 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4798617890,
+      "number": 1008,
+      "state": "closed",
+      "title": "Add collective awareness, distributed auction, and collision avoidance packages",
+      "created_at": "2026-10-09T09:30:39Z",
+      "closed_at": "2026-10-09T10:14:28Z",
+      "merged_at": null,
+      "user": "GPatiA2"
+    },
+    {
+      "id": 4797420584,
+      "number": 1007,
+      "state": "closed",
+      "title": "Add collective awareness, distributed auction, and collision avoidance packages",
+      "created_at": "2026-10-09T07:24:58Z",
+      "closed_at": "2026-10-09T09:26:33Z",
+      "merged_at": null,
+      "user": "GPatiA2"
+    },
+    {
+      "id": 4580287029,
+      "number": 1006,
+      "state": "closed",
+      "title": "[as2_behaviors_motion] Add a vertical arrival threshold to go_to and follow_path",
+      "created_at": "2026-09-19T20:11:30Z",
+      "closed_at": "2026-10-08T16:00:04Z",
+      "merged_at": "2026-10-08T16:00:04Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4534277104,
+      "number": 1004,
+      "state": "closed",
+      "title": "[as2_external_object_to_tf] Avoid executor re-association during GPS origin setup (#1003)",
+      "created_at": "2026-09-15T07:06:44Z",
+      "closed_at": "2026-09-20T07:01:03Z",
+      "merged_at": null,
+      "user": "sjsreehari"
+    },
+    {
+      "id": 4474999557,
+      "number": 1002,
+      "state": "open",
+      "title": "[as2_state_estimator] Add simple_ekf: a 15-state EKF plugin for as2_state_estimator",
+      "created_at": "2026-09-08T13:56:24Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "rdasilva01"
+    },
+    {
+      "id": 4465037776,
+      "number": 1001,
+      "state": "closed",
+      "title": "[as2_motion_controller] Add the geometric controller plugin",
+      "created_at": "2026-09-07T14:08:26Z",
+      "closed_at": "2026-09-16T16:24:11Z",
+      "merged_at": "2026-09-16T16:24:11Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4464543220,
+      "number": 1000,
+      "state": "closed",
+      "title": "[as2_motion_controller] Plugin parameter contract and hover as a frozen reference",
+      "created_at": "2026-09-07T13:13:33Z",
+      "closed_at": "2026-09-16T15:43:24Z",
+      "merged_at": "2026-09-16T15:43:24Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4464473837,
+      "number": 999,
+      "state": "closed",
+      "title": "[as2_motion_controller] Yaw reference, PID library name and debug topics",
+      "created_at": "2026-09-07T13:05:52Z",
+      "closed_at": "2026-09-16T13:28:37Z",
+      "merged_at": "2026-09-16T13:28:37Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4463328312,
+      "number": 998,
+      "state": "closed",
+      "title": "ci: cancel in-flight PR runs when a new push arrives",
+      "created_at": "2026-09-07T11:00:57Z",
+      "closed_at": "2026-09-07T12:59:22Z",
+      "merged_at": "2026-09-07T12:59:22Z",
+      "user": "alvgaona"
+    },
+    {
+      "id": 4463102941,
+      "number": 997,
+      "state": "closed",
+      "title": "fix: upgrade pixi-build-ros / pin ros2 distro mutex (temporarily)",
+      "created_at": "2026-09-07T10:34:31Z",
+      "closed_at": "2026-09-07T12:59:33Z",
+      "merged_at": "2026-09-07T12:59:33Z",
+      "user": "alvgaona"
+    },
+    {
+      "id": 4404001233,
+      "number": 996,
+      "state": "closed",
+      "title": "[as2_core] Fix getting lastest transform with fixed frames",
+      "created_at": "2026-08-31T15:55:59Z",
+      "closed_at": "2026-09-16T13:27:54Z",
+      "merged_at": "2026-09-16T13:27:54Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4402009407,
+      "number": 995,
+      "state": "closed",
+      "title": "fix(pixi): pin macOS compilers to clang 22",
+      "created_at": "2026-08-31T11:53:12Z",
+      "closed_at": "2026-08-31T14:08:35Z",
+      "merged_at": "2026-08-31T14:08:35Z",
+      "user": "alvgaona"
+    },
+    {
+      "id": 4308140830,
+      "number": 994,
+      "state": "closed",
+      "title": "[as2_core] Empty TF frame names resolve to the namespace, and a filterable TF listener",
+      "created_at": "2026-08-18T20:25:15Z",
+      "closed_at": "2026-08-28T08:02:09Z",
+      "merged_at": "2026-08-28T08:02:09Z",
+      "user": "rdasilva01"
+    },
+    {
+      "id": 4297474999,
+      "number": 993,
+      "state": "closed",
+      "title": "[as2_motion_reference_handlers] Implement direct platform command handlers",
+      "created_at": "2026-08-17T16:19:08Z",
+      "closed_at": "2026-08-18T16:27:10Z",
+      "merged_at": "2026-08-18T16:27:10Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4297456023,
+      "number": 992,
+      "state": "closed",
+      "title": "Implement direct platform command handlers",
+      "created_at": "2026-08-17T16:15:36Z",
+      "closed_at": "2026-08-17T16:18:14Z",
+      "merged_at": null,
+      "user": "RPS98"
+    },
+    {
+      "id": 4296958676,
+      "number": 991,
+      "state": "closed",
+      "title": "[as2_msgs] Add an id to the trajectory point",
+      "created_at": "2026-08-17T14:13:46Z",
+      "closed_at": "2026-08-18T08:56:23Z",
+      "merged_at": "2026-08-18T08:56:22Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4296946951,
+      "number": 990,
+      "state": "closed",
+      "title": "[aerostack2] Let the platform declare the frames of its commands",
+      "created_at": "2026-08-17T14:11:35Z",
+      "closed_at": "2026-08-18T12:26:21Z",
+      "merged_at": "2026-08-18T12:26:21Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4291565201,
+      "number": 989,
+      "state": "closed",
+      "title": "[aerostack2] Read the canonical robot frames from as2::Node",
+      "created_at": "2026-08-16T20:22:47Z",
+      "closed_at": "2026-08-18T11:07:39Z",
+      "merged_at": "2026-08-18T11:07:39Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4290300279,
+      "number": 988,
+      "state": "closed",
+      "title": "Fix/path planner waypoint altitude",
+      "created_at": "2026-08-16T14:04:55Z",
+      "closed_at": "2026-08-18T12:01:46Z",
+      "merged_at": null,
+      "user": "minee1234"
+    },
+    {
+      "id": 4286966560,
+      "number": 987,
+      "state": "closed",
+      "title": "[as2_motion_controller] Use the specified available modes config file",
+      "created_at": "2026-08-15T16:44:17Z",
+      "closed_at": "2026-08-28T08:14:24Z",
+      "merged_at": "2026-08-28T08:14:24Z",
+      "user": "fallenmi"
+    },
+    {
+      "id": 4282597921,
+      "number": 986,
+      "state": "closed",
+      "title": "[as2_core] Centralize ROS 2 parameter reading in as2::Node::getParameter",
+      "created_at": "2026-08-14T19:23:57Z",
+      "closed_at": "2026-08-18T08:57:56Z",
+      "merged_at": "2026-08-18T08:57:56Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4282363897,
+      "number": 985,
+      "state": "closed",
+      "title": "[aerostack2] Add missing docstrings in header files",
+      "created_at": "2026-08-14T18:43:54Z",
+      "closed_at": "2026-08-17T18:33:53Z",
+      "merged_at": "2026-08-17T18:33:53Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4248138000,
+      "number": 983,
+      "state": "closed",
+      "title": "[CI] Work around behaviortree_cpp 4.9.1 multiarch install path in Docker images",
+      "created_at": "2026-08-10T20:44:08Z",
+      "closed_at": "2026-08-12T08:58:31Z",
+      "merged_at": "2026-08-12T08:58:31Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4239638403,
+      "number": 982,
+      "state": "closed",
+      "title": "[CI] Work around behaviortree_cpp 4.9.1 multiarch install path",
+      "created_at": "2026-08-09T18:20:29Z",
+      "closed_at": "2026-08-10T20:04:45Z",
+      "merged_at": "2026-08-10T20:04:45Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4239444754,
+      "number": 981,
+      "state": "closed",
+      "title": "Find packages in workspace, not in aerostack2 repository",
+      "created_at": "2026-08-09T17:24:13Z",
+      "closed_at": "2026-08-12T08:58:48Z",
+      "merged_at": "2026-08-12T08:58:48Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4239444662,
+      "number": 980,
+      "state": "closed",
+      "title": "[as2_state_estimator] Rework as2_state_estimator. Decouple plugins from state publishing",
+      "created_at": "2026-08-09T17:24:12Z",
+      "closed_at": "2026-10-08T16:47:04Z",
+      "merged_at": "2026-10-08T16:47:04Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4228396271,
+      "number": 979,
+      "state": "closed",
+      "title": "Find packages in workspace, not in aerostack2 repository",
+      "created_at": "2026-08-07T12:25:45Z",
+      "closed_at": "2026-08-09T17:16:23Z",
+      "merged_at": "2026-08-09T17:16:23Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4220317021,
+      "number": 978,
+      "state": "closed",
+      "title": "[as2_state_estimator] Rework as2_state_estimator. Decouple plugins from state publishing",
+      "created_at": "2026-08-06T11:06:52Z",
+      "closed_at": "2026-08-09T17:16:23Z",
+      "merged_at": "2026-08-09T17:16:23Z",
+      "user": "rdasilva01"
+    },
+    {
+      "id": 4185721493,
+      "number": 975,
+      "state": "closed",
+      "title": "[as2_state_estimator] Rework as2_state_estimator",
+      "created_at": "2026-08-01T22:28:05Z",
+      "closed_at": "2026-08-06T08:57:34Z",
+      "merged_at": null,
+      "user": "rdasilva01"
+    },
+    {
+      "id": 4169447599,
+      "number": 974,
+      "state": "open",
+      "title": "[aerostack2] IMAV25 other changes",
+      "created_at": "2026-07-30T12:45:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "pariaspe"
+    },
+    {
+      "id": 4168866231,
+      "number": 973,
+      "state": "open",
+      "title": "[as2_behaviors_path_planning] Lessons learned about path planning at IMAV25",
+      "created_at": "2026-07-30T11:19:07Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "pariaspe"
+    },
+    {
+      "id": 4118142771,
+      "number": 972,
+      "state": "closed",
+      "title": "[as2_behaviors_object_perception] Address post-merge review comments",
+      "created_at": "2026-07-23T16:11:25Z",
+      "closed_at": "2026-07-28T15:17:03Z",
+      "merged_at": "2026-07-28T15:17:02Z",
+      "user": "albalopezd"
+    },
+    {
+      "id": 4115644154,
+      "number": 971,
+      "state": "closed",
+      "title": "[as2_behavior_tree] general improvements",
+      "created_at": "2026-07-23T10:15:18Z",
+      "closed_at": "2026-07-23T11:16:20Z",
+      "merged_at": "2026-07-23T11:16:20Z",
+      "user": "pariaspe"
+    },
+    {
+      "id": 4086388386,
+      "number": 970,
+      "state": "closed",
+      "title": "[aerostack2] Fix main build and test regressions",
+      "created_at": "2026-07-19T16:06:23Z",
+      "closed_at": "2026-07-20T08:03:30Z",
+      "merged_at": "2026-07-20T08:03:30Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4085918156,
+      "number": 969,
+      "state": "closed",
+      "title": "[as2_behaviors_motion] Fix go_to reporting success on a stale distance at goal activation",
+      "created_at": "2026-07-19T13:12:39Z",
+      "closed_at": "2026-07-20T11:14:30Z",
+      "merged_at": "2026-07-20T11:14:30Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 4078117196,
+      "number": 968,
+      "state": "closed",
+      "title": "Path planner fix: replaced linear scan with priority queue and g cost calculation ",
+      "created_at": "2026-07-17T16:55:15Z",
+      "closed_at": "2026-07-20T13:21:21Z",
+      "merged_at": "2026-07-20T13:21:21Z",
+      "user": "GPatiA2"
+    },
+    {
+      "id": 4052496635,
+      "number": 967,
+      "state": "closed",
+      "title": "reverese logic issue #964",
+      "created_at": "2026-07-14T12:46:31Z",
+      "closed_at": "2026-07-14T15:30:16Z",
+      "merged_at": "2026-07-14T15:30:16Z",
+      "user": "torydebra"
+    },
+    {
+      "id": 3803582059,
+      "number": 961,
+      "state": "open",
+      "title": "[as2_behavior_tree] general improvements",
+      "created_at": "2026-06-04T14:09:30Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "torydebra"
+    },
+    {
+      "id": 3787819421,
+      "number": 960,
+      "state": "closed",
+      "title": "[as2_motion_controller] Use last TF transform for fast lookup",
+      "created_at": "2026-06-02T11:49:23Z",
+      "closed_at": "2026-06-02T17:09:31Z",
+      "merged_at": "2026-06-02T17:09:31Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3779970109,
+      "number": 959,
+      "state": "closed",
+      "title": "[as2_behaviors_trajectory_generation] Fix face reference yaw mode",
+      "created_at": "2026-06-01T09:35:36Z",
+      "closed_at": "2026-06-01T10:08:24Z",
+      "merged_at": "2026-06-01T10:08:24Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3777534278,
+      "number": 958,
+      "state": "closed",
+      "title": "[as2_behaviors_trajectory_generation] Add heuristic factors to dynamic trajectory generator",
+      "created_at": "2026-05-31T21:22:45Z",
+      "closed_at": "2026-06-01T09:03:40Z",
+      "merged_at": "2026-06-01T09:03:40Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3756635632,
+      "number": 957,
+      "state": "closed",
+      "title": "[as2_gazebo_assets] Add quadrotor_cvar_racing model",
+      "created_at": "2026-05-27T16:53:52Z",
+      "closed_at": "2026-05-28T15:31:47Z",
+      "merged_at": "2026-05-28T15:31:47Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3756622618,
+      "number": 956,
+      "state": "closed",
+      "title": "[as2_gazebo_assets] Add simple world for headless use",
+      "created_at": "2026-05-27T16:51:28Z",
+      "closed_at": "2026-05-28T12:23:04Z",
+      "merged_at": "2026-05-28T12:23:03Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3755417142,
+      "number": 955,
+      "state": "closed",
+      "title": "[as2_platform_multirotor_simulator] Add standalone sim /clock publisher node",
+      "created_at": "2026-05-27T13:34:31Z",
+      "closed_at": "2026-05-27T16:48:15Z",
+      "merged_at": "2026-05-27T16:48:15Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3755408591,
+      "number": 954,
+      "state": "closed",
+      "title": "[as2_core] Add wait_for_service method to synchronous service client",
+      "created_at": "2026-05-27T13:33:04Z",
+      "closed_at": "2026-05-27T14:24:53Z",
+      "merged_at": "2026-05-27T14:24:52Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3748514239,
+      "number": 953,
+      "state": "closed",
+      "title": "[as2_behaviors_trajectory_generation] Add no yaw management to face reference mode",
+      "created_at": "2026-05-26T13:44:41Z",
+      "closed_at": "2026-05-26T14:41:11Z",
+      "merged_at": "2026-05-26T14:41:11Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3724445101,
+      "number": 952,
+      "state": "closed",
+      "title": "[as2_motion_controller] Add setReferenceReceived setter for plugins",
+      "created_at": "2026-05-21T15:16:41Z",
+      "closed_at": "2026-05-26T09:46:48Z",
+      "merged_at": "2026-05-26T09:46:48Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3707872730,
+      "number": 951,
+      "state": "closed",
+      "title": "[as2_behaviors_trajectory_generation] Log trajectory generator backend failures",
+      "created_at": "2026-05-19T09:33:50Z",
+      "closed_at": "2026-05-19T10:16:23Z",
+      "merged_at": "2026-05-19T10:16:23Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3701273425,
+      "number": 950,
+      "state": "closed",
+      "title": "[as2_behaviors_motion] Add trajectory_plugin for follow_reference behavior",
+      "created_at": "2026-05-18T10:43:50Z",
+      "closed_at": "2026-05-18T14:56:56Z",
+      "merged_at": "2026-05-18T14:56:56Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3660002411,
+      "number": 949,
+      "state": "closed",
+      "title": "[as2_behaviors_param_estimation] Add mass logger",
+      "created_at": "2026-05-11T07:43:37Z",
+      "closed_at": "2026-05-11T17:04:03Z",
+      "merged_at": "2026-05-11T17:04:03Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3643038477,
+      "number": 948,
+      "state": "closed",
+      "title": "[as2_behaviors_motion] Add position plugin to land behavior",
+      "created_at": "2026-05-07T12:28:56Z",
+      "closed_at": "2026-05-18T12:05:08Z",
+      "merged_at": "2026-05-18T12:05:08Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3636207928,
+      "number": 947,
+      "state": "closed",
+      "title": "[as2_motion_controller] Small enhancements",
+      "created_at": "2026-05-06T10:57:50Z",
+      "closed_at": "2026-05-18T13:21:57Z",
+      "merged_at": "2026-05-18T13:21:57Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3635628139,
+      "number": 946,
+      "state": "closed",
+      "title": "[as2_core] Add trajectory setpoint support to tf_handler in tf_utils",
+      "created_at": "2026-05-06T09:08:02Z",
+      "closed_at": "2026-05-18T11:12:50Z",
+      "merged_at": "2026-05-18T11:12:50Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3632725787,
+      "number": 945,
+      "state": "closed",
+      "title": "[as2_behaviors_trajectory_generation] Small enhancements",
+      "created_at": "2026-05-05T19:49:02Z",
+      "closed_at": "2026-05-18T11:56:47Z",
+      "merged_at": "2026-05-18T11:56:47Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3632518919,
+      "number": 944,
+      "state": "closed",
+      "title": "[as2_behaviors_trajectory_generation] Add plugin jerk limited trajectory generator",
+      "created_at": "2026-05-05T19:03:59Z",
+      "closed_at": "2026-05-12T08:49:42Z",
+      "merged_at": "2026-05-12T08:49:42Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3632027204,
+      "number": 943,
+      "state": "closed",
+      "title": "[as2_behaviors_trajectory_generation] Add plugin gcopter trajectory generator",
+      "created_at": "2026-05-05T17:19:07Z",
+      "closed_at": "2026-05-11T18:17:46Z",
+      "merged_at": "2026-05-11T18:17:46Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3631783056,
+      "number": 942,
+      "state": "closed",
+      "title": "[as2_behaviors_trajectory_generation] Add plugin mav trajectory generator",
+      "created_at": "2026-05-05T16:27:33Z",
+      "closed_at": "2026-05-11T18:13:04Z",
+      "merged_at": "2026-05-11T18:13:04Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3631277461,
+      "number": 941,
+      "state": "closed",
+      "title": "[as2_behaviors_trajectory_generation] Pluginize generate_polynomial_trajectory_behavior",
+      "created_at": "2026-05-05T14:53:45Z",
+      "closed_at": "2026-05-11T17:18:07Z",
+      "merged_at": "2026-05-11T17:18:07Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3625835126,
+      "number": 940,
+      "state": "closed",
+      "title": "[as2_behavior] Add support for behaviors to pause themselves",
+      "created_at": "2026-05-04T18:20:00Z",
+      "closed_at": "2026-05-05T09:52:27Z",
+      "merged_at": "2026-05-05T09:52:26Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3625755002,
+      "number": 939,
+      "state": "closed",
+      "title": "[as2_core] Support nested plugins.xml in launch utils",
+      "created_at": "2026-05-04T18:04:05Z",
+      "closed_at": "2026-05-05T08:55:23Z",
+      "merged_at": "2026-05-05T08:55:23Z",
+      "user": "RPS98"
+    },
+    {
+      "id": 3589508238,
+      "number": 935,
+      "state": "closed",
+      "title": "Pixi support",
+      "created_at": "2026-04-27T12:04:18Z",
+      "closed_at": "2026-06-10T13:51:49Z",
+      "merged_at": "2026-06-10T13:51:49Z",
+      "user": "alvgaona"
+    },
+    {
+      "id": 3562594076,
+      "number": 932,
+      "state": "closed",
+      "title": "[as2_gazebo_assets] parse params for gimbal joint limits",
+      "created_at": "2026-04-21T15:14:41Z",
+      "closed_at": "2026-07-14T10:53:38Z",
+      "merged_at": "2026-07-14T10:53:38Z",
+      "user": "torydebra"
+    },
+    {
+      "id": 3507581804,
+      "number": 928,
+      "state": "closed",
+      "title": "Add ObjectPerception messages and DetectObjects action",
+      "created_at": "2026-04-09T08:46:55Z",
+      "closed_at": "2026-05-06T08:42:09Z",
+      "merged_at": null,
+      "user": "albalopezd"
+    },
+    {
+      "id": 3445906996,
+      "number": 926,
+      "state": "closed",
+      "title": "Path planner refinements changes",
+      "created_at": "2026-03-25T15:31:05Z",
+      "closed_at": "2026-07-30T12:46:24Z",
+      "merged_at": null,
+      "user": "javilinos"
+    },
+    {
+      "id": 3445763766,
+      "number": 924,
+      "state": "closed",
+      "title": "Merge main into imav to test the imav changes with main branch",
+      "created_at": "2026-03-25T15:08:36Z",
+      "closed_at": "2026-03-25T15:24:06Z",
+      "merged_at": "2026-03-25T15:24:06Z",
+      "user": "javilinos"
+    },
+    {
+      "id": 3444695907,
+      "number": 923,
+      "state": "closed",
+      "title": "[as2_core] add thrust map class to library",
+      "created_at": "2026-03-25T11:40:09Z",
+      "closed_at": "2026-04-10T14:25:52Z",
+      "merged_at": "2026-04-10T14:25:52Z",
+      "user": "fjanguita"
+    },
+    {
+      "id": 3390478604,
+      "number": 918,
+      "state": "closed",
+      "title": "[as2_behaviors_trajectory_generator] migrate new features",
+      "created_at": "2026-03-12T15:59:40Z",
+      "closed_at": "2026-04-28T12:04:27Z",
+      "merged_at": "2026-04-28T12:04:27Z",
+      "user": "carmendrpr"
+    },
+    {
+      "id": 3343407876,
+      "number": 915,
+      "state": "closed",
+      "title": "[as2_gazebo_assets] Fix cvar_gate model texture with definitive texture",
+      "created_at": "2026-03-02T09:53:14Z",
+      "closed_at": "2026-03-02T10:27:50Z",
+      "merged_at": "2026-03-02T10:27:50Z",
+      "user": "rdasilva01"
+    },
+    {
+      "id": 3335971465,
+      "number": 914,
+      "state": "open",
+      "title": "path routing with graphs",
+      "created_at": "2026-02-27T14:29:25Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Asilon47"
+    },
     {
       "id": 3317322742,
       "number": 912,
@@ -21,11 +711,11 @@
     {
       "id": 3315015377,
       "number": 910,
-      "state": "open",
-      "title": "Gate detection plugin",
+      "state": "closed",
+      "title": "[as2_behaviors_object_perception] New package with modular pipeline architecture",
       "created_at": "2026-02-23T08:59:58Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-07-22T08:23:56Z",
+      "merged_at": "2026-07-22T08:23:56Z",
       "user": "albalopezd"
     },
     {
@@ -51,10 +741,10 @@
     {
       "id": 3293499491,
       "number": 907,
-      "state": "open",
+      "state": "closed",
       "title": "graph routing",
       "created_at": "2026-02-17T09:38:33Z",
-      "closed_at": null,
+      "closed_at": "2026-02-27T13:55:02Z",
       "merged_at": null,
       "user": "Asilon47"
     },
@@ -321,10 +1011,10 @@
     {
       "id": 2986557688,
       "number": 850,
-      "state": "open",
+      "state": "closed",
       "title": "[as2_gazebo_assets] Add OdometryPublisher !NOMERGE",
       "created_at": "2025-11-06T23:04:24Z",
-      "closed_at": null,
+      "closed_at": "2026-03-24T09:35:27Z",
       "merged_at": null,
       "user": "alvgaona"
     },
@@ -1001,10 +1691,10 @@
     {
       "id": 2340736780,
       "number": 752,
-      "state": "open",
+      "state": "closed",
       "title": "[as2_cpp_api] Implemented new behavior client in C++",
       "created_at": "2025-02-17T23:12:28Z",
-      "closed_at": null,
+      "closed_at": "2026-08-18T15:16:08Z",
       "merged_at": null,
       "user": "CihatAltiparmak"
     },
@@ -2561,10 +3251,10 @@
     {
       "id": 1900299687,
       "number": 503,
-      "state": "open",
+      "state": "closed",
       "title": "as2 nodes to components ",
       "created_at": "2024-06-03T08:37:34Z",
-      "closed_at": null,
+      "closed_at": "2026-08-18T15:05:18Z",
       "merged_at": null,
       "user": "tsvillaluenga"
     },
@@ -5011,11 +5701,11 @@
     {
       "id": 1171001745,
       "number": 80,
-      "state": "open",
-      "title": "Aerostack2 on docker",
+      "state": "closed",
+      "title": "[docker] Manage images with compose and add jazzy",
       "created_at": "2022-12-19T16:17:41Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-08-19T10:45:08Z",
+      "merged_at": "2026-08-19T10:45:08Z",
       "user": "pariaspe"
     },
     {

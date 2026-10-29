@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:23:42Z",
+    "fetched_at": "2026-09-24T14:51:31Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "open-rmf",
-    "repo": "rmf_traffic"
+    "repo": "rmf_traffic",
+    "refreshed_at": "2026-09-24T14:51:31Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1180,6 +1182,114 @@
           "raw_url": "https://github.com/open-rmf/rmf_traffic/raw/9294cd28fd43e29751e8bc1b611430c34704e791/rmf_traffic%2FCMakeLists.txt",
           "contents_url": "https://api.github.com/repos/open-rmf/rmf_traffic/contents/rmf_traffic%2FCMakeLists.txt?ref=9294cd28fd43e29751e8bc1b611430c34704e791",
           "patch": "@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.5.0)\n \n project(rmf_traffic)\n \n+set(CMAKE_EXPORT_COMPILE_COMMANDS on)\n+\n find_package(ament_cmake REQUIRED)\n \n # Default to C++14"
+        }
+      ]
+    },
+    {
+      "author": "mjcarroll",
+      "date": "2026-05-05T04:31:37Z",
+      "sha": "bd2983a02807c2e8fb4a9c2692d84a6252125e32",
+      "message": "Add missing <cstdint> headers for GCC 15 compatibility (#134)\n\nSeveral headers were using uint64_t and other fixed-width types without explicitly including <cstdint>, which causes compilation failures on newer toolchains (e.g. Ubuntu 26.04 Resolute).\n\nAssisted-by: Gemini CLI:2.0-Flash [run_shell_command, replace, write_file, read_file]",
+      "files_changed": 4,
+      "additions": 5,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "2b7a5996f74fd6610335cd63c57c4982cf855819",
+          "filename": "rmf_traffic/include/rmf_traffic/Route.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/open-rmf/rmf_traffic/blob/bd2983a02807c2e8fb4a9c2692d84a6252125e32/rmf_traffic%2Finclude%2Frmf_traffic%2FRoute.hpp",
+          "raw_url": "https://github.com/open-rmf/rmf_traffic/raw/bd2983a02807c2e8fb4a9c2692d84a6252125e32/rmf_traffic%2Finclude%2Frmf_traffic%2FRoute.hpp",
+          "contents_url": "https://api.github.com/repos/open-rmf/rmf_traffic/contents/rmf_traffic%2Finclude%2Frmf_traffic%2FRoute.hpp?ref=bd2983a02807c2e8fb4a9c2692d84a6252125e32",
+          "patch": "@@ -20,6 +20,7 @@\n \n #include <rmf_traffic/Trajectory.hpp>\n \n+#include <cstdint>\n #include <rmf_utils/impl_ptr.hpp>\n \n #include <optional>"
+        },
+        {
+          "sha": "caaaa200ed44afe6bdfde6e8f564c6fb4bd33a2b",
+          "filename": "rmf_traffic/include/rmf_traffic/schedule/Change.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/open-rmf/rmf_traffic/blob/bd2983a02807c2e8fb4a9c2692d84a6252125e32/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FChange.hpp",
+          "raw_url": "https://github.com/open-rmf/rmf_traffic/raw/bd2983a02807c2e8fb4a9c2692d84a6252125e32/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FChange.hpp",
+          "contents_url": "https://api.github.com/repos/open-rmf/rmf_traffic/contents/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FChange.hpp?ref=bd2983a02807c2e8fb4a9c2692d84a6252125e32",
+          "patch": "@@ -22,6 +22,7 @@\n #include <rmf_traffic/schedule/Participant.hpp>\n #include <rmf_traffic/schedule/Version.hpp>\n \n+#include <cstdint>\n #include <rmf_utils/macros.hpp>\n \n namespace rmf_traffic {"
+        },
+        {
+          "sha": "f4354002edb5a5c06b7d3b5e5a5f2f634963fefc",
+          "filename": "rmf_traffic/include/rmf_traffic/schedule/Itinerary.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/open-rmf/rmf_traffic/blob/bd2983a02807c2e8fb4a9c2692d84a6252125e32/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FItinerary.hpp",
+          "raw_url": "https://github.com/open-rmf/rmf_traffic/raw/bd2983a02807c2e8fb4a9c2692d84a6252125e32/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FItinerary.hpp",
+          "contents_url": "https://api.github.com/repos/open-rmf/rmf_traffic/contents/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FItinerary.hpp?ref=bd2983a02807c2e8fb4a9c2692d84a6252125e32",
+          "patch": "@@ -21,6 +21,7 @@\n #include <rmf_traffic/Route.hpp>\n #include <rmf_traffic/schedule/Version.hpp>\n \n+#include <cstdint>\n #include <vector>\n \n namespace rmf_traffic {"
+        },
+        {
+          "sha": "1a5bceb985def339d1c3e85921f52bb01c74ef33",
+          "filename": "rmf_traffic/include/rmf_traffic/schedule/Writer.hpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/open-rmf/rmf_traffic/blob/bd2983a02807c2e8fb4a9c2692d84a6252125e32/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FWriter.hpp",
+          "raw_url": "https://github.com/open-rmf/rmf_traffic/raw/bd2983a02807c2e8fb4a9c2692d84a6252125e32/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FWriter.hpp",
+          "contents_url": "https://api.github.com/repos/open-rmf/rmf_traffic/contents/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FWriter.hpp?ref=bd2983a02807c2e8fb4a9c2692d84a6252125e32",
+          "patch": "@@ -21,6 +21,8 @@\n #include <rmf_traffic/schedule/Itinerary.hpp>\n #include <rmf_traffic/schedule/ParticipantDescription.hpp>\n \n+#include <cstdint>\n+\n namespace rmf_traffic {\n namespace schedule {\n "
+        }
+      ]
+    },
+    {
+      "author": "AKG451",
+      "date": "2026-03-24T01:28:23Z",
+      "sha": "e7a2e592203fd276da8d30715f0269bbfe5e6786",
+      "message": "fix: install package.xml to support ros2 doctor (#125) (#130)\n\nSigned-off-by: AKG451 <akg451154@gmail.com>",
+      "files_changed": 1,
+      "additions": 3,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "b6aa357b96f7fccbacaae138d27c6152ce834691",
+          "filename": "rmf_traffic/CMakeLists.txt",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/open-rmf/rmf_traffic/blob/e7a2e592203fd276da8d30715f0269bbfe5e6786/rmf_traffic%2FCMakeLists.txt",
+          "raw_url": "https://github.com/open-rmf/rmf_traffic/raw/e7a2e592203fd276da8d30715f0269bbfe5e6786/rmf_traffic%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/open-rmf/rmf_traffic/contents/rmf_traffic%2FCMakeLists.txt?ref=e7a2e592203fd276da8d30715f0269bbfe5e6786",
+          "patch": "@@ -166,3 +166,6 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/share/ament_index/resource_index/packa\n \n file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/share/${PROJECT_NAME}/hook/ament_prefix_path.dsv \"prepend-non-duplicate;AMENT_PREFIX_PATH;\")\n install(FILES ${CMAKE_CURRENT_BINARY_DIR}/share/${PROJECT_NAME}/hook/ament_prefix_path.dsv DESTINATION share/${PROJECT_NAME}/hook)\n+\n+# Fix for issue #125: Install package.xml so ros2 doctor can find version info\n+install(FILES package.xml DESTINATION share/${PROJECT_NAME})"
+        }
+      ]
+    },
+    {
+      "author": "wentasah",
+      "date": "2026-03-24T05:53:20Z",
+      "sha": "12c4b2078d5a31c26106f84710fa73171ec29d19",
+      "message": "Fix build with GCC 15 (#131)\n\nSigned-off-by: Michal Sojka <michal.sojka@cvut.cz>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "3ce72cded814bb834a8cc8ffd38dd3d1cd2762f6",
+          "filename": "rmf_traffic/include/rmf_traffic/schedule/ParticipantDescription.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/open-rmf/rmf_traffic/blob/12c4b2078d5a31c26106f84710fa73171ec29d19/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FParticipantDescription.hpp",
+          "raw_url": "https://github.com/open-rmf/rmf_traffic/raw/12c4b2078d5a31c26106f84710fa73171ec29d19/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FParticipantDescription.hpp",
+          "contents_url": "https://api.github.com/repos/open-rmf/rmf_traffic/contents/rmf_traffic%2Finclude%2Frmf_traffic%2Fschedule%2FParticipantDescription.hpp?ref=12c4b2078d5a31c26106f84710fa73171ec29d19",
+          "patch": "@@ -18,6 +18,7 @@\n #ifndef RMF_TRAFFIC__SCHEDULE__PARTICIPANTDESCRIPTION_HPP\n #define RMF_TRAFFIC__SCHEDULE__PARTICIPANTDESCRIPTION_HPP\n \n+#include <cstdint>\n #include <string>\n #include <unordered_map>\n "
         }
       ]
     }

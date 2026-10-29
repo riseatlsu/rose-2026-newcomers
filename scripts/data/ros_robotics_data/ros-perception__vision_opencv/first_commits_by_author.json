@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:39:09Z",
+    "fetched_at": "2026-09-24T14:50:12Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-perception",
-    "repo": "vision_opencv"
+    "repo": "vision_opencv",
+    "refreshed_at": "2026-09-24T14:50:12Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -4590,6 +4592,78 @@
           "raw_url": "https://github.com/ros-perception/vision_opencv/raw/2b5fff660176fe7d5652a4da772cb8cd1fa461f0/opencv_latest%2FMakefile",
           "contents_url": "https://api.github.com/repos/ros-perception/vision_opencv/contents/opencv_latest%2FMakefile?ref=2b5fff660176fe7d5652a4da772cb8cd1fa461f0",
           "patch": "@@ -1,4 +1,4 @@\n-# opencv rev. 1795\n+# opencv rev. 1975\n INSTALL_DIR = opencv\n \n all: installed"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-01-11T15:03:58Z",
+      "sha": "0631dac327b9c26bbd97535dffe160d7f49faa92",
+      "message": "[image_geometry] Enable python package installation (#257)\n\n* [image_geometry] Install python package.",
+      "files_changed": 5,
+      "additions": 8,
+      "deletions": 13,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "643fa312b6fa36c5ecd8b66e99de0a3a3bad4f58",
+          "filename": "image_geometry/CMakeLists.txt",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 3,
+          "changes": 10,
+          "blob_url": "https://github.com/ros-perception/vision_opencv/blob/0631dac327b9c26bbd97535dffe160d7f49faa92/image_geometry%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros-perception/vision_opencv/raw/0631dac327b9c26bbd97535dffe160d7f49faa92/image_geometry%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-perception/vision_opencv/contents/image_geometry%2FCMakeLists.txt?ref=0631dac327b9c26bbd97535dffe160d7f49faa92",
+          "patch": "@@ -1,8 +1,11 @@\n cmake_minimum_required(VERSION 3.5)\n project(image_geometry)\n \n+find_package(ament_cmake_python REQUIRED)\n find_package(ament_cmake_ros REQUIRED)\n \n+ament_python_install_package(${PROJECT_NAME})\n+\n # Default to C++14\n if(NOT CMAKE_CXX_STANDARD)\n   set(CMAKE_CXX_STANDARD 14)\n@@ -22,9 +25,10 @@ add_library(${PROJECT_NAME}\n   src/pinhole_camera_model.cpp src/stereo_camera_model.cpp\n )\n target_link_libraries(${PROJECT_NAME} ${OpenCV_LIBRARIES})\n-ament_target_dependencies(${PROJECT_NAME}\n-  \"OpenCV\"\n-  \"sensor_msgs\"\n+ament_target_dependencies(\n+  ${PROJECT_NAME}\n+  OpenCV\n+  sensor_msgs\n )\n \n install(DIRECTORY include/${PROJECT_NAME}/"
+        },
+        {
+          "sha": "f1cbda029950aaacc334f0e8c62723f0dfdf1adc",
+          "filename": "image_geometry/image_geometry/__init__.py",
+          "status": "renamed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-perception/vision_opencv/blob/0631dac327b9c26bbd97535dffe160d7f49faa92/image_geometry%2Fimage_geometry%2F__init__.py",
+          "raw_url": "https://github.com/ros-perception/vision_opencv/raw/0631dac327b9c26bbd97535dffe160d7f49faa92/image_geometry%2Fimage_geometry%2F__init__.py",
+          "contents_url": "https://api.github.com/repos/ros-perception/vision_opencv/contents/image_geometry%2Fimage_geometry%2F__init__.py?ref=0631dac327b9c26bbd97535dffe160d7f49faa92",
+          "previous_filename": "image_geometry/src/image_geometry/__init__.py"
+        },
+        {
+          "sha": "139c95c3892ddc2804490e33e1496cec811af980",
+          "filename": "image_geometry/image_geometry/cameramodels.py",
+          "status": "renamed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-perception/vision_opencv/blob/0631dac327b9c26bbd97535dffe160d7f49faa92/image_geometry%2Fimage_geometry%2Fcameramodels.py",
+          "raw_url": "https://github.com/ros-perception/vision_opencv/raw/0631dac327b9c26bbd97535dffe160d7f49faa92/image_geometry%2Fimage_geometry%2Fcameramodels.py",
+          "contents_url": "https://api.github.com/repos/ros-perception/vision_opencv/contents/image_geometry%2Fimage_geometry%2Fcameramodels.py?ref=0631dac327b9c26bbd97535dffe160d7f49faa92",
+          "previous_filename": "image_geometry/src/image_geometry/cameramodels.py"
+        },
+        {
+          "sha": "d9868ba73ab5c1a004a1ec17a3c4505c4695de55",
+          "filename": "image_geometry/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-perception/vision_opencv/blob/0631dac327b9c26bbd97535dffe160d7f49faa92/image_geometry%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-perception/vision_opencv/raw/0631dac327b9c26bbd97535dffe160d7f49faa92/image_geometry%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-perception/vision_opencv/contents/image_geometry%2Fpackage.xml?ref=0631dac327b9c26bbd97535dffe160d7f49faa92",
+          "patch": "@@ -19,6 +19,7 @@\n     <rosdoc config=\"rosdoc.yaml\" />\n   </export>\n \n+  <buildtool_depend>ament_cmake_python</buildtool_depend>\n   <buildtool_depend>ament_cmake_ros</buildtool_depend>\n \n   <depend>libopencv-dev</depend>"
+        },
+        {
+          "sha": "407ce1e5e0c2c2c3b04be570b65f7838e28dc04b",
+          "filename": "image_geometry/setup.py",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 10,
+          "changes": 10,
+          "blob_url": "https://github.com/ros-perception/vision_opencv/blob/115c8d287c0e301ed4a89e88b9524977c343ee29/image_geometry%2Fsetup.py",
+          "raw_url": "https://github.com/ros-perception/vision_opencv/raw/115c8d287c0e301ed4a89e88b9524977c343ee29/image_geometry%2Fsetup.py",
+          "contents_url": "https://api.github.com/repos/ros-perception/vision_opencv/contents/image_geometry%2Fsetup.py?ref=115c8d287c0e301ed4a89e88b9524977c343ee29",
+          "patch": "@@ -1,10 +0,0 @@\n-#!/usr/bin/env python\n-from distutils.core import setup\n-from catkin_pkg.python_setup import generate_distutils_setup\n-\n-d = generate_distutils_setup()\n-\n-d['packages'] = ['image_geometry']\n-d['package_dir'] = {'' : 'src'}\n-\n-setup(**d)"
         }
       ]
     }

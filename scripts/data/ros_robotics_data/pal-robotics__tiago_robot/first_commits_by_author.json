@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:32:41Z",
+    "fetched_at": "2026-09-24T14:50:43Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "pal-robotics",
-    "repo": "tiago_robot"
+    "repo": "tiago_robot",
+    "refreshed_at": "2026-09-24T14:50:43Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -3653,6 +3655,126 @@
           "raw_url": "https://github.com/pal-robotics/tiago_robot/raw/eb3b1cb646f387e5e2254d778aab1914b5f88e6c/tiago_description%2Furdf%2Ftorso%2Ftorso.urdf.xacro",
           "contents_url": "https://api.github.com/repos/pal-robotics/tiago_robot/contents/tiago_description%2Furdf%2Ftorso%2Ftorso.urdf.xacro?ref=eb3b1cb646f387e5e2254d778aab1914b5f88e6c",
           "patch": "@@ -20,16 +20,24 @@\n                iyy=\"0.15113888533\" iyz=\"-0.00744737659\"\n                izz=\"0.04165307088\" />\n     </inertial>\n+\n+    <visual>\n+      <origin rpy=\"0 0 0\" xyz=\"0.0 0.0 0\" />\n+      <geometry>\n+        <box size=\"0.10 0.22 0.4\"/>\n+      </geometry>\n+    </visual>\n+\n     <collision>\n-      <origin rpy=\"0 0 0\" xyz=\"0.13 0.45 0\" />\n+      <origin rpy=\"0 0 0\" xyz=\"0.0 0.0 0\" />\n       <geometry>\n-        <box size=\"0.20 0.40 0.32\"/>\n+        <box size=\"0.10 0.22 0.4\"/>\n       </geometry>\n     </collision>\n   </link>\n   \n   <joint name=\"${name}_fixed_joint\" type=\"fixed\">\n-    <origin rpy=\"0 0 0\" xyz=\"-0.053 0 0\" />\n+    <origin rpy=\"0 0 0\" xyz=\"0 0 0.3\" />\n     <parent link=\"${parent}_link\" />\n     <child link=\"${name}_fixed_link\" />\n     <axis xyz=\"0 0 0\" />\n@@ -43,10 +51,18 @@\n                iyy=\"0.061658561971383\" iyz=\"-3.14401755382909E-05\"\n                izz=\"0.0376084656328484\" />\n     </inertial>\n+\n+    <visual>\n+      <origin rpy=\"0 0 0\" xyz=\"0 0 -0.35\" />\n+       <geometry>\n+        <box size=\"0.10 0.22 0.7\"/>\n+      </geometry>\n+    </visual>\n+\n     <collision>\n-      <origin rpy=\"0 0 0\" xyz=\"0 -.02 0\" />\n+      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n        <geometry>\n-        <box size=\"0.20 0.40 0.32\"/>\n+        <box size=\"0.10 0.22 0.7\"/>\n       </geometry>\n     </collision>\n   </link>"
+        }
+      ]
+    },
+    {
+      "author": "susannamastromauro",
+      "date": "2026-01-21T15:57:01Z",
+      "sha": "6397e5e19398c8d0ef6be655685cc5d0db5a2af9",
+      "message": "add calibration_tool parameter",
+      "files_changed": 9,
+      "additions": 25,
+      "deletions": 7,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "7345344bd7cfeb23bb53ff1cc6d9f761fe1d7202",
+          "filename": "tiago_bringup/launch/tiago_bringup.launch.py",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 2,
+          "changes": 7,
+          "blob_url": "https://github.com/pal-robotics/tiago_robot/blob/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_bringup%2Flaunch%2Ftiago_bringup.launch.py",
+          "raw_url": "https://github.com/pal-robotics/tiago_robot/raw/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_bringup%2Flaunch%2Ftiago_bringup.launch.py",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_robot/contents/tiago_bringup%2Flaunch%2Ftiago_bringup.launch.py?ref=6397e5e19398c8d0ef6be655685cc5d0db5a2af9",
+          "patch": "@@ -38,7 +38,9 @@ class LaunchArguments(LaunchArgumentsBase):\n     use_sim_time: DeclareLaunchArgument = CommonArgs.use_sim_time\n     is_public_sim: DeclareLaunchArgument = CommonArgs.is_public_sim\n     namespace: DeclareLaunchArgument = CommonArgs.namespace\n-    gazebo_version: DeclareLaunchArgument = CommonArgs.gazebo_version\n+    # gazebo_version: DeclareLaunchArgument = CommonArgs.gazebo_version\n+\n+    calibration_tool: DeclareLaunchArgument = TiagoArgs.calibration_tool\n \n \n def generate_launch_description():\n@@ -114,7 +116,8 @@ def declare_actions(\n             \"namespace\": launch_args.namespace,\n             \"use_sim_time\": launch_args.use_sim_time,\n             \"is_public_sim\": launch_args.is_public_sim,\n-            'gazebo_version': launch_args.gazebo_version,\n+            # 'gazebo_version': launch_args.gazebo_version,\n+            \"calibration_tool\": launch_args.calibration_tool,\n         },\n     )\n "
+        },
+        {
+          "sha": "07ac0bb50b4113894d2c8c393dfdd953e592515d",
+          "filename": "tiago_description/config/tiago_configuration.yaml",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "blob_url": "https://github.com/pal-robotics/tiago_robot/blob/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Fconfig%2Ftiago_configuration.yaml",
+          "raw_url": "https://github.com/pal-robotics/tiago_robot/raw/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Fconfig%2Ftiago_configuration.yaml",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_robot/contents/tiago_description%2Fconfig%2Ftiago_configuration.yaml?ref=6397e5e19398c8d0ef6be655685cc5d0db5a2af9",
+          "patch": "@@ -38,3 +38,7 @@ camera_model:\n   description: 'Head camera model'\n   choices: ['orbbec-astra', 'orbbec-astra-pro', 'asus-xtion', 'no-camera']\n   default_value: 'orbbec-astra'\n+calibration_tool:\n+  description: 'Set to True to include the calibration tool on the gripper'\n+  choices: ['False', 'True']\n+  default_value: 'False'"
+        },
+        {
+          "sha": "b152c0c2ec86da005642b309b0521bcc9be4a05a",
+          "filename": "tiago_description/launch/robot_state_publisher.launch.py",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2,
+          "changes": 6,
+          "blob_url": "https://github.com/pal-robotics/tiago_robot/blob/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Flaunch%2Frobot_state_publisher.launch.py",
+          "raw_url": "https://github.com/pal-robotics/tiago_robot/raw/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Flaunch%2Frobot_state_publisher.launch.py",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_robot/contents/tiago_description%2Flaunch%2Frobot_state_publisher.launch.py?ref=6397e5e19398c8d0ef6be655685cc5d0db5a2af9",
+          "patch": "@@ -47,7 +47,8 @@ class LaunchArguments(LaunchArgumentsBase):\n     use_sim_time: DeclareLaunchArgument = CommonArgs.use_sim_time\n     is_public_sim: DeclareLaunchArgument = CommonArgs.is_public_sim\n     namespace: DeclareLaunchArgument = CommonArgs.namespace\n-    gazebo_version: DeclareLaunchArgument = CommonArgs.gazebo_version\n+    # gazebo_version: DeclareLaunchArgument = CommonArgs.gazebo_version\n+    calibration_tool: DeclareLaunchArgument = TiagoArgs.calibration_tool\n \n \n def generate_launch_description():\n@@ -113,7 +114,8 @@ def create_robot_description_param(context, *args, **kwargs):\n         \"use_sim_time\": read_launch_argument(\"use_sim_time\", context),\n         \"is_public_sim\": read_launch_argument(\"is_public_sim\", context),\n         \"namespace\": read_launch_argument(\"namespace\", context),\n-        'gazebo_version': read_launch_argument('gazebo_version', context),\n+        # 'gazebo_version': read_launch_argument('gazebo_version', context),\n+        'calibration_tool': read_launch_argument('calibration_tool', context),\n     }\n \n     calibration_dir = tempfile.TemporaryDirectory()"
+        },
+        {
+          "sha": "0db4fc9003d0b9bc68ff6a663f239ba89896c43c",
+          "filename": "tiago_description/launch/show.launch.py",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/pal-robotics/tiago_robot/blob/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Flaunch%2Fshow.launch.py",
+          "raw_url": "https://github.com/pal-robotics/tiago_robot/raw/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Flaunch%2Fshow.launch.py",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_robot/contents/tiago_description%2Flaunch%2Fshow.launch.py?ref=6397e5e19398c8d0ef6be655685cc5d0db5a2af9",
+          "patch": "@@ -40,6 +40,8 @@ class LaunchArguments(LaunchArgumentsBase):\n     is_public_sim: DeclareLaunchArgument = CommonArgs.is_public_sim\n     namespace: DeclareLaunchArgument = CommonArgs.namespace\n \n+    calibration_tool: DeclareLaunchArgument = TiagoArgs.calibration_tool\n+\n \n def generate_launch_description():\n \n@@ -72,6 +74,7 @@ def declare_actions(\n             \"namespace\": launch_args.namespace,\n             \"use_sim_time\": launch_args.use_sim_time,\n             \"is_public_sim\": launch_args.is_public_sim,\n+            \"calibration_tool\": launch_args.calibration_tool,\n         },\n     )\n "
+        },
+        {
+          "sha": "df38e2c030702568f98bd8ccf4de4c22c5a39d80",
+          "filename": "tiago_description/module/10_robot_state_publisher.yaml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/pal-robotics/tiago_robot/blob/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Fmodule%2F10_robot_state_publisher.yaml",
+          "raw_url": "https://github.com/pal-robotics/tiago_robot/raw/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Fmodule%2F10_robot_state_publisher.yaml",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_robot/contents/tiago_description%2Fmodule%2F10_robot_state_publisher.yaml?ref=6397e5e19398c8d0ef6be655685cc5d0db5a2af9",
+          "patch": "@@ -7,4 +7,5 @@ robot_state_publisher:\n            end_effector:=@end_effector@\n            ft_sensor:=@ft_sensor@\n            laser_model:=@laser_model@\n-           wrist_model:=@wrist_model@\"\n+           wrist_model:=@wrist_model@\n+           calibration_tool:=@calibration_tool@\""
+        },
+        {
+          "sha": "ed6d92bebd32f32999560f23e496ba6aea3cc295",
+          "filename": "tiago_description/robots/tiago.urdf.xacro",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "blob_url": "https://github.com/pal-robotics/tiago_robot/blob/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Frobots%2Ftiago.urdf.xacro",
+          "raw_url": "https://github.com/pal-robotics/tiago_robot/raw/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Frobots%2Ftiago.urdf.xacro",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_robot/contents/tiago_description%2Frobots%2Ftiago.urdf.xacro?ref=6397e5e19398c8d0ef6be655685cc5d0db5a2af9",
+          "patch": "@@ -59,6 +59,9 @@\n   <!-- false, true -->\n   <xacro:arg name=\"no_safety_eps\" default=\"false\"/>\n \n+  <!-- False, True -->\n+  <xacro:arg name=\"calibration_tool\" default=\"False\" />\n+\n   <!-- Calibration -->\n   <xacro:arg name=\"eye_hand_calibration_dir\" default=\"$(find tiago_description)/urdf/calibration\"/>\n   <xacro:arg name=\"camera_extrinsic_calibration_dir\" default=\"$(find tiago_description)/urdf/calibration\"/>\n@@ -83,6 +86,7 @@\n   <xacro:property name=\"has_thermal_camera\" default=\"$(arg has_thermal_camera)\"/>\n   <xacro:property name=\"has_screen\" value=\"$(arg has_screen)\" />\n   <xacro:property name=\"no_safety_eps\" value=\"$(arg no_safety_eps)\" />\n+  <xacro:property name=\"calibration_tool\" value=\"$(arg calibration_tool)\"/>\n \n   <!-- HW configuration check -->\n   <xacro:if value=\"${base_type not in ['pmb2', 'omni_base']}\">"
+        },
+        {
+          "sha": "ba6d6953dbd714a0ea7a5b79dd7766fde5f2b4ce",
+          "filename": "tiago_description/tiago_description/launch_arguments.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/pal-robotics/tiago_robot/blob/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Ftiago_description%2Flaunch_arguments.py",
+          "raw_url": "https://github.com/pal-robotics/tiago_robot/raw/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Ftiago_description%2Flaunch_arguments.py",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_robot/contents/tiago_description%2Ftiago_description%2Flaunch_arguments.py?ref=6397e5e19398c8d0ef6be655685cc5d0db5a2af9",
+          "patch": "@@ -38,3 +38,4 @@ class TiagoArgs:\n     laser_model: DLA = __arg_creator.get_argument('laser_model')\n     camera_model: DLA = __arg_creator.get_argument('camera_model')\n     has_screen: DLA = __arg_creator.get_argument('has_screen')\n+    calibration_tool: DLA = __arg_creator.get_argument(\"calibration_tool\")"
+        },
+        {
+          "sha": "7a3087ba3b1f43f4f938c86df0835d3b42f57298",
+          "filename": "tiago_description/urdf/calibration/eye_hand_calibration.urdf.xacro",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/pal-robotics/tiago_robot/blob/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Furdf%2Fcalibration%2Feye_hand_calibration.urdf.xacro",
+          "raw_url": "https://github.com/pal-robotics/tiago_robot/raw/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Furdf%2Fcalibration%2Feye_hand_calibration.urdf.xacro",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_robot/contents/tiago_description%2Furdf%2Fcalibration%2Feye_hand_calibration.urdf.xacro?ref=6397e5e19398c8d0ef6be655685cc5d0db5a2af9",
+          "patch": "@@ -32,7 +32,7 @@ limitations under the License.\n   <xacro:property name=\"arm_3_joint_offset\" value=\"0.0\" />\n   <xacro:property name=\"arm_4_joint_offset\" value=\"0.0\" />\n   <xacro:property name=\"arm_5_joint_offset\" value=\"0.0\" />\n-  <xacro:property name=\"arm_6_joint_offset\" value=\"0.0\" />\n+  <xacro:property name=\"arm_6_joint_offset\" value=\"-0.0\" />\n   <xacro:property name=\"arm_7_joint_offset\" value=\"0.0\" />\n   <xacro:property name=\"head_1_joint_offset\" value=\"0.0\" />\n   <xacro:property name=\"head_2_joint_offset\" value=\"0.0\" />"
+        },
+        {
+          "sha": "40658ca1ebc2bcd3c64c1b79bf62eb27afb13341",
+          "filename": "tiago_description/urdf/end_effector/end_effector.urdf.xacro",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/pal-robotics/tiago_robot/blob/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Furdf%2Fend_effector%2Fend_effector.urdf.xacro",
+          "raw_url": "https://github.com/pal-robotics/tiago_robot/raw/6397e5e19398c8d0ef6be655685cc5d0db5a2af9/tiago_description%2Furdf%2Fend_effector%2Fend_effector.urdf.xacro",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_robot/contents/tiago_description%2Furdf%2Fend_effector%2Fend_effector.urdf.xacro?ref=6397e5e19398c8d0ef6be655685cc5d0db5a2af9",
+          "patch": "@@ -37,7 +37,7 @@\n \n     <!-- PAL Gripper -->\n     <xacro:if value=\"${end_effector == 'pal-gripper'}\">\n-      <xacro:pal_gripper parent=\"${parent}\" name=\"${name}\">\n+      <xacro:pal_gripper parent=\"${parent}\" name=\"${name}\" calibration_tool=\"${calibration_tool}\">\n         <origin xyz=\"0 0 0\" rpy=\"${90*deg_to_rad} ${90*deg_to_rad} ${-90*deg_to_rad}\"/>\n       </xacro:pal_gripper>\n     </xacro:if>"
         }
       ]
     }

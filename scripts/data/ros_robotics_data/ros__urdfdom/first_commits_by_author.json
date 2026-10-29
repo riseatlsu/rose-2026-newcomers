@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:54:57Z",
+    "fetched_at": "2026-09-24T14:53:49Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros",
-    "repo": "urdfdom"
+    "repo": "urdfdom",
+    "refreshed_at": "2026-09-24T14:53:49Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -7393,6 +7395,54 @@
           "raw_url": "https://github.com/ros/urdfdom/raw/c30e3247121f976bcdccd31d38285c756f387361/robot_state_publisher%2Fsrc%2Frobot_state_publisher.cpp",
           "contents_url": "https://api.github.com/repos/ros/urdfdom/contents/robot_state_publisher%2Fsrc%2Frobot_state_publisher.cpp?ref=c30e3247121f976bcdccd31d38285c756f387361",
           "patch": "@@ -56,7 +56,7 @@ RobotStatePublisher::RobotStatePublisher(const Tree& tree)\n   solver_.reset(new TreeFkSolverPosFull_recursive(tree_));\n \n   // advertise tf message\n-  tf_publisher_ = n_.advertise<tf::tfMessage>(\"/tf_message\", 5);\n+  tf_publisher_ = n_.advertise<tf::tfMessage>(\"/tf\", 5);\n   tf_msg_.transforms.resize(tree.getNrOfSegments()-1);\n \n   // get the 'real' root segment of the tree, which is the first child of \"root\""
+        }
+      ]
+    },
+    {
+      "author": "Jose Luis Rivero",
+      "date": "2014-03-24T20:34:46Z",
+      "sha": "e35d6f6156c6aa04ab6639ec57f49616b12b731a",
+      "message": "Fix soname versions",
+      "files_changed": 1,
+      "additions": 4,
+      "deletions": 4,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "7ce2429dda6a49c374becab0fdf2cfbb3c9ad0ae",
+          "filename": "urdf_parser/CMakeLists.txt",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/ros/urdfdom/blob/e35d6f6156c6aa04ab6639ec57f49616b12b731a/urdf_parser%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros/urdfdom/raw/e35d6f6156c6aa04ab6639ec57f49616b12b731a/urdf_parser%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros/urdfdom/contents/urdf_parser%2FCMakeLists.txt?ref=e35d6f6156c6aa04ab6639ec57f49616b12b731a",
+          "patch": "@@ -2,19 +2,19 @@ include_directories(include)\n \n add_library(urdfdom_world SHARED src/pose.cpp src/model.cpp src/link.cpp src/joint.cpp src/world.cpp)\n target_link_libraries(urdfdom_world ${tinyxml_libraries} ${console_bridge_LIBRARIES} ${Boost_LIBRARIES})\n-set_target_properties(urdfdom_world PROPERTIES SOVERSION 0.2)\n+set_target_properties(urdfdom_world PROPERTIES SOVERSION 0.3)\n \n add_library(urdfdom_model SHARED src/pose.cpp src/model.cpp src/link.cpp src/joint.cpp)\n target_link_libraries(urdfdom_model ${tinyxml_libraries} ${console_bridge_LIBRARIES} ${Boost_LIBRARIES})\n-set_target_properties(urdfdom_model PROPERTIES SOVERSION 0.2)\n+set_target_properties(urdfdom_model PROPERTIES SOVERSION 0.3)\n \n add_library(urdfdom_sensor SHARED src/urdf_sensor.cpp)\n target_link_libraries(urdfdom_sensor urdfdom_model ${tinyxml_libraries} ${console_bridge_LIBRARIES} ${Boost_LIBRARIES})\n-set_target_properties(urdfdom_sensor PROPERTIES SOVERSION 0.2)\n+set_target_properties(urdfdom_sensor PROPERTIES SOVERSION 0.3)\n \n add_library(urdfdom_model_state SHARED src/urdf_model_state.cpp src/twist.cpp)\n target_link_libraries(urdfdom_model_state ${tinyxml_libraries} ${console_bridge_LIBRARIES} ${Boost_LIBRARIES})\n-set_target_properties(urdfdom_model_state PROPERTIES SOVERSION 0.2)\n+set_target_properties(urdfdom_model_state PROPERTIES SOVERSION 0.3)\n \n # --------------------------------\n "
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2015-12-09T18:40:17Z",
+      "sha": "7cbdd683e59dbee5f28ed2096b1a8aeabb132365",
+      "message": "Merge pull request #67 from robotology-dependencies/extendedTestGetSetRPY\n\n[test] add extended tests for pose::get/setRPY",
+      "files_changed": 1,
+      "additions": 59,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "6a20bdd82ec04bbec3e8bd0e12c6dc4af8de955d",
+          "filename": "urdf_parser/test/urdf_unit_test.cpp",
+          "status": "modified",
+          "additions": 59,
+          "deletions": 1,
+          "changes": 60,
+          "blob_url": "https://github.com/ros/urdfdom/blob/7cbdd683e59dbee5f28ed2096b1a8aeabb132365/urdf_parser%2Ftest%2Furdf_unit_test.cpp",
+          "raw_url": "https://github.com/ros/urdfdom/raw/7cbdd683e59dbee5f28ed2096b1a8aeabb132365/urdf_parser%2Ftest%2Furdf_unit_test.cpp",
+          "contents_url": "https://api.github.com/repos/ros/urdfdom/contents/urdf_parser%2Ftest%2Furdf_unit_test.cpp?ref=7cbdd683e59dbee5f28ed2096b1a8aeabb132365",
+          "patch": "@@ -1,7 +1,8 @@\n-#include \"urdf_parser/urdf_parser.h\"\n+#include \"urdf_model/pose.h\"\n #include <iostream>\n #include <iomanip>\n #include <cmath>\n+#include <vector>\n \n // the name of our test module\n #define BOOST_TEST_MODULE URDF_UNIT_TEST\n@@ -56,10 +57,67 @@ void check_get_set_rpy_is_idempotent(double x, double y, double z, double w)\n   BOOST_CHECK(quat_are_near(rot0, rot1));\n }\n \n+void check_get_set_rpy_is_idempotent_from_rpy(double r, double p, double y)\n+{\n+  urdf::Rotation rot0;\n+  rot0.setFromRPY(r, p, y);\n+  double roll, pitch, yaw;\n+  rot0.getRPY(roll, pitch, yaw);\n+  urdf::Rotation rot1;\n+  rot1.setFromRPY(roll, pitch, yaw);\n+  bool ok = quat_are_near(rot0, rot1);\n+  if (!ok) {\n+    std::cout << \"initial rpy: \" << r << \" \" << p << \" \" << y << \"\\n\"\n+              << \"before  \" << rot0 << \"\\n\"\n+              << \"after   \" << rot1 << \"\\n\"\n+              << \"ok      \" << ok << \"\\n\";\n+  }\n+  BOOST_CHECK(ok);\n+}\n+\n BOOST_AUTO_TEST_CASE(test_rotation_get_set_rpy_idempotent)\n {\n   double x0 = 0.5, y0 = -0.5, z0 = 0.5,  w0 = 0.5;\n   check_get_set_rpy_is_idempotent(x0, y0, z0, w0);\n   double delta = 2.2e-8;\n   check_get_set_rpy_is_idempotent(x0, y0, z0+delta, w0-delta);\n+\n+  // Checking consistency (in quaternion space) of set/get rpy\n+  check_get_set_rpy_is_idempotent_from_rpy(0.0,-M_PI/2,0.0);\n+\n+\n+  // More complete consistency check of set/get rpy\n+  // We define a list of angles (some totally random,\n+  // some instead are cornercase such as 0.0 or M_PI).\n+  // Then we check the consistency for all possible\n+  // permutations with repetition (nrOfAngles^3)\n+  std::vector<double> testAngles;\n+  testAngles.push_back(0.0);\n+  testAngles.push_back(M_PI/4);\n+  testAngles.push_back(M_PI/3);\n+  testAngles.push_back(M_PI/2);\n+  testAngles.push_back(M_PI);\n+  testAngles.push_back(-M_PI/4);\n+  testAngles.push_back(-M_PI/3);\n+  testAngles.push_back(-M_PI/2);\n+  testAngles.push_back(-M_PI);\n+  testAngles.push_back(1.0);\n+  testAngles.push_back(1.5);\n+  testAngles.push_back(2.0);\n+  testAngles.push_back(-1.0);\n+  testAngles.push_back(-1.5);\n+  testAngles.push_back(-2.0);\n+\n+  for(size_t rIdx = 0; rIdx < testAngles.size(); rIdx++ ) {\n+    for(size_t pIdx = 0; pIdx < testAngles.size(); pIdx++ ) {\n+      for(size_t yIdx = 0; yIdx < testAngles.size(); yIdx++ ) {\n+            check_get_set_rpy_is_idempotent_from_rpy(testAngles[rIdx],\n+                                                     testAngles[pIdx],\n+                                                     testAngles[yIdx]);\n+      }\n+    }\n+  }\n+\n+\n+\n }"
         }
       ]
     }

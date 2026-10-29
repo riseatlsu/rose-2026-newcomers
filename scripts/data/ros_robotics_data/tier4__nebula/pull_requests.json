@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T22:33:14Z",
+    "fetched_at": "2026-10-12T15:02:13Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "tier4",
@@ -8,6 +8,796 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4806464716,
+      "number": 498,
+      "state": "open",
+      "title": "fix(nebula_hesai): register the UDP receiver thread with the CIE thread configurator again",
+      "created_at": "2026-10-09T22:19:33Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "atsushi421"
+    },
+    {
+      "id": 4675796621,
+      "number": 497,
+      "state": "closed",
+      "title": "chore: release v1.3.0",
+      "created_at": "2026-09-29T10:19:30Z",
+      "closed_at": "2026-09-29T10:32:58Z",
+      "merged_at": "2026-09-29T10:32:58Z",
+      "user": "drwnz"
+    },
+    {
+      "id": 4673815631,
+      "number": 496,
+      "state": "closed",
+      "title": "chore(nebula_core_ros): sync agnocast_wrapper from autoware_core",
+      "created_at": "2026-09-29T07:08:27Z",
+      "closed_at": "2026-09-29T07:27:37Z",
+      "merged_at": "2026-09-29T07:27:37Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4564132760,
+      "number": 495,
+      "state": "closed",
+      "title": "chore(nebula_core_ros): follow upstream's agnocast_wrapper layout",
+      "created_at": "2026-09-18T00:27:00Z",
+      "closed_at": "2026-09-28T10:20:23Z",
+      "merged_at": "2026-09-28T10:20:23Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4559133588,
+      "number": 494,
+      "state": "closed",
+      "title": "fix(nebula_core_ros): build the synced agnocast_wrapper Node implementation",
+      "created_at": "2026-09-17T13:46:07Z",
+      "closed_at": "2026-09-28T07:33:19Z",
+      "merged_at": "2026-09-28T07:33:19Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4532169477,
+      "number": 493,
+      "state": "closed",
+      "title": "fix(nebula_hesai_decoders): drop scans whose timestamp was never set",
+      "created_at": "2026-09-15T01:01:45Z",
+      "closed_at": "2026-09-16T06:45:47Z",
+      "merged_at": "2026-09-16T06:45:47Z",
+      "user": "ogrex"
+    },
+    {
+      "id": 4526307688,
+      "number": 492,
+      "state": "open",
+      "title": "fix(common): replace deprecated std::is_pod_v with non-deprecated traits",
+      "created_at": "2026-09-14T12:25:05Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mojomex"
+    },
+    {
+      "id": 4184273344,
+      "number": 487,
+      "state": "open",
+      "title": "build(deps): bump peter-evans/find-comment from 3 to 4",
+      "created_at": "2026-08-01T14:52:31Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4184272998,
+      "number": 486,
+      "state": "open",
+      "title": "build(deps): bump styfle/cancel-workflow-action from 0.11.0 to 0.13.1",
+      "created_at": "2026-08-01T14:52:27Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4184272887,
+      "number": 485,
+      "state": "open",
+      "title": "build(deps): bump peter-evans/create-or-update-comment from 3 to 5",
+      "created_at": "2026-08-01T14:52:25Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4184272751,
+      "number": 484,
+      "state": "open",
+      "title": "build(deps): bump dorny/paths-filter from 3 to 4",
+      "created_at": "2026-08-01T14:52:22Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4173945135,
+      "number": 483,
+      "state": "closed",
+      "title": "chore: sync files",
+      "created_at": "2026-07-31T00:21:06Z",
+      "closed_at": "2026-09-17T13:01:50Z",
+      "merged_at": "2026-09-17T13:01:50Z",
+      "user": "tier4-nebula-app[bot]"
+    },
+    {
+      "id": 4166699401,
+      "number": 482,
+      "state": "closed",
+      "title": "chore: release v1.2.0",
+      "created_at": "2026-07-30T05:43:10Z",
+      "closed_at": "2026-07-30T06:10:08Z",
+      "merged_at": "2026-07-30T06:10:08Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 4157881975,
+      "number": 481,
+      "state": "closed",
+      "title": "chore(build_depends): update agnocast to 2.3.5",
+      "created_at": "2026-07-29T06:43:34Z",
+      "closed_at": "2026-07-29T07:06:43Z",
+      "merged_at": "2026-07-29T07:06:43Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4156090801,
+      "number": 480,
+      "state": "closed",
+      "title": "chore: sync files",
+      "created_at": "2026-07-29T00:19:36Z",
+      "closed_at": "2026-07-30T04:45:36Z",
+      "merged_at": "2026-07-30T04:45:36Z",
+      "user": "tier4-nebula-app[bot]"
+    },
+    {
+      "id": 4147821607,
+      "number": 479,
+      "state": "closed",
+      "title": "build(deps): bump actions/checkout from 3 to 7",
+      "created_at": "2026-07-28T03:02:45Z",
+      "closed_at": "2026-07-28T06:43:42Z",
+      "merged_at": "2026-07-28T06:43:42Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4147821239,
+      "number": 478,
+      "state": "closed",
+      "title": "build(deps): bump actions/setup-python from 5 to 7",
+      "created_at": "2026-07-28T03:02:39Z",
+      "closed_at": "2026-07-28T06:44:14Z",
+      "merged_at": "2026-07-28T06:44:14Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4147821021,
+      "number": 477,
+      "state": "closed",
+      "title": "build(deps): bump actions/upload-artifact from 4 to 7",
+      "created_at": "2026-07-28T03:02:36Z",
+      "closed_at": "2026-07-28T06:48:52Z",
+      "merged_at": "2026-07-28T06:48:52Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4147820814,
+      "number": 476,
+      "state": "closed",
+      "title": "build(deps): bump actions/deploy-pages from 4 to 5",
+      "created_at": "2026-07-28T03:02:32Z",
+      "closed_at": "2026-07-28T06:42:52Z",
+      "merged_at": "2026-07-28T06:42:52Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4147101555,
+      "number": 475,
+      "state": "closed",
+      "title": "chore: sync files",
+      "created_at": "2026-07-28T00:18:37Z",
+      "closed_at": "2026-07-28T03:01:33Z",
+      "merged_at": "2026-07-28T03:01:33Z",
+      "user": "tier4-nebula-app[bot]"
+    },
+    {
+      "id": 4130264633,
+      "number": 474,
+      "state": "closed",
+      "title": "chore: sync files",
+      "created_at": "2026-07-25T00:21:01Z",
+      "closed_at": "2026-07-27T03:30:17Z",
+      "merged_at": "2026-07-27T03:30:17Z",
+      "user": "tier4-nebula-app[bot]"
+    },
+    {
+      "id": 4120897918,
+      "number": 473,
+      "state": "closed",
+      "title": "chore: sync files",
+      "created_at": "2026-07-24T00:18:24Z",
+      "closed_at": "2026-07-24T05:32:18Z",
+      "merged_at": "2026-07-24T05:32:18Z",
+      "user": "tier4-nebula-app[bot]"
+    },
+    {
+      "id": 4120449701,
+      "number": 472,
+      "state": "closed",
+      "title": "ci(sync-files): name synced agnocast_wrapper umbrella nebula_agnocast_wrapper.hpp",
+      "created_at": "2026-07-23T22:32:57Z",
+      "closed_at": "2026-07-24T02:14:01Z",
+      "merged_at": "2026-07-24T02:14:01Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4114851383,
+      "number": 471,
+      "state": "closed",
+      "title": "chore: sync files",
+      "created_at": "2026-07-23T08:15:35Z",
+      "closed_at": "2026-07-23T09:09:53Z",
+      "merged_at": "2026-07-23T09:09:53Z",
+      "user": "tier4-nebula-app[bot]"
+    },
+    {
+      "id": 4113767102,
+      "number": 470,
+      "state": "closed",
+      "title": "feat(nebula_hesai): migrate HesaiRosWrapper to agnocast_wrapper::Node (Method 2)",
+      "created_at": "2026-07-23T04:52:11Z",
+      "closed_at": "2026-07-27T03:47:47Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 4113766998,
+      "number": 469,
+      "state": "closed",
+      "title": "feat(nebula_core_ros): make SyncToolingWorker compatible with agnocast_wrapper::Node",
+      "created_at": "2026-07-23T04:52:09Z",
+      "closed_at": "2026-07-29T09:13:58Z",
+      "merged_at": "2026-07-29T09:13:58Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4113030634,
+      "number": 468,
+      "state": "closed",
+      "title": "ci(sync-files): preserve Nebula linter customizations during sync",
+      "created_at": "2026-07-23T01:58:58Z",
+      "closed_at": "2026-07-23T07:07:56Z",
+      "merged_at": "2026-07-23T07:07:56Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 4112720770,
+      "number": 467,
+      "state": "closed",
+      "title": "feat(agnocast_wrapper): adopt synced agnocast_wrapper core, retire hand-written wrapper (Stage 2)",
+      "created_at": "2026-07-23T00:32:28Z",
+      "closed_at": "2026-07-24T04:15:20Z",
+      "merged_at": "2026-07-24T04:15:20Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4112720105,
+      "number": 466,
+      "state": "closed",
+      "title": "ci(sync-files): sync agnocast_wrapper core headers from autoware.core (Stage 1: groundwork)",
+      "created_at": "2026-07-23T00:32:15Z",
+      "closed_at": "2026-07-23T01:21:28Z",
+      "merged_at": "2026-07-23T01:21:28Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 4107472613,
+      "number": 464,
+      "state": "closed",
+      "title": "fix(nebula_hesai): guard sensor setup with try/catch and retry",
+      "created_at": "2026-07-22T10:55:58Z",
+      "closed_at": "2026-07-28T08:00:07Z",
+      "merged_at": "2026-07-28T08:00:07Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 4106521454,
+      "number": 463,
+      "state": "closed",
+      "title": "fix(nebula_hesai): remove throwaway thread+join in check_and_set_config",
+      "created_at": "2026-07-22T08:31:05Z",
+      "closed_at": "2026-07-28T07:59:37Z",
+      "merged_at": "2026-07-28T07:59:37Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 4097472934,
+      "number": 462,
+      "state": "closed",
+      "title": "ci: distribute lint-autoware-system-design-format via sync-files",
+      "created_at": "2026-07-21T07:26:37Z",
+      "closed_at": "2026-07-23T09:23:29Z",
+      "merged_at": "2026-07-23T09:23:29Z",
+      "user": "technolojin"
+    },
+    {
+      "id": 4023880733,
+      "number": 461,
+      "state": "closed",
+      "title": "Fix/ouster os128 timestamp socket buffer",
+      "created_at": "2026-07-09T17:35:27Z",
+      "closed_at": "2026-07-09T17:35:57Z",
+      "merged_at": null,
+      "user": "guthabharadwaj"
+    },
+    {
+      "id": 3984041223,
+      "number": 460,
+      "state": "closed",
+      "title": "feat(nebula_core, nebula_hesai): register hesai LiDAR packet threads with cie_thread_configurator",
+      "created_at": "2026-07-03T07:04:55Z",
+      "closed_at": "2026-07-09T05:26:50Z",
+      "merged_at": "2026-07-09T05:26:50Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3960324387,
+      "number": 459,
+      "state": "closed",
+      "title": "feat(scripts): add inventory info retrieval to hesai_config.py",
+      "created_at": "2026-06-30T03:47:51Z",
+      "closed_at": "2026-07-01T06:53:24Z",
+      "merged_at": "2026-07-01T06:53:24Z",
+      "user": "h-ohta"
+    },
+    {
+      "id": 3932725710,
+      "number": 458,
+      "state": "closed",
+      "title": "feat(continental_ars548_ros_wrapper): migrate ContinentalARS548RosWrapper to agnocast_wrapper::Node",
+      "created_at": "2026-06-25T05:11:56Z",
+      "closed_at": "2026-07-27T03:47:50Z",
+      "merged_at": null,
+      "user": "Koichi98"
+    },
+    {
+      "id": 3932721142,
+      "number": 457,
+      "state": "closed",
+      "title": "feat(nebula_core_ros): templatize NodeT of `nebula_core_ros`",
+      "created_at": "2026-06-25T05:10:34Z",
+      "closed_at": "2026-07-13T05:49:54Z",
+      "merged_at": "2026-07-13T05:49:54Z",
+      "user": "Koichi98"
+    },
+    {
+      "id": 3894650146,
+      "number": 456,
+      "state": "open",
+      "title": "feat(Ouster): add ouster lidar support",
+      "created_at": "2026-06-18T21:51:12Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Samahu"
+    },
+    {
+      "id": 3866276670,
+      "number": 455,
+      "state": "open",
+      "title": "Add script to export NebulaPacket topics from ROS2 bags to PCAP",
+      "created_at": "2026-06-15T08:36:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "manato"
+    },
+    {
+      "id": 3866117980,
+      "number": 454,
+      "state": "closed",
+      "title": "Add nebula_rosbag_to_pcap.py to export NebulaPacket topics from ROS 2 bags to PCAP",
+      "created_at": "2026-06-15T08:10:48Z",
+      "closed_at": "2026-06-15T11:51:30Z",
+      "merged_at": null,
+      "user": "manato"
+    },
+    {
+      "id": 3848299564,
+      "number": 453,
+      "state": "open",
+      "title": "feat: vendor neutral common contracts",
+      "created_at": "2026-06-11T15:07:08Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "drwnz"
+    },
+    {
+      "id": 3848259016,
+      "number": 451,
+      "state": "open",
+      "title": "test: runtime common return mode",
+      "created_at": "2026-06-11T15:02:14Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "drwnz"
+    },
+    {
+      "id": 3816369639,
+      "number": 450,
+      "state": "open",
+      "title": "feat(nebula_core): vendor neutral runtime interface",
+      "created_at": "2026-06-06T16:16:18Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "drwnz"
+    },
+    {
+      "id": 3793575099,
+      "number": 449,
+      "state": "closed",
+      "title": "chore: release v1.1.1",
+      "created_at": "2026-06-03T07:33:48Z",
+      "closed_at": "2026-06-03T08:15:52Z",
+      "merged_at": "2026-06-03T08:15:52Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 3788967805,
+      "number": 448,
+      "state": "open",
+      "title": "chore: change reliable QoS settings ",
+      "created_at": "2026-06-02T14:46:59Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "shmpwk"
+    },
+    {
+      "id": 3747795240,
+      "number": 447,
+      "state": "closed",
+      "title": "fix(nebula_agnocast_wrapper): add agnocast intra process subscription count",
+      "created_at": "2026-05-26T11:21:10Z",
+      "closed_at": "2026-05-28T02:52:55Z",
+      "merged_at": "2026-05-28T02:52:55Z",
+      "user": "kobayu858"
+    },
+    {
+      "id": 3746969621,
+      "number": 446,
+      "state": "closed",
+      "title": "build: add ros_testing as buildtool/test_depend",
+      "created_at": "2026-05-26T08:46:59Z",
+      "closed_at": "2026-06-11T08:11:05Z",
+      "merged_at": "2026-06-11T08:11:05Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 3698859206,
+      "number": 444,
+      "state": "closed",
+      "title": "fix: update port configurations for ARS548",
+      "created_at": "2026-05-18T00:53:27Z",
+      "closed_at": "2026-05-21T01:57:39Z",
+      "merged_at": null,
+      "user": "Naophis"
+    },
+    {
+      "id": 3663304725,
+      "number": 442,
+      "state": "open",
+      "title": "ci(pre-commit): autoupdate",
+      "created_at": "2026-05-11T17:15:14Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "pre-commit-ci[bot]"
+    },
+    {
+      "id": 3565024075,
+      "number": 441,
+      "state": "closed",
+      "title": "fix(nebula_velodyne): fix inconsistent angle units in phase_diff logic",
+      "created_at": "2026-04-22T03:03:35Z",
+      "closed_at": "2026-04-24T02:57:36Z",
+      "merged_at": "2026-04-24T02:57:36Z",
+      "user": "koji-oka-fsi"
+    },
+    {
+      "id": 3563806876,
+      "number": 440,
+      "state": "open",
+      "title": "feat(ouster): add native Ouster lidar driver",
+      "created_at": "2026-04-21T20:03:56Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "guthabharadwaj"
+    },
+    {
+      "id": 3554369481,
+      "number": 439,
+      "state": "closed",
+      "title": "style(seyond): apply pre-commit formatting to pcap replay script",
+      "created_at": "2026-04-20T07:31:36Z",
+      "closed_at": "2026-04-20T08:14:46Z",
+      "merged_at": null,
+      "user": "otenim"
+    },
+    {
+      "id": 3551113518,
+      "number": 438,
+      "state": "closed",
+      "title": "fix(seyond): use correct rosdep key for nlohmann_json",
+      "created_at": "2026-04-19T02:43:41Z",
+      "closed_at": "2026-04-20T14:28:25Z",
+      "merged_at": "2026-04-20T14:28:25Z",
+      "user": "otenim"
+    },
+    {
+      "id": 3538719109,
+      "number": 437,
+      "state": "open",
+      "title": "ci: fix Agnocast CI",
+      "created_at": "2026-04-16T09:59:02Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mojomex"
+    },
+    {
+      "id": 3520166837,
+      "number": 436,
+      "state": "closed",
+      "title": "feat(Ouster): implement nebula's Ouster port as a submodule",
+      "created_at": "2026-04-12T20:54:14Z",
+      "closed_at": "2026-06-18T21:51:50Z",
+      "merged_at": null,
+      "user": "Samahu"
+    },
+    {
+      "id": 3511130514,
+      "number": 435,
+      "state": "open",
+      "title": "feat(nebula_hesai): soft-reset Hesai sensor on FuSa errors",
+      "created_at": "2026-04-09T22:51:32Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mojomex"
+    },
+    {
+      "id": 3497434466,
+      "number": 434,
+      "state": "open",
+      "title": "docs: add release guide to documentation",
+      "created_at": "2026-04-07T10:53:31Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mojomex"
+    },
+    {
+      "id": 3495519863,
+      "number": 433,
+      "state": "closed",
+      "title": "Add support for Ouster Lidars",
+      "created_at": "2026-04-07T00:19:08Z",
+      "closed_at": "2026-04-13T00:32:50Z",
+      "merged_at": null,
+      "user": "Samahu"
+    },
+    {
+      "id": 3492288553,
+      "number": 432,
+      "state": "closed",
+      "title": "chore: catkin_generate_changelog --all",
+      "created_at": "2026-04-06T08:56:51Z",
+      "closed_at": "2026-04-06T09:03:11Z",
+      "merged_at": "2026-04-06T09:03:11Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 3476889477,
+      "number": 431,
+      "state": "closed",
+      "title": "ci: exclude unit test code from coverage",
+      "created_at": "2026-04-01T12:08:11Z",
+      "closed_at": "2026-04-01T12:25:29Z",
+      "merged_at": "2026-04-01T12:25:29Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 3476888679,
+      "number": 430,
+      "state": "closed",
+      "title": "refactor(nebula_core_hw_interfaces): flatten obsolete include path",
+      "created_at": "2026-04-01T12:07:59Z",
+      "closed_at": "2026-04-02T08:50:12Z",
+      "merged_at": "2026-04-02T08:50:12Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 3472879813,
+      "number": 429,
+      "state": "open",
+      "title": "test: cover nebula_velodyne_common calibration",
+      "created_at": "2026-03-31T16:12:35Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mojomex"
+    },
+    {
+      "id": 3472879077,
+      "number": 428,
+      "state": "open",
+      "title": "test: cover nebula_robosense_common parser",
+      "created_at": "2026-03-31T16:12:23Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mojomex"
+    },
+    {
+      "id": 3472878093,
+      "number": 427,
+      "state": "open",
+      "title": "test: cover nebula_hesai_common helpers",
+      "created_at": "2026-03-31T16:12:07Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mojomex"
+    },
+    {
+      "id": 3452680421,
+      "number": 426,
+      "state": "closed",
+      "title": "Revert \"ci: fix agnocast ci\"",
+      "created_at": "2026-03-26T17:08:02Z",
+      "closed_at": "2026-03-26T17:08:44Z",
+      "merged_at": "2026-03-26T17:08:44Z",
+      "user": "drwnz"
+    },
+    {
+      "id": 3445142098,
+      "number": 425,
+      "state": "open",
+      "title": "test: increase nebula_core_common unit coverage",
+      "created_at": "2026-03-25T13:15:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mojomex"
+    },
+    {
+      "id": 3432943920,
+      "number": 424,
+      "state": "open",
+      "title": "fix(udp): detect silent SO_RCVBUF clamping by kernel",
+      "created_at": "2026-03-23T09:16:28Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3418733040,
+      "number": 423,
+      "state": "closed",
+      "title": "build: revert \"chore: remove sync_tooling_msgs repo as apt package now exists (#419)\"",
+      "created_at": "2026-03-19T07:38:41Z",
+      "closed_at": "2026-03-19T07:39:58Z",
+      "merged_at": "2026-03-19T07:39:58Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 3418588254,
+      "number": 422,
+      "state": "closed",
+      "title": "ci: fix agnocast ci",
+      "created_at": "2026-03-19T06:52:35Z",
+      "closed_at": "2026-03-25T17:16:35Z",
+      "merged_at": "2026-03-25T17:16:35Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 3418460938,
+      "number": 421,
+      "state": "open",
+      "title": "feat(hesai): add CUDA-accelerated point cloud decoder",
+      "created_at": "2026-03-19T06:07:41Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "k1832"
+    },
+    {
+      "id": 3414093885,
+      "number": 420,
+      "state": "closed",
+      "title": "chore: bump agnocast from 2.1.2 to 2.3.1",
+      "created_at": "2026-03-18T10:32:47Z",
+      "closed_at": "2026-03-19T06:43:41Z",
+      "merged_at": "2026-03-19T06:43:41Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3409457951,
+      "number": 419,
+      "state": "closed",
+      "title": "chore: remove sync_tooling_msgs repo as apt package now exists",
+      "created_at": "2026-03-17T12:58:25Z",
+      "closed_at": "2026-03-19T05:35:53Z",
+      "merged_at": "2026-03-19T05:35:53Z",
+      "user": "mojomex"
+    },
+    {
+      "id": 3407034263,
+      "number": 418,
+      "state": "closed",
+      "title": "feat(nebula_continental, nebula_hesai): apply agnocast_components for CIE",
+      "created_at": "2026-03-17T00:29:30Z",
+      "closed_at": "2026-03-27T03:01:12Z",
+      "merged_at": "2026-03-27T03:01:12Z",
+      "user": "atsushi421"
+    },
+    {
+      "id": 3405587749,
+      "number": 417,
+      "state": "closed",
+      "title": "ci(pre-commit): autoupdate",
+      "created_at": "2026-03-16T17:22:31Z",
+      "closed_at": "2026-04-30T15:08:21Z",
+      "merged_at": "2026-04-30T15:08:21Z",
+      "user": "pre-commit-ci[bot]"
+    },
+    {
+      "id": 3375952771,
+      "number": 416,
+      "state": "closed",
+      "title": "ci: add GitHub Actions workflow for linting Autoware system design format",
+      "created_at": "2026-03-09T23:38:12Z",
+      "closed_at": "2026-04-06T23:04:40Z",
+      "merged_at": null,
+      "user": "technolojin"
+    },
+    {
+      "id": 3374575557,
+      "number": 415,
+      "state": "closed",
+      "title": "ci(pre-commit): autoupdate",
+      "created_at": "2026-03-09T17:25:53Z",
+      "closed_at": "2026-03-12T05:33:52Z",
+      "merged_at": "2026-03-12T05:33:52Z",
+      "user": "pre-commit-ci[bot]"
+    },
+    {
+      "id": 3358707499,
+      "number": 414,
+      "state": "closed",
+      "title": "feat: system designer service fields",
+      "created_at": "2026-03-05T13:06:29Z",
+      "closed_at": "2026-03-06T01:59:30Z",
+      "merged_at": "2026-03-06T01:59:30Z",
+      "user": "isamu-takagi"
+    },
+    {
+      "id": 3345218038,
+      "number": 413,
+      "state": "closed",
+      "title": "ci(pre-commit): autoupdate",
+      "created_at": "2026-03-02T17:24:25Z",
+      "closed_at": "2026-03-03T00:28:49Z",
+      "merged_at": "2026-03-03T00:28:49Z",
+      "user": "pre-commit-ci[bot]"
+    },
+    {
+      "id": 3331526570,
+      "number": 412,
+      "state": "open",
+      "title": "feat: support of Hesai FT120 sensor",
+      "created_at": "2026-02-26T15:16:36Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mgiardino-be"
+    },
     {
       "id": 3316950929,
       "number": 411,
@@ -71,21 +861,21 @@
     {
       "id": 3274456868,
       "number": 404,
-      "state": "open",
+      "state": "closed",
       "title": "feat: implement autoware system designer v0.2.15",
       "created_at": "2026-02-12T04:26:17Z",
-      "closed_at": null,
+      "closed_at": "2026-03-06T01:11:10Z",
       "merged_at": null,
       "user": "technolojin"
     },
     {
       "id": 3274454108,
       "number": 403,
-      "state": "open",
+      "state": "closed",
       "title": "feat: implement autoware system designer",
       "created_at": "2026-02-12T04:24:37Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-06T23:04:15Z",
+      "merged_at": "2026-04-06T23:04:15Z",
       "user": "technolojin"
     },
     {
@@ -101,11 +891,11 @@
     {
       "id": 3203207720,
       "number": 401,
-      "state": "open",
+      "state": "closed",
       "title": "chore: remove PCL dependency",
       "created_at": "2026-01-23T12:58:14Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-17T12:26:16Z",
+      "merged_at": "2026-03-17T12:26:16Z",
       "user": "mojomex"
     },
     {
@@ -251,11 +1041,11 @@
     {
       "id": 3117313967,
       "number": 386,
-      "state": "open",
+      "state": "closed",
       "title": "feat(nebula_core): remove transport drivers dependency, replace with local implementations",
       "created_at": "2025-12-19T11:31:00Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-17T06:21:38Z",
+      "merged_at": "2026-03-17T06:21:38Z",
       "user": "drwnz"
     },
     {
@@ -291,11 +1081,11 @@
     {
       "id": 3067604392,
       "number": 382,
-      "state": "open",
+      "state": "closed",
       "title": "feat(nebula_sample): add sample sensor package as template",
       "created_at": "2025-12-03T14:12:16Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-31T12:17:37Z",
+      "merged_at": "2026-03-31T12:17:37Z",
       "user": "drwnz"
     },
     {
@@ -331,10 +1121,10 @@
     {
       "id": 3046512970,
       "number": 378,
-      "state": "open",
+      "state": "closed",
       "title": "test: more unit tests",
       "created_at": "2025-11-26T07:46:05Z",
-      "closed_at": null,
+      "closed_at": "2026-04-01T10:00:15Z",
       "merged_at": null,
       "user": "mojomex"
     },
@@ -512,7 +1302,7 @@
       "id": 2860128169,
       "number": 360,
       "state": "open",
-      "title": "fix(nebula_hw_interfaces_hesai): correct ptp config format for at128 tcp api",
+      "title": "fix(nebula_hw_interfaces_hesai): correct ptp config format for AT128P tcp api",
       "created_at": "2025-09-25T10:32:22Z",
       "closed_at": null,
       "merged_at": null,
@@ -2626,7 +3416,7 @@
       "created_at": "2024-02-04T01:34:00Z",
       "closed_at": "2024-02-05T04:14:57Z",
       "merged_at": "2024-02-05T04:14:57Z",
-      "user": "felixf4xu"
+      "user": "felixfeixu"
     },
     {
       "id": 1708751494,
@@ -2931,11 +3721,11 @@
     {
       "id": 1511180769,
       "number": 74,
-      "state": "open",
+      "state": "closed",
       "title": "chore: sync files",
       "created_at": "2023-09-12T00:03:20Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-07-23T07:26:52Z",
+      "merged_at": "2026-07-23T07:26:52Z",
       "user": "tier4-nebula-app[bot]"
     },
     {

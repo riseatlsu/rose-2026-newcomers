@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:51:02Z",
+    "fetched_at": "2026-09-24T14:49:31Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "AutoAPMS",
-    "repo": "auto-apms"
+    "repo": "auto-apms",
+    "refreshed_at": "2026-09-24T14:49:31Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1446,6 +1448,17 @@
           "patch": "@@ -0,0 +1,7 @@\n+# Request\n+string xml_data\n+string tree_id\n+---\n+# Response\n+bool success\n+string error_message"
         }
       ]
+    },
+    {
+      "author": "Copilot",
+      "date": "2026-03-06T13:24:13Z",
+      "sha": "1dc3929c9803a795cec8bd586ea12fcfc553f412",
+      "message": "Initial plan",
+      "files_changed": 0,
+      "additions": 0,
+      "deletions": 0,
+      "commit_type": "other",
+      "files": []
     }
   ]
 }

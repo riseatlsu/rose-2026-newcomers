@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:35:54Z",
+    "fetched_at": "2026-09-24T14:53:32Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "PickNikRobotics",
-    "repo": "RSL"
+    "repo": "RSL",
+    "refreshed_at": "2026-09-24T14:53:32Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -351,6 +353,102 @@
           "raw_url": "https://github.com/PickNikRobotics/RSL/raw/c8332f5c126d8b9b718ca831f13e7526d33e3eee/tests%2FCMakeLists.txt",
           "contents_url": "https://api.github.com/repos/PickNikRobotics/RSL/contents/tests%2FCMakeLists.txt?ref=c8332f5c126d8b9b718ca831f13e7526d33e3eee",
           "patch": "@@ -1,7 +1,7 @@\n list(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)\n \n find_package(Catch2 3.2.0 REQUIRED)\n-find_package(range-v3 0.11.0 REQUIRED)\n+find_package(range-v3 REQUIRED)\n \n add_executable(test-rsl\n     algorithm.cpp"
+        }
+      ]
+    },
+    {
+      "author": "otamachan",
+      "date": "2026-03-12T14:06:10Z",
+      "sha": "d79190e175471bf6991a61848b3bc23fefc388df",
+      "message": "Migrate tl_expected to libexpected-dev system library (#159)",
+      "files_changed": 7,
+      "additions": 8,
+      "deletions": 8,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "1a399de886362223ef640108a2a24d910fe821b7",
+          "filename": ".github/workflows/rolling-win-binary-build.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/PickNikRobotics/RSL/blob/d79190e175471bf6991a61848b3bc23fefc388df/.github%2Fworkflows%2Frolling-win-binary-build.yml",
+          "raw_url": "https://github.com/PickNikRobotics/RSL/raw/d79190e175471bf6991a61848b3bc23fefc388df/.github%2Fworkflows%2Frolling-win-binary-build.yml",
+          "contents_url": "https://api.github.com/repos/PickNikRobotics/RSL/contents/.github%2Fworkflows%2Frolling-win-binary-build.yml?ref=d79190e175471bf6991a61848b3bc23fefc388df",
+          "patch": "@@ -21,6 +21,6 @@ jobs:\n     uses: ros-controls/ros2_control_ci/.github/workflows/reusable-ros-tooling-win-build.yml@master\n     with:\n       ros_distro: rolling\n-      pixi_dependencies: jinja2 compilers range-v3\n+      pixi_dependencies: jinja2 compilers cpp-expected range-v3\n       ninja_packages: rsl\n       target_cmake_args: -DRSL_BUILD_TESTING=ON"
+        },
+        {
+          "sha": "a76718fff94faedbf866d32d816eea001bf8bc7c",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/PickNikRobotics/RSL/blob/d79190e175471bf6991a61848b3bc23fefc388df/CMakeLists.txt",
+          "raw_url": "https://github.com/PickNikRobotics/RSL/raw/d79190e175471bf6991a61848b3bc23fefc388df/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/PickNikRobotics/RSL/contents/CMakeLists.txt?ref=d79190e175471bf6991a61848b3bc23fefc388df",
+          "patch": "@@ -7,7 +7,7 @@ find_package(Eigen3 REQUIRED CONFIG)\n find_package(fmt REQUIRED)\n find_package(rclcpp REQUIRED)\n find_package(tcb_span REQUIRED)\n-find_package(tl_expected REQUIRED)\n+find_package(tl-expected REQUIRED)\n \n option(RSL_ENABLE_WARNINGS \"Enable compiler warnings\" OFF)\n if(RSL_ENABLE_WARNINGS AND CMAKE_CXX_COMPILER_ID MATCHES \"(GNU|Clang)\")\n@@ -32,7 +32,7 @@ target_link_libraries(rsl PUBLIC\n     fmt::fmt\n     rclcpp::rclcpp\n     tcb_span::tcb_span\n-    tl_expected::tl_expected\n+    tl::expected\n )\n set_target_properties(rsl PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN YES)\n generate_export_header(rsl EXPORT_FILE_NAME include/rsl/export.hpp)"
+        },
+        {
+          "sha": "b8a94cf15e713d11496a2209ca29836606b7b87d",
+          "filename": "cmake/rsl-config.cmake",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/PickNikRobotics/RSL/blob/d79190e175471bf6991a61848b3bc23fefc388df/cmake%2Frsl-config.cmake",
+          "raw_url": "https://github.com/PickNikRobotics/RSL/raw/d79190e175471bf6991a61848b3bc23fefc388df/cmake%2Frsl-config.cmake",
+          "contents_url": "https://api.github.com/repos/PickNikRobotics/RSL/contents/cmake%2Frsl-config.cmake?ref=d79190e175471bf6991a61848b3bc23fefc388df",
+          "patch": "@@ -4,7 +4,7 @@ find_dependency(Eigen3 CONFIG)\n find_dependency(fmt)\n find_dependency(rclcpp)\n find_dependency(tcb_span)\n-find_dependency(tl_expected)\n+find_dependency(tl-expected)\n \n include(${CMAKE_CURRENT_LIST_DIR}/rsl-targets.cmake)\n "
+        },
+        {
+          "sha": "d22eb4204b1066af296e2b5c59c930242f165995",
+          "filename": "include/rsl/monad.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/PickNikRobotics/RSL/blob/d79190e175471bf6991a61848b3bc23fefc388df/include%2Frsl%2Fmonad.hpp",
+          "raw_url": "https://github.com/PickNikRobotics/RSL/raw/d79190e175471bf6991a61848b3bc23fefc388df/include%2Frsl%2Fmonad.hpp",
+          "contents_url": "https://api.github.com/repos/PickNikRobotics/RSL/contents/include%2Frsl%2Fmonad.hpp?ref=d79190e175471bf6991a61848b3bc23fefc388df",
+          "patch": "@@ -1,6 +1,6 @@\n #pragma once\n \n-#include <tl_expected/expected.hpp>\n+#include <tl/expected.hpp>\n \n #include <optional>\n "
+        },
+        {
+          "sha": "b1fd52fa8eb94229d9c1ad8b7c29d11fc45c65fc",
+          "filename": "include/rsl/parameter_validators.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/PickNikRobotics/RSL/blob/d79190e175471bf6991a61848b3bc23fefc388df/include%2Frsl%2Fparameter_validators.hpp",
+          "raw_url": "https://github.com/PickNikRobotics/RSL/raw/d79190e175471bf6991a61848b3bc23fefc388df/include%2Frsl%2Fparameter_validators.hpp",
+          "contents_url": "https://api.github.com/repos/PickNikRobotics/RSL/contents/include%2Frsl%2Fparameter_validators.hpp?ref=d79190e175471bf6991a61848b3bc23fefc388df",
+          "patch": "@@ -7,7 +7,7 @@\n \n #include <rcl_interfaces/msg/set_parameters_result.hpp>\n #include <rclcpp/parameter.hpp>\n-#include <tl_expected/expected.hpp>\n+#include <tl/expected.hpp>\n \n #include <fmt/ranges.h>\n #include <type_traits>"
+        },
+        {
+          "sha": "51980a6f8713f2cab94b6d7b60a233f706c76df7",
+          "filename": "include/rsl/try.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/PickNikRobotics/RSL/blob/d79190e175471bf6991a61848b3bc23fefc388df/include%2Frsl%2Ftry.hpp",
+          "raw_url": "https://github.com/PickNikRobotics/RSL/raw/d79190e175471bf6991a61848b3bc23fefc388df/include%2Frsl%2Ftry.hpp",
+          "contents_url": "https://api.github.com/repos/PickNikRobotics/RSL/contents/include%2Frsl%2Ftry.hpp?ref=d79190e175471bf6991a61848b3bc23fefc388df",
+          "patch": "@@ -1,6 +1,6 @@\n #pragma once\n \n-#include <tl_expected/expected.hpp>\n+#include <tl/expected.hpp>\n \n /** @file */\n "
+        },
+        {
+          "sha": "b86bfbdec5d094508a13d7bc4d14bc35815f23cd",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/PickNikRobotics/RSL/blob/d79190e175471bf6991a61848b3bc23fefc388df/package.xml",
+          "raw_url": "https://github.com/PickNikRobotics/RSL/raw/d79190e175471bf6991a61848b3bc23fefc388df/package.xml",
+          "contents_url": "https://api.github.com/repos/PickNikRobotics/RSL/contents/package.xml?ref=d79190e175471bf6991a61848b3bc23fefc388df",
+          "patch": "@@ -18,7 +18,7 @@\n   <depend>fmt</depend>\n   <depend>rclcpp</depend>\n   <depend>tcb_span</depend>\n-  <depend>tl_expected</depend>\n+  <depend>libexpected-dev</depend>\n \n   <test_depend>ament_cmake_ros</test_depend>\n   <test_depend>clang-tidy</test_depend>"
         }
       ]
     }

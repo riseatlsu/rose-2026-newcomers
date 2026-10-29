@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:23:15Z",
+    "fetched_at": "2026-10-12T15:03:24Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "PlanSys2",
@@ -9,22 +9,382 @@
   },
   "data": [
     {
-      "id": 3291546608,
-      "number": 395,
+      "id": 4820914354,
+      "number": 455,
+      "state": "closed",
+      "title": "Tests discover only nodes on this host",
+      "created_at": "2026-10-11T17:24:33Z",
+      "closed_at": "2026-10-11T18:37:26Z",
+      "merged_at": "2026-10-11T18:37:26Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4816979785,
+      "number": 453,
       "state": "open",
-      "title": "Fix execute plan in plansys2_support_py",
-      "created_at": "2026-02-16T20:52:42Z",
+      "title": "Make STNBTBuilder work again",
+      "created_at": "2026-10-11T06:03:33Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "fmrico"
+    },
+    {
+      "id": 4814731358,
+      "number": 452,
+      "state": "closed",
+      "title": "Replace the deprecated EventsExecutor with SingleThreadedExecutor",
+      "created_at": "2026-10-10T21:59:44Z",
+      "closed_at": "2026-10-11T02:44:57Z",
+      "merged_at": "2026-10-11T02:44:57Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4814467273,
+      "number": 451,
+      "state": "closed",
+      "title": "CI: keep the executor, problem expert and POPF coverage",
+      "created_at": "2026-10-10T21:12:05Z",
+      "closed_at": "2026-10-11T02:44:07Z",
+      "merged_at": "2026-10-11T02:44:07Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4814271687,
+      "number": 450,
+      "state": "closed",
+      "title": "CI: merge every package coverage report (Codecov showed 3%)",
+      "created_at": "2026-10-10T20:37:26Z",
+      "closed_at": "2026-10-10T21:11:30Z",
+      "merged_at": "2026-10-10T21:11:30Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4813786647,
+      "number": 448,
+      "state": "closed",
+      "title": "Performers, executor clients and the TUI notice when PlanSys2 goes down",
+      "created_at": "2026-10-10T19:17:10Z",
+      "closed_at": "2026-10-10T20:05:06Z",
+      "merged_at": "2026-10-10T20:05:06Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4813581159,
+      "number": 447,
+      "state": "closed",
+      "title": "CI: produce the merged coverage report and upload only it",
+      "created_at": "2026-10-10T18:43:47Z",
+      "closed_at": "2026-10-10T19:11:56Z",
+      "merged_at": "2026-10-10T19:11:56Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4813390825,
+      "number": 445,
+      "state": "closed",
+      "title": "CI: collect coverage again and upload it to Codecov",
+      "created_at": "2026-10-10T18:12:36Z",
+      "closed_at": "2026-10-10T18:13:39Z",
+      "merged_at": "2026-10-10T18:13:39Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4813258207,
+      "number": 443,
+      "state": "closed",
+      "title": "Planner node: solver errors reported, no exit on a bad plugin, real timeouts, meaningful error_info",
+      "created_at": "2026-10-10T17:50:33Z",
+      "closed_at": "2026-10-10T18:15:10Z",
+      "merged_at": "2026-10-10T18:15:10Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4812744253,
+      "number": 442,
+      "state": "closed",
+      "title": "POPF plugin: per-run folders, arguments passed to popf, robust plan parsing",
+      "created_at": "2026-10-10T16:31:02Z",
+      "closed_at": "2026-10-10T17:19:04Z",
+      "merged_at": "2026-10-10T17:19:04Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4812376718,
+      "number": 440,
+      "state": "closed",
+      "title": "ProblemExpertClient: getProblem(true) no longer returns the problem from before the client's own changes",
+      "created_at": "2026-10-10T15:37:12Z",
+      "closed_at": "2026-10-10T16:01:43Z",
+      "merged_at": "2026-10-10T16:01:43Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4811770218,
+      "number": 439,
+      "state": "closed",
+      "title": "Consistent executor goal handling: cancels, replaced goals and result codes",
+      "created_at": "2026-10-10T14:05:46Z",
+      "closed_at": "2026-10-10T14:52:38Z",
+      "merged_at": "2026-10-10T14:52:38Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4810822403,
+      "number": 437,
+      "state": "closed",
+      "title": "Tie the executor thread to the lifecycle and synchronize it",
+      "created_at": "2026-10-10T11:21:59Z",
+      "closed_at": "2026-10-10T13:31:11Z",
+      "merged_at": "2026-10-10T13:31:11Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4809047579,
+      "number": 433,
+      "state": "closed",
+      "title": "Fail the goal instead of crashing when a plan cannot be set up",
+      "created_at": "2026-10-10T05:43:45Z",
+      "closed_at": "2026-10-10T06:47:07Z",
+      "merged_at": "2026-10-10T06:47:07Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4809032678,
+      "number": 432,
+      "state": "closed",
+      "title": "CI: upgrade the image before building on rolling and lyrical",
+      "created_at": "2026-10-10T05:40:21Z",
+      "closed_at": "2026-10-10T06:05:00Z",
+      "merged_at": "2026-10-10T06:05:00Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4808829121,
+      "number": 429,
+      "state": "closed",
+      "title": "Reject instance names that are not PDDL names",
+      "created_at": "2026-10-10T04:57:28Z",
+      "closed_at": "2026-10-10T05:20:43Z",
+      "merged_at": "2026-10-10T05:20:43Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4808475375,
+      "number": 428,
+      "state": "closed",
+      "title": "Do not let the BT blackboard keep the bt_action_node alive",
+      "created_at": "2026-10-10T03:48:10Z",
+      "closed_at": "2026-10-10T04:40:44Z",
+      "merged_at": "2026-10-10T04:40:44Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4805987613,
+      "number": 425,
+      "state": "closed",
+      "title": "Use 32-bit node ids and validate trees before walking them",
+      "created_at": "2026-10-09T21:20:42Z",
+      "closed_at": "2026-10-09T21:41:46Z",
+      "merged_at": "2026-10-09T21:41:46Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4805549719,
+      "number": 424,
+      "state": "closed",
+      "title": "Reject malformed PDDL instead of crashing",
+      "created_at": "2026-10-09T20:31:25Z",
+      "closed_at": "2026-10-09T20:56:09Z",
+      "merged_at": "2026-10-09T20:56:09Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4804995996,
+      "number": 423,
+      "state": "closed",
+      "title": "Do not let solvers keep the planner and domain expert nodes alive",
+      "created_at": "2026-10-09T19:33:53Z",
+      "closed_at": "2026-10-09T20:08:26Z",
+      "merged_at": "2026-10-09T20:08:26Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4804578716,
+      "number": 421,
+      "state": "closed",
+      "title": "Enforce plan solver timeouts and kill the whole planner process group",
+      "created_at": "2026-10-09T18:52:06Z",
+      "closed_at": "2026-10-09T19:40:37Z",
+      "merged_at": "2026-10-09T19:40:37Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4803963097,
+      "number": 420,
+      "state": "closed",
+      "title": "Build plansys2_tools against Qt6 when qt_gui_cpp uses it",
+      "created_at": "2026-10-09T17:50:53Z",
+      "closed_at": "2026-10-09T18:12:55Z",
+      "merged_at": "2026-10-09T18:12:55Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4419178227,
+      "number": 414,
+      "state": "closed",
+      "title": "Update domain during execution",
+      "created_at": "2026-09-02T05:52:34Z",
+      "closed_at": "2026-10-09T19:07:07Z",
+      "merged_at": "2026-10-09T19:07:07Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4149501114,
+      "number": 413,
+      "state": "closed",
+      "title": "Adaptation to the new Qt version",
+      "created_at": "2026-07-28T08:07:10Z",
+      "closed_at": "2026-07-28T08:48:05Z",
+      "merged_at": "2026-07-28T08:48:05Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4149260494,
+      "number": 412,
+      "state": "closed",
+      "title": "Fix Terminal bug",
+      "created_at": "2026-07-28T07:32:15Z",
+      "closed_at": "2026-07-28T08:46:09Z",
+      "merged_at": "2026-07-28T08:46:09Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 4148954394,
+      "number": 411,
+      "state": "closed",
+      "title": "Fix deprecation of get_package_share_directory",
+      "created_at": "2026-07-28T06:43:38Z",
+      "closed_at": "2026-07-28T07:21:46Z",
+      "merged_at": null,
+      "user": "fmrico"
+    },
+    {
+      "id": 3810163584,
+      "number": 409,
+      "state": "closed",
+      "title": "Fix deprecated get_share_directory",
+      "created_at": "2026-06-05T12:48:35Z",
+      "closed_at": "2026-07-28T07:28:14Z",
+      "merged_at": "2026-07-28T07:28:14Z",
+      "user": "ajtudela"
+    },
+    {
+      "id": 3557119804,
+      "number": 407,
+      "state": "closed",
+      "title": "msgs: deal with CMake `CMP0094`",
+      "created_at": "2026-04-20T16:20:03Z",
+      "closed_at": "2026-05-09T07:34:17Z",
+      "merged_at": "2026-05-09T07:34:17Z",
+      "user": "gavanderhoorn"
+    },
+    {
+      "id": 3533267415,
+      "number": 406,
+      "state": "closed",
+      "title": "Support custom messages in BTAction via out_msg blackboard",
+      "created_at": "2026-04-15T10:21:12Z",
+      "closed_at": "2026-04-16T08:50:40Z",
+      "merged_at": "2026-04-16T08:50:40Z",
+      "user": "avalen2022"
+    },
+    {
+      "id": 3497292745,
+      "number": 405,
+      "state": "open",
+      "title": "Rolling pr duplicated nodes names",
+      "created_at": "2026-04-07T10:17:28Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "SamueleSandrini"
+    },
+    {
+      "id": 3415319347,
+      "number": 404,
+      "state": "closed",
+      "title": "Fix missing module in plansys2_tui dependencies",
+      "created_at": "2026-03-18T14:51:11Z",
+      "closed_at": "2026-05-09T07:30:48Z",
+      "merged_at": "2026-05-09T07:30:48Z",
+      "user": "SamueleSandrini"
+    },
+    {
+      "id": 3402229026,
+      "number": 402,
+      "state": "open",
+      "title": "fix: replace deprecated functions (fixes #397)",
+      "created_at": "2026-03-16T02:19:16Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "zeel2104"
+    },
+    {
+      "id": 3401572228,
+      "number": 401,
+      "state": "closed",
+      "title": "Fix publish execution Info. TUI and CLI",
+      "created_at": "2026-03-15T19:01:26Z",
+      "closed_at": "2026-03-17T06:07:16Z",
+      "merged_at": "2026-03-17T06:07:16Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 3399100290,
+      "number": 400,
+      "state": "closed",
+      "title": "Fix data races, optional access crash, and execvp UB in plansys2_core / plansys2_terminal ",
+      "created_at": "2026-03-14T13:07:59Z",
+      "closed_at": "2026-03-14T18:39:59Z",
+      "merged_at": "2026-03-14T18:39:59Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 3399079450,
+      "number": 399,
+      "state": "closed",
+      "title": "Fix rqt plugins thread safety, spurious node warning, and executor performer hang",
+      "created_at": "2026-03-14T12:50:28Z",
+      "closed_at": "2026-03-14T16:50:42Z",
+      "merged_at": "2026-03-14T16:50:42Z",
+      "user": "fmrico"
+    },
+    {
+      "id": 3384050542,
+      "number": 398,
+      "state": "closed",
+      "title": "Update CI to use container workers",
+      "created_at": "2026-03-11T13:10:07Z",
+      "closed_at": "2026-03-12T09:43:30Z",
+      "merged_at": "2026-03-12T09:43:30Z",
+      "user": "Butakus"
+    },
+    {
+      "id": 3291546608,
+      "number": 395,
+      "state": "closed",
+      "title": "Fix execute plan in plansys2_support_py",
+      "created_at": "2026-02-16T20:52:42Z",
+      "closed_at": "2026-05-13T10:40:21Z",
+      "merged_at": "2026-05-13T10:40:21Z",
       "user": "ajtudela"
     },
     {
       "id": 3105990532,
       "number": 393,
-      "state": "open",
+      "state": "closed",
       "title": "Custom Messages for Behavior Trees (BTs)",
       "created_at": "2025-12-16T11:28:00Z",
-      "closed_at": null,
+      "closed_at": "2026-04-15T10:00:25Z",
       "merged_at": null,
       "user": "avalen2022"
     },

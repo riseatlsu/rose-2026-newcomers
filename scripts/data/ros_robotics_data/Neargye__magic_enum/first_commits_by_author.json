@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:38:57Z",
+    "fetched_at": "2026-09-24T14:52:33Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "Neargye",
-    "repo": "magic_enum"
+    "repo": "magic_enum",
+    "refreshed_at": "2026-09-24T14:52:33Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -3120,6 +3122,54 @@
           "raw_url": "https://github.com/Neargye/magic_enum/raw/e10ba181f1883ea46321afd6836725aa05b8517b/test%2FCMakeLists.txt",
           "contents_url": "https://api.github.com/repos/Neargye/magic_enum/contents/test%2FCMakeLists.txt?ref=e10ba181f1883ea46321afd6836725aa05b8517b",
           "patch": "@@ -1,8 +1,5 @@\n ﻿include(CheckCXXCompilerFlag)\n \n-include_directories(3rdparty/Catch2)\n-include_directories(${CMAKE_SOURCE_DIR}/include)\n-\n set(SOURCES test.cpp)\n \n set(OPTIONS \"\")\n@@ -28,6 +25,8 @@ endif()\n function(make_target target std)\n     add_executable(${target} ${SOURCES})\n     target_compile_options(${target} PRIVATE ${OPTIONS})\n+    target_include_directories(${target} PRIVATE 3rdparty/Catch2)\n+    target_link_libraries(${target} PRIVATE magic_enum)\n     if(std)\n         if(CMAKE_CXX_COMPILER_ID MATCHES \"MSVC\")\n             target_compile_options(${target} PRIVATE /std:${std})"
+        }
+      ]
+    },
+    {
+      "author": "Tyler",
+      "date": "2023-05-30T08:29:52Z",
+      "sha": "930bcf0ba2f1c900f86be96c0348737125b7fe18",
+      "message": "fixed meson build for the tests (#275)",
+      "files_changed": 1,
+      "additions": 4,
+      "deletions": 6,
+      "commit_type": "other",
+      "files": [
+        {
+          "sha": "8e34b3ff4b68cfdeddfebbe644280fdff7fa6513",
+          "filename": "test/meson.build",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 6,
+          "changes": 10,
+          "blob_url": "https://github.com/Neargye/magic_enum/blob/930bcf0ba2f1c900f86be96c0348737125b7fe18/test%2Fmeson.build",
+          "raw_url": "https://github.com/Neargye/magic_enum/raw/930bcf0ba2f1c900f86be96c0348737125b7fe18/test%2Fmeson.build",
+          "contents_url": "https://api.github.com/repos/Neargye/magic_enum/contents/test%2Fmeson.build?ref=930bcf0ba2f1c900f86be96c0348737125b7fe18",
+          "patch": "@@ -1,18 +1,16 @@\n-catch2_dep = declare_dependency(\n-    include_directories: '3rdparty/Catch2'\n-)\n+catch2_dep = declare_dependency(include_directories: '3rdparty/Catch2/include')\n \n test_files = {\n-    'basic test'      : files('test.cpp'),\n-    'flags test'      : files('test_flags.cpp'),\n+    'basic test': files('test.cpp'),\n+    'flags test': files('test_flags.cpp'),\n }\n \n foreach test_name, test_src : test_files\n     test_exe = executable(\n         test_name.underscorify(),\n         test_src,\n \n-        dependencies: [magic_enum_dep, catch2_dep]\n+        dependencies: [magic_enum_dep, catch2_dep],\n     )\n \n     test(test_name, test_exe)"
+        }
+      ]
+    },
+    {
+      "author": "bamo-gemini",
+      "date": "2022-05-28T18:55:51Z",
+      "sha": "6956c560330e21c7673ba8d5e43d53b71a7fce48",
+      "message": "Fix compilation error, when including magic_enum after windows.h (#189)",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "886f888c2282d41ee2fde71dcca90058f1a7a572",
+          "filename": "include/magic_enum.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/Neargye/magic_enum/blob/6956c560330e21c7673ba8d5e43d53b71a7fce48/include%2Fmagic_enum.hpp",
+          "raw_url": "https://github.com/Neargye/magic_enum/raw/6956c560330e21c7673ba8d5e43d53b71a7fce48/include%2Fmagic_enum.hpp",
+          "contents_url": "https://api.github.com/repos/Neargye/magic_enum/contents/include%2Fmagic_enum.hpp?ref=6956c560330e21c7673ba8d5e43d53b71a7fce48",
+          "patch": "@@ -739,7 +739,7 @@ struct constexpr_hash_t<Value, std::enable_if_t<std::is_same_v<Value, string_vie\n     constexpr std::uint32_t operator()(string_view value) const noexcept {\n       auto acc = static_cast<std::uint64_t>(2166136261ULL);\n       for (const auto c : value) {\n-        acc = ((acc ^ static_cast<std::uint64_t>(c)) * static_cast<std::uint64_t>(16777619ULL)) & std::numeric_limits<std::uint32_t>::max();\n+        acc = ((acc ^ static_cast<std::uint64_t>(c)) * static_cast<std::uint64_t>(16777619ULL)) & (std::numeric_limits<std::uint32_t>::max)();\n       }\n       return static_cast<std::uint32_t>(acc);\n     }"
         }
       ]
     }

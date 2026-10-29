@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:58:37Z",
+    "fetched_at": "2026-09-24T14:51:06Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "autowarefoundation",
-    "repo": "autoware_lanelet2_extension"
+    "repo": "autoware_lanelet2_extension",
+    "refreshed_at": "2026-09-24T14:51:06Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2506,6 +2508,114 @@
           "raw_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/raw/0f46efa096ccb208759e6c49223fe58234c05a13/lanelet2_extension%2Flib%2Fvisualization.cpp",
           "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_lanelet2_extension/contents/lanelet2_extension%2Flib%2Fvisualization.cpp?ref=0f46efa096ccb208759e6c49223fe58234c05a13",
           "patch": "@@ -1263,6 +1263,48 @@ void visualization::pushArrowsMarker(\n   }\n }\n \n+visualization_msgs::msg::MarkerArray visualization::noObstacleSegmentationAreaAsMarkerArray(\n+  const lanelet::ConstPolygons3d & no_obstacle_segmentation_area,\n+  const std_msgs::msg::ColorRGBA & c)\n+{\n+  visualization_msgs::msg::MarkerArray marker_array;\n+  if (no_obstacle_segmentation_area.empty()) {\n+    return marker_array;\n+  }\n+\n+  visualization_msgs::msg::Marker marker = createPolygonMarker(\"no_obstacle_segmentation_area\", c);\n+  for (const auto & polygon : no_obstacle_segmentation_area) {\n+    pushPolygonMarker(&marker, polygon, c);\n+  }\n+\n+  if (!marker.points.empty()) {\n+    marker_array.markers.push_back(marker);\n+  }\n+  return marker_array;\n+}\n+\n+visualization_msgs::msg::MarkerArray\n+visualization::noObstacleSegmentationAreaForRunOutAsMarkerArray(\n+  const lanelet::ConstPolygons3d & no_obstacle_segmentation_area_for_run_out,\n+  const std_msgs::msg::ColorRGBA & c)\n+{\n+  visualization_msgs::msg::MarkerArray marker_array;\n+  if (no_obstacle_segmentation_area_for_run_out.empty()) {\n+    return marker_array;\n+  }\n+\n+  visualization_msgs::msg::Marker marker =\n+    createPolygonMarker(\"no_obstacle_segmentation_area_for_run_out\", c);\n+  for (const auto & polygon : no_obstacle_segmentation_area_for_run_out) {\n+    pushPolygonMarker(&marker, polygon, c);\n+  }\n+\n+  if (!marker.points.empty()) {\n+    marker_array.markers.push_back(marker);\n+  }\n+  return marker_array;\n+}\n+\n }  // namespace lanelet\n \n // NOLINTEND(readability-identifier-naming)"
+        }
+      ]
+    },
+    {
+      "author": "emmeyteja",
+      "date": "2026-04-17T05:39:48Z",
+      "sha": "8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135",
+      "message": "feat: add traffic rules to enable driving for areas (#104)\n\nSigned-off-by: Ryohsuke Mitsudome <ryohsuke.mitsudome@tier4.jp>\nSigned-off-by: emmeyteja <emmeyteja@gmail.com>",
+      "files_changed": 8,
+      "additions": 243,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "6c1f16c964970ab30aa965b338f2f2b0399ec884",
+          "filename": "autoware_lanelet2_extension/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2FCMakeLists.txt",
+          "raw_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/raw/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_lanelet2_extension/contents/autoware_lanelet2_extension%2FCMakeLists.txt?ref=8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135",
+          "patch": "@@ -6,6 +6,7 @@ find_package(tf2 REQUIRED)\n autoware_package()\n \n ament_auto_add_library(${PROJECT_NAME}_lib SHARED\n+  lib/autoware_traffic_rules.cpp\n   lib/autoware_osm_parser.cpp\n   lib/autoware_traffic_light.cpp\n   lib/crosswalk.cpp"
+        },
+        {
+          "sha": "8bba70744068d686733297e1c53d2950c6c68d4d",
+          "filename": "autoware_lanelet2_extension/include/autoware_lanelet2_extension/traffic_rules/autoware_traffic_rules.hpp",
+          "status": "added",
+          "additions": 42,
+          "deletions": 0,
+          "changes": 42,
+          "blob_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Finclude%2Fautoware_lanelet2_extension%2Ftraffic_rules%2Fautoware_traffic_rules.hpp",
+          "raw_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/raw/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Finclude%2Fautoware_lanelet2_extension%2Ftraffic_rules%2Fautoware_traffic_rules.hpp",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_lanelet2_extension/contents/autoware_lanelet2_extension%2Finclude%2Fautoware_lanelet2_extension%2Ftraffic_rules%2Fautoware_traffic_rules.hpp?ref=8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135",
+          "patch": "@@ -0,0 +1,42 @@\n+// Copyright 2025 TIER IV, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#ifndef AUTOWARE_LANELET2_EXTENSION__TRAFFIC_RULES__AUTOWARE_TRAFFIC_RULES_HPP_\n+#define AUTOWARE_LANELET2_EXTENSION__TRAFFIC_RULES__AUTOWARE_TRAFFIC_RULES_HPP_\n+\n+#include <lanelet2_traffic_rules/GermanTrafficRules.h>\n+#include <lanelet2_traffic_rules/TrafficRulesFactory.h>\n+\n+namespace lanelet::autoware\n+{\n+\n+/// @brief Autoware-specific location identifier for traffic rules registration.\n+static constexpr const char DefaultLocation[] = \"autoware\";\n+\n+/// @brief Vehicle traffic rules for Autoware based on GermanVehicle, but allowing areas in normal\n+/// driving mode. GermanVehicle unconditionally disallows canPass(ConstArea), which prevents routing\n+/// through areas. This class restores the GenericTrafficRules behavior that checks participant\n+/// tags.\n+class AutowareVehicle : public traffic_rules::GermanVehicle\n+{\n+public:\n+  using GermanVehicle::GermanVehicle;\n+\n+  // Allow passing through areas based on participant tags (GenericTrafficRules default behavior)\n+  bool canPass(const ConstArea & area) const override { return GenericTrafficRules::canPass(area); }\n+};\n+\n+}  // namespace lanelet::autoware\n+\n+#endif  // AUTOWARE_LANELET2_EXTENSION__TRAFFIC_RULES__AUTOWARE_TRAFFIC_RULES_HPP_"
+        },
+        {
+          "sha": "176eb0df522d9c3488ef369c80e38a6a792f48fc",
+          "filename": "autoware_lanelet2_extension/include/autoware_lanelet2_extension/utility/route_checker.hpp",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 1,
+          "changes": 6,
+          "blob_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Finclude%2Fautoware_lanelet2_extension%2Futility%2Froute_checker.hpp",
+          "raw_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/raw/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Finclude%2Fautoware_lanelet2_extension%2Futility%2Froute_checker.hpp",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_lanelet2_extension/contents/autoware_lanelet2_extension%2Finclude%2Fautoware_lanelet2_extension%2Futility%2Froute_checker.hpp?ref=8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135",
+          "patch": "@@ -25,7 +25,11 @@ namespace lanelet::utils::route\n {\n using autoware_planning_msgs::msg::LaneletRoute;\n \n-bool isRouteValid(const LaneletRoute & route, const lanelet::LaneletMapPtr lanelet_map_ptr_);\n+/// @param allow_area If false, routes containing any primitive with primitive_type \"area\" are\n+/// invalid (lane-only validation). If true, area ids are resolved on areaLayer.\n+bool isRouteValid(\n+  const LaneletRoute & route, const lanelet::LaneletMapPtr lanelet_map_ptr_,\n+  bool allow_area = false);\n }  // namespace lanelet::utils::route\n \n // NOLINTEND(readability-identifier-naming)"
+        },
+        {
+          "sha": "8428bedcc796ad6228635e93896190b3db7d3840",
+          "filename": "autoware_lanelet2_extension/include/autoware_lanelet2_extension/visualization/visualization.hpp",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "blob_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Finclude%2Fautoware_lanelet2_extension%2Fvisualization%2Fvisualization.hpp",
+          "raw_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/raw/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Finclude%2Fautoware_lanelet2_extension%2Fvisualization%2Fvisualization.hpp",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_lanelet2_extension/contents/autoware_lanelet2_extension%2Finclude%2Fautoware_lanelet2_extension%2Fvisualization%2Fvisualization.hpp?ref=8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135",
+          "patch": "@@ -31,6 +31,7 @@\n #include <visualization_msgs/msg/marker_array.hpp>\n \n #include <lanelet2_core/LaneletMap.h>\n+#include <lanelet2_core/primitives/Area.h>\n #include <lanelet2_core/primitives/Lanelet.h>\n \n #include <string>\n@@ -236,6 +237,17 @@ visualization_msgs::msg::MarkerArray hatchedRoadMarkingsAreaAsMarkerArray(\n  */\n visualization_msgs::msg::MarkerArray obstacleRemovalAreaAsMarkerArray(\n   const lanelet::ConstPolygons3d & obstacle_removal_area, const std_msgs::msg::ColorRGBA & c);\n+\n+/**\n+ * [laneletAreasAsMarkerArray creates marker array to visualize Lanelet2 Area layer primitives\n+ * (e.g. routing through lane-area-lane connections).]\n+ * @param areas         [Lanelet2 ConstArea from map areaLayer]\n+ * @param fill_color    [TRIANGLE_LIST fill color; namespace lanelet_routing_area]\n+ * @param outline_color [LINE_STRIP boundary color; namespace lanelet_routing_area_outline]\n+ */\n+visualization_msgs::msg::MarkerArray laneletAreasAsMarkerArray(\n+  const std::vector<lanelet::ConstArea> & areas, const std_msgs::msg::ColorRGBA & fill_color,\n+  const std_msgs::msg::ColorRGBA & outline_color);\n }  // namespace format_v2\n \n /**"
+        },
+        {
+          "sha": "d561d7778ea71ecd2a81d28c95a11836649a76de",
+          "filename": "autoware_lanelet2_extension/lib/autoware_traffic_rules.cpp",
+          "status": "added",
+          "additions": 24,
+          "deletions": 0,
+          "changes": 24,
+          "blob_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Flib%2Fautoware_traffic_rules.cpp",
+          "raw_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/raw/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Flib%2Fautoware_traffic_rules.cpp",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_lanelet2_extension/contents/autoware_lanelet2_extension%2Flib%2Fautoware_traffic_rules.cpp?ref=8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135",
+          "patch": "@@ -0,0 +1,24 @@\n+// Copyright 2025 TIER IV, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#include \"autoware_lanelet2_extension/traffic_rules/autoware_traffic_rules.hpp\"\n+\n+namespace lanelet::autoware\n+{\n+\n+// Register AutowareVehicle for the Autoware location + Vehicle participant.\n+static traffic_rules::RegisterTrafficRules<AutowareVehicle> reg(\n+  DefaultLocation, Participants::Vehicle);\n+\n+}  // namespace lanelet::autoware"
+        },
+        {
+          "sha": "7db1802ccfeb120b6b71d005af07e0f59e40b8a9",
+          "filename": "autoware_lanelet2_extension/lib/route_checker.cpp",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 2,
+          "changes": 12,
+          "blob_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Flib%2Froute_checker.cpp",
+          "raw_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/raw/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Flib%2Froute_checker.cpp",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_lanelet2_extension/contents/autoware_lanelet2_extension%2Flib%2Froute_checker.cpp?ref=8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135",
+          "patch": "@@ -26,13 +26,21 @@\n namespace lanelet::utils\n {\n bool route::isRouteValid(\n-  const LaneletRoute & route_msg, const lanelet::LaneletMapPtr lanelet_map_ptr_)\n+  const LaneletRoute & route_msg, const lanelet::LaneletMapPtr lanelet_map_ptr_, bool allow_area)\n {\n   for (const auto & route_section : route_msg.segments) {\n     for (const auto & primitive : route_section.primitives) {\n+      // If area is not allowed, and the primitive is an area, return false\n+      if (primitive.primitive_type == \"area\" && !allow_area) {\n+        return false;\n+      }\n       const auto id = primitive.id;\n       try {\n-        lanelet_map_ptr_->laneletLayer.get(id);\n+        if (primitive.primitive_type == \"area\") {\n+          lanelet_map_ptr_->areaLayer.get(id);\n+        } else {\n+          lanelet_map_ptr_->laneletLayer.get(id);\n+        }\n       } catch (const std::exception & e) {\n         std::cerr\n           << e.what()"
+        },
+        {
+          "sha": "3d9e995165bd922a9c164649ab2be9e9cdb9b3cb",
+          "filename": "autoware_lanelet2_extension/lib/visualization.cpp",
+          "status": "modified",
+          "additions": 92,
+          "deletions": 0,
+          "changes": 92,
+          "blob_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Flib%2Fvisualization.cpp",
+          "raw_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/raw/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Flib%2Fvisualization.cpp",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_lanelet2_extension/contents/autoware_lanelet2_extension%2Flib%2Fvisualization.cpp?ref=8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135",
+          "patch": "@@ -31,10 +31,12 @@\n #include <visualization_msgs/msg/marker_array.hpp>\n \n #include <algorithm>\n+#include <cmath>\n #include <iostream>\n #include <string>\n #include <unordered_map>\n #include <unordered_set>\n+#include <utility>\n #include <vector>\n \n namespace\n@@ -388,6 +390,62 @@ void pushPolygonMarker(\n   }\n }\n \n+bool areaOuterToPolygon3d(const lanelet::ConstArea & area, lanelet::Polygon3d * llt_poly)\n+{\n+  if (llt_poly == nullptr) {\n+    return false;\n+  }\n+  llt_poly->clear();\n+  for (const auto & ls : area.outerBound()) {\n+    for (const auto & pt : ls) {\n+      llt_poly->push_back(\n+        lanelet::Point3d(\n+          lanelet::InvalId, pt.basicPoint().x(), pt.basicPoint().y(), pt.basicPoint().z()));\n+    }\n+  }\n+  if (llt_poly->size() >= 2U) {\n+    const auto & f = llt_poly->front();\n+    const auto & b = llt_poly->back();\n+    if (\n+      std::abs(f.basicPoint().x() - b.basicPoint().x()) < 1e-6 &&\n+      std::abs(f.basicPoint().y() - b.basicPoint().y()) < 1e-6) {\n+      llt_poly->pop_back();\n+    }\n+  }\n+  return llt_poly->size() >= 3U;\n+}\n+\n+visualization_msgs::msg::Marker makeLaneletRoutingAreaOutlineMarker(\n+  const int id, const lanelet::Polygon3d & poly, const std_msgs::msg::ColorRGBA & outline_color)\n+{\n+  visualization_msgs::msg::Marker line;\n+  line.header.frame_id = \"map\";\n+  line.header.stamp = rclcpp::Time();\n+  line.ns = \"lanelet_routing_area_outline\";\n+  line.id = id;\n+  line.action = visualization_msgs::msg::Marker::ADD;\n+  line.type = visualization_msgs::msg::Marker::LINE_STRIP;\n+  line.scale.x = 0.05;\n+  line.scale.y = 0.0;\n+  line.scale.z = 0.0;\n+  line.color = outline_color;\n+  line.pose.orientation.w = 1.0;\n+  line.lifetime = rclcpp::Duration(0, 0);\n+  line.frame_locked = false;\n+  line.points.reserve(poly.size() + 1U);\n+  for (const auto & pt : poly) {\n+    geometry_msgs::msg::Point p;\n+    p.x = pt.x();\n+    p.y = pt.y();\n+    p.z = pt.z();\n+    line.points.push_back(p);\n+  }\n+  if (!line.points.empty()) {\n+    line.points.push_back(line.points.front());\n+  }\n+  return line;\n+}\n+\n }  // anonymous namespace\n \n namespace lanelet\n@@ -1210,6 +1268,40 @@ visualization_msgs::msg::MarkerArray obstacleRemovalAreaAsMarkerArray(\n   }\n   return marker_array;\n }\n+\n+visualization_msgs::msg::MarkerArray laneletAreasAsMarkerArray(\n+  const std::vector<lanelet::ConstArea> & areas, const std_msgs::msg::ColorRGBA & fill_color,\n+  const std_msgs::msg::ColorRGBA & outline_color)\n+{\n+  visualization_msgs::msg::MarkerArray marker_array;\n+  if (areas.empty()) {\n+    return marker_array;\n+  }\n+\n+  visualization_msgs::msg::Marker fill_marker =\n+    createPolygonMarker(\"lanelet_routing_area\", fill_color);\n+  std::vector<visualization_msgs::msg::Marker> outline_markers;\n+  outline_markers.reserve(areas.size());\n+  int outline_id = 0;\n+\n+  for (const auto & area : areas) {\n+    lanelet::Polygon3d llt_poly;\n+    if (!areaOuterToPolygon3d(area, &llt_poly)) {\n+      continue;\n+    }\n+    pushPolygonMarker(&fill_marker, llt_poly, fill_color);\n+    outline_markers.push_back(\n+      makeLaneletRoutingAreaOutlineMarker(outline_id++, llt_poly, outline_color));\n+  }\n+\n+  if (!fill_marker.points.empty()) {\n+    marker_array.markers.push_back(std::move(fill_marker));\n+  }\n+  for (auto & om : outline_markers) {\n+    marker_array.markers.push_back(std::move(om));\n+  }\n+  return marker_array;\n+}\n }  // namespace format_v2\n }  // namespace visualization\n "
+        },
+        {
+          "sha": "d40bee555e70b7e0cdf0804687ed5c9f21400a80",
+          "filename": "autoware_lanelet2_extension/test/src/test_route_checker.cpp",
+          "status": "modified",
+          "additions": 57,
+          "deletions": 0,
+          "changes": 57,
+          "blob_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/blob/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Ftest%2Fsrc%2Ftest_route_checker.cpp",
+          "raw_url": "https://github.com/autowarefoundation/autoware_lanelet2_extension/raw/8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135/autoware_lanelet2_extension%2Ftest%2Fsrc%2Ftest_route_checker.cpp",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_lanelet2_extension/contents/autoware_lanelet2_extension%2Ftest%2Fsrc%2Ftest_route_checker.cpp?ref=8421dfbc55d2ab9c1d2d1d29b5b7aa2d17228135",
+          "patch": "@@ -22,11 +22,14 @@\n \n #include <gtest/gtest.h>\n #include <lanelet2_core/LaneletMap.h>\n+#include <lanelet2_core/primitives/Area.h>\n \n #include <memory>\n \n+using lanelet::Area;\n using lanelet::Lanelet;\n using lanelet::LineString3d;\n+using lanelet::LineStrings3d;\n using lanelet::Point3d;\n using lanelet::utils::getId;\n \n@@ -88,6 +91,60 @@ TEST_F(TestSuite, isRouteValid)  // NOLINT for gtest\n        \"one\";\n }\n \n+TEST_F(TestSuite, isRouteValid_rejects_area_when_allow_area_false)  // NOLINT for gtest\n+{\n+  autoware_planning_msgs::msg::LaneletRoute route_with_area;\n+  autoware_planning_msgs::msg::LaneletSegment segment;\n+  autoware_planning_msgs::msg::LaneletPrimitive prim;\n+  prim.primitive_type = \"area\";\n+  prim.id = 99999;  // id is irrelevant when allow_area is false\n+  segment.primitives.push_back(prim);\n+  route_with_area.segments.push_back(segment);\n+\n+  ASSERT_FALSE(lanelet::utils::route::isRouteValid(route_with_area, sample_map_ptr, false))\n+    << \"Route with area primitive must be invalid when allow_area is false\";\n+  ASSERT_FALSE(lanelet::utils::route::isRouteValid(route_with_area, sample_map_ptr))\n+    << \"Default allow_area should be false for mixed routes\";\n+}\n+\n+TEST_F(TestSuite, isRouteValid_unknown_area_id_fails_when_allow_area_true)  // NOLINT for gtest\n+{\n+  autoware_planning_msgs::msg::LaneletRoute route_with_area;\n+  autoware_planning_msgs::msg::LaneletSegment segment;\n+  autoware_planning_msgs::msg::LaneletPrimitive prim;\n+  prim.primitive_type = \"area\";\n+  prim.id = 99999;  // not on map\n+  segment.primitives.push_back(prim);\n+  route_with_area.segments.push_back(segment);\n+\n+  ASSERT_FALSE(lanelet::utils::route::isRouteValid(route_with_area, sample_map_ptr, true))\n+    << \"Missing area id on map should fail validation\";\n+}\n+\n+TEST_F(TestSuite, isRouteValid_resolves_area_when_allow_area_true)  // NOLINT for gtest\n+{\n+  const lanelet::Id area_id = getId();\n+  const Point3d a1(getId(), 10.0, 0.0, 0.0);\n+  const Point3d a2(getId(), 12.0, 0.0, 0.0);\n+  const Point3d a3(getId(), 12.0, 2.0, 0.0);\n+  const Point3d a4(getId(), 10.0, 2.0, 0.0);\n+  const LineString3d ring(getId(), {a1, a2, a3, a4, a1});\n+  const LineStrings3d outer{ring};\n+  const Area test_area(area_id, outer);\n+  sample_map_ptr->add(test_area);\n+\n+  autoware_planning_msgs::msg::LaneletRoute route_with_area;\n+  autoware_planning_msgs::msg::LaneletSegment segment;\n+  autoware_planning_msgs::msg::LaneletPrimitive prim;\n+  prim.primitive_type = \"area\";\n+  prim.id = area_id;\n+  segment.primitives.push_back(prim);\n+  route_with_area.segments.push_back(segment);\n+\n+  ASSERT_TRUE(lanelet::utils::route::isRouteValid(route_with_area, sample_map_ptr, true))\n+    << \"Valid area id on map should pass when allow_area is true\";\n+}\n+\n int main(int argc, char ** argv)\n {\n   testing::InitGoogleTest(&argc, argv);"
         }
       ]
     }

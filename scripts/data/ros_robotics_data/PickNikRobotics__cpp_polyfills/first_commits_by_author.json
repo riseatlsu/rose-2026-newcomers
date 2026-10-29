@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:29:34Z",
+    "fetched_at": "2026-09-24T14:51:42Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "PickNikRobotics",
-    "repo": "cpp_polyfills"
+    "repo": "cpp_polyfills",
+    "refreshed_at": "2026-09-24T14:51:42Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -316,6 +318,42 @@
           "raw_url": "https://github.com/PickNikRobotics/cpp_polyfills/raw/23bce5395c46e95ab3f4efd2e81bf8cc93769257/tcb_span%2Ftest%2Fspan_tests.cpp",
           "contents_url": "https://api.github.com/repos/PickNikRobotics/cpp_polyfills/contents/tcb_span%2Ftest%2Fspan_tests.cpp?ref=23bce5395c46e95ab3f4efd2e81bf8cc93769257",
           "patch": "@@ -0,0 +1,48 @@\n+// Copyright 2022 PickNik Inc\n+//\n+// Redistribution and use in source and binary forms, with or without\n+// modification, are permitted provided that the following conditions are met:\n+//\n+//    * Redistributions of source code must retain the above copyright\n+//      notice, this list of conditions and the following disclaimer.\n+//\n+//    * Redistributions in binary form must reproduce the above copyright\n+//      notice, this list of conditions and the following disclaimer in the\n+//      documentation and/or other materials provided with the distribution.\n+//\n+//    * Neither the name of the PickNik Inc nor the names of its\n+//      contributors may be used to endorse or promote products derived from\n+//      this software without specific prior written permission.\n+//\n+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\n+// AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n+// IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE\n+// ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE\n+// LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR\n+// CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF\n+// SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS\n+// INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN\n+// CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)\n+// ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n+// POSSIBILITY OF SUCH DAMAGE.\n+\n+#include \"gtest/gtest.h\"\n+\n+#include <string>\n+#include <vector>\n+\n+#include <tcb_span/span.hpp>\n+\n+TEST(SpanTests, NotContainsEmptyStrVec) {\n+  std::vector<double> data = {1.0, 2.0, 3.0, 4.0, 5.0};\n+  auto span = tcb::span(data.data(), 3);\n+  EXPECT_EQ(span.size(), 3);\n+  EXPECT_EQ(span[0], data[0]);\n+  EXPECT_EQ(span[1], data[1]);\n+  EXPECT_EQ(span[2], data[2]);\n+}\n+\n+int main(int argc, char** argv) {\n+  ::testing::InitGoogleTest(&argc, argv);\n+  return RUN_ALL_TESTS();\n+}"
+        }
+      ]
+    },
+    {
+      "author": "otamachan",
+      "date": "2026-03-12T14:09:10Z",
+      "sha": "2948b48c5aff0584407dab3f52b0cc626c3dc07b",
+      "message": "Redirect tl_expected to system libexpected-dev when available (#12)",
+      "files_changed": 2,
+      "additions": 11,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "2af2e7a74e72ee3298a71fcd361224f0ffd34883",
+          "filename": "tl_expected/include/tl_expected/expected.hpp",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 1,
+          "changes": 10,
+          "blob_url": "https://github.com/PickNikRobotics/cpp_polyfills/blob/2948b48c5aff0584407dab3f52b0cc626c3dc07b/tl_expected%2Finclude%2Ftl_expected%2Fexpected.hpp",
+          "raw_url": "https://github.com/PickNikRobotics/cpp_polyfills/raw/2948b48c5aff0584407dab3f52b0cc626c3dc07b/tl_expected%2Finclude%2Ftl_expected%2Fexpected.hpp",
+          "contents_url": "https://api.github.com/repos/PickNikRobotics/cpp_polyfills/contents/tl_expected%2Finclude%2Ftl_expected%2Fexpected.hpp?ref=2948b48c5aff0584407dab3f52b0cc626c3dc07b",
+          "patch": "@@ -13,6 +13,12 @@\n // <http://creativecommons.org/publicdomain/zero/1.0/>.\n ///\n \n+#warning \"tl_expected/expected.hpp is deprecated. Use <tl/expected.hpp> from libexpected-dev, or <rcpputils/tl_expected/expected.hpp> if the system header is not available.\"\n+// If the system header is available, redirect to it.\n+// Otherwise, fall back to the vendored version\n+#if __has_include(<tl/expected.hpp>)\n+#include <tl/expected.hpp>\n+#else\n #ifndef TL_EXPECTED_HPP\n #define TL_EXPECTED_HPP\n \n@@ -2480,4 +2486,6 @@ void swap(expected<T, E> &lhs,\n }\n } // namespace tl\n \n-#endif\n+#endif // TL_EXPECTED_HPP\n+\n+#endif // !defined(USE_VENDORED_TL_EXPECTED) && __has_include(<tl/expected.hpp>)"
+        },
+        {
+          "sha": "fd4a91d63959fe1278797b75b55395d63a0025cb",
+          "filename": "tl_expected/package.xml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/PickNikRobotics/cpp_polyfills/blob/2948b48c5aff0584407dab3f52b0cc626c3dc07b/tl_expected%2Fpackage.xml",
+          "raw_url": "https://github.com/PickNikRobotics/cpp_polyfills/raw/2948b48c5aff0584407dab3f52b0cc626c3dc07b/tl_expected%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/PickNikRobotics/cpp_polyfills/contents/tl_expected%2Fpackage.xml?ref=2948b48c5aff0584407dab3f52b0cc626c3dc07b",
+          "patch": "@@ -16,6 +16,8 @@\n \n   <buildtool_depend>ament_cmake</buildtool_depend>\n \n+  <build_export_depend>libexpected-dev</build_export_depend>\n+\n   <export>\n     <build_type>ament_cmake</build_type>\n   </export>"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:47:56Z",
+    "fetched_at": "2026-09-24T14:50:51Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-perception",
-    "repo": "perception_pcl"
+    "repo": "perception_pcl",
+    "refreshed_at": "2026-09-24T14:50:51Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -5290,6 +5292,30 @@
           "raw_url": "https://github.com/ros-perception/perception_pcl/raw/a369efcaa8a375c4145419ed448390d8aa4d80b9/include%2Fpcl_conversions%2Fpcl_conversions.h",
           "contents_url": "https://api.github.com/repos/ros-perception/perception_pcl/contents/include%2Fpcl_conversions%2Fpcl_conversions.h?ref=a369efcaa8a375c4145419ed448390d8aa4d80b9",
           "patch": "@@ -487,15 +487,15 @@ namespace pcl {\n   {\n     pcl::PCLPointCloud2 pcl_pc2;\n     pcl_conversions::toPCL(cloud, pcl_pc2);\n-    pcl::toPCLPointCloud2(pcl_cloud, cloud);\n+    pcl::fromPCLPointCloud2(pcl_pc2, pcl_cloud);\n   }\n \n   template<typename T>\n   void moveFromROSMsg(sensor_msgs::PointCloud2 &cloud, pcl::PointCloud<T> &pcl_cloud)\n   {\n     pcl::PCLPointCloud2 pcl_pc2;\n     pcl_conversions::moveToPCL(cloud, pcl_pc2);\n-    pcl::toPCLPointCloud2(pcl_cloud, cloud);\n+    pcl::fromPCLPointCloud2(pcl_pc2, pcl_cloud);\n   }\n \n   /** Overload pcl::createMapping **/\n@@ -845,4 +845,4 @@ namespace ros\n } // namespace ros\n \n \n-#endif /* PCL_CONVERSIONS_H__ */\n\\ No newline at end of file\n+#endif /* PCL_CONVERSIONS_H__ */"
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2016-04-21T22:18:33Z",
+      "sha": "7fd1bac6769c6679053cb4bb7b5c82f208cbc236",
+      "message": "manually remove dependency on vtkproj from PCL_LIBRARIES",
+      "files_changed": 1,
+      "additions": 5,
+      "deletions": 1,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "73a41404420a7d33de9c39e757e27f7c316847e8",
+          "filename": "pcl_ros/CMakeLists.txt",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 1,
+          "changes": 6,
+          "blob_url": "https://github.com/ros-perception/perception_pcl/blob/7fd1bac6769c6679053cb4bb7b5c82f208cbc236/pcl_ros%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros-perception/perception_pcl/raw/7fd1bac6769c6679053cb4bb7b5c82f208cbc236/pcl_ros%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-perception/perception_pcl/contents/pcl_ros%2FCMakeLists.txt?ref=7fd1bac6769c6679053cb4bb7b5c82f208cbc236",
+          "patch": "@@ -5,7 +5,11 @@ project(pcl_ros)\n find_package(cmake_modules REQUIRED)\n find_package(Boost REQUIRED COMPONENTS system filesystem thread)\n find_package(Eigen3 REQUIRED)\n-find_package(PCL REQUIRED)\n+find_package(PCL 1.7 REQUIRED)\n+\n+if(NOT \"${PCL_LIBRARIES}\" STREQUAL \"\")\n+  list(REMOVE_ITEM PCL_LIBRARIES \"vtkproj4\")\n+endif()\n \n ## Find catkin packages\n find_package(catkin REQUIRED COMPONENTS"
         }
       ]
     }

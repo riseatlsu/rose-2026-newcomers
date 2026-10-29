@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T10:25:04Z",
+    "fetched_at": "2026-10-12T15:19:51Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "autowarefoundation",
@@ -9,13 +9,303 @@
   },
   "data": [
     {
-      "id": 3265833117,
-      "number": 72,
+      "id": 4467274424,
+      "number": 106,
+      "state": "closed",
+      "title": "chore(release): prepare 1.4.0 for main",
+      "created_at": "2026-09-07T19:40:06Z",
+      "closed_at": "2026-09-07T19:47:17Z",
+      "merged_at": "2026-09-07T19:47:17Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4467273595,
+      "number": 105,
+      "state": "closed",
+      "title": "chore(release): prepare 1.4.0 for Jazzy and Humble",
+      "created_at": "2026-09-07T19:39:59Z",
+      "closed_at": "2026-09-07T19:45:12Z",
+      "merged_at": "2026-09-07T19:45:12Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4441094271,
+      "number": 104,
+      "state": "closed",
+      "title": "ci: run the build on pull requests to any base branch (jazzy)",
+      "created_at": "2026-09-04T09:31:34Z",
+      "closed_at": "2026-09-04T09:44:56Z",
+      "merged_at": "2026-09-04T09:44:56Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4441093943,
+      "number": 103,
+      "state": "closed",
+      "title": "ci: run the build and vcan jobs on pull requests to any base branch",
+      "created_at": "2026-09-04T09:31:31Z",
+      "closed_at": "2026-09-04T09:43:37Z",
+      "merged_at": "2026-09-04T09:43:37Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4440918218,
+      "number": 101,
+      "state": "closed",
+      "title": "feat: add new ros param to disable warning when no data is received (#59)",
+      "created_at": "2026-09-04T09:06:15Z",
+      "closed_at": "2026-09-07T18:22:31Z",
+      "merged_at": "2026-09-07T18:22:31Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4440917816,
+      "number": 100,
+      "state": "closed",
+      "title": "feat: add destructor to socket_can_receiver_node (#75)",
+      "created_at": "2026-09-04T09:06:11Z",
+      "closed_at": "2026-09-07T18:22:30Z",
+      "merged_at": "2026-09-07T18:22:30Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4440917451,
+      "number": 99,
+      "state": "closed",
+      "title": "test: cover node destruction after shutdown and while the context is up (#89)",
+      "created_at": "2026-09-04T09:06:08Z",
+      "closed_at": "2026-09-07T18:22:29Z",
+      "merged_at": "2026-09-07T18:22:29Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4440917001,
+      "number": 98,
+      "state": "closed",
+      "title": "feat(`agnocast`): adopt `CallbackIsolatedAgnocastExecutor` (CIE) (#72)",
+      "created_at": "2026-09-04T09:06:04Z",
+      "closed_at": "2026-09-07T18:22:28Z",
+      "merged_at": "2026-09-07T18:22:28Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4440916589,
+      "number": 97,
+      "state": "closed",
+      "title": "fix: make the loopback option sender only (#66)",
+      "created_at": "2026-09-04T09:06:00Z",
+      "closed_at": "2026-09-04T10:48:49Z",
+      "merged_at": "2026-09-04T10:48:49Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4440916277,
+      "number": 96,
+      "state": "closed",
+      "title": "feat: add filters arg to xml launch (#63)",
+      "created_at": "2026-09-04T09:05:57Z",
+      "closed_at": "2026-09-04T10:48:49Z",
+      "merged_at": "2026-09-04T10:48:49Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4440915905,
+      "number": 95,
+      "state": "closed",
+      "title": "feat: add parameter for frame loopback and disable by default (#57)",
+      "created_at": "2026-09-04T09:05:54Z",
+      "closed_at": "2026-09-04T10:48:48Z",
+      "merged_at": "2026-09-04T10:48:48Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4440915446,
+      "number": 94,
+      "state": "closed",
+      "title": "feat: allow remapping of can_fd topics via launch file (#52)",
+      "created_at": "2026-09-04T09:05:50Z",
+      "closed_at": "2026-09-04T10:48:47Z",
+      "merged_at": "2026-09-04T10:48:47Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4440915084,
+      "number": 93,
+      "state": "closed",
+      "title": "fix(socket_can_receiver): support variable-length CAN FD frames (#50)",
+      "created_at": "2026-09-04T09:05:46Z",
+      "closed_at": "2026-09-04T10:48:46Z",
+      "merged_at": "2026-09-04T10:48:46Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4440914750,
+      "number": 92,
+      "state": "closed",
+      "title": "fix: checking can id (#40)",
+      "created_at": "2026-09-04T09:05:43Z",
+      "closed_at": "2026-09-04T10:48:45Z",
+      "merged_at": "2026-09-04T10:48:45Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4440914397,
+      "number": 91,
+      "state": "closed",
+      "title": "chore: rename design doc filename to README.md (#37)",
+      "created_at": "2026-09-04T09:05:40Z",
+      "closed_at": "2026-09-04T10:06:53Z",
+      "merged_at": "2026-09-04T10:06:53Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4411802649,
+      "number": 90,
       "state": "open",
-      "title": "feat: adopt cie",
-      "created_at": "2026-02-10T07:08:53Z",
+      "title": "fix: report select errors and treat EAGAIN as a timeout",
+      "created_at": "2026-09-01T11:51:24Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "xmfcx"
+    },
+    {
+      "id": 4336919211,
+      "number": 89,
+      "state": "closed",
+      "title": "test: cover node destruction after shutdown and while the context is up",
+      "created_at": "2026-08-22T05:11:06Z",
+      "closed_at": "2026-08-24T08:12:45Z",
+      "merged_at": "2026-08-24T08:12:45Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4336610269,
+      "number": 88,
+      "state": "closed",
+      "title": "ci: build on push to main and drop the develop trigger",
+      "created_at": "2026-08-22T03:33:57Z",
+      "closed_at": "2026-08-22T03:36:06Z",
+      "merged_at": "2026-08-22T03:36:06Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4336585994,
+      "number": 87,
+      "state": "closed",
+      "title": "chore(deps): bump actions/checkout from 2 to 7",
+      "created_at": "2026-08-22T03:23:53Z",
+      "closed_at": "2026-08-22T03:27:43Z",
+      "merged_at": "2026-08-22T03:27:43Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4336585917,
+      "number": 86,
+      "state": "closed",
+      "title": "chore(deps): bump actions/checkout from 2 to 7",
+      "created_at": "2026-08-22T03:23:51Z",
+      "closed_at": "2026-08-22T03:28:10Z",
+      "merged_at": "2026-08-22T03:28:09Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4335553020,
+      "number": 85,
+      "state": "closed",
+      "title": "ci: mirror the jazzy branch to humble on every push",
+      "created_at": "2026-08-21T22:05:55Z",
+      "closed_at": "2026-08-22T03:26:10Z",
+      "merged_at": "2026-08-22T03:26:10Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4335404498,
+      "number": 84,
+      "state": "closed",
+      "title": "ci: add semantic pull request title check (jazzy)",
+      "created_at": "2026-08-21T21:37:51Z",
+      "closed_at": "2026-08-22T03:26:07Z",
+      "merged_at": "2026-08-22T03:26:07Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4335403198,
+      "number": 83,
+      "state": "closed",
+      "title": "ci: add semantic pull request title check",
+      "created_at": "2026-08-21T21:37:34Z",
+      "closed_at": "2026-08-22T03:22:32Z",
+      "merged_at": "2026-08-22T03:22:32Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4335296898,
+      "number": 81,
+      "state": "closed",
+      "title": "ci: add lyrical to the build matrix",
+      "created_at": "2026-08-21T21:16:21Z",
+      "closed_at": "2026-08-22T03:08:10Z",
+      "merged_at": "2026-08-22T03:08:10Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4335245707,
+      "number": 80,
+      "state": "closed",
+      "title": "ci: move the rolling job to the ubuntu resolute image",
+      "created_at": "2026-08-21T21:07:16Z",
+      "closed_at": "2026-08-22T03:05:27Z",
+      "merged_at": "2026-08-22T03:05:26Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4335167640,
+      "number": 79,
+      "state": "closed",
+      "title": "chore: add dependabot updates for GitHub Actions",
+      "created_at": "2026-08-21T20:53:14Z",
+      "closed_at": "2026-08-22T03:23:10Z",
+      "merged_at": "2026-08-22T03:23:10Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4335133603,
+      "number": 78,
+      "state": "closed",
+      "title": "ci: fix triggers and matrix for the humble and jazzy lineage",
+      "created_at": "2026-08-21T20:46:41Z",
+      "closed_at": "2026-08-22T03:00:47Z",
+      "merged_at": "2026-08-22T03:00:47Z",
+      "user": "xmfcx"
+    },
+    {
+      "id": 4335078407,
+      "number": 77,
+      "state": "closed",
+      "title": "ci: fix triggers and matrix for the jazzy branch",
+      "created_at": "2026-08-21T20:36:45Z",
+      "closed_at": "2026-08-21T20:45:51Z",
+      "merged_at": null,
+      "user": "xmfcx"
+    },
+    {
+      "id": 4177929530,
+      "number": 75,
+      "state": "closed",
+      "title": "feat: add destructor to socket_can_receiver_node",
+      "created_at": "2026-07-31T13:10:09Z",
+      "closed_at": "2026-08-24T10:37:46Z",
+      "merged_at": "2026-08-24T10:37:46Z",
+      "user": "mitsudome-r"
+    },
+    {
+      "id": 3265833117,
+      "number": 72,
+      "state": "closed",
+      "title": "feat(`agnocast`): adopt `CallbackIsolatedAgnocastExecutor` (CIE)",
+      "created_at": "2026-02-10T07:08:53Z",
+      "closed_at": "2026-03-19T12:21:32Z",
+      "merged_at": "2026-03-19T12:21:32Z",
       "user": "TetsuKawa"
     },
     {
@@ -41,11 +331,11 @@
     {
       "id": 3133920936,
       "number": 68,
-      "state": "open",
-      "title": "Refactor ament_auto_package usage in CMakeLists.txt",
+      "state": "closed",
+      "title": "fix: refactor ament_auto_package usage in CMakeLists.txt",
       "created_at": "2025-12-29T09:06:12Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-08-22T20:36:50Z",
+      "merged_at": "2026-08-22T20:36:50Z",
       "user": "XENONFFM"
     },
     {
@@ -92,19 +382,19 @@
       "id": 2354631278,
       "number": 59,
       "state": "closed",
-      "title": "Added ros param to disable warning when no data is received.",
+      "title": "feat: add new ros param to disable warning when no data is received",
       "created_at": "2025-02-24T20:11:31Z",
-      "closed_at": "2025-05-26T13:45:56Z",
-      "merged_at": null,
+      "closed_at": "2026-08-26T17:46:53Z",
+      "merged_at": "2026-08-26T17:46:53Z",
       "user": "tonybaltovski"
     },
     {
       "id": 2263806621,
       "number": 58,
-      "state": "open",
-      "title": "made namespace in receiver launch script a parameter",
+      "state": "closed",
+      "title": "refactor: make the namespace in receiver launch script a parameter",
       "created_at": "2025-01-07T12:36:00Z",
-      "closed_at": null,
+      "closed_at": "2026-08-28T08:04:56Z",
       "merged_at": null,
       "user": "tobi807"
     },

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:41:13Z",
+    "fetched_at": "2026-09-24T14:52:38Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-event-camera",
-    "repo": "metavision_driver"
+    "repo": "metavision_driver",
+    "refreshed_at": "2026-09-24T14:52:38Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -424,6 +426,30 @@
           "raw_url": "https://github.com/ros-event-camera/metavision_driver/raw/46ef6f0ae1d802bfaacf7bf079fd6129ed76b919/src%2Fmetavision_wrapper.cpp",
           "contents_url": "https://api.github.com/repos/ros-event-camera/metavision_driver/contents/src%2Fmetavision_wrapper.cpp?ref=46ef6f0ae1d802bfaacf7bf079fd6129ed76b919",
           "patch": "@@ -16,6 +16,8 @@\n #include \"metavision_ros_driver/metavision_wrapper.h\"\n \n #include <metavision/hal/facilities/i_device_control.h>\n+#include <metavision/hal/facilities/i_trigger_in.h>\n+#include <metavision/hal/facilities/i_plugin_software_info.h>\n \n #include <set>\n \n@@ -96,6 +98,9 @@ bool MetavisionWrapper::stop()\n   if (statusChangeCallbackActive_) {\n     cam_.remove_status_change_callback(statusChangeCallbackId_);\n   }\n+  if (extTriggerCallbackActive_) {\n+    cam_.ext_trigger().remove_callback(extTriggerCallbackId_);\n+  }\n   if (thread_) {\n     keepRunning_ = false;\n     {\n@@ -146,6 +151,37 @@ void MetavisionWrapper::applySyncMode(const std::string & mode)\n   }\n }\n \n+void MetavisionWrapper::configureExternalTriggers(const std::string & mode_in, const std::string & mode_out, const int period, const double duty_cycle) {\n+\n+  if (mode_out == \"enabled\"){\n+    Metavision::I_TriggerOut *i_trigger_out = cam_.get_device().get_facility<Metavision::I_TriggerOut>();\n+    if (i_trigger_out) {\n+      i_trigger_out->set_period(period);\n+      i_trigger_out->set_duty_cycle(duty_cycle);\n+      i_trigger_out->enable();\n+      LOG_NAMED_INFO(\"Enabled trigger output\");\n+    } else {\n+      LOG_NAMED_ERROR(\"Failed enabling trigger output\");\n+    }\n+  }\n+\n+  if (mode_in == \"external\" || mode_in == \"loopback\"){\n+    Metavision::I_TriggerIn *i_trigger_in   = cam_.get_device().get_facility<Metavision::I_TriggerIn>();\n+\n+    if (i_trigger_in){\n+      int pin = hardwarePinConfig_[softwareInfo_][mode_in];\n+      i_trigger_in->enable( pin );\n+      LOG_NAMED_INFO(\"Enabled trigger input \" << mode_in << \" on \" << pin);\n+    } else {\n+      LOG_NAMED_ERROR(\"Failed enabling trigger input\");\n+    }\n+\n+    extTriggerCallbackId_ = cam_.ext_trigger().add_callback(\n+        std::bind(&MetavisionWrapper::extTriggerCallback, this, ph::_1, ph::_2));\n+    extTriggerCallbackActive_ = true;\n+  }\n+}\n+\n bool MetavisionWrapper::initializeCamera()\n {\n   try {\n@@ -154,6 +190,13 @@ bool MetavisionWrapper::initializeCamera()\n     } else {\n       cam_ = Metavision::Camera::from_first_available();\n     }\n+\n+    // Record the plugin software information about the camera.\n+    Metavision::I_PluginSoftwareInfo * psi =\n+      cam_.get_device().get_facility<Metavision::I_PluginSoftwareInfo>();\n+    softwareInfo_ = psi->get_plugin_name();\n+    LOG_NAMED_INFO(\"Plugin Software Name: \" << softwareInfo_);\n+\n     if (!biasFile_.empty()) {\n       try {\n         cam_.biases().set_from_file(biasFile_);\n@@ -173,6 +216,7 @@ bool MetavisionWrapper::initializeCamera()\n     LOG_NAMED_INFO(\"sensor geometry: \" << width_ << \" x \" << height_);\n     applySyncMode(syncMode_);\n     applyROI(roi_);\n+    configureExternalTriggers(triggerInMode_, triggerOutMode_, triggerOutPeriod_, triggerOutDutyCycle_);\n     statusChangeCallbackId_ = cam_.add_status_change_callback(\n       std::bind(&MetavisionWrapper::statusChangeCallback, this, ph::_1));\n     statusChangeCallbackActive_ = true;\n@@ -187,6 +231,7 @@ bool MetavisionWrapper::initializeCamera()\n         cam_.cd().add_callback(std::bind(&MetavisionWrapper::eventCallback, this, ph::_1, ph::_2));\n     }\n     contrastCallbackActive_ = true;\n+\n   } catch (const Metavision::CameraException & e) {\n     LOG_NAMED_ERROR(\"unexpected sdk error: \" << e.what());\n     return (false);\n@@ -276,6 +321,14 @@ void MetavisionWrapper::updateStatistics(const EventCD * start, const EventCD *\n   }\n }\n \n+void MetavisionWrapper::extTriggerCallback(const EventExtTrigger * start, const EventExtTrigger * end)\n+{\n+  const size_t n = end - start;\n+  if (n != 0) {\n+    callbackHandler_->publishExtTrigger(start, end);\n+  }\n+}\n+\n void MetavisionWrapper::eventCallback(const EventCD * start, const EventCD * end)\n {\n   const size_t n = end - start;"
+        }
+      ]
+    },
+    {
+      "author": "TomSchammo",
+      "date": "2026-04-15T14:22:21Z",
+      "sha": "61c3dec1a995f43a8885625fbb7d08ee18c78312",
+      "message": "fix crash when playing from file",
+      "files_changed": 1,
+      "additions": 6,
+      "deletions": 4,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "b891b08ca58f79d5913dc08a4b44b8e893e6ac3c",
+          "filename": "src/metavision_wrapper.cpp",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 4,
+          "changes": 10,
+          "blob_url": "https://github.com/ros-event-camera/metavision_driver/blob/61c3dec1a995f43a8885625fbb7d08ee18c78312/src%2Fmetavision_wrapper.cpp",
+          "raw_url": "https://github.com/ros-event-camera/metavision_driver/raw/61c3dec1a995f43a8885625fbb7d08ee18c78312/src%2Fmetavision_wrapper.cpp",
+          "contents_url": "https://api.github.com/repos/ros-event-camera/metavision_driver/contents/src%2Fmetavision_wrapper.cpp?ref=61c3dec1a995f43a8885625fbb7d08ee18c78312",
+          "patch": "@@ -386,10 +386,12 @@ bool MetavisionWrapper::loadBiases()\n \n void MetavisionWrapper::printBiases()\n {\n-  const auto biases = cam_.get_device().get_facility<Metavision::I_LL_Biases>();\n-  const auto pmap = biases->get_all_biases();\n-  for (const auto & bp : pmap) {\n-    LOG_INFO_NAMED(\"using bias param: \" << bp.first << \" \" << bp.second);\n+  if (fromFile_.empty()) {\n+    const auto biases = cam_.get_device().get_facility<Metavision::I_LL_Biases>();\n+    const auto pmap = biases->get_all_biases();\n+    for (const auto & bp : pmap) {\n+      LOG_INFO_NAMED(\"using bias param: \" << bp.first << \" \" << bp.second);\n+    }\n   }\n }\n "
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:12:06Z",
+    "fetched_at": "2026-09-24T14:50:04Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "MOLAorg",
-    "repo": "mola_state_estimation"
+    "repo": "mola_state_estimation",
+    "refreshed_at": "2026-09-24T14:50:04Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -208,6 +210,30 @@
           "raw_url": "https://github.com/MOLAorg/mola_state_estimation/raw/14579d6d30b4f7c109ab9f920c991155c579c196/mola_imu_preintegration%2Ftests%2Ftest-imu-rotation-integrator.cpp",
           "contents_url": "https://api.github.com/repos/MOLAorg/mola_state_estimation/contents/mola_imu_preintegration%2Ftests%2Ftest-imu-rotation-integrator.cpp?ref=14579d6d30b4f7c109ab9f920c991155c579c196",
           "patch": "@@ -0,0 +1,101 @@\n+/* -------------------------------------------------------------------------\n+ *   A Modular Optimization framework for Localization and mApping  (MOLA)\n+ *\n+ * Copyright (C) 2018-2023 Jose Luis Blanco, University of Almeria\n+ * Licensed under the GNU GPL v3 for non-commercial applications.\n+ *\n+ * This file is part of MOLA.\n+ * MOLA is free software: you can redistribute it and/or modify it under the\n+ * terms of the GNU General Public License as published by the Free Software\n+ * Foundation, either version 3 of the License, or (at your option) any later\n+ * version.\n+ *\n+ * MOLA is distributed in the hope that it will be useful, but WITHOUT ANY\n+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR\n+ * A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n+ *\n+ * You should have received a copy of the GNU General Public License along with\n+ * MOLA. If not, see <https://www.gnu.org/licenses/>.\n+ * ------------------------------------------------------------------------- */\n+\n+/**\n+ * @file   test-imu-rotation-integrator.cpp\n+ * @brief  Unit tests for mola-imu-preintegration functionality\n+ * @author Jose Luis Blanco Claraco\n+ * @date   Sep 21, 2021\n+ */\n+\n+#include <mola_imu_preintegration/RotationIntegrator.h>\n+#include <mrpt/poses/Lie/SE.h>\n+\n+#include <iostream>\n+\n+using namespace std::string_literals;\n+\n+static const char* yamlRotIntParams1 =\n+    R\"###(# Config for gtsam::RotationIntegrationParams\n+gyroBias: [-1.0e-4, 2.0e-4, -3.0e-4]\n+sensorLocationInVehicle:\n+  quaternion: [0.0, 0.0, 0.0, 1.0]\n+  translation: [0.0, 0.0, 0.0]\n+)###\";\n+\n+static void test_rotation_integration()\n+{\n+    mola::RotationIntegrator ri;\n+    ri.initialize(mrpt::containers::yaml::FromText(yamlRotIntParams1));\n+\n+    ASSERT_EQUAL_(ri.params_.gyroBias.x, -1.0e-4);\n+    ASSERT_EQUAL_(ri.params_.gyroBias.y, +2.0e-4);\n+    ASSERT_EQUAL_(ri.params_.gyroBias.z, -3.0e-4);\n+\n+    ASSERT_(!ri.params_.sensorPose.has_value());  // since it's the Identity.\n+    // const auto gtPose = mrpt::poses::CPose3D::Identity();\n+    // ASSERT_LT_(mrpt::poses::Lie::SE<3>::log(*ri.params_.sensorPose -\n+    // gtPose).norm(),1e-6);\n+\n+    // Initial state:\n+    auto lambdaAssertInitialState = [&ri]() {\n+        const auto& s = ri.current_integration_state();\n+        ASSERT_LT_(\n+            (s.deltaRij_ - mrpt::math::CMatrixDouble33::Identity()).norm(),\n+            1e-6);\n+        ASSERT_EQUAL_(s.deltaTij_, .0);\n+    };\n+\n+    lambdaAssertInitialState();\n+\n+    // Integrate some readings:\n+    for (int t = 0; t < 2000; t++)\n+    {\n+        const double dt = 1e-3;\n+        ri.integrate_measurement({0, 0, 3.0}, dt);\n+    }\n+    // Final state:\n+    {\n+        const auto& s     = ri.current_integration_state();\n+        const auto  gtRot = mrpt::poses::CPose3D::FromYawPitchRoll(6.0, 0, 0);\n+\n+        ASSERT_LT_((s.deltaRij_ - gtRot.getRotationMatrix()).norm(), 1e-2);\n+        ASSERT_NEAR_(s.deltaTij_, 2.0, 1e-3);\n+    }\n+\n+    // reset:\n+    ri.reset_integration();\n+    lambdaAssertInitialState();\n+}\n+\n+int main([[maybe_unused]] int argc, [[maybe_unused]] char** argv)\n+{\n+    try\n+    {\n+        test_rotation_integration();\n+\n+        std::cout << \"Test successful.\" << std::endl;\n+    }\n+    catch (std::exception& e)\n+    {\n+        std::cerr << e.what() << std::endl;\n+        return 1;\n+    }\n+}"
+        }
+      ]
+    },
+    {
+      "author": "robin-zealrobotics",
+      "date": "2026-05-04T10:49:53Z",
+      "sha": "456e803c8b4092aeffa295c5465f7711723fa2f3",
+      "message": "fix(state_estimation_simple): preserve linear twist across fuse_imu()\n\nfuse_imu() always called state_.last_twist.emplace() and\nstate_.last_twist_cov.emplace(), default-constructing both. That zeroed\nthe linear (vx, vy, vz) components and clobbered their covariance entries\nthat fuse_pose() had just produced from the LiDAR-odometry pose delta.\n\nAfter every IMU sample the estimator therefore treated the platform as\nhaving zero linear velocity, even at highway speeds. The downstream\neffect that surfaced this was a LidarOdometry motion-model gate firing\nbecause the resulting velocity-extrapolated pose covariance violates\nmin_motion_model_xyz_cov_inv, so the local map stops growing and\nestimated_navstate() returns nullopt.\n\nOnly re-emplace last_twist / last_twist_cov when they are not yet set.\nAlways overwrite the angular (wx, wy, wz) components and the rotational\ndiagonal of the covariance from the IMU reading; leave the linear\ncomponents and their covariance untouched so they keep coming from\nfuse_pose() / fuse_twist(). The fall-back wide linear prior (sigma = 5\nm/s) is only applied when no prior twist exists yet.\n\nRegression introduced in 15a1fce (\"Add tests for simple estimator\").",
+      "files_changed": 1,
+      "additions": 19,
+      "deletions": 5,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "ffa4aaabb5f70c17e40b8ecc0f861f20d8e7b27d",
+          "filename": "mola_state_estimation_simple/src/StateEstimationSimple.cpp",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 5,
+          "changes": 24,
+          "blob_url": "https://github.com/MOLAorg/mola_state_estimation/blob/456e803c8b4092aeffa295c5465f7711723fa2f3/mola_state_estimation_simple%2Fsrc%2FStateEstimationSimple.cpp",
+          "raw_url": "https://github.com/MOLAorg/mola_state_estimation/raw/456e803c8b4092aeffa295c5465f7711723fa2f3/mola_state_estimation_simple%2Fsrc%2FStateEstimationSimple.cpp",
+          "contents_url": "https://api.github.com/repos/MOLAorg/mola_state_estimation/contents/mola_state_estimation_simple%2Fsrc%2FStateEstimationSimple.cpp?ref=456e803c8b4092aeffa295c5465f7711723fa2f3",
+          "patch": "@@ -116,16 +116,30 @@ void StateEstimationSimple::fuse_imu(const mrpt::obs::CObservationIMU& imu)\n     // Transform frames: IMU -> vehicle:\n     imuReading.rotate(imu.sensorPose.asTPose());\n \n-    state_.last_twist.emplace();\n+    // IMU only observes angular velocity: preserve linear (vx,vy,vz) from the\n+    // last fuse_pose().\n+    if (!state_.last_twist)\n+    {\n+        state_.last_twist.emplace();\n+    }\n     state_.last_twist->wx = imuReading.wx;\n     state_.last_twist->wy = imuReading.wy;\n     state_.last_twist->wz = imuReading.wz;\n \n+    const double varRot = mrpt::square(params.sigma_imu_angular_velocity);\n+    if (!state_.last_twist_cov)\n     {\n-        auto&        twistCov = state_.last_twist_cov.emplace();\n-        const double varXYZ   = mrpt::square(5.0);  // No info on XYZ\n-        const double varRot   = mrpt::square(params.sigma_imu_angular_velocity);\n-        twistCov.setDiagonal({varXYZ, varXYZ, varXYZ, varRot, varRot, varRot});\n+        const double varXYZ_no_info = mrpt::square(5.0);  // wide linear prior, [m²/s²]\n+        auto&        twistCov       = state_.last_twist_cov.emplace();\n+        twistCov.setDiagonal(\n+            {varXYZ_no_info, varXYZ_no_info, varXYZ_no_info, varRot, varRot, varRot});\n+    }\n+    else\n+    {\n+        auto& twistCov = *state_.last_twist_cov;\n+        twistCov(3, 3) = varRot;\n+        twistCov(4, 4) = varRot;\n+        twistCov(5, 5) = varRot;\n     }\n \n     MRPT_LOG_DEBUG_STREAM(\"fuse_imu(): new twist: \" << state_.last_twist->asString());"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:04:37Z",
+    "fetched_at": "2026-09-24T14:51:18Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "NVIDIA-ISAAC-ROS",
-    "repo": "greenwave_monitor"
+    "repo": "greenwave_monitor",
+    "refreshed_at": "2026-09-24T14:51:18Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -519,6 +521,30 @@
           "raw_url": "https://github.com/NVIDIA-ISAAC-ROS/greenwave_monitor/raw/984432ad82ca0dfaea0f13a6feda46bf1edeef4f/greenwave_monitor%2Ftest%2Ftest_ncurses_frontend_argparse.py",
           "contents_url": "https://api.github.com/repos/NVIDIA-ISAAC-ROS/greenwave_monitor/contents/greenwave_monitor%2Ftest%2Ftest_ncurses_frontend_argparse.py?ref=984432ad82ca0dfaea0f13a6feda46bf1edeef4f",
           "patch": "@@ -0,0 +1,46 @@\n+#!/usr/bin/env python3\n+\n+# SPDX-FileCopyrightText: NVIDIA CORPORATION & AFFILIATES\n+# Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+# http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+#\n+# SPDX-License-Identifier: Apache-2.0\n+\n+\"\"\"Tests for ncurses frontend argument parsing.\"\"\"\n+\n+from greenwave_monitor.ncurses_frontend import parse_args\n+\n+\n+class TestParseArgs:\n+    \"\"\"Test argument parsing for ncurses frontend.\"\"\"\n+\n+    def test_default_hide_unmonitored_false(self):\n+        \"\"\"Test that hide_unmonitored defaults to False.\"\"\"\n+        parsed_args, _ = parse_args([])\n+        assert parsed_args.hide_unmonitored is False\n+\n+    def test_hide_unmonitored_long_flag(self):\n+        \"\"\"Test --hide-unmonitored flag enables hide_unmonitored.\"\"\"\n+        parsed_args, _ = parse_args(['--hide-unmonitored'])\n+        assert parsed_args.hide_unmonitored is True\n+\n+    def test_ros_args_passthrough(self):\n+        \"\"\"Test that ROS arguments are passed through.\"\"\"\n+        parsed_args, ros_args = parse_args(\n+            ['--hide-unmonitored', '--ros-args', '-r', '__node:=my_node']\n+        )\n+        assert parsed_args.hide_unmonitored is True\n+        assert '--ros-args' in ros_args\n+        assert '-r' in ros_args\n+        assert '__node:=my_node' in ros_args"
+        }
+      ]
+    },
+    {
+      "author": "RobbieG15",
+      "date": "2026-04-08T18:26:38Z",
+      "sha": "544eab035178d0aaae9b66711cc59fb80a664b55",
+      "message": "Fix build system for windows targets (#38)\n\nFix build system for windows targets\n\nSigned-off-by: Robert Greenslade <robert.greenslade@resonantsciences.com>\nSigned-off-by: Robert Greenslade <robbieg1515@gmail.com>",
+      "files_changed": 1,
+      "additions": 4,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "ff8a92452900f59c4a49fe7cdd55de282e70e4e1",
+          "filename": "greenwave_monitor/src/greenwave_monitor.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "blob_url": "https://github.com/NVIDIA-ISAAC-ROS/greenwave_monitor/blob/544eab035178d0aaae9b66711cc59fb80a664b55/greenwave_monitor%2Fsrc%2Fgreenwave_monitor.cpp",
+          "raw_url": "https://github.com/NVIDIA-ISAAC-ROS/greenwave_monitor/raw/544eab035178d0aaae9b66711cc59fb80a664b55/greenwave_monitor%2Fsrc%2Fgreenwave_monitor.cpp",
+          "contents_url": "https://api.github.com/repos/NVIDIA-ISAAC-ROS/greenwave_monitor/contents/greenwave_monitor%2Fsrc%2Fgreenwave_monitor.cpp?ref=544eab035178d0aaae9b66711cc59fb80a664b55",
+          "patch": "@@ -456,7 +456,10 @@ GreenwaveMonitor::GetTimestampFromSerializedMessage(\n   *(ns_byte_ptr + 3) = serialized_message_ptr->get_rcl_serialized_message().buffer[11];\n \n   std::chrono::time_point<std::chrono::system_clock> timestamp(\n-    std::chrono::seconds(timestamp_sec) + std::chrono::nanoseconds(timestamp_nanosec));\n+    std::chrono::duration_cast<std::chrono::system_clock::duration>(\n+      std::chrono::seconds(timestamp_sec) + std::chrono::nanoseconds(timestamp_nanosec)\n+    )\n+  );\n   return timestamp;\n }\n "
         }
       ]
     }

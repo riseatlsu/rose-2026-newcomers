@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:25:21Z",
+    "fetched_at": "2026-09-24T14:53:22Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2-rust",
-    "repo": "rosidl_rust"
+    "repo": "rosidl_rust",
+    "refreshed_at": "2026-09-24T14:53:22Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1166,6 +1168,114 @@
           "raw_url": "https://github.com/ros2-rust/rosidl_rust/raw/cae8d5406ee6a8f6bd56b25c20daf76999bd733d/rosidl_generator_rs%2Frosidl_generator_rs-extras.cmake.in",
           "contents_url": "https://api.github.com/repos/ros2-rust/rosidl_rust/contents/rosidl_generator_rs%2Frosidl_generator_rs-extras.cmake.in?ref=cae8d5406ee6a8f6bd56b25c20daf76999bd733d",
           "patch": "@@ -1,4 +1,5 @@\n # generated from rosidl_generator_rs/rosidl_generator_rs-extras.cmake\n+find_package(rosidl_typesupport_c REQUIRED)\n include(\"${CMAKE_CURRENT_LIST_DIR}/register_rs.cmake\")\n rosidl_generator_rs_extras(\n   \"${rosidl_generator_rs_DIR}/../../../lib/rosidl_generator_rs/rosidl_generator_rs\""
+        }
+      ]
+    },
+    {
+      "author": "github-actions[bot]",
+      "date": "2026-04-12T08:17:53Z",
+      "sha": "4cf85d82f5b3ec234abfc60bcac80e7f1cfa24d0",
+      "message": "chore(release): prepare release 0.4.12 (#24)\n\nCo-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>",
+      "files_changed": 3,
+      "additions": 12,
+      "deletions": 3,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "e6126c68843564e38b3e0c5a47dce48a86b2a53c",
+          "filename": ".github/workflows/bloom-release.yaml",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "blob_url": "https://github.com/ros2-rust/rosidl_rust/blob/4cf85d82f5b3ec234abfc60bcac80e7f1cfa24d0/.github%2Fworkflows%2Fbloom-release.yaml",
+          "raw_url": "https://github.com/ros2-rust/rosidl_rust/raw/4cf85d82f5b3ec234abfc60bcac80e7f1cfa24d0/.github%2Fworkflows%2Fbloom-release.yaml",
+          "contents_url": "https://api.github.com/repos/ros2-rust/rosidl_rust/contents/.github%2Fworkflows%2Fbloom-release.yaml?ref=4cf85d82f5b3ec234abfc60bcac80e7f1cfa24d0",
+          "patch": "@@ -14,6 +14,7 @@ jobs:\n       group: release-${{ github.ref }}-${{ matrix.rosdistro }}-${{ matrix.track }}\n       cancel-in-progress: false\n     strategy:\n+      max-parallel: 1\n       matrix:\n         include:\n           - rosdistro: rolling\n@@ -37,7 +38,7 @@ jobs:\n           persist-credentials: false\n \n       - name: Run bloom-release (${{ matrix.rosdistro }})\n-        uses: esteve/bloom-release-action@2020d3d48f78ad0084fa0abb42165ba66ace2b61\n+        uses: esteve/bloom-release-action@main\n         with:\n           mode: release\n           repository: rosidl_rust\n@@ -63,7 +64,7 @@ jobs:\n           persist-credentials: false\n \n       - name: Update release PR\n-        uses: esteve/bloom-release-action@2020d3d48f78ad0084fa0abb42165ba66ace2b61\n+        uses: esteve/bloom-release-action@main\n         with:\n           mode: prepare\n           base-branch: main"
+        },
+        {
+          "sha": "4847cfa7fcd034727083ef97a57b000a301b76c7",
+          "filename": "rosidl_generator_rs/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2-rust/rosidl_rust/blob/4cf85d82f5b3ec234abfc60bcac80e7f1cfa24d0/rosidl_generator_rs%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros2-rust/rosidl_rust/raw/4cf85d82f5b3ec234abfc60bcac80e7f1cfa24d0/rosidl_generator_rs%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2-rust/rosidl_rust/contents/rosidl_generator_rs%2FCHANGELOG.rst?ref=4cf85d82f5b3ec234abfc60bcac80e7f1cfa24d0",
+          "patch": "@@ -1,3 +1,11 @@\n+0.4.12 (2026-04-12)\n+-------------------\n+* fix(rosidl_generator_rs_generate_interfaces): Remove poisoning of global CMAKE_SHARED_LINKER_FLAGS variable (#22)\n+* Change the package metadata to point to the new ros-env crate (#21)\n+* Fix TransientParseError on Ubuntu Resolute (#20)\n+* Contributors: Sam Privett, Shane Loretz, Silvio Traversaro\n+\n+\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n Changelog for package rosidl_generator_rs\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "sha": "a2f21b8ee04a8720383ae69fa9139248fbcf3a79",
+          "filename": "rosidl_generator_rs/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2-rust/rosidl_rust/blob/4cf85d82f5b3ec234abfc60bcac80e7f1cfa24d0/rosidl_generator_rs%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2-rust/rosidl_rust/raw/4cf85d82f5b3ec234abfc60bcac80e7f1cfa24d0/rosidl_generator_rs%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2-rust/rosidl_rust/contents/rosidl_generator_rs%2Fpackage.xml?ref=4cf85d82f5b3ec234abfc60bcac80e7f1cfa24d0",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format3.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"3\">\n   <name>rosidl_generator_rs</name>\n-  <version>0.4.11</version>\n+  <version>0.4.12</version>\n   <description>Generate the ROS interfaces in Rust.</description>\n   <maintainer email=\"esteve@apache.org\">Esteve Fernandez</maintainer>\n   <license>Apache License 2.0</license>"
+        }
+      ]
+    },
+    {
+      "author": "traversaro",
+      "date": "2026-04-11T15:49:25Z",
+      "sha": "0934c89ef8d6a7bfbfbd2933517528b88ede3ccd",
+      "message": "fix(rosidl_generator_rs_generate_interfaces): Remove poisoning of global CMAKE_SHARED_LINKER_FLAGS variable (#22)",
+      "files_changed": 1,
+      "additions": 0,
+      "deletions": 8,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "4c8df1b6bf1d7a5c32cc36d5f4adccd16ab7db57",
+          "filename": "rosidl_generator_rs/cmake/rosidl_generator_rs_generate_interfaces.cmake",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 8,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2-rust/rosidl_rust/blob/0934c89ef8d6a7bfbfbd2933517528b88ede3ccd/rosidl_generator_rs%2Fcmake%2Frosidl_generator_rs_generate_interfaces.cmake",
+          "raw_url": "https://github.com/ros2-rust/rosidl_rust/raw/0934c89ef8d6a7bfbfbd2933517528b88ede3ccd/rosidl_generator_rs%2Fcmake%2Frosidl_generator_rs_generate_interfaces.cmake",
+          "contents_url": "https://api.github.com/repos/ros2-rust/rosidl_rust/contents/rosidl_generator_rs%2Fcmake%2Frosidl_generator_rs_generate_interfaces.cmake?ref=0934c89ef8d6a7bfbfbd2933517528b88ede3ccd",
+          "patch": "@@ -12,14 +12,6 @@\n # See the License for the specific language governing permissions and\n # limitations under the License.\n \n-if(NOT WIN32)\n-  if(CMAKE_CXX_COMPILER_ID STREQUAL \"GNU\")\n-    set(CMAKE_SHARED_LINKER_FLAGS \"${CMAKE_SHARED_LINKER_FLAGS} -Wl,--no-undefined\")\n-  elseif(CMAKE_CXX_COMPILER_ID MATCHES \"Clang\")\n-    set(CMAKE_SHARED_LINKER_FLAGS \"${CMAKE_SHARED_LINKER_FLAGS} -Wl,-undefined,error\")\n-  endif()\n-endif()\n-\n set(_output_path\n   \"${CMAKE_CURRENT_BINARY_DIR}/rosidl_generator_rs/${PROJECT_NAME}\")\n set(_generated_common_rs_files \"\")"
+        }
+      ]
+    },
+    {
+      "author": "sloretz",
+      "date": "2026-03-14T00:31:29Z",
+      "sha": "16e8f92f4e8fc642e461c6a7ebdac75096a88dce",
+      "message": "Fix TransientParseError on Ubuntu Resolute (#20)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>",
+      "files_changed": 2,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "other",
+      "files": [
+        {
+          "sha": "2239f7f982bf643dbccde9d502b7e01cb8440e96",
+          "filename": "rosidl_generator_rs/resource/msg/rmw.rs.em",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2-rust/rosidl_rust/blob/16e8f92f4e8fc642e461c6a7ebdac75096a88dce/rosidl_generator_rs%2Fresource%2Fmsg%2Frmw.rs.em",
+          "raw_url": "https://github.com/ros2-rust/rosidl_rust/raw/16e8f92f4e8fc642e461c6a7ebdac75096a88dce/rosidl_generator_rs%2Fresource%2Fmsg%2Frmw.rs.em",
+          "contents_url": "https://api.github.com/repos/ros2-rust/rosidl_rust/contents/rosidl_generator_rs%2Fresource%2Fmsg%2Frmw.rs.em?ref=16e8f92f4e8fc642e461c6a7ebdac75096a88dce",
+          "patch": "@@ -10,4 +10,4 @@ TEMPLATE(\n     get_rs_type=make_get_rs_type(False),\n     pre_field_serde=pre_field_serde,\n     constant_value_to_rs=constant_value_to_rs)\n-}@\n\\ No newline at end of file\n+}@"
+        },
+        {
+          "sha": "5588e96c7adf49c5ab0c544606445760cb937c33",
+          "filename": "rosidl_generator_rs/resource/srv/rmw.rs.em",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2-rust/rosidl_rust/blob/16e8f92f4e8fc642e461c6a7ebdac75096a88dce/rosidl_generator_rs%2Fresource%2Fsrv%2Frmw.rs.em",
+          "raw_url": "https://github.com/ros2-rust/rosidl_rust/raw/16e8f92f4e8fc642e461c6a7ebdac75096a88dce/rosidl_generator_rs%2Fresource%2Fsrv%2Frmw.rs.em",
+          "contents_url": "https://api.github.com/repos/ros2-rust/rosidl_rust/contents/rosidl_generator_rs%2Fresource%2Fsrv%2Frmw.rs.em?ref=16e8f92f4e8fc642e461c6a7ebdac75096a88dce",
+          "patch": "@@ -10,4 +10,4 @@ TEMPLATE(\n     get_rs_type=make_get_rs_type(False),\n     pre_field_serde=pre_field_serde,\n     constant_value_to_rs=constant_value_to_rs)\n-}@\n\\ No newline at end of file\n+}@"
         }
       ]
     }

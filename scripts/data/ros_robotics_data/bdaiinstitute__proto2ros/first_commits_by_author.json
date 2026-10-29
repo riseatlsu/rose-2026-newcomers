@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:03:08Z",
+    "fetched_at": "2026-09-24T14:51:29Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "bdaiinstitute",
-    "repo": "proto2ros"
+    "repo": "proto2ros",
+    "refreshed_at": "2026-09-24T14:51:29Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -172,6 +174,54 @@
           "raw_url": "https://github.com/bdaiinstitute/proto2ros/raw/e770cbc5f23b6bf29fe78682e270d9da7119af72/.github%2Fworkflows%2Fmaintenance.yaml",
           "contents_url": "https://api.github.com/repos/bdaiinstitute/proto2ros/contents/.github%2Fworkflows%2Fmaintenance.yaml?ref=e770cbc5f23b6bf29fe78682e270d9da7119af72",
           "patch": "@@ -11,7 +11,7 @@ env:\n jobs:\n   clean-ghcr:\n     name: Prune old images from Github Container Registry\n-    runs-on: ubuntu-latest\n+    runs-on: ubuntu-22.04\n     steps:\n       - name: Delete old pull request images\n         uses: snok/container-retention-policy@v2"
+        }
+      ]
+    },
+    {
+      "author": "jbarry-bdai",
+      "date": "2026-04-28T19:57:35Z",
+      "sha": "4c414831ea42781e1daee26050fa54946e55918c",
+      "message": "Update for migration to new org (#18)\n\n* Update for migration to new org\n\n* Apply suggestion from @tcappellari-bdai\n\nCo-authored-by: Tiffany Cappellari <156013635+tcappellari-bdai@users.noreply.github.com>\nSigned-off-by: Jenny Barry <116907872+jbarry-bdai@users.noreply.github.com>\n\n---------\n\nSigned-off-by: Jenny Barry <116907872+jbarry-bdai@users.noreply.github.com>\nCo-authored-by: Tiffany Cappellari <156013635+tcappellari-bdai@users.noreply.github.com>",
+      "files_changed": 3,
+      "additions": 25,
+      "deletions": 8,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "442a4117c2e5817dd602ae57b0629995ee07e3e7",
+          "filename": "CONTRIBUTING.md",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 6,
+          "changes": 12,
+          "blob_url": "https://github.com/rai-opensource/proto2ros/blob/4c414831ea42781e1daee26050fa54946e55918c/CONTRIBUTING.md",
+          "raw_url": "https://github.com/rai-opensource/proto2ros/raw/4c414831ea42781e1daee26050fa54946e55918c/CONTRIBUTING.md",
+          "contents_url": "https://api.github.com/repos/rai-opensource/proto2ros/contents/CONTRIBUTING.md?ref=4c414831ea42781e1daee26050fa54946e55918c",
+          "patch": "@@ -23,11 +23,11 @@ All types of contributions are encouraged and valued. See the [Table of Contents\n \n ## I Have a Question\n \n-Before you ask a question, it is best to search for existing [issues](https://github.com/bdaiinstitute/proto2ros/issues) that might help you. In case you have found a suitable issue and still need clarification, you can write your question in this issue. It is also advisable to search the internet for answers first.\n+Before you ask a question, it is best to search for existing [issues](https://github.com/rai-opensource/proto2ros/issues) that might help you. In case you have found a suitable issue and still need clarification, you can write your question in this issue. It is also advisable to search the internet for answers first.\n \n If you then still feel the need to ask a question and need clarification, we recommend the following:\n \n-- Open an [issue](https://github.com/bdaiinstitute/proto2ros/issues/new).\n+- Open an [issue](https://github.com/rai-opensource/proto2ros/issues/new).\n - Provide as much context as you can about what you're running into.\n - Provide project and platform versions (nodejs, npm, etc), depending on what seems relevant.\n \n@@ -47,7 +47,7 @@ A good bug report shouldn't leave others needing to chase you up for more inform\n \n - Make sure that you are using the latest version.\n - Determine if your bug is really a bug and not an error on your side. If you are looking for support, you might want to check [this section](#i-have-a-question)).\n-- To see if other users have experienced (and potentially already solved) the same issue you are having, check if there is not already a bug report existing for your bug or error in the [bug tracker](https://github.com/bdaiinstitute/proto2ros/issues?q=label%3Abug).\n+- To see if other users have experienced (and potentially already solved) the same issue you are having, check if there is not already a bug report existing for your bug or error in the [bug tracker](https://github.com/rai-opensource/proto2ros/issues?q=label%3Abug).\n - Collect information about the bug:\n   - Stack trace (Traceback)\n   - OS, ROS, Platform and Version (Windows, Linux, macOS, x86, ARM)\n@@ -60,7 +60,7 @@ A good bug report shouldn't leave others needing to chase you up for more inform\n \n We use GitHub issues to track bugs and errors. If you run into an issue with the project:\n \n-- Open an [issue](https://github.com/bdaiinstitute/proto2ros/issues/new).\n+- Open an [issue](https://github.com/rai-opensource/proto2ros/issues/new).\n - Explain the behavior you would expect and the actual behavior.\n - Please provide as much context as possible and describe the *reproduction steps* that someone else can follow to recreate the issue on their own. This usually includes your code. For good bug reports you should isolate the problem and create a reduced test case.\n - Provide the information you collected in the previous section.\n@@ -78,13 +78,13 @@ Once it's filed:\n \n - Make sure that you are using the latest version.\n - Read the documentation carefully and ensure the functionality is indeed missing.\n-- Perform a [search](https://github.com/bdaiinstitute/proto2ros/issues) to see if the feature has already been requested. If it has, add a comment to the existing issue instead of opening a new one.\n+- Perform a [search](https://github.com/rai-opensource/proto2ros/issues) to see if the feature has already been requested. If it has, add a comment to the existing issue instead of opening a new one.\n - Find out whether your idea fits with the scope and aims of the project. It's up to you to make a strong case to convince the project's developers of the merits of this feature. Keep in mind that we want features that will be useful to the majority of our users and not just a small subset. If you're just targeting a minority of users, consider writing an add-on/plugin library.\n \n <!-- omit in toc -->\n #### How Do I Submit a Good Feature Request?\n \n-Feature requests are tracked as [GitHub issues](https://github.com/bdaiinstitute/proto2ros/issues).\n+Feature requests are tracked as [GitHub issues](https://github.com/rai-opensource/proto2ros/issues).\n \n - Use a **clear and descriptive title** for the issue to identify the suggestion.\n - Provide a **step-by-step description of the suggested enhancement** in as many details as possible."
+        },
+        {
+          "sha": "3a20a36fa9d924da855e1971085dda50557389f5",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 0,
+          "changes": 17,
+          "blob_url": "https://github.com/rai-opensource/proto2ros/blob/4c414831ea42781e1daee26050fa54946e55918c/README.md",
+          "raw_url": "https://github.com/rai-opensource/proto2ros/raw/4c414831ea42781e1daee26050fa54946e55918c/README.md",
+          "contents_url": "https://api.github.com/repos/rai-opensource/proto2ros/contents/README.md?ref=4c414831ea42781e1daee26050fa54946e55918c",
+          "patch": "@@ -3,6 +3,23 @@\n ![Python Support](https://img.shields.io/badge/python-3.8%20%7C%203.9%20%7C%203.10%20%7C%203.11%20%7C%203.12-blue)\n ![ROS Support](https://img.shields.io/badge/ROS-humble%20%7C%20jazzy-blue)\n \n+# Repository Migration Notice\n+\n+> [!IMPORTANT]\n+> This repository has moved to the **RAI-Opensource** GitHub organization!\n+>\n+> Current status: **Migrated**.\n+> - Migration target org: https://github.com/RAI-Opensource\n+> - Previous target org: https://github.com/bdaiinstitute\n+>\n+> What to do now:\n+> - Update your git remote:\n+>   ```bash\n+>   git remote set-url origin https://github.com/RAI-Opensource/proto2ros\n+>   ```\n+> - If you maintain downstream docs/scripts, update links from this repository to the new org.\n+\n+\n ## Overview\n \n `proto2ros` helps maintain an interoperability layer between Protobuf dependent and ROS 2 aware code by generating equivalent ROS 2 message definitions given source Protobuf message definitions, as well bi-directional conversion APIs in relevant languages such as C++ and Python. To date, Protobuf syntax versions 2 and 3 are supported but only syntax version 3 has been extensively tested."
+        },
+        {
+          "sha": "e4c6718048fd07333dcbf19af4982201d8813660",
+          "filename": "proto2ros/README.md",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/rai-opensource/proto2ros/blob/4c414831ea42781e1daee26050fa54946e55918c/proto2ros%2FREADME.md",
+          "raw_url": "https://github.com/rai-opensource/proto2ros/raw/4c414831ea42781e1daee26050fa54946e55918c/proto2ros%2FREADME.md",
+          "contents_url": "https://api.github.com/repos/rai-opensource/proto2ros/contents/proto2ros%2FREADME.md?ref=4c414831ea42781e1daee26050fa54946e55918c",
+          "patch": "@@ -711,7 +711,7 @@ ament_export_targets(${PROJECT_NAME})\n \n ament_package()\n ```\n-__NOTE__: proto3 optional fields require the `--experimental_allow_proto3_optional` flag for protobuf versions 3.12-3.14. `proto2ros_generate()` handles this automatically. However, if you use `protobuf_generate()` directly in your own code, note that it does not support passing this flag in CMake < 3.28. See [`proto2ros_tests`](https://github.com/bdaiinstitute/proto2ros/tree/main/proto2ros_tests) for an example of calling `protoc` directly as a workaround.\n+__NOTE__: proto3 optional fields require the `--experimental_allow_proto3_optional` flag for protobuf versions 3.12-3.14. `proto2ros_generate()` handles this automatically. However, if you use `protobuf_generate()` directly in your own code, note that it does not support passing this flag in CMake < 3.28. See [`proto2ros_tests`](https://github.com/rai-opensource/proto2ros/tree/main/proto2ros_tests) for an example of calling `protoc` directly as a workaround.\n \n ### ROS 2 vendored Protobuf messages\n \n@@ -748,4 +748,4 @@ proto2ros_vendor_package(${PROJECT_NAME}\n ament_package()\n ```\n \n-[`bosdyn_msgs`](https://github.com/bdaiinstitute/bosdyn_msgs) is a good example of this.\n+[`bosdyn_msgs`](https://github.com/rai-opensource/bosdyn_msgs) is a good example of this."
         }
       ]
     }

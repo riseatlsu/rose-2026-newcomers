@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:22:06Z",
+    "fetched_at": "2026-09-24T14:50:22Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "pal-robotics",
-    "repo": "omni_base_robot"
+    "repo": "omni_base_robot",
+    "refreshed_at": "2026-09-24T14:50:22Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -970,6 +972,148 @@
           "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/c6c37195c9e82c37eabff4f6840e159eeff3f4fc/omni_base_description%2Fpackage.xml",
           "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_description%2Fpackage.xml?ref=c6c37195c9e82c37eabff4f6840e159eeff3f4fc",
           "patch": "@@ -1,23 +1,28 @@\n <?xml version=\"1.0\"?>\n-<package format=\"2\">\n+<package format=\"3\">\n   <name>omni_base_description</name>\n   <version>0.0.10</version>\n   <description>This package contains the description (mechanical, kinematic, visual,\n       etc.) of the omni_base robot.  The files in this package are parsed and used by\n       a variety of other components.  Most users will not interact directly\n       with this package.</description>\n-  <maintainer email=\"antonio.brandi@pal-robotics.com\">Antonio Brandi</maintainer>\n-  <author email=\"sai.kishor@pal-robotics.com\">Sai Kishor Kothakota</author>\n-  <author email=\"antonio.brandi@pal-robotics.com\">Antonio Brandi</author>\n-  <license>Creative Commons BY-NC-ND 3.0</license>\n+  <author email=\"yue.erro@pal-robotics.com\">Yue Erro</author>\n+  <maintainer email=\"yue.erro@pal-robotics.com\">Yue Erro</maintainer>\n+  <license>Apache License 2.0</license>\n \n-  <buildtool_depend>catkin</buildtool_depend>\n+  <buildtool_depend>ament_cmake_auto</buildtool_depend>\n+  <buildtool_depend>ament_cmake_python</buildtool_depend>\n \n   <exec_depend>xacro</exec_depend>\n   <exec_depend>pmb2_description</exec_depend>\n-  <exec_depend>hector_gazebo_plugins</exec_depend>\n+  <!-- Available in foxy -->\n+  <!--  <exec_depend>hector_gazebo_plugins</exec_depend>-->\n \n-  <test_depend>rostest</test_depend>\n+  <test_depend>ament_lint_auto</test_depend>\n+  <test_depend>ament_lint_common</test_depend>\n   <test_depend>urdf_test</test_depend>\n \n+  <export>\n+    <build_type>ament_cmake</build_type>\n+  </export>\n </package>"
+        }
+      ]
+    },
+    {
+      "author": "tomkimsour",
+      "date": "2026-02-23T09:26:48Z",
+      "sha": "0756c58a22253bd7ae68b4db61a51556f95befbf",
+      "message": "add gazebo versioning parameters",
+      "files_changed": 11,
+      "additions": 155,
+      "deletions": 32,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "7bf5bf113f3fd9dd105f2c62d93f3a0716e30c04",
+          "filename": "omni_base_bringup/launch/omni_base_bringup.launch.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/pal-robotics/omni_base_robot/blob/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_bringup%2Flaunch%2Fomni_base_bringup.launch.py",
+          "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_bringup%2Flaunch%2Fomni_base_bringup.launch.py",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_bringup%2Flaunch%2Fomni_base_bringup.launch.py?ref=0756c58a22253bd7ae68b4db61a51556f95befbf",
+          "patch": "@@ -31,6 +31,7 @@ class LaunchArguments(LaunchArgumentsBase):\n     use_sim_time: DeclareLaunchArgument = CommonArgs.use_sim_time\n     is_public_sim: DeclareLaunchArgument = CommonArgs.is_public_sim\n     namespace: DeclareLaunchArgument = CommonArgs.namespace\n+    gazebo_version: DeclareLaunchArgument = CommonArgs.gazebo_version\n \n \n def generate_launch_description():\n@@ -84,6 +85,7 @@ def declare_actions(\n             'use_sim_time': launch_args.use_sim_time,\n             'is_public_sim': launch_args.is_public_sim,\n             'namespace': launch_args.namespace,\n+            'gazebo_version': launch_args.gazebo_version,\n         },\n     )\n "
+        },
+        {
+          "sha": "95444be7867ecad3dd54715e0cabdac2f79abc1b",
+          "filename": "omni_base_description/launch/robot_state_publisher.launch.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/pal-robotics/omni_base_robot/blob/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Flaunch%2Frobot_state_publisher.launch.py",
+          "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Flaunch%2Frobot_state_publisher.launch.py",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_description%2Flaunch%2Frobot_state_publisher.launch.py?ref=0756c58a22253bd7ae68b4db61a51556f95befbf",
+          "patch": "@@ -38,6 +38,7 @@ class LaunchArguments(LaunchArgumentsBase):\n     use_sim_time: DeclareLaunchArgument = CommonArgs.use_sim_time\n     is_public_sim: DeclareLaunchArgument = CommonArgs.is_public_sim\n     namespace: DeclareLaunchArgument = CommonArgs.namespace\n+    gazebo_version: DeclareLaunchArgument = CommonArgs.gazebo_version\n \n \n def generate_launch_description():\n@@ -105,6 +106,7 @@ def create_robot_description_param(context, *args, **kwargs):\n         'use_sim_time': read_launch_argument('use_sim_time', context),\n         'is_public_sim': read_launch_argument('is_public_sim', context),\n         'namespace': read_launch_argument('namespace', context),\n+        'gazebo_version': read_launch_argument('gazebo_version', context),\n     }\n     robot_description = load_xacro(xacro_file_path, xacro_input_args)\n "
+        },
+        {
+          "sha": "d357b1ea0554c5a5a91cff646de073fb63611b15",
+          "filename": "omni_base_description/meshes/base/base_antenna_link.stl",
+          "status": "renamed",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/pal-robotics/omni_base_robot/blob/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Fmeshes%2Fbase%2Fbase_antenna_link.stl",
+          "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Fmeshes%2Fbase%2Fbase_antenna_link.stl",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_description%2Fmeshes%2Fbase%2Fbase_antenna_link.stl?ref=0756c58a22253bd7ae68b4db61a51556f95befbf",
+          "previous_filename": "omni_base_description/meshes/base/base_antena_link.stl"
+        },
+        {
+          "sha": "d47cca56f052b6a04feab088b3ae2b0d9019cd87",
+          "filename": "omni_base_description/meshes/base/base_antenna_link_mirror.stl",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/pal-robotics/omni_base_robot/blob/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Fmeshes%2Fbase%2Fbase_antenna_link_mirror.stl",
+          "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Fmeshes%2Fbase%2Fbase_antenna_link_mirror.stl",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_description%2Fmeshes%2Fbase%2Fbase_antenna_link_mirror.stl?ref=0756c58a22253bd7ae68b4db61a51556f95befbf"
+        },
+        {
+          "sha": "0a508988126820c95cfc01a217e5c2478b17c9f6",
+          "filename": "omni_base_description/meshes/wheels/wheel_link_reverted.stl",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/pal-robotics/omni_base_robot/blob/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Fmeshes%2Fwheels%2Fwheel_link_reverted.stl",
+          "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Fmeshes%2Fwheels%2Fwheel_link_reverted.stl",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_description%2Fmeshes%2Fwheels%2Fwheel_link_reverted.stl?ref=0756c58a22253bd7ae68b4db61a51556f95befbf"
+        },
+        {
+          "sha": "df01c0c4314c9b5d7dce706d98ef4ce28ff577e5",
+          "filename": "omni_base_description/ros2_control/gazebo_controller_manager_cfg.yaml",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "blob_url": "https://github.com/pal-robotics/omni_base_robot/blob/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Fros2_control%2Fgazebo_controller_manager_cfg.yaml",
+          "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Fros2_control%2Fgazebo_controller_manager_cfg.yaml",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_description%2Fros2_control%2Fgazebo_controller_manager_cfg.yaml?ref=0756c58a22253bd7ae68b4db61a51556f95befbf",
+          "patch": "@@ -2,3 +2,21 @@\n   ros__parameters:\n     update_rate: 100 # Hz\n     use_sim_time: true\n+/**/mecanum_drive_controller:\n+  ros__parameters:\n+    reference_timeout: 1.0 # max time between command messages before the vehicle should stop\n+    front_left_wheel_command_joint_name: \"front_left_wheel_joint\"\n+    front_right_wheel_command_joint_name: \"front_right_wheel_joint\"\n+    rear_right_wheel_command_joint_name: \"rear_right_wheel_joint\"\n+    rear_left_wheel_command_joint_name: \"rear_left_wheel_joint\"\n+    kinematics:\n+        base_frame_offset: { x: 0.0, y: 0.0, theta: 0.0 }\n+        wheels_radius: 0.0762\n+        sum_of_robot_center_projection_on_X_Y_axis: 1.1\n+    base_frame_id: \"base_link\"\n+    odom_frame_id: \"odom\"\n+    enable_odom_tf: true\n+\n+    pose_covariance_diagonal : [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]\n+    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]\n+"
+        },
+        {
+          "sha": "cf59997836d8aaa6857bd40a262311fc803eb79c",
+          "filename": "omni_base_description/ros2_control/ros2_control.urdf.xacro",
+          "status": "modified",
+          "additions": 33,
+          "deletions": 12,
+          "changes": 45,
+          "blob_url": "https://github.com/pal-robotics/omni_base_robot/blob/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Fros2_control%2Fros2_control.urdf.xacro",
+          "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Fros2_control%2Fros2_control.urdf.xacro",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_description%2Fros2_control%2Fros2_control.urdf.xacro?ref=0756c58a22253bd7ae68b4db61a51556f95befbf",
+          "patch": "@@ -26,16 +26,27 @@ limitations under the License.\n     <!-- Init the ROS 2 control gazebo interface -->\n     <xacro:if value=\"${use_sim_time}\">\n       <gazebo>\n-        <plugin filename=\"libgazebo_ros2_control.so\" name=\"gazebo_ros2_control\">\n-          <ros>\n-            <namespace>${namespace}</namespace>\n-            <remapping>/tf:=tf</remapping>\n-            <remapping>/tf_static:=tf_static</remapping>\n-          </ros>\n-          <parameters>$(find omni_base_description)/ros2_control/gazebo_controller_manager_cfg.yaml</parameters>\n-          <!-- <robot_sim_type>gazebo_ros2_control/GazeboSystem</robot_sim_type>\n-          <control_period>0.001</control_period> -->\n-        </plugin>\n+        <xacro:if value=\"${gazebo_version == 'classic'}\">\n+          <plugin filename=\"libgazebo_ros2_control.so\" name=\"gazebo_ros2_control\">\n+            <ros>\n+              <namespace>${namespace}</namespace>\n+              <remapping>/tf:=tf</remapping>\n+              <remapping>/tf_static:=tf_static</remapping>\n+            </ros>\n+            <parameters>$(find stockbot_description)/ros2_control/gazebo_controller_manager_cfg.yaml</parameters>\n+          </plugin>\n+        </xacro:if>\n+        <xacro:if value=\"${gazebo_version == 'gazebo'}\">\n+          <plugin filename=\"gz_ros2_control-system\" name=\"gz_ros2_control::GazeboSimROS2ControlPlugin\">\n+            <parameters>$(find omni_base_description)/ros2_control/gazebo_controller_manager_cfg.yaml</parameters>\n+            <robot_param>robot_description</robot_param>\n+            <robot_param_node>robot_state_publisher</robot_param_node>\n+            <ros>\n+              <remapping>/mecanum_drive_controller/reference:=/cmd_vel</remapping>\n+              <remapping>/mecanum_drive_controller/odom:=/odom</remapping>\n+            </ros>\n+          </plugin>\n+        </xacro:if>\n       </gazebo>\n     </xacro:if>\n \n@@ -47,15 +58,25 @@ limitations under the License.\n \n         <!-- HW interface; gazebo-->\n         <hardware>\n-          <plugin>gazebo_ros2_control/GazeboSystem</plugin>\n+          <xacro:if value=\"${gazebo_version == 'classic'}\">\n+            <plugin>gazebo_ros2_control/GazeboSystem</plugin>\n+          </xacro:if>\n+          <xacro:if value=\"${gazebo_version == 'gazebo'}\">\n+            <plugin>gz_ros2_control/GazeboSimSystem</plugin>\n+          </xacro:if>\n         </hardware>\n \n       </xacro:if>\n       <xacro:unless value=\"${use_sim_time}\">\n \n         <!-- HW interface; robot control-->\n         <hardware>\n-          <plugin>robot_control/RobotControl</plugin>\n+          <xacro:if value=\"${gazebo_version == 'classic'}\">\n+            <plugin>gazebo_ros2_control/GazeboSystem</plugin>\n+          </xacro:if>\n+          <xacro:if value=\"${gazebo_version == 'gazebo'}\">\n+            <plugin>gz_ros2_control/GazeboSimSystem</plugin>\n+          </xacro:if>\n         </hardware>\n \n       </xacro:unless>"
+        },
+        {
+          "sha": "549873b5d568f54415aa8419fc51a0ec3950e126",
+          "filename": "omni_base_description/urdf/base/base.gazebo.xacro",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "blob_url": "https://github.com/pal-robotics/omni_base_robot/blob/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Furdf%2Fbase%2Fbase.gazebo.xacro",
+          "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Furdf%2Fbase%2Fbase.gazebo.xacro",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_description%2Furdf%2Fbase%2Fbase.gazebo.xacro?ref=0756c58a22253bd7ae68b4db61a51556f95befbf",
+          "patch": "@@ -38,7 +38,8 @@\n     </gazebo>\n \n     <!-- Odometry plugin for ground truth -->\n-    <gazebo>   \n+  <xacro:if value=\"${gazebo_version == 'classic'}\">\n+    <gazebo>\n       <plugin name=\"gazebo_ros_planar_move\" filename=\"libgazebo_ros_planar_move.so\">\n         <ros>\n           <namespace>${namespace}</namespace>\n@@ -61,6 +62,7 @@\n         <covariance_yaw>0.01</covariance_yaw>\n       </plugin>\n     </gazebo>\n+  </xacro:if>\n \n   </xacro:macro>\n "
+        },
+        {
+          "sha": "273933ebf67b484d22abbf5188272e4d095deae3",
+          "filename": "omni_base_description/urdf/objects/antenna.urdf.xacro",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 2,
+          "changes": 14,
+          "blob_url": "https://github.com/pal-robotics/omni_base_robot/blob/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Furdf%2Fobjects%2Fantenna.urdf.xacro",
+          "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Furdf%2Fobjects%2Fantenna.urdf.xacro",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_description%2Furdf%2Fobjects%2Fantenna.urdf.xacro?ref=0756c58a22253bd7ae68b4db61a51556f95befbf",
+          "patch": "@@ -28,7 +28,12 @@\n       <visual>\n         <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n         <geometry>\n-          <mesh filename=\"package://omni_base_description/meshes/base/base_antena_link.stl\" scale=\"1 ${reflect} 1\" />\n+          <xacro:if value=\"${reflect == 1}\">\n+            <mesh filename=\"package://omni_base_description/meshes/base/base_antenna_link.stl\" scale=\"1 1 1\" />\n+          </xacro:if>\n+          <xacro:unless value=\"${reflect == 1}\">\n+            <mesh filename=\"package://omni_base_description/meshes/base/base_antenna_link_mirror.stl\" scale=\"1 1 1\"/>\n+          </xacro:unless>\n         </geometry>\n         <material name=\"\">\n           <color rgba=\"0.75294 0.75294 0.75294 1\" />\n@@ -37,7 +42,12 @@\n       <collision>\n         <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n         <geometry>\n-          <mesh filename=\"package://omni_base_description/meshes/base/base_antena_link.stl\" scale=\"1 ${reflect} 1\"/>\n+          <xacro:if value=\"${reflect == 1}\">\n+            <mesh filename=\"package://omni_base_description/meshes/base/base_antenna_link.stl\" scale=\"1 1 1\" />\n+          </xacro:if>\n+          <xacro:unless value=\"${reflect == 1}\">\n+            <mesh filename=\"package://omni_base_description/meshes/base/base_antenna_link_mirror.stl\" scale=\"1 1 1\"/>\n+          </xacro:unless>\n         </geometry>\n       </collision>\n     </link>"
+        },
+        {
+          "sha": "c2c0d7f5f6fbb2a7ce6b49ec1a1ca6c0ce5c9f58",
+          "filename": "omni_base_description/urdf/wheels/wheel.gazebo.xacro",
+          "status": "modified",
+          "additions": 75,
+          "deletions": 12,
+          "changes": 87,
+          "blob_url": "https://github.com/pal-robotics/omni_base_robot/blob/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Furdf%2Fwheels%2Fwheel.gazebo.xacro",
+          "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Furdf%2Fwheels%2Fwheel.gazebo.xacro",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_description%2Furdf%2Fwheels%2Fwheel.gazebo.xacro?ref=0756c58a22253bd7ae68b4db61a51556f95befbf",
+          "patch": "@@ -1,3 +1,4 @@\n+<?xml version=\"1.0\"?>\n <!--\n   Copyright (c) 2023 PAL Robotics S.L. All rights reserved.\n \n@@ -13,22 +14,84 @@\n   See the License for the specific language governing permissions and\n   limitations under the License.\n  -->\n-<robot xmlns:xacro=\"http://ros.org/wiki/xacro\">\n+<robot xmlns:xacro=\"http://ros.org/wiki/xacro\" xmlns:gz=\"http://gazebosim.org/schema\">\n \n   <!-- MACRO DEFINITION -->\n   <xacro:macro name=\"wheel_gazebo\" params=\"side\">\n     <!-- Contact model for the wheel surface -->\n-    <gazebo reference=\"wheel_${side}_link\">\n-      <kp>1000000.0</kp>\n-      <kd>1000.0</kd>\n-      <mu1>0.0</mu1>\n-      <mu2>0.0</mu2>\n-      <fdir1>1 0 0</fdir1>\n-      <maxVel>1.0</maxVel>\n-      <minDepth>0.00</minDepth>\n-      <implicitSpringDamper>1</implicitSpringDamper>\n-      <material>Gazebo/Grey</material>\n-    </gazebo>\n+\n+    <xacro:if value=\"${gazebo_version == 'classic'}\">\n+      <gazebo reference=\"wheel_${side}_link\">\n+        <kp>1000000.0</kp>\n+        <kd>1000.0</kd>\n+        <mu1>0.0</mu1>\n+        <mu2>0.0</mu2>\n+        <fdir1>1 0 0</fdir1>\n+        <maxVel>1.0</maxVel>\n+        <minDepth>0.00</minDepth>\n+        <implicitSpringDamper>1</implicitSpringDamper>\n+        <material>Gazebo/Grey</material>\n+      </gazebo>\n+    </xacro:if>\n+\n+    <xacro:if value=\"${gazebo_version == 'gazebo'}\">\n+      <gazebo reference=\"wheel_${side}_link\">\n+      <collision>\n+          <surface>\n+            <friction>\n+              <ode>\n+                <!-- <mu> : Coefficient of friction in first friction pyramid direction, \n+                the unitless maximum ratio of force in first friction pyramid direction to normal force. -->\n+                <!-- <mu2> : Coefficient of friction in second friction pyramid direction, \n+                the unitless maximum ratio of force in second friction pyramid direction to normal force. -->\n+                <!-- <fdir1> : Unit vector specifying first friction pyramid direction in \n+                collision-fixed reference frame. If the friction pyramid model is in use, and this value\n+                is set to a unit vector for one of the colliding surfaces, the ODE Collide callback \n+                function will align the friction pyramid directions with a reference frame fixed to that \n+                collision surface. If both surfaces have this value set to a vector of zeros, the friction \n+                pyramid directions will be aligned with the world frame. If this value is set for both \n+                surfaces, the behavior is undefined. -->\n+                <!-- <slip1> : Force dependent slip in first friction pyramid direction, \n+                equivalent to inverse of viscous damping coefficient with units of m/s/N.\n+                A slip value of 0 is infinitely viscous. -->\n+                <!-- <slip2> : Force dependent slip in second friction pyramid direction, \n+                equivalent to inverse of viscous damping coefficient with units of m/s/N.\n+                A slip value of 0 is infinitely viscous. -->\n+\n+                <mu>0.01</mu>\n+                <mu2>0.0</mu2>\n+                <xacro:if value=\"${side == 'front_left'}\">\n+                  <fdir1 gz:expressed_in=\"base_footprint\">1 -1 0</fdir1>\n+                </xacro:if>\n+                <xacro:if value=\"${side == 'rear_left'}\">\n+                  <fdir1 gz:expressed_in=\"base_footprint\">1 1 0</fdir1>\n+                </xacro:if>\n+                <xacro:if value=\"${side == 'front_right'}\">\n+                  <fdir1 gz:expressed_in=\"base_footprint\">1 1 0</fdir1>\n+                </xacro:if>\n+                <xacro:if value=\"${side == 'rear_right'}\">\n+                  <fdir1 gz:expressed_in=\"base_footprint\">1 -1 0</fdir1>\n+                </xacro:if>\n+              </ode>\n+            </friction>\n+            <contact>\n+              <ode>\n+                <!-- <kp> : dynamically \"stiffness\"-equivalent coefficient for contact joints. -->\n+                <!-- <kd> : dynamically \"damping\"-equivalent coefficient for contact joints. -->\n+                <!-- <max_vel> : maximum contact correction velocity truncation term. -->\n+                <!-- <min_depth> : minimum allowable depth before contact correction impulse is applied. -->\n+\n+                <kp>10.0</kp>\n+                <kd>10.0</kd>\n+                <max_vel>1.0</max_vel>\n+                <min_depth>0.0</min_depth>\n+              </ode>\n+            </contact>\n+          </surface>\n+        </collision>\n+        <material>Gazebo/Grey</material>\n+      </gazebo>\n+    </xacro:if>\n   </xacro:macro>\n \n </robot>"
+        },
+        {
+          "sha": "ba5ab31e8c1daa9f18dd0156786966249459b219",
+          "filename": "omni_base_description/urdf/wheels/wheel.urdf.xacro",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 5,
+          "changes": 15,
+          "blob_url": "https://github.com/pal-robotics/omni_base_robot/blob/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Furdf%2Fwheels%2Fwheel.urdf.xacro",
+          "raw_url": "https://github.com/pal-robotics/omni_base_robot/raw/0756c58a22253bd7ae68b4db61a51556f95befbf/omni_base_description%2Furdf%2Fwheels%2Fwheel.urdf.xacro",
+          "contents_url": "https://api.github.com/repos/pal-robotics/omni_base_robot/contents/omni_base_description%2Furdf%2Fwheels%2Fwheel.urdf.xacro?ref=0756c58a22253bd7ae68b4db61a51556f95befbf",
+          "patch": "@@ -35,10 +35,10 @@\n         <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n         <geometry>\n           <xacro:if value=\"${frontal_reflect == 1}\">\n-            <mesh filename=\"package://omni_base_description/meshes/wheels/suspension_front_link.stl\" scale=\"1 ${sagital_reflect} 1\"/>\n+            <mesh filename=\"package://omni_base_description/meshes/wheels/suspension_front_link.stl\" scale=\"1 1 1\"/>\n           </xacro:if>\n           <xacro:unless value=\"${frontal_reflect == 1}\">\n-            <mesh filename=\"package://omni_base_description/meshes/wheels/suspension_rear_link.stl\" scale=\"1 ${sagital_reflect} 1\"/>\n+            <mesh filename=\"package://omni_base_description/meshes/wheels/suspension_rear_link.stl\" scale=\"1 1 1\"/>\n           </xacro:unless>\n         </geometry>\n         <material name=\"\">\n@@ -49,10 +49,10 @@\n         <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n         <geometry>\n           <xacro:if value=\"${frontal_reflect == 1}\">\n-            <mesh filename=\"package://omni_base_description/meshes/wheels/suspension_front_link.stl\" scale=\"1 ${sagital_reflect} 1\"/>\n+            <mesh filename=\"package://omni_base_description/meshes/wheels/suspension_front_link.stl\" scale=\"1 1 1\"/>\n           </xacro:if>\n           <xacro:unless value=\"${frontal_reflect == 1}\">\n-            <mesh filename=\"package://omni_base_description/meshes/wheels/suspension_rear_link.stl\" scale=\"1 ${sagital_reflect} 1\"/>\n+            <mesh filename=\"package://omni_base_description/meshes/wheels/suspension_rear_link.stl\" scale=\"1 1 1\"/>\n           </xacro:unless>\n         </geometry>\n       </collision>\n@@ -77,7 +77,12 @@\n       <visual>\n         <origin xyz=\"0 0 0\" rpy=\"0 0 0\" />\n         <geometry>\n-          <mesh filename=\"package://omni_base_description/meshes/wheels/wheel_link.stl\" scale=\"1 1 ${sagital_reflect}\"/>\n+          <xacro:if value=\"${sagital_reflect == 1}\">\n+            <mesh filename=\"package://omni_base_description/meshes/wheels/wheel_link.stl\" scale=\"1 1 1\"/>\n+          </xacro:if>\n+          <xacro:unless value=\"${sagital_reflect == 1}\">\n+            <mesh filename=\"package://omni_base_description/meshes/wheels/wheel_link_reverted.stl\" scale=\"1 1 1\"/>\n+          </xacro:unless>\n         </geometry>\n         <material name=\"DarkGrey\"/>\n       </visual>"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:26:34Z",
+    "fetched_at": "2026-09-24T14:53:27Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rpyutils"
+    "repo": "rpyutils",
+    "refreshed_at": "2026-09-24T14:53:27Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -532,6 +534,30 @@
           "raw_url": "https://github.com/ros2/rpyutils/raw/f02e5e52dc13d44535d29975c3e6d218a72bf575/rpyutils%2Fimport_c_library.py",
           "contents_url": "https://api.github.com/repos/ros2/rpyutils/contents/rpyutils%2Fimport_c_library.py?ref=f02e5e52dc13d44535d29975c3e6d218a72bf575",
           "patch": "@@ -0,0 +1,59 @@\n+# Copyright 2020 Amazon.com Inc or its affiliates. All rights reserved.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+import importlib\n+import os\n+from pathlib import Path\n+from typing import Optional\n+\n+from rpyutils import add_dll_directories_from_env\n+\n+\n+def import_c_library(name: str, package: Optional[str] = None):\n+    \"\"\"\n+    Import and return a C extension library using importlib, with consistent error messaging.\n+\n+    See importlib.import_module documentation for details on the parameters and return type.\n+\n+    :param name\n+    :param package\n+    :return The loaded module\n+    :raises ImportError\n+    \"\"\"\n+    try:\n+        # Since Python 3.8, on Windows we should ensure DLL directories are\n+        # explicitly added to the search path.\n+        # See https://docs.python.org/3/whatsnew/3.8.html#bpo-36085-whatsnew\n+        with add_dll_directories_from_env('PATH'):\n+            return importlib.import_module(name, package=package)\n+    except ImportError as e:\n+        if e.path is None:\n+            import sysconfig\n+            expected_path = Path(__file__).parents[1] / (\n+                name[1:] + sysconfig.get_config_var('EXT_SUFFIX'))\n+            assert not expected_path.is_file()\n+            e.msg += \\\n+                f\"\\nThe C extension '{expected_path}' isn't present on the \" \\\n+                \"system. Please refer to 'https://index.ros.org/doc/ros2/\" \\\n+                'Troubleshooting/Installation-Troubleshooting/#import-' \\\n+                \"failing-without-library-present-on-the-system' for \" \\\n+                'possible solutions'\n+        if e.path is not None and os.path.isfile(e.path):\n+            e.msg += \\\n+                f\"\\nThe C extension '{e.path}' failed to be imported while \" \\\n+                \"being present on the system. Please refer to 'https://\" \\\n+                'index.ros.org/doc/ros2/Troubleshooting/Installation-' \\\n+                'Troubleshooting/#import-failing-even-with-library-present-' \\\n+                \"on-the-system' for possible solutions\"\n+        raise"
+        }
+      ]
+    },
+    {
+      "author": "ahcorde",
+      "date": "2026-04-09T13:34:59Z",
+      "sha": "bf21b9c6b6daf1e272cb3c63516b43bef6dd7ea8",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>",
+      "files_changed": 1,
+      "additions": 5,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "82d0a4009090fc5cfd2b77ed4ebac6ed7efa8767",
+          "filename": "CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros2/rpyutils/blob/bf21b9c6b6daf1e272cb3c63516b43bef6dd7ea8/CHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/rpyutils/raw/bf21b9c6b6daf1e272cb3c63516b43bef6dd7ea8/CHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/rpyutils/contents/CHANGELOG.rst?ref=bf21b9c6b6daf1e272cb3c63516b43bef6dd7ea8",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package rpyutils\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+0.7.2 (2026-04-09)\n+------------------\n+* Enforce ament_mypy --ament-strict (`#22 <https://github.com/ros2/rpyutils/issues/22>`_)\n+* Contributors: Michael Carlstrom\n+\n 0.7.1 (2025-07-29)\n ------------------\n * fix setuptools deprecations (`#17 <https://github.com/ros2/rpyutils/issues/17>`_)"
         }
       ]
     }

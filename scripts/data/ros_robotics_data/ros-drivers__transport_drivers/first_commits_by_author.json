@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:14:58Z",
+    "fetched_at": "2026-09-24T14:50:11Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-drivers",
-    "repo": "transport_drivers"
+    "repo": "transport_drivers",
+    "refreshed_at": "2026-09-24T14:50:11Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1000,6 +1002,54 @@
           "raw_url": "https://github.com/ros-drivers/transport_drivers/raw/7660c2a02700ffafe8fc0839d45ff688c1a31db4/udp_driver%2Fpackage.xml",
           "contents_url": "https://api.github.com/repos/ros-drivers/transport_drivers/contents/udp_driver%2Fpackage.xml?ref=7660c2a02700ffafe8fc0839d45ff688c1a31db4",
           "patch": "@@ -9,11 +9,15 @@\n \n     <buildtool_depend>ament_cmake</buildtool_depend>\n \n-    <depend>boost</depend>\n+    <build_depend>libboost-system-dev</build_depend>\n+    <build_export_depend>libboost-system-dev</build_export_depend>\n+\n     <depend>rclcpp_lifecycle</depend>\n     <depend>rclcpp</depend>\n     <depend>std_msgs</depend>\n \n+    <exec_depend>libboost-system</exec_depend>\n+\n     <test_depend>ament_lint_auto</test_depend>\n     <test_depend>ament_lint_common</test_depend>\n     <test_depend>ament_cmake_gtest</test_depend>"
+        }
+      ]
+    },
+    {
+      "author": "traversaro",
+      "date": "2026-03-02T22:38:24Z",
+      "sha": "0af598879560099b1069f9ad03d99f10684279ea",
+      "message": "Enable compilation on Windows by exporting all symbols of shared libraries (as is done by default in Linux and macOS) (#103)\n\n* io_context: Enable compilation of shared library on Windows\n\n* Add Windows support in serial_driver and udp_driver",
+      "files_changed": 3,
+      "additions": 3,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "3c0465324d92d499db91ea399362dd8eefe5e23a",
+          "filename": "io_context/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-drivers/transport_drivers/blob/0af598879560099b1069f9ad03d99f10684279ea/io_context%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros-drivers/transport_drivers/raw/0af598879560099b1069f9ad03d99f10684279ea/io_context%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-drivers/transport_drivers/contents/io_context%2FCMakeLists.txt?ref=0af598879560099b1069f9ad03d99f10684279ea",
+          "patch": "@@ -25,6 +25,7 @@ endif()\n if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES \"Clang\")\n   add_compile_options(-Wall -Wextra -Wpedantic)\n endif()\n+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)\n \n ## dependencies\n find_package(ament_cmake_auto REQUIRED)"
+        },
+        {
+          "sha": "9055acef9efca0f3279ea74e2c1ab8d327648d41",
+          "filename": "serial_driver/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-drivers/transport_drivers/blob/0af598879560099b1069f9ad03d99f10684279ea/serial_driver%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros-drivers/transport_drivers/raw/0af598879560099b1069f9ad03d99f10684279ea/serial_driver%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-drivers/transport_drivers/contents/serial_driver%2FCMakeLists.txt?ref=0af598879560099b1069f9ad03d99f10684279ea",
+          "patch": "@@ -24,6 +24,7 @@ endif()\n if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES \"Clang\")\n   add_compile_options(-Wall -Wextra -Wpedantic)\n endif()\n+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)\n \n ## dependencies\n find_package(ament_cmake_auto REQUIRED)"
+        },
+        {
+          "sha": "f78d262c9c9a46a89970bc108bfb8db9e79b01f2",
+          "filename": "udp_driver/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-drivers/transport_drivers/blob/0af598879560099b1069f9ad03d99f10684279ea/udp_driver%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros-drivers/transport_drivers/raw/0af598879560099b1069f9ad03d99f10684279ea/udp_driver%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-drivers/transport_drivers/contents/udp_driver%2FCMakeLists.txt?ref=0af598879560099b1069f9ad03d99f10684279ea",
+          "patch": "@@ -25,6 +25,7 @@ endif()\n if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES \"Clang\")\n   add_compile_options(-Wall -Wextra -Wpedantic)\n endif()\n+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)\n \n ## dependencies\n find_package(ament_cmake_auto REQUIRED)"
         }
       ]
     }

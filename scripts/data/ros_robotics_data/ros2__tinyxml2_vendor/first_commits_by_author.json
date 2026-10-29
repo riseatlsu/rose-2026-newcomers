@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:47:31Z",
+    "fetched_at": "2026-09-24T14:53:39Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "tinyxml2_vendor"
+    "repo": "tinyxml2_vendor",
+    "refreshed_at": "2026-09-24T14:53:39Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -520,6 +522,54 @@
           "raw_url": "https://github.com/ros2/tinyxml2_vendor/raw/730dbb98bd72675c94cc6a9ace2dbd03910bddff/package.xml",
           "contents_url": "https://api.github.com/repos/ros2/tinyxml2_vendor/contents/package.xml?ref=730dbb98bd72675c94cc6a9ace2dbd03910bddff",
           "patch": "@@ -0,0 +1,22 @@\n+<?xml version=\"1.0\"?>\n+<?xml-model\n+  href=\"http://download.ros.org/schema/package_format2.xsd\"\n+  schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n+<package format=\"2\">\n+  <name>tinyxml2_vendor</name>\n+  <version>0.0.1</version>\n+  <description>\n+    Wrapper around tinyxml2, providing nothing but a dependency on tinyxml2, on some systems.\n+    On others, it provides a fixed CMake module or even an ExternalProject build of tinyxml2.\n+  </description>\n+  <maintainer email=\"william@osrfoundation.org\">William Woodall</maintainer>\n+  <license>Apache License 2.0</license>\n+\n+  <buildtool_depend>cmake</buildtool_depend>\n+\n+  <depend>tinyxml2</depend>\n+\n+  <export>\n+    <build_type>cmake</build_type>\n+  </export>\n+</package>"
+        }
+      ]
+    },
+    {
+      "author": "Jose Luis Rivero",
+      "date": "2020-05-30T00:55:56Z",
+      "sha": "2f63282eb4e02628b3b3f71ce74fba0013e7e4b1",
+      "message": "Fix bug in FindTinyXML2 for optimized builds (#9)",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "e8367aaef7b7d3ac6676806dd489c13b9e85405a",
+          "filename": "cmake/Modules/FindTinyXML2.cmake",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/tinyxml2_vendor/blob/2f63282eb4e02628b3b3f71ce74fba0013e7e4b1/cmake%2FModules%2FFindTinyXML2.cmake",
+          "raw_url": "https://github.com/ros2/tinyxml2_vendor/raw/2f63282eb4e02628b3b3f71ce74fba0013e7e4b1/cmake%2FModules%2FFindTinyXML2.cmake",
+          "contents_url": "https://api.github.com/repos/ros2/tinyxml2_vendor/contents/cmake%2FModules%2FFindTinyXML2.cmake?ref=2f63282eb4e02628b3b3f71ce74fba0013e7e4b1",
+          "patch": "@@ -34,7 +34,7 @@ if(TinyXML2_FOUND)\n         list(GET TINYXML2_LIBRARY 1 TINYXML2_LIBRARY_PATH)\n       else()\n         list(GET TINYXML2_LIBRARY 2 ASSERT_OPTIMIZED)\n-        if(NOT ${ASSERT_DEBUG} STREQUAL \"optimized\")\n+        if(NOT ${ASSERT_OPTIMIZED} STREQUAL \"optimized\")\n           message(FATAL_ERROR \"could not parse library path from ${TINYXML2_LIBRARY}\")\n         endif()\n         list(GET TINYXML2_LIBRARY 3 TINYXML2_LIBRARY_PATH)"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-12-11T17:38:31Z",
+      "sha": "460faf8d4d3e808d77176d1bde6b49e4fe7075ca",
+      "message": "Change case of find_package_handle_standard_args (#3)\n\n* Set FOUND_VAR on both logic paths.\r\n\r\nThis is needed for ament_target_dependencies to properly work.\r\n\r\n* Mixed-case find_package_handle_standard_args.",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "9fd726c12b049dcb040035a80aad588381001573",
+          "filename": "cmake/Modules/FindTinyXML2.cmake",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/tinyxml2_vendor/blob/460faf8d4d3e808d77176d1bde6b49e4fe7075ca/cmake%2FModules%2FFindTinyXML2.cmake",
+          "raw_url": "https://github.com/ros2/tinyxml2_vendor/raw/460faf8d4d3e808d77176d1bde6b49e4fe7075ca/cmake%2FModules%2FFindTinyXML2.cmake",
+          "contents_url": "https://api.github.com/repos/ros2/tinyxml2_vendor/contents/cmake%2FModules%2FFindTinyXML2.cmake?ref=460faf8d4d3e808d77176d1bde6b49e4fe7075ca",
+          "patch": "@@ -17,11 +17,12 @@ else()\n   find_library(TINYXML2_LIBRARY tinyxml2)\n \n   include(FindPackageHandleStandardArgs)\n-  find_package_handle_standard_args(tinyxml2 DEFAULT_MSG TINYXML2_LIBRARY TINYXML2_INCLUDE_DIR)\n+  find_package_handle_standard_args(TinyXML2 DEFAULT_MSG TINYXML2_LIBRARY TINYXML2_INCLUDE_DIR)\n \n   mark_as_advanced(TINYXML2_INCLUDE_DIR TINYXML2_LIBRARY)\n endif()\n \n+# TODO: Determine if this is necessary with mixed-case find_package_handle_standard_args.\n if(NOT TinyXML2_INCLUDE_DIRS)\n   set(TinyXML2_INCLUDE_DIRS ${TINYXML2_INCLUDE_DIR})\n endif()"
         }
       ]
     }

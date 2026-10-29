@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:33:13Z",
+    "fetched_at": "2026-09-24T14:50:44Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "pal-robotics",
-    "repo": "tiago_pro_robot"
+    "repo": "tiago_pro_robot",
+    "refreshed_at": "2026-09-24T14:50:44Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -3485,6 +3487,65 @@
           "raw_url": "https://github.com/pal-robotics/tiago_pro_robot/raw/e29d4899c8c0d73dfe8aa9a05eaf6455626d6e80/tiago_v2_prototype_robot%2Fpackage.xml",
           "contents_url": "https://api.github.com/repos/pal-robotics/tiago_pro_robot/contents/tiago_v2_prototype_robot%2Fpackage.xml?ref=e29d4899c8c0d73dfe8aa9a05eaf6455626d6e80",
           "patch": "@@ -0,0 +1,19 @@\n+<?xml version=\"1.0\"?>\n+<package format=\"2\">\n+  <name>tiago_v2_prototype_robot</name>\n+  <version>0.0.0</version>\n+  <description>The tiago_v2_prototype_robot package</description>\n+\n+  <maintainer email=\"narcis.miguel@pal-robotics.com\">Narcis Miguel</maintainer>\n+\n+  <license>Propietary</license>\n+\n+  <buildtool_depend>catkin</buildtool_depend>\n+  <exec_depend>tiago_v2_prototype_bringup</exec_depend>\n+  <exec_depend>tiago_v2_prototype_controller_configuration</exec_depend>\n+  <exec_depend>tiago_v2_prototype_description</exec_depend>\n+\n+  <export>\n+    <metapackage/>\n+  </export>\n+</package>"
+        }
+      ]
+    },
+    {
+      "author": "sofieblankers-wq",
+      "date": "2026-01-28T10:03:34Z",
+      "sha": "e0a10129cfd5c0680da64f5390e003ee22365429",
+      "message": "launch and config file of impedance controller",
+      "files_changed": 4,
+      "additions": 302,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "91428c25b19e8ae80f65f1d4cfe6f4705b3f1e20",
+          "filename": "tiago_pro_controller_configuration/config/impedance_controller_arm.yaml",
+          "status": "added",
+          "additions": 118,
+          "deletions": 0,
+          "changes": 118,
+          "blob_url": "https://github.com/pal-robotics/tiago_pro_robot/blob/e0a10129cfd5c0680da64f5390e003ee22365429/tiago_pro_controller_configuration%2Fconfig%2Fimpedance_controller_arm.yaml",
+          "raw_url": "https://github.com/pal-robotics/tiago_pro_robot/raw/e0a10129cfd5c0680da64f5390e003ee22365429/tiago_pro_controller_configuration%2Fconfig%2Fimpedance_controller_arm.yaml",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_pro_robot/contents/tiago_pro_controller_configuration%2Fconfig%2Fimpedance_controller_arm.yaml?ref=e0a10129cfd5c0680da64f5390e003ee22365429",
+          "patch": "@@ -0,0 +1,118 @@\n+pal_impedance_control_${ARM_SIDE_PREFIX}:\n+  ros__parameters:\n+    type: pal_impedance_control/ImpedanceController\n+\n+    joint_state_names:\n+      - arm_${ARM_SIDE_PREFIX}_1_joint\n+      - arm_${ARM_SIDE_PREFIX}_2_joint\n+      - arm_${ARM_SIDE_PREFIX}_3_joint\n+      - arm_${ARM_SIDE_PREFIX}_4_joint\n+      - arm_${ARM_SIDE_PREFIX}_5_joint\n+      - arm_${ARM_SIDE_PREFIX}_6_joint\n+      - arm_${ARM_SIDE_PREFIX}_7_joint\n+\n+    joint_command_names:\n+      - arm_${ARM_SIDE_PREFIX}_1_joint\n+      - arm_${ARM_SIDE_PREFIX}_2_joint\n+      - arm_${ARM_SIDE_PREFIX}_3_joint\n+      - arm_${ARM_SIDE_PREFIX}_4_joint\n+      - arm_${ARM_SIDE_PREFIX}_5_joint\n+      - arm_${ARM_SIDE_PREFIX}_6_joint\n+      - arm_${ARM_SIDE_PREFIX}_7_joint\n+\n+    interface_name: effort\n+    \n+    root_joint_type: JointModelFreeFlyer\n+\n+    gains:\n+      arm_right_1_joint:\n+        kp: 49.940\n+        kd: 3.179\n+      arm_right_2_joint:\n+        kp: 49.940\n+        kd: 3.179\n+      arm_right_3_joint:\n+        kp: 26.177\n+        kd: 1.666\n+      arm_right_4_joint:\n+        kp: 26.177\n+        kd: 1.666\n+      arm_right_5_joint:\n+        kp: 26.177\n+        kd: 1.666\n+      arm_right_6_joint:\n+        kp: 26.177\n+        kd: 1.666\n+      arm_right_7_joint:\n+        kp: 26.177\n+        kd: 1.666\n+      arm_left_1_joint:\n+        kp: 49.940\n+        kd: 3.179\n+      arm_left_2_joint:\n+        kp: 49.940\n+        kd: 3.179\n+      arm_left_3_joint:\n+        kp: 26.177\n+        kd: 1.666\n+      arm_left_4_joint:\n+        kp: 26.177\n+        kd: 1.666\n+      arm_left_5_joint:   \n+        kp: 26.177\n+        kd: 1.666\n+      arm_left_6_joint:\n+        kp: 26.177\n+        kd: 1.666\n+      arm_left_7_joint:\n+        kp: 26.177\n+        kd: 1.666\n+      # arm_right_1_joint:\n+      #   kp: 50.0\n+      #   kd: 1.0\n+      # arm_right_2_joint:\n+      #   kp: 45.0\n+      #   kd: 0.5\n+      # arm_right_3_joint:\n+      #   kp: 70.0\n+      #   kd: 1.0\n+      # arm_right_4_joint:\n+      #   kp: 35.0\n+      #   kd: 0.0\n+      # arm_right_5_joint:\n+      #   kp: 15.0\n+      #   kd: 0.0\n+      # arm_right_6_joint:\n+      #   kp: 15.0\n+      #   kd: 0.0\n+      # arm_right_7_joint:\n+      #   kp: 10.0\n+      #   kd: 0.0\n+      # arm_left_1_joint:\n+      #   kp: 50.0\n+      #   kd: 1.0\n+      # arm_left_2_joint:\n+      #   kp: 45.0     \n+      #   kd: 0.5\n+      # arm_left_3_joint:\n+      #   kp: 70.0\n+      #   kd: 1.0\n+      # arm_left_4_joint:\n+      #   kp: 35.0\n+      #   kd: 0.0\n+      # arm_left_5_joint:   \n+      #   kp: 15.0\n+      #   kd: 0.0\n+      # arm_left_6_joint:\n+      #   kp: 15.0\n+      #   kd: 0.0\n+      # arm_left_7_joint:\n+      #   kp: 10.0\n+      #   kd: 0.0 \n+    \n+\n+\n+\n+\n+\n+      "
+        },
+        {
+          "sha": "2c28890e34e1c381bfb590f36ad69569cbb92ad0",
+          "filename": "tiago_pro_controller_configuration/config/impedance_controller_arm_jtc.yaml",
+          "status": "added",
+          "additions": 69,
+          "deletions": 0,
+          "changes": 69,
+          "blob_url": "https://github.com/pal-robotics/tiago_pro_robot/blob/e0a10129cfd5c0680da64f5390e003ee22365429/tiago_pro_controller_configuration%2Fconfig%2Fimpedance_controller_arm_jtc.yaml",
+          "raw_url": "https://github.com/pal-robotics/tiago_pro_robot/raw/e0a10129cfd5c0680da64f5390e003ee22365429/tiago_pro_controller_configuration%2Fconfig%2Fimpedance_controller_arm_jtc.yaml",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_pro_robot/contents/tiago_pro_controller_configuration%2Fconfig%2Fimpedance_controller_arm_jtc.yaml?ref=e0a10129cfd5c0680da64f5390e003ee22365429",
+          "patch": "@@ -0,0 +1,69 @@\n+pal_impedance_control_${ARM_SIDE_PREFIX}:\n+  ros__parameters:\n+    type: pal_impedance_control/ImpedanceController\n+\n+    joint_state_names:\n+      - arm_${ARM_SIDE_PREFIX}_1_joint\n+      - arm_${ARM_SIDE_PREFIX}_2_joint\n+      - arm_${ARM_SIDE_PREFIX}_3_joint\n+      - arm_${ARM_SIDE_PREFIX}_4_joint\n+      - arm_${ARM_SIDE_PREFIX}_5_joint\n+      - arm_${ARM_SIDE_PREFIX}_6_joint\n+      - arm_${ARM_SIDE_PREFIX}_7_joint\n+\n+    joint_command_names:\n+      - arm_${ARM_SIDE_PREFIX}_1_joint\n+      - arm_${ARM_SIDE_PREFIX}_2_joint\n+      - arm_${ARM_SIDE_PREFIX}_3_joint\n+      - arm_${ARM_SIDE_PREFIX}_4_joint\n+      - arm_${ARM_SIDE_PREFIX}_5_joint\n+      - arm_${ARM_SIDE_PREFIX}_6_joint\n+      - arm_${ARM_SIDE_PREFIX}_7_joint\n+\n+    interface_name: effort\n+    root_joint_type: JointModelFreeFlyer\n+\n+    gains:\n+      arm_right_1_joint: {kp: 50.0, kd: 1.0}\n+      arm_right_2_joint: {kp: 45.0, kd: 0.5}\n+      arm_right_3_joint: {kp: 70.0, kd: 1.0}\n+      arm_right_4_joint: {kp: 35.0, kd: 0.0}\n+      arm_right_5_joint: {kp: 15.0, kd: 0.0}\n+      arm_right_6_joint: {kp: 15.0, kd: 0.0}\n+      arm_right_7_joint: {kp: 10.0, kd: 0.0}\n+      arm_left_1_joint: {kp: 50.0, kd: 1.0}\n+      arm_left_2_joint: {kp: 45.0, kd: 0.5}\n+      arm_left_3_joint: {kp: 70.0, kd: 1.0}\n+      arm_left_4_joint: {kp: 35.0, kd: 0.0}\n+      arm_left_5_joint: {kp: 15.0, kd: 0.0}\n+      arm_left_6_joint: {kp: 15.0, kd: 0.0}\n+      arm_left_7_joint: {kp: 10.0, kd: 0.0}\n+\n+  \n+arm_${ARM_SIDE_PREFIX}_controller:\n+  ros__parameters:\n+    type: joint_trajectory_controller/JointTrajectoryController\n+\n+    joints:\n+      - arm_${ARM_SIDE_PREFIX}_1_joint\n+      - arm_${ARM_SIDE_PREFIX}_2_joint\n+      - arm_${ARM_SIDE_PREFIX}_3_joint\n+      - arm_${ARM_SIDE_PREFIX}_4_joint\n+      - arm_${ARM_SIDE_PREFIX}_5_joint\n+      - arm_${ARM_SIDE_PREFIX}_6_joint\n+      - arm_${ARM_SIDE_PREFIX}_7_joint\n+\n+    command_joints:\n+      - pal_impedance_control_${ARM_SIDE_PREFIX}/arm_${ARM_SIDE_PREFIX}_1_joint\n+      - pal_impedance_control_${ARM_SIDE_PREFIX}/arm_${ARM_SIDE_PREFIX}_2_joint\n+      - pal_impedance_control_${ARM_SIDE_PREFIX}/arm_${ARM_SIDE_PREFIX}_3_joint\n+      - pal_impedance_control_${ARM_SIDE_PREFIX}/arm_${ARM_SIDE_PREFIX}_4_joint\n+      - pal_impedance_control_${ARM_SIDE_PREFIX}/arm_${ARM_SIDE_PREFIX}_5_joint\n+      - pal_impedance_control_${ARM_SIDE_PREFIX}/arm_${ARM_SIDE_PREFIX}_6_joint\n+      - pal_impedance_control_${ARM_SIDE_PREFIX}/arm_${ARM_SIDE_PREFIX}_7_joint\n+\n+    command_interfaces: [position]\n+    state_interfaces: [position]\n+\n+\n+"
+        },
+        {
+          "sha": "fa8785f48e20a4b52d7c8cf6c78425caad7bae01",
+          "filename": "tiago_pro_controller_configuration/launch/__pycache__/default_controllers.launch.cpython-310.pyc",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/pal-robotics/tiago_pro_robot/blob/e0a10129cfd5c0680da64f5390e003ee22365429/tiago_pro_controller_configuration%2Flaunch%2F__pycache__%2Fdefault_controllers.launch.cpython-310.pyc",
+          "raw_url": "https://github.com/pal-robotics/tiago_pro_robot/raw/e0a10129cfd5c0680da64f5390e003ee22365429/tiago_pro_controller_configuration%2Flaunch%2F__pycache__%2Fdefault_controllers.launch.cpython-310.pyc",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_pro_robot/contents/tiago_pro_controller_configuration%2Flaunch%2F__pycache__%2Fdefault_controllers.launch.cpython-310.pyc?ref=e0a10129cfd5c0680da64f5390e003ee22365429"
+        },
+        {
+          "sha": "f9b045db72cbf568613c81725ab12647ebb43859",
+          "filename": "tiago_pro_controller_configuration/launch/impedance_controller.launch.py",
+          "status": "added",
+          "additions": 115,
+          "deletions": 0,
+          "changes": 115,
+          "blob_url": "https://github.com/pal-robotics/tiago_pro_robot/blob/e0a10129cfd5c0680da64f5390e003ee22365429/tiago_pro_controller_configuration%2Flaunch%2Fimpedance_controller.launch.py",
+          "raw_url": "https://github.com/pal-robotics/tiago_pro_robot/raw/e0a10129cfd5c0680da64f5390e003ee22365429/tiago_pro_controller_configuration%2Flaunch%2Fimpedance_controller.launch.py",
+          "contents_url": "https://api.github.com/repos/pal-robotics/tiago_pro_robot/contents/tiago_pro_controller_configuration%2Flaunch%2Fimpedance_controller.launch.py?ref=e0a10129cfd5c0680da64f5390e003ee22365429",
+          "patch": "@@ -0,0 +1,115 @@\n+# Copyright (c) 2025 PAL Robotics S.L. All rights reserved.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+import os\n+from ament_index_python.packages import get_package_share_directory\n+from controller_manager.launch_utils import generate_load_controller_launch_description\n+from launch.actions import GroupAction, OpaqueFunction\n+from launch.substitutions import LaunchConfiguration\n+from launch import LaunchDescription, LaunchContext\n+\n+from launch_pal.arg_utils import LaunchArgumentsBase, read_launch_argument\n+from launch_pal.param_utils import parse_parametric_yaml\n+from launch.actions import DeclareLaunchArgument, SetLaunchConfiguration\n+from dataclasses import dataclass\n+from launch_pal.robot_arguments import CommonArgs\n+\n+\n+@dataclass(frozen=True)\n+class LaunchArguments(LaunchArgumentsBase):\n+    side: DeclareLaunchArgument = DeclareLaunchArgument(\n+        name=\"side\",\n+        default_value=\"right\",\n+        choices=[\"right\", \"left\"],\n+        description=\"Side of the robot to test.\",\n+    )\n+    chained_mode: DeclareLaunchArgument = DeclareLaunchArgument(\n+        name=\"chained_mode\",\n+        default_value=\"false\",\n+        choices=[\"true\", \"false\"],\n+        description=\"If true, uses the chained controller config YAML.\",\n+    )\n+\n+\n+def declare_actions(launch_description: LaunchDescription, launch_args: LaunchArguments):\n+\n+    launch_description.add_action(OpaqueFunction(\n+        function=setup_controller_configuration))\n+\n+    pal_impedance_control = GroupAction([generate_load_controller_launch_description(\n+        controller_name=LaunchConfiguration(\"controller_name\"),\n+        controller_params_file=LaunchConfiguration(\"controller_config\"),\n+        extra_spawner_args=[\"--inactive\"])])\n+\n+    launch_description.add_action(pal_impedance_control)\n+\n+    return\n+\n+\n+def setup_controller_configuration(context: LaunchContext):\n+    side = read_launch_argument(\"side\", context)\n+    if side not in [\"left\", \"right\"]:\n+        raise ValueError(f\"Invalid side '{side}'. Must be 'left' or 'right'.\")\n+\n+    controller_name = f\"pal_impedance_control_{side}\"\n+\n+    chained_mode_str = read_launch_argument(\"chained_mode\", context)\n+    if chained_mode_str not in [\"true\", \"false\"]:\n+        raise ValueError(\n+            f\"Invalid chained_mode '{chained_mode_str}'. Must be 'true' or 'false'.\"\n+        )\n+    chained_mode = (chained_mode_str == \"true\")\n+\n+    param_file_unchained = os.path.join(\n+        get_package_share_directory(\"pal_impedance_control\"),\n+        \"config\",\n+        \"impedance_controller_arm.yaml\",\n+    )\n+\n+    param_file_chained = os.path.join(\n+        get_package_share_directory(\"pal_impedance_control\"),\n+        \"config\",\n+        \"impedance_controller_arm_jtc.yaml\",\n+    )\n+\n+    param_file = param_file_chained if chained_mode else param_file_unchained\n+\n+    if not os.path.exists(param_file):\n+        raise FileNotFoundError(f\"Parameter file not found: {param_file}\")\n+\n+    # Populate placeholders like ${ARM_SIDE_PREFIX} in your YAML.\n+    remappings = {\"ARM_SIDE_PREFIX\": side}\n+\n+    parsed_yaml = parse_parametric_yaml(\n+        source_files=[param_file],\n+        param_rewrites=remappings,\n+    )\n+\n+    return [\n+        SetLaunchConfiguration(\"controller_name\", controller_name),\n+        SetLaunchConfiguration(\"controller_config\", parsed_yaml),\n+    ]\n+\n+\n+def generate_launch_description():\n+\n+    # Create the launch description\n+    ld = LaunchDescription()\n+\n+    launch_arguments = LaunchArguments()\n+\n+    launch_arguments.add_to_launch_description(ld)\n+\n+    declare_actions(ld, launch_arguments)\n+\n+    return ld"
         }
       ]
     }

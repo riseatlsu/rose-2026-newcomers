@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:16:44Z",
+    "fetched_at": "2026-09-24T14:53:10Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rmw_cyclonedds"
+    "repo": "rmw_cyclonedds",
+    "refreshed_at": "2026-09-24T14:53:10Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2224,6 +2226,114 @@
           "raw_url": "https://github.com/ros2/rmw_cyclonedds/raw/f7de5522d7d778ad6ac583d6b3aa746a3d44e723/rmw_cyclonedds_cpp%2Fsrc%2Frmw_node.cpp",
           "contents_url": "https://api.github.com/repos/ros2/rmw_cyclonedds/contents/rmw_cyclonedds_cpp%2Fsrc%2Frmw_node.cpp?ref=f7de5522d7d778ad6ac583d6b3aa746a3d44e723",
           "patch": "@@ -36,6 +36,8 @@\n \n #include <mutex>\n #include <unordered_set>\n+#include <algorithm>\n+#include <atomic>\n \n #include \"rcutils/logging_macros.h\"\n \n@@ -260,7 +262,7 @@ static void unref_ppant ()\n ///////////    NODES                                                          ///////////\n ///////////                                                                   ///////////\n /////////////////////////////////////////////////////////////////////////////////////////\n-  \n+\n extern \"C\" rmw_node_t *rmw_create_node (rmw_context_t *context __attribute__ ((unused)), const char *name, const char *namespace_, size_t domain_id, const rmw_node_security_options_t *security_options)\n {\n     RET_NULL_X (name, return nullptr);\n@@ -285,11 +287,11 @@ extern \"C\" rmw_node_t *rmw_create_node (rmw_context_t *context __attribute__ ((u\n     RET_ALLOC_X (node_handle, goto fail_node_handle);\n     node_handle->implementation_identifier = eclipse_cyclonedds_identifier;\n     node_handle->data = node_impl;\n-    \n+\n     node_handle->name = static_cast<const char *> (rmw_allocate (sizeof (char) * strlen (name) + 1));\n     RET_ALLOC_X (node_handle->name, goto fail_node_handle_name);\n     memcpy (const_cast<char *> (node_handle->name), name, strlen (name) + 1);\n-    \n+\n     node_handle->namespace_ = static_cast<const char *> (rmw_allocate (sizeof (char) * strlen (namespace_) + 1));\n     RET_ALLOC_X (node_handle->namespace_, goto fail_node_handle_namespace);\n     memcpy (const_cast<char *> (node_handle->namespace_), namespace_, strlen (namespace_) + 1);\n@@ -345,7 +347,7 @@ extern \"C\" const rmw_guard_condition_t *rmw_node_get_graph_guard_condition (cons\n ///////////    (DE)SERIALIZATION                                              ///////////\n ///////////                                                                   ///////////\n /////////////////////////////////////////////////////////////////////////////////////////\n-  \n+\n extern \"C\" rmw_ret_t rmw_serialize (const void *ros_message, const rosidl_message_type_support_t *type_support, rmw_serialized_message_t *serialized_message)\n {\n     (void) ros_message; (void) type_support; (void) serialized_message;\n@@ -365,7 +367,7 @@ extern \"C\" rmw_ret_t rmw_deserialize (const rmw_serialized_message_t *serialized\n ///////////    PUBLICATIONS                                                   ///////////\n ///////////                                                                   ///////////\n /////////////////////////////////////////////////////////////////////////////////////////\n-  \n+\n extern \"C\" rmw_ret_t rmw_publish (const rmw_publisher_t *publisher, const void *ros_message)\n {\n     RET_WRONG_IMPLID (publisher);\n@@ -455,8 +457,8 @@ static dds_qos_t *create_readwrite_qos (const rmw_qos_profile_t *qos_policies, b\n         dds_qset_ignorelocal (qos, DDS_IGNORELOCAL_PARTICIPANT);\n     }\n     return qos;\n-}        \n-    \n+}\n+\n static CddsPublisher *create_cdds_publisher (const rmw_node_t *node, const rosidl_message_type_support_t *type_supports, const char *topic_name, const rmw_qos_profile_t *qos_policies)\n {\n     RET_WRONG_IMPLID_X (node, return nullptr);\n@@ -758,7 +760,7 @@ extern \"C\" rmw_guard_condition_t *rmw_create_guard_condition (rmw_context_t *con\n     guard_condition_handle->implementation_identifier = eclipse_cyclonedds_identifier;\n     guard_condition_handle->data = gcond_impl;\n     return guard_condition_handle;\n-    \n+\n  fail_guardcond:\n     unref_ppant ();\n  fail_ppant:\n@@ -812,8 +814,8 @@ extern \"C\" rmw_wait_set_t *rmw_create_wait_set (size_t max_conditions)\n         gcdds.waitsets.insert (ws);\n     }\n     return wait_set;\n-    \n- fail_waitset:    \n+\n+ fail_waitset:\n  fail_ws:\n     RMW_TRY_DESTRUCTOR_FROM_WITHIN_FAILURE (ws->~CddsWaitset (), ws);\n  fail_placement_new:\n@@ -894,7 +896,7 @@ extern \"C\" rmw_ret_t rmw_wait (rmw_subscriptions_t *subs, rmw_guard_conditions_t\n         }\n         ws->inuse = true;\n     }\n-    \n+\n     if (require_reattach (ws->subs, subs ? subs->subscriber_count : 0,     subs ? subs->subscribers : nullptr) ||\n         require_reattach (ws->gcs,  gcs  ? gcs->guard_condition_count : 0, gcs  ? gcs->guard_conditions : nullptr) ||\n         require_reattach (ws->srvs, srvs ? srvs->service_count : 0,        srvs ? srvs->services : nullptr) ||\n@@ -920,7 +922,7 @@ extern \"C\" rmw_ret_t rmw_wait (rmw_subscriptions_t *subs, rmw_guard_conditions_t\n #undef ATTACH\n         ws->trigs.reserve (nelems + 1);\n     }\n-    \n+\n     const dds_duration_t timeout =\n         (wait_timeout == NULL) ? DDS_NEVER : (dds_duration_t) wait_timeout->sec * 1000000000 + wait_timeout->nsec;\n     const dds_return_t ntrig = dds_waitset_wait (ws->waitseth, ws->trigs.data (), ws->trigs.capacity (), timeout);\n@@ -953,12 +955,12 @@ extern \"C\" rmw_ret_t rmw_wait (rmw_subscriptions_t *subs, rmw_guard_conditions_t\n         DETACH (CddsClient, cls, client, client.sub->rdcondh, (void) x);\n #undef DETACH\n     }\n-    \n+\n     {\n         std::lock_guard<std::mutex> lock (ws->lock);\n         ws->inuse = false;\n     }\n-    \n+\n     return (ws->trigs.size () == 0) ? RMW_RET_TIMEOUT : RMW_RET_OK;\n }\n \n@@ -992,14 +994,14 @@ static rmw_ret_t rmw_take_response_request (CddsCS *cs, rmw_request_id_t *reques\n     *taken = false;\n     return RMW_RET_OK;\n }\n-    \n+\n extern \"C\" rmw_ret_t rmw_take_response (const rmw_client_t *client, rmw_request_id_t *request_header, void *ros_response, bool *taken)\n {\n     RET_WRONG_IMPLID (client);\n     auto info = static_cast<CddsClient *> (client->data);\n     return rmw_take_response_request (&info->client, request_header, ros_response, taken, info->client.pub->pubiid);\n }\n-    \n+\n extern \"C\" rmw_ret_t rmw_take_request (const rmw_service_t *service, rmw_request_id_t *request_header, void *ros_request, bool *taken)\n {\n     RET_WRONG_IMPLID (service);\n@@ -1057,7 +1059,7 @@ static const rosidl_service_type_support_t *get_service_typesupport (const rosid\n         return nullptr;\n     }\n }\n-    \n+\n static rmw_ret_t rmw_init_cs (CddsCS *cs, const rmw_node_t *node, const rosidl_service_type_support_t *type_supports, const char *service_name, const rmw_qos_profile_t *qos_policies, bool is_service)\n {\n     RET_WRONG_IMPLID (node);\n@@ -1093,7 +1095,7 @@ static rmw_ret_t rmw_init_cs (CddsCS *cs, const rmw_node_t *node, const rosidl_s\n \n     auto pub_st = create_sertopic (pubtopic_name.c_str (), type_support->typesupport_identifier, pub_type_support, true);\n     auto sub_st = create_sertopic (subtopic_name.c_str (), type_support->typesupport_identifier, sub_type_support, true);\n-    \n+\n     dds_qos_t *qos;\n     if ((pubtopic = dds_create_topic_arbitrary (gcdds.ppant, pub_st, pubtopic_name.c_str (), nullptr, nullptr, nullptr)) < 0) {\n         RMW_SET_ERROR_MSG (\"failed to create topic\");\n@@ -1226,7 +1228,7 @@ extern \"C\" rmw_ret_t rmw_destroy_service (rmw_node_t *node, rmw_service_t *servi\n ///////////    INTROSPECTION                                                  ///////////\n ///////////                                                                   ///////////\n /////////////////////////////////////////////////////////////////////////////////////////\n-  \n+\n extern \"C\" rmw_ret_t rmw_get_node_names (const rmw_node_t *node, rcutils_string_array_t *node_names, rcutils_string_array_t *node_namespaces)\n {\n #if 0 // NIY\n@@ -1605,7 +1607,7 @@ extern \"C\" rmw_ret_t rmw_service_server_is_available (const rmw_node_t * node, c\n     return RMW_RET_TIMEOUT;\n #endif\n }\n-    \n+\n extern \"C\" rmw_ret_t rmw_count_publishers (const rmw_node_t *node, const char *topic_name, size_t *count)\n {\n #if 0"
+        }
+      ]
+    },
+    {
+      "author": "nightduck",
+      "date": "2026-03-29T19:39:15Z",
+      "sha": "1cf18c066e5c9cc6c4069b68c4b242155d606d2f",
+      "message": "Added tracepoint to rmw_take_loan_int (#566)\n\nSigned-off-by: Oren Bell <oren.bell@autonomous-teaming.ai>",
+      "files_changed": 1,
+      "additions": 13,
+      "deletions": 6,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "687c486ab57e5ec91446b4457b943b65d613ceba",
+          "filename": "rmw_cyclonedds_cpp/src/rmw_node.cpp",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 6,
+          "changes": 19,
+          "blob_url": "https://github.com/ros2/rmw_cyclonedds/blob/1cf18c066e5c9cc6c4069b68c4b242155d606d2f/rmw_cyclonedds_cpp%2Fsrc%2Frmw_node.cpp",
+          "raw_url": "https://github.com/ros2/rmw_cyclonedds/raw/1cf18c066e5c9cc6c4069b68c4b242155d606d2f/rmw_cyclonedds_cpp%2Fsrc%2Frmw_node.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_cyclonedds/contents/rmw_cyclonedds_cpp%2Fsrc%2Frmw_node.cpp?ref=1cf18c066e5c9cc6c4069b68c4b242155d606d2f",
+          "patch": "@@ -3625,15 +3625,15 @@ static rmw_ret_t rmw_take_loan_int(\n             RMW_SET_ERROR_MSG(\"Failed to deserialize sample from shared memory buffer\");\n             ddsi_serdata_unref(d);\n             *taken = false;\n-            return RMW_RET_ERROR;\n+            goto take_done;\n           }\n         } else if (iox_header->shm_data_state == IOX_CHUNK_CONTAINS_RAW_DATA) {\n           *loaned_message = d->iox_chunk;\n         } else {\n           RMW_SET_ERROR_MSG(\"Received iox chunk is uninitialized\");\n           ddsi_serdata_unref(d);\n           *taken = false;\n-          return RMW_RET_ERROR;\n+          goto take_done;\n         }\n         *taken = true;\n         // doesn't allocate, but initialise the allocator to free the chunk later when the loan\n@@ -3645,26 +3645,33 @@ static rmw_ret_t rmw_take_loan_int(\n         // `rmw_return_loaned_message_from_subscription()` is called\n         d->iox_chunk = nullptr;\n         ddsi_serdata_unref(d);\n-        return RMW_RET_OK;\n+        goto take_done;\n       } else if (d->type->iox_size > 0U) {\n         auto sample_ptr = init_and_alloc_sample(cdds_subscription, d->type->iox_size, true);\n         RET_NULL_X(sample_ptr, return RMW_RET_ERROR);\n         ddsi_serdata_to_sample(d, sample_ptr, nullptr, nullptr);\n         *loaned_message = sample_ptr;\n         ddsi_serdata_unref(d);\n         *taken = true;\n-        return RMW_RET_OK;\n+        goto take_done;\n       } else {\n         RMW_SET_ERROR_MSG(\"Data nor loan is available to take\");\n         ddsi_serdata_unref(d);\n         *taken = false;\n-        return RMW_RET_ERROR;\n+        goto take_done;\n       }\n     }\n     ddsi_serdata_unref(d);\n   }\n   *taken = false;\n-  return RMW_RET_OK;\n+take_done:\n+  TRACETOOLS_TRACEPOINT(\n+    rmw_take,\n+    static_cast<const void *>(subscription),\n+    static_cast<const void *>(*loaned_message),\n+    (message_info ? message_info->source_timestamp : 0LL),\n+    *taken);\n+  return (*taken) ? RMW_RET_OK : RMW_RET_ERROR;\n #else\n   static_cast<void>(subscription);\n   static_cast<void>(loaned_message);"
+        }
+      ]
+    },
+    {
+      "author": "Jose Luis Rivero",
+      "date": "2022-05-03T17:35:02Z",
+      "sha": "4e711c7451912b0237322a50b33ddb0516cef4be",
+      "message": "Handle 'best_available' QoS policies (#389)\n\nIf users set certain QoS policies to BEST_AVAILABLE, then we query the graph for endpoint info.\r\nThe policy is updated such that it is compatible with all endpoints while maintaining the\r\nhighest possible level of service.\r\n\r\n* Handle best available policies for services and clients\r\n\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>",
+      "files_changed": 1,
+      "additions": 24,
+      "deletions": 4,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "90dd485bd8ba7396e4417b7fedd7b5b437bcd648",
+          "filename": "rmw_cyclonedds_cpp/src/rmw_node.cpp",
+          "status": "modified",
+          "additions": 24,
+          "deletions": 4,
+          "changes": 28,
+          "blob_url": "https://github.com/ros2/rmw_cyclonedds/blob/4e711c7451912b0237322a50b33ddb0516cef4be/rmw_cyclonedds_cpp%2Fsrc%2Frmw_node.cpp",
+          "raw_url": "https://github.com/ros2/rmw_cyclonedds/raw/4e711c7451912b0237322a50b33ddb0516cef4be/rmw_cyclonedds_cpp%2Fsrc%2Frmw_node.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_cyclonedds/contents/rmw_cyclonedds_cpp%2Fsrc%2Frmw_node.cpp?ref=4e711c7451912b0237322a50b33ddb0516cef4be",
+          "patch": "@@ -2402,6 +2402,13 @@ extern \"C\" rmw_publisher_t * rmw_create_publisher(\n       return nullptr;\n     }\n   }\n+  // Adapt any 'best available' QoS options\n+  rmw_qos_profile_t adapted_qos_policies = *qos_policies;\n+  rmw_ret_t ret = rmw_dds_common::qos_profile_get_best_available_for_topic_publisher(\n+    node, topic_name, &adapted_qos_policies, rmw_get_subscriptions_info_by_topic);\n+  if (RMW_RET_OK != ret) {\n+    return nullptr;\n+  }\n   RMW_CHECK_ARGUMENT_FOR_NULL(publisher_options, nullptr);\n   if (publisher_options->require_unique_network_flow_endpoints ==\n     RMW_UNIQUE_NETWORK_FLOW_ENDPOINTS_STRICTLY_REQUIRED)\n@@ -2413,7 +2420,7 @@ extern \"C\" rmw_publisher_t * rmw_create_publisher(\n \n   rmw_publisher_t * pub = create_publisher(\n     node->context->impl->ppant, node->context->impl->dds_pub,\n-    type_supports, topic_name, qos_policies,\n+    type_supports, topic_name, &adapted_qos_policies,\n     publisher_options);\n   if (pub == nullptr) {\n     return nullptr;\n@@ -2910,6 +2917,13 @@ extern \"C\" rmw_subscription_t * rmw_create_subscription(\n       return nullptr;\n     }\n   }\n+  // Adapt any 'best available' QoS options\n+  rmw_qos_profile_t adapted_qos_policies = *qos_policies;\n+  rmw_ret_t ret = rmw_dds_common::qos_profile_get_best_available_for_topic_subscription(\n+    node, topic_name, &adapted_qos_policies, rmw_get_publishers_info_by_topic);\n+  if (RMW_RET_OK != ret) {\n+    return nullptr;\n+  }\n   RMW_CHECK_ARGUMENT_FOR_NULL(subscription_options, nullptr);\n   if (subscription_options->require_unique_network_flow_endpoints ==\n     RMW_UNIQUE_NETWORK_FLOW_ENDPOINTS_STRICTLY_REQUIRED)\n@@ -2921,7 +2935,7 @@ extern \"C\" rmw_subscription_t * rmw_create_subscription(\n \n   rmw_subscription_t * sub = create_subscription(\n     node->context->impl->ppant, node->context->impl->dds_sub,\n-    type_supports, topic_name, qos_policies,\n+    type_supports, topic_name, &adapted_qos_policies,\n     subscription_options);\n   if (sub == nullptr) {\n     return nullptr;\n@@ -4729,14 +4743,17 @@ extern \"C\" rmw_client_t * rmw_create_client(\n   const char * service_name,\n   const rmw_qos_profile_t * qos_policies)\n {\n+  RMW_CHECK_ARGUMENT_FOR_NULL(qos_policies, nullptr);\n   CddsClient * info = new CddsClient();\n #if REPORT_BLOCKED_REQUESTS\n   info->lastcheck = 0;\n #endif\n+  rmw_qos_profile_t adapted_qos_policies =\n+    rmw_dds_common::qos_profile_update_best_available_for_services(*qos_policies);\n   if (\n     rmw_init_cs(\n       &info->client, &info->user_callback_data,\n-      node, type_supports, service_name, qos_policies, false) != RMW_RET_OK)\n+      node, type_supports, service_name, &adapted_qos_policies, false) != RMW_RET_OK)\n   {\n     delete (info);\n     return nullptr;\n@@ -4834,11 +4851,14 @@ extern \"C\" rmw_service_t * rmw_create_service(\n   const char * service_name,\n   const rmw_qos_profile_t * qos_policies)\n {\n+  RMW_CHECK_ARGUMENT_FOR_NULL(qos_policies, nullptr);\n   CddsService * info = new CddsService();\n+  rmw_qos_profile_t adapted_qos_policies =\n+    rmw_dds_common::qos_profile_update_best_available_for_services(*qos_policies);\n   if (\n     rmw_init_cs(\n       &info->service, &info->user_callback_data,\n-      node, type_supports, service_name, qos_policies, true) != RMW_RET_OK)\n+      node, type_supports, service_name, &adapted_qos_policies, true) != RMW_RET_OK)\n   {\n     delete (info);\n     return nullptr;"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-10-24T13:30:46Z",
+      "sha": "de359efb5f4e13eb738c0a591995edef40bfd139",
+      "message": "0.4.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 4,
+      "additions": 99,
+      "deletions": 2,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "57c2621266ef2507f08e5c05dd3be21e28bf258f",
+          "filename": "cyclonedds_cmake_module/CHANGELOG.rst",
+          "status": "added",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "blob_url": "https://github.com/ros2/rmw_cyclonedds/blob/de359efb5f4e13eb738c0a591995edef40bfd139/cyclonedds_cmake_module%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/rmw_cyclonedds/raw/de359efb5f4e13eb738c0a591995edef40bfd139/cyclonedds_cmake_module%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_cyclonedds/contents/cyclonedds_cmake_module%2FCHANGELOG.rst?ref=de359efb5f4e13eb738c0a591995edef40bfd139",
+          "patch": "@@ -0,0 +1,16 @@\n+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n+Changelog for package cyclonedds_cmake_module\n+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n+\n+0.4.1 (2019-10-24)\n+------------------\n+* Use rosdep (`#32 <https://github.com/ros2/rmw_cyclonedds/issues/32>`_)\n+* Contributors: Dan Rose\n+\n+0.4.0 (2019-08-29)\n+------------------\n+* Ensure all packages in the repository have the same version\n+  Signed-off-by: Scott K Logan <logans@cottsay.net>\n+* remove Fast-CDR references in CMake config\n+* initial commit\n+* Contributors: Erik Boasson, Scott K Logan"
+        },
+        {
+          "sha": "f3935871f4bcbe7d3ada32e723fea27c399fab27",
+          "filename": "cyclonedds_cmake_module/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rmw_cyclonedds/blob/de359efb5f4e13eb738c0a591995edef40bfd139/cyclonedds_cmake_module%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/rmw_cyclonedds/raw/de359efb5f4e13eb738c0a591995edef40bfd139/cyclonedds_cmake_module%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_cyclonedds/contents/cyclonedds_cmake_module%2Fpackage.xml?ref=de359efb5f4e13eb738c0a591995edef40bfd139",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format2.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"2\">\n   <name>cyclonedds_cmake_module</name>\n-  <version>0.4.0</version>\n+  <version>0.4.1</version>\n   <description>Provide CMake module to find Eclipse CycloneDDS.</description>\n   <maintainer email=\"erik.boasson@adlinktech.com\">Erik Boasson</maintainer>\n   <license>Apache License 2.0</license>"
+        },
+        {
+          "sha": "00193f63a369339bb4da1633ff0ef1077efda9ee",
+          "filename": "rmw_cyclonedds_cpp/CHANGELOG.rst",
+          "status": "added",
+          "additions": 81,
+          "deletions": 0,
+          "changes": 81,
+          "blob_url": "https://github.com/ros2/rmw_cyclonedds/blob/de359efb5f4e13eb738c0a591995edef40bfd139/rmw_cyclonedds_cpp%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/rmw_cyclonedds/raw/de359efb5f4e13eb738c0a591995edef40bfd139/rmw_cyclonedds_cpp%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_cyclonedds/contents/rmw_cyclonedds_cpp%2FCHANGELOG.rst?ref=de359efb5f4e13eb738c0a591995edef40bfd139",
+          "patch": "@@ -0,0 +1,81 @@\n+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n+Changelog for package rmw_cyclonedds_cpp\n+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n+\n+0.4.1 (2019-10-24)\n+------------------\n+* rename return functions\n+* Solve the lint issue.\n+* Add already obsoleted loaned message interfaces\n+* zero copy api for cyclonedds\n+* Use right event info for RMW_EVENT_LIVELINESS_LOST\n+* unbreak Dashing build after `#50 <https://github.com/ros2/rmw_cyclonedds/issues/50>`_\n+* Add compilation guards for RMW compatibility\n+* update signature for added pub/sub options\n+* Remove dead string serialization code (`#41 <https://github.com/ros2/rmw_cyclonedds/issues/41>`_)\n+* Use RMW_RET_NODE_NAME_NON_EXISTENT only if defined\n+* Code improvements in ser/deser code wrt passing data size (`#39 <https://github.com/ros2/rmw_cyclonedds/issues/39>`_)\n+* Return NODE_NAME_NON_EXISTENT instead of ERROR.\n+* Address uncrustify linter violation\n+* Validation in deserializer (`#36 <https://github.com/ros2/rmw_cyclonedds/issues/36>`_)\n+* make cyclonedds vender package play nice with colcon (`#34 <https://github.com/ros2/rmw_cyclonedds/issues/34>`_)\n+* Address CMake and uncrustify linter violations\n+* Fix \"type punning\" warning in printing floats (`#33 <https://github.com/ros2/rmw_cyclonedds/issues/33>`_)\n+* Use rosdep (`#32 <https://github.com/ros2/rmw_cyclonedds/issues/32>`_)\n+* Implemented byte-swapping in deserializer (`#31 <https://github.com/ros2/rmw_cyclonedds/issues/31>`_)\n+* Optional reporting of late messages\n+* Multi-domain support\n+* Add support for printing messages to DDSI trace\n+* Contributors: Brian Marchi, Dan Rose, Erik Boasson, Karsten Knese, Scott K Logan, dennis-adlink, eboasson, evshary\n+\n+0.4.0 (2019-08-29)\n+------------------\n+* Revert \"Replace cyclonedds by CycloneDDS for colcon\"\n+* Replace cyclonedds by CycloneDDS for colcon\n+* Use NO_KEY GUID variant if Cyclone DDS supports it\n+* Implement no_demangle in various get\\_... functions\n+* Set encoding to CDR rather than parameterised-CDR\n+* Code formatting fix\n+* Implement rmw_take_event\n+* Use dummy guardcond to block on empty waitset\n+* Handle RMW_QOS_POLICY_DEPTH_SYSTEM_DEFAULT\n+* Add wstring support\n+* Support creating a waitset without creating a node\n+* Uncrustify and fix issues reported by cpplint\n+* Fix retrieving client/server topic names\n+* Return error when querying a non-existent node\n+* Add get_client_names_and_types_by_node\n+* Start request sequence numbers at 1\n+* Create topics in the right node's participant\n+* Update get_actual_qos based on test results\n+* Return error for invalid name nodes\n+* Fix serialization of bool sequence/array\n+* Create one DDS publisher, subscriber per node\n+* Share built-in readers across nodes\n+* Don't retain all data in builtin-topics readers\n+* Initialize common ddsi_sertopic with memset\n+* Fix return of rmw_wait\n+* Replace __attribute_\\_((unused)) with static_cast<void>\n+* Check for nullptr.\n+* Add rmw_subscription_get_actual_qos implementation\n+* Specialize deserializer for strings (`#3 <https://github.com/ros2/rmw_cyclonedds/issues/3>`_)\n+* Avoid triggering graph guard cond after destroying it (`#3 <https://github.com/ros2/rmw_cyclonedds/issues/3>`_)\n+* Make various introspection features work\n+* add get service_names_and_types\n+* add type names, some more introspection functions\n+* update to match ROS2 Dashing interface\n+* remove use of C99-style designated initializers\n+* add rmw_get_topic_names_and_types (untested)\n+* add server_is_available, count_matched functions\n+* add write/take of serialized messages\n+* update for fixes in Cyclone sertopic interface\n+* fix string serialization, vector deserialization\n+* remove compile error when gcc 7\n+* update to allow talker/listener demos to run\n+* update for Cyclone DDS changes and ROS2 changes\n+* replace FastCDR and serialise straight into a serdata to avoid an extra copy\n+* use dds conditions and waitsets\n+* use waitsets, readconditions, guardconditions for waiting\n+* fix extern \"C\" use upsetting gcc (and accepted by clang)\n+* initial commit\n+* Contributors: Erik Boasson, Hunter L. Allen, Juan Oxoby, Scott K Logan, YuSheng T"
+        },
+        {
+          "sha": "78f33cb3d87efdfb5d8fbf9af1de6353507b81ab",
+          "filename": "rmw_cyclonedds_cpp/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rmw_cyclonedds/blob/de359efb5f4e13eb738c0a591995edef40bfd139/rmw_cyclonedds_cpp%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/rmw_cyclonedds/raw/de359efb5f4e13eb738c0a591995edef40bfd139/rmw_cyclonedds_cpp%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_cyclonedds/contents/rmw_cyclonedds_cpp%2Fpackage.xml?ref=de359efb5f4e13eb738c0a591995edef40bfd139",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format3.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"3\">\n   <name>rmw_cyclonedds_cpp</name>\n-  <version>0.4.0</version>\n+  <version>0.4.1</version>\n   <description>Implement the ROS middleware interface using Eclipse CycloneDDS in C++.</description>\n   <maintainer email=\"erik.boasson@adlinktech.com\">Erik Boasson</maintainer>\n   <license>Apache License 2.0</license>"
         }
       ]
     }

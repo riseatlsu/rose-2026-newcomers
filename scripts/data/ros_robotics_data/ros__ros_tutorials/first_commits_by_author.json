@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:32:28Z",
+    "fetched_at": "2026-09-24T14:51:45Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros",
-    "repo": "ros_tutorials"
+    "repo": "ros_tutorials",
+    "refreshed_at": "2026-09-24T14:51:45Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -3794,6 +3796,65 @@
           "blob_url": "https://github.com/ros/ros_tutorials/blob/a5f8bc6ea44fe7e0e94bd5b78c764e44f8b69d05/turtlesim%2Fimages%2Fturtle.png",
           "raw_url": "https://github.com/ros/ros_tutorials/raw/a5f8bc6ea44fe7e0e94bd5b78c764e44f8b69d05/turtlesim%2Fimages%2Fturtle.png",
           "contents_url": "https://api.github.com/repos/ros/ros_tutorials/contents/turtlesim%2Fimages%2Fturtle.png?ref=a5f8bc6ea44fe7e0e94bd5b78c764e44f8b69d05"
+        }
+      ]
+    },
+    {
+      "author": "emersonknapp",
+      "date": "2026-03-24T08:58:49Z",
+      "sha": "4c9cc1415f357f2385d5a80e1b16f8ccd93f92d5",
+      "message": "Use new ROSIDL aggregate CMake target (#194)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>",
+      "files_changed": 1,
+      "additions": 10,
+      "deletions": 10,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "4c255045b2e7072b894386c1c90e232102f5d147",
+          "filename": "turtlesim/CMakeLists.txt",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 10,
+          "changes": 20,
+          "blob_url": "https://github.com/ros/ros_tutorials/blob/4c9cc1415f357f2385d5a80e1b16f8ccd93f92d5/turtlesim%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros/ros_tutorials/raw/4c9cc1415f357f2385d5a80e1b16f8ccd93f92d5/turtlesim%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros/ros_tutorials/contents/turtlesim%2FCMakeLists.txt?ref=4c9cc1415f357f2385d5a80e1b16f8ccd93f92d5",
+          "patch": "@@ -46,37 +46,37 @@ add_executable(turtlesim_node\n target_link_libraries(turtlesim_node PRIVATE\n   ament_index_cpp::ament_index_cpp\n   ${cpp_typesupport_target}\n-  ${geometry_msgs_TARGETS}\n-  ${turtlesim_msgs_TARGETS}\n+  geometry_msgs::geometry_msgs\n+  turtlesim_msgs::turtlesim_msgs\n   Qt${QT_VERSION_MAJOR}::Widgets\n   MocHeaders\n   rclcpp::rclcpp\n   rclcpp_action::rclcpp_action\n-  ${std_srvs_TARGETS}\n+  std_srvs::std_srvs\n )\n \n add_executable(turtle_teleop_key tutorials/teleop_turtle_key.cpp)\n target_link_libraries(turtle_teleop_key PRIVATE\n-  ${turtlesim_msgs_TARGETS}\n-  ${geometry_msgs_TARGETS}\n+  turtlesim_msgs::turtlesim_msgs\n+  geometry_msgs::geometry_msgs\n   MocHeaders\n   rclcpp::rclcpp\n   rclcpp_action::rclcpp_action\n )\n \n add_executable(draw_square tutorials/draw_square.cpp)\n target_link_libraries(draw_square PRIVATE\n-  ${turtlesim_msgs_TARGETS}\n-  ${geometry_msgs_TARGETS}\n+  turtlesim_msgs::turtlesim_msgs\n+  geometry_msgs::geometry_msgs\n   MocHeaders\n   rclcpp::rclcpp\n-  ${std_srvs_TARGETS}\n+  std_srvs::std_srvs\n )\n \n add_executable(mimic tutorials/mimic.cpp)\n target_link_libraries(mimic PRIVATE\n-  ${turtlesim_msgs_TARGETS}\n-  ${geometry_msgs_TARGETS}\n+  turtlesim_msgs::turtlesim_msgs\n+  geometry_msgs::geometry_msgs\n   MocHeaders\n   rclcpp::rclcpp\n )"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-11-13T00:16:31Z",
+      "sha": "e936164714b58eb6d9ac1ef7db0c92a13271d05c",
+      "message": "[turtlesim] Eloquent Elusor turtle icon (#77)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 2,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "352800eb9adfa3fd2179b14bfcdf304d1c0d0327",
+          "filename": "turtlesim/images/eloquent.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros/ros_tutorials/blob/e936164714b58eb6d9ac1ef7db0c92a13271d05c/turtlesim%2Fimages%2Feloquent.png",
+          "raw_url": "https://github.com/ros/ros_tutorials/raw/e936164714b58eb6d9ac1ef7db0c92a13271d05c/turtlesim%2Fimages%2Feloquent.png",
+          "contents_url": "https://api.github.com/repos/ros/ros_tutorials/contents/turtlesim%2Fimages%2Feloquent.png?ref=e936164714b58eb6d9ac1ef7db0c92a13271d05c"
+        },
+        {
+          "sha": "7195dd4ef8bf1189dbffd276ef9ba248ae50b747",
+          "filename": "turtlesim/src/turtle_frame.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros/ros_tutorials/blob/e936164714b58eb6d9ac1ef7db0c92a13271d05c/turtlesim%2Fsrc%2Fturtle_frame.cpp",
+          "raw_url": "https://github.com/ros/ros_tutorials/raw/e936164714b58eb6d9ac1ef7db0c92a13271d05c/turtlesim%2Fsrc%2Fturtle_frame.cpp",
+          "contents_url": "https://api.github.com/repos/ros/ros_tutorials/contents/turtlesim%2Fsrc%2Fturtle_frame.cpp?ref=e936164714b58eb6d9ac1ef7db0c92a13271d05c",
+          "patch": "@@ -81,6 +81,7 @@ TurtleFrame::TurtleFrame(rclcpp::Node::SharedPtr& node_handle, QWidget* parent,\n   turtles.append(\"bouncy.png\");\n   turtles.append(\"crystal.png\");\n   turtles.append(\"dashing.png\");\n+  turtles.append(\"eloquent.png\");\n \n   QString images_path = (ament_index_cpp::get_package_share_directory(\"turtlesim\") + \"/images/\").c_str();\n   for (int i = 0; i < turtles.size(); ++i)"
         }
       ]
     }

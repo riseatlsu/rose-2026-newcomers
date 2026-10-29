@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:04:05Z",
+    "fetched_at": "2026-09-24T14:49:54Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-perception",
-    "repo": "point_cloud_transport_plugins"
+    "repo": "point_cloud_transport_plugins",
+    "refreshed_at": "2026-09-24T14:49:54Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1271,6 +1273,30 @@
           "raw_url": "https://github.com/ros-perception/point_cloud_transport_plugins/raw/977aafd58cf3a6f081a49aedfda82dd9df2caeae/src%2Fmanifest.cpp",
           "contents_url": "https://api.github.com/repos/ros-perception/point_cloud_transport_plugins/contents/src%2Fmanifest.cpp?ref=977aafd58cf3a6f081a49aedfda82dd9df2caeae",
           "patch": "@@ -0,0 +1,13 @@\n+#include <pluginlib/class_list_macros.h>\n+#include \"draco_point_cloud_transport/draco_publisher.h\"\n+#include \"draco_point_cloud_transport/draco_subscriber.h\"\n+\n+PLUGINLIB_EXPORT_CLASS( draco_point_cloud_transport::DracoPublisher, point_cloud_transport::PublisherPlugin)\n+\n+PLUGINLIB_EXPORT_CLASS( draco_point_cloud_transport::DracoSubscriber, point_cloud_transport::SubscriberPlugin)\n+\n+/*\n+PLUGINLIB_REGISTER_CLASS(draco_pub, DracoPublisher, point_cloud_transport::PublisherPlugin)\n+\n+PLUGINLIB_REGISTER_CLASS(draco_sub, DracoSubscriber, point_cloud_transport::PublisherPlugin)\n+ */\n\\ No newline at end of file"
+        }
+      ]
+    },
+    {
+      "author": "nim65s",
+      "date": "2026-03-23T09:06:27Z",
+      "sha": "d17fab0e48151510b5daba8fec84778f7cf3752f",
+      "message": "add missing include for gcc15 (#75)\n\nfix:\n```cpp\nIn file included from /build/point_cloud_transport_plugins-release-release-humble-zlib_point_cloud_transport-1.0.13-1/src/zlib_cpp.cpp:29:\n/build/point_cloud_transport_plugins-release-release-humble-zlib_point_cloud_transport-1.0.13-1/src/zlib_cpp.hpp:43:3: error: 'uint8_t' does not name a type\n   43 |   uint8_t * ptr;\n      |   ^~~~~~~\n```",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "f2f65264f8e104ccda55db710535755d36bef92b",
+          "filename": "zlib_point_cloud_transport/src/zlib_cpp.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-perception/point_cloud_transport_plugins/blob/d17fab0e48151510b5daba8fec84778f7cf3752f/zlib_point_cloud_transport%2Fsrc%2Fzlib_cpp.hpp",
+          "raw_url": "https://github.com/ros-perception/point_cloud_transport_plugins/raw/d17fab0e48151510b5daba8fec84778f7cf3752f/zlib_point_cloud_transport%2Fsrc%2Fzlib_cpp.hpp",
+          "contents_url": "https://api.github.com/repos/ros-perception/point_cloud_transport_plugins/contents/zlib_point_cloud_transport%2Fsrc%2Fzlib_cpp.hpp?ref=d17fab0e48151510b5daba8fec84778f7cf3752f",
+          "patch": "@@ -33,6 +33,7 @@\n \n #include <zlib.h>\n \n+#include <cstdint>\n #include <list>\n #include <memory>\n #include <tuple>"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:51:34Z",
+    "fetched_at": "2026-09-24T14:49:32Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "autowarefoundation",
-    "repo": "autoware_internal_msgs"
+    "repo": "autoware_internal_msgs",
+    "refreshed_at": "2026-09-24T14:49:32Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1024,6 +1026,114 @@
           "raw_url": "https://github.com/autowarefoundation/autoware_internal_msgs/raw/a701d19e773453c0b037f2233d7059fec5f80574/package.xml",
           "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_internal_msgs/contents/package.xml?ref=a701d19e773453c0b037f2233d7059fec5f80574",
           "patch": "@@ -0,0 +1,29 @@\n+<?xml version=\"1.0\"?>\n+<?xml-model href=\"http://download.ros.org/schema/package_format3.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n+<package format=\"3\">\n+  <name>autoware_internal_msgs</name>\n+  <version>1.0.0</version>\n+  <description>Autoware internal messages package.</description>\n+  <maintainer email=\"berkay@leodrive.ai\">Berkay Karaman</maintainer>\n+  <maintainer email=\"mfc@leodrive.ai\">M. Fatih Cırıt</maintainer>\n+  <maintainer email=\"ryohsuke.mitsudome@tier4.jp\">Ryohsuke Mitsudome</maintainer>\n+  <maintainer email=\"yukihiro.saito@tier4.jp\">Yukihiro Saito</maintainer>\n+  <license>Apache License 2.0</license>\n+\n+  <buildtool_depend>ament_cmake_auto</buildtool_depend>\n+  <buildtool_depend>rosidl_default_generators</buildtool_depend>\n+\n+  <exec_depend>rosidl_default_runtime</exec_depend>\n+  <depend>builtin_interfaces</depend>\n+  <depend>std_msgs</depend>\n+\n+  <test_depend>ament_lint_auto</test_depend>\n+  <test_depend>ament_lint_common</test_depend>\n+\n+  <member_of_group>rosidl_interface_packages</member_of_group>\n+\n+  <export>\n+    <build_type>ament_cmake</build_type>\n+  </export>\n+\n+</package>"
+        }
+      ]
+    },
+    {
+      "author": "vish0012",
+      "date": "2026-05-02T16:56:08Z",
+      "sha": "1856e5b23172b0e4c1fb53b3baf8365d6a773007",
+      "message": "refactor(autoware_internal_msgs): add USE_SCOPED_HEADER_INSTALL_DIR (#86)\n\nSigned-off-by: github-actions <github-actions@github.com>\nCo-authored-by: github-actions <github-actions@github.com>",
+      "files_changed": 6,
+      "additions": 6,
+      "deletions": 6,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "4dd9d51c611b722f113a6a0676da4befa8844005",
+          "filename": "autoware_internal_debug_msgs/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/autowarefoundation/autoware_internal_msgs/blob/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_debug_msgs%2FCMakeLists.txt",
+          "raw_url": "https://github.com/autowarefoundation/autoware_internal_msgs/raw/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_debug_msgs%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_internal_msgs/contents/autoware_internal_debug_msgs%2FCMakeLists.txt?ref=1856e5b23172b0e4c1fb53b3baf8365d6a773007",
+          "patch": "@@ -36,4 +36,4 @@ rosidl_generate_interfaces(${PROJECT_NAME}\n   ADD_LINTER_TESTS\n )\n \n-ament_auto_package()\n+ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR)"
+        },
+        {
+          "sha": "904d40e1a87c24ad2e542c8a5ef10f6a05a7431f",
+          "filename": "autoware_internal_localization_msgs/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/autowarefoundation/autoware_internal_msgs/blob/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_localization_msgs%2FCMakeLists.txt",
+          "raw_url": "https://github.com/autowarefoundation/autoware_internal_msgs/raw/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_localization_msgs%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_internal_msgs/contents/autoware_internal_localization_msgs%2FCMakeLists.txt?ref=1856e5b23172b0e4c1fb53b3baf8365d6a773007",
+          "patch": "@@ -18,4 +18,4 @@ if(BUILD_TESTING)\n   ament_lint_auto_find_test_dependencies()\n endif()\n \n-ament_auto_package()\n+ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR)"
+        },
+        {
+          "sha": "7a19e77231b627aeaa7eea4b585417cb07f21ccd",
+          "filename": "autoware_internal_metric_msgs/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/autowarefoundation/autoware_internal_msgs/blob/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_metric_msgs%2FCMakeLists.txt",
+          "raw_url": "https://github.com/autowarefoundation/autoware_internal_msgs/raw/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_metric_msgs%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_internal_msgs/contents/autoware_internal_metric_msgs%2FCMakeLists.txt?ref=1856e5b23172b0e4c1fb53b3baf8365d6a773007",
+          "patch": "@@ -20,4 +20,4 @@ if(BUILD_TESTING)\n   ament_lint_auto_find_test_dependencies()\n endif()\n \n-ament_auto_package()\n+ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR)"
+        },
+        {
+          "sha": "b1ca8241cd5af08a133ae4217528939017ea44dd",
+          "filename": "autoware_internal_msgs/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/autowarefoundation/autoware_internal_msgs/blob/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_msgs%2FCMakeLists.txt",
+          "raw_url": "https://github.com/autowarefoundation/autoware_internal_msgs/raw/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_msgs%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_internal_msgs/contents/autoware_internal_msgs%2FCMakeLists.txt?ref=1856e5b23172b0e4c1fb53b3baf8365d6a773007",
+          "patch": "@@ -21,4 +21,4 @@ rosidl_generate_interfaces(${PROJECT_NAME}\n   ADD_LINTER_TESTS\n )\n \n-ament_auto_package()\n+ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR)"
+        },
+        {
+          "sha": "4b6ada10ed6007dee4d576dbc642c07343b72b9e",
+          "filename": "autoware_internal_perception_msgs/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/autowarefoundation/autoware_internal_msgs/blob/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_perception_msgs%2FCMakeLists.txt",
+          "raw_url": "https://github.com/autowarefoundation/autoware_internal_msgs/raw/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_perception_msgs%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_internal_msgs/contents/autoware_internal_perception_msgs%2FCMakeLists.txt?ref=1856e5b23172b0e4c1fb53b3baf8365d6a773007",
+          "patch": "@@ -21,4 +21,4 @@ rosidl_generate_interfaces(${PROJECT_NAME}\n   ADD_LINTER_TESTS\n )\n \n-ament_auto_package()\n+ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR)"
+        },
+        {
+          "sha": "47e106c895d5698a419b1fe6a61a8446fe8dda30",
+          "filename": "autoware_internal_planning_msgs/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/autowarefoundation/autoware_internal_msgs/blob/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_planning_msgs%2FCMakeLists.txt",
+          "raw_url": "https://github.com/autowarefoundation/autoware_internal_msgs/raw/1856e5b23172b0e4c1fb53b3baf8365d6a773007/autoware_internal_planning_msgs%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_internal_msgs/contents/autoware_internal_planning_msgs%2FCMakeLists.txt?ref=1856e5b23172b0e4c1fb53b3baf8365d6a773007",
+          "patch": "@@ -52,4 +52,4 @@ if(BUILD_TESTING)\n   ament_lint_auto_find_test_dependencies()\n endif()\n \n-ament_auto_package()\n+ament_auto_package(USE_SCOPED_HEADER_INSTALL_DIR)"
+        }
+      ]
+    },
+    {
+      "author": "paulsohn",
+      "date": "2026-05-02T16:20:02Z",
+      "sha": "2df965bfbb3a491ab6ba24d1fba36e46fbfd8c05",
+      "message": "chore: make meta-package dependencies to depend from exec_depend (#84)\n\nSigned-off-by: Taeseung Sohn <taeseung.sohn@tier4.jp>",
+      "files_changed": 1,
+      "additions": 6,
+      "deletions": 4,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "970572ed2ab19a7e8aaa7e35cab851e023f4c8bd",
+          "filename": "autoware_internal_msgs/package.xml",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 4,
+          "changes": 10,
+          "blob_url": "https://github.com/autowarefoundation/autoware_internal_msgs/blob/2df965bfbb3a491ab6ba24d1fba36e46fbfd8c05/autoware_internal_msgs%2Fpackage.xml",
+          "raw_url": "https://github.com/autowarefoundation/autoware_internal_msgs/raw/2df965bfbb3a491ab6ba24d1fba36e46fbfd8c05/autoware_internal_msgs%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_internal_msgs/contents/autoware_internal_msgs%2Fpackage.xml?ref=2df965bfbb3a491ab6ba24d1fba36e46fbfd8c05",
+          "patch": "@@ -14,11 +14,13 @@\n   <buildtool_depend>ament_cmake_auto</buildtool_depend>\n   <buildtool_depend>rosidl_default_generators</buildtool_depend>\n \n-  <exec_depend>autoware_internal_debug_msgs</exec_depend>\n-  <exec_depend>autoware_internal_metric_msgs</exec_depend>\n-  <exec_depend>autoware_internal_perception_msgs</exec_depend>\n-  <exec_depend>autoware_internal_planning_msgs</exec_depend>\n   <exec_depend>rosidl_default_runtime</exec_depend>\n+\n+  <depend>autoware_internal_debug_msgs</depend>\n+  <depend>autoware_internal_localization_msgs</depend>\n+  <depend>autoware_internal_metric_msgs</depend>\n+  <depend>autoware_internal_perception_msgs</depend>\n+  <depend>autoware_internal_planning_msgs</depend>\n   <depend>builtin_interfaces</depend>\n   <depend>std_msgs</depend>\n "
         }
       ]
     }

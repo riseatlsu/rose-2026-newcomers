@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:35:10Z",
+    "fetched_at": "2026-09-24T14:51:47Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2-gbp",
-    "repo": "gazebo_ros_pkgs-release"
+    "repo": "gazebo_ros_pkgs-release",
+    "refreshed_at": "2026-09-24T14:51:47Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -159,6 +161,30 @@
           "raw_url": "https://github.com/ros2-gbp/gazebo_ros_pkgs-release/raw/8c2603746d030693b30e4afa46168ab23917b709/tracks.yaml",
           "contents_url": "https://api.github.com/repos/ros2-gbp/gazebo_ros_pkgs-release/contents/tracks.yaml?ref=8c2603746d030693b30e4afa46168ab23917b709",
           "patch": "@@ -12,7 +12,7 @@ tracks:\n       -i :{release_inc} --os-name debian --os-not-required\n     - git-bloom-generate -y rosrpm --prefix release/:{ros_distro} :{ros_distro} -i\n       :{release_inc}\n-    devel_branch: ros2\n+    devel_branch: crystal\n     last_version: 3.1.0\n     name: upstream\n     patches: null"
+        }
+      ]
+    },
+    {
+      "author": "Jose Luis Rivero",
+      "date": "2019-10-03T18:51:12Z",
+      "sha": "7b0c6f749cf8d7369debe01648d4b49244b4dde3",
+      "message": "Modified tracks.yaml",
+      "files_changed": 1,
+      "additions": 23,
+      "deletions": 0,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "f67419cb037e92f6dbc5dfad62d4fe199087e806",
+          "filename": "tracks.yaml",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "blob_url": "https://github.com/ros2-gbp/gazebo_ros_pkgs-release/blob/7b0c6f749cf8d7369debe01648d4b49244b4dde3/tracks.yaml",
+          "raw_url": "https://github.com/ros2-gbp/gazebo_ros_pkgs-release/raw/7b0c6f749cf8d7369debe01648d4b49244b4dde3/tracks.yaml",
+          "contents_url": "https://api.github.com/repos/ros2-gbp/gazebo_ros_pkgs-release/contents/tracks.yaml?ref=7b0c6f749cf8d7369debe01648d4b49244b4dde3",
+          "patch": "@@ -47,3 +47,26 @@ tracks:\n     vcs_type: git\n     vcs_uri: https://github.com/ros-simulation/gazebo_ros_pkgs\n     version: :{auto}\n+  eloquent:\n+    actions:\n+    - bloom-export-upstream :{vcs_local_uri} :{vcs_type} --tag :{release_tag} --display-uri\n+      :{vcs_uri} --name :{name} --output-dir :{archive_dir_path}\n+    - git-bloom-import-upstream :{archive_path} :{patches} --release-version :{version}\n+      --replace\n+    - git-bloom-generate -y rosrelease :{ros_distro} --source upstream -i :{release_inc}\n+    - git-bloom-generate -y rosdebian --prefix release/:{ros_distro} :{ros_distro}\n+      -i :{release_inc} --os-name ubuntu\n+    - git-bloom-generate -y rosdebian --prefix release/:{ros_distro} :{ros_distro}\n+      -i :{release_inc} --os-name debian --os-not-required\n+    - git-bloom-generate -y rosrpm --prefix release/:{ros_distro} :{ros_distro} -i\n+      :{release_inc}\n+    devel_branch: eloquent\n+    name: upstream\n+    patches: null\n+    release_inc: 0\n+    release_repo_url: null\n+    release_tag: :{version}\n+    ros_distro: eloquent\n+    vcs_type: git\n+    vcs_uri: https://github.com/ros-simulation/gazebo_ros_pkgs\n+    version: :{auto}"
         }
       ]
     }

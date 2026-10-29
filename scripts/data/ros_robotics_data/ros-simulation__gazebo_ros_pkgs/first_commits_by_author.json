@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:05:52Z",
+    "fetched_at": "2026-09-24T14:49:56Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-simulation",
-    "repo": "gazebo_ros_pkgs"
+    "repo": "gazebo_ros_pkgs",
+    "refreshed_at": "2026-09-24T14:49:56Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -4252,6 +4254,270 @@
           "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/133e9903f4fcede30a3c52a680fe66e94f4bf247/gazebo_ros%2Fscripts%2Fperf",
           "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_ros%2Fscripts%2Fperf?ref=133e9903f4fcede30a3c52a680fe66e94f4bf247",
           "patch": "@@ -12,4 +12,5 @@ then\n     final=\"$final -s `catkin_find libgazebo_ros_api_plugin.so`\"\n fi\n \n-. /usr/local/share/gazebo/setup.sh && /usr/bin/valgrind --tool=callgrind gzserver $final\n+setup_path=$(pkg-config --variable=prefix gazebo)/share/gazebo/\n+. $setup_path/setup.sh && /usr/bin/valgrind --tool=callgrind gzserver $final"
+        }
+      ]
+    },
+    {
+      "author": "Addisu Z. Taddese",
+      "date": "2025-02-04T22:20:57Z",
+      "sha": "350e6c8b72d9669cd53203815c15c0c0c7b68a16",
+      "message": "Noetic: Add `<deprecated>` tag to package.xml files (#1566)\n\nThese packages are now deprecated with Gazebo classic 11 reaching\r\nend-of-life. This adds the `<deprecated>` tag (https://www.ros.org/reps/rep-0149.html#deprecated)\r\nenabling tools to notify users about the deprecation.\r\n\r\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>",
+      "files_changed": 6,
+      "additions": 36,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "810b90066d5425f2171e4fcb9120f858f5216bc9",
+          "filename": "gazebo_dev/package.xml",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_dev%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_dev%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_dev%2Fpackage.xml?ref=350e6c8b72d9669cd53203815c15c0c0c7b68a16",
+          "patch": "@@ -22,4 +22,11 @@\n \n   <build_export_depend>libgazebo11-dev</build_export_depend>\n   <exec_depend>gazebo11</exec_depend>\n+  <export>\n+    <deprecated>\n+      This package has been deprecated as of January 2025 with Gazebo classic 11 reaching\n+      end-of-life. Users are highly encouraged to migrate to the new Gazebo\n+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration)\n+    </deprecated>\n+  </export>\n </package>"
+        },
+        {
+          "sha": "07a58430516242f92aec960ade1a08248222d485",
+          "filename": "gazebo_msgs/package.xml",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 0,
+          "changes": 7,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_msgs%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_msgs%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_msgs%2Fpackage.xml?ref=350e6c8b72d9669cd53203815c15c0c0c7b68a16",
+          "patch": "@@ -32,6 +32,13 @@\n   <exec_depend>std_msgs</exec_depend>\n   <exec_depend>message_runtime</exec_depend>\n   <exec_depend>std_srvs</exec_depend>\n+  <export>\n+    <deprecated>\n+      This package has been deprecated as of January 2025 with Gazebo classic 11 reaching\n+      end-of-life. Users are highly encouraged to migrate to the new Gazebo\n+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration)\n+    </deprecated>\n+  </export>\n </package>\n \n "
+        },
+        {
+          "sha": "5d3a34160e049b0e23812a7ed9ea7a87a4c54006",
+          "filename": "gazebo_plugins/package.xml",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_plugins%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_plugins%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_plugins%2Fpackage.xml?ref=350e6c8b72d9669cd53203815c15c0c0c7b68a16",
+          "patch": "@@ -57,5 +57,10 @@\n \n   <export>\n     <gazebo_ros plugin_path=\"${prefix}/../../lib\" gazebo_media_path=\"${prefix}\" />\n+    <deprecated>\n+      This package has been deprecated as of January 2025 with Gazebo classic 11 reaching\n+      end-of-life. Users are highly encouraged to migrate to the new Gazebo\n+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration)\n+    </deprecated>\n   </export>\n </package>"
+        },
+        {
+          "sha": "2e75936ab254bd149cddb4fcba58111251ac1f9b",
+          "filename": "gazebo_ros/package.xml",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 1,
+          "changes": 8,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_ros%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_ros%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_ros%2Fpackage.xml?ref=350e6c8b72d9669cd53203815c15c0c0c7b68a16",
+          "patch": "@@ -40,5 +40,11 @@\n   <depend>geometry_msgs</depend>\n   <depend>tinyxml</depend>\n   <exec_depend>python-argparse</exec_depend>\n-\n+  <export>\n+    <deprecated>\n+      This package has been deprecated as of January 2025 with Gazebo classic 11 reaching\n+      end-of-life. Users are highly encouraged to migrate to the new Gazebo\n+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration)\n+    </deprecated>\n+  </export>\n </package>"
+        },
+        {
+          "sha": "71bbd276f5a3f56a708b2316ab57b95fa1c8f249",
+          "filename": "gazebo_ros_control/package.xml",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_ros_control%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_ros_control%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_ros_control%2Fpackage.xml?ref=350e6c8b72d9669cd53203815c15c0c0c7b68a16",
+          "patch": "@@ -33,5 +33,10 @@\n \n   <export>\n     <gazebo_ros_control plugin=\"${prefix}/robot_hw_sim_plugins.xml\"/>\n+    <deprecated>\n+      This package has been deprecated as of January 2025 with Gazebo classic 11 reaching\n+      end-of-life. Users are highly encouraged to migrate to the new Gazebo\n+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration)\n+    </deprecated>\n   </export>\n </package>"
+        },
+        {
+          "sha": "dec50b5b5efbb7de78875ae0d99c171c10136c5c",
+          "filename": "gazebo_ros_pkgs/package.xml",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_ros_pkgs%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/350e6c8b72d9669cd53203815c15c0c0c7b68a16/gazebo_ros_pkgs%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_ros_pkgs%2Fpackage.xml?ref=350e6c8b72d9669cd53203815c15c0c0c7b68a16",
+          "patch": "@@ -24,5 +24,10 @@\n \n   <export>\n     <metapackage/>\n+    <deprecated>\n+      This package has been deprecated as of January 2025 with Gazebo classic 11 reaching\n+      end-of-life. Users are highly encouraged to migrate to the new Gazebo\n+      using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration)\n+    </deprecated>\n   </export>\n </package>"
+        }
+      ]
+    },
+    {
+      "author": "Jose Luis Rivero",
+      "date": "2014-08-05T23:03:13Z",
+      "sha": "c2704f0f112457469ce38f93c19a9675ff2921d4",
+      "message": "Port fix_build branch for indigo-devel\n\nSee pull request #221",
+      "files_changed": 4,
+      "additions": 78,
+      "deletions": 17,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "811fc81b2123382e9915affc02bf90a259a61787",
+          "filename": "gazebo_plugins/src/gazebo_ros_gpu_laser.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 3,
+          "changes": 7,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/c2704f0f112457469ce38f93c19a9675ff2921d4/gazebo_plugins%2Fsrc%2Fgazebo_ros_gpu_laser.cpp",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/c2704f0f112457469ce38f93c19a9675ff2921d4/gazebo_plugins%2Fsrc%2Fgazebo_ros_gpu_laser.cpp",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_plugins%2Fsrc%2Fgazebo_ros_gpu_laser.cpp?ref=c2704f0f112457469ce38f93c19a9675ff2921d4",
+          "patch": "@@ -33,6 +33,7 @@\n #include <gazebo/common/Exception.hh>\n #include <gazebo/sensors/GpuRaySensor.hh>\n #include <gazebo/sensors/SensorTypes.hh>\n+#include <gazebo/transport/transport.hh>\n \n #include <tf/tf.h>\n #include <tf/transform_listener.h>\n@@ -124,17 +125,17 @@ void GazeboRosLaser::LoadThread()\n   this->gazebo_node_->Init(this->world_name_);\n \n   this->pmq.startServiceThread();\n-  \n+\n   this->rosnode_ = new ros::NodeHandle(this->robot_namespace_);\n-  \n+\n   this->tf_prefix_ = tf::getPrefixParam(*this->rosnode_);\n   if(this->tf_prefix_.empty()) {\n       this->tf_prefix_ = this->robot_namespace_;\n       boost::trim_right_if(this->tf_prefix_,boost::is_any_of(\"/\"));\n   }\n   ROS_INFO(\"GPU Laser Plugin (ns = %s) <tf_prefix_>, set to \\\"%s\\\"\",\n              this->robot_namespace_.c_str(), this->tf_prefix_.c_str());\n-  \n+\n   // resolve tf prefix\n   this->frame_name_ = tf::resolve(this->tf_prefix_, this->frame_name_);\n "
+        },
+        {
+          "sha": "815c456e14d4900c0ecb1a1ec5f08eb661dad0c1",
+          "filename": "gazebo_plugins/src/gazebo_ros_laser.cpp",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 13,
+          "changes": 27,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/c2704f0f112457469ce38f93c19a9675ff2921d4/gazebo_plugins%2Fsrc%2Fgazebo_ros_laser.cpp",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/c2704f0f112457469ce38f93c19a9675ff2921d4/gazebo_plugins%2Fsrc%2Fgazebo_ros_laser.cpp",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_plugins%2Fsrc%2Fgazebo_ros_laser.cpp?ref=c2704f0f112457469ce38f93c19a9675ff2921d4",
+          "patch": "@@ -33,6 +33,7 @@\n #include <gazebo/common/Exception.hh>\n #include <gazebo/sensors/RaySensor.hh>\n #include <gazebo/sensors/SensorTypes.hh>\n+#include <gazebo/transport/transport.hh>\n \n #include <tf/tf.h>\n #include <tf/transform_listener.h>\n@@ -78,16 +79,16 @@ void GazeboRosLaser::Load(sensors::SensorPtr _parent, sdf::ElementPtr _sdf)\n     gzthrow(\"GazeboRosLaser controller requires a Ray Sensor as its parent\");\n \n   this->robot_namespace_ =  GetRobotNamespace(_parent, _sdf, \"Laser\");\n-  \n+\n   if (!this->sdf->HasElement(\"frameName\"))\n   {\n     ROS_INFO(\"Laser plugin missing <frameName>, defaults to /world\");\n     this->frame_name_ = \"/world\";\n   }\n   else\n     this->frame_name_ = this->sdf->Get<std::string>(\"frameName\");\n-  \n-  \n+\n+\n   if (!this->sdf->HasElement(\"topicName\"))\n   {\n     ROS_INFO(\"Laser plugin missing <topicName>, defaults to /world\");\n@@ -104,8 +105,8 @@ void GazeboRosLaser::Load(sensors::SensorPtr _parent, sdf::ElementPtr _sdf)\n     ROS_FATAL_STREAM(\"A ROS node for Gazebo has not been initialized, unable to load plugin. \"\n       << \"Load the Gazebo system plugin 'libgazebo_ros_api_plugin.so' in the gazebo_ros package)\");\n     return;\n-  }   \n-  \n+  }\n+\n   ROS_INFO ( \"Starting Laser Plugin (ns = %s)!\", this->robot_namespace_.c_str() );\n   // ros callback queue for processing subscription\n   this->deferred_load_thread_ = boost::thread(\n@@ -123,15 +124,15 @@ void GazeboRosLaser::LoadThread()\n   this->pmq.startServiceThread();\n \n   this->rosnode_ = new ros::NodeHandle(this->robot_namespace_);\n-  \n+\n   this->tf_prefix_ = tf::getPrefixParam(*this->rosnode_);\n   if(this->tf_prefix_.empty()) {\n       this->tf_prefix_ = this->robot_namespace_;\n       boost::trim_right_if(this->tf_prefix_,boost::is_any_of(\"/\"));\n   }\n   ROS_INFO(\"Laser Plugin (ns = %s)  <tf_prefix_>, set to \\\"%s\\\"\",\n              this->robot_namespace_.c_str(), this->tf_prefix_.c_str());\n-  \n+\n   // resolve tf prefix\n   this->frame_name_ = tf::resolve(this->tf_prefix_, this->frame_name_);\n \n@@ -159,8 +160,8 @@ void GazeboRosLaser::LaserConnect()\n {\n   this->laser_connect_count_++;\n   if (this->laser_connect_count_ == 1)\n-    this->laser_scan_sub_ = \n-      this->gazebo_node_->Subscribe(this->parent_ray_sensor_->GetTopic(), \n+    this->laser_scan_sub_ =\n+      this->gazebo_node_->Subscribe(this->parent_ray_sensor_->GetTopic(),\n                                     &GazeboRosLaser::OnScan, this);\n }\n \n@@ -190,12 +191,12 @@ void GazeboRosLaser::OnScan(ConstLaserScanStampedPtr &_msg)\n   laser_msg.range_min = _msg->scan().range_min();\n   laser_msg.range_max = _msg->scan().range_max();\n   laser_msg.ranges.resize(_msg->scan().ranges_size());\n-  std::copy(_msg->scan().ranges().begin(), \n-            _msg->scan().ranges().end(), \n+  std::copy(_msg->scan().ranges().begin(),\n+            _msg->scan().ranges().end(),\n             laser_msg.ranges.begin());\n   laser_msg.intensities.resize(_msg->scan().intensities_size());\n-  std::copy(_msg->scan().intensities().begin(), \n-            _msg->scan().intensities().end(), \n+  std::copy(_msg->scan().intensities().begin(),\n+            _msg->scan().intensities().end(),\n             laser_msg.intensities.begin());\n   this->pub_queue_->push(laser_msg, this->pub_);\n }"
+        },
+        {
+          "sha": "21da6c34ade9676cd334a1474ac9b8b2882f3a01",
+          "filename": "gazebo_ros/src/gazebo_ros_api_plugin.cpp",
+          "status": "modified",
+          "additions": 56,
+          "deletions": 1,
+          "changes": 57,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/c2704f0f112457469ce38f93c19a9675ff2921d4/gazebo_ros%2Fsrc%2Fgazebo_ros_api_plugin.cpp",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/c2704f0f112457469ce38f93c19a9675ff2921d4/gazebo_ros%2Fsrc%2Fgazebo_ros_api_plugin.cpp",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_ros%2Fsrc%2Fgazebo_ros_api_plugin.cpp?ref=c2704f0f112457469ce38f93c19a9675ff2921d4",
+          "patch": "@@ -21,6 +21,7 @@\n  */\n \n #include <gazebo/common/Events.hh>\n+#include <gazebo/gazebo_config.h>\n #include \"gazebo_ros_api_plugin.h\"\n \n namespace gazebo\n@@ -1088,6 +1089,18 @@ bool GazeboRosApiPlugin::setPhysicsProperties(gazebo_msgs::SetPhysicsProperties:\n \n   // stuff only works in ODE right now\n   ode_pe->SetAutoDisableFlag(req.ode_config.auto_disable_bodies);\n+#if GAZEBO_MAJOR_VERSION >= 3\n+  ode_pe->SetParam(\"precon_iters\", req.ode_config.sor_pgs_precon_iters);\n+  ode_pe->SetParam(\"iters\", req.ode_config.sor_pgs_iters);\n+  ode_pe->SetParam(\"sor\", req.ode_config.sor_pgs_w);\n+  ode_pe->SetParam(\"cfm\", req.ode_config.cfm);\n+  ode_pe->SetParam(\"erp\", req.ode_config.erp);\n+  ode_pe->SetParam(\"contact_surface_layer\",\n+      req.ode_config.contact_surface_layer);\n+  ode_pe->SetParam(\"contact_max_correcting_vel\",\n+      req.ode_config.contact_max_correcting_vel);\n+  ode_pe->SetParam(\"max_contacts\", req.ode_config.max_contacts);\n+#else\n   ode_pe->SetSORPGSPreconIters(req.ode_config.sor_pgs_precon_iters);\n   ode_pe->SetSORPGSIters(req.ode_config.sor_pgs_iters);\n   ode_pe->SetSORPGSW(req.ode_config.sor_pgs_w);\n@@ -1096,6 +1109,7 @@ bool GazeboRosApiPlugin::setPhysicsProperties(gazebo_msgs::SetPhysicsProperties:\n   ode_pe->SetContactSurfaceLayer(req.ode_config.contact_surface_layer);\n   ode_pe->SetContactMaxCorrectingVel(req.ode_config.contact_max_correcting_vel);\n   ode_pe->SetMaxContacts(req.ode_config.max_contacts);\n+#endif\n \n   world_->SetPaused(is_paused);\n \n@@ -1117,7 +1131,26 @@ bool GazeboRosApiPlugin::getPhysicsProperties(gazebo_msgs::GetPhysicsProperties:\n   res.gravity.z = gravity.z;\n \n   // stuff only works in ODE right now\n-  res.ode_config.auto_disable_bodies = world_->GetPhysicsEngine()->GetAutoDisableFlag();\n+  res.ode_config.auto_disable_bodies =\n+    world_->GetPhysicsEngine()->GetAutoDisableFlag();\n+#if GAZEBO_MAJOR_VERSION >= 3\n+  res.ode_config.sor_pgs_precon_iters = boost::any_cast<int>(\n+    world_->GetPhysicsEngine()->GetParam(\"precon_iters\"));\n+  res.ode_config.sor_pgs_iters = boost::any_cast<int>(\n+      world_->GetPhysicsEngine()->GetParam(\"iters\"));\n+  res.ode_config.sor_pgs_w = boost::any_cast<double>(\n+      world_->GetPhysicsEngine()->GetParam(\"sor\"));\n+  res.ode_config.contact_surface_layer = boost::any_cast<double>(\n+    world_->GetPhysicsEngine()->GetParam(\"contact_surface_layer\"));\n+  res.ode_config.contact_max_correcting_vel = boost::any_cast<double>(\n+    world_->GetPhysicsEngine()->GetParam(\"contact_max_correcting_vel\"));\n+  res.ode_config.cfm = boost::any_cast<double>(\n+      world_->GetPhysicsEngine()->GetParam(\"cfm\"));\n+  res.ode_config.erp = boost::any_cast<double>(\n+      world_->GetPhysicsEngine()->GetParam(\"erp\"));\n+  res.ode_config.max_contacts = boost::any_cast<int>(\n+    world_->GetPhysicsEngine()->GetParam(\"max_contacts\"));\n+#else\n   res.ode_config.sor_pgs_precon_iters = world_->GetPhysicsEngine()->GetSORPGSPreconIters();\n   res.ode_config.sor_pgs_iters = world_->GetPhysicsEngine()->GetSORPGSIters();\n   res.ode_config.sor_pgs_w = world_->GetPhysicsEngine()->GetSORPGSW();\n@@ -1126,6 +1159,7 @@ bool GazeboRosApiPlugin::getPhysicsProperties(gazebo_msgs::GetPhysicsProperties:\n   res.ode_config.cfm = world_->GetPhysicsEngine()->GetWorldCFM();\n   res.ode_config.erp = world_->GetPhysicsEngine()->GetWorldERP();\n   res.ode_config.max_contacts = world_->GetPhysicsEngine()->GetMaxContacts();\n+#endif\n \n   res.success = true;\n   res.status_message = \"GetPhysicsProperties: got properties\";\n@@ -1153,6 +1187,26 @@ bool GazeboRosApiPlugin::setJointProperties(gazebo_msgs::SetJointProperties::Req\n   {\n     for(unsigned int i=0;i< req.ode_joint_config.damping.size();i++)\n       joint->SetDamping(i,req.ode_joint_config.damping[i]);\n+#if GAZEBO_MAJOR_VERSION >= 4\n+    for(unsigned int i=0;i< req.ode_joint_config.hiStop.size();i++)\n+      joint->SetParam(\"hi_stop\",i,req.ode_joint_config.hiStop[i]);\n+    for(unsigned int i=0;i< req.ode_joint_config.loStop.size();i++)\n+      joint->SetParam(\"lo_stop\",i,req.ode_joint_config.loStop[i]);\n+    for(unsigned int i=0;i< req.ode_joint_config.erp.size();i++)\n+      joint->SetParam(\"erp\",i,req.ode_joint_config.erp[i]);\n+    for(unsigned int i=0;i< req.ode_joint_config.cfm.size();i++)\n+      joint->SetParam(\"cfm\",i,req.ode_joint_config.cfm[i]);\n+    for(unsigned int i=0;i< req.ode_joint_config.stop_erp.size();i++)\n+      joint->SetParam(\"stop_erp\",i,req.ode_joint_config.stop_erp[i]);\n+    for(unsigned int i=0;i< req.ode_joint_config.stop_cfm.size();i++)\n+      joint->SetParam(\"stop_cfm\",i,req.ode_joint_config.stop_cfm[i]);\n+    for(unsigned int i=0;i< req.ode_joint_config.fudge_factor.size();i++)\n+      joint->SetParam(\"fudge_factor\",i,req.ode_joint_config.fudge_factor[i]);\n+    for(unsigned int i=0;i< req.ode_joint_config.fmax.size();i++)\n+      joint->SetParam(\"fmax\",i,req.ode_joint_config.fmax[i]);\n+    for(unsigned int i=0;i< req.ode_joint_config.vel.size();i++)\n+      joint->SetParam(\"vel\",i,req.ode_joint_config.vel[i]);\n+#else\n     for(unsigned int i=0;i< req.ode_joint_config.hiStop.size();i++)\n       joint->SetAttribute(\"hi_stop\",i,req.ode_joint_config.hiStop[i]);\n     for(unsigned int i=0;i< req.ode_joint_config.loStop.size();i++)\n@@ -1171,6 +1225,7 @@ bool GazeboRosApiPlugin::setJointProperties(gazebo_msgs::SetJointProperties::Req\n       joint->SetAttribute(\"fmax\",i,req.ode_joint_config.fmax[i]);\n     for(unsigned int i=0;i< req.ode_joint_config.vel.size();i++)\n       joint->SetAttribute(\"vel\",i,req.ode_joint_config.vel[i]);\n+#endif\n \n     res.success = true;\n     res.status_message = \"SetJointProperties: properties set\";"
+        },
+        {
+          "sha": "bc904ed217f1ba5a3f2b4a9353786283314bf516",
+          "filename": "gazebo_ros_control/src/default_robot_hw_sim.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/c2704f0f112457469ce38f93c19a9675ff2921d4/gazebo_ros_control%2Fsrc%2Fdefault_robot_hw_sim.cpp",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/c2704f0f112457469ce38f93c19a9675ff2921d4/gazebo_ros_control%2Fsrc%2Fdefault_robot_hw_sim.cpp",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_ros_control%2Fsrc%2Fdefault_robot_hw_sim.cpp?ref=c2704f0f112457469ce38f93c19a9675ff2921d4",
+          "patch": "@@ -300,7 +300,11 @@ class DefaultRobotHWSim : public gazebo_ros_control::RobotHWSim\n           break;\n \n         case POSITION:\n+#if GAZEBO_VERSION_MAJOR >= 4\n+          sim_joints_[j]->SetPosition(0, joint_position_command_[j]);\n+#else\n           sim_joints_[j]->SetAngle(0, joint_position_command_[j]);\n+#endif\n           break;\n \n         case POSITION_PID:"
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2016-04-26T16:53:35Z",
+      "sha": "d2da2fce77eb3a8176e5b5e452b67b7b1edddae2",
+      "message": "Upgrade to gazebo 7 and remove deprecated driver_base dependency (#426)\n\n* Upgrade to gazebo 7 and remove deprecated driver_base dependency\r\n\r\n* disable gazebo_ros_control until dependencies are met\r\n\r\n* Remove stray backslash",
+      "files_changed": 9,
+      "additions": 17,
+      "deletions": 18,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "7b39ca9997a41064bddc7088a5d1be057e0707b2",
+          "filename": "gazebo_plugins/CMakeLists.txt",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 2,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_plugins%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_plugins%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_plugins%2FCMakeLists.txt?ref=d2da2fce77eb3a8176e5b5e452b67b7b1edddae2",
+          "patch": "@@ -16,7 +16,6 @@ find_package(catkin REQUIRED COMPONENTS\n   tf \n   tf2_ros \n   dynamic_reconfigure \n-  driver_base \n   rosgraph_msgs \n   trajectory_msgs \n   image_transport \n@@ -125,7 +124,6 @@ catkin_package(\n   tf \n   tf2_ros\n   dynamic_reconfigure \n-  driver_base \n   rosgraph_msgs \n   trajectory_msgs \n   image_transport "
+        },
+        {
+          "sha": "991fcb8366cc5b3a9f29b0cfd44c05201c29c7ec",
+          "filename": "gazebo_plugins/cfg/GazeboRosCamera.cfg",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_plugins%2Fcfg%2FGazeboRosCamera.cfg",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_plugins%2Fcfg%2FGazeboRosCamera.cfg",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_plugins%2Fcfg%2FGazeboRosCamera.cfg?ref=d2da2fce77eb3a8176e5b5e452b67b7b1edddae2",
+          "patch": "@@ -3,7 +3,7 @@\n PKG = 'gazebo_plugins'\n #import roslib; roslib.load_manifest(PKG)\n \n-from driver_base.msg import SensorLevels\n+from dynamic_reconfigure.msg import SensorLevels\n #from dynamic_reconfigure.parameter_generator import *\n from dynamic_reconfigure.parameter_generator_catkin import *\n gen = ParameterGenerator()"
+        },
+        {
+          "sha": "9e45c76c816d5083833b184a137f5b95e570049e",
+          "filename": "gazebo_plugins/cfg/GazeboRosOpenniKinect.cfg",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_plugins%2Fcfg%2FGazeboRosOpenniKinect.cfg",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_plugins%2Fcfg%2FGazeboRosOpenniKinect.cfg",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_plugins%2Fcfg%2FGazeboRosOpenniKinect.cfg?ref=d2da2fce77eb3a8176e5b5e452b67b7b1edddae2",
+          "patch": "@@ -3,7 +3,7 @@\n PKG = 'gazebo_plugins'\n #import roslib; roslib.load_manifest(PKG)\n \n-from driver_base.msg import SensorLevels\n+from dynamic_reconfigure.msg import SensorLevels\n #from dynamic_reconfigure.parameter_generator import *\n from dynamic_reconfigure.parameter_generator_catkin import *\n gen = ParameterGenerator()"
+        },
+        {
+          "sha": "07375d0172bd49650d66b9c43c86315cd67ae214",
+          "filename": "gazebo_plugins/cfg/Hokuyo.cfg",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_plugins%2Fcfg%2FHokuyo.cfg",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_plugins%2Fcfg%2FHokuyo.cfg",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_plugins%2Fcfg%2FHokuyo.cfg?ref=d2da2fce77eb3a8176e5b5e452b67b7b1edddae2",
+          "patch": "@@ -38,7 +38,7 @@ PACKAGE='gazebo_plugins'\n \n from math import pi\n \n-from driver_base.msg import SensorLevels\n+from dynamic_reconfigure.msg import SensorLevels\n #from dynamic_reconfigure.parameter_generator import *\n from dynamic_reconfigure.parameter_generator_catkin import *\n "
+        },
+        {
+          "sha": "b964948a364c3543266401e1cf1e6cab4ce74c35",
+          "filename": "gazebo_plugins/package.xml",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 5,
+          "changes": 8,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_plugins%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_plugins%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_plugins%2Fpackage.xml?ref=d2da2fce77eb3a8176e5b5e452b67b7b1edddae2",
+          "patch": "@@ -19,7 +19,7 @@\n \n   <build_depend>gazebo_msgs</build_depend>\n   <build_depend>geometry_msgs</build_depend>\n-  <build_depend>libgazebo5-dev</build_depend>\n+  <build_depend>libgazebo7-dev</build_depend>\n   <build_depend>sensor_msgs</build_depend>\n   <build_depend>trajectory_msgs</build_depend>\n   <build_depend>std_srvs</build_depend>\n@@ -32,7 +32,6 @@\n   <build_depend>tf</build_depend>\n   <build_depend>tf2_ros</build_depend>\n   <build_depend>dynamic_reconfigure</build_depend>\n-  <build_depend>driver_base</build_depend>\n   <build_depend>rosgraph_msgs</build_depend>\n   <build_depend>image_transport</build_depend>\n   <build_depend>rosconsole</build_depend>\n@@ -47,10 +46,10 @@\n   <run_depend>gazebo_ros</run_depend>\n   <run_depend>geometry_msgs</run_depend>\n   <!--\n-    Need to use libgazebo5-dev since run script needs pkg-config\n+    Need to use libgazebo7-dev since run script needs pkg-config\n     See: https://github.com/ros-simulation/gazebo_ros_pkgs/issues/323 for more info\n   -->\n-  <run_depend>libgazebo5-dev</run_depend>\n+  <run_depend>libgazebo7-dev</run_depend>\n   <run_depend>sensor_msgs</run_depend>\n   <run_depend>trajectory_msgs</run_depend>\n   <run_depend>std_srvs</run_depend>\n@@ -63,7 +62,6 @@\n   <run_depend>tf</run_depend>\n   <run_depend>tf2_ros</run_depend>\n   <run_depend>dynamic_reconfigure</run_depend>\n-  <run_depend>driver_base</run_depend>\n   <run_depend>rosgraph_msgs</run_depend>\n   <run_depend>image_transport</run_depend>\n   <run_depend>rosconsole</run_depend>"
+        },
+        {
+          "sha": "4de59c9deaf3f89df4d837a6daee0803ea975a37",
+          "filename": "gazebo_ros/package.xml",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 4,
+          "changes": 10,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_ros%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_ros%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_ros%2Fpackage.xml?ref=d2da2fce77eb3a8176e5b5e452b67b7b1edddae2",
+          "patch": "@@ -24,7 +24,7 @@\n \n   <build_depend>cmake_modules</build_depend>\n   <build_depend>gazebo_msgs</build_depend>\n-  <build_depend>libgazebo5-dev</build_depend>\n+  <build_depend>libgazebo7-dev</build_depend>\n   <build_depend>roslib</build_depend>\n   <build_depend>roscpp</build_depend>\n   <build_depend>tf</build_depend>\n@@ -38,12 +38,13 @@\n   <build_depend>tinyxml</build_depend>\n \n   <run_depend>gazebo_msgs</run_depend>\n+  <!-- Needed to pull in the setup.sh file for the tests -->\n+  <run_depend>gazebo</run_depend>\n   <!--\n-    Need to use libgazebo5-dev since run script needs pkg-config\n+    Need to use libgazebo7-dev since run script needs pkg-config\n     See: https://github.com/ros-simulation/gazebo_ros_pkgs/issues/323 for more info\n   -->\n-  <run_depend>libgazebo5-dev</run_depend>\n-  <run_depend>gazebo5</run_depend>\n+  <run_depend>libgazebo7-dev</run_depend>\n   <run_depend>roslib</run_depend>\n   <run_depend>roscpp</run_depend>\n   <run_depend>tf</run_depend>\n@@ -55,4 +56,5 @@\n   <run_depend>std_msgs</run_depend>\n   <run_depend>tinyxml</run_depend>\n \n+\n </package>"
+        },
+        {
+          "sha": "e83358bd893a5a266268c2d42c7b2ac9e5da5174",
+          "filename": "gazebo_ros/scripts/gzserver",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_ros%2Fscripts%2Fgzserver",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_ros%2Fscripts%2Fgzserver",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_ros%2Fscripts%2Fgzserver?ref=d2da2fce77eb3a8176e5b5e452b67b7b1edddae2",
+          "patch": "@@ -22,5 +22,5 @@ then\n     final=\"$final -s `catkin_find --first-only libgazebo_ros_api_plugin.$EXT`\"\n fi\n \n-setup_path=$(pkg-config --variable=prefix gazebo)/share/gazebo/\n+setup_path=$(pkg-config --variable=prefix gazebo)/share/gazebo\n . $setup_path/setup.sh && gzserver $final"
+        },
+        {
+          "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+          "filename": "gazebo_ros_control/CATKIN_IGNORE",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_ros_control%2FCATKIN_IGNORE",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_ros_control%2FCATKIN_IGNORE",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_ros_control%2FCATKIN_IGNORE?ref=d2da2fce77eb3a8176e5b5e452b67b7b1edddae2",
+          "patch": "@@ -0,0 +1 @@\n+"
+        },
+        {
+          "sha": "aefc6f6f681a69a752fb239759b34376f76d7dc0",
+          "filename": "gazebo_ros_control/package.xml",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "blob_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/blob/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_ros_control%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-simulation/gazebo_ros_pkgs/raw/d2da2fce77eb3a8176e5b5e452b67b7b1edddae2/gazebo_ros_control%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-simulation/gazebo_ros_pkgs/contents/gazebo_ros_control%2Fpackage.xml?ref=d2da2fce77eb3a8176e5b5e452b67b7b1edddae2",
+          "patch": "@@ -21,7 +21,7 @@\n   <build_depend>std_msgs</build_depend>\n   <build_depend>control_toolbox</build_depend>\n   <build_depend>controller_manager</build_depend>\n-  <build_depend>libgazebo5-dev</build_depend>\n+  <build_depend>libgazebo7-dev</build_depend>\n   <build_depend>pluginlib</build_depend>\n   <build_depend>hardware_interface</build_depend>\n   <build_depend>transmission_interface</build_depend>\n@@ -33,10 +33,10 @@\n   <run_depend>std_msgs</run_depend>\n   <run_depend>gazebo_ros</run_depend>\n   <!--\n-    Need to use libgazebo5-dev since run script needs pkg-config\n+    Need to use libgazebo7-dev since run script needs pkg-config\n     See: https://github.com/ros-simulation/gazebo_ros_pkgs/issues/323 for more info\n   -->\n-  <run_depend>libgazebo5-dev</run_depend>\n+  <run_depend>libgazebo7-dev</run_depend>\n   <run_depend>control_toolbox</run_depend>\n   <run_depend>controller_manager</run_depend>\n   <run_depend>pluginlib</run_depend>"
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T08:02:55Z",
+    "fetched_at": "2026-10-12T15:14:28Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -9,13 +9,363 @@
   },
   "data": [
     {
-      "id": 3268297182,
-      "number": 219,
+      "id": 4775499362,
+      "number": 262,
       "state": "open",
-      "title": "Update Connext from 7.3.0 to 7.7.0",
-      "created_at": "2026-02-10T17:29:38Z",
+      "title": "Silence MSVC C5033 from the RTI skiplist macro",
+      "created_at": "2026-10-07T16:29:07Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4691356523,
+      "number": 261,
+      "state": "closed",
+      "title": "fix: node start-up deadlock when non-ROS endpoints are discovered (backport #149)",
+      "created_at": "2026-09-30T13:48:56Z",
+      "closed_at": "2026-10-07T07:59:29Z",
+      "merged_at": "2026-10-07T07:59:28Z",
+      "user": "Mika412"
+    },
+    {
+      "id": 4641785146,
+      "number": 260,
+      "state": "closed",
+      "title": "deleted ament_export_libraries()",
+      "created_at": "2026-09-25T19:17:03Z",
+      "closed_at": "2026-09-30T09:57:08Z",
+      "merged_at": "2026-09-30T09:57:08Z",
+      "user": "EkenoSamson"
+    },
+    {
+      "id": 4618311041,
+      "number": 258,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:26:43Z",
+      "closed_at": "2026-09-29T21:23:04Z",
+      "merged_at": "2026-09-29T21:23:04Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4592577941,
+      "number": 257,
+      "state": "closed",
+      "title": "Clean up legacy functionality",
+      "created_at": "2026-09-21T14:24:28Z",
+      "closed_at": "2026-09-29T21:16:41Z",
+      "merged_at": "2026-09-29T21:16:41Z",
+      "user": "fgallegosalido"
+    },
+    {
+      "id": 4488352086,
+      "number": 255,
+      "state": "open",
+      "title": "Filter the non-commercial license notice out of test output",
+      "created_at": "2026-09-09T18:56:00Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4486202917,
+      "number": 254,
+      "state": "closed",
+      "title": "Remove rmw_connextdds_common as a dependency of rmw_connextdds",
+      "created_at": "2026-09-09T14:45:07Z",
+      "closed_at": "2026-09-15T14:12:07Z",
+      "merged_at": "2026-09-15T14:12:07Z",
+      "user": "fgallegosalido"
+    },
+    {
+      "id": 4426517642,
+      "number": 253,
+      "state": "closed",
+      "title": "Add TypeObject V2 tests to Connext RMW, fix initialization of Connext type plugins",
+      "created_at": "2026-09-02T20:46:18Z",
+      "closed_at": "2026-09-08T09:06:09Z",
+      "merged_at": "2026-09-08T09:06:09Z",
+      "user": "oliviadorenczrti"
+    },
+    {
+      "id": 4318844412,
+      "number": 252,
+      "state": "closed",
+      "title": "Disable monitoring on Windows (backport #250)",
+      "created_at": "2026-08-20T01:25:29Z",
+      "closed_at": "2026-08-31T00:21:56Z",
+      "merged_at": "2026-08-31T00:21:56Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4302256434,
+      "number": 251,
+      "state": "closed",
+      "title": "Enable Monitoring Library by default (backport #243)",
+      "created_at": "2026-08-18T06:57:28Z",
+      "closed_at": "2026-08-20T01:24:34Z",
+      "merged_at": "2026-08-20T01:24:34Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4265661606,
+      "number": 250,
+      "state": "closed",
+      "title": "Disable monitoring on Windows",
+      "created_at": "2026-08-12T20:12:09Z",
+      "closed_at": "2026-08-13T13:02:50Z",
+      "merged_at": "2026-08-13T13:02:50Z",
+      "user": "oliviadorenczrti"
+    },
+    {
+      "id": 4232756363,
+      "number": 249,
+      "state": "closed",
+      "title": "introduce RMW_CONNEXT_ENABLE_MONITORING.",
+      "created_at": "2026-08-08T01:39:13Z",
+      "closed_at": "2026-08-13T01:26:02Z",
+      "merged_at": null,
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4092383984,
+      "number": 247,
+      "state": "closed",
+      "title": "Add Keyed Topics unit tests along with unit tests skeleton",
+      "created_at": "2026-07-20T15:37:32Z",
+      "closed_at": "2026-08-21T23:45:33Z",
+      "merged_at": "2026-08-21T23:45:33Z",
+      "user": "fgallegosalido"
+    },
+    {
+      "id": 3941643996,
+      "number": 245,
+      "state": "closed",
+      "title": "Switch to C++20 (backport #244)",
+      "created_at": "2026-06-26T10:38:33Z",
+      "closed_at": "2026-06-29T10:36:42Z",
+      "merged_at": "2026-06-29T10:36:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3934304694,
+      "number": 244,
+      "state": "closed",
+      "title": "Switch to C++20",
+      "created_at": "2026-06-25T10:04:41Z",
+      "closed_at": "2026-06-26T10:38:11Z",
+      "merged_at": "2026-06-26T10:38:11Z",
+      "user": "fgallegosalido"
+    },
+    {
+      "id": 3934107133,
+      "number": 243,
+      "state": "closed",
+      "title": "Enable Monitoring Library by default",
+      "created_at": "2026-06-25T09:34:24Z",
+      "closed_at": "2026-06-29T10:37:10Z",
+      "merged_at": "2026-06-29T10:37:10Z",
+      "user": "fgallegosalido"
+    },
+    {
+      "id": 3917546857,
+      "number": 241,
+      "state": "closed",
+      "title": "Use reference counting for Topics deletion (#239)",
+      "created_at": "2026-06-23T06:08:04Z",
+      "closed_at": "2026-06-23T22:11:13Z",
+      "merged_at": "2026-06-23T22:11:13Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3892089500,
+      "number": 240,
+      "state": "closed",
+      "title": "Added new variable RMW_CONNEXT_DISCOVERY_TOPICS_PUBLISH_MODE",
+      "created_at": "2026-06-18T14:23:35Z",
+      "closed_at": "2026-06-25T01:38:38Z",
+      "merged_at": "2026-06-25T01:38:38Z",
+      "user": "fgallegosalido"
+    },
+    {
+      "id": 3847570443,
+      "number": 239,
+      "state": "closed",
+      "title": "Use reference counting for Topics deletion",
+      "created_at": "2026-06-11T13:28:50Z",
+      "closed_at": "2026-06-18T08:47:50Z",
+      "merged_at": "2026-06-18T08:47:50Z",
+      "user": "fgallegosalido"
+    },
+    {
+      "id": 3822137544,
+      "number": 238,
+      "state": "closed",
+      "title": "add Lyrical Luth in README.md. (backport #234)",
+      "created_at": "2026-06-08T08:32:26Z",
+      "closed_at": "2026-06-08T11:40:00Z",
+      "merged_at": "2026-06-08T11:40:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3822137020,
+      "number": 237,
+      "state": "closed",
+      "title": "add Lyrical Luth in README.md. (backport #234)",
+      "created_at": "2026-06-08T08:32:19Z",
+      "closed_at": "2026-06-08T11:39:17Z",
+      "merged_at": "2026-06-08T11:39:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3822136504,
+      "number": 236,
+      "state": "closed",
+      "title": "add Lyrical Luth in README.md. (backport #234)",
+      "created_at": "2026-06-08T08:32:12Z",
+      "closed_at": "2026-06-08T11:37:18Z",
+      "merged_at": "2026-06-08T11:37:18Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3822136087,
+      "number": 235,
+      "state": "closed",
+      "title": "add Lyrical Luth in README.md. (backport #234)",
+      "created_at": "2026-06-08T08:32:07Z",
+      "closed_at": "2026-06-08T08:35:21Z",
+      "merged_at": "2026-06-08T08:35:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3820516690,
+      "number": 234,
+      "state": "closed",
+      "title": "add Lyrical Luth in README.md.",
+      "created_at": "2026-06-08T01:09:40Z",
+      "closed_at": "2026-06-08T08:30:45Z",
+      "merged_at": "2026-06-08T08:30:44Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3770498360,
+      "number": 232,
+      "state": "closed",
+      "title": "Fix notice about RTI Community documentation (backport #231)",
+      "created_at": "2026-05-29T17:20:23Z",
+      "closed_at": "2026-05-29T17:20:49Z",
+      "merged_at": "2026-05-29T17:20:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3768979472,
+      "number": 231,
+      "state": "closed",
+      "title": "Fix notice about RTI Community documentation",
+      "created_at": "2026-05-29T12:48:40Z",
+      "closed_at": "2026-05-29T17:19:56Z",
+      "merged_at": "2026-05-29T17:19:56Z",
+      "user": "fgallegosalido"
+    },
+    {
+      "id": 3669574383,
+      "number": 230,
+      "state": "closed",
+      "title": "Fix content filtering on Windows with modern Connext DDS (backport #226)",
+      "created_at": "2026-05-12T14:49:02Z",
+      "closed_at": "2026-05-12T18:54:45Z",
+      "merged_at": "2026-05-12T18:54:45Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3624566220,
+      "number": 229,
+      "state": "closed",
+      "title": "Add notice to the ROS 2 and RTI Connext documentation (backport #227)",
+      "created_at": "2026-05-04T14:08:38Z",
+      "closed_at": "2026-05-29T12:56:53Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3624565582,
+      "number": 228,
+      "state": "closed",
+      "title": "Add notice to the ROS 2 and RTI Connext documentation (backport #227)",
+      "created_at": "2026-05-04T14:08:32Z",
+      "closed_at": "2026-05-04T14:13:56Z",
+      "merged_at": "2026-05-04T14:13:56Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3623075449,
+      "number": 227,
+      "state": "closed",
+      "title": "Add notice to the ROS 2 and RTI Connext documentation",
+      "created_at": "2026-05-04T09:43:37Z",
+      "closed_at": "2026-05-04T14:07:55Z",
+      "merged_at": "2026-05-04T14:07:55Z",
+      "user": "fgallegosalido"
+    },
+    {
+      "id": 3599064719,
+      "number": 226,
+      "state": "closed",
+      "title": "Fix content filtering on Windows with modern Connext DDS",
+      "created_at": "2026-04-28T23:10:04Z",
+      "closed_at": "2026-05-12T14:48:12Z",
+      "merged_at": "2026-05-12T14:48:12Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 3557932040,
+      "number": 225,
+      "state": "closed",
+      "title": "fix: Fixed compilation on MSVC 2022",
+      "created_at": "2026-04-20T19:15:45Z",
+      "closed_at": "2026-04-20T22:24:53Z",
+      "merged_at": "2026-04-20T22:24:53Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3510119472,
+      "number": 224,
+      "state": "closed",
+      "title": "Added new variable RMW_CONNEXT_USER_TOPICS_PUBLISH_MODE and deprecate RMW_CONNEXT_USE_DEFAULT_PUBLISH_MODE",
+      "created_at": "2026-04-09T18:17:19Z",
+      "closed_at": "2026-04-12T02:18:15Z",
+      "merged_at": "2026-04-12T02:18:15Z",
+      "user": "fgallegosalido"
+    },
+    {
+      "id": 3431863622,
+      "number": 223,
+      "state": "closed",
+      "title": "Enable content filtering flag",
+      "created_at": "2026-03-23T02:58:13Z",
+      "closed_at": "2026-03-23T16:39:25Z",
+      "merged_at": "2026-03-23T16:39:25Z",
+      "user": "Barry-Xu-2018"
+    },
+    {
+      "id": 3377774279,
+      "number": 221,
+      "state": "closed",
+      "title": "Enable the property dds.ros.demangle_topic_and_type_names to announce the demangled topic name as a topic alias",
+      "created_at": "2026-03-10T09:53:53Z",
+      "closed_at": "2026-03-24T11:54:11Z",
+      "merged_at": "2026-03-24T11:54:11Z",
+      "user": "fgallegosalido"
+    },
+    {
+      "id": 3268297182,
+      "number": 219,
+      "state": "closed",
+      "title": "Update Connext from 7.3.0 to 7.7.0",
+      "created_at": "2026-02-10T17:29:38Z",
+      "closed_at": "2026-04-08T18:59:16Z",
+      "merged_at": "2026-04-08T18:59:16Z",
       "user": "fgallegosalido"
     },
     {
@@ -651,10 +1001,10 @@
     {
       "id": 1713352464,
       "number": 140,
-      "state": "open",
+      "state": "closed",
       "title": "Add DDS_TIME_INVALID and DDS_Time_is_invalid for connext micro",
       "created_at": "2024-02-06T10:15:52Z",
-      "closed_at": null,
+      "closed_at": "2026-09-10T11:22:05Z",
       "merged_at": null,
       "user": "cwecht"
     },

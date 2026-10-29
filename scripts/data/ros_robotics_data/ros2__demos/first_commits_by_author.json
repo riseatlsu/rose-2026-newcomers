@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:07:48Z",
+    "fetched_at": "2026-09-24T14:48:28Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "demos"
+    "repo": "demos",
+    "refreshed_at": "2026-09-24T14:48:28Z",
+    "refresh_note": "incrementally added 5 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -7575,6 +7577,558 @@
           "raw_url": "https://github.com/ros2/demos/raw/cefcefd0ad5c1163a43291daa13bf134efa64a21/intra_process_demo%2Fsrc%2Ftwo_node_pipeline%2Ftwo_node_pipeline.cpp",
           "contents_url": "https://api.github.com/repos/ros2/demos/contents/intra_process_demo%2Fsrc%2Ftwo_node_pipeline%2Ftwo_node_pipeline.cpp?ref=cefcefd0ad5c1163a43291daa13bf134efa64a21",
           "patch": "@@ -52,7 +52,7 @@ struct Consumer : public rclcpp::Node\n   : Node(name, true)\n   {\n     // Create a subscription on the input topic which prints on receipt of new messages.\n-    sub_ = this->create_subscription_with_unique_ptr_callback<std_msgs::msg::Int32>(\n+    sub_ = this->create_subscription<std_msgs::msg::Int32>(\n       input, rmw_qos_profile_default, [](std_msgs::msg::Int32::UniquePtr msg) {\n       printf(\" Received message with value: %d, and address: %p\\n\", msg->data, msg.get());\n     });"
+        }
+      ]
+    },
+    {
+      "author": "jmachowinski",
+      "date": "2026-05-04T09:35:48Z",
+      "sha": "3b5563738d62bd28ed7e11e227cef770af77ebb8",
+      "message": "fix: Removed AllocatorMemoryStrategy (#784)\n\n* fix: Removed AllocatorMemoryStrategy\n\nThis has been doing nothing since jazzy.\n\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Removed non needed include\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n* fix: Removed more outdated AllocatorMemoryStrategy\n\nThis did now work since jazzy.\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\n\n---------\n\nSigned-off-by: Janosch Machowinski <j.machowinski@cellumation.com>\nCo-authored-by: Janosch Machowinski <j.machowinski@cellumation.com>",
+      "files_changed": 4,
+      "additions": 0,
+      "deletions": 24,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "d106cb47da5aa99b3c7f0a42766230b68b747094",
+          "filename": "demo_nodes_cpp/src/topics/allocator_tutorial_custom.cpp",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 8,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2/demos/blob/3b5563738d62bd28ed7e11e227cef770af77ebb8/demo_nodes_cpp%2Fsrc%2Ftopics%2Fallocator_tutorial_custom.cpp",
+          "raw_url": "https://github.com/ros2/demos/raw/3b5563738d62bd28ed7e11e227cef770af77ebb8/demo_nodes_cpp%2Fsrc%2Ftopics%2Fallocator_tutorial_custom.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/demo_nodes_cpp%2Fsrc%2Ftopics%2Fallocator_tutorial_custom.cpp?ref=3b5563738d62bd28ed7e11e227cef770af77ebb8",
+          "patch": "@@ -20,7 +20,6 @@\n \n #include \"rclcpp/rclcpp.hpp\"\n #include \"rclcpp/allocator/allocator_common.hpp\"\n-#include \"rclcpp/strategies/allocator_memory_strategy.hpp\"\n #include \"example_interfaces/msg/u_int32.hpp\"\n \n using namespace std::chrono_literals;\n@@ -129,7 +128,6 @@ void operator delete(void * ptr) noexcept\n \n int main(int argc, char ** argv)\n {\n-  using rclcpp::memory_strategies::allocator_memory_strategy::AllocatorMemoryStrategy;\n   using Alloc = MyAllocator<void>;\n   using MessageAllocTraits =\n     rclcpp::allocator::AllocRebind<example_interfaces::msg::UInt32, Alloc>;\n@@ -198,13 +196,7 @@ int main(int argc, char ** argv)\n   auto subscriber = node->create_subscription<example_interfaces::msg::UInt32>(\n     \"allocator_tutorial\", 10, callback, subscription_options, msg_mem_strat);\n \n-  // Create a MemoryStrategy, which handles the allocations made by the Executor during the\n-  // execution path, and inject the MemoryStrategy into the Executor.\n-  std::shared_ptr<rclcpp::memory_strategy::MemoryStrategy> memory_strategy =\n-    std::make_shared<AllocatorMemoryStrategy<Alloc>>(alloc);\n-\n   rclcpp::ExecutorOptions options;\n-  options.memory_strategy = memory_strategy;\n   rclcpp::executors::SingleThreadedExecutor executor(options);\n \n   // Add our node to the executor."
+        },
+        {
+          "sha": "232806397ad2d3b4cbe5b091daacf2aaf4fc1a2a",
+          "filename": "demo_nodes_cpp/src/topics/allocator_tutorial_pmr.cpp",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 8,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2/demos/blob/3b5563738d62bd28ed7e11e227cef770af77ebb8/demo_nodes_cpp%2Fsrc%2Ftopics%2Fallocator_tutorial_pmr.cpp",
+          "raw_url": "https://github.com/ros2/demos/raw/3b5563738d62bd28ed7e11e227cef770af77ebb8/demo_nodes_cpp%2Fsrc%2Ftopics%2Fallocator_tutorial_pmr.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/demo_nodes_cpp%2Fsrc%2Ftopics%2Fallocator_tutorial_pmr.cpp?ref=3b5563738d62bd28ed7e11e227cef770af77ebb8",
+          "patch": "@@ -22,7 +22,6 @@\n \n #include \"rclcpp/rclcpp.hpp\"\n #include \"rclcpp/allocator/allocator_common.hpp\"\n-#include \"rclcpp/strategies/allocator_memory_strategy.hpp\"\n #include \"example_interfaces/msg/u_int32.hpp\"\n \n using namespace std::chrono_literals;\n@@ -115,7 +114,6 @@ NOINLINE void operator delete(void * ptr) noexcept\n \n int main(int argc, char ** argv)\n {\n-  using rclcpp::memory_strategies::allocator_memory_strategy::AllocatorMemoryStrategy;\n   using Alloc = std::pmr::polymorphic_allocator<void>;\n   using MessageAllocTraits =\n     rclcpp::allocator::AllocRebind<example_interfaces::msg::UInt32, Alloc>;\n@@ -185,13 +183,7 @@ int main(int argc, char ** argv)\n   auto subscriber = node->create_subscription<example_interfaces::msg::UInt32>(\n     \"allocator_tutorial\", 10, callback, subscription_options, msg_mem_strat);\n \n-  // Create a MemoryStrategy, which handles the allocations made by the Executor during the\n-  // execution path, and inject the MemoryStrategy into the Executor.\n-  std::shared_ptr<rclcpp::memory_strategy::MemoryStrategy> memory_strategy =\n-    std::make_shared<AllocatorMemoryStrategy<Alloc>>(alloc);\n-\n   rclcpp::ExecutorOptions options;\n-  options.memory_strategy = memory_strategy;\n   rclcpp::executors::SingleThreadedExecutor executor(options);\n \n   // Add our node to the executor."
+        },
+        {
+          "sha": "0e1024f7e3ef7a525896af792fa83cfb886bb26e",
+          "filename": "pendulum_control/include/pendulum_control/rtt_executor.hpp",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/demos/blob/3b5563738d62bd28ed7e11e227cef770af77ebb8/pendulum_control%2Finclude%2Fpendulum_control%2Frtt_executor.hpp",
+          "raw_url": "https://github.com/ros2/demos/raw/3b5563738d62bd28ed7e11e227cef770af77ebb8/pendulum_control%2Finclude%2Fpendulum_control%2Frtt_executor.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_control%2Finclude%2Fpendulum_control%2Frtt_executor.hpp?ref=3b5563738d62bd28ed7e11e227cef770af77ebb8",
+          "patch": "@@ -28,7 +28,6 @@\n \n #include \"rclcpp/executor.hpp\"\n #include \"rclcpp/macros.hpp\"\n-#include \"rclcpp/memory_strategies.hpp\"\n \n namespace pendulum_control\n {"
+        },
+        {
+          "sha": "f587cb3216dc89c3feaed019a198cd68dda59d99",
+          "filename": "pendulum_control/src/pendulum_demo.cpp",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 7,
+          "changes": 7,
+          "blob_url": "https://github.com/ros2/demos/blob/3b5563738d62bd28ed7e11e227cef770af77ebb8/pendulum_control%2Fsrc%2Fpendulum_demo.cpp",
+          "raw_url": "https://github.com/ros2/demos/raw/3b5563738d62bd28ed7e11e227cef770af77ebb8/pendulum_control%2Fsrc%2Fpendulum_demo.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_control%2Fsrc%2Fpendulum_demo.cpp?ref=3b5563738d62bd28ed7e11e227cef770af77ebb8",
+          "patch": "@@ -22,7 +22,6 @@\n \n #include \"rclcpp/rclcpp.hpp\"\n #include \"rclcpp/strategies/message_pool_memory_strategy.hpp\"\n-#include \"rclcpp/strategies/allocator_memory_strategy.hpp\"\n \n #include \"tlsf_cpp/tlsf.hpp\"\n \n@@ -35,7 +34,6 @@\n #include \"pendulum_control/rtt_executor.hpp\"\n \n using rclcpp::strategies::message_pool_memory_strategy::MessagePoolMemoryStrategy;\n-using rclcpp::memory_strategies::allocator_memory_strategy::AllocatorMemoryStrategy;\n \n template<typename T = void>\n using TLSFAllocator = tlsf_heap_allocator<T>;\n@@ -158,11 +156,6 @@ int main(int argc, char * argv[])\n \n   // Initialize the executor.\n   rclcpp::ExecutorOptions options;\n-  // One of the arguments passed to the Executor is the memory strategy, which delegates the\n-  // runtime-execution allocations to the TLSF allocator.\n-  rclcpp::memory_strategy::MemoryStrategy::SharedPtr memory_strategy =\n-    std::make_shared<AllocatorMemoryStrategy<TLSFAllocator<void>>>();\n-  options.memory_strategy = memory_strategy;\n   // RttExecutor is a special single-threaded executor instrumented to calculate and record\n   // real-time performance statistics.\n   auto executor = std::make_shared<pendulum_control::RttExecutor>(options);"
+        }
+      ]
+    },
+    {
+      "author": "mohit-swaran",
+      "date": "2026-03-08T21:20:58Z",
+      "sha": "b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+      "message": "action_tutorials_py: add ament_mypy support (#775)\n\n* add ament_mypy support and type hints to action_tutorials_py - #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add stricter type hints #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* add recommended changes #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* update cancel and feedback callback type hints to match rclpy action and client #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n* added typing.union instead of X | Y syntax #766\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>\n\n---------\n\nSigned-off-by: mohit-swaran <mohit.swaran@gmail.com>",
+      "files_changed": 15,
+      "additions": 139,
+      "deletions": 41,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "3abd3a50826d873f0199cf394658467fa1dda477",
+          "filename": "action_tutorials/action_tutorials_py/action_tutorials_py/fibonacci_action_client.py",
+          "status": "modified",
+          "additions": 36,
+          "deletions": 13,
+          "changes": 49,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Faction_tutorials_py%2Ffibonacci_action_client.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Faction_tutorials_py%2Ffibonacci_action_client.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/action_tutorials%2Faction_tutorials_py%2Faction_tutorials_py%2Ffibonacci_action_client.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -19,29 +19,36 @@\n # ros2 run action_tutorials_py fibonacci_action_client --ros-args -p\n # \"action_client_configure_introspection:=contents\"\n \n+from typing import Union\n+\n from example_interfaces.action import Fibonacci\n \n from rcl_interfaces.msg import SetParametersResult\n \n import rclpy\n from rclpy.action import ActionClient\n+from rclpy.action.client import ClientGoalHandle\n from rclpy.executors import ExternalShutdownException\n from rclpy.node import Node\n from rclpy.parameter import Parameter\n from rclpy.qos import qos_profile_system_default\n from rclpy.service_introspection import ServiceIntrospectionState\n+from rclpy.task import Future\n+from rclpy.type_support import FeedbackMessage\n+from rclpy.type_support import GetResultServiceResponse\n \n \n class FibonacciActionClient(Node):\n \n-    def __init__(self):\n+    def __init__(self) -> None:\n         super().__init__('fibonacci_action_client')\n         self._action_client = ActionClient(self, Fibonacci, 'fibonacci')\n         self.add_on_set_parameters_callback(self.on_set_parameters_callback)\n         self.add_post_set_parameters_callback(self.on_post_set_parameters_callback)\n         self.declare_parameter('action_client_configure_introspection', 'disabled')\n \n-    def _check_parameter(self, parameter_list, parameter_name):\n+    def _check_parameter(self, parameter_list: list[Parameter[str]],\n+                         parameter_name: str) -> SetParametersResult:\n         result = SetParametersResult()\n         result.successful = True\n         for param in parameter_list:\n@@ -55,15 +62,16 @@ def _check_parameter(self, parameter_list, parameter_name):\n \n             if param.value not in ('disabled', 'metadata', 'contents'):\n                 result.successful = False\n-                result.reason = \"must be one of 'disabled', 'metadata', or 'contents\"\n+                result.reason = \"must be one of 'disabled', 'metadata', or 'contents'\"\n                 break\n \n         return result\n \n-    def on_set_parameters_callback(self, parameter_list):\n+    def on_set_parameters_callback(self,\n+                                   parameter_list: list[Parameter[str]]) -> SetParametersResult:\n         return self._check_parameter(parameter_list, 'action_client_configure_introspection')\n \n-    def on_post_set_parameters_callback(self, parameter_list):\n+    def on_post_set_parameters_callback(self, parameter_list: list[Parameter[str]]) -> None:\n         for param in parameter_list:\n             if param.name != 'action_client_configure_introspection':\n                 continue\n@@ -81,7 +89,7 @@ def on_post_set_parameters_callback(self, parameter_list):\n                                                         introspection_state)\n             break\n \n-    def send_goal(self, order):\n+    def send_goal(self, order: int) -> None:\n         goal_msg = Fibonacci.Goal()\n         goal_msg.order = order\n \n@@ -93,9 +101,19 @@ def send_goal(self, order):\n \n         self._send_goal_future.add_done_callback(self.goal_response_callback)\n \n-    def goal_response_callback(self, future):\n+    def goal_response_callback(\n+            self,\n+            future: Future[\n+            ClientGoalHandle[Fibonacci.Goal,\n+                             Fibonacci.Result,\n+                             Fibonacci.Feedback,\n+                             Fibonacci.Impl]]) -> None:\n         goal_handle = future.result()\n \n+        if goal_handle is None:\n+            self.get_logger().error('Exception while calling service')\n+            return\n+\n         if not goal_handle.accepted:\n             self.get_logger().info('Goal rejected :(')\n             return\n@@ -106,17 +124,22 @@ def goal_response_callback(self, future):\n \n         self._get_result_future.add_done_callback(self.get_result_callback)\n \n-    def get_result_callback(self, future):\n-        result = future.result().result\n+    def get_result_callback(self, future:\n+                            Future[GetResultServiceResponse[Fibonacci.Result]]) -> None:\n+        future_result = future.result()\n+\n+        if future_result is None:\n+            self.get_logger().error('Exception while getting result')\n+            return\n+        result = future_result.result\n         self.get_logger().info('Result: {0}'.format(result.sequence))\n         rclpy.shutdown()\n \n-    def feedback_callback(self, feedback_msg):\n-        feedback = feedback_msg.feedback\n-        self.get_logger().info('Received feedback: {0}'.format(feedback.sequence))\n+    def feedback_callback(self, feedback_msg: FeedbackMessage[Fibonacci.Feedback]) -> None:\n+        self.get_logger().info('Received feedback: {0}'.format(feedback_msg.feedback))\n \n \n-def main(args=None):\n+def main(args: Union[list[str], None] = None) -> None:\n     try:\n         with rclpy.init(args=args):\n             action_client = FibonacciActionClient()"
+        },
+        {
+          "sha": "5daf8f63c390a53f7ace7c3a789fb97f996a16b6",
+          "filename": "action_tutorials/action_tutorials_py/action_tutorials_py/fibonacci_action_server.py",
+          "status": "modified",
+          "additions": 27,
+          "deletions": 9,
+          "changes": 36,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Faction_tutorials_py%2Ffibonacci_action_server.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Faction_tutorials_py%2Ffibonacci_action_server.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/action_tutorials%2Faction_tutorials_py%2Faction_tutorials_py%2Ffibonacci_action_server.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -15,12 +15,15 @@\n \n import time\n \n+from typing import Union\n+\n from example_interfaces.action import Fibonacci\n \n from rcl_interfaces.msg import SetParametersResult\n \n import rclpy\n from rclpy.action import ActionServer, CancelResponse\n+from rclpy.action.server import ServerGoalHandle\n from rclpy.executors import ExternalShutdownException\n from rclpy.executors import MultiThreadedExecutor\n from rclpy.node import Node\n@@ -31,7 +34,7 @@\n \n class FibonacciActionServer(Node):\n \n-    def __init__(self):\n+    def __init__(self) -> None:\n         super().__init__('fibonacci_action_server')\n         self._action_server = ActionServer(\n             self,\n@@ -43,7 +46,8 @@ def __init__(self):\n         self.add_post_set_parameters_callback(self.on_post_set_parameters_callback)\n         self.declare_parameter('action_server_configure_introspection', 'disabled')\n \n-    def _check_parameter(self, parameter_list, parameter_name):\n+    def _check_parameter(self, parameter_list: list[Parameter[str]],\n+                         parameter_name: str) -> SetParametersResult:\n         result = SetParametersResult()\n         result.successful = True\n         for param in parameter_list:\n@@ -57,15 +61,16 @@ def _check_parameter(self, parameter_list, parameter_name):\n \n             if param.value not in ('disabled', 'metadata', 'contents'):\n                 result.successful = False\n-                result.reason = \"must be one of 'disabled', 'metadata', or 'contents\"\n+                result.reason = \"must be one of 'disabled', 'metadata', or 'contents'\"\n                 break\n \n         return result\n \n-    def on_set_parameters_callback(self, parameter_list) -> SetParametersResult:\n+    def on_set_parameters_callback(self,\n+                                   parameter_list: list[Parameter[str]]) -> SetParametersResult:\n         return self._check_parameter(parameter_list, 'action_server_configure_introspection')\n \n-    def on_post_set_parameters_callback(self, parameter_list):\n+    def on_post_set_parameters_callback(self, parameter_list: list[Parameter[str]]) -> None:\n         for param in parameter_list:\n             if param.name != 'action_server_configure_introspection':\n                 continue\n@@ -83,7 +88,14 @@ def on_post_set_parameters_callback(self, parameter_list):\n                                                         introspection_state)\n             break\n \n-    def execute_callback(self, goal_handle):\n+    def execute_callback(\n+            self,\n+            goal_handle: ServerGoalHandle[\n+                Fibonacci.Goal,\n+                Fibonacci.Result,\n+                Fibonacci.Feedback,\n+                Fibonacci.Impl\n+            ], ) -> Fibonacci.Result:\n         self.get_logger().info('Executing goal...')\n \n         feedback_msg = Fibonacci.Feedback()\n@@ -95,7 +107,7 @@ def execute_callback(self, goal_handle):\n                 self.get_logger().info('Goal canceled')\n                 return Fibonacci.Result()\n             feedback_msg.sequence.append(\n-                feedback_msg.sequence[i] + feedback_msg.sequence[i-1])\n+                feedback_msg.sequence[i] + feedback_msg.sequence[i - 1])\n             self.get_logger().info('Feedback: {0}'.format(feedback_msg.sequence))\n             goal_handle.publish_feedback(feedback_msg)\n             time.sleep(1)\n@@ -106,12 +118,18 @@ def execute_callback(self, goal_handle):\n         result.sequence = feedback_msg.sequence\n         return result\n \n-    def cancel_callback(self, goal_handle):\n+    def cancel_callback(\n+            self,\n+            goal_handle: ServerGoalHandle[\n+                Fibonacci.Goal,\n+                Fibonacci.Result,\n+                Fibonacci.Feedback,\n+                Fibonacci.Impl]) -> CancelResponse:\n         self.get_logger().info('Canceling goal...')\n         return CancelResponse.ACCEPT\n \n \n-def main(args=None):\n+def main(args: Union[list[str], None] = None) -> None:\n     try:\n         with rclpy.init(args=args):\n             fibonacci_action_server = FibonacciActionServer()"
+        },
+        {
+          "sha": "43bda3010d772bbfb7c3330f06fca2ec1ada0596",
+          "filename": "action_tutorials/action_tutorials_py/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/action_tutorials%2Faction_tutorials_py%2Fpackage.xml?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -21,6 +21,7 @@\n   <test_depend>ament_pep257</test_depend>\n   <test_depend>ament_xmllint</test_depend>\n   <test_depend>python3-pytest</test_depend>\n+  <test_depend>ament_mypy</test_depend>\n \n   <export>\n     <build_type>ament_python</build_type>"
+        },
+        {
+          "sha": "1f8698345595884b409c58c606e8dad2eb2e22f8",
+          "filename": "action_tutorials/action_tutorials_py/test/test_copyright.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_copyright.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_copyright.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_copyright.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -18,6 +18,6 @@\n \n @pytest.mark.copyright\n @pytest.mark.linter\n-def test_copyright():\n+def test_copyright() -> None:\n     rc = main(argv=['.', 'test'])\n     assert rc == 0, 'Found errors'"
+        },
+        {
+          "sha": "eac16eef997f5c51265b153b6935a41ff59b26f3",
+          "filename": "action_tutorials/action_tutorials_py/test/test_flake8.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_flake8.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_flake8.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_flake8.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -18,7 +18,7 @@\n \n @pytest.mark.flake8\n @pytest.mark.linter\n-def test_flake8():\n+def test_flake8() -> None:\n     rc, errors = main_with_errors(argv=[])\n     assert rc == 0, \\\n         'Found %d code style errors / warnings:\\n' % len(errors) + \\"
+        },
+        {
+          "sha": "d1470b43640a62f2229f434cf63de42ec145cb4c",
+          "filename": "action_tutorials/action_tutorials_py/test/test_mypy.py",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_mypy.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_mypy.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_mypy.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -0,0 +1,21 @@\n+# Copyright 2019 Canonical, Ltd.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+\n+from ament_mypy.main import main\n+\n+\n+def test_mypy() -> None:\n+    rc = main(argv=[])\n+    assert rc == 0, 'Found code style errors / warnings'"
+        },
+        {
+          "sha": "b6808e1d80f6a6a007c292be3c67c6da5c32a8b8",
+          "filename": "action_tutorials/action_tutorials_py/test/test_pep257.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_pep257.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_pep257.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/action_tutorials%2Faction_tutorials_py%2Ftest%2Ftest_pep257.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -18,6 +18,6 @@\n \n @pytest.mark.linter\n @pytest.mark.pep257\n-def test_pep257():\n+def test_pep257() -> None:\n     rc = main(argv=['.', 'test'])\n     assert rc == 0, 'Found code style errors / warnings'"
+        },
+        {
+          "sha": "256ca538e289c63095de672fbc9bb5c3e1dee0d5",
+          "filename": "lifecycle_py/launch/lifecycle_demo_launch.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Flaunch%2Flifecycle_demo_launch.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Flaunch%2Flifecycle_demo_launch.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/lifecycle_py%2Flaunch%2Flifecycle_demo_launch.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -17,7 +17,7 @@\n from launch_ros.actions import Node\n \n \n-def generate_launch_description():\n+def generate_launch_description() -> LaunchDescription:\n     return LaunchDescription([\n         LifecycleNode(package='lifecycle_py', executable='lifecycle_talker',\n                       name='lc_talker', namespace='', output='screen'),"
+        },
+        {
+          "sha": "57b3424735c089154820ac1a9845972e51db4afc",
+          "filename": "lifecycle_py/lifecycle_py/talker.py",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 9,
+          "changes": 22,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Flifecycle_py%2Ftalker.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Flifecycle_py%2Ftalker.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/lifecycle_py%2Flifecycle_py%2Ftalker.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -12,7 +12,7 @@\n # See the License for the specific language governing permissions and\n # limitations under the License.\n \n-from typing import Optional\n+from typing import Any, Optional\n \n import example_interfaces.msg\n \n@@ -34,14 +34,14 @@\n class LifecycleTalker(Node):\n     \"\"\"Our lifecycle talker node.\"\"\"\n \n-    def __init__(self, node_name, **kwargs):\n+    def __init__(self, node_name: str, **kwargs: Any) -> None:\n         \"\"\"Construct the node.\"\"\"\n         self._count: int = 0\n-        self._pub: Optional[Publisher] = None\n+        self._pub: Optional[Publisher[example_interfaces.msg.String]] = None\n         self._timer: Optional[Timer] = None\n         super().__init__(node_name, **kwargs)\n \n-    def publish(self):\n+    def publish(self) -> None:\n         \"\"\"Publish a new message when enabled.\"\"\"\n         msg = example_interfaces.msg.String()\n         msg.data = 'Lifecycle HelloWorld #' + str(self._count)\n@@ -114,8 +114,10 @@ def on_cleanup(self, state: State) -> TransitionCallbackReturn:\n             TransitionCallbackReturn.FAILURE transitions to \"inactive\".\n             TransitionCallbackReturn.ERROR or any uncaught exceptions to \"errorprocessing\"\n         \"\"\"\n-        self.destroy_timer(self._timer)\n-        self.destroy_publisher(self._pub)\n+        if self._timer is not None:\n+            self.destroy_timer(self._timer)\n+        if self._pub is not None:\n+            self.destroy_publisher(self._pub)\n \n         self.get_logger().info('on_cleanup() is called.')\n         return TransitionCallbackReturn.SUCCESS\n@@ -133,8 +135,10 @@ def on_shutdown(self, state: State) -> TransitionCallbackReturn:\n             TransitionCallbackReturn.FAILURE transitions to \"inactive\".\n             TransitionCallbackReturn.ERROR or any uncaught exceptions to \"errorprocessing\"\n         \"\"\"\n-        self.destroy_timer(self._timer)\n-        self.destroy_publisher(self._pub)\n+        if self._timer is not None:\n+            self.destroy_timer(self._timer)\n+        if self._pub is not None:\n+            self.destroy_publisher(self._pub)\n \n         self.get_logger().info('on_shutdown() is called.')\n         return TransitionCallbackReturn.SUCCESS\n@@ -144,7 +148,7 @@ def on_shutdown(self, state: State) -> TransitionCallbackReturn:\n # as a regular node. This means we can spawn a\n # node, give it a name and add it to the executor.\n \n-def main():\n+def main() -> None:\n     try:\n         with rclpy.init():\n             executor = SingleThreadedExecutor()"
+        },
+        {
+          "sha": "d5ed8a717bae065b98844be03234dd7005892bb8",
+          "filename": "lifecycle_py/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/lifecycle_py%2Fpackage.xml?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -22,6 +22,7 @@\n   <test_depend>ament_xmllint</test_depend>\n   <test_depend>lifecycle</test_depend>\n   <test_depend>ros_testing</test_depend>\n+  <test_depend>ament_mypy</test_depend>\n \n   <export>\n     <build_type>ament_python</build_type>"
+        },
+        {
+          "sha": "1f8698345595884b409c58c606e8dad2eb2e22f8",
+          "filename": "lifecycle_py/test/test_copyright.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Ftest%2Ftest_copyright.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Ftest%2Ftest_copyright.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/lifecycle_py%2Ftest%2Ftest_copyright.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -18,6 +18,6 @@\n \n @pytest.mark.copyright\n @pytest.mark.linter\n-def test_copyright():\n+def test_copyright() -> None:\n     rc = main(argv=['.', 'test'])\n     assert rc == 0, 'Found errors'"
+        },
+        {
+          "sha": "eac16eef997f5c51265b153b6935a41ff59b26f3",
+          "filename": "lifecycle_py/test/test_flake8.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Ftest%2Ftest_flake8.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Ftest%2Ftest_flake8.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/lifecycle_py%2Ftest%2Ftest_flake8.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -18,7 +18,7 @@\n \n @pytest.mark.flake8\n @pytest.mark.linter\n-def test_flake8():\n+def test_flake8() -> None:\n     rc, errors = main_with_errors(argv=[])\n     assert rc == 0, \\\n         'Found %d code style errors / warnings:\\n' % len(errors) + \\"
+        },
+        {
+          "sha": "f0dc2e4e2a912814aa6a2f2c8feba9914b053019",
+          "filename": "lifecycle_py/test/test_lifecycle.py",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 3,
+          "changes": 15,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Ftest%2Ftest_lifecycle.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Ftest%2Ftest_lifecycle.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/lifecycle_py%2Ftest%2Ftest_lifecycle.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -13,27 +13,32 @@\n # limitations under the License.\n \n import re\n+from typing import Any, Dict, Tuple\n import unittest\n \n import launch\n+\n import launch.actions\n import launch.event_handlers.on_process_start\n \n import launch_ros.actions\n+\n import launch_ros.events\n import launch_ros.events.lifecycle\n \n import launch_testing\n import launch_testing.actions\n import launch_testing.asserts\n+from launch_testing.io_handler import ActiveIoHandler\n+from launch_testing.proc_info_handler import ActiveProcInfoHandler\n \n import lifecycle_msgs.msg\n \n import pytest\n \n \n @pytest.mark.rostest\n-def generate_test_description():\n+def generate_test_description() -> Tuple[launch.LaunchDescription, Dict[str, Any]]:\n     talker_node = launch_ros.actions.LifecycleNode(\n         package='lifecycle_py', executable='lifecycle_talker',\n         name='lc_talker', namespace='', output='screen'\n@@ -120,7 +125,10 @@ def generate_test_description():\n \n class TestLifecyclePubSub(unittest.TestCase):\n \n-    def test_talker_lifecycle(self, proc_info, proc_output, talker_node, listener_node):\n+    def test_talker_lifecycle(self, proc_info: ActiveProcInfoHandler,\n+                              proc_output: ActiveIoHandler,\n+                              talker_node: launch_ros.actions.LifecycleNode,\n+                              listener_node: launch_ros.actions.Node) -> None:\n         \"\"\"Test lifecycle talker.\"\"\"\n         proc_output.assertWaitFor('on_configure() is called', process=talker_node, timeout=5)\n         proc_output.assertWaitFor('on_activate() is called', process=talker_node, timeout=10)\n@@ -140,6 +148,7 @@ def test_talker_lifecycle(self, proc_info, proc_output, talker_node, listener_no\n @launch_testing.post_shutdown_test()\n class TestLifecyclePubSubAfterShutdown(unittest.TestCase):\n \n-    def test_talker_graceful_shutdown(self, proc_info, talker_node):\n+    def test_talker_graceful_shutdown(self, proc_info: ActiveProcInfoHandler,\n+                                      talker_node: launch_ros.actions.LifecycleNode) -> None:\n         \"\"\"Test lifecycle talker graceful shutdown.\"\"\"\n         launch_testing.asserts.assertExitCodes(proc_info, process=talker_node)"
+        },
+        {
+          "sha": "d1470b43640a62f2229f434cf63de42ec145cb4c",
+          "filename": "lifecycle_py/test/test_mypy.py",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Ftest%2Ftest_mypy.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Ftest%2Ftest_mypy.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/lifecycle_py%2Ftest%2Ftest_mypy.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -0,0 +1,21 @@\n+# Copyright 2019 Canonical, Ltd.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+\n+from ament_mypy.main import main\n+\n+\n+def test_mypy() -> None:\n+    rc = main(argv=[])\n+    assert rc == 0, 'Found code style errors / warnings'"
+        },
+        {
+          "sha": "b6808e1d80f6a6a007c292be3c67c6da5c32a8b8",
+          "filename": "lifecycle_py/test/test_pep257.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/demos/blob/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Ftest%2Ftest_pep257.py",
+          "raw_url": "https://github.com/ros2/demos/raw/b0566354c76ef907f5cc8cdc44166c8a4ca8f096/lifecycle_py%2Ftest%2Ftest_pep257.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/lifecycle_py%2Ftest%2Ftest_pep257.py?ref=b0566354c76ef907f5cc8cdc44166c8a4ca8f096",
+          "patch": "@@ -18,6 +18,6 @@\n \n @pytest.mark.linter\n @pytest.mark.pep257\n-def test_pep257():\n+def test_pep257() -> None:\n     rc = main(argv=['.', 'test'])\n     assert rc == 0, 'Found code style errors / warnings'"
+        }
+      ]
+    },
+    {
+      "author": "ielson",
+      "date": "2026-03-13T16:32:35Z",
+      "sha": "c4807de5f89317c70be32db7264eeedc8264b881",
+      "message": "Add mypy config (#776)\n\n* Add mypy config\n\nSigned-off-by: Daniel Mascarenhas <danmascandrade@gmail.com>\n\n* fix: fixes all the regressions found using 'mypy --strict . --ignore-missing-imports --allow-untyped-calls'\n\nSigned-off-by: Daniel Mascarenhas <danmascandrade@gmail.com>\n\n* fix: code review fixes\n\nSigned-off-by: Daniel Mascarenhas <danmascandrade@gmail.com>\n\n---------\n\nSigned-off-by: Daniel Mascarenhas <danmascandrade@gmail.com>",
+      "files_changed": 9,
+      "additions": 105,
+      "deletions": 55,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "f19c380896f7b2f9627deec979881f196aa4a8e1",
+          "filename": "topic_monitor/launch/depth_demo_launch.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/demos/blob/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Flaunch%2Fdepth_demo_launch.py",
+          "raw_url": "https://github.com/ros2/demos/raw/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Flaunch%2Fdepth_demo_launch.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/topic_monitor%2Flaunch%2Fdepth_demo_launch.py?ref=c4807de5f89317c70be32db7264eeedc8264b881",
+          "patch": "@@ -19,7 +19,7 @@\n from launch_ros.substitutions import ExecutableInPackage\n \n \n-def create_data_publisher_action(size, depth):\n+def create_data_publisher_action(size: str, depth: int) -> launch.actions.ExecuteProcess:\n     name = '{0}_depth_{1}'.format(size, depth)\n     payload = 0 if size == 'small' else 100000\n     executable = ExecutableInPackage(package='topic_monitor', executable='data_publisher')\n@@ -30,7 +30,7 @@ def create_data_publisher_action(size, depth):\n     )\n \n \n-def generate_launch_description():\n+def generate_launch_description() -> LaunchDescription:\n     return LaunchDescription([\n         create_data_publisher_action('small', 1),\n         create_data_publisher_action('small', 50),"
+        },
+        {
+          "sha": "0cae21154e9127a1d0f69fd198168ed79a640390",
+          "filename": "topic_monitor/launch/fragmentation_demo_launch.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/demos/blob/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Flaunch%2Ffragmentation_demo_launch.py",
+          "raw_url": "https://github.com/ros2/demos/raw/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Flaunch%2Ffragmentation_demo_launch.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/topic_monitor%2Flaunch%2Ffragmentation_demo_launch.py?ref=c4807de5f89317c70be32db7264eeedc8264b881",
+          "patch": "@@ -19,7 +19,7 @@\n from launch_ros.substitutions import ExecutableInPackage\n \n \n-def generate_launch_description():\n+def generate_launch_description() -> LaunchDescription:\n     executable = ExecutableInPackage(package='topic_monitor', executable='data_publisher')\n     return LaunchDescription([\n         launch.actions.ExecuteProcess("
+        },
+        {
+          "sha": "cc0a0fe6fe6a92db49bd8fabacd3b15c73182f4c",
+          "filename": "topic_monitor/launch/reliability_demo_launch.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/demos/blob/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Flaunch%2Freliability_demo_launch.py",
+          "raw_url": "https://github.com/ros2/demos/raw/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Flaunch%2Freliability_demo_launch.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/topic_monitor%2Flaunch%2Freliability_demo_launch.py?ref=c4807de5f89317c70be32db7264eeedc8264b881",
+          "patch": "@@ -19,7 +19,7 @@\n from launch_ros.substitutions import ExecutableInPackage\n \n \n-def generate_launch_description():\n+def generate_launch_description() -> LaunchDescription:\n     executable = ExecutableInPackage(package='topic_monitor', executable='data_publisher')\n     return LaunchDescription([\n         launch.actions.ExecuteProcess("
+        },
+        {
+          "sha": "edf91978d6f949fe29edc270dde472f561c59d23",
+          "filename": "topic_monitor/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/demos/blob/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/demos/raw/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/topic_monitor%2Fpackage.xml?ref=c4807de5f89317c70be32db7264eeedc8264b881",
+          "patch": "@@ -26,6 +26,7 @@\n   <test_depend>ament_pep257</test_depend>\n   <test_depend>ament_xmllint</test_depend>\n   <test_depend>python3-pytest</test_depend>\n+  <test_depend>ament_mypy</test_depend>\n \n   <export>\n     <build_type>ament_python</build_type>"
+        },
+        {
+          "sha": "eac16eef997f5c51265b153b6935a41ff59b26f3",
+          "filename": "topic_monitor/test/test_flake8.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/demos/blob/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Ftest%2Ftest_flake8.py",
+          "raw_url": "https://github.com/ros2/demos/raw/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Ftest%2Ftest_flake8.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/topic_monitor%2Ftest%2Ftest_flake8.py?ref=c4807de5f89317c70be32db7264eeedc8264b881",
+          "patch": "@@ -18,7 +18,7 @@\n \n @pytest.mark.flake8\n @pytest.mark.linter\n-def test_flake8():\n+def test_flake8() -> None:\n     rc, errors = main_with_errors(argv=[])\n     assert rc == 0, \\\n         'Found %d code style errors / warnings:\\n' % len(errors) + \\"
+        },
+        {
+          "sha": "d1470b43640a62f2229f434cf63de42ec145cb4c",
+          "filename": "topic_monitor/test/test_mypy.py",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "blob_url": "https://github.com/ros2/demos/blob/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Ftest%2Ftest_mypy.py",
+          "raw_url": "https://github.com/ros2/demos/raw/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Ftest%2Ftest_mypy.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/topic_monitor%2Ftest%2Ftest_mypy.py?ref=c4807de5f89317c70be32db7264eeedc8264b881",
+          "patch": "@@ -0,0 +1,21 @@\n+# Copyright 2019 Canonical, Ltd.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+\n+from ament_mypy.main import main\n+\n+\n+def test_mypy() -> None:\n+    rc = main(argv=[])\n+    assert rc == 0, 'Found code style errors / warnings'"
+        },
+        {
+          "sha": "bd4d3558e90184dbf86cc61c41d4d8fa06134059",
+          "filename": "topic_monitor/test/test_pep257.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/demos/blob/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Ftest%2Ftest_pep257.py",
+          "raw_url": "https://github.com/ros2/demos/raw/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Ftest%2Ftest_pep257.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/topic_monitor%2Ftest%2Ftest_pep257.py?ref=c4807de5f89317c70be32db7264eeedc8264b881",
+          "patch": "@@ -18,6 +18,6 @@\n \n @pytest.mark.linter\n @pytest.mark.pep257\n-def test_pep257():\n+def test_pep257() -> None:\n     rc = main(argv=[])\n     assert rc == 0, 'Found code style errors / warnings'"
+        },
+        {
+          "sha": "c3da987b103a8c7e8e354713d37fb10839905138",
+          "filename": "topic_monitor/topic_monitor/scripts/data_publisher.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/demos/blob/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Ftopic_monitor%2Fscripts%2Fdata_publisher.py",
+          "raw_url": "https://github.com/ros2/demos/raw/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Ftopic_monitor%2Fscripts%2Fdata_publisher.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/topic_monitor%2Ftopic_monitor%2Fscripts%2Fdata_publisher.py?ref=c4807de5f89317c70be32db7264eeedc8264b881",
+          "patch": "@@ -24,7 +24,7 @@\n default_depth = 10\n \n \n-def main():\n+def main() -> None:\n     parser = argparse.ArgumentParser(formatter_class=argparse.ArgumentDefaultsHelpFormatter)\n     parser.add_argument(\n         'data_name', nargs='?', default='topic1',\n@@ -98,7 +98,7 @@ def main():\n     msg = Header()\n     cycle_count = 0\n \n-    def publish_msg(val):\n+    def publish_msg(val: int) -> None:\n         msg.frame_id = '{0}_{1}'.format(val, data)\n         data_pub.publish(msg)\n         node_logger.info('Publishing: \"{0}\"'.format(val))"
+        },
+        {
+          "sha": "4304752914baf673df221cd73c9dbcab3acfda78",
+          "filename": "topic_monitor/topic_monitor/scripts/topic_monitor.py",
+          "status": "modified",
+          "additions": 75,
+          "deletions": 47,
+          "changes": 122,
+          "blob_url": "https://github.com/ros2/demos/blob/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Ftopic_monitor%2Fscripts%2Ftopic_monitor.py",
+          "raw_url": "https://github.com/ros2/demos/raw/c4807de5f89317c70be32db7264eeedc8264b881/topic_monitor%2Ftopic_monitor%2Fscripts%2Ftopic_monitor.py",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/topic_monitor%2Ftopic_monitor%2Fscripts%2Ftopic_monitor.py?ref=c4807de5f89317c70be32db7264eeedc8264b881",
+          "patch": "@@ -12,57 +12,74 @@\n # See the License for the specific language governing permissions and\n # limitations under the License.\n \n+from __future__ import annotations\n+\n import argparse\n import functools\n import re\n from threading import Lock, Thread\n import time\n+from typing import Optional\n \n from example_interfaces.msg import Float32\n \n+from matplotlib.lines import Line2D\n+\n import rclpy\n+from rclpy.impl.recutils_logger import RcutilsLogger\n import rclpy.logging\n from rclpy.qos import QoSProfile\n from rclpy.qos import QoSReliabilityPolicy\n+from rclypy.publisher import Publisher\n+\n \n from std_msgs.msg import Header\n \n+\n QOS_DEPTH = 10\n logger = rclpy.logging.get_logger('topic_monitor')\n+try:\n+    # type ignores can be removed in M-turtles\n+    import matplotlib.pyplot as plt\n+except ImportError:\n+    pass\n \n \n class MonitoredTopic:\n     \"\"\"Monitor for the statistics and status of a single topic.\"\"\"\n \n-    def __init__(self, topic_id, stale_time, lock):\n-        self.expected_value = None\n-        self.expected_value_timer = None\n-        self.initial_value = None\n+    def __init__(self, topic_id: str, stale_time: float, lock: Lock) -> None:\n+        self.expected_value: Optional[int] = None\n+        self.expected_value_timer: Optional[rclpy.timer.Timer] = None\n+        self.initial_value: Optional[int] = None\n         self.lock = lock\n-        self.received_values = []\n-        self.reception_rate_over_time = []\n+        self.received_values: list[int] = []\n+        self.reception_rate_over_time: list[Optional[float]] = []\n         self.stale_time = stale_time\n         self.status = 'Offline'\n         self.status_changed = False\n-        self.time_of_last_data = None\n+        self.time_of_last_data: Optional[float] = None\n         self.topic_id = topic_id\n+        self.allowed_latency_timer: Optional[rclpy.timer.Timer] = None\n \n-    def increment_expected_value(self):\n+    def increment_expected_value(self) -> None:\n         with self.lock:\n             if self.expected_value is not None:\n                 self.expected_value += 1\n \n-    def allowed_latency_timer_callback(self):\n-        self.allowed_latency_timer.cancel()\n-        self.expected_value_timer.reset()\n+    def allowed_latency_timer_callback(self) -> None:\n+        if self.allowed_latency_timer is not None:\n+            self.allowed_latency_timer.cancel()\n+        if self.expected_value_timer is not None:\n+            self.expected_value_timer.reset()\n \n-    def get_data_from_msg(self, msg):\n+    def get_data_from_msg(self, msg: Header) -> int:\n         data = msg.frame_id\n         idx = data.find('_')\n         data = data[:idx] if idx != -1 else data\n         return int(data) if data else 0\n \n-    def topic_data_callback(self, msg, logger_=logger):\n+    def topic_data_callback(self, msg: Header, logger_: RcutilsLogger = logger) -> None:\n         received_value = self.get_data_from_msg(msg)\n         logger_.info('%s: %s' % (self.topic_id, str(received_value)))\n         status = 'Alive'\n@@ -71,39 +88,48 @@ def topic_data_callback(self, msg, logger_=logger):\n                 # This is the first value from the topic\n                 self.expected_value = received_value\n                 self.initial_value = received_value\n-                self.allowed_latency_timer.reset()\n+                if self.allowed_latency_timer is not None:\n+                    self.allowed_latency_timer.reset()\n             if received_value == -1:\n                 # The topic was previously offline\n                 status = 'Offline'\n-                self.expected_value_timer.cancel()\n+                if self.expected_value_timer is not None:\n+                    self.expected_value_timer.cancel()\n                 self.expected_value = None\n             else:\n-                self.expected_value_timer.cancel()\n+                if self.expected_value_timer is not None:\n+                    self.expected_value_timer.cancel()\n                 self.received_values.append(received_value)\n                 self.expected_value = received_value + 1\n-                self.allowed_latency_timer.reset()\n-            self.time_of_last_data = time.time()  # TODO(dhood): time stamp of msg\n+                if self.allowed_latency_timer is not None:\n+                    self.allowed_latency_timer.reset()\n+                self.time_of_last_data = time.time()  # TODO(dhood): time stamp of msg\n             status_changed = status != self.status\n             self.status_changed |= status_changed  # don't clear the flag before check_status\n             self.status = status\n \n-    def check_status(self, current_time=time.time()):\n+    def check_status(self, current_time: float = time.time()) -> bool:\n         # A status could have changed if a topic goes offline or comes back online\n         status_changed = self.status_changed\n \n         # Additionally we check if it has gone stale:\n         if self.status != 'Offline':\n-            elapsed_time = current_time - self.time_of_last_data\n+            if self.time_of_last_data is not None:\n+                elapsed_time = current_time - self.time_of_last_data\n+            else:\n+                elapsed_time = current_time\n             if elapsed_time > self.stale_time:\n                 status_changed |= self.status != 'Stale'\n                 self.status = 'Stale'\n \n         self.status_changed = False\n         return status_changed\n \n-    def current_reception_rate(self, window_size):\n+    def current_reception_rate(self, window_size: int) -> Optional[float]:\n         rate = None\n         if self.status != 'Offline':\n+            if self.initial_value is None or self.expected_value is None:\n+                return None\n             expected_values = range(\n                 max(self.initial_value, self.expected_value - window_size),\n                 self.expected_value)\n@@ -116,18 +142,19 @@ def current_reception_rate(self, window_size):\n class TopicMonitor:\n     \"\"\"Monitor of a set of topics that match a specified topic name pattern.\"\"\"\n \n-    def __init__(self, window_size):\n+    def __init__(self, window_size: int) -> None:\n         self.data_topic_pattern = re.compile(r'(/(?P<data_name>\\w*)_data_?(?P<reliability>\\w*))')\n-        self.monitored_topics = {}\n+        self.monitored_topics: dict[str, MonitoredTopic] = {}\n         self.monitored_topics_lock = Lock()\n-        self.publishers = {}\n+        self.publishers: dict[str, Publisher] = {}\n         self.reception_rate_topic_name = 'reception_rate'\n         self.status_changed = False\n         self.window_size = window_size\n \n     def add_monitored_topic(\n-            self, topic_type, topic_name, node, qos_profile,\n-            expected_period=1.0, allowed_latency=1.0, stale_time=1.0):\n+            self, topic_type: type[Header], topic_name: str, node: rclpy.node.Node,\n+            qos_profile: QoSProfile, expected_period: float = 1.0, allowed_latency: float = 1.0,\n+            stale_time: float = 1.0) -> None:\n         # Create a subscription to the topic\n         monitored_topic = MonitoredTopic(topic_name, stale_time, lock=self.monitored_topics_lock)\n         node_logger = node.get_logger()\n@@ -168,10 +195,10 @@ def add_monitored_topic(\n             self.publishers[topic_name] = reception_rate_publisher\n             self.monitored_topics[topic_name] = monitored_topic\n \n-    def is_supported_type(self, type_name):\n+    def is_supported_type(self, type_name: str) -> bool:\n         return type_name == 'std_msgs/msg/Header'\n \n-    def get_topic_info(self, topic_name):\n+    def get_topic_info(self, topic_name: str) -> Optional[dict[str, str]]:\n         \"\"\"Infer topic info (e.g. QoS reliability) from the topic name.\"\"\"\n         match = re.search(self.data_topic_pattern, topic_name)\n         if match and match.groups():\n@@ -187,8 +214,9 @@ def get_topic_info(self, topic_name):\n             if reliability == 'best_effort':\n                 topic_info['reliability'] = 'best_effort'\n             return topic_info\n+        return None\n \n-    def update_topic_statuses(self):\n+    def update_topic_statuses(self) -> bool:\n         any_status_changed = False\n         current_time = time.time()\n         with self.monitored_topics_lock:\n@@ -197,20 +225,20 @@ def update_topic_statuses(self):\n                 any_status_changed |= status_changed\n         return any_status_changed\n \n-    def output_status(self):\n+    def output_status(self) -> None:\n         logger.info('---------------')\n         with self.monitored_topics_lock:\n             for topic_id, monitored_topic in self.monitored_topics.items():\n                 logger.info('%s: %s' % (topic_id, monitored_topic.status))\n         logger.info('---------------')\n \n-    def check_status(self):\n+    def check_status(self) -> bool:\n         status_changed = self.update_topic_statuses()\n         if status_changed:\n             self.output_status()\n         return status_changed\n \n-    def calculate_statistics(self):\n+    def calculate_statistics(self) -> None:\n         with self.monitored_topics_lock:\n             for topic_id, monitored_topic in self.monitored_topics.items():\n                 rate = monitored_topic.current_reception_rate(self.window_size)\n@@ -219,28 +247,28 @@ def calculate_statistics(self):\n                 rateMsg.data = rate if rate is not None else 0.0\n                 self.publishers[topic_id].publish(rateMsg)\n \n-    def get_window_size(self):\n+    def get_window_size(self) -> int:\n         return self.window_size\n \n \n class TopicMonitorDisplay:\n     \"\"\"Display of the monitored topic reception rates.\"\"\"\n \n-    def __init__(self, topic_monitor, update_period):\n+    def __init__(self, topic_monitor: TopicMonitor, update_period: float) -> None:\n         self.colors = 'bgrcmykw'\n         self.markers = 'o>sp*hDx+'\n-        self.monitored_topics = []\n-        self.reception_rate_plots = {}\n+        self.monitored_topics: list[str] = []\n+        self.reception_rate_plots: dict[str, Line2D] = {}\n         self.start_time = time.time()\n         self.topic_count = 0\n         self.topic_monitor = topic_monitor\n-        self.x_data = []\n+        self.x_data: list[float] = []\n         self.x_range = 120  # points\n         self.x_range_s = self.x_range * update_period  # seconds\n \n         self.make_plot()\n \n-    def make_plot(self):\n+    def make_plot(self) -> None:\n         self.fig = plt.figure()\n         plt.title('Reception rate over time')\n         plt.xlabel('Time (s)')\n@@ -254,7 +282,7 @@ def make_plot(self):\n         self.ax.set_position(\n             [box.x0, box.y0 + box.height * shrink_amnt, box.width, box.height * (1 - shrink_amnt)])\n \n-    def add_monitored_topic(self, topic_name):\n+    def add_monitored_topic(self, topic_name: str) -> None:\n         # Make first instance of the line so that we only have to update it later\n         line, = self.ax.plot(\n             [], [], '-', color=self.colors[self.topic_count % len(self.colors)],\n@@ -268,7 +296,7 @@ def add_monitored_topic(self, topic_name):\n         self.topic_count += 1\n         self.monitored_topics.append(topic_name)\n \n-    def update_display(self):\n+    def update_display(self) -> None:\n         now = time.time()\n         now_relative = now - self.start_time\n         self.x_data.append(now_relative)\n@@ -295,26 +323,27 @@ def update_display(self):\n \n class DataReceivingThread(Thread):\n \n-    def __init__(self, topic_monitor, options):\n+    def __init__(self, topic_monitor: TopicMonitor, options: argparse.Namespace) -> None:\n         super(DataReceivingThread, self).__init__()\n         rclpy.init()\n         self.topic_monitor = topic_monitor\n         self.options = options\n \n-    def run(self):\n+    def run(self) -> None:\n         self.node = rclpy.create_node('topic_monitor')\n         try:\n             run_topic_listening(self.node, self.topic_monitor, self.options)\n         except KeyboardInterrupt:\n             self.stop()\n             raise\n \n-    def stop(self):\n+    def stop(self) -> None:\n         self.node.destroy_node()\n         rclpy.shutdown()\n \n \n-def run_topic_listening(node, topic_monitor, options):\n+def run_topic_listening(node: rclpy.node.Node, topic_monitor: TopicMonitor,\n+                        options: argparse.Namespace) -> None:\n     \"\"\"Subscribe to relevant topics and manage the data received from susbcriptions.\"\"\"\n     already_ignored_topics = set()\n     while rclpy.ok():\n@@ -364,7 +393,7 @@ def run_topic_listening(node, topic_monitor, options):\n         rclpy.spin_once(node, timeout_sec=0.05)\n \n \n-def main():\n+def main() -> None:\n     parser = argparse.ArgumentParser(formatter_class=argparse.ArgumentDefaultsHelpFormatter)\n     parser.add_argument(\n         '-d', '--display', dest='show_display', action='store_true', default=False,\n@@ -393,8 +422,7 @@ def main():\n     args = parser.parse_args()\n     if args.show_display:\n         try:\n-            global plt\n-            import matplotlib.pyplot as plt\n+            import matplotlib  # noqa: F401\n         except ImportError:\n             raise RuntimeError('The --display option requires matplotlib to be installed')\n "
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-04-26T15:18:15Z",
+      "sha": "8eebf5ae73cfff3f7046b4758e039a553514edac",
+      "message": "Change #if to #ifdef",
+      "files_changed": 2,
+      "additions": 4,
+      "deletions": 4,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "7fdb220ea6aef3bd7ebff25e779767d0e086a152",
+          "filename": "composition/include/composition/visibility_control.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/demos/blob/8eebf5ae73cfff3f7046b4758e039a553514edac/composition%2Finclude%2Fcomposition%2Fvisibility_control.h",
+          "raw_url": "https://github.com/ros2/demos/raw/8eebf5ae73cfff3f7046b4758e039a553514edac/composition%2Finclude%2Fcomposition%2Fvisibility_control.h",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/composition%2Finclude%2Fcomposition%2Fvisibility_control.h?ref=8eebf5ae73cfff3f7046b4758e039a553514edac",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef COMPOSITION__VISIBILITY_CONTROL_H_\n #define COMPOSITION__VISIBILITY_CONTROL_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -51,7 +51,7 @@ extern \"C\"\n   #define COMPOSITION_PUBLIC_TYPE\n #endif\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        },
+        {
+          "sha": "838009257b4a49ea8e767c575f52c419c55e115b",
+          "filename": "logging_demo/include/logging_demo/visibility_control.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/demos/blob/8eebf5ae73cfff3f7046b4758e039a553514edac/logging_demo%2Finclude%2Flogging_demo%2Fvisibility_control.h",
+          "raw_url": "https://github.com/ros2/demos/raw/8eebf5ae73cfff3f7046b4758e039a553514edac/logging_demo%2Finclude%2Flogging_demo%2Fvisibility_control.h",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/logging_demo%2Finclude%2Flogging_demo%2Fvisibility_control.h?ref=8eebf5ae73cfff3f7046b4758e039a553514edac",
+          "patch": "@@ -15,7 +15,7 @@\n #ifndef LOGGING_DEMO__VISIBILITY_CONTROL_H_\n #define LOGGING_DEMO__VISIBILITY_CONTROL_H_\n \n-#if __cplusplus\n+#ifdef __cplusplus\n extern \"C\"\n {\n #endif\n@@ -51,7 +51,7 @@ extern \"C\"\n   #define LOGGING_DEMO_PUBLIC_TYPE\n #endif\n \n-#if __cplusplus\n+#ifdef __cplusplus\n }\n #endif\n "
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2015-08-22T01:40:11Z",
+      "sha": "19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+      "message": "Merge pull request #7 from ros2/realtime_demo\n\nMinimal implementation of realtime control demo",
+      "files_changed": 11,
+      "additions": 813,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "5ab449996cd4c94c0a4a8169b2d0c14ddb51d03f",
+          "filename": "pendulum_control/CMakeLists.txt",
+          "status": "added",
+          "additions": 38,
+          "deletions": 0,
+          "changes": 38,
+          "blob_url": "https://github.com/ros2/demos/blob/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/demos/raw/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_control%2FCMakeLists.txt?ref=19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+          "patch": "@@ -0,0 +1,38 @@\n+cmake_minimum_required(VERSION 2.8.3)\n+\n+project(pendulum_control)\n+\n+if(APPLE OR WIN32)\n+  message(STATUS \"The pendulum_control demo is only supported on Linux. Package will not be built.\")\n+  return()\n+endif()\n+\n+find_package(ament_cmake REQUIRED)\n+\n+set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -std=c++11 -Wall -Wextra\")\n+\n+find_package(rclcpp REQUIRED)\n+find_package(rmw_implementation REQUIRED)\n+find_package(pendulum_msgs REQUIRED)\n+find_package(rttest)\n+\n+if(NOT rttest_FOUND)\n+  message(STATUS \"rttest not found. pendulum_control package will not be built.\")\n+  return()\n+endif()\n+\n+add_executable_for_each_rmw_implementations(pendulum_demo\n+  src/pendulum_demo.cpp\n+  TARGET_DEPENDENCIES\n+  \"rclcpp\"\n+  \"pendulum_msgs\"\n+  \"rttest\"\n+  INSTALL\n+)\n+\n+if(AMENT_ENABLE_TESTING)\n+  find_package(ament_lint_auto REQUIRED)\n+  ament_lint_auto_find_test_dependencies()\n+endif()\n+\n+ament_package()"
+        },
+        {
+          "sha": "22151cdd15990e8fc230f16ac2446a2e68c7539a",
+          "filename": "pendulum_control/README.md",
+          "status": "added",
+          "additions": 65,
+          "deletions": 0,
+          "changes": 65,
+          "blob_url": "https://github.com/ros2/demos/blob/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2FREADME.md",
+          "raw_url": "https://github.com/ros2/demos/raw/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2FREADME.md",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_control%2FREADME.md?ref=19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+          "patch": "@@ -0,0 +1,65 @@\n+## Build instructions\n+\n+If you haven't already, clone [rttest](https://github.com/jacquelinekay/rttest) into your ament workspace.\n+\n+Build:\n+\n+```\n+./src/ament/ament_tools/scripts/ament.py build --build-tests --symlink-install --only pendulum_control\n+```\n+\n+Run:\n+\n+```\n+. install/setup.bash\n+./build/pendulum_control/pendulum_demo[__rmw_opensplice/__rmw_connext]\n+```\n+The demo should work with both middleware implementations.\n+\n+A few command line arguments related to real-time performance profiling are provided by rttest.\n+See https://github.com/ros2/rttest/blob/master/README.md for more information.\n+\n+## Running with real-time performance\n+\n+The demo will print out its performance statistics continuously and at the end of the program.\n+\n+Example final output:\n+```\n+rttest statistics:\n+  - Minor pagefaults: 0\n+  - Major pagefaults: 0\n+  Latency (time after deadline was missed):\n+    - Min: 2414 ns\n+    - Max: 45949 ns\n+    - Mean: 8712.12 ns\n+    - Standard deviation: 1438.74\n+```\n+\n+Ideally you want to see 0 minor or major pagefaults and an average latency of less than 30,000 nanosceonds\n+(3% of the 1 millisecond update period).\n+\n+If you see pagefaults, you may not have permission to lock memory via `mlockall`.\n+You can run the program as sudo, or you can adjust the system limits for memory locking.\n+\n+Add to `/etc/security/limits.conf`:\n+```\n+<user>    -   memlock   <limit in kB>\n+```\n+\n+A limit of `-1` is unlimited.\n+If you choose this, you may need to accompany it with `ulimit -l unlimited` after editing the file.\n+\n+After saving the file, log out and log back in.\n+\n+If you see a high mean latency in the results, you may need to adjust the maximum priority for processes.\n+\n+Add to `/etc/security/limits.conf`:\n+```\n+<user>    -   rtprio   <maximum priority>\n+```\n+\n+The range of the priority is 0-99.\n+However, do NOT set the limit to 99 because then your processes could interfere with important system processes that run at the top priority (e.g. watchdog).\n+This demo will attempt to run the control loop at priority 98.\n+\n+With these settings you can get decent performance even if you don't have the RT_PREEMPT kernel installed, but you will likely see an unacceptably large maximum latency and periodic latency spikes."
+        },
+        {
+          "sha": "94c90f80632b51a395e8d6dfd65e8c5368074592",
+          "filename": "pendulum_control/package.xml",
+          "status": "added",
+          "additions": 27,
+          "deletions": 0,
+          "changes": 27,
+          "blob_url": "https://github.com/ros2/demos/blob/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/demos/raw/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_control%2Fpackage.xml?ref=19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+          "patch": "@@ -0,0 +1,27 @@\n+<?xml version=\"1.0\"?>\n+<package format=\"2\">\n+  <name>pendulum_control</name>\n+  <version>0.0.0</version>\n+  <description>Demonstrates ROS 2's realtime capabilities with a simulated inverted pendulum.</description>\n+  <maintainer email=\"jackie@osrfoundation.org\">Jackie Kay</maintainer>\n+  <license>Apache License 2.0</license>\n+\n+  <buildtool_depend>ament_cmake</buildtool_depend>\n+\n+  <build_depend>rclcpp</build_depend>\n+  <build_depend>rmw_implementation</build_depend>\n+  <build_depend>pendulum_msgs</build_depend>\n+  <build_depend>rttest</build_depend>\n+\n+  <exec_depend>rclcpp</exec_depend>\n+  <exec_depend>rmw_implementation</exec_depend>\n+  <exec_depend>pendulum_msgs</exec_depend>\n+  <exec_depend>rttest</exec_depend>\n+\n+  <test_depend>ament_lint_auto</test_depend>\n+  <test_depend>ament_lint_common</test_depend>\n+\n+  <export>\n+    <build_type>ament_cmake</build_type>\n+  </export>\n+</package>"
+        },
+        {
+          "sha": "3876f8889dca23352088367f3180f24eb11c7a6e",
+          "filename": "pendulum_control/src/pendulum_controller.hpp",
+          "status": "added",
+          "additions": 136,
+          "deletions": 0,
+          "changes": 136,
+          "blob_url": "https://github.com/ros2/demos/blob/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2Fsrc%2Fpendulum_controller.hpp",
+          "raw_url": "https://github.com/ros2/demos/raw/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2Fsrc%2Fpendulum_controller.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_control%2Fsrc%2Fpendulum_controller.hpp?ref=19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+          "patch": "@@ -0,0 +1,136 @@\n+// Copyright 2015 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#ifndef PENDULUM_DEMO_PENDULUM_CONTROLLER_HPP_\n+#define PENDULUM_DEMO_PENDULUM_CONTROLLER_HPP_\n+\n+#include <chrono>\n+\n+#include <pendulum_msgs/msg/joint_command.hpp>\n+#include <pendulum_msgs/msg/joint_state.hpp>\n+\n+#ifndef PI\n+#define PI 3.14159265359\n+#endif\n+\n+namespace pendulum_control\n+{\n+\n+struct PIDProperties\n+{\n+  // Properties of a PID controller\n+  double p = 1;\n+  double i = 0;\n+  double d = 0;\n+  double command = PI / 2;\n+};\n+\n+class PendulumController\n+{\n+public:\n+  PendulumController(std::chrono::nanoseconds period, PIDProperties pid)\n+  : publish_period_(period), pid_(pid),\n+    command_message_(std::make_shared<pendulum_msgs::msg::JointCommand>()),\n+    message_ready_(false)\n+  {\n+    command_message_->position = pid_.command;\n+    dt_ = publish_period_.count() / (1000.0 * 1000.0 * 1000.0);\n+    if (isnan(dt_) || dt_ == 0) {\n+      throw std::runtime_error(\"Invalid dt_ calculated in PendulumController constructor\");\n+    }\n+  }\n+\n+  // Calculate new command based on new sensor state and PID controller properties\n+  void on_sensor_message(const pendulum_msgs::msg::JointState::SharedPtr msg)\n+  {\n+    ++messages_received;\n+\n+    if (isnan(msg->position)) {\n+      throw std::runtime_error(\"Sensor value was NaN in on_sensor_message callback\");\n+    }\n+    double error = pid_.command - msg->position;\n+    double p_gain = pid_.p * error;\n+    i_gain_ = pid_.i * (i_gain_ + error * dt_);\n+    double d_gain = pid_.d * (error - last_error_) / dt_;\n+    last_error_ = error;\n+\n+    // TODO consider filtering the PID output\n+    command_message_->position = msg->position + p_gain + i_gain_ + d_gain;\n+    // limits\n+    if (command_message_->position > PI) {\n+      command_message_->position = PI;\n+    } else if (command_message_->position < 0) {\n+      command_message_->position = 0;\n+    }\n+\n+    if (isnan(command_message_->position)) {\n+      throw std::runtime_error(\"Resulting command was NaN in on_sensor_message callback\");\n+    }\n+    message_ready_ = true;\n+  }\n+\n+  const pendulum_msgs::msg::JointCommand::SharedPtr get_next_command_message()\n+  {\n+    return command_message_;\n+  }\n+\n+  bool next_message_ready() const\n+  {\n+    return message_ready_;\n+  }\n+\n+  std::chrono::nanoseconds get_publish_period() const\n+  {\n+    return publish_period_;\n+  }\n+\n+  void set_pid_properties(const PIDProperties & properties)\n+  {\n+    pid_ = properties;\n+  }\n+\n+  const PIDProperties & get_pid_properties() const\n+  {\n+    return pid_;\n+  }\n+\n+  void set_command(double command)\n+  {\n+    pid_.command = command;\n+  }\n+\n+  double get_command() const\n+  {\n+    return pid_.command;\n+  }\n+\n+  // gather statistics\n+  size_t messages_received = 0;\n+\n+private:\n+  // controller should publish less frequently than the motor\n+  std::chrono::nanoseconds publish_period_;\n+  PIDProperties pid_;\n+  pendulum_msgs::msg::JointCommand::SharedPtr command_message_;\n+  bool message_ready_;\n+\n+  // state for PID controller\n+  double last_error_ = 0;\n+  double i_gain_ = 0;\n+  double dt_;\n+};\n+\n+}  /* namespace pendulum_demo */\n+\n+#endif  /* PENDULUM_DEMO_PENDULUM_CONTROLLER_HPP_ */"
+        },
+        {
+          "sha": "a8ae2119f28dffddeab64bb5d1c68ab3c99e1812",
+          "filename": "pendulum_control/src/pendulum_demo.cpp",
+          "status": "added",
+          "additions": 188,
+          "deletions": 0,
+          "changes": 188,
+          "blob_url": "https://github.com/ros2/demos/blob/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2Fsrc%2Fpendulum_demo.cpp",
+          "raw_url": "https://github.com/ros2/demos/raw/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2Fsrc%2Fpendulum_demo.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_control%2Fsrc%2Fpendulum_demo.cpp?ref=19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+          "patch": "@@ -0,0 +1,188 @@\n+// Copyright 2015 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#include <rclcpp/memory_strategies.hpp>\n+#include <rclcpp/rclcpp.hpp>\n+#include <rclcpp/strategies/message_pool_memory_strategy.hpp>\n+\n+#include <rttest/rttest.h>\n+\n+#include <pendulum_msgs/msg/joint_command.hpp>\n+#include <pendulum_msgs/msg/joint_state.hpp>\n+\n+#include \"pendulum_controller.hpp\"\n+#include \"pendulum_motor.hpp\"\n+#include \"rtt_executor.hpp\"\n+\n+struct OutputThreadArgs\n+{\n+  std::shared_ptr<pendulum_control::RttExecutor> executor;\n+  std::shared_ptr<pendulum_control::PendulumMotor> pendulum_motor;\n+  std::shared_ptr<pendulum_control::PendulumController> pendulum_controller;\n+\n+  OutputThreadArgs(std::shared_ptr<pendulum_control::RttExecutor> exec,\n+    std::shared_ptr<pendulum_control::PendulumMotor> motor,\n+    std::shared_ptr<pendulum_control::PendulumController> controller)\n+  : executor(exec), pendulum_motor(motor), pendulum_controller(controller) {}\n+};\n+\n+void * live_output_thread(void * args)\n+{\n+  OutputThreadArgs * ptr_args = static_cast<OutputThreadArgs *>(args);\n+  auto executor = ptr_args->executor;\n+  auto pendulum_motor = ptr_args->pendulum_motor;\n+  auto pendulum_controller = ptr_args->pendulum_controller;\n+\n+  // background task: don't want to interfere with performance\n+  if (rttest_set_sched_priority(0, SCHED_IDLE) != 0) {\n+    perror(\"Couldn't set priority of output thread to IDLE\");\n+  }\n+\n+  struct rttest_results stats;\n+\n+  while (executor->is_rttest_ready()) {\n+    // Collect statistics\n+    if (executor->is_running()) {\n+      executor->get_rtt_results(stats);\n+\n+      printf(\"Commanded motor angle: %f\\n\", pendulum_controller->get_command());\n+      printf(\"Actual motor angle: %f\\n\", pendulum_motor->get_position());\n+\n+      printf(\"Mean latency: %f ns\\n\", stats.mean_latency);\n+      printf(\"Min latency: %d ns\\n\", stats.min_latency);\n+      printf(\"Max latency: %d ns\\n\", stats.max_latency);\n+\n+      printf(\"Minor pagefaults during execution: %lu\\n\", stats.minor_pagefaults);\n+      printf(\"Major pagefaults during execution: %lu\\n\\n\", stats.major_pagefaults);\n+    }\n+    std::this_thread::sleep_for(std::chrono::milliseconds(2));\n+  }\n+  return 0;\n+}\n+\n+using namespace rclcpp::strategies::message_pool_memory_strategy;\n+using rclcpp::memory_strategies::static_memory_strategy::StaticMemoryStrategy;\n+\n+int main(int argc, char * argv[])\n+{\n+  // Initialization phase\n+\n+  // TODO(jacquelinekay) runtime tuning of controller properties and physical characteristics\n+  pendulum_control::PendulumProperties properties;\n+  pendulum_control::PIDProperties pid;\n+\n+  auto pendulum_motor = std::make_shared<pendulum_control::PendulumMotor>(\n+    std::chrono::nanoseconds(970000), properties);\n+  auto pendulum_controller = std::make_shared<pendulum_control::PendulumController>(\n+    std::chrono::nanoseconds(960000), pid);\n+\n+  rttest_read_args(argc, argv);\n+  rclcpp::init(argc, argv);\n+\n+  rclcpp::memory_strategies::static_memory_strategy::ObjectPoolBounds bounds;\n+  auto memory_strategy = std::make_shared<StaticMemoryStrategy>(bounds);\n+  auto state_msg_strategy =\n+    std::make_shared<MessagePoolMemoryStrategy<pendulum_msgs::msg::JointState, 1>>();\n+  auto command_msg_strategy =\n+    std::make_shared<MessagePoolMemoryStrategy<pendulum_msgs::msg::JointCommand, 1>>();\n+\n+  // The controller node represents user code\n+  auto controller_node = rclcpp::node::Node::make_shared(\"pendulum_controller\");\n+\n+  // The \"motor\" node simulates motors and sensors\n+  // It provides sensor data and changes the physical model based on the command\n+  auto motor_node = rclcpp::node::Node::make_shared(\"pendulum_motor\");\n+\n+  rmw_qos_profile_t qos_profile = rmw_qos_profile_default;\n+  qos_profile.depth = 1;\n+\n+  auto sensor_pub = motor_node->create_publisher<pendulum_msgs::msg::JointState>(\"pendulum_sensor\",\n+      qos_profile);\n+\n+  auto motor_subscribe_callback =\n+    [&pendulum_motor](const pendulum_msgs::msg::JointCommand::SharedPtr msg) -> void\n+    {\n+      pendulum_motor->on_command_message(msg);\n+    };\n+\n+  auto command_sub = motor_node->create_subscription<pendulum_msgs::msg::JointCommand>\n+      (\"pendulum_command\", qos_profile, motor_subscribe_callback,\n+      nullptr, false, command_msg_strategy);\n+\n+  auto controller_subscribe_callback =\n+    [&pendulum_controller](const pendulum_msgs::msg::JointState::SharedPtr msg) -> void\n+    {\n+      pendulum_controller->on_sensor_message(msg);\n+    };\n+\n+  auto command_pub = controller_node->create_publisher<pendulum_msgs::msg::JointCommand>(\n+    \"pendulum_command\", qos_profile);\n+  auto sensor_sub = controller_node->create_subscription<pendulum_msgs::msg::JointState>\n+      (\"pendulum_sensor\", qos_profile, controller_subscribe_callback,\n+      nullptr, false, state_msg_strategy);\n+\n+  auto executor = std::make_shared<pendulum_control::RttExecutor>(memory_strategy);\n+  executor->add_node(motor_node);\n+  executor->add_node(controller_node);\n+\n+  auto motor_publish_callback =\n+    [&sensor_pub, &pendulum_motor]()\n+    {\n+      if (pendulum_motor->next_message_ready()) {\n+        auto msg = pendulum_motor->get_next_sensor_message();\n+        sensor_pub->publish(msg);\n+      }\n+    };\n+\n+  auto controller_publish_callback =\n+    [&command_pub, &pendulum_controller]()\n+    {\n+      if (pendulum_controller->next_message_ready()) {\n+        auto msg = pendulum_controller->get_next_command_message();\n+        command_pub->publish(msg);\n+      }\n+    };\n+\n+  // Add timers for publishers\n+  auto motor_publisher_timer = motor_node->create_wall_timer\n+      (pendulum_motor->get_publish_period(), motor_publish_callback);\n+  auto controller_publisher_timer = controller_node->create_wall_timer\n+      (pendulum_controller->get_publish_period(), controller_publish_callback);\n+  if (rttest_set_sched_priority(98, SCHED_RR)) {\n+    perror(\"Couldn't set scheduling priority and policy\");\n+  }\n+\n+  // Create output thread\n+  // Must be a pthread so that we can set the scheduler\n+  pthread_t output_thread;\n+  OutputThreadArgs ptr_args(executor, pendulum_motor, pendulum_controller);\n+  void * args = static_cast<void *>(&ptr_args);\n+  pthread_create(&output_thread, NULL, live_output_thread, static_cast<void *>(args));\n+\n+  if (rttest_lock_and_prefault_dynamic() != 0) {\n+    perror(\"Couldn't lock memory\");\n+  }\n+\n+  // End initialization phase\n+  // Execution phase\n+  executor->spin();\n+  pendulum_motor->set_done(true);\n+\n+  // End execution phase\n+  // Teardown phase\n+  void * status;\n+  pthread_join(output_thread, &status);\n+  printf(\"PendulumMotor received %lu messages\\n\", pendulum_motor->messages_received);\n+  printf(\"PendulumController received %lu messages\\n\", pendulum_controller->messages_received);\n+}"
+        },
+        {
+          "sha": "485e8d5512043260167ee1aaca00ce70a552a878",
+          "filename": "pendulum_control/src/pendulum_motor.hpp",
+          "status": "added",
+          "additions": 214,
+          "deletions": 0,
+          "changes": 214,
+          "blob_url": "https://github.com/ros2/demos/blob/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2Fsrc%2Fpendulum_motor.hpp",
+          "raw_url": "https://github.com/ros2/demos/raw/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2Fsrc%2Fpendulum_motor.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_control%2Fsrc%2Fpendulum_motor.hpp?ref=19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+          "patch": "@@ -0,0 +1,214 @@\n+// Copyright 2015 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#ifndef PENDULUM_DEMO_PENDULUM_MOTOR_HPP_\n+#define PENDULUM_DEMO_PENDULUM_MOTOR_HPP_\n+\n+#include <chrono>\n+\n+#include <rttest/rttest.h>\n+#include <rttest/utils.h>\n+\n+#include <pendulum_msgs/msg/joint_command.hpp>\n+#include <pendulum_msgs/msg/joint_state.hpp>\n+\n+#ifndef GRAVITY\n+#define GRAVITY 9.80665\n+#endif\n+\n+#ifndef PI\n+#define PI 3.14159265359\n+#endif\n+\n+namespace pendulum_control\n+{\n+\n+struct PendulumProperties\n+{\n+  double mass = 0.01;  // mass of the weight on the end of the pendulum in kilograms\n+  double length = 0.5;  // length of the pendulum in meters\n+};\n+\n+struct PendulumState\n+{\n+  double position = 0;  // Angle from the ground in radians (p in diagram)\n+  double velocity = 0;  // Angular velocity in radians/sec\n+  double acceleration = 0;  // Angular acceleration in radians/sec^2\n+  double torque = 0;  // Torque on the joint (currently unused)\n+};\n+\n+class PendulumMotor\n+{\n+public:\n+  PendulumMotor(std::chrono::nanoseconds period, PendulumProperties properties)\n+  : publish_period_(period), properties_(properties),\n+    physics_update_period_(std::chrono::nanoseconds(1000000)),\n+    sensor_message_(std::make_shared<pendulum_msgs::msg::JointState>()),\n+    message_ready_(false), done_(false)\n+  {\n+    dt_ = physics_update_period_.count() / (1000.0 * 1000.0 * 1000.0);\n+    long_to_timespec(physics_update_period_.count(), &physics_update_timespec_);\n+\n+    pthread_attr_init(&thread_attr_);\n+    struct sched_param thread_param;\n+    thread_param.sched_priority = 90;\n+    pthread_attr_setschedparam(&thread_attr_, &thread_param);\n+    pthread_attr_setschedpolicy(&thread_attr_, SCHED_RR);\n+    pthread_create(&physics_update_thread_, &thread_attr_,\n+      &pendulum_control::PendulumMotor::physics_update_wrapper, this);\n+  }\n+\n+  // Update forces on motor based on command\n+  void on_command_message(const pendulum_msgs::msg::JointCommand::SharedPtr msg)\n+  {\n+    ++messages_received;\n+    // Assume direct, instantaneous position control\n+    // TODO(jacquelinekay): do we want to simulate a motor model?\n+    state_.position = msg->position;\n+\n+    if (state_.position > PI) {\n+      state_.position = PI;\n+    } else if (state_.position < 0) {\n+      state_.position = 0;\n+    }\n+\n+    if (isnan(state_.position)) {\n+      throw std::runtime_error(\"Tried to set state to NaN in on_command_message callback\");\n+    }\n+  }\n+\n+  const pendulum_msgs::msg::JointState::SharedPtr get_next_sensor_message()\n+  {\n+    return sensor_message_;\n+  }\n+\n+  bool next_message_ready() const\n+  {\n+    return message_ready_;\n+  }\n+\n+  void set_done(bool done)\n+  {\n+    done_ = done;\n+  }\n+\n+  bool done() const\n+  {\n+    return done_;\n+  }\n+\n+  std::chrono::nanoseconds get_publish_period() const\n+  {\n+    return publish_period_;\n+  }\n+\n+  double get_position() const\n+  {\n+    return state_.position;\n+  }\n+\n+  PendulumState get_state() const\n+  {\n+    return state_;\n+  }\n+\n+  void set_state(const PendulumState & state)\n+  {\n+    state_ = state;\n+  }\n+\n+  const PendulumProperties & get_properties() const\n+  {\n+    return properties_;\n+  }\n+\n+  void set_properties(const PendulumProperties & properties)\n+  {\n+    properties_ = properties;\n+  }\n+\n+  size_t messages_received = 0;\n+\n+private:\n+  static void * physics_update_wrapper(void * args)\n+  {\n+    PendulumMotor * motor = static_cast<PendulumMotor *>(args);\n+    if (!motor) {\n+      return NULL;\n+    }\n+    return motor->physics_update();\n+  }\n+  // Set kinematic and dynamic properties of the pendulum based on state inputs\n+  void * physics_update()\n+  {\n+    rttest_lock_and_prefault_dynamic();\n+    while (!done_) {\n+      state_.acceleration = GRAVITY * std::sin(state_.position - PI / 2.0) / properties_.length +\n+        state_.torque / (properties_.mass + properties_.length);\n+      state_.velocity += state_.acceleration * dt_;\n+      state_.position += state_.velocity * dt_;\n+      if (state_.position > PI) {\n+        state_.position = PI;\n+      } else if (state_.position < 0) {\n+        state_.position = 0;\n+      }\n+\n+      if (isnan(state_.position)) {\n+        throw std::runtime_error(\"Tried to set state to NaN in on_command_message callback\");\n+      }\n+\n+      sensor_message_->velocity = state_.velocity;\n+      // Simulate a noisy sensor on position\n+      sensor_message_->position = state_.position;\n+\n+      message_ready_ = true;\n+      // high resolution sleep\n+      clock_nanosleep(CLOCK_MONOTONIC, 0, &physics_update_timespec_, NULL);\n+    }\n+    return 0;\n+  }\n+\n+  // motor should publish more frequently than the controller\n+  std::chrono::nanoseconds publish_period_;\n+\n+  // Physics should update most frequently, in separate RT thread\n+  struct timespec physics_update_timespec_;\n+  double dt_;\n+\n+  // Physical qualities of the pendulum\n+  // *INDENT-OFF* (prevent uncrustify from ruining my sweet ASCII art)\n+  /*\n+       M\n+        \\\n+         \\ length\n+       p  \\\n+     0 ----------- pi\n+   */\n+  // *INDENT-ON*\n+\n+  PendulumProperties properties_;\n+  PendulumState state_;\n+\n+  std::chrono::nanoseconds physics_update_period_;\n+  pendulum_msgs::msg::JointState::SharedPtr sensor_message_;\n+  bool message_ready_;\n+  bool done_;\n+\n+  pthread_t physics_update_thread_;\n+  pthread_attr_t thread_attr_;\n+};\n+\n+}  /* namespace pendulum_demo */\n+\n+#endif  /* PENDULUM_DEMO_PENDULUM_MOTOR_HPP_ */"
+        },
+        {
+          "sha": "3cc9801347639f43c2608ad6d45ba2e507dfcebc",
+          "filename": "pendulum_control/src/rtt_executor.hpp",
+          "status": "added",
+          "additions": 107,
+          "deletions": 0,
+          "changes": 107,
+          "blob_url": "https://github.com/ros2/demos/blob/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2Fsrc%2Frtt_executor.hpp",
+          "raw_url": "https://github.com/ros2/demos/raw/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_control%2Fsrc%2Frtt_executor.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_control%2Fsrc%2Frtt_executor.hpp?ref=19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+          "patch": "@@ -0,0 +1,107 @@\n+// Copyright 2015 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#ifndef PENDULUM_DEMO_RTT_EXECUTOR_HPP_\n+#define PENDULUM_DEMO_RTT_EXECUTOR_HPP_\n+\n+#include <cassert>\n+#include <cstdlib>\n+#include <memory>\n+#include <vector>\n+\n+#include <rttest/rttest.h>\n+#include <rttest/utils.h>\n+\n+#include <rmw/rmw.h>\n+\n+#include <rclcpp/executor.hpp>\n+#include <rclcpp/macros.hpp>\n+#include <rclcpp/memory_strategies.hpp>\n+\n+namespace pendulum_control\n+{\n+class RttExecutor : public executor::Executor\n+{\n+public:\n+  RttExecutor(memory_strategy::MemoryStrategy::SharedPtr ms =\n+    memory_strategy::create_default_strategy())\n+  : executor::Executor(ms), running(false)\n+  {\n+    rttest_ready = rttest_running();\n+  }\n+\n+  virtual ~RttExecutor() {}\n+\n+  bool is_rttest_ready() const\n+  {\n+    return rttest_ready;\n+  }\n+\n+  bool is_running() const\n+  {\n+    return rclcpp::ok() && running;\n+  }\n+\n+  void get_rtt_results(struct rttest_results & output) const\n+  {\n+    output = results;\n+  }\n+\n+  void spin()\n+  {\n+    rttest_spin(RttExecutor::loop_callback, static_cast<void *>(this));\n+    running = false;\n+    rttest_write_results();\n+    rttest_finish();\n+    rttest_ready = rttest_running();\n+  }\n+\n+  int rtt_spin_some(size_t i)\n+  {\n+    running = true;\n+    if (i == 0) {\n+      clock_gettime(0, &start_time_);\n+    }\n+    return rttest_spin_once(RttExecutor::loop_callback, static_cast<void *>(this), &start_time_, i);\n+  }\n+\n+  static void * loop_callback(void * arg)\n+  {\n+    RttExecutor * executor = static_cast<RttExecutor *>(arg);\n+    if (!executor || !rclcpp::utilities::ok()) {\n+      return 0;\n+    }\n+    // Single-threaded spin_some: do as much work as we have available\n+    executor->spin_some();\n+\n+    rttest_get_statistics(executor->results);\n+    executor->running = true;\n+    return 0;\n+  }\n+\n+  struct rttest_results results;\n+  bool running;\n+  bool rttest_ready;\n+\n+protected:\n+  struct timespec start_time_;\n+\n+private:\n+  RCLCPP_DISABLE_COPY(RttExecutor);\n+\n+};\n+\n+} /* namespace pendulum_demo */\n+\n+#endif /* PENDULUM_DEMO_RTT_EXECUTOR_HPP_ */"
+        },
+        {
+          "sha": "5963e1e970389cb5bcc5db01f0cf2a762327731a",
+          "filename": "pendulum_msgs/CMakeLists.txt",
+          "status": "added",
+          "additions": 17,
+          "deletions": 0,
+          "changes": 17,
+          "blob_url": "https://github.com/ros2/demos/blob/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_msgs%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/demos/raw/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_msgs%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_msgs%2FCMakeLists.txt?ref=19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+          "patch": "@@ -0,0 +1,17 @@\n+cmake_minimum_required(VERSION 2.8.3)\n+\n+project(pendulum_msgs)\n+\n+if(NOT WIN32)\n+  set(CMAKE_CXX_FLAGS \"${CMAKE_CXX_FLAGS} -std=c++11 -Wall -Wextra\")\n+endif()\n+\n+find_package(ament_cmake REQUIRED)\n+find_package(rosidl_default_generators REQUIRED)\n+\n+rosidl_generate_interfaces(pendulum_msgs\n+  \"msg/JointState.msg\"\n+  \"msg/JointCommand.msg\"\n+)\n+\n+ament_package()"
+        },
+        {
+          "sha": "96b6bbda3494d658eb7f39f33745cf4d9db2a233",
+          "filename": "pendulum_msgs/msg/JointCommand.msg",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/demos/blob/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_msgs%2Fmsg%2FJointCommand.msg",
+          "raw_url": "https://github.com/ros2/demos/raw/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_msgs%2Fmsg%2FJointCommand.msg",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_msgs%2Fmsg%2FJointCommand.msg?ref=19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+          "patch": "@@ -0,0 +1 @@\n+float64 position"
+        },
+        {
+          "sha": "f53c6a8a0edfde5dda581256f42265ab9c4a3c00",
+          "filename": "pendulum_msgs/msg/JointState.msg",
+          "status": "added",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/demos/blob/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_msgs%2Fmsg%2FJointState.msg",
+          "raw_url": "https://github.com/ros2/demos/raw/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_msgs%2Fmsg%2FJointState.msg",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_msgs%2Fmsg%2FJointState.msg?ref=19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+          "patch": "@@ -0,0 +1,3 @@\n+float64 position\n+float64 velocity\n+float64 effort"
+        },
+        {
+          "sha": "a2d2da9ee3bc34046758ac472615f16ca3d8dc68",
+          "filename": "pendulum_msgs/package.xml",
+          "status": "added",
+          "additions": 17,
+          "deletions": 0,
+          "changes": 17,
+          "blob_url": "https://github.com/ros2/demos/blob/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_msgs%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/demos/raw/19e5bbeacb86a8976527778ac7b7bc56451ce59f/pendulum_msgs%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/demos/contents/pendulum_msgs%2Fpackage.xml?ref=19e5bbeacb86a8976527778ac7b7bc56451ce59f",
+          "patch": "@@ -0,0 +1,17 @@\n+<?xml version=\"1.0\"?>\n+<package format=\"2\">\n+  <name>pendulum_msgs</name>\n+  <version>0.0.0</version>\n+  <description>Custom messages for real-time pendulum control.</description>\n+  <maintainer email=\"jackie@osrfoundation.org\">Jackie Kay</maintainer>\n+  <license>Apache License 2.0</license>\n+\n+  <buildtool_depend>ament_cmake</buildtool_depend>\n+\n+  <build_depend>rosidl_default_generators</build_depend>\n+  <exec_depend>rosidl_default_runtime</exec_depend>\n+\n+  <export>\n+    <build_type>ament_cmake</build_type>\n+  </export>\n+</package>"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:38:55Z",
+    "fetched_at": "2026-09-24T14:53:34Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "SICKAG",
-    "repo": "sick_safetyscanners_base"
+    "repo": "sick_safetyscanners_base",
+    "refreshed_at": "2026-09-24T14:53:34Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1455,6 +1457,138 @@
           "raw_url": "https://github.com/SICKAG/sick_safetyscanners_base/raw/237bc32cb5b70bcd2b1426eb1c8bf434ba59bb0a/src%2Fdatastructure%2FScanPoint.cpp",
           "contents_url": "https://api.github.com/repos/SICKAG/sick_safetyscanners_base/contents/src%2Fdatastructure%2FScanPoint.cpp?ref=237bc32cb5b70bcd2b1426eb1c8bf434ba59bb0a",
           "patch": "@@ -25,11 +25,11 @@\n \n //----------------------------------------------------------------------\n /*!\n-* \\file ScanPoint.cpp\n-*\n-* \\author  Lennart Puck <puck@fzi.de>\n-* \\date    2018-09-24\n-*/\n+ * \\file ScanPoint.cpp\n+ *\n+ * \\author  Lennart Puck <puck@fzi.de>\n+ * \\date    2018-09-24\n+ */\n //----------------------------------------------------------------------\n \n #include <sick_microscan3_ros_driver/datastructure/ScanPoint.h>\n@@ -38,20 +38,25 @@ namespace sick {\n namespace datastructure {\n \n \n-\n-ScanPoint::ScanPoint(float angle, INT16 &distance, UINT8 &reflectivity, bool &valid_bit, bool &infinite_bit,\n-                     bool &glare_bit, bool &reflector_bit, bool &contamination_bit, bool &contamination_warning_bit)\n+ScanPoint::ScanPoint(float angle,\n+                     INT16& distance,\n+                     UINT8& reflectivity,\n+                     bool& valid_bit,\n+                     bool& infinite_bit,\n+                     bool& glare_bit,\n+                     bool& reflector_bit,\n+                     bool& contamination_bit,\n+                     bool& contamination_warning_bit)\n   : m_angle(angle)\n-  ,m_distance(distance)\n-  ,m_reflectivity(reflectivity)\n-  ,m_valid_bit(valid_bit)\n-  ,m_infinite_bit(infinite_bit)\n-  ,m_glare_bit(glare_bit)\n-  ,m_reflector_bit(reflector_bit)\n-  ,m_contamination_bit(contamination_bit)\n-  ,m_contamination_warning_bit(contamination_warning_bit)\n+  , m_distance(distance)\n+  , m_reflectivity(reflectivity)\n+  , m_valid_bit(valid_bit)\n+  , m_infinite_bit(infinite_bit)\n+  , m_glare_bit(glare_bit)\n+  , m_reflector_bit(reflector_bit)\n+  , m_contamination_bit(contamination_bit)\n+  , m_contamination_warning_bit(contamination_warning_bit)\n {\n-\n }\n \n float ScanPoint::getAngle() const\n@@ -99,6 +104,5 @@ bool ScanPoint::getContaminationWarningBit() const\n   return m_contamination_warning_bit;\n }\n \n-}\n-}\n-\n+} // namespace datastructure\n+} // namespace sick"
+        }
+      ]
+    },
+    {
+      "author": "chriseichmann",
+      "date": "2026-04-29T14:09:35Z",
+      "sha": "8bdf071df8f54ac29715c9f57e640b323456ae1b",
+      "message": "Added clang-format file\n\nSigned-off-by: Christian Eichmann <eichmann@fzi.de>",
+      "files_changed": 8,
+      "additions": 105,
+      "deletions": 13,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "bd45606457ae98ed074dc96334d3f0cda271d3af",
+          "filename": ".clang-format",
+          "status": "added",
+          "additions": 93,
+          "deletions": 0,
+          "changes": 93,
+          "blob_url": "https://github.com/SICKAG/sick_safetyscanners_base/blob/8bdf071df8f54ac29715c9f57e640b323456ae1b/.clang-format",
+          "raw_url": "https://github.com/SICKAG/sick_safetyscanners_base/raw/8bdf071df8f54ac29715c9f57e640b323456ae1b/.clang-format",
+          "contents_url": "https://api.github.com/repos/SICKAG/sick_safetyscanners_base/contents/.clang-format?ref=8bdf071df8f54ac29715c9f57e640b323456ae1b",
+          "patch": "@@ -0,0 +1,93 @@\n+---\n+AccessModifierOffset: -2\n+AlignAfterOpenBracket: Align\n+AlignConsecutiveAssignments: true\n+AlignConsecutiveDeclarations: false\n+AlignEscapedNewlines: Right\n+AlignOperands: true\n+AlignTrailingComments: true\n+AllowAllParametersOfDeclarationOnNextLine: true\n+AllowShortBlocksOnASingleLine: false\n+AllowShortCaseLabelsOnASingleLine: false\n+AllowShortFunctionsOnASingleLine: Inline\n+AllowShortIfStatementsOnASingleLine: false\n+AllowShortLoopsOnASingleLine: false\n+AlwaysBreakAfterDefinitionReturnType: None\n+AlwaysBreakAfterReturnType: None\n+AlwaysBreakBeforeMultilineStrings: false\n+AlwaysBreakTemplateDeclarations: true\n+BinPackArguments: false\n+BinPackParameters: false\n+BraceWrapping:\n+  AfterClass: true\n+  AfterControlStatement: true\n+  AfterEnum: true\n+  AfterFunction: true\n+  AfterNamespace: false\n+  AfterObjCDeclaration: false\n+  AfterStruct: true\n+  AfterUnion: true\n+  AfterExternBlock: true\n+  BeforeCatch: true\n+  BeforeElse: true\n+  IndentBraces: false\n+  SplitEmptyFunction: true\n+  SplitEmptyRecord: true\n+  SplitEmptyNamespace: true\n+BreakBeforeBinaryOperators: None\n+BreakBeforeBraces: Custom\n+BreakBeforeInheritanceComma: true\n+BreakBeforeTernaryOperators: true\n+BreakConstructorInitializers: BeforeComma\n+BreakStringLiterals: true\n+ColumnLimit: 100\n+CommentPragmas: \"^ IWYU pragma:\"\n+CompactNamespaces: false\n+ConstructorInitializerAllOnOneLineOrOnePerLine: false\n+ConstructorInitializerIndentWidth: 2\n+ContinuationIndentWidth: 2\n+Cpp11BracedListStyle: true\n+DerivePointerAlignment: false\n+DisableFormat: false\n+ExperimentalAutoDetectBinPacking: false\n+FixNamespaceComments: true\n+ForEachMacros: [foreach, Q_FOREACH, BOOST_FOREACH]\n+IncludeBlocks: Preserve\n+IndentCaseLabels: true\n+IndentPPDirectives: AfterHash\n+IndentWidth: 2\n+IndentWrappedFunctionNames: false\n+KeepEmptyLinesAtTheStartOfBlocks: false\n+Language: Cpp\n+MacroBlockBegin: \"\"\n+MacroBlockEnd: \"\"\n+MaxEmptyLinesToKeep: 2\n+NamespaceIndentation: None\n+ObjCBlockIndentWidth: 2\n+ObjCSpaceAfterProperty: false\n+ObjCSpaceBeforeProtocolList: true\n+PenaltyBreakAssignment: 2\n+PenaltyBreakBeforeFirstCallParameter: 19\n+PenaltyBreakComment: 300\n+PenaltyBreakFirstLessLess: 120\n+PenaltyBreakString: 1000\n+PenaltyExcessCharacter: 1000000\n+PenaltyReturnTypeOnItsOwnLine: 60\n+PointerAlignment: Left\n+ReflowComments: true\n+SortIncludes: true\n+SortUsingDeclarations: true\n+SpaceAfterCStyleCast: false\n+SpaceAfterTemplateKeyword: true\n+SpaceBeforeAssignmentOperators: true\n+SpaceBeforeParens: ControlStatements\n+SpaceInEmptyParentheses: false\n+SpacesBeforeTrailingComments: 1\n+SpacesInAngles: false\n+SpacesInContainerLiterals: true\n+SpacesInCStyleCastParentheses: false\n+SpacesInParentheses: false\n+SpacesInSquareBrackets: false\n+Standard: c++20\n+TabWidth: 2\n+UseTab: Never"
+        },
+        {
+          "sha": "7111dd78a3923eca13ec71b88e10ce5463d2c857",
+          "filename": ".gitignore",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/SICKAG/sick_safetyscanners_base/blob/8bdf071df8f54ac29715c9f57e640b323456ae1b/.gitignore",
+          "raw_url": "https://github.com/SICKAG/sick_safetyscanners_base/raw/8bdf071df8f54ac29715c9f57e640b323456ae1b/.gitignore",
+          "contents_url": "https://api.github.com/repos/SICKAG/sick_safetyscanners_base/contents/.gitignore?ref=8bdf071df8f54ac29715c9f57e640b323456ae1b",
+          "patch": "@@ -1,5 +1,4 @@\n *.swp\n-.clang-format\n .clang-tidy\n build/*\n installed/*"
+        },
+        {
+          "sha": "7edfa94c6e07521d9e01901f10e49fcf71256006",
+          "filename": "include/sick_safetyscanners_base/SickSafetyscanners.h",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/SICKAG/sick_safetyscanners_base/blob/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2FSickSafetyscanners.h",
+          "raw_url": "https://github.com/SICKAG/sick_safetyscanners_base/raw/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2FSickSafetyscanners.h",
+          "contents_url": "https://api.github.com/repos/SICKAG/sick_safetyscanners_base/contents/include%2Fsick_safetyscanners_base%2FSickSafetyscanners.h?ref=8bdf071df8f54ac29715c9f57e640b323456ae1b",
+          "patch": "@@ -80,8 +80,8 @@ class SickSafetyscannersBase\n    * \\brief Deleted default, copy and copy-assignment constructors.\n    *\n    */\n-  SickSafetyscannersBase()                              = delete;\n-  SickSafetyscannersBase(const SickSafetyscannersBase&) = delete;\n+  SickSafetyscannersBase()                                         = delete;\n+  SickSafetyscannersBase(const SickSafetyscannersBase&)            = delete;\n   SickSafetyscannersBase& operator=(const SickSafetyscannersBase&) = delete;\n \n   /*!\n@@ -298,8 +298,8 @@ class AsyncSickSafetyScanner final : public SickSafetyscannersBase\n    * \\brief Deleted default, copy and copy-assignment constructors.\n    *\n    */\n-  AsyncSickSafetyScanner()                              = delete;\n-  AsyncSickSafetyScanner(const AsyncSickSafetyScanner&) = delete;\n+  AsyncSickSafetyScanner()                                         = delete;\n+  AsyncSickSafetyScanner(const AsyncSickSafetyScanner&)            = delete;\n   AsyncSickSafetyScanner& operator=(const AsyncSickSafetyScanner&) = delete;\n \n   /*!"
+        },
+        {
+          "sha": "190d35880a555856a1490e35f0240d20147f9b94",
+          "filename": "include/sick_safetyscanners_base/cola2/Cola2Session.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/SICKAG/sick_safetyscanners_base/blob/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2Fcola2%2FCola2Session.h",
+          "raw_url": "https://github.com/SICKAG/sick_safetyscanners_base/raw/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2Fcola2%2FCola2Session.h",
+          "contents_url": "https://api.github.com/repos/SICKAG/sick_safetyscanners_base/contents/include%2Fsick_safetyscanners_base%2Fcola2%2FCola2Session.h?ref=8bdf071df8f54ac29715c9f57e640b323456ae1b",
+          "patch": "@@ -74,8 +74,8 @@ class Cola2Session\n   explicit Cola2Session(communication::TCPClientPtr tcp_client);\n \n   // Deleted default, copy and copy-assignment constructors.\n-  Cola2Session()                    = delete;\n-  Cola2Session(const Cola2Session&) = delete;\n+  Cola2Session()                               = delete;\n+  Cola2Session(const Cola2Session&)            = delete;\n   Cola2Session& operator=(const Cola2Session&) = delete;\n \n   /*!"
+        },
+        {
+          "sha": "efdea613e2fb7a110ea7805cc16f2b3750a54f54",
+          "filename": "include/sick_safetyscanners_base/communication/TCPClient.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/SICKAG/sick_safetyscanners_base/blob/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2Fcommunication%2FTCPClient.h",
+          "raw_url": "https://github.com/SICKAG/sick_safetyscanners_base/raw/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2Fcommunication%2FTCPClient.h",
+          "contents_url": "https://api.github.com/repos/SICKAG/sick_safetyscanners_base/contents/include%2Fsick_safetyscanners_base%2Fcommunication%2FTCPClient.h?ref=8bdf071df8f54ac29715c9f57e640b323456ae1b",
+          "patch": "@@ -60,8 +60,8 @@ class TCPClient\n    */\n   TCPClient(sick::types::ip_address_t server_ip, sick::types::port_t server_port);\n \n-  TCPClient()                 = delete;\n-  TCPClient(const TCPClient&) = delete;\n+  TCPClient()                            = delete;\n+  TCPClient(const TCPClient&)            = delete;\n   TCPClient& operator=(const TCPClient&) = delete;\n \n   /*!"
+        },
+        {
+          "sha": "d0c2f4763b3fea163fa039d6d2aa8ae61741862d",
+          "filename": "include/sick_safetyscanners_base/communication/UDPClient.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/SICKAG/sick_safetyscanners_base/blob/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2Fcommunication%2FUDPClient.h",
+          "raw_url": "https://github.com/SICKAG/sick_safetyscanners_base/raw/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2Fcommunication%2FUDPClient.h",
+          "contents_url": "https://api.github.com/repos/SICKAG/sick_safetyscanners_base/contents/include%2Fsick_safetyscanners_base%2Fcommunication%2FUDPClient.h?ref=8bdf071df8f54ac29715c9f57e640b323456ae1b",
+          "patch": "@@ -76,8 +76,8 @@ class UDPClient\n             boost::asio::ip::address_v4 host_ip,\n             boost::asio::ip::address_v4 interface_ip);\n \n-  UDPClient()                 = delete;\n-  UDPClient(const UDPClient&) = delete;\n+  UDPClient()                            = delete;\n+  UDPClient(const UDPClient&)            = delete;\n   UDPClient& operator=(const UDPClient&) = delete;\n \n   /*!"
+        },
+        {
+          "sha": "1e2193b17340766c5afafd4475f7ff922a461f0f",
+          "filename": "include/sick_safetyscanners_base/data_processing/TCPPacketMerger.h",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/SICKAG/sick_safetyscanners_base/blob/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2Fdata_processing%2FTCPPacketMerger.h",
+          "raw_url": "https://github.com/SICKAG/sick_safetyscanners_base/raw/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2Fdata_processing%2FTCPPacketMerger.h",
+          "contents_url": "https://api.github.com/repos/SICKAG/sick_safetyscanners_base/contents/include%2Fsick_safetyscanners_base%2Fdata_processing%2FTCPPacketMerger.h?ref=8bdf071df8f54ac29715c9f57e640b323456ae1b",
+          "patch": "@@ -56,7 +56,7 @@ class TCPPacketMerger\n    */\n   TCPPacketMerger() = delete;\n   TCPPacketMerger(std::size_t target_size);\n-  TCPPacketMerger(const TCPPacketMerger&) = delete;\n+  TCPPacketMerger(const TCPPacketMerger&)            = delete;\n   TCPPacketMerger& operator=(const TCPPacketMerger&) = delete;\n \n   /*!"
+        },
+        {
+          "sha": "af78709943ff89ba066ec813a6f76059fa7c0bda",
+          "filename": "include/sick_safetyscanners_base/experimental/flagset.h",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/SICKAG/sick_safetyscanners_base/blob/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2Fexperimental%2Fflagset.h",
+          "raw_url": "https://github.com/SICKAG/sick_safetyscanners_base/raw/8bdf071df8f54ac29715c9f57e640b323456ae1b/include%2Fsick_safetyscanners_base%2Fexperimental%2Fflagset.h",
+          "contents_url": "https://api.github.com/repos/SICKAG/sick_safetyscanners_base/contents/include%2Fsick_safetyscanners_base%2Fexperimental%2Fflagset.h?ref=8bdf071df8f54ac29715c9f57e640b323456ae1b",
+          "patch": "@@ -208,7 +208,7 @@ struct is_enum_that_contains_sentinel<T, decltype(static_cast<void>(T::_))> : st\n // Operator that combines two enumeration values into a flag_set only if the\n // enumeration contains the sentinel `_`.\n template <typename T>\n-typename std::enable_if<is_enum_that_contains_sentinel<T>::value, flag_set<T> >::type\n+typename std::enable_if<is_enum_that_contains_sentinel<T>::value, flag_set<T>>::type\n operator|(const T& lhs, const T& rhs)\n {\n   flag_set<T> fs;"
+        }
+      ]
+    },
+    {
+      "author": "schulze",
+      "date": "2020-02-20T14:45:03Z",
+      "sha": "4f2230a4d226d4d5eb0d759b4a4f8fe66a81ac18",
+      "message": "Added some basic custom exceptions within the sick namespace",
+      "files_changed": 1,
+      "additions": 56,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "fcf6cc94971aa60bddf4e0fec38bbf5f972e7df7",
+          "filename": "include/sick_safetyscanners_base/exceptions.h",
+          "status": "added",
+          "additions": 56,
+          "deletions": 0,
+          "changes": 56,
+          "blob_url": "https://github.com/SICKAG/sick_safetyscanners_base/blob/4f2230a4d226d4d5eb0d759b4a4f8fe66a81ac18/include%2Fsick_safetyscanners_base%2Fexceptions.h",
+          "raw_url": "https://github.com/SICKAG/sick_safetyscanners_base/raw/4f2230a4d226d4d5eb0d759b4a4f8fe66a81ac18/include%2Fsick_safetyscanners_base%2Fexceptions.h",
+          "contents_url": "https://api.github.com/repos/SICKAG/sick_safetyscanners_base/contents/include%2Fsick_safetyscanners_base%2Fexceptions.h?ref=4f2230a4d226d4d5eb0d759b4a4f8fe66a81ac18",
+          "patch": "@@ -0,0 +1,56 @@\n+#ifndef SICK_SAFETYSCANNERS_BASE_EXCEPTIONS_H\n+#define SICK_SAFETYSCANNERS_BASE_EXCEPTIONS_H\n+\n+#include <exception>\n+#include <stdexcept>\n+#include <sstream>\n+#include <chrono>\n+\n+namespace sick\n+{\n+class error : public std::runtime_error\n+{\n+public:\n+    explicit error() : runtime_error(\"\"){};\n+    explicit error(const std::string &what_arg) : std::runtime_error(what_arg){};\n+    explicit error(const char *what_arg) : std::runtime_error(what_arg){};\n+\n+    virtual ~error() = default;\n+};\n+\n+class configuration_error : public error\n+{\n+public:\n+    explicit configuration_error() : error(\"\"){};\n+    explicit configuration_error(const std::string &what_arg) : error(what_arg){};\n+    explicit configuration_error(const char *what_arg) : error(what_arg){};\n+};\n+\n+class unsupported_device : public error\n+{\n+public:\n+    explicit unsupported_device() : error(\"\"){};\n+    explicit unsupported_device(const std::string &msg) : error(msg){};\n+};\n+\n+class timeout_error : public error\n+{\n+public:\n+    explicit timeout_error() = delete;\n+    explicit timeout_error(const std::string &msg, timeval timeout) : error(msg)\n+    {\n+        std::stringstream ss;\n+        ss << msg << \" (timeout was set to \" << timeout.tv_sec + timeout.tv_usec * 1e-6 << \" sec)\";\n+        msg_ = ss.str();\n+    }\n+\n+    virtual const char *what() const noexcept override\n+    {\n+        return msg_.c_str();\n+    }\n+\n+private:\n+    std::string msg_;\n+};\n+} // namespace sick\n+#endif // ifndef SICK_SAFETYSCANNERS_BASE_EXCEPTIONS_H\n\\ No newline at end of file"
         }
       ]
     }

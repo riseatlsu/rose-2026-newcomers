@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:20:33Z",
+    "fetched_at": "2026-09-24T14:50:16Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "eclipse-iceoryx",
-    "repo": "iceoryx"
+    "repo": "iceoryx",
+    "refreshed_at": "2026-09-24T14:50:16Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -17141,6 +17143,90 @@
           "raw_url": "https://github.com/eclipse-iceoryx/iceoryx/raw/ea4018918f3752f8c9ee5e48fb08626bbfc5a39e/.github%2FISSUE_TEMPLATE%2Ffeature_request.md",
           "contents_url": "https://api.github.com/repos/eclipse-iceoryx/iceoryx/contents/.github%2FISSUE_TEMPLATE%2Ffeature_request.md?ref=ea4018918f3752f8c9ee5e48fb08626bbfc5a39e",
           "patch": "@@ -0,0 +1,16 @@\n+---\n+name: Feature request\n+about: Suggest an idea for this project\n+title: ''\n+labels: ''\n+assignees: ''\n+\n+---\n+\n+## Brief feature description\n+\n+Please describe in a few sentences what should be implemented\n+\n+## Detailed information\n+\n+E.g. a list of pros and cons of different considerations and how iceoryx and its user could benefit from it"
+        }
+      ]
+    },
+    {
+      "author": "xiangguomin",
+      "date": "2026-04-02T17:03:15Z",
+      "sha": "67a9d89bf6cf4fa943f52b5a2d6211302b2e82c7",
+      "message": "iox-#2513 Increase MaxNumberOfGroups from 888 to 1024",
+      "files_changed": 3,
+      "additions": 9,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "9d24e0ac75b495f3f5a6e67a3123b12595d98bb9",
+          "filename": "doc/aspice_swe3_4/swe_docu_guidelines.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/eclipse-iceoryx/iceoryx/blob/67a9d89bf6cf4fa943f52b5a2d6211302b2e82c7/doc%2Faspice_swe3_4%2Fswe_docu_guidelines.md",
+          "raw_url": "https://github.com/eclipse-iceoryx/iceoryx/raw/67a9d89bf6cf4fa943f52b5a2d6211302b2e82c7/doc%2Faspice_swe3_4%2Fswe_docu_guidelines.md",
+          "contents_url": "https://api.github.com/repos/eclipse-iceoryx/iceoryx/contents/doc%2Faspice_swe3_4%2Fswe_docu_guidelines.md?ref=67a9d89bf6cf4fa943f52b5a2d6211302b2e82c7",
+          "patch": "@@ -1,4 +1,4 @@\n-# [ASPICE](http://www.automotivespice.com/) example [WIP]\n+# [ASPICE](https://vda-qmc.de/en/automotive-spice/) example [WIP]\n \n ## Purpose\n "
+        },
+        {
+          "sha": "fcfa1e385b565311b9d5fad46ba8b7ec46bf8160",
+          "filename": "doc/website/release-notes/iceoryx-unreleased.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/eclipse-iceoryx/iceoryx/blob/67a9d89bf6cf4fa943f52b5a2d6211302b2e82c7/doc%2Fwebsite%2Frelease-notes%2Ficeoryx-unreleased.md",
+          "raw_url": "https://github.com/eclipse-iceoryx/iceoryx/raw/67a9d89bf6cf4fa943f52b5a2d6211302b2e82c7/doc%2Fwebsite%2Frelease-notes%2Ficeoryx-unreleased.md",
+          "contents_url": "https://api.github.com/repos/eclipse-iceoryx/iceoryx/contents/doc%2Fwebsite%2Frelease-notes%2Ficeoryx-unreleased.md?ref=67a9d89bf6cf4fa943f52b5a2d6211302b2e82c7",
+          "patch": "@@ -161,6 +161,7 @@\n - Fix chunk management race condition causing failed management allocation [#2440](https://github.com/eclipse-iceoryx/iceoryx/issues/2440)\n - Fix compile error with GCC 8 [#2480](https://github.com/eclipse-iceoryx/iceoryx/issues/2480)\n - Fix cmake cache inconsistency [#2485](https://github.com/eclipse-iceoryx/iceoryx/issues/2485)\n+- Increase `PosixUser::MAX_NUMBER_OF_GROUPS` from 888 to 1024 to support systems with many supplementary groups [#2513](https://github.com/eclipse-iceoryx/iceoryx/issues/2513)\n \n **Refactoring:**\n "
+        },
+        {
+          "sha": "4acfbd68e9b0a8291e5eaf93952d9f5c638ae2ba",
+          "filename": "iceoryx_hoofs/posix/auth/include/iox/posix_user.hpp",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 1,
+          "changes": 8,
+          "blob_url": "https://github.com/eclipse-iceoryx/iceoryx/blob/67a9d89bf6cf4fa943f52b5a2d6211302b2e82c7/iceoryx_hoofs%2Fposix%2Fauth%2Finclude%2Fiox%2Fposix_user.hpp",
+          "raw_url": "https://github.com/eclipse-iceoryx/iceoryx/raw/67a9d89bf6cf4fa943f52b5a2d6211302b2e82c7/iceoryx_hoofs%2Fposix%2Fauth%2Finclude%2Fiox%2Fposix_user.hpp",
+          "contents_url": "https://api.github.com/repos/eclipse-iceoryx/iceoryx/contents/iceoryx_hoofs%2Fposix%2Fauth%2Finclude%2Fiox%2Fposix_user.hpp?ref=67a9d89bf6cf4fa943f52b5a2d6211302b2e82c7",
+          "patch": "@@ -31,7 +31,13 @@ namespace iox\n class PosixUser\n {\n   public:\n-    static constexpr uint64_t MAX_NUMBER_OF_GROUPS = 888;\n+    // Increase from 888 to 1024 to support systems with many supplementary groups\n+    // (e.g. Nvidia Tegra boards where `id -G | wc -w` returns 1000+).\n+    // When the group count exceeds MAX_NUMBER_OF_GROUPS, iox_getgrouplist fails\n+    // with \"Could not obtain group list\", causing RouDi to deny the node a\n+    // writable SHM segment, which crashes the node with:\n+    //   POSH__RUNTIME_NO_WRITABLE_SHM_SEGMENT / EXPECTS_ENSURES_FAILED\n+    static constexpr uint64_t MAX_NUMBER_OF_GROUPS = 1024;\n     using groupVector_t = vector<PosixGroup, MAX_NUMBER_OF_GROUPS>;\n \n     using userName_t = string<platform::MAX_USER_NAME_LENGTH>;"
+        }
+      ]
+    },
+    {
+      "author": "Nikolai Morin",
+      "date": "2022-10-12T14:07:59Z",
+      "sha": "298f29597eb0a89fdd552430e402a116f73b1db8",
+      "message": "iox-#1725 Add refcounting to the PoshRuntime\n\nThis uses manual creation and destruction of the runtime, like in the nifty counter idiom.\nHowever, unlike the nifty counter idiom, the scope guard object is not a global static variable,\nbut a local static, so that the factory can be set before the runtime is created.\n\nSigned-off-by: Nikolai Morin <nikolai.morin@apex.ai>",
+      "files_changed": 2,
+      "additions": 42,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "71b553ac04471bafe7a4ee4a4751a51d4b7099a3",
+          "filename": "iceoryx_posh/include/iceoryx_posh/runtime/posh_runtime.hpp",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "blob_url": "https://github.com/eclipse-iceoryx/iceoryx/blob/298f29597eb0a89fdd552430e402a116f73b1db8/iceoryx_posh%2Finclude%2Ficeoryx_posh%2Fruntime%2Fposh_runtime.hpp",
+          "raw_url": "https://github.com/eclipse-iceoryx/iceoryx/raw/298f29597eb0a89fdd552430e402a116f73b1db8/iceoryx_posh%2Finclude%2Ficeoryx_posh%2Fruntime%2Fposh_runtime.hpp",
+          "contents_url": "https://api.github.com/repos/eclipse-iceoryx/iceoryx/contents/iceoryx_posh%2Finclude%2Ficeoryx_posh%2Fruntime%2Fposh_runtime.hpp?ref=298f29597eb0a89fdd552430e402a116f73b1db8",
+          "patch": "@@ -18,6 +18,7 @@\n #define IOX_POSH_RUNTIME_POSH_RUNTIME_HPP\n \n #include \"iceoryx_hoofs/cxx/optional.hpp\"\n+#include \"iceoryx_hoofs/cxx/scope_guard.hpp\"\n #include \"iceoryx_posh/capro/service_description.hpp\"\n #include \"iceoryx_posh/iceoryx_posh_types.hpp\"\n #include \"iceoryx_posh/internal/popo/building_blocks/condition_variable_data.hpp\"\n@@ -71,6 +72,17 @@ class PoshRuntime\n     /// @return active runtime\n     static PoshRuntime& initRuntime(const RuntimeName_t& name) noexcept;\n \n+    /// @brief provides an object to extend the lifetime of the runtime\n+    /// @details While the PoshRuntime has static lifetime, it may not live long enough\n+    ///          when other static variables depend, possibly indirectly, on the PoshRuntime.\n+    ///          This is why its lifetime can be extended with this refcounting mechanism.\n+    ///          Those other static variables should store a lifetime participant object as a\n+    ///          static variable in the same translation unit before itself, to ensure that the\n+    ///          lifetime participant and thus the PoshRuntime lives long enough.\n+    ///\n+    /// @return an opaque RAII object\n+    static cxx::ScopeGuard getLifetimeParticipant() noexcept;\n+\n     /// @brief get the name that was used to register with RouDi\n     /// @return name of the registered application\n     RuntimeName_t getInstanceName() const noexcept;"
+        },
+        {
+          "sha": "955fc02a17ea5fb2a59c9957d5a8c3532ff63102",
+          "filename": "iceoryx_posh/source/runtime/posh_runtime.cpp",
+          "status": "modified",
+          "additions": 30,
+          "deletions": 2,
+          "changes": 32,
+          "blob_url": "https://github.com/eclipse-iceoryx/iceoryx/blob/298f29597eb0a89fdd552430e402a116f73b1db8/iceoryx_posh%2Fsource%2Fruntime%2Fposh_runtime.cpp",
+          "raw_url": "https://github.com/eclipse-iceoryx/iceoryx/raw/298f29597eb0a89fdd552430e402a116f73b1db8/iceoryx_posh%2Fsource%2Fruntime%2Fposh_runtime.cpp",
+          "contents_url": "https://api.github.com/repos/eclipse-iceoryx/iceoryx/contents/iceoryx_posh%2Fsource%2Fruntime%2Fposh_runtime.cpp?ref=298f29597eb0a89fdd552430e402a116f73b1db8",
+          "patch": "@@ -21,11 +21,20 @@\n #include \"iceoryx_posh/internal/runtime/posh_runtime_impl.hpp\"\n \n #include <cstdint>\n+#include <new>\n+#include <type_traits>\n \n namespace iox\n {\n namespace runtime\n {\n+\n+// A refcount for use in getLifetimeParticipant().\n+static int refcount;\n+// Track whether the refcount lifetime mechanism is used by this particular\n+// implementation of the abstract PoshRuntime class.\n+static bool manual_lifetime_management = false;\n+\n PoshRuntime::factory_t& PoshRuntime::getRuntimeFactory() noexcept\n {\n     static factory_t runtimeFactory = PoshRuntimeImpl::defaultRuntimeFactory;\n@@ -47,8 +56,13 @@ void PoshRuntime::setRuntimeFactory(const factory_t& factory) noexcept\n \n PoshRuntime& PoshRuntime::defaultRuntimeFactory(cxx::optional<const RuntimeName_t*> name) noexcept\n {\n-    static PoshRuntimeImpl instance(name);\n-    return instance;\n+    static typename std::aligned_storage<sizeof(PoshRuntimeImpl), alignof(PoshRuntimeImpl)>::type buf;\n+    static cxx::ScopeGuard ltp = [](auto name){\n+        new(&buf) PoshRuntimeImpl(name);\n+        manual_lifetime_management = true;\n+        return getLifetimeParticipant();\n+    }(name);\n+    return reinterpret_cast<PoshRuntimeImpl&>(buf);\n }\n \n // singleton access\n@@ -67,6 +81,20 @@ PoshRuntime& PoshRuntime::getInstance(cxx::optional<const RuntimeName_t*> name)\n     return getRuntimeFactory()(name);\n }\n \n+cxx::ScopeGuard PoshRuntime::getLifetimeParticipant() noexcept\n+{\n+    return cxx::ScopeGuard(\n+        [](){\n+            ++refcount;\n+        },\n+        [](){\n+            if (0 == --refcount && manual_lifetime_management) {\n+                getInstance().~PoshRuntime();\n+            }\n+        }\n+    );\n+}\n+\n PoshRuntime::PoshRuntime(cxx::optional<const RuntimeName_t*> name) noexcept\n     : m_appName(verifyInstanceName(name))\n {"
         }
       ]
     }

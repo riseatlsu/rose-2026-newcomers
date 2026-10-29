@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:16:06Z",
+    "fetched_at": "2026-09-24T14:51:22Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros",
-    "repo": "resource_retriever"
+    "repo": "resource_retriever",
+    "refreshed_at": "2026-09-24T14:51:22Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1215,6 +1217,90 @@
           "raw_url": "https://github.com/ros/resource_retriever/raw/725c377df2450c8ab363fcaabc50f2e873c000f5/test%2Ftest.txt",
           "contents_url": "https://api.github.com/repos/ros/resource_retriever/contents/test%2Ftest.txt?ref=725c377df2450c8ab363fcaabc50f2e873c000f5",
           "patch": "@@ -0,0 +1 @@\n+A\n\\ No newline at end of file"
+        }
+      ]
+    },
+    {
+      "author": "InvincibleRMC",
+      "date": "2026-03-09T14:24:39Z",
+      "sha": "a57e1c31885c15f8c1642c0b8d44ec2c3e6dd643",
+      "message": "Delete resource_retriever/setup.py (#120)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>",
+      "files_changed": 1,
+      "additions": 0,
+      "deletions": 10,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "d685358da52fdb42ae51c00b992b9027234ad611",
+          "filename": "resource_retriever/setup.py",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 10,
+          "changes": 10,
+          "blob_url": "https://github.com/ros/resource_retriever/blob/50774cf752fe27b63ae1a9b88b13e142ec0206ce/resource_retriever%2Fsetup.py",
+          "raw_url": "https://github.com/ros/resource_retriever/raw/50774cf752fe27b63ae1a9b88b13e142ec0206ce/resource_retriever%2Fsetup.py",
+          "contents_url": "https://api.github.com/repos/ros/resource_retriever/contents/resource_retriever%2Fsetup.py?ref=50774cf752fe27b63ae1a9b88b13e142ec0206ce",
+          "patch": "@@ -1,10 +0,0 @@\n-from distutils.core import setup\n-\n-from catkin_pkg.python_setup import generate_distutils_setup\n-\n-d = generate_distutils_setup()\n-d['packages'] = ['resource_retriever']\n-d['scripts'] = []\n-d['package_dir'] = {'': 'src'}\n-\n-setup(**d)"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2024-04-12T15:14:13Z",
+      "sha": "b0c989d446350f667921536fd41844c7e4fe5f0d",
+      "message": "Revert \"Stop using python_cmake_module. (#90)\" (#93)\n\nThis reverts commit 5f4f2c0df0b6c325b5b9bc8462369d56c07e9f4b.\r\n\r\nSigned-off-by: Michael Carroll <mjcarroll@intrinsic.ai>",
+      "files_changed": 2,
+      "additions": 14,
+      "deletions": 0,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "b6b95025e0ecfe6b664805fc3262e71e41e8ccda",
+          "filename": "resource_retriever/CMakeLists.txt",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "blob_url": "https://github.com/ros/resource_retriever/blob/b0c989d446350f667921536fd41844c7e4fe5f0d/resource_retriever%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros/resource_retriever/raw/b0c989d446350f667921536fd41844c7e4fe5f0d/resource_retriever%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros/resource_retriever/contents/resource_retriever%2FCMakeLists.txt?ref=b0c989d446350f667921536fd41844c7e4fe5f0d",
+          "patch": "@@ -58,12 +58,25 @@ if(BUILD_TESTING)\n   ament_add_gtest(${PROJECT_NAME}_test test/test.cpp)\n   target_link_libraries(${PROJECT_NAME}_test ${PROJECT_NAME})\n \n+  # Python test\n+  # Provides PYTHON_EXECUTABLE_DEBUG\n+  find_package(python_cmake_module REQUIRED)\n+  find_package(PythonExtra REQUIRED)\n+\n+  set(_PYTHON_EXECUTABLE \"${PYTHON_EXECUTABLE}\")\n+  if(WIN32 AND CMAKE_BUILD_TYPE STREQUAL \"Debug\")\n+    set(PYTHON_EXECUTABLE \"${PYTHON_EXECUTABLE_DEBUG}\")\n+  endif()\n+\n   find_package(ament_cmake_pytest REQUIRED)\n   ament_add_pytest_test(resource_retriever_python_test test/test.py\n+    PYTHON_EXECUTABLE \"${PYTHON_EXECUTABLE}\"\n     APPEND_ENV PYTHONPATH=${CMAKE_CURRENT_BINARY_DIR}\n     TIMEOUT 60\n   )\n \n+  set(PYTHON_EXECUTABLE \"${_PYTHON_EXECUTABLE}\")\n+\n   install(\n     FILES test/test.txt\n     DESTINATION share/${PROJECT_NAME}/test"
+        },
+        {
+          "sha": "843fa819445237b4d2803c6b7505e0fcc471ec17",
+          "filename": "resource_retriever/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros/resource_retriever/blob/b0c989d446350f667921536fd41844c7e4fe5f0d/resource_retriever%2Fpackage.xml",
+          "raw_url": "https://github.com/ros/resource_retriever/raw/b0c989d446350f667921536fd41844c7e4fe5f0d/resource_retriever%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros/resource_retriever/contents/resource_retriever%2Fpackage.xml?ref=b0c989d446350f667921536fd41844c7e4fe5f0d",
+          "patch": "@@ -34,6 +34,7 @@\n   <test_depend>ament_lint_auto</test_depend>\n   <test_depend>ament_lint_common</test_depend>\n   <test_depend>python3-pytest</test_depend>\n+  <test_depend>python_cmake_module</test_depend>\n \n   <export>\n     <build_type>ament_cmake</build_type>"
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2016-05-23T16:22:38Z",
+      "sha": "3a0ddefa5c053e0491c9411b849a978668f6306d",
+      "message": "Merge pull request #4 from DLu/kinetic-devel\n\nAdd c++11 flag",
+      "files_changed": 1,
+      "additions": 5,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "43ee3e1646ad15516452692e7b9956c2cef07647",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros/resource_retriever/blob/3a0ddefa5c053e0491c9411b849a978668f6306d/CMakeLists.txt",
+          "raw_url": "https://github.com/ros/resource_retriever/raw/3a0ddefa5c053e0491c9411b849a978668f6306d/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros/resource_retriever/contents/CMakeLists.txt?ref=3a0ddefa5c053e0491c9411b849a978668f6306d",
+          "patch": "@@ -12,6 +12,11 @@ catkin_package(\n include_directories(include)\n \n find_package(catkin REQUIRED COMPONENTS rosconsole roslib)\n+\n+\n+set(CMAKE_CXX_FLAGS ${CMAKE_CXX_FLAGS} \" -std=c++11\")\n+\n+\n include_directories(${catkin_INCLUDE_DIRS})\n link_directories(${catkin_LIBRARY_DIRS})\n "
         }
       ]
     }

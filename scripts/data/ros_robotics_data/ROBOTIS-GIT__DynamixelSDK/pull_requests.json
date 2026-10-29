@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T07:15:26Z",
+    "fetched_at": "2026-10-12T15:15:11Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ROBOTIS-GIT",
@@ -9,12 +9,172 @@
   },
   "data": [
     {
+      "id": 4650072810,
+      "number": 698,
+      "state": "open",
+      "title": "fix(c): prevent heap buffer overflow on Protocol 2.0 byte stuffing and fix dangling pointer in readTx2",
+      "created_at": "2026-09-26T22:21:24Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "gian-didom-emovo"
+    },
+    {
+      "id": 4522567370,
+      "number": 697,
+      "state": "closed",
+      "title": "Bump 4.1.0",
+      "created_at": "2026-09-14T03:31:01Z",
+      "closed_at": "2026-09-14T04:08:54Z",
+      "merged_at": "2026-09-14T04:08:54Z",
+      "user": "GyuH13"
+    },
+    {
+      "id": 4522566328,
+      "number": 696,
+      "state": "closed",
+      "title": "Bump 4.1.0",
+      "created_at": "2026-09-14T03:30:44Z",
+      "closed_at": "2026-09-14T04:08:37Z",
+      "merged_at": "2026-09-14T04:08:37Z",
+      "user": "GyuH13"
+    },
+    {
+      "id": 4383377588,
+      "number": 695,
+      "state": "closed",
+      "title": "Add Kotoba language binding (Protocol 2.0 codec)",
+      "created_at": "2026-08-28T09:09:43Z",
+      "closed_at": "2026-08-30T13:30:12Z",
+      "merged_at": null,
+      "user": "com-junkawasaki"
+    },
+    {
+      "id": 4362561835,
+      "number": 694,
+      "state": "closed",
+      "title": "Fix busy loop in rxpacket and support baudrates over 230400 in MacOS",
+      "created_at": "2026-08-25T23:13:28Z",
+      "closed_at": "2026-09-14T03:17:23Z",
+      "merged_at": "2026-09-14T03:17:23Z",
+      "user": "GyuH13"
+    },
+    {
+      "id": 4234968027,
+      "number": 693,
+      "state": "open",
+      "title": "Fix C port allocation for multiple concurrent devices",
+      "created_at": "2026-08-08T15:09:44Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Daniiiil1"
+    },
+    {
+      "id": 3989583273,
+      "number": 689,
+      "state": "open",
+      "title": "Fix configuration of Linux serial ports",
+      "created_at": "2026-07-04T05:08:03Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "MrOCW"
+    },
+    {
+      "id": 3989559218,
+      "number": 688,
+      "state": "closed",
+      "title": "Fix configuration of Linux serial ports",
+      "created_at": "2026-07-04T04:54:55Z",
+      "closed_at": "2026-07-04T05:01:24Z",
+      "merged_at": null,
+      "user": "MrOCW"
+    },
+    {
+      "id": 3945347432,
+      "number": 687,
+      "state": "closed",
+      "title": "Avoid setuptools egg metadata in ROS build",
+      "created_at": "2026-06-26T23:01:47Z",
+      "closed_at": "2026-06-26T23:02:20Z",
+      "merged_at": null,
+      "user": "moorage"
+    },
+    {
+      "id": 3634034863,
+      "number": 684,
+      "state": "closed",
+      "title": "BUMP 4.0.5",
+      "created_at": "2026-05-06T02:06:58Z",
+      "closed_at": "2026-05-06T02:14:59Z",
+      "merged_at": "2026-05-06T02:14:59Z",
+      "user": "GyuH13"
+    },
+    {
+      "id": 3634033714,
+      "number": 683,
+      "state": "closed",
+      "title": "BUMP 4.0.5",
+      "created_at": "2026-05-06T02:06:33Z",
+      "closed_at": "2026-05-06T02:15:13Z",
+      "merged_at": "2026-05-06T02:15:13Z",
+      "user": "GyuH13"
+    },
+    {
+      "id": 3634004159,
+      "number": 682,
+      "state": "closed",
+      "title": "fix python porthandler bug",
+      "created_at": "2026-05-06T01:57:21Z",
+      "closed_at": "2026-05-06T02:05:26Z",
+      "merged_at": "2026-05-06T02:05:26Z",
+      "user": "GyuH13"
+    },
+    {
+      "id": 3521972035,
+      "number": 681,
+      "state": "open",
+      "title": "Dynamixel SDK cpp RAII updates",
+      "created_at": "2026-04-13T09:14:23Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "GyuH13"
+    },
+    {
+      "id": 3480661964,
+      "number": 679,
+      "state": "closed",
+      "title": "BUMP 4.0.4",
+      "created_at": "2026-04-02T06:35:12Z",
+      "closed_at": "2026-04-02T06:51:48Z",
+      "merged_at": "2026-04-02T06:51:48Z",
+      "user": "GyuH13"
+    },
+    {
+      "id": 3480660381,
+      "number": 678,
+      "state": "closed",
+      "title": "BUMP 4.0.4",
+      "created_at": "2026-04-02T06:34:48Z",
+      "closed_at": "2026-04-02T06:51:28Z",
+      "merged_at": "2026-04-02T06:51:28Z",
+      "user": "GyuH13"
+    },
+    {
+      "id": 3455775554,
+      "number": 677,
+      "state": "closed",
+      "title": "Fix build issues in C and add CMake support.",
+      "created_at": "2026-03-27T08:34:16Z",
+      "closed_at": "2026-04-02T06:27:45Z",
+      "merged_at": "2026-04-02T06:27:45Z",
+      "user": "GyuH13"
+    },
+    {
       "id": 3193495803,
       "number": 676,
-      "state": "open",
+      "state": "closed",
       "title": "Feature unified smart factory",
       "created_at": "2026-01-21T02:12:19Z",
-      "closed_at": null,
+      "closed_at": "2026-03-27T08:06:40Z",
       "merged_at": null,
       "user": "ROBOTIS-zerom"
     },

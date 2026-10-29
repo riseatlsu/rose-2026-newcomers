@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-03T20:33:16Z",
+    "fetched_at": "2026-10-12T15:06:51Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "husarion",
@@ -8,6 +8,336 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4675427318,
+      "number": 200,
+      "state": "closed",
+      "title": "Clamp near-limit MoveIt start states onto the joint limits",
+      "created_at": "2026-09-29T09:45:22Z",
+      "closed_at": "2026-09-29T10:34:15Z",
+      "merged_at": "2026-09-29T10:34:15Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4674786379,
+      "number": 199,
+      "state": "closed",
+      "title": "Arm on its own controller_manager (HW + sim), full MoveIt model",
+      "created_at": "2026-09-29T08:45:09Z",
+      "closed_at": "2026-09-29T09:48:16Z",
+      "merged_at": "2026-09-29T09:48:16Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4674314202,
+      "number": 198,
+      "state": "closed",
+      "title": "Throttle battery alert to once per interval, ignore 0%",
+      "created_at": "2026-09-29T07:58:30Z",
+      "closed_at": "2026-09-29T08:22:04Z",
+      "merged_at": "2026-09-29T08:22:04Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4546620231,
+      "number": 197,
+      "state": "closed",
+      "title": "Add TODO for leading-slash namespace support",
+      "created_at": "2026-09-16T10:34:19Z",
+      "closed_at": "2026-09-29T09:51:46Z",
+      "merged_at": null,
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4507289570,
+      "number": 196,
+      "state": "closed",
+      "title": "Run the Dynamixel hardware component asynchronously",
+      "created_at": "2026-09-11T15:25:51Z",
+      "closed_at": "2026-09-11T20:07:26Z",
+      "merged_at": "2026-09-11T20:07:26Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4464648339,
+      "number": 195,
+      "state": "closed",
+      "title": "Auto-detect ALSA device and re-enable battery_alert",
+      "created_at": "2026-09-07T13:24:48Z",
+      "closed_at": "2026-09-07T13:37:57Z",
+      "merged_at": "2026-09-07T13:37:57Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4368069657,
+      "number": 194,
+      "state": "closed",
+      "title": "Add ROSbot 3 pro config + move camera_mount to custom yaml component",
+      "created_at": "2026-08-26T14:32:18Z",
+      "closed_at": "2026-08-26T15:22:42Z",
+      "merged_at": "2026-08-26T15:22:42Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4294697957,
+      "number": 193,
+      "state": "closed",
+      "title": "moveit_servo: cut collision-check CPU cost, fix config_dir gap",
+      "created_at": "2026-08-17T08:49:13Z",
+      "closed_at": "2026-08-17T09:32:16Z",
+      "merged_at": "2026-08-17T09:32:16Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4272727042,
+      "number": 192,
+      "state": "closed",
+      "title": "Add ZED Mini + MAN01 bracket mount to manipulation_pro",
+      "created_at": "2026-08-13T15:54:55Z",
+      "closed_at": "2026-08-13T15:55:43Z",
+      "merged_at": "2026-08-13T15:55:43Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4269392737,
+      "number": 191,
+      "state": "closed",
+      "title": "Bump asset_server, harden its download, default to C++17",
+      "created_at": "2026-08-13T08:25:36Z",
+      "closed_at": "2026-08-13T08:38:57Z",
+      "merged_at": "2026-08-13T08:38:57Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4261777849,
+      "number": 190,
+      "state": "closed",
+      "title": "Compose tf_namespace_bridge with robot_state_publisher",
+      "created_at": "2026-08-12T11:24:53Z",
+      "closed_at": "2026-08-12T13:46:07Z",
+      "merged_at": "2026-08-12T13:46:07Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4260293733,
+      "number": 189,
+      "state": "closed",
+      "title": "Restore vendored stb_image.h and the controllers pin rationale",
+      "created_at": "2026-08-12T07:57:07Z",
+      "closed_at": "2026-08-12T08:08:49Z",
+      "merged_at": "2026-08-12T08:08:49Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4251539122,
+      "number": 188,
+      "state": "closed",
+      "title": "Velocity source arbitration (twist_mux_controller) + LED strip rework",
+      "created_at": "2026-08-11T08:35:30Z",
+      "closed_at": "2026-08-11T11:00:17Z",
+      "merged_at": "2026-08-11T11:00:17Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 4116668649,
+      "number": 187,
+      "state": "closed",
+      "title": "Run husarion_asset_server in the driver launch, not a separate daemon",
+      "created_at": "2026-07-23T12:53:14Z",
+      "closed_at": "2026-07-23T13:05:14Z",
+      "merged_at": "2026-07-23T13:05:14Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3887293764,
+      "number": 186,
+      "state": "closed",
+      "title": "fix (AVDRPOC 14): run robot with joy",
+      "created_at": "2026-06-17T23:00:32Z",
+      "closed_at": "2026-06-17T23:01:36Z",
+      "merged_at": null,
+      "user": "richamilton"
+    },
+    {
+      "id": 3867754502,
+      "number": 185,
+      "state": "closed",
+      "title": "Tidy ROS_API package list + rosbot_mavlink_bridge dep",
+      "created_at": "2026-06-15T12:34:14Z",
+      "closed_at": "2026-06-15T12:35:00Z",
+      "merged_at": "2026-06-15T12:35:00Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3867403092,
+      "number": 184,
+      "state": "closed",
+      "title": "Adopt custom component: bump dep + link docs in configs",
+      "created_at": "2026-06-15T11:37:00Z",
+      "closed_at": "2026-06-15T12:25:16Z",
+      "merged_at": "2026-06-15T12:25:16Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3829642408,
+      "number": 183,
+      "state": "closed",
+      "title": "Exit non-zero when firmware flashing fails",
+      "created_at": "2026-06-09T07:28:32Z",
+      "closed_at": "2026-06-09T07:32:09Z",
+      "merged_at": "2026-06-09T07:32:09Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3768297262,
+      "number": 182,
+      "state": "closed",
+      "title": "Add contract test for C++ led_strip nodes",
+      "created_at": "2026-05-29T10:39:03Z",
+      "closed_at": "2026-05-29T10:46:41Z",
+      "merged_at": "2026-05-29T10:46:41Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3767408091,
+      "number": 181,
+      "state": "closed",
+      "title": "Pin console log format; migrate LED-strip nodes to C++",
+      "created_at": "2026-05-29T07:53:48Z",
+      "closed_at": "2026-05-29T07:54:10Z",
+      "merged_at": "2026-05-29T07:54:10Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3762164344,
+      "number": 180,
+      "state": "closed",
+      "title": "Drop laser_filter; reliable FTDI USB firmware flashing",
+      "created_at": "2026-05-28T13:07:36Z",
+      "closed_at": "2026-05-28T14:03:21Z",
+      "merged_at": "2026-05-28T14:03:21Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3754714858,
+      "number": 179,
+      "state": "open",
+      "title": "feat: bloom release workflow + bridge exec_depend",
+      "created_at": "2026-05-27T11:20:18Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3742424253,
+      "number": 178,
+      "state": "closed",
+      "title": "automerge: trigger on `unlabeled` so removing block-automerge takes effect",
+      "created_at": "2026-05-25T14:01:52Z",
+      "closed_at": "2026-05-25T14:03:32Z",
+      "merged_at": "2026-05-25T14:03:32Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3742255322,
+      "number": 177,
+      "state": "closed",
+      "title": "Add rosbot-firmware to vcs + auto-merge for firmware bumps",
+      "created_at": "2026-05-25T13:29:34Z",
+      "closed_at": "2026-05-25T13:40:44Z",
+      "merged_at": "2026-05-25T13:40:44Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3742133631,
+      "number": 176,
+      "state": "closed",
+      "title": "Add justfile dev helpers",
+      "created_at": "2026-05-25T13:04:55Z",
+      "closed_at": "2026-05-25T13:05:41Z",
+      "merged_at": "2026-05-25T13:05:41Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3741862187,
+      "number": 175,
+      "state": "closed",
+      "title": "Add MAVLink backend alongside micro-ROS (runtime-switch firmware)",
+      "created_at": "2026-05-25T12:08:47Z",
+      "closed_at": "2026-05-27T07:51:12Z",
+      "merged_at": "2026-05-27T07:51:11Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3731089631,
+      "number": 174,
+      "state": "closed",
+      "title": "configure_robot --backend + link_layer → backend launch arg rename",
+      "created_at": "2026-05-22T14:50:58Z",
+      "closed_at": "2026-05-25T12:03:40Z",
+      "merged_at": "2026-05-25T12:03:40Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3730832222,
+      "number": 173,
+      "state": "closed",
+      "title": "Namespace audit + bringup quieting + docs/test cleanup",
+      "created_at": "2026-05-22T14:04:25Z",
+      "closed_at": "2026-05-22T14:25:34Z",
+      "merged_at": "2026-05-22T14:25:34Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3724511612,
+      "number": 172,
+      "state": "closed",
+      "title": "Add MAVLink bridge as alternative link layer + tag-driven release tooling",
+      "created_at": "2026-05-21T15:26:41Z",
+      "closed_at": "2026-05-28T09:03:31Z",
+      "merged_at": null,
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3716206077,
+      "number": 171,
+      "state": "closed",
+      "title": "Tests: CI coverage for every rosbot_* package",
+      "created_at": "2026-05-20T11:35:53Z",
+      "closed_at": "2026-05-20T12:36:35Z",
+      "merged_at": "2026-05-20T12:36:35Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3712503605,
+      "number": 170,
+      "state": "closed",
+      "title": "Refactor rosbot_moveit: joy2servo migration + Cartesian arm control",
+      "created_at": "2026-05-19T22:44:15Z",
+      "closed_at": "2026-05-19T23:03:09Z",
+      "merged_at": "2026-05-19T23:03:09Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3701391431,
+      "number": 169,
+      "state": "closed",
+      "title": "Deduplicate FIRMWARE_VERSION across rosbot_utils",
+      "created_at": "2026-05-18T11:05:37Z",
+      "closed_at": "2026-05-18T11:06:14Z",
+      "merged_at": "2026-05-18T11:06:14Z",
+      "user": "rafal-gorecki"
+    },
+    {
+      "id": 3555988138,
+      "number": 168,
+      "state": "closed",
+      "title": "New firmware with microros namespace pre-communication support",
+      "created_at": "2026-04-20T12:56:27Z",
+      "closed_at": "2026-04-21T14:31:53Z",
+      "merged_at": "2026-04-21T14:31:53Z",
+      "user": "rafal-gorecki"
+    },
     {
       "id": 3344206281,
       "number": 167,
@@ -41,10 +371,10 @@
     {
       "id": 3332006617,
       "number": 164,
-      "state": "open",
+      "state": "closed",
       "title": "Create ftdi cpp flasher",
       "created_at": "2026-02-26T17:04:37Z",
-      "closed_at": null,
+      "closed_at": "2026-05-18T08:02:55Z",
       "merged_at": null,
       "user": "rafal-gorecki"
     },

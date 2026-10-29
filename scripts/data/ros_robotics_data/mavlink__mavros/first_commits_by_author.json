@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:10:38Z",
+    "fetched_at": "2026-09-24T14:50:03Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "mavlink",
-    "repo": "mavros"
+    "repo": "mavros",
+    "refreshed_at": "2026-09-24T14:50:03Z",
+    "refresh_note": "incrementally added 10 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -7163,6 +7165,318 @@
           "raw_url": "https://github.com/mavlink/mavros/raw/52a49a7315fa427c691c96cb3499862300866833/mavros%2Fsrc%2Fplugins%2Fwaypoint.cpp",
           "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Fsrc%2Fplugins%2Fwaypoint.cpp?ref=52a49a7315fa427c691c96cb3499862300866833",
           "patch": "@@ -61,9 +61,9 @@ class WaypointItem {\n \t\tret.is_current = !!wp.current;\n \t\tret.autocontinue = wp.autocontinue;\n \t\tret.param1 = wp.param1;\n-\t\tret.param2 = wp.param1;\n-\t\tret.param3 = wp.param1;\n-\t\tret.param4 = wp.param1;\n+\t\tret.param2 = wp.param2;\n+\t\tret.param3 = wp.param3;\n+\t\tret.param4 = wp.param4;\n \t\tret.x_lat = wp.x_lat;\n \t\tret.y_long = wp.y_long;\n \t\tret.z_alt = wp.z_alt;\n@@ -80,9 +80,9 @@ class WaypointItem {\n \t\tret.current = wp.is_current;\n \t\tret.autocontinue = wp.autocontinue;\n \t\tret.param1 = wp.param1;\n-\t\tret.param2 = wp.param1;\n-\t\tret.param3 = wp.param1;\n-\t\tret.param4 = wp.param1;\n+\t\tret.param2 = wp.param2;\n+\t\tret.param3 = wp.param3;\n+\t\tret.param4 = wp.param4;\n \t\tret.x_lat = wp.x_lat;\n \t\tret.y_long = wp.y_long;\n \t\tret.z_alt = wp.z_alt;\n@@ -99,9 +99,9 @@ class WaypointItem {\n \t\tret.current = mit.current;\n \t\tret.autocontinue = mit.autocontinue;\n \t\tret.param1 = mit.param1;\n-\t\tret.param2 = mit.param1;\n-\t\tret.param3 = mit.param1;\n-\t\tret.param4 = mit.param1;\n+\t\tret.param2 = mit.param2;\n+\t\tret.param3 = mit.param3;\n+\t\tret.param4 = mit.param4;\n \t\tret.x_lat = mit.x;\n \t\tret.y_long = mit.y;\n \t\tret.z_alt = mit.z;"
+        }
+      ]
+    },
+    {
+      "author": "benjaminholdennearearth",
+      "date": "2026-04-02T17:09:49Z",
+      "sha": "648196de2a7d1217c0c1d48925bc5e29da0c9b2c",
+      "message": "Update fake_gps.cpp to use libraries in tf2_eigen\n\nWithout this plugins will fail to load with an undefined symbol:\r\nSomething like:\r\n```\r\nload exception: Failed to load library /tmp/mavros/install/mavros_extras/lib/libmavros_extras_plugins.so. Make sure that you are calling the PLUGINLIB_EXPORT_CLASS macro in the library code, and that names are consistent between this macro and your XML. Error string: Could not load library dlopen error: /tmp/mavros/install/mavros_extras/lib/libmavros_extras_plugins.so: undefined symbol: _ZN3tf27fromMsgIN13geometry_msgs3msg10Transform_ISaIvEEEN5Eigen9TransformIdLi3ELi2ELi0EEEEEvRKT_RT0_\r\n```\r\n\r\nI am using ROS2 Jazzy on Ubuntu 24.04",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "328fe1816850706bb77b20543bfae42d85644516",
+          "filename": "mavros_extras/src/plugins/fake_gps.cpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/mavlink/mavros/blob/648196de2a7d1217c0c1d48925bc5e29da0c9b2c/mavros_extras%2Fsrc%2Fplugins%2Ffake_gps.cpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/648196de2a7d1217c0c1d48925bc5e29da0c9b2c/mavros_extras%2Fsrc%2Fplugins%2Ffake_gps.cpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros_extras%2Fsrc%2Fplugins%2Ffake_gps.cpp?ref=648196de2a7d1217c0c1d48925bc5e29da0c9b2c",
+          "patch": "@@ -403,7 +403,7 @@ class FakeGPSPlugin : public plugin::Plugin,\n   /* -*- callbacks -*- */\n   void mocap_tf_cb(const geometry_msgs::msg::TransformStamped::SharedPtr trans)\n   {\n-    Eigen::Affine3d pos_enu; tf2::fromMsg(trans->transform, pos_enu);\n+    Eigen::Affine3d pos_enu = tf2::transformToEigen(trans->transform);\n \n     send_fake_gps(\n       trans->header.stamp,\n@@ -441,7 +441,7 @@ class FakeGPSPlugin : public plugin::Plugin,\n \n   void transform_cb(const geometry_msgs::msg::TransformStamped & trans)\n   {\n-    Eigen::Affine3d pos_enu; tf2::fromMsg(trans.transform, pos_enu);\n+    Eigen::Affine3d pos_enu = tf2::transformToEigen(trans.transform);\n \n     send_fake_gps(\n       trans.header.stamp,"
+        }
+      ]
+    },
+    {
+      "author": "Luka-Filipovic",
+      "date": "2026-04-17T15:04:26Z",
+      "sha": "0be72e21b1b55db9af343d9d91e8b7921a2b032e",
+      "message": "fix: use dedicated callback group for blocking services",
+      "files_changed": 5,
+      "additions": 51,
+      "deletions": 18,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "071015af9e1fd9ff4db3d6d315cab5d389282af5",
+          "filename": "mavros/include/mavros/mission_protocol_base.hpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/mavlink/mavros/blob/0be72e21b1b55db9af343d9d91e8b7921a2b032e/mavros%2Finclude%2Fmavros%2Fmission_protocol_base.hpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/0be72e21b1b55db9af343d9d91e8b7921a2b032e/mavros%2Finclude%2Fmavros%2Fmission_protocol_base.hpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Finclude%2Fmavros%2Fmission_protocol_base.hpp?ref=0be72e21b1b55db9af343d9d91e8b7921a2b032e",
+          "patch": "@@ -297,6 +297,7 @@ class MissionBase : public plugin::Plugin\n     WP_TIMEOUT(1s),\n     RESCHEDULE_TIME(5s)\n   {\n+    srv_cg = node->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);\n     timeout_timer = node->create_wall_timer(WP_TIMEOUT, std::bind(&MissionBase::timeout_cb, this));\n     timeout_timer->cancel();\n   }\n@@ -361,6 +362,7 @@ class MissionBase : public plugin::Plugin\n   std::condition_variable list_receiving;\n   std::condition_variable list_sending;\n \n+  rclcpp::CallbackGroup::SharedPtr srv_cg;\n   rclcpp::TimerBase::SharedPtr timeout_timer;\n   rclcpp::TimerBase::SharedPtr schedule_timer;\n "
+        },
+        {
+          "sha": "86888481cf3adb8aa8167eed2fde35d3ee80251a",
+          "filename": "mavros/src/plugins/geofence.cpp",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 3,
+          "changes": 15,
+          "blob_url": "https://github.com/mavlink/mavros/blob/0be72e21b1b55db9af343d9d91e8b7921a2b032e/mavros%2Fsrc%2Fplugins%2Fgeofence.cpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/0be72e21b1b55db9af343d9d91e8b7921a2b032e/mavros%2Fsrc%2Fplugins%2Fgeofence.cpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Fsrc%2Fplugins%2Fgeofence.cpp?ref=0be72e21b1b55db9af343d9d91e8b7921a2b032e",
+          "patch": "@@ -51,18 +51,27 @@ class GeofencePlugin : public plugin::MissionBase\n \n     gf_list_pub = node->create_publisher<mavros_msgs::msg::WaypointList>(\"~/fences\", gf_qos);\n \n+#ifdef USE_OLD_RMW_QOS\n+    auto services_qos = rmw_qos_profile_services_default;\n+#else\n+    auto services_qos = rclcpp::ServicesQoS();\n+#endif\n+\n     pull_srv =\n       node->create_service<mavros_msgs::srv::WaypointPull>(\n       \"~/pull\",\n-      std::bind(&GeofencePlugin::pull_cb, this, _1, _2));\n+      std::bind(&GeofencePlugin::pull_cb, this, _1, _2),\n+      services_qos, srv_cg);\n     push_srv =\n       node->create_service<mavros_msgs::srv::WaypointPush>(\n       \"~/push\",\n-      std::bind(&GeofencePlugin::push_cb, this, _1, _2));\n+      std::bind(&GeofencePlugin::push_cb, this, _1, _2),\n+      services_qos, srv_cg);\n     clear_srv =\n       node->create_service<mavros_msgs::srv::WaypointClear>(\n       \"~/clear\",\n-      std::bind(&GeofencePlugin::clear_cb, this, _1, _2));\n+      std::bind(&GeofencePlugin::clear_cb, this, _1, _2),\n+      services_qos, srv_cg);\n \n     enable_connection_cb();\n     enable_capabilities_cb();"
+        },
+        {
+          "sha": "a7f4634780996982cea11a044ea7c8751357d3cf",
+          "filename": "mavros/src/plugins/param.cpp",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 8,
+          "changes": 19,
+          "blob_url": "https://github.com/mavlink/mavros/blob/0be72e21b1b55db9af343d9d91e8b7921a2b032e/mavros%2Fsrc%2Fplugins%2Fparam.cpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/0be72e21b1b55db9af343d9d91e8b7921a2b032e/mavros%2Fsrc%2Fplugins%2Fparam.cpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Fsrc%2Fplugins%2Fparam.cpp?ref=0be72e21b1b55db9af343d9d91e8b7921a2b032e",
+          "patch": "@@ -443,36 +443,38 @@ class ParamPlugin : public plugin::Plugin\n       PSN::events,\n       event_qos);\n \n+    srv_cg = node->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);\n+\n     // Custom parameter services\n     pull_srv =\n       node->create_service<mavros_msgs::srv::ParamPull>(\n       \"~/pull\",\n-      std::bind(&ParamPlugin::pull_cb, this, _1, _2), qos);\n+      std::bind(&ParamPlugin::pull_cb, this, _1, _2), qos, srv_cg);\n     set_srv =\n       node->create_service<mavros_msgs::srv::ParamSetV2>(\n       \"~/set\",\n-      std::bind(&ParamPlugin::set_cb, this, _1, _2), qos);\n+      std::bind(&ParamPlugin::set_cb, this, _1, _2), qos, srv_cg);\n \n     // Standard parameter services\n     get_parameters_srv = node->create_service<rcl_interfaces::srv::GetParameters>(\n       PSN::get_parameters,\n-      std::bind(&ParamPlugin::get_parameters_cb, this, _1, _2), qos);\n+      std::bind(&ParamPlugin::get_parameters_cb, this, _1, _2), qos, srv_cg);\n     get_parameter_types_srv = node->create_service<rcl_interfaces::srv::GetParameterTypes>(\n       PSN::get_parameter_types,\n-      std::bind(&ParamPlugin::get_parameter_types_cb, this, _1, _2), qos);\n+      std::bind(&ParamPlugin::get_parameter_types_cb, this, _1, _2), qos, srv_cg);\n     set_parameters_srv = node->create_service<rcl_interfaces::srv::SetParameters>(\n       PSN::set_parameters,\n-      std::bind(&ParamPlugin::set_parameters_cb, this, _1, _2), qos);\n+      std::bind(&ParamPlugin::set_parameters_cb, this, _1, _2), qos, srv_cg);\n     set_parameters_atomically_srv =\n       node->create_service<rcl_interfaces::srv::SetParametersAtomically>(\n       PSN::set_parameters_atomically,\n-      std::bind(&ParamPlugin::set_parameters_atomically_cb, this, _1, _2), qos);\n+      std::bind(&ParamPlugin::set_parameters_atomically_cb, this, _1, _2), qos, srv_cg);\n     describe_parameters_srv = node->create_service<rcl_interfaces::srv::DescribeParameters>(\n       PSN::describe_parameters,\n-      std::bind(&ParamPlugin::describe_parameters_cb, this, _1, _2), qos);\n+      std::bind(&ParamPlugin::describe_parameters_cb, this, _1, _2), qos, srv_cg);\n     list_parameters_srv = node->create_service<rcl_interfaces::srv::ListParameters>(\n       PSN::list_parameters,\n-      std::bind(&ParamPlugin::list_parameters_cb, this, _1, _2), qos);\n+      std::bind(&ParamPlugin::list_parameters_cb, this, _1, _2), qos, srv_cg);\n \n     schedule_timer =\n       node->create_wall_timer(BOOTUP_TIME, std::bind(&ParamPlugin::schedule_cb, this));\n@@ -498,6 +500,7 @@ class ParamPlugin : public plugin::Plugin\n \n   std::recursive_mutex mutex;\n \n+  rclcpp::CallbackGroup::SharedPtr srv_cg;\n   rclcpp::Service<mavros_msgs::srv::ParamPull>::SharedPtr pull_srv;\n   // rclcpp::Service<mavros_msgs::srv::ParamPush>::SharedPtr push_srv;\n   rclcpp::Service<mavros_msgs::srv::ParamSetV2>::SharedPtr set_srv;"
+        },
+        {
+          "sha": "0b99fc0b635b11bf67df8a927fe91cefdecf9924",
+          "filename": "mavros/src/plugins/rallypoint.cpp",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 3,
+          "changes": 15,
+          "blob_url": "https://github.com/mavlink/mavros/blob/0be72e21b1b55db9af343d9d91e8b7921a2b032e/mavros%2Fsrc%2Fplugins%2Frallypoint.cpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/0be72e21b1b55db9af343d9d91e8b7921a2b032e/mavros%2Fsrc%2Fplugins%2Frallypoint.cpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Fsrc%2Fplugins%2Frallypoint.cpp?ref=0be72e21b1b55db9af343d9d91e8b7921a2b032e",
+          "patch": "@@ -50,18 +50,27 @@ class RallypointPlugin : public plugin::MissionBase\n \n     rp_list_pub = node->create_publisher<mavros_msgs::msg::WaypointList>(\"~/rallypoints\", rp_qos);\n \n+#ifdef USE_OLD_RMW_QOS\n+    auto services_qos = rmw_qos_profile_services_default;\n+#else\n+    auto services_qos = rclcpp::ServicesQoS();\n+#endif\n+\n     pull_srv =\n       node->create_service<mavros_msgs::srv::WaypointPull>(\n       \"~/pull\",\n-      std::bind(&RallypointPlugin::pull_cb, this, _1, _2));\n+      std::bind(&RallypointPlugin::pull_cb, this, _1, _2),\n+      services_qos, srv_cg);\n     push_srv =\n       node->create_service<mavros_msgs::srv::WaypointPush>(\n       \"~/push\",\n-      std::bind(&RallypointPlugin::push_cb, this, _1, _2));\n+      std::bind(&RallypointPlugin::push_cb, this, _1, _2),\n+      services_qos, srv_cg);\n     clear_srv =\n       node->create_service<mavros_msgs::srv::WaypointClear>(\n       \"~/clear\",\n-      std::bind(&RallypointPlugin::clear_cb, this, _1, _2));\n+      std::bind(&RallypointPlugin::clear_cb, this, _1, _2),\n+      services_qos, srv_cg);\n \n     enable_connection_cb();\n     enable_capabilities_cb();"
+        },
+        {
+          "sha": "1deedc3c5847f48142eb8d1ce501aafbddd723d1",
+          "filename": "mavros/src/plugins/waypoint.cpp",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 4,
+          "changes": 18,
+          "blob_url": "https://github.com/mavlink/mavros/blob/0be72e21b1b55db9af343d9d91e8b7921a2b032e/mavros%2Fsrc%2Fplugins%2Fwaypoint.cpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/0be72e21b1b55db9af343d9d91e8b7921a2b032e/mavros%2Fsrc%2Fplugins%2Fwaypoint.cpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Fsrc%2Fplugins%2Fwaypoint.cpp?ref=0be72e21b1b55db9af343d9d91e8b7921a2b032e",
+          "patch": "@@ -80,21 +80,31 @@ class WaypointPlugin : public plugin::MissionBase\n     wp_list_pub = node->create_publisher<mavros_msgs::msg::WaypointList>(\"~/waypoints\", wp_qos);\n     wp_reached_pub = node->create_publisher<mavros_msgs::msg::WaypointReached>(\"~/reached\", wp_qos);\n \n+#ifdef USE_OLD_RMW_QOS\n+    auto services_qos = rmw_qos_profile_services_default;\n+#else\n+    auto services_qos = rclcpp::ServicesQoS();\n+#endif\n+\n     pull_srv =\n       node->create_service<mavros_msgs::srv::WaypointPull>(\n       \"~/pull\",\n-      std::bind(&WaypointPlugin::pull_cb, this, _1, _2));\n+      std::bind(&WaypointPlugin::pull_cb, this, _1, _2),\n+      services_qos, srv_cg);\n     push_srv =\n       node->create_service<mavros_msgs::srv::WaypointPush>(\n       \"~/push\",\n-      std::bind(&WaypointPlugin::push_cb, this, _1, _2));\n+      std::bind(&WaypointPlugin::push_cb, this, _1, _2),\n+      services_qos, srv_cg);\n     clear_srv =\n       node->create_service<mavros_msgs::srv::WaypointClear>(\n       \"~/clear\",\n-      std::bind(&WaypointPlugin::clear_cb, this, _1, _2));\n+      std::bind(&WaypointPlugin::clear_cb, this, _1, _2),\n+      services_qos, srv_cg);\n     set_cur_srv = node->create_service<mavros_msgs::srv::WaypointSetCurrent>(\n       \"~/set_current\", std::bind(\n-        &WaypointPlugin::set_cur_cb, this, _1, _2));\n+        &WaypointPlugin::set_cur_cb, this, _1, _2),\n+      services_qos, srv_cg);\n \n     enable_connection_cb();\n     enable_capabilities_cb();"
+        }
+      ]
+    },
+    {
+      "author": "invalid-email-address",
+      "date": "2026-04-03T13:02:22Z",
+      "sha": "39993c0933839f8bf0d3ec743ec604f700b1d5ad",
+      "message": "fixed the bug",
+      "files_changed": 1,
+      "additions": 7,
+      "deletions": 4,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "0c5ca3f930f2454e785bc88493c40ad535ac4c76",
+          "filename": "mavros/src/plugins/ftp.cpp",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 4,
+          "changes": 11,
+          "blob_url": "https://github.com/mavlink/mavros/blob/39993c0933839f8bf0d3ec743ec604f700b1d5ad/mavros%2Fsrc%2Fplugins%2Fftp.cpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/39993c0933839f8bf0d3ec743ec604f700b1d5ad/mavros%2Fsrc%2Fplugins%2Fftp.cpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Fsrc%2Fplugins%2Fftp.cpp?ref=39993c0933839f8bf0d3ec743ec604f700b1d5ad",
+          "patch": "@@ -595,7 +595,7 @@ class FTPPlugin : public plugin::Plugin\n \n     read_buffer.insert(read_buffer.end(), req.data(), req.data() + bytes_to_copy);\n \n-    if (bytes_to_copy == FTPRequest::DATA_MAXSZ) {\n+    if (read_buffer.size() < read_size && hdr->size == FTPRequest::DATA_MAXSZ) {\n       // Possibly more data\n       read_offset += bytes_to_copy;\n       send_read_command();\n@@ -736,12 +736,15 @@ class FTPPlugin : public plugin::Plugin\n \n   void send_read_command()\n   {\n-    // read operation always try read DATA_MAXSZ block (hdr->size ignored)\n+    const auto bytes_to_read = std::min<size_t>(\n+      read_size - read_buffer.size(),\n+      FTPRequest::DATA_MAXSZ);\n     RCLCPP_DEBUG_STREAM(\n-      get_logger(), \"FTP:m: kCmdReadFile: \" << active_session << \" off: \" << read_offset);\n+      get_logger(), \"FTP:m: kCmdReadFile: \" << active_session << \" off: \" << read_offset <<\n+        \" sz: \" << bytes_to_read);\n     FTPRequest req(FTPRequest::kCmdReadFile, active_session);\n     req.header()->offset = read_offset;\n-    req.header()->size = 0 /* FTPRequest::DATA_MAXSZ */;\n+    req.header()->size = bytes_to_read;\n     req.send(uas, last_send_seqnr);\n   }\n "
+        }
+      ]
+    },
+    {
+      "author": "MathewHobson03",
+      "date": "2026-03-26T03:37:44Z",
+      "sha": "cd26bd44f4745930384c5968180db608b85eda77",
+      "message": "Fix missing semicolon in tools/plugin_doc_extract.cpp",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "f78fa9833e58bcba9026b9160fcf5f0cc62fecd3",
+          "filename": "tools/plugin_doc_extract.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/mavlink/mavros/blob/cd26bd44f4745930384c5968180db608b85eda77/tools%2Fplugin_doc_extract.cpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/cd26bd44f4745930384c5968180db608b85eda77/tools%2Fplugin_doc_extract.cpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/tools%2Fplugin_doc_extract.cpp?ref=cd26bd44f4745930384c5968180db608b85eda77",
+          "patch": "@@ -1002,7 +1002,7 @@ PluginApi parse_plugin(\n   }\n   std::smatch m;\n   if (std::regex_search(plugin_block, m, kPluginNameRe)) {api.plugin = m[1].str();}\n-  if (api.plugin.empty()) {return PluginApi{}}\n+  if (api.plugin.empty()) {return PluginApi{};}\n   if (std::regex_search(plugin_block, m, kPluginBriefRe)) {api.brief = trim(m[1].str());}\n   api.description = clean_description(plugin_block);\n "
+        }
+      ]
+    },
+    {
+      "author": "Lexciese",
+      "date": "2026-03-26T01:59:04Z",
+      "sha": "97a14ae113916a872f660c01179ecf5eaaa3f24d",
+      "message": "fix: std::future_error in command.cpp when the set_value() promise called twice",
+      "files_changed": 1,
+      "additions": 7,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "998e6c277a30710d915a2221f5e037ffeedf59c8",
+          "filename": "mavros/src/plugins/command.cpp",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 1,
+          "changes": 8,
+          "blob_url": "https://github.com/mavlink/mavros/blob/97a14ae113916a872f660c01179ecf5eaaa3f24d/mavros%2Fsrc%2Fplugins%2Fcommand.cpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/97a14ae113916a872f660c01179ecf5eaaa3f24d/mavros%2Fsrc%2Fplugins%2Fcommand.cpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Fsrc%2Fplugins%2Fcommand.cpp?ref=97a14ae113916a872f660c01179ecf5eaaa3f24d",
+          "patch": "@@ -193,7 +193,13 @@ class CommandPlugin : public plugin::Plugin\n \n     for (auto & tr : ack_waiting_list) {\n       if (tr.expected_command == ack.command) {\n-        tr.promise.set_value(ack.result);\n+        try {\n+          tr.promise.set_value(ack.result);\n+        } catch (const std::future_error & e) {\n+          if (e.code() == std::future_errc::promise_already_satisfied) {\n+            RCLCPP_ERROR(get_logger(), \"CMD: ACK for command %u already processed\", ack.command);\n+          }\n+        }\n         return;\n       }\n     }"
+        }
+      ]
+    },
+    {
+      "author": "jonas",
+      "date": "2026-03-09T19:03:29Z",
+      "sha": "bf464a2bad5d2442dd6ecb592fff202c3721ce88",
+      "message": "Fix mavros_router segfault with mutex on remote_addrs",
+      "files_changed": 2,
+      "additions": 40,
+      "deletions": 12,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "cd6961a8cd0c27b99c9b999e2e965a43050e2159",
+          "filename": "mavros/include/mavros/mavros_router.hpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/mavlink/mavros/blob/bf464a2bad5d2442dd6ecb592fff202c3721ce88/mavros%2Finclude%2Fmavros%2Fmavros_router.hpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/bf464a2bad5d2442dd6ecb592fff202c3721ce88/mavros%2Finclude%2Fmavros%2Fmavros_router.hpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Finclude%2Fmavros%2Fmavros_router.hpp?ref=bf464a2bad5d2442dd6ecb592fff202c3721ce88",
+          "patch": "@@ -22,6 +22,7 @@\n \n #include <array>\n #include <memory>\n+#include <mutex>\n #include <set>\n #include <string>\n #include <shared_mutex>     // NOLINT\n@@ -97,6 +98,7 @@ class Endpoint : public std::enable_shared_from_this<Endpoint>\n   uint32_t id;                         // id of the endpoint\n   Type link_type;                      // class of the endpoint\n   std::string url;                     // url to open that endpoint\n+  std::mutex remote_addrs_mutex;       // guards remote_addrs and stale_addrs\n   std::set<addr_t> remote_addrs;       // remotes that we heard there\n   std::set<addr_t> stale_addrs;        // temporary storage for stale remote addrs\n "
+        },
+        {
+          "sha": "5b9cbfad72e8b520adcc0fc4e8c61fddb80fc09b",
+          "filename": "mavros/src/lib/mavros_router.cpp",
+          "status": "modified",
+          "additions": 38,
+          "deletions": 12,
+          "changes": 50,
+          "blob_url": "https://github.com/mavlink/mavros/blob/bf464a2bad5d2442dd6ecb592fff202c3721ce88/mavros%2Fsrc%2Flib%2Fmavros_router.cpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/bf464a2bad5d2442dd6ecb592fff202c3721ce88/mavros%2Fsrc%2Flib%2Fmavros_router.cpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Fsrc%2Flib%2Fmavros_router.cpp?ref=bf464a2bad5d2442dd6ecb592fff202c3721ce88",
+          "patch": "@@ -67,7 +67,11 @@ void Router::route_message(\n     // NOTE(vooon): current router do not allow to speak drone-to-drone.\n     //              if it is needed perhaps better to add mavlink-router in front of mavros-router.\n \n-    bool has_target = dest->remote_addrs.find(target_addr) != dest->remote_addrs.end();\n+    bool has_target;\n+    {\n+      std::lock_guard<std::mutex> lock(dest->remote_addrs_mutex);\n+      has_target = dest->remote_addrs.find(target_addr) != dest->remote_addrs.end();\n+    }\n \n     if (has_target) {\n       dest->send_message(msg, framing, src->id);\n@@ -274,6 +278,8 @@ void Router::periodic_reconnect_endpoints()\n   for (auto & kv : this->endpoints) {\n     auto & p = kv.second;\n \n+    std::lock_guard<std::mutex> endpoint_lock(p->remote_addrs_mutex);\n+\n     if (p->is_open()) {\n       continue;\n     }\n@@ -342,16 +348,22 @@ void Endpoint::recv_message(const mavlink_message_t * msg, const Framing framing\n   const addr_t sysid_addr = msg->sysid << 8;\n   const addr_t sysid_compid_addr = (msg->sysid << 8) | msg->compid;\n \n-  // save source addr to remote_addrs\n-  auto sp = this->remote_addrs.emplace(sysid_addr);\n-  auto scp = this->remote_addrs.emplace(sysid_compid_addr);\n+  bool new_sysid_addr;\n+  bool new_sysid_compid_addr;\n+  {\n+    std::lock_guard<std::mutex> lock(this->remote_addrs_mutex);\n \n-  // and delete it from stale_addrs\n-  this->stale_addrs.erase(sysid_addr);\n-  this->stale_addrs.erase(sysid_compid_addr);\n+    // save source addr to remote_addrs\n+    new_sysid_addr = this->remote_addrs.emplace(sysid_addr).second;\n+    new_sysid_compid_addr = this->remote_addrs.emplace(sysid_compid_addr).second;\n+\n+    // and delete it from stale_addrs\n+    this->stale_addrs.erase(sysid_addr);\n+    this->stale_addrs.erase(sysid_compid_addr);\n+  }\n \n   auto & nh = this->parent;\n-  if (sp.second || scp.second) {\n+  if (new_sysid_addr || new_sysid_compid_addr) {\n     RCLCPP_INFO(\n       nh->get_logger(), \"link[%d] detected remote address %d.%d\", this->id, msg->sysid,\n       msg->compid);\n@@ -439,9 +451,16 @@ void MAVConnEndpoint::diag_run(diagnostic_updater::DiagnosticStatusWrapper & sta\n   stat.addf(\"Rx speed\", \"%f\", iostat.rx_speed);\n   stat.addf(\"Tx speed\", \"%f\", iostat.tx_speed);\n \n-  stat.addf(\"Remotes count\", \"%zu\", this->remote_addrs.size());\n+  std::set<addr_t> remote_addrs_copy;\n+  {\n+    std::lock_guard<std::mutex> lock(this->remote_addrs_mutex);\n+    remote_addrs_copy = this->remote_addrs;\n+  }\n+\n+  stat.addf(\"Remotes count\", \"%zu\", remote_addrs_copy.size());\n+\n   size_t idx = 0;\n-  for (auto addr : this->remote_addrs) {\n+  for (auto addr : remote_addrs_copy) {\n     stat.addf(utils::format(\"Remote [%d]\", idx++), \"%d.%d\", addr >> 8, addr & 0xff);\n   }\n \n@@ -534,9 +553,16 @@ void ROSEndpoint::diag_run(diagnostic_updater::DiagnosticStatusWrapper & stat)\n {\n   // TODO(vooon): make some diagnostics\n \n-  stat.addf(\"Remotes count\", \"%zu\", this->remote_addrs.size());\n+  std::set<addr_t> remote_addrs_copy;\n+  {\n+    std::lock_guard<std::mutex> lock(this->remote_addrs_mutex);\n+    remote_addrs_copy = this->remote_addrs;\n+  }\n+\n+  stat.addf(\"Remotes count\", \"%zu\", remote_addrs_copy.size());\n+\n   size_t idx = 0;\n-  for (auto addr : this->remote_addrs) {\n+  for (auto addr : remote_addrs_copy) {\n     stat.addf(utils::format(\"Remote [%d]\", idx++), \"%d.%d\", addr >> 8, addr & 0xff);\n   }\n "
+        }
+      ]
+    },
+    {
+      "author": "roberthallers",
+      "date": "2026-03-08T16:11:54Z",
+      "sha": "80e0611de8b004c7fcbb4b2506492ec45774e819",
+      "message": "fix: Out-of-Bounds Write and Divide-by-Zero Bugs Found in...\n\nFixes #2115\n\nSigned-off-by: roberthallers <roberthallers@users.noreply.github.com>",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "ebedd725abe333d37986794403be55379299b9bc",
+          "filename": "mavros_extras/src/plugins/mag_calibration_status.cpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/mavlink/mavros/blob/80e0611de8b004c7fcbb4b2506492ec45774e819/mavros_extras%2Fsrc%2Fplugins%2Fmag_calibration_status.cpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/80e0611de8b004c7fcbb4b2506492ec45774e819/mavros_extras%2Fsrc%2Fplugins%2Fmag_calibration_status.cpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros_extras%2Fsrc%2Fplugins%2Fmag_calibration_status.cpp?ref=80e0611de8b004c7fcbb4b2506492ec45774e819",
+          "patch": "@@ -74,7 +74,7 @@ class MagCalStatusPlugin : public plugin::Plugin\n     // How many compasses are we calibrating?\n     std::bitset<8> compass_calibrating = mp.cal_mask;\n \n-    if (compass_calibrating[mp.compass_id]) {\n+    if (mp.compass_id < calibration_show.size() && compass_calibrating[mp.compass_id]) {\n       // Each compass gets a portion of the overall progress\n       if (mp.completion_pct < 95) {\n         calibration_show[mp.compass_id] = true;\n@@ -90,7 +90,7 @@ class MagCalStatusPlugin : public plugin::Plugin\n       }\n     }\n \n-    mcs.data = total_percentage / compass_calibrating.count();\n+    mcs.data = compass_calibrating.any() ? total_percentage / compass_calibrating.count() : 0;\n \n     mcs_pub->publish(mcs);\n   }"
+        }
+      ]
+    },
+    {
+      "author": "otooleat",
+      "date": "2026-02-26T20:41:50Z",
+      "sha": "89f8cb29547a5be99058da8e9b2e74023ce0e926",
+      "message": "imu: fix missing hPa to Pa conversion in HIGHRES_IMU handler\n\nabs_pressure and diff_pressure in HIGHRES_IMU messages are in hPa,\nbut sensor_msgs/FluidPressure.fluid_pressure is in Pascals. MILLIBAR_TO_PASCAL  was already defined but not applied, resulting in pressure values 100 times too small.\n\nAlso adjusted the handle_scaled_pressure to use MILLIBAR_TO_PASCAL for consistency instead of 100 magic number.",
+      "files_changed": 1,
+      "additions": 4,
+      "deletions": 4,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "f72c5e414a190ffc00d144a76311e82e47c848d4",
+          "filename": "mavros/src/plugins/imu.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/mavlink/mavros/blob/89f8cb29547a5be99058da8e9b2e74023ce0e926/mavros%2Fsrc%2Fplugins%2Fimu.cpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/89f8cb29547a5be99058da8e9b2e74023ce0e926/mavros%2Fsrc%2Fplugins%2Fimu.cpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Fsrc%2Fplugins%2Fimu.cpp?ref=89f8cb29547a5be99058da8e9b2e74023ce0e926",
+          "patch": "@@ -464,7 +464,7 @@ class IMUPlugin : public plugin::Plugin\n       auto static_pressure_msg = sensor_msgs::msg::FluidPressure();\n \n       static_pressure_msg.header = header;\n-      static_pressure_msg.fluid_pressure = imu_hr.abs_pressure;\n+      static_pressure_msg.fluid_pressure = imu_hr.abs_pressure * MILLIBAR_TO_PASCAL;\n \n       static_press_pub->publish(static_pressure_msg);\n     }\n@@ -478,7 +478,7 @@ class IMUPlugin : public plugin::Plugin\n       auto differential_pressure_msg = sensor_msgs::msg::FluidPressure();\n \n       differential_pressure_msg.header = header;\n-      differential_pressure_msg.fluid_pressure = imu_hr.diff_pressure;\n+      differential_pressure_msg.fluid_pressure = imu_hr.diff_pressure * MILLIBAR_TO_PASCAL;\n \n       diff_press_pub->publish(differential_pressure_msg);\n     }\n@@ -621,12 +621,12 @@ class IMUPlugin : public plugin::Plugin\n \n     auto static_pressure_msg = sensor_msgs::msg::FluidPressure();\n     static_pressure_msg.header = header;\n-    static_pressure_msg.fluid_pressure = press.press_abs * 100.0;\n+    static_pressure_msg.fluid_pressure = press.press_abs * MILLIBAR_TO_PASCAL;\n     static_press_pub->publish(static_pressure_msg);\n \n     auto differential_pressure_msg = sensor_msgs::msg::FluidPressure();\n     differential_pressure_msg.header = header;\n-    differential_pressure_msg.fluid_pressure = press.press_diff * 100.0;\n+    differential_pressure_msg.fluid_pressure = press.press_diff * MILLIBAR_TO_PASCAL;\n     diff_press_pub->publish(differential_pressure_msg);\n   }\n "
+        }
+      ]
+    },
+    {
+      "author": "Davide Iafrate",
+      "date": "2025-12-19T02:21:50Z",
+      "sha": "d86fffdeb99c7cd99af4ac2578b8e5ccf0170b70",
+      "message": "refactor: improve docstring for timer_callback method, adhering to pep257",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "13053c3b83f06060b586793fbd7f95f6b907255e",
+          "filename": "mavros_examples/mavros_examples/px4_offboard.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/mavlink/mavros/blob/d86fffdeb99c7cd99af4ac2578b8e5ccf0170b70/mavros_examples%2Fmavros_examples%2Fpx4_offboard.py",
+          "raw_url": "https://github.com/mavlink/mavros/raw/d86fffdeb99c7cd99af4ac2578b8e5ccf0170b70/mavros_examples%2Fmavros_examples%2Fpx4_offboard.py",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros_examples%2Fmavros_examples%2Fpx4_offboard.py?ref=d86fffdeb99c7cd99af4ac2578b8e5ccf0170b70",
+          "patch": "@@ -107,7 +107,7 @@ def land(self):\n             self.get_logger().warn('Land command timed out')\n \n     def timer_callback(self):\n-        \"\"\"Main control loop callback.\"\"\"\n+        \"\"\"Execute the main control loop callback.\"\"\"\n         # Wait for Flight Controller connection\n         if not self.current_state.connected:\n             return"
+        }
+      ]
+    },
+    {
+      "author": "Mykhailo Kuznietsov",
+      "date": "2025-05-06T11:34:35Z",
+      "sha": "aa534f1c57e2c6146372f8444fe17416e040c022",
+      "message": "Fix incorrect macro usage\n\nRCLCPP_SMART_PTR_DEFINITIONS eventually is expanding to:\n\n\\#define __RCLCPP_MAKE_UNIQUE_DEFINITION(...) \\\n  template<typename ... Args> \\\n  static std::unique_ptr<__VA_ARGS__> \\\n  make_unique(Args && ... args) \\\n  { \\\n    return std::unique_ptr<__VA_ARGS__>(new __VA_ARGS__(std::forward<Args>(args) ...)); \\\n  }\n\nwhich is incorrect for abstract classes like Endpoint or Plugin\n\nRCLCPP_SMART_PTR_DEFINITIONS_NOT_COPYABLE is used instead excluding make_unique functionality",
+      "files_changed": 2,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "256f4fd34719c9cce5e36b008fef9a0d37526863",
+          "filename": "mavros/include/mavros/mavros_router.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/mavlink/mavros/blob/aa534f1c57e2c6146372f8444fe17416e040c022/mavros%2Finclude%2Fmavros%2Fmavros_router.hpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/aa534f1c57e2c6146372f8444fe17416e040c022/mavros%2Finclude%2Fmavros%2Fmavros_router.hpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Finclude%2Fmavros%2Fmavros_router.hpp?ref=aa534f1c57e2c6146372f8444fe17416e040c022",
+          "patch": "@@ -69,7 +69,7 @@ class Router;\n class Endpoint : public std::enable_shared_from_this<Endpoint>\n {\n public:\n-  RCLCPP_SMART_PTR_DEFINITIONS(Endpoint)\n+  RCLCPP_SMART_PTR_DEFINITIONS_NOT_COPYABLE(Endpoint)\n \n   enum class Type\n   {"
+        },
+        {
+          "sha": "b720faa9d87877176639a301ebf8111d13e9d00b",
+          "filename": "mavros/include/mavros/plugin.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/mavlink/mavros/blob/aa534f1c57e2c6146372f8444fe17416e040c022/mavros%2Finclude%2Fmavros%2Fplugin.hpp",
+          "raw_url": "https://github.com/mavlink/mavros/raw/aa534f1c57e2c6146372f8444fe17416e040c022/mavros%2Finclude%2Fmavros%2Fplugin.hpp",
+          "contents_url": "https://api.github.com/repos/mavlink/mavros/contents/mavros%2Finclude%2Fmavros%2Fplugin.hpp?ref=aa534f1c57e2c6146372f8444fe17416e040c022",
+          "patch": "@@ -65,7 +65,7 @@ class Plugin : public std::enable_shared_from_this<Plugin>\n   explicit Plugin(const Plugin &) = delete;\n \n public:\n-  RCLCPP_SMART_PTR_DEFINITIONS(Plugin)\n+  RCLCPP_SMART_PTR_DEFINITIONS_NOT_COPYABLE(Plugin)\n \n   //! generic message handler callback\n   using HandlerCb = mavconn::MAVConnInterface::ReceivedCb;"
         }
       ]
     }

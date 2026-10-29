@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:45:29Z",
+    "fetched_at": "2026-09-24T14:50:08Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-controls",
-    "repo": "mujoco_ros2_control"
+    "repo": "mujoco_ros2_control",
+    "refreshed_at": "2026-09-24T14:50:08Z",
+    "refresh_note": "incrementally added 5 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -688,6 +690,183 @@
           "raw_url": "https://github.com/ros-controls/mujoco_ros2_control/raw/448e9e14a1d5a1d043973f2b1af2cedb5bd18e2a/package.xml",
           "contents_url": "https://api.github.com/repos/ros-controls/mujoco_ros2_control/contents/package.xml?ref=448e9e14a1d5a1d043973f2b1af2cedb5bd18e2a",
           "patch": "@@ -13,6 +13,7 @@\n   <depend>control_toolbox</depend>\n   <depend>controller_manager</depend>\n   <depend>hardware_interface</depend>\n+  <depend>libglfw3-dev</depend>\n   <depend>pluginlib</depend>\n   <depend>rclcpp</depend>\n   <depend>rclcpp_lifecycle</depend>"
+        }
+      ]
+    },
+    {
+      "author": "skywoodsz",
+      "date": "2026-05-05T13:59:54Z",
+      "sha": "90824504d1723769b641d8304b05c1a0e566c20d",
+      "message": "Improve LiDAR validation in URDF-to-MJCF conversion (#182)\n\n* Validate referenced LiDAR sites in add_lidar_from_sites\n\n* Validate positive angle_increment for lidar tags\n\n* update `test_add_lidar_from_sites_no_matching_sites` and add `test_get_processed_mujoco_inputs_lidar_zero_angle_increment`\n\n---------\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>",
+      "files_changed": 2,
+      "additions": 23,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "d06f07f9e99d8c77c1856cee61496c1a331781d6",
+          "filename": "mujoco_ros2_control/mujoco_ros2_control/urdf_to_mujoco_utils.py",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "blob_url": "https://github.com/ros-controls/mujoco_ros2_control/blob/90824504d1723769b641d8304b05c1a0e566c20d/mujoco_ros2_control%2Fmujoco_ros2_control%2Furdf_to_mujoco_utils.py",
+          "raw_url": "https://github.com/ros-controls/mujoco_ros2_control/raw/90824504d1723769b641d8304b05c1a0e566c20d/mujoco_ros2_control%2Fmujoco_ros2_control%2Furdf_to_mujoco_utils.py",
+          "contents_url": "https://api.github.com/repos/ros-controls/mujoco_ros2_control/contents/mujoco_ros2_control%2Fmujoco_ros2_control%2Furdf_to_mujoco_utils.py?ref=90824504d1723769b641d8304b05c1a0e566c20d",
+          "patch": "@@ -588,6 +588,8 @@ def get_processed_mujoco_inputs(processed_inputs_element):\n             min_angle = float(lidar_element.getAttribute(\"min_angle\"))\n             max_angle = float(lidar_element.getAttribute(\"max_angle\"))\n             angle_increment = float(lidar_element.getAttribute(\"angle_increment\"))\n+            if angle_increment <= 0:\n+                raise ValueError(\"'angle_increment' must be greater than zero for a 'lidar' tag!\")\n \n             num_sensors = int((max_angle - min_angle) / angle_increment) + 1\n \n@@ -1045,11 +1047,13 @@ def add_lidar_from_sites(dom, lidar_dict):\n     \"\"\"\n \n     x_form = [0.5, 0.5, 0.5, 0.5]  # pi/2 around x, pi/2 about y\n+    matched_sites = set()\n \n     # Construct all lidar sensor bodies for relevant sites in xml and add them as children to the same parent\n     for node in dom.getElementsByTagName(\"site\"):\n         site_name = node.getAttribute(\"name\")\n         if site_name in lidar_dict:\n+            matched_sites.add(site_name)\n             replicate = lidar_dict[site_name]\n \n             # Handle conversion of the frames by applying the site transform, rangefinder transform, then\n@@ -1079,6 +1083,10 @@ def add_lidar_from_sites(dom, lidar_dict):\n \n             node.parentNode.appendChild(new_body)\n \n+    unmatched = set(lidar_dict.keys()) - matched_sites\n+    if unmatched:\n+        raise ValueError(f\"Lidar site(s) not found in the MJCF: {', '.join(sorted(unmatched))}\")\n+\n     return dom\n \n "
+        },
+        {
+          "sha": "aee965205f0eca5e8683c6989bfd6a1567568bec",
+          "filename": "mujoco_ros2_control/tests/test_urdf_to_mujoco_utils.py",
+          "status": "modified",
+          "additions": 15,
+          "deletions": 3,
+          "changes": 18,
+          "blob_url": "https://github.com/ros-controls/mujoco_ros2_control/blob/90824504d1723769b641d8304b05c1a0e566c20d/mujoco_ros2_control%2Ftests%2Ftest_urdf_to_mujoco_utils.py",
+          "raw_url": "https://github.com/ros-controls/mujoco_ros2_control/raw/90824504d1723769b641d8304b05c1a0e566c20d/mujoco_ros2_control%2Ftests%2Ftest_urdf_to_mujoco_utils.py",
+          "contents_url": "https://api.github.com/repos/ros-controls/mujoco_ros2_control/contents/mujoco_ros2_control%2Ftests%2Ftest_urdf_to_mujoco_utils.py?ref=90824504d1723769b641d8304b05c1a0e566c20d",
+          "patch": "@@ -555,6 +555,18 @@ def test_get_processed_mujoco_inputs_lidar(self):\n         decompose_dict, cameras_dict, modify_element_dict, lidar_dict = get_processed_mujoco_inputs(processed_element)\n         assert \"lidar_site\" in lidar_dict\n \n+    def test_get_processed_mujoco_inputs_lidar_zero_angle_increment(self):\n+        xml_string = \"\"\"<?xml version=\"1.0\"?>\n+<processed_inputs>\n+  <lidar ref_site=\"lidar_site\" sensor_name=\"rf\" min_angle=\"0\" max_angle=\"1.57\" angle_increment=\"0\"/>\n+</processed_inputs>\"\"\"\n+        dom = minidom.parseString(xml_string)\n+        processed_element = dom.getElementsByTagName(\"processed_inputs\")[0]\n+\n+        with self.assertRaises(ValueError) as context:\n+            get_processed_mujoco_inputs(processed_element)\n+        assert \"angle_increment\" in str(context.exception)\n+\n     def test_get_processed_mujoco_inputs_modify_element(self):\n         xml_string = \"\"\"<?xml version=\"1.0\"?>\n <processed_inputs>\n@@ -980,9 +992,9 @@ def test_add_lidar_from_sites_no_matching_sites(self):\n         lidar_elem.setAttribute(\"min_angle\", \"0\")\n         lidar_dict[\"other_site\"] = lidar_elem\n \n-        result_dom = add_lidar_from_sites(dom, lidar_dict)\n-        result_xml = result_dom.toxml()\n-        assert \"lidar_body\" not in result_xml\n+        with self.assertRaises(ValueError) as context:\n+            add_lidar_from_sites(dom, lidar_dict)\n+        assert \"other_site\" in str(context.exception)\n \n     def test_add_lidar_from_sites_removes_min_angle(self):\n         xml_string = \"\"\"<?xml version=\"1.0\"?>"
+        }
+      ]
+    },
+    {
+      "author": "OscarMrZ",
+      "date": "2026-04-29T09:46:59Z",
+      "sha": "3de616a50fd7e1907ead39c929e9a26f077756e3",
+      "message": "Explicit scipy version for numpy >2.0 compatibility (#177)",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "9c85dde46fb40a24d3d931d3026292dc6be3d763",
+          "filename": "mujoco_ros2_control/scripts/requirements.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-controls/mujoco_ros2_control/blob/3de616a50fd7e1907ead39c929e9a26f077756e3/mujoco_ros2_control%2Fscripts%2Frequirements.txt",
+          "raw_url": "https://github.com/ros-controls/mujoco_ros2_control/raw/3de616a50fd7e1907ead39c929e9a26f077756e3/mujoco_ros2_control%2Fscripts%2Frequirements.txt",
+          "contents_url": "https://api.github.com/repos/ros-controls/mujoco_ros2_control/contents/mujoco_ros2_control%2Fscripts%2Frequirements.txt?ref=3de616a50fd7e1907ead39c929e9a26f077756e3",
+          "patch": "@@ -9,6 +9,7 @@ mujoco==3.6.0\n obj2mjcf==0.0.25\n pillow==12.1.1\n PyOpenGL==3.1.10\n+scipy==1.13\n termcolor==3.3.0\n trimesh==4.11.4\n typeguard==4.5.1"
+        }
+      ]
+    },
+    {
+      "author": "esheetz-nasa",
+      "date": "2026-04-13T20:08:04Z",
+      "sha": "8e32702fc170d1e0eab92345542a288571cb1d3b",
+      "message": "Documentation on Generating MJCFs (#167)\n\n* add additional notes on raw/processed inputs\n\n* fix typo\n\n* stub out additional pages; pending content\n\n* add docs on modeling environment objects\n\n* add moveable objects info\n\n* add additional notes on raw/processed inputs\n\n* fix typo\n\n* stub out additional pages; pending content\n\n* add docs on modeling environment objects\n\n* add moveable objects info\n\n* reformat to one sentence per line\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* change docs to one sentence per line\n\n* generalize explanation of moveable objects without pointer to other repo\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* remove confusing note on gravcomp; it's not adding anything\n\n* add visual of model before convex hulls\n\n* reformat to one sentence per line\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* change docs to one sentence per line\n\n* generalize explanation of moveable objects without pointer to other repo\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* remove confusing note on gravcomp; it's not adding anything\n\n* add visual of model before convex hulls\n\n* rename 'modeling environments' to 'modeling complex geometries'\n\n* add note about how to visualize convex hulls\n\n* remove CTB reference\n\n* point to MuJoCo contact docs\n\n* fix gravity phrasing\n\n* generalize gravity examples\n\n* rename moveable objects to be more general\n\n* markdown tidying\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* remove unnecessary links\n\n* wording change\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\n\n* add info about MuJoCo built-in Simulate app\n\n* combine modeling tips and object MJCFs into one doc and update references accordingly\n\n* Update mujoco_ros2_control/docs/TOOLS.md\n\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>\n\n---------\n\nCo-authored-by: Erik Holum <erik.holum@nasa.gov>\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>",
+      "files_changed": 5,
+      "additions": 98,
+      "deletions": 2,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "0aaca0bce7d598d0e3a7c518510ebfd34f32f71e",
+          "filename": "mujoco_ros2_control/docs/MODELING_TIPS.md",
+          "status": "added",
+          "additions": 77,
+          "deletions": 0,
+          "changes": 77,
+          "blob_url": "https://github.com/ros-controls/mujoco_ros2_control/blob/8e32702fc170d1e0eab92345542a288571cb1d3b/mujoco_ros2_control%2Fdocs%2FMODELING_TIPS.md",
+          "raw_url": "https://github.com/ros-controls/mujoco_ros2_control/raw/8e32702fc170d1e0eab92345542a288571cb1d3b/mujoco_ros2_control%2Fdocs%2FMODELING_TIPS.md",
+          "contents_url": "https://api.github.com/repos/ros-controls/mujoco_ros2_control/contents/mujoco_ros2_control%2Fdocs%2FMODELING_TIPS.md?ref=8e32702fc170d1e0eab92345542a288571cb1d3b",
+          "patch": "@@ -0,0 +1,77 @@\n+# Tips for Modeling Complex Geometries\n+\n+General tips for modeling complex geometries in MuJoCo.\n+These lessons learned are largely based on use cases explored within the NASA Johnson Space Center [iMETRO facility](https://github.com/NASA-JSC-Robotics/iMETRO).\n+\n+## Object URDFs\n+\n+It is helpful to create a URDF to combine an object's sub-parts and keep these object URDFs in an environment/mockups package.\n+\n+Having the object URDFs will make it easier to convert these objects to MJCFs later, as described in the [MJCF conversion documentation](./TOOLS.md).\n+\n+## STL File Type\n+\n+STLs come in two types: ASCII and binary.\n+CAD can export both types of STL, but RViz can only read binary STL files.\n+ASCII STL files can be converted to binary using the Python command line tool [`stlconverter`](https://pypi.org/project/stlconverter/).\n+\n+## Interactions with Convex Hulls in MuJoCo\n+\n+Determining how to model complex geometries depends on how the robot (or anything in the simulation) will interact with the objects.\n+When the STL files exported from CAD are run through the [conversion process](./TOOLS.md), MuJoCo draws convex hulls for collision checking around the model.\n+If an object is modeled as a singular asset, the convex hull will prevent the robot from interacting with any meaningful features of the object.\n+Instead, objects should be modeled as separate sub-parts that are brought together in the [object URDF](#object-urdfs).\n+\n+We can see an example of how a low-fidelity lunar habitat concept is modeled in MuJoCo.\n+\n+> [!WARNING]\n+> This depiction of a lunar habitat concept does not constitute an official design or official endorsement, either expressed or implied, by NASA.\n+\n+The low-fidelity lunar habitat concept in MuJoCo:\n+\n+![Habitat Visual](./images/habitat.png \"The low-fidelity lunar habitat concept\")\n+\n+> [!NOTE]\n+> To visualize convex hulls in the MuJoCo Simulate App, use the following keyboard shortcuts:\n+> - 2 (remove visual objects)\n+> - 3 (add collision objects)\n+> - H (show convex hulls)\n+\n+An example of a convex hull around a low-fidelity lunar habitat concept modeled as a singular asset is depicted below; the robot is unable to reach onto the habitat porch because of how the convex hull is drawn around this asset.\n+\n+![Poor Convex Hull](./images/habitat-convex-hull-bad.png \"Convex hull around object modeled as singular asset\")\n+\n+Instead, models should be exported from CAD based on the meaningful sub-parts the robot will interact with.\n+The lunar habitat, for example, is exported as 3 sub-parts: the habitat module itself, the porch, and the stairs/ladder leading up to the porch.\n+The convex hull for the object with modeled sub-parts is depicted below.\n+\n+![Convex Hull](./images/habitat-convex-hull.png \"Convex hull around object modeled with sub-parts\")\n+\n+Note that with this object breakdown, the robot *cannot* reach into the module itself, since the convex hull around the model closes any openings into the module.\n+Be aware that how objects are broken into sub-parts will depend on the application and any expected interactions with the object.\n+\n+## Generate Object MJCFs\n+\n+Objects that are not modeled within the standard URDF process (for example, moveable objects not modeled as part of the environment) need to be incorporated into the MuJoCo scene.\n+They can be integrated as:\n+\n+- Separate MJCFs, if not using on-the-fly MJCF conversion;\n+or\n+- Included into a top-level URDF for on-the-fly MJCF conversion.\n+\n+Regardless of the approach for integrating these objects, the process is ultimately very similar to that for [generating a robot MJCF](./TOOLS.md).\n+\n+1.  If not already done in a description package:\n+    1.  Create STL models for the objects.\n+    2.  Create URDFs for the objects.\n+    Some objects may not require a special URDF using the [MuJoCo `ros2_control` hardware interface plugin](../README.md#plugin), since the robot is expected to interact with and move these objects.\n+    Instead, conversion can be performed directly on the environment/mockups URDFs or these URDFs can be xacro included into the top-level MuJoCo URDF.\n+2.  Create input(s) for the conversion process; each object can be converted separately or as part of a top-level MuJoCo inputs file.\n+Most important is decomposing any object sub-parts the robot will need to interact with.\n+This decomposition ensures the conves hulls for collision checking on these interactable sub-parts are accurate.\n+    1.  It can often be useful to see what level of precision has been used to decompose interactable sub-parts in past applications, specifically the [`threshold` attribute](./TOOLS.md#processed-inputs-attribute-reference).\n+1.  Run the conversion script.\n+2.  Test the conversion process has been completed properly:\n+    ```bash\n+    ros2 run mujoco_vendor simulate <Converted Description File>\n+    ```"
+        },
+        {
+          "sha": "96ceda71fd8c899f3d56d2b767cc8df24ffcd34f",
+          "filename": "mujoco_ros2_control/docs/TOOLS.md",
+          "status": "modified",
+          "additions": 21,
+          "deletions": 2,
+          "changes": 23,
+          "blob_url": "https://github.com/ros-controls/mujoco_ros2_control/blob/8e32702fc170d1e0eab92345542a288571cb1d3b/mujoco_ros2_control%2Fdocs%2FTOOLS.md",
+          "raw_url": "https://github.com/ros-controls/mujoco_ros2_control/raw/8e32702fc170d1e0eab92345542a288571cb1d3b/mujoco_ros2_control%2Fdocs%2FTOOLS.md",
+          "contents_url": "https://api.github.com/repos/ros-controls/mujoco_ros2_control/contents/mujoco_ros2_control%2Fdocs%2FTOOLS.md?ref=8e32702fc170d1e0eab92345542a288571cb1d3b",
+          "patch": "@@ -88,6 +88,9 @@ Of note, the test robot has a good chunk of supported functionality, and we reco\n > [!NOTE]\n > The `make_mjcf_from_robot_description.py` script requires `trimesh`, `mujoco`, and `obj2mjcf`. These must either be installed system-wide or available within a virtual environment that is sourced before running the command.\n \n+> [!NOTE]\n+> This page focuses on generating MJCFs for robots.  Please see additional documentation on [modeling and generating MJCFs for objects](./MODELING_TIPS.md).\n+\n ## Notes\n \n > [!NOTE]\n@@ -100,7 +103,7 @@ Of note, the test robot has a good chunk of supported functionality, and we reco\n \n ### A rough outline of the automated process to convert a URDF:\n \n-* reads a robot descriptiong URDF\n+* reads a robot description URDF\n * add in mujoco tag that provides necessary info for conversion\n * replace package names from `package://` to absolute filepaths\n * read absolute filepaths of all meshes and convert either dae or stl to obj using trimesh\n@@ -127,6 +130,7 @@ the generated MJCF. See [mujoco_ros2_control_demos/demo_resources/robot/test_rob\n - `raw_inputs`: arbitrary MJCF XML fragments that will get copied into the generated\n   MJCF. Use this for elements that don't require conversion (for example `option`, `default`,\n   `actuator`, `tendon`, `equality`, simple `sensor` definitions, etc.). See `test_robot.urdf`.\n+  - Can also exclude contacts between bodies using the [`contact/exclude` tag](https://mujoco.readthedocs.io/en/stable/XMLreference.html#contact-exclude).\n \n - `processed_inputs`: convenience tags that the converter understands and processes into valid\n   MJCF entries. Use these when the converter must transform (or) generate MJCF elements (for\n@@ -135,6 +139,7 @@ the generated MJCF. See [mujoco_ros2_control_demos/demo_resources/robot/test_rob\n   - `decompose_mesh` (attributes: `mesh_name`, `threshold`) — request mesh decomposition when\n     running `obj2mjcf`/decompose step; useful when large meshes must be split for more robust\n     collision hull generation.\n+    This is particularly useful for gripper fingers and anything a robot will interact with like object handles.\n   - `camera` (attributes: `site`, `name`, `fovy`, `mode`, `resolution`) — instructs the\n     converter to add a camera in the MJCF attached to the given URDF site (frame). The\n     converter will fill position/quaternion from the URDF link pose. `resolution` is two\n@@ -149,12 +154,26 @@ the generated MJCF. See [mujoco_ros2_control_demos/demo_resources/robot/test_rob\n   - `modify_element` (attributes: `type`, `name`, ...any MJCF attributes...) — finds the\n     generated MJCF element by `type` (for example `joint` or `body`) and `name` and set or\n     overwrite the provided attributes. This is useful to tweak physics properties like\n-    `frictionloss`, `damping`, `gravcomp`, etc.\n+    `frictionloss`, `stiffness`, `damping`, `gravcomp`, etc.\n \n - `scene`: scene-level MJCF fragments such as `asset`, `worldbody`, `visual` and small scene\n   parameters. If present the converter will merge/insert it into the MJCF scene (camera\n   lighting, ground textures, skybox definitions, etc.). Example: the `scene` block in\n   `test_robot.urdf` adds a `groundplane` texture and a light in the MJCF. On the other hand, `scene.xml` can be parsed to the script using `--scene` arg to the script, inorder to generate the model including the scene configuration.\n+  - Gravity can also be changed in the MuJoCo `scene`.\n+    - For example, for Earth gravity:\n+      ```xml\n+      <option gravity=\"0 0 -9.81\">\n+        <flag contact=\"enable\" />\n+      </option>\n+      ```\n+    - If we wanted to experiment in Lunar gravity (one-sixth Earth gravity):\n+      ```xml\n+      <option gravity=\"0 0 -1.63\">\n+        <flag contact=\"enable\" />\n+      </option>\n+      ```\n+    - Changing the simulated gravity does not affect gravity compensation in the `processed_inputs` described above.\n \n ### Sensor and ROS mapping notes\n - Define ROS-facing sensors inside the `ros2_control` tag (or anywhere in the URDF that your"
+        },
+        {
+          "sha": "e5921023289e8424be2cbdfa9822441a67664165",
+          "filename": "mujoco_ros2_control/docs/images/habitat-convex-hull-bad.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-controls/mujoco_ros2_control/blob/8e32702fc170d1e0eab92345542a288571cb1d3b/mujoco_ros2_control%2Fdocs%2Fimages%2Fhabitat-convex-hull-bad.png",
+          "raw_url": "https://github.com/ros-controls/mujoco_ros2_control/raw/8e32702fc170d1e0eab92345542a288571cb1d3b/mujoco_ros2_control%2Fdocs%2Fimages%2Fhabitat-convex-hull-bad.png",
+          "contents_url": "https://api.github.com/repos/ros-controls/mujoco_ros2_control/contents/mujoco_ros2_control%2Fdocs%2Fimages%2Fhabitat-convex-hull-bad.png?ref=8e32702fc170d1e0eab92345542a288571cb1d3b"
+        },
+        {
+          "sha": "ac9a71c410b30f73ce885d47f40526a6509c6a1c",
+          "filename": "mujoco_ros2_control/docs/images/habitat-convex-hull.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-controls/mujoco_ros2_control/blob/8e32702fc170d1e0eab92345542a288571cb1d3b/mujoco_ros2_control%2Fdocs%2Fimages%2Fhabitat-convex-hull.png",
+          "raw_url": "https://github.com/ros-controls/mujoco_ros2_control/raw/8e32702fc170d1e0eab92345542a288571cb1d3b/mujoco_ros2_control%2Fdocs%2Fimages%2Fhabitat-convex-hull.png",
+          "contents_url": "https://api.github.com/repos/ros-controls/mujoco_ros2_control/contents/mujoco_ros2_control%2Fdocs%2Fimages%2Fhabitat-convex-hull.png?ref=8e32702fc170d1e0eab92345542a288571cb1d3b"
+        },
+        {
+          "sha": "9a1e4817b89f1e642ad8caf306cb0a6f1c3904dd",
+          "filename": "mujoco_ros2_control/docs/images/habitat.png",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-controls/mujoco_ros2_control/blob/8e32702fc170d1e0eab92345542a288571cb1d3b/mujoco_ros2_control%2Fdocs%2Fimages%2Fhabitat.png",
+          "raw_url": "https://github.com/ros-controls/mujoco_ros2_control/raw/8e32702fc170d1e0eab92345542a288571cb1d3b/mujoco_ros2_control%2Fdocs%2Fimages%2Fhabitat.png",
+          "contents_url": "https://api.github.com/repos/ros-controls/mujoco_ros2_control/contents/mujoco_ros2_control%2Fdocs%2Fimages%2Fhabitat.png?ref=8e32702fc170d1e0eab92345542a288571cb1d3b"
+        }
+      ]
+    },
+    {
+      "author": "christianrauch",
+      "date": "2026-03-30T21:23:01Z",
+      "sha": "f7e4481228d322a2ef7f94190dbd99ce1bfb943e",
+      "message": "Search delimiter from back to support joint names with '/' (#158)",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "1e48f43ded6479bd1ff8636948b38ce20ec1a378",
+          "filename": "mujoco_ros2_control/src/mujoco_system_interface.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-controls/mujoco_ros2_control/blob/f7e4481228d322a2ef7f94190dbd99ce1bfb943e/mujoco_ros2_control%2Fsrc%2Fmujoco_system_interface.cpp",
+          "raw_url": "https://github.com/ros-controls/mujoco_ros2_control/raw/f7e4481228d322a2ef7f94190dbd99ce1bfb943e/mujoco_ros2_control%2Fsrc%2Fmujoco_system_interface.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/mujoco_ros2_control/contents/mujoco_ros2_control%2Fsrc%2Fmujoco_system_interface.cpp?ref=f7e4481228d322a2ef7f94190dbd99ce1bfb943e",
+          "patch": "@@ -1367,7 +1367,7 @@ MujocoSystemInterface::perform_command_mode_switch(const std::vector<std::string\n                                                    const std::vector<std::string>& stop_interfaces)\n {\n   auto update_joint_interface = [this](const std::string& interface_name, bool enabled) {\n-    size_t delimiter_pos = interface_name.find('/');\n+    const size_t delimiter_pos = interface_name.rfind('/');\n     if (delimiter_pos == std::string::npos)\n     {\n       RCLCPP_ERROR(get_logger(), \"Invalid interface name format: %s\", interface_name.c_str());"
+        }
+      ]
+    },
+    {
+      "author": "Juliaj",
+      "date": "2026-03-05T13:58:59Z",
+      "sha": "73b718e427df25289c05ebef35f7cc06457ca63b",
+      "message": "Set MuJoCo install include dirs (#135)",
+      "files_changed": 1,
+      "additions": 3,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "4c887e9b78c2ad388fa9a3f4dbc474a493b8244b",
+          "filename": "mujoco_ros2_control/CMakeLists.txt",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros-controls/mujoco_ros2_control/blob/73b718e427df25289c05ebef35f7cc06457ca63b/mujoco_ros2_control%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros-controls/mujoco_ros2_control/raw/73b718e427df25289c05ebef35f7cc06457ca63b/mujoco_ros2_control%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-controls/mujoco_ros2_control/contents/mujoco_ros2_control%2FCMakeLists.txt?ref=73b718e427df25289c05ebef35f7cc06457ca63b",
+          "patch": "@@ -43,6 +43,9 @@ set(MUJOCO_SIMULATE_DIR \"${MUJOCO_ROOT}/simulate\")\n if(NOT EXISTS \"${MUJOCO_SIMULATE_DIR}/simulate.h\")\n   set(MUJOCO_SIMULATE_DIR \"${MUJOCO_ROOT}/include/simulate\")\n endif()\n+# So downstream packages that include our headers can find glfw_adapter.h etc.\n+set(MUJOCO_INSTALL_INCLUDE_DIR \"${MUJOCO_INCLUDE_DIR}\")\n+set(MUJOCO_INSTALL_SIMULATE_DIR \"${MUJOCO_SIMULATE_DIR}\")\n \n # Fetch lodepng dependency, if not available\n find_package(lodepng QUIET)"
         }
       ]
     }

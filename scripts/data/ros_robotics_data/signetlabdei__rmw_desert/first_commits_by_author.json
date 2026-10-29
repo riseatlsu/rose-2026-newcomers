@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:17:19Z",
+    "fetched_at": "2026-09-24T14:53:10Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "signetlabdei",
-    "repo": "rmw_desert"
+    "repo": "rmw_desert",
+    "refreshed_at": "2026-09-24T14:53:10Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -76,6 +78,42 @@
           "raw_url": "https://github.com/signetlabdei/rmw_desert/raw/4f928c46e86bce30335682231fb74c8569a30fe9/package.xml",
           "contents_url": "https://api.github.com/repos/signetlabdei/rmw_desert/contents/package.xml?ref=4f928c46e86bce30335682231fb74c8569a30fe9",
           "patch": "@@ -8,7 +8,8 @@\n   <license>GPLv3</license>\n \n   <buildtool_depend>rosidl_cmake</buildtool_depend>\n-  <buildtool_depend>ament_cmake_ros</buildtool_depend>\n+  <buildtool_depend>ament_cmake</buildtool_depend>\n+  <buildtool_depend>ament_cmake_ros_core</buildtool_depend>\n \n   <buildtool_export_depend>ament_cmake</buildtool_export_depend>\n   <buildtool_export_depend>rosidl_cmake</buildtool_export_depend>"
+        }
+      ]
+    },
+    {
+      "author": "Magform",
+      "date": "2026-03-12T14:09:37Z",
+      "sha": "c65d1091288af2354b8723070b9573a969eaaf38",
+      "message": "Add option to use env variable",
+      "files_changed": 2,
+      "additions": 24,
+      "deletions": 8,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "ed7ff54e0b876e1bc70ca013f644d89973862ed2",
+          "filename": "src/desert_classes/TopicsConfig.cpp",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 7,
+          "changes": 27,
+          "blob_url": "https://github.com/signetlabdei/rmw_desert/blob/c65d1091288af2354b8723070b9573a969eaaf38/src%2Fdesert_classes%2FTopicsConfig.cpp",
+          "raw_url": "https://github.com/signetlabdei/rmw_desert/raw/c65d1091288af2354b8723070b9573a969eaaf38/src%2Fdesert_classes%2FTopicsConfig.cpp",
+          "contents_url": "https://api.github.com/repos/signetlabdei/rmw_desert/contents/src%2Fdesert_classes%2FTopicsConfig.cpp?ref=c65d1091288af2354b8723070b9573a969eaaf38",
+          "patch": "@@ -5,23 +5,36 @@ std::map<uint8_t, std::string> TopicsConfig::_identifiers_list;\n \n void TopicsConfig::load_configuration()\n {\n-  std::ifstream ifs(\"ros_allowed_topics.conf\");\n-  \n+  const char* env_path = std::getenv(\"ROS_ALLOWED_TOPICS_CONFIG\");\n+\n+  std::string config_path;\n+\n+  if (env_path != nullptr)\n+  {\n+    config_path = env_path;\n+  }\n+  else\n+  {\n+    config_path = \"ros_allowed_topics.conf\";\n+  }\n+\n+  std::ifstream ifs(config_path);\n+\n   if (!ifs.good())\n   {\n-    printf(\"CRITICAL: a file called 'ros_allowed_topics.conf' must be present in the current directory\\n\");\n+    printf(\"CRITICAL: configuration file '%s' could not be opened\\n\", config_path.c_str());\n   }\n-  \n+\n   json config = json::parse(ifs);\n \n   // Find object and convert to map\n   std::map<std::string, uint8_t> topics = config.at(\"topics\").get<std::map<std::string, uint8_t>>();\n-  \n+\n   std::map<uint8_t, std::string> identifiers;\n-  \n+\n   for (std::map<std::string, uint8_t>::iterator i = topics.begin(); i != topics.end(); ++i)\n     identifiers[i->second] = i->first;\n-  \n+\n   _topics_list = topics;\n   _identifiers_list = identifiers;\n }"
+        },
+        {
+          "sha": "2daea5a3878a6fdcc04076762977a8dd500567e8",
+          "filename": "src/desert_classes/TopicsConfig.h",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "blob_url": "https://github.com/signetlabdei/rmw_desert/blob/c65d1091288af2354b8723070b9573a969eaaf38/src%2Fdesert_classes%2FTopicsConfig.h",
+          "raw_url": "https://github.com/signetlabdei/rmw_desert/raw/c65d1091288af2354b8723070b9573a969eaaf38/src%2Fdesert_classes%2FTopicsConfig.h",
+          "contents_url": "https://api.github.com/repos/signetlabdei/rmw_desert/contents/src%2Fdesert_classes%2FTopicsConfig.h?ref=c65d1091288af2354b8723070b9573a969eaaf38",
+          "patch": "@@ -38,6 +38,7 @@\n #include <string>\n #include <cstdint>\n #include <fstream>\n+#include <cstdlib>\n \n /** @endcond */\n \n@@ -52,7 +53,9 @@ class TopicsConfig\n    /**\n     * @brief Initialize the configuration\n     *\n-    * This function reads the configuration file from ./ros_allowed_topics.conf. \n+    * This function reads the configuration file from:\n+    * env variable: ROS_ALLOWED_TOPICS_CONFIG\n+    * or from: ./ros_allowed_topics.conf. \n     * If not present, a warning will be displayed.\n     */\n     static void load_configuration();"
         }
       ]
     }

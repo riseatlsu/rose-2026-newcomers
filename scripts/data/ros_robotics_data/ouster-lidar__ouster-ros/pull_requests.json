@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T09:56:52Z",
+    "fetched_at": "2026-10-12T15:19:15Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ouster-lidar",
@@ -8,6 +8,546 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4771820837,
+      "number": 581,
+      "state": "open",
+      "title": "Fix data races in sensor metadata and reset state  4:42 PM 4s •",
+      "created_at": "2026-10-07T11:15:34Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "kdmgr1310"
+    },
+    {
+      "id": 4629401007,
+      "number": 580,
+      "state": "closed",
+      "title": "Fix the bug introduced by avoiding the modulo in  scan_to_cloud",
+      "created_at": "2026-09-24T18:10:27Z",
+      "closed_at": "2026-09-24T18:19:48Z",
+      "merged_at": "2026-09-24T18:19:48Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 4604145470,
+      "number": 578,
+      "state": "open",
+      "title": "[ROS2] Fix ROS-time scan stamps using each scan’s packet arrivals",
+      "created_at": "2026-09-22T15:57:15Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "jcfurey"
+    },
+    {
+      "id": 4497582500,
+      "number": 576,
+      "state": "open",
+      "title": "Enable zone monitroing packet processing in ouster-ros",
+      "created_at": "2026-09-10T15:54:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Samahu"
+    },
+    {
+      "id": 4489264294,
+      "number": 575,
+      "state": "closed",
+      "title": "Fix TIME_FROM_ROS_TIME stamping point clouds one frame period early",
+      "created_at": "2026-09-09T20:49:04Z",
+      "closed_at": "2026-09-10T09:44:56Z",
+      "merged_at": null,
+      "user": "eljasdistance"
+    },
+    {
+      "id": 4472085941,
+      "number": 574,
+      "state": "closed",
+      "title": "docs: fix typos in code comments",
+      "created_at": "2026-09-08T08:24:53Z",
+      "closed_at": "2026-09-08T15:05:51Z",
+      "merged_at": "2026-09-08T15:05:51Z",
+      "user": "Avicennasis"
+    },
+    {
+      "id": 4447232525,
+      "number": 573,
+      "state": "open",
+      "title": "[ROS2] Handle lidar scans without the WINDOW field",
+      "created_at": "2026-09-04T22:31:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "jcfurey"
+    },
+    {
+      "id": 4434191808,
+      "number": 572,
+      "state": "open",
+      "title": "Prototype using OusterSLAM within ouster-ros",
+      "created_at": "2026-09-03T15:04:25Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Samahu"
+    },
+    {
+      "id": 4424358689,
+      "number": 571,
+      "state": "closed",
+      "title": "improve scan_to_cloud_f efficiency by avoiding the modulo in a tight loop",
+      "created_at": "2026-09-02T16:25:58Z",
+      "closed_at": "2026-09-02T16:50:05Z",
+      "merged_at": "2026-09-02T16:50:05Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 4422311900,
+      "number": 570,
+      "state": "closed",
+      "title": "Fix/submodule ssh url",
+      "created_at": "2026-09-02T12:45:31Z",
+      "closed_at": "2026-09-02T12:46:15Z",
+      "merged_at": null,
+      "user": "abAgriRobot"
+    },
+    {
+      "id": 4422287779,
+      "number": 569,
+      "state": "closed",
+      "title": "Fix/submodule ssh url",
+      "created_at": "2026-09-02T12:42:40Z",
+      "closed_at": "2026-09-02T12:44:25Z",
+      "merged_at": null,
+      "user": "abAgriRobot"
+    },
+    {
+      "id": 4419691257,
+      "number": 568,
+      "state": "open",
+      "title": "WIP - Add configurable multi-rule point filtering (direct + sparse)",
+      "created_at": "2026-09-02T07:12:22Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "alexc-ouster"
+    },
+    {
+      "id": 4407714752,
+      "number": 567,
+      "state": "closed",
+      "title": "Bring ros2 branch to date",
+      "created_at": "2026-09-01T01:11:44Z",
+      "closed_at": "2026-09-01T20:08:16Z",
+      "merged_at": "2026-09-01T20:08:16Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 4407465863,
+      "number": 566,
+      "state": "closed",
+      "title": "Override system-default-qos with packet-qos",
+      "created_at": "2026-09-01T00:18:54Z",
+      "closed_at": "2026-09-01T17:20:12Z",
+      "merged_at": "2026-09-01T17:20:12Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 4369276167,
+      "number": 564,
+      "state": "open",
+      "title": "[ROS2] Add CameraInfo, optical frames, and cardinal pinhole views",
+      "created_at": "2026-08-26T17:22:18Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "jcfurey"
+    },
+    {
+      "id": 4101795178,
+      "number": 562,
+      "state": "open",
+      "title": "Fixed ability to remap name of sensor nodes",
+      "created_at": "2026-07-21T17:30:44Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "peci1"
+    },
+    {
+      "id": 4089021377,
+      "number": 560,
+      "state": "closed",
+      "title": "Add Windows CMake options for ouster_ros",
+      "created_at": "2026-07-20T07:06:52Z",
+      "closed_at": "2026-07-20T19:58:24Z",
+      "merged_at": "2026-07-20T19:58:24Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4088991979,
+      "number": 559,
+      "state": "closed",
+      "title": "Cast packet buffers before swapping",
+      "created_at": "2026-07-20T07:01:35Z",
+      "closed_at": "2026-07-20T17:26:13Z",
+      "merged_at": "2026-07-20T17:26:13Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4083627890,
+      "number": 558,
+      "state": "closed",
+      "title": "[ROS2] Fix cropped scan when using both mask_path + v_reduction",
+      "created_at": "2026-07-18T20:25:08Z",
+      "closed_at": "2026-07-20T21:45:15Z",
+      "merged_at": "2026-07-20T21:45:15Z",
+      "user": "nhewitt99"
+    },
+    {
+      "id": 4025249612,
+      "number": 556,
+      "state": "closed",
+      "title": "docs: mention apt install option in README",
+      "created_at": "2026-07-09T21:48:46Z",
+      "closed_at": "2026-07-09T22:00:59Z",
+      "merged_at": "2026-07-09T22:00:59Z",
+      "user": "Copilot"
+    },
+    {
+      "id": 3969064302,
+      "number": 554,
+      "state": "closed",
+      "title": "Merge updated branch \"ros2\" into branch \"ros2-point-cloud-transport\"",
+      "created_at": "2026-07-01T08:04:58Z",
+      "closed_at": "2026-07-01T08:07:31Z",
+      "merged_at": null,
+      "user": "lukaszanger"
+    },
+    {
+      "id": 3880661577,
+      "number": 553,
+      "state": "closed",
+      "title": "[ROS2] Modernize build, tests, and packaging through Lyrical",
+      "created_at": "2026-06-17T04:25:19Z",
+      "closed_at": "2026-09-03T17:24:23Z",
+      "merged_at": "2026-09-03T17:24:23Z",
+      "user": "jcfurey"
+    },
+    {
+      "id": 3879488484,
+      "number": 552,
+      "state": "closed",
+      "title": "[ROS2] Add CameraInfo, optical frames, and cardinal pinhole views",
+      "created_at": "2026-06-16T23:27:00Z",
+      "closed_at": "2026-08-20T18:16:40Z",
+      "merged_at": null,
+      "user": "jcfurey"
+    },
+    {
+      "id": 3776156898,
+      "number": 551,
+      "state": "closed",
+      "title": "add new launch parameter no_return_is_inf to the os_driver node",
+      "created_at": "2026-05-31T10:46:16Z",
+      "closed_at": "2026-09-21T20:20:36Z",
+      "merged_at": "2026-09-21T20:20:36Z",
+      "user": "Revilum"
+    },
+    {
+      "id": 3704369516,
+      "number": 550,
+      "state": "closed",
+      "title": " Port camera_info publisher (#441) to ros2 with corrected intrinsics",
+      "created_at": "2026-05-18T19:40:02Z",
+      "closed_at": "2026-06-11T17:58:18Z",
+      "merged_at": null,
+      "user": "jcfurey"
+    },
+    {
+      "id": 3704001223,
+      "number": 549,
+      "state": "closed",
+      "title": "[ROS2] Harden timing, packet processing, lifecycle, and PCAP replay",
+      "created_at": "2026-05-18T18:34:19Z",
+      "closed_at": "2026-09-02T13:55:46Z",
+      "merged_at": null,
+      "user": "jcfurey"
+    },
+    {
+      "id": 3688379243,
+      "number": 548,
+      "state": "closed",
+      "title": "Add min_distance param support for sensor.launch",
+      "created_at": "2026-05-15T08:42:52Z",
+      "closed_at": "2026-05-15T16:25:58Z",
+      "merged_at": "2026-05-15T16:25:58Z",
+      "user": "ovaag"
+    },
+    {
+      "id": 3679930804,
+      "number": 547,
+      "state": "closed",
+      "title": "[ROS2] Port RGB support to ROS2 branch",
+      "created_at": "2026-05-14T01:26:06Z",
+      "closed_at": "2026-06-10T00:14:57Z",
+      "merged_at": "2026-06-10T00:14:57Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 3674050740,
+      "number": 546,
+      "state": "open",
+      "title": "Patch apply staggering to mask",
+      "created_at": "2026-05-13T06:32:11Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "PhilippSchmaelzle"
+    },
+    {
+      "id": 3674040716,
+      "number": 545,
+      "state": "closed",
+      "title": "Patch apply staggering to mask",
+      "created_at": "2026-05-13T06:30:00Z",
+      "closed_at": "2026-05-13T06:30:49Z",
+      "merged_at": null,
+      "user": "PhilippSchmaelzle"
+    },
+    {
+      "id": 3631819461,
+      "number": 543,
+      "state": "closed",
+      "title": "[ROS1] Support for OusterSDK 0.16.2 and RGB profiles",
+      "created_at": "2026-05-05T16:35:22Z",
+      "closed_at": "2026-06-16T23:42:44Z",
+      "merged_at": "2026-06-16T23:42:44Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 3601551166,
+      "number": 540,
+      "state": "closed",
+      "title": "Fix multi_purpose_io parsing failure",
+      "created_at": "2026-04-29T10:25:50Z",
+      "closed_at": "2026-04-29T17:48:08Z",
+      "merged_at": "2026-04-29T17:48:08Z",
+      "user": "alexc-ouster"
+    },
+    {
+      "id": 3562336640,
+      "number": 538,
+      "state": "open",
+      "title": "Add support for Autoware compatible point types XYZIRCAEDT and XYZIRC",
+      "created_at": "2026-04-21T14:26:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "marioney"
+    },
+    {
+      "id": 3558644261,
+      "number": 537,
+      "state": "closed",
+      "title": "[ROS2] Fix the flags field, enable the variable columns per packet",
+      "created_at": "2026-04-20T21:50:07Z",
+      "closed_at": "2026-04-21T17:59:42Z",
+      "merged_at": "2026-04-21T17:59:42Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 3553308979,
+      "number": 536,
+      "state": "open",
+      "title": "First draft of implementing the proposal for `lidar_msgs::LidarInfo` and `lidar_msgs::LidarScan` messages",
+      "created_at": "2026-04-20T01:50:51Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Samahu"
+    },
+    {
+      "id": 3511924951,
+      "number": 535,
+      "state": "closed",
+      "title": "Add ROS launch support for sensor time-sync and min_distance parameters",
+      "created_at": "2026-04-10T03:37:34Z",
+      "closed_at": "2026-04-20T21:17:41Z",
+      "merged_at": "2026-04-20T21:17:41Z",
+      "user": "alexc-ouster"
+    },
+    {
+      "id": 3505718758,
+      "number": 534,
+      "state": "open",
+      "title": "Qos override",
+      "created_at": "2026-04-08T22:29:40Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "doisyg"
+    },
+    {
+      "id": 3505693870,
+      "number": 533,
+      "state": "closed",
+      "title": "Add multipurpose_io_mode, sync_pulse_out_polarity and sync_pulse_out_frequency parameters",
+      "created_at": "2026-04-08T22:23:13Z",
+      "closed_at": "2026-04-13T19:02:09Z",
+      "merged_at": null,
+      "user": "doisyg"
+    },
+    {
+      "id": 3480359659,
+      "number": 532,
+      "state": "closed",
+      "title": "Add LidarScan/LidarInfo messages and LidarScanToPointCloud conversion",
+      "created_at": "2026-04-02T04:41:26Z",
+      "closed_at": "2026-04-20T02:42:52Z",
+      "merged_at": null,
+      "user": "Copilot"
+    },
+    {
+      "id": 3472900204,
+      "number": 531,
+      "state": "closed",
+      "title": "Fix flags field order and other typos and other minor code refactor",
+      "created_at": "2026-03-31T16:17:17Z",
+      "closed_at": "2026-04-21T17:59:09Z",
+      "merged_at": "2026-04-21T17:59:08Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 3470939156,
+      "number": 529,
+      "state": "closed",
+      "title": "Add ROS launch support for sensor time-sync and min_distance parameters",
+      "created_at": "2026-03-31T09:10:59Z",
+      "closed_at": "2026-04-13T18:44:42Z",
+      "merged_at": "2026-04-13T18:44:42Z",
+      "user": "alexc-ouster"
+    },
+    {
+      "id": 3396300788,
+      "number": 527,
+      "state": "closed",
+      "title": "Populate the sensor version from image_rev instead of fw_rev",
+      "created_at": "2026-03-13T17:37:48Z",
+      "closed_at": "2026-03-13T17:47:01Z",
+      "merged_at": "2026-03-13T17:47:01Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 3394991313,
+      "number": 526,
+      "state": "closed",
+      "title": "os_sensor_nodelet: Fix sensor fw version check",
+      "created_at": "2026-03-13T12:53:31Z",
+      "closed_at": "2026-03-13T15:30:07Z",
+      "merged_at": "2026-03-13T15:30:07Z",
+      "user": "ovaag"
+    },
+    {
+      "id": 3391886025,
+      "number": 525,
+      "state": "closed",
+      "title": "Remove leading consts in as_tuple [ros2]",
+      "created_at": "2026-03-12T21:14:59Z",
+      "closed_at": "2026-03-12T21:36:43Z",
+      "merged_at": "2026-03-12T21:36:43Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 3390614477,
+      "number": 524,
+      "state": "closed",
+      "title": "Drop the leading const from point types getters",
+      "created_at": "2026-03-12T16:27:33Z",
+      "closed_at": "2026-03-12T16:57:07Z",
+      "merged_at": "2026-03-12T16:57:07Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 3388277393,
+      "number": 523,
+      "state": "closed",
+      "title": "Fix macOS linker flag and link OpenCV in CMakeLists,txt",
+      "created_at": "2026-03-12T08:50:01Z",
+      "closed_at": "2026-03-12T16:10:31Z",
+      "merged_at": "2026-03-12T16:10:31Z",
+      "user": "alexc-ouster"
+    },
+    {
+      "id": 3385625668,
+      "number": 522,
+      "state": "closed",
+      "title": "Use add-compile-definitions and more build refinements",
+      "created_at": "2026-03-11T18:40:38Z",
+      "closed_at": "2026-03-12T16:53:18Z",
+      "merged_at": "2026-03-12T16:53:18Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 3385066434,
+      "number": 521,
+      "state": "closed",
+      "title": "Restore whole-archive and use modern add compile definitions",
+      "created_at": "2026-03-11T16:37:38Z",
+      "closed_at": "2026-03-12T17:24:33Z",
+      "merged_at": "2026-03-12T17:24:33Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 3379004499,
+      "number": 518,
+      "state": "closed",
+      "title": "cmake: Use --whole-archive to export ouster_client symbols",
+      "created_at": "2026-03-10T14:27:31Z",
+      "closed_at": "2026-03-11T16:39:40Z",
+      "merged_at": null,
+      "user": "ovaag"
+    },
+    {
+      "id": 3378934287,
+      "number": 517,
+      "state": "closed",
+      "title": "ouser_client include",
+      "created_at": "2026-03-10T14:14:35Z",
+      "closed_at": "2026-03-10T18:20:38Z",
+      "merged_at": "2026-03-10T18:20:38Z",
+      "user": "ovaag"
+    },
+    {
+      "id": 3378924968,
+      "number": 516,
+      "state": "closed",
+      "title": "Add missing nodelet include in lidar_packet_handler.h",
+      "created_at": "2026-03-10T14:13:02Z",
+      "closed_at": "2026-03-10T18:14:40Z",
+      "merged_at": "2026-03-10T18:14:39Z",
+      "user": "ovaag"
+    },
+    {
+      "id": 3374730643,
+      "number": 515,
+      "state": "closed",
+      "title": "Fix gtest package dependency missing and minor fixes",
+      "created_at": "2026-03-09T18:02:14Z",
+      "closed_at": "2026-03-09T21:20:33Z",
+      "merged_at": "2026-03-09T21:20:33Z",
+      "user": "Samahu"
+    },
+    {
+      "id": 3329533643,
+      "number": 513,
+      "state": "closed",
+      "title": "fix: include <optional> in headers to resolve std::optional build errors",
+      "created_at": "2026-02-26T07:46:25Z",
+      "closed_at": "2026-02-26T16:36:42Z",
+      "merged_at": "2026-02-26T16:36:42Z",
+      "user": "alexchua0108"
+    },
+    {
+      "id": 3328410081,
+      "number": 512,
+      "state": "closed",
+      "title": "Upgrade to OusterSDK 0.16.x and support FW 3.2 (ROS1)",
+      "created_at": "2026-02-26T00:26:38Z",
+      "closed_at": "2026-02-26T19:34:04Z",
+      "merged_at": "2026-02-26T19:34:04Z",
+      "user": "Samahu"
+    },
     {
       "id": 3318087953,
       "number": 511,
@@ -61,11 +601,11 @@
     {
       "id": 3269236759,
       "number": 504,
-      "state": "open",
-      "title": "Upgrade to OusterSDK 0.16.x and support FW 3.2 (partial)",
+      "state": "closed",
+      "title": "Upgrade to OusterSDK 0.16.x and support FW 3.2 (ROS2)",
       "created_at": "2026-02-10T22:07:28Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-02-26T22:05:13Z",
+      "merged_at": "2026-02-26T22:05:13Z",
       "user": "Samahu"
     },
     {
@@ -131,10 +671,10 @@
     {
       "id": 2788857984,
       "number": 487,
-      "state": "open",
+      "state": "closed",
       "title": "fix-double-free #485",
       "created_at": "2025-09-01T07:41:28Z",
-      "closed_at": null,
+      "closed_at": "2026-02-26T19:34:05Z",
       "merged_at": null,
       "user": "ralwing"
     },
@@ -241,10 +781,10 @@
     {
       "id": 2620582888,
       "number": 468,
-      "state": "open",
+      "state": "closed",
       "title": "Move cartesianT to ouster-sdk",
       "created_at": "2025-06-26T09:06:29Z",
-      "closed_at": null,
+      "closed_at": "2026-09-21T11:21:57Z",
       "merged_at": null,
       "user": "ovaag"
     },

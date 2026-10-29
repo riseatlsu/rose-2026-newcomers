@@ -309,134 +309,6 @@ def classify_from_files_v2(files: List) -> Tuple[str, Dict]:
     return primary, details
 
 
-def classify_from_files_conservative(files: List) -> Tuple[str, Dict]:
-    """
-    Conservative classification:
-    - If there is at least one code file, classify as "code".
-    - If there is no code file, require >60% dominance for the assigned class.
-    - Otherwise, classify as "mixed".
-
-    This preserves the main methodological decision that any presence of source
-    code should be treated as a code contribution.
-    """
-    classification, details = classify_from_files_v2(files)
-
-    file_counts = details["file_counts"]
-    total = details["total_files"]
-
-    percentages = {
-        cat: (count / total * 100) if total > 0 else 0.0
-        for cat, count in file_counts.items()
-    }
-
-    if file_counts["code"] > 0:
-        classification = "code"
-        confidence = percentages["code"]
-        decision_rule = "any_code_file_conservative"
-    else:
-        confidence = percentages.get(classification, 0.0)
-        if confidence < 60.0:
-            classification = "mixed"
-            decision_rule = "no_clear_non_code_majority"
-        else:
-            decision_rule = "clear_non_code_majority"
-
-    details["percentages"] = percentages
-    details["confidence"] = confidence
-    details["decision_rule_conservative"] = decision_rule
-
-    return classification, details
-
-
-def compare_classifications(
-    files: List,
-    classifier_v1_result: str,
-    classifier_v2_result: str,
-) -> Dict:
-    """
-    Compare results from v1 and v2 classifiers.
-    Returns comparison metrics.
-    """
-    v2_result, details = classify_from_files_v2(files)
-
-    return {
-        "v1_result": classifier_v1_result,
-        "v2_result": v2_result,
-        "match": classifier_v1_result == v2_result,
-        "v2_details": details,
-        "file_list": [
-            f.get("filename") if isinstance(f, dict) else str(f)
-            for f in files[:10]  # Show first 10 files
-        ],
-    }
-
-
-def batch_classify_spreadsheet(spreadsheet_data: List[Dict]) -> List[Dict]:
-    """
-    Apply v2 classifier to multiple commits from spreadsheet.
-    Adds v2_classification and v2_details columns.
-    """
-    results = []
-
-    for row in spreadsheet_data:
-        files = row.get("files", [])
-        v1_classification = row.get("classification", "unknown")
-
-        v2_classification, v2_details = classify_from_files_v2(files)
-
-        row_result = row.copy()
-        row_result["v2_classification"] = v2_classification
-        row_result["v2_details"] = v2_details
-        row_result["classification_matches"] = (v1_classification == v2_classification)
-
-        results.append(row_result)
-
-    return results
-
-
-def generate_comparison_report(spreadsheet_results: List[Dict]) -> Dict:
-    """
-    Generate summary statistics comparing v1 and v2 classifications.
-    """
-    if not spreadsheet_results:
-        return {"error": "no results to compare"}
-
-    total = len(spreadsheet_results)
-    matches = sum(
-        1 for r in spreadsheet_results
-        if r.get("classification_matches", False)
-    )
-
-    # Count by category for v1 and v2
-    v1_counts = {}
-    v2_counts = {}
-
-    for row in spreadsheet_results:
-        v1 = row.get("classification", "unknown")
-        v2 = row.get("v2_classification", "unknown")
-
-        v1_counts[v1] = v1_counts.get(v1, 0) + 1
-        v2_counts[v2] = v2_counts.get(v2, 0) + 1
-
-    # Confusion-like matrix: what v1 said vs what v2 says
-    confusion = {}
-    for row in spreadsheet_results:
-        v1 = row.get("classification", "unknown")
-        v2 = row.get("v2_classification", "unknown")
-        key = f"{v1} -> {v2}"
-        confusion[key] = confusion.get(key, 0) + 1
-
-    return {
-        "total_commits": total,
-        "agreements": matches,
-        "accuracy": f"{matches / total * 100:.1f}%" if total > 0 else "N/A",
-        "v1_distribution": v1_counts,
-        "v2_distribution": v2_counts,
-        "confusion_matrix": confusion,
-    }
-
-
-# Example usage and testing
 if __name__ == "__main__":
     # Test case 1: Code commit
     code_files = [
@@ -482,10 +354,8 @@ if __name__ == "__main__":
     ]
 
     result, details = classify_from_files_v2(mixed_files)
-    con_result, con_details = classify_from_files_conservative(mixed_files)
-    print(f"Test 4 (Mixed with code): {result} (standard), {con_result} (conservative)")
-    print(f"  Standard details: {json.dumps(details, indent=2)}")
-    print(f"  Conservative details: {json.dumps(con_details, indent=2)}\n")
+    print(f"Test 4 (Mixed with code): {result}")
+    print(f"  Details: {json.dumps(details, indent=2)}\n")
 
     # Test case 5: Mixed non-code commit
     mixed_non_code_files = [
@@ -496,7 +366,5 @@ if __name__ == "__main__":
     ]
 
     result, details = classify_from_files_v2(mixed_non_code_files)
-    con_result, con_details = classify_from_files_conservative(mixed_non_code_files)
-    print(f"Test 5 (Mixed non-code): {result} (standard), {con_result} (conservative)")
-    print(f"  Standard details: {json.dumps(details, indent=2)}")
-    print(f"  Conservative details: {json.dumps(con_details, indent=2)}\n")
+    print(f"Test 5 (Mixed non-code): {result}")
+    print(f"  Details: {json.dumps(details, indent=2)}\n")

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:57:50Z",
+    "fetched_at": "2026-09-24T14:51:06Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "autowarefoundation",
-    "repo": "autoware_cmake"
+    "repo": "autoware_cmake",
+    "refreshed_at": "2026-09-24T14:51:06Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -820,6 +822,30 @@
           "raw_url": "https://github.com/autowarefoundation/autoware_cmake/raw/c2d3fc572e3e614fd0c5fd1771ed3d3b439fb9e2/package.xml",
           "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_cmake/contents/package.xml?ref=c2d3fc572e3e614fd0c5fd1771ed3d3b439fb9e2",
           "patch": "@@ -9,6 +9,8 @@\n \n   <buildtool_depend>ament_cmake_auto</buildtool_depend>\n \n+  <exec_depend>ros_environment</exec_depend>\n+\n   <test_depend>ament_lint_auto</test_depend>\n   <test_depend>autoware_lint_common</test_depend>\n "
+        }
+      ]
+    },
+    {
+      "author": "vish0012",
+      "date": "2026-04-01T13:58:37Z",
+      "sha": "db00020fac367037f8d0497675ab45d36873d689",
+      "message": "feat(autoware_cmake): support USE_SCOPED_HEADER_INSTALL_DIR in autoware_ament_auto_package (#40)\n\n* feat(autoware_cmake): support USE_SCOPED_HEADER_INSTALL_DIR in autoware_ament_auto_package\n\n* Removed the FILES_MATCHING patterns from both install calls\n\nRemoved unnecessary FILES_MATCHING patterns from install commands.\n\n---------\n\nCo-authored-by: github-actions <github-actions@github.com>",
+      "files_changed": 1,
+      "additions": 14,
+      "deletions": 14,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "d35b1c102c2d25b75576a3e0c6bd2736581e8586",
+          "filename": "autoware_cmake/cmake/autoware_ament_auto_package.cmake",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 14,
+          "changes": 28,
+          "blob_url": "https://github.com/autowarefoundation/autoware_cmake/blob/db00020fac367037f8d0497675ab45d36873d689/autoware_cmake%2Fcmake%2Fautoware_ament_auto_package.cmake",
+          "raw_url": "https://github.com/autowarefoundation/autoware_cmake/raw/db00020fac367037f8d0497675ab45d36873d689/autoware_cmake%2Fcmake%2Fautoware_ament_auto_package.cmake",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_cmake/contents/autoware_cmake%2Fcmake%2Fautoware_ament_auto_package.cmake?ref=db00020fac367037f8d0497675ab45d36873d689",
+          "patch": "@@ -15,7 +15,7 @@\n macro(autoware_ament_auto_package)\n   # cSpell:ignore ARGN\n   cmake_parse_arguments(_ARG_AUTOWARE_AMENT_AUTO_PACKAGE\n-    \"INSTALL_TO_PATH\"\n+    \"INSTALL_TO_PATH;USE_SCOPED_HEADER_INSTALL_DIR\"\n     \"\"\n     \"INSTALL_TO_SHARE\"\n     ${ARGN})\n@@ -33,18 +33,19 @@ macro(autoware_ament_auto_package)\n     endif()\n   endforeach()\n \n-  # Export and install include directory maintaining Autoware structure\n-  # Always use \"include\" as destination (not \"include/${PROJECT_NAME}\")\n-  # to maintain Autoware's naming convention across all ROS 2 versions\n+  # Export and install include directory.\n+  # When USE_SCOPED_HEADER_INSTALL_DIR is enabled, headers are installed under\n+  # include/${PROJECT_NAME}. Otherwise, headers are installed under include.\n   if(EXISTS \"${CMAKE_CURRENT_SOURCE_DIR}/include\")\n-    ament_export_include_directories(\"include\")\n-    install(DIRECTORY include/ DESTINATION include\n-      FILES_MATCHING\n-      PATTERN \"*.h\"\n-      PATTERN \"*.hpp\"\n-      PATTERN \"*.hh\"\n-      PATTERN \"*.hxx\"\n-    )\n+    if(_ARG_AUTOWARE_AMENT_AUTO_PACKAGE_USE_SCOPED_HEADER_INSTALL_DIR)\n+      ament_export_include_directories(\"include/${PROJECT_NAME}\")\n+      install(DIRECTORY include/ DESTINATION include/${PROJECT_NAME}\n+      )\n+    else()\n+      ament_export_include_directories(\"include\")\n+      install(DIRECTORY include/ DESTINATION include\n+      )\n+    endif()\n   endif()\n \n   # Export and install all libraries\n@@ -79,6 +80,5 @@ macro(autoware_ament_auto_package)\n   endforeach()\n \n   # Call ament_package with any unparsed arguments\n-  set(_unparsed_args ${_ARG_AUTOWARE_AMENT_AUTO_PACKAGE_UNPARSED_ARGUMENTS})\n-  ament_package(${_unparsed_args})\n+  ament_package(${_ARG_AUTOWARE_AMENT_AUTO_PACKAGE_UNPARSED_ARGUMENTS})\n endmacro()"
         }
       ]
     }

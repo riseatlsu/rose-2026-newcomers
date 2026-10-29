@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:00:13Z",
+    "fetched_at": "2026-09-24T14:49:46Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-visualization",
-    "repo": "qt_gui_core"
+    "repo": "qt_gui_core",
+    "refreshed_at": "2026-09-24T14:49:46Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2667,6 +2669,150 @@
           "raw_url": "https://github.com/ros-visualization/qt_gui_core/raw/2285f83412213f6af340c80e8be76c9a6d309662/rosgui%2Fsrc%2Frosgui%2FRosguiDockWidgetTitleBar.ui",
           "contents_url": "https://api.github.com/repos/ros-visualization/qt_gui_core/contents/rosgui%2Fsrc%2Frosgui%2FRosguiDockWidgetTitleBar.ui?ref=2285f83412213f6af340c80e8be76c9a6d309662",
           "patch": "@@ -0,0 +1,285 @@\n+<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n+<ui version=\"4.0\">\n+ <class>Form</class>\n+ <widget class=\"QWidget\" name=\"Form\">\n+  <property name=\"geometry\">\n+   <rect>\n+    <x>0</x>\n+    <y>0</y>\n+    <width>570</width>\n+    <height>22</height>\n+   </rect>\n+  </property>\n+  <property name=\"sizePolicy\">\n+   <sizepolicy hsizetype=\"Preferred\" vsizetype=\"Fixed\">\n+    <horstretch>0</horstretch>\n+    <verstretch>0</verstretch>\n+   </sizepolicy>\n+  </property>\n+  <property name=\"minimumSize\">\n+   <size>\n+    <width>0</width>\n+    <height>22</height>\n+   </size>\n+  </property>\n+  <property name=\"maximumSize\">\n+   <size>\n+    <width>16777215</width>\n+    <height>22</height>\n+   </size>\n+  </property>\n+  <property name=\"windowTitle\">\n+   <string>Form</string>\n+  </property>\n+  <layout class=\"QHBoxLayout\" name=\"horizontalLayout\">\n+   <property name=\"spacing\">\n+    <number>0</number>\n+   </property>\n+   <property name=\"leftMargin\">\n+    <number>0</number>\n+   </property>\n+   <property name=\"topMargin\">\n+    <number>4</number>\n+   </property>\n+   <property name=\"rightMargin\">\n+    <number>0</number>\n+   </property>\n+   <property name=\"bottomMargin\">\n+    <number>0</number>\n+   </property>\n+   <item>\n+    <widget class=\"QLabel\" name=\"labelTitle\">\n+     <property name=\"lineWidth\">\n+      <number>0</number>\n+     </property>\n+     <property name=\"text\">\n+      <string>CustomDockWidget</string>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <spacer name=\"horizontalSpacer_2\">\n+     <property name=\"orientation\">\n+      <enum>Qt::Horizontal</enum>\n+     </property>\n+     <property name=\"sizeHint\" stdset=\"0\">\n+      <size>\n+       <width>383</width>\n+       <height>10</height>\n+      </size>\n+     </property>\n+    </spacer>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonDockable\">\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Toggle Dockable</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>D</string>\n+     </property>\n+     <property name=\"checkable\">\n+      <bool>true</bool>\n+     </property>\n+     <property name=\"checked\">\n+      <bool>true</bool>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonSettings\">\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Settings</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>S</string>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonReload\">\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Reload</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>R</string>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonHelp\">\n+     <property name=\"sizePolicy\">\n+      <sizepolicy hsizetype=\"Fixed\" vsizetype=\"Fixed\">\n+       <horstretch>0</horstretch>\n+       <verstretch>0</verstretch>\n+      </sizepolicy>\n+     </property>\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Help</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>?</string>\n+     </property>\n+     <property name=\"iconSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <spacer name=\"horizontalSpacer\">\n+     <property name=\"orientation\">\n+      <enum>Qt::Horizontal</enum>\n+     </property>\n+     <property name=\"sizeType\">\n+      <enum>QSizePolicy::Fixed</enum>\n+     </property>\n+     <property name=\"sizeHint\" stdset=\"0\">\n+      <size>\n+       <width>8</width>\n+       <height>10</height>\n+      </size>\n+     </property>\n+    </spacer>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonFloat\">\n+     <property name=\"sizePolicy\">\n+      <sizepolicy hsizetype=\"Fixed\" vsizetype=\"Fixed\">\n+       <horstretch>0</horstretch>\n+       <verstretch>0</verstretch>\n+      </sizepolicy>\n+     </property>\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Toggle Floating</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>O</string>\n+     </property>\n+     <property name=\"iconSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonClose\">\n+     <property name=\"sizePolicy\">\n+      <sizepolicy hsizetype=\"Fixed\" vsizetype=\"Fixed\">\n+       <horstretch>0</horstretch>\n+       <verstretch>0</verstretch>\n+      </sizepolicy>\n+     </property>\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Close</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>X</string>\n+     </property>\n+     <property name=\"iconSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+  </layout>\n+ </widget>\n+ <resources/>\n+ <connections/>\n+</ui>"
+        }
+      ]
+    },
+    {
+      "author": "Zyrin",
+      "date": "2026-03-30T11:27:46Z",
+      "sha": "f09e6246d3dfa02f4afa1ee5d7220684c455b47a",
+      "message": "Use new aggregate rosidl target instead of _TARGETS (#325)\n\nSigned-off-by: Alexis Tsogias <a.tsogias@cellumation.com>\nCo-authored-by: Alexis Tsogias <a.tsogias@cellumation.com>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "fc5f8c551e209aa73d85ca8199a1f29dfd91421a",
+          "filename": "qt_gui_cpp/src/qt_gui_cpp_sip/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-visualization/qt_gui_core/blob/f09e6246d3dfa02f4afa1ee5d7220684c455b47a/qt_gui_cpp%2Fsrc%2Fqt_gui_cpp_sip%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros-visualization/qt_gui_core/raw/f09e6246d3dfa02f4afa1ee5d7220684c455b47a/qt_gui_cpp%2Fsrc%2Fqt_gui_cpp_sip%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-visualization/qt_gui_core/contents/qt_gui_cpp%2Fsrc%2Fqt_gui_cpp_sip%2FCMakeLists.txt?ref=f09e6246d3dfa02f4afa1ee5d7220684c455b47a",
+          "patch": "@@ -31,7 +31,7 @@ set(qt_gui_cpp_sip_INCLUDE_DIRS ${qt_gui_cpp_INCLUDE_DIRS} \"${CMAKE_CURRENT_SOUR\n set(qt_gui_cpp_sip_LIBRARY_DIRS ${qt_gui_cpp_LIBRARY_DIRS} lib)\n set(qt_gui_cpp_sip_LDFLAGS_OTHER ${qt_gui_cpp_LDFLAGS_OTHER})\n \n-ament_get_recursive_properties(deps_include_dirs deps_libraries ${pluginlib_TARGETS})\n+ament_get_recursive_properties(deps_include_dirs deps_libraries pluginlib::pluginlib)\n list(APPEND deps_include_dirs ${TinyXML2_INCLUDE_DIRS})\n list(APPEND deps_libraries ${TinyXML2_LIBRARIES})\n "
+        }
+      ]
+    },
+    {
+      "author": "InvincibleRMC",
+      "date": "2026-03-09T08:34:27Z",
+      "sha": "d538079d690efeb95844ce82daa01921da02bd15",
+      "message": "remove unsued setup.py (#323)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>",
+      "files_changed": 2,
+      "additions": 0,
+      "deletions": 24,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "8538cbab73c4b2d1d8d1bcbe7c1df7d99031861f",
+          "filename": "qt_gui_cpp/setup.py",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 12,
+          "changes": 12,
+          "blob_url": "https://github.com/ros-visualization/qt_gui_core/blob/53e996c6fbe6a44c5bfa1b96e1e40931b33e2821/qt_gui_cpp%2Fsetup.py",
+          "raw_url": "https://github.com/ros-visualization/qt_gui_core/raw/53e996c6fbe6a44c5bfa1b96e1e40931b33e2821/qt_gui_cpp%2Fsetup.py",
+          "contents_url": "https://api.github.com/repos/ros-visualization/qt_gui_core/contents/qt_gui_cpp%2Fsetup.py?ref=53e996c6fbe6a44c5bfa1b96e1e40931b33e2821",
+          "patch": "@@ -1,12 +0,0 @@\n-#!/usr/bin/env python\n-\n-from distutils.core import setup\n-\n-from catkin_pkg.python_setup import generate_distutils_setup\n-\n-d = generate_distutils_setup(\n-    packages=['qt_gui_cpp'],\n-    package_dir={'': 'src'}\n-)\n-\n-setup(**d)"
+        },
+        {
+          "sha": "38253542dc9285a6b0cedb6df3733550ff429ce6",
+          "filename": "qt_gui_py_common/setup.py",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 12,
+          "changes": 12,
+          "blob_url": "https://github.com/ros-visualization/qt_gui_core/blob/53e996c6fbe6a44c5bfa1b96e1e40931b33e2821/qt_gui_py_common%2Fsetup.py",
+          "raw_url": "https://github.com/ros-visualization/qt_gui_core/raw/53e996c6fbe6a44c5bfa1b96e1e40931b33e2821/qt_gui_py_common%2Fsetup.py",
+          "contents_url": "https://api.github.com/repos/ros-visualization/qt_gui_core/contents/qt_gui_py_common%2Fsetup.py?ref=53e996c6fbe6a44c5bfa1b96e1e40931b33e2821",
+          "patch": "@@ -1,12 +0,0 @@\n-#!/usr/bin/env python\n-\n-from distutils.core import setup\n-\n-from catkin_pkg.python_setup import generate_distutils_setup\n-\n-d = generate_distutils_setup(\n-    packages=['qt_gui_py_common'],\n-    package_dir={'': 'src'}\n-)\n-\n-setup(**d)"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2023-02-14T15:50:02Z",
+      "sha": "103f5610de9c17b5584ff0241aa413ce2f9a01bb",
+      "message": "Changelog.\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 6,
+      "additions": 20,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "9f327b01bae35db7ad58e0dc935b9e6a17c2bdef",
+          "filename": "qt_dotgraph/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros-visualization/qt_gui_core/blob/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_dotgraph%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/qt_gui_core/raw/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_dotgraph%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/qt_gui_core/contents/qt_dotgraph%2FCHANGELOG.rst?ref=103f5610de9c17b5584ff0241aa413ce2f9a01bb",
+          "patch": "@@ -2,6 +2,9 @@\n Changelog for package qt_dotgraph\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+\n 2.3.2 (2022-11-02)\n ------------------\n * Add in LICENSE file"
+        },
+        {
+          "sha": "c19100bd294ea5aeb57ca6a68623ad5ae99b22dd",
+          "filename": "qt_gui/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros-visualization/qt_gui_core/blob/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_gui%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/qt_gui_core/raw/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_gui%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/qt_gui_core/contents/qt_gui%2FCHANGELOG.rst?ref=103f5610de9c17b5584ff0241aa413ce2f9a01bb",
+          "patch": "@@ -2,6 +2,9 @@\n Changelog for package qt_gui\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+\n 2.3.2 (2022-11-02)\n ------------------\n * Add in LICENSE file"
+        },
+        {
+          "sha": "73b6df9fa63daaa6da5c07fca4e9b3f36ec1cb15",
+          "filename": "qt_gui_app/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros-visualization/qt_gui_core/blob/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_gui_app%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/qt_gui_core/raw/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_gui_app%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/qt_gui_core/contents/qt_gui_app%2FCHANGELOG.rst?ref=103f5610de9c17b5584ff0241aa413ce2f9a01bb",
+          "patch": "@@ -2,6 +2,9 @@\n Changelog for package qt_gui_app\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+\n 2.3.2 (2022-11-02)\n ------------------\n * Add in LICENSE file"
+        },
+        {
+          "sha": "0158e0b8c364ce1b18db3a53043655dd26ba4f54",
+          "filename": "qt_gui_core/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros-visualization/qt_gui_core/blob/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_gui_core%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/qt_gui_core/raw/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_gui_core%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/qt_gui_core/contents/qt_gui_core%2FCHANGELOG.rst?ref=103f5610de9c17b5584ff0241aa413ce2f9a01bb",
+          "patch": "@@ -2,6 +2,9 @@\n Changelog for package qt_gui_core\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+\n 2.3.2 (2022-11-02)\n ------------------\n * Add in LICENSE file"
+        },
+        {
+          "sha": "398b4358a4f382d630db37767b8c7343cc426754",
+          "filename": "qt_gui_cpp/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-visualization/qt_gui_core/blob/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_gui_cpp%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/qt_gui_core/raw/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_gui_cpp%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/qt_gui_core/contents/qt_gui_cpp%2FCHANGELOG.rst?ref=103f5610de9c17b5584ff0241aa413ce2f9a01bb",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package qt_gui_cpp\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+* Conditionally run import tests when generators are built (`#269 <https://github.com/ros-visualization/qt_gui_core/issues/269>`_)\n+* Contributors: Scott K Logan\n+\n 2.3.2 (2022-11-02)\n ------------------\n * Add in LICENSE file"
+        },
+        {
+          "sha": "323f4f47e3ee8962474a454f1ad323ef06469b55",
+          "filename": "qt_gui_py_common/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros-visualization/qt_gui_core/blob/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_gui_py_common%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/qt_gui_core/raw/103f5610de9c17b5584ff0241aa413ce2f9a01bb/qt_gui_py_common%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/qt_gui_core/contents/qt_gui_py_common%2FCHANGELOG.rst?ref=103f5610de9c17b5584ff0241aa413ce2f9a01bb",
+          "patch": "@@ -2,6 +2,9 @@\n Changelog for package qt_gui_py_common\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+\n 2.3.2 (2022-11-02)\n ------------------\n * Add in LICENSE file"
         }
       ]
     }

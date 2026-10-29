@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:10:55Z",
+    "fetched_at": "2026-09-24T14:53:04Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rclpy"
+    "repo": "rclpy",
+    "refreshed_at": "2026-09-24T14:53:04Z",
+    "refresh_note": "incrementally added 4 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -5006,6 +5008,258 @@
           "raw_url": "https://github.com/ros2/rclpy/raw/75d7bd2b1abb669f269912566d656a300a440cfe/.gitignore",
           "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/.gitignore?ref=75d7bd2b1abb669f269912566d656a300a440cfe",
           "patch": "@@ -0,0 +1,57 @@\n+# Byte-compiled / optimized / DLL files\n+__pycache__/\n+*.py[cod]\n+\n+# C extensions\n+*.so\n+\n+# Distribution / packaging\n+.Python\n+env/\n+build/\n+develop-eggs/\n+dist/\n+downloads/\n+eggs/\n+.eggs/\n+lib/\n+lib64/\n+parts/\n+sdist/\n+var/\n+*.egg-info/\n+.installed.cfg\n+*.egg\n+\n+# PyInstaller\n+#  Usually these files are written by a python script from a template\n+#  before PyInstaller builds the exe, so as to inject date/other infos into it.\n+*.manifest\n+*.spec\n+\n+# Installer logs\n+pip-log.txt\n+pip-delete-this-directory.txt\n+\n+# Unit test / coverage reports\n+htmlcov/\n+.tox/\n+.coverage\n+.coverage.*\n+.cache\n+nosetests.xml\n+coverage.xml\n+*,cover\n+\n+# Translations\n+*.mo\n+*.pot\n+\n+# Django stuff:\n+*.log\n+\n+# Sphinx documentation\n+docs/_build/\n+\n+# PyBuilder\n+target/"
+        }
+      ]
+    },
+    {
+      "author": "nvcyc",
+      "date": "2026-04-01T16:09:15Z",
+      "sha": "5437ec64b0e8df88000a31e472bb64969a1b6cfa",
+      "message": "Add acceptable_buffer_backends as subscription option in rclpy (#1628)\n\nSigned-off-by: CY Chen <cyc@nvidia.com>",
+      "files_changed": 3,
+      "additions": 28,
+      "deletions": 8,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "255160fd1a8ba24151461569cea8e6596a73b036",
+          "filename": "rclpy/rclpy/node.py",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 4,
+          "changes": 15,
+          "blob_url": "https://github.com/ros2/rclpy/blob/5437ec64b0e8df88000a31e472bb64969a1b6cfa/rclpy%2Frclpy%2Fnode.py",
+          "raw_url": "https://github.com/ros2/rclpy/raw/5437ec64b0e8df88000a31e472bb64969a1b6cfa/rclpy%2Frclpy%2Fnode.py",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Frclpy%2Fnode.py?ref=5437ec64b0e8df88000a31e472bb64969a1b6cfa",
+          "patch": "@@ -1647,7 +1647,8 @@ def create_subscription(\n         event_callbacks: Optional[SubscriptionEventCallbacks] = None,\n         qos_overriding_options: Optional[QoSOverridingOptions] = None,\n         raw: Literal[True],\n-        content_filter_options: Optional[ContentFilterOptions] = None\n+        content_filter_options: Optional[ContentFilterOptions] = None,\n+        acceptable_buffer_backends: Optional[str] = None\n     ) -> Subscription[MsgT]: ...\n \n     @overload\n@@ -1677,7 +1678,8 @@ def create_subscription(\n         event_callbacks: Optional[SubscriptionEventCallbacks] = None,\n         qos_overriding_options: Optional[QoSOverridingOptions] = None,\n         raw: bool = False,\n-        content_filter_options: Optional[ContentFilterOptions] = None\n+        content_filter_options: Optional[ContentFilterOptions] = None,\n+        acceptable_buffer_backends: Optional[str] = None\n     ) -> Subscription[MsgT]: ...\n \n     def create_subscription(\n@@ -1691,7 +1693,8 @@ def create_subscription(\n         event_callbacks: Optional[SubscriptionEventCallbacks] = None,\n         qos_overriding_options: Optional[QoSOverridingOptions] = None,\n         raw: bool = False,\n-        content_filter_options: Optional[ContentFilterOptions] = None\n+        content_filter_options: Optional[ContentFilterOptions] = None,\n+        acceptable_buffer_backends: Optional[str] = None\n     ) -> Subscription[MsgT]:\n         \"\"\"\n         Create a new subscription.\n@@ -1710,6 +1713,10 @@ def create_subscription(\n         :param raw: If ``True``, then received messages will be stored in raw binary\n             representation.\n         :param content_filter_options: The filter expression and parameters for content filtering.\n+        :param acceptable_buffer_backends: Comma-separated list of acceptable buffer backend\n+            names. ``None``, empty, or ``\"cpu\"`` all mean CPU-only (default for backward\n+            compatibility). ``\"any\"`` means all installed backends are acceptable.\n+            CPU is always implicitly acceptable.\n         \"\"\"\n         qos_profile = self._validate_qos_or_depth_parameter(qos_profile)\n \n@@ -1738,7 +1745,7 @@ def create_subscription(\n             with self.handle:\n                 subscription_object = _rclpy.Subscription(\n                     self.handle, msg_type, topic, qos_profile.get_c_qos_profile(),\n-                    content_filter_options)\n+                    content_filter_options, acceptable_buffer_backends)\n         except ValueError:\n             failed = True\n         if failed:"
+        },
+        {
+          "sha": "be2e4e329a6cca360152e2064af7eb3509f856d5",
+          "filename": "rclpy/src/rclpy/subscription.cpp",
+          "status": "modified",
+          "additions": 15,
+          "deletions": 3,
+          "changes": 18,
+          "blob_url": "https://github.com/ros2/rclpy/blob/5437ec64b0e8df88000a31e472bb64969a1b6cfa/rclpy%2Fsrc%2Frclpy%2Fsubscription.cpp",
+          "raw_url": "https://github.com/ros2/rclpy/raw/5437ec64b0e8df88000a31e472bb64969a1b6cfa/rclpy%2Fsrc%2Frclpy%2Fsubscription.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Fsrc%2Frclpy%2Fsubscription.cpp?ref=5437ec64b0e8df88000a31e472bb64969a1b6cfa",
+          "patch": "@@ -62,7 +62,8 @@ get_c_vector_string(const std::vector<std::string> & strings_in)\n \n Subscription::Subscription(\n   Node & node, py::object pymsg_type, std::string topic,\n-  py::object pyqos_profile, py::object content_filter_options)\n+  py::object pyqos_profile, py::object content_filter_options,\n+  py::object acceptable_buffer_backends)\n : node_(node)\n {\n   auto msg_type = static_cast<rosidl_message_type_support_t *>(\n@@ -77,6 +78,16 @@ Subscription::Subscription(\n     subscription_ops.qos = pyqos_profile.cast<rmw_qos_profile_t>();\n   }\n \n+  if (!acceptable_buffer_backends.is_none()) {\n+    std::string acceptable_backends_str = acceptable_buffer_backends.cast<std::string>();\n+    rcl_ret_t ret = rcl_subscription_options_set_acceptable_buffer_backends(\n+      acceptable_backends_str.c_str(),\n+      &subscription_ops);\n+    if (RCL_RET_OK != ret) {\n+      throw rclpy::RCLError(\"Failed to set acceptable_buffer_backends\");\n+    }\n+  }\n+\n   rcl_subscription_ = std::shared_ptr<rcl_subscription_t>(\n     new rcl_subscription_t,\n     [node](rcl_subscription_t * subscription)\n@@ -368,12 +379,13 @@ void\n define_subscription(py::object module)\n {\n   py::class_<Subscription, Destroyable, std::shared_ptr<Subscription>>(module, \"Subscription\")\n-  .def(py::init<Node &, py::object, std::string, py::object, py::object>(),\n+  .def(py::init<Node &, py::object, std::string, py::object, py::object, py::object>(),\n     py::arg(\"node\"),\n     py::arg(\"msg_type\"),\n     py::arg(\"topic\"),\n     py::arg(\"qos_profile\"),\n-    py::arg(\"content_filter_options\") = py::none())\n+    py::arg(\"content_filter_options\") = py::none(),\n+    py::arg(\"acceptable_buffer_backends\") = py::none())\n   .def_property_readonly(\n     \"pointer\", [](const Subscription & subscription) {\n       return reinterpret_cast<size_t>(subscription.rcl_ptr());"
+        },
+        {
+          "sha": "8f9376b2a67800169c510e558f561f1ba1ff48fb",
+          "filename": "rclpy/src/rclpy/subscription.hpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/rclpy/blob/5437ec64b0e8df88000a31e472bb64969a1b6cfa/rclpy%2Fsrc%2Frclpy%2Fsubscription.hpp",
+          "raw_url": "https://github.com/ros2/rclpy/raw/5437ec64b0e8df88000a31e472bb64969a1b6cfa/rclpy%2Fsrc%2Frclpy%2Fsubscription.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Fsrc%2Frclpy%2Fsubscription.hpp?ref=5437ec64b0e8df88000a31e472bb64969a1b6cfa",
+          "patch": "@@ -53,7 +53,8 @@ class Subscription : public Destroyable, public std::enable_shared_from_this<Sub\n    */\n   Subscription(\n     Node & node, py::object pymsg_type, std::string topic,\n-    py::object pyqos_profile, py::object content_filter_options = py::none());\n+    py::object pyqos_profile, py::object content_filter_options = py::none(),\n+    py::object acceptable_buffer_backends = py::none());\n \n   /// Take a message and its metadata from a subscription\n   /**"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-03-27T22:06:20Z",
+      "sha": "448ef38258088cb52f8f4bc083663bc46d5c39d5",
+      "message": "Remove ros arguments (#180)\n\n* Update const-ness to comply with rcl.\r\n\r\n* Python utility to remove ROS-specific args.\r\n\r\n* Reviewer feedback and suppress compiler warnings.\r\n\r\nError C4090 seems to be a false positive.\r\nhttps://github.com/ros2/rclpy/pull/180#issuecomment-375452757\r\n\r\n* Add warning suppression justification and link.\r\n\r\n* Fix unknown pragma issues with GCC.",
+      "files_changed": 3,
+      "additions": 158,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "b6092892531f6dd2527545520c20cfdb3c672df1",
+          "filename": "rclpy/rclpy/utilities.py",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2/rclpy/blob/448ef38258088cb52f8f4bc083663bc46d5c39d5/rclpy%2Frclpy%2Futilities.py",
+          "raw_url": "https://github.com/ros2/rclpy/raw/448ef38258088cb52f8f4bc083663bc46d5c39d5/rclpy%2Frclpy%2Futilities.py",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Frclpy%2Futilities.py?ref=448ef38258088cb52f8f4bc083663bc46d5c39d5",
+          "patch": "@@ -12,6 +12,7 @@\n # See the License for the specific language governing permissions and\n # limitations under the License.\n \n+import sys\n import threading\n \n from rclpy.constants import S_TO_NS\n@@ -20,6 +21,13 @@\n g_shutdown_lock = threading.Lock()\n \n \n+def remove_ros_args(args=None):\n+    # imported locally to avoid loading extensions on module import\n+    from rclpy.impl.implementation_singleton import rclpy_implementation\n+    return rclpy_implementation.rclpy_remove_ros_args(\n+        args if args is not None else sys.argv)\n+\n+\n def ok():\n     # imported locally to avoid loading extensions on module import\n     from rclpy.impl.implementation_singleton import rclpy_implementation"
+        },
+        {
+          "sha": "0a0bb377fbaef5c1342f0ac3e33aa7b2371dc5c8",
+          "filename": "rclpy/src/rclpy/_rclpy.c",
+          "status": "modified",
+          "additions": 133,
+          "deletions": 1,
+          "changes": 134,
+          "blob_url": "https://github.com/ros2/rclpy/blob/448ef38258088cb52f8f4bc083663bc46d5c39d5/rclpy%2Fsrc%2Frclpy%2F_rclpy.c",
+          "raw_url": "https://github.com/ros2/rclpy/raw/448ef38258088cb52f8f4bc083663bc46d5c39d5/rclpy%2Fsrc%2Frclpy%2F_rclpy.c",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Fsrc%2Frclpy%2F_rclpy.c?ref=448ef38258088cb52f8f4bc083663bc46d5c39d5",
+          "patch": "@@ -150,6 +150,124 @@ rclpy_trigger_guard_condition(PyObject * Py_UNUSED(self), PyObject * args)\n   Py_RETURN_NONE;\n }\n \n+static PyObject *\n+rclpy_remove_ros_args(PyObject * Py_UNUSED(self), PyObject * args)\n+{\n+  // Expect one argument which is a list of strings\n+  PyObject * pyargs;\n+  if (!PyArg_ParseTuple(args, \"O\", &pyargs)) {\n+    // Exception raised\n+    return NULL;\n+  }\n+\n+  pyargs = PySequence_List(pyargs);\n+  if (NULL == pyargs) {\n+    // Exception raised\n+    return NULL;\n+  }\n+  Py_ssize_t pysize_num_args = PyList_Size(pyargs);\n+  if (pysize_num_args > INT_MAX) {\n+    PyErr_Format(PyExc_OverflowError, \"Too many arguments\");\n+    return NULL;\n+  }\n+  int num_args = (int)pysize_num_args;\n+\n+  rcl_allocator_t allocator = rcl_get_default_allocator();\n+  const char ** arg_values = NULL;\n+  bool have_args = true;\n+  if (num_args > 0) {\n+    arg_values = allocator.allocate(sizeof(char *) * num_args, allocator.state);\n+    if (NULL == arg_values) {\n+      PyErr_Format(PyExc_MemoryError, \"Failed to allocate space for arguments\");\n+      Py_DECREF(pyargs);\n+      return NULL;\n+    }\n+\n+    for (int i = 0; i < num_args; ++i) {\n+      // Returns borrowed reference, do not decref\n+      PyObject * pyarg = PyList_GetItem(pyargs, i);\n+      if (NULL == pyarg) {\n+        have_args = false;\n+        break;\n+      }\n+      // Borrows a pointer, do not free arg_values[i]\n+      arg_values[i] = PyUnicode_AsUTF8(pyarg);\n+    }\n+  }\n+  PyObject * result_list = NULL;\n+  if (have_args) {\n+    rcl_arguments_t parsed_args;\n+\n+    rcl_ret_t ret = rcl_parse_arguments(num_args, arg_values, allocator, &parsed_args);\n+    if (ret != RCL_RET_OK) {\n+      PyErr_Format(PyExc_RuntimeError, \"Failed to init: %s\", rcl_get_error_string_safe());\n+      rcl_reset_error();\n+    } else {\n+      int nonros_argc = 0;\n+      const char ** nonros_argv = NULL;\n+\n+      ret = rcl_remove_ros_arguments(\n+        arg_values,\n+        &parsed_args,\n+        allocator,\n+        &nonros_argc,\n+        &nonros_argv);\n+\n+      if (RCL_RET_OK != ret) {\n+        PyErr_Format(PyExc_RuntimeError, \"Failed to init: %s\", rcl_get_error_string_safe());\n+        rcl_reset_error();\n+      } else {\n+        result_list = PyList_New(nonros_argc);\n+        for (int ii = 0; ii < nonros_argc; ++ii) {\n+          PyList_SET_ITEM(result_list, ii, PyUnicode_FromString(nonros_argv[ii]));\n+        }\n+/* it was determined that the following warning is likely a front-end parsing issue in MSVC.\n+ * See: https://github.com/ros2/rclpy/pull/180#issuecomment-375452757\n+ */\n+#if defined(_MSC_VER)\n+#pragma warning(push)\n+#pragma warning(disable: 4090)\n+#endif\n+        allocator.deallocate(nonros_argv, allocator.state);\n+#if defined(_MSC_VER)\n+#pragma warning(pop)\n+#endif\n+      }\n+\n+      ret = rcl_arguments_fini(&parsed_args);\n+      if (RCL_RET_OK != ret) {\n+        PyErr_Format(PyExc_RuntimeError, \"Failed to init: %s\", rcl_get_error_string_safe());\n+        rcl_reset_error();\n+      }\n+    }\n+  }\n+  if (NULL != arg_values) {\n+/* it was determined that the following warning is likely a front-end parsing issue in MSVC.\n+ * See: https://github.com/ros2/rclpy/pull/180#issuecomment-375452757\n+ */\n+#if defined(_MSC_VER)\n+#pragma warning(push)\n+#pragma warning(disable: 4090)\n+#endif\n+    allocator.deallocate(arg_values, allocator.state);\n+#if defined(_MSC_VER)\n+#pragma warning(pop)\n+#endif\n+  }\n+  Py_DECREF(pyargs);\n+\n+  if (PyErr_Occurred()) {\n+    return NULL;\n+  }\n+\n+  if (NULL == result_list) {\n+    return NULL;\n+  }\n+\n+  return result_list;\n+}\n+\n+\n /// Initialize rcl with default options, ignoring parameters\n /**\n  * Raises RuntimeError if rcl could not be initialized\n@@ -177,7 +295,7 @@ rclpy_init(PyObject * Py_UNUSED(self), PyObject * args)\n   int num_args = (int)pysize_num_args;\n \n   rcl_allocator_t allocator = rcl_get_default_allocator();\n-  char ** arg_values = NULL;\n+  const char ** arg_values = NULL;\n   bool have_args = true;\n   if (num_args > 0) {\n     arg_values = allocator.allocate(sizeof(char *) * num_args, allocator.state);\n@@ -207,7 +325,17 @@ rclpy_init(PyObject * Py_UNUSED(self), PyObject * args)\n     }\n   }\n   if (NULL != arg_values) {\n+/* it was determined that the following warning is likely a front-end parsing issue in MSVC.\n+ * See: https://github.com/ros2/rclpy/pull/180#issuecomment-375452757\n+ */\n+#if defined(_MSC_VER)\n+#pragma warning(push)\n+#pragma warning(disable: 4090)\n+#endif\n     allocator.deallocate(arg_values, allocator.state);\n+#if defined(_MSC_VER)\n+#pragma warning(pop)\n+#endif\n   }\n   Py_DECREF(pyargs);\n \n@@ -2667,6 +2795,10 @@ static PyMethodDef rclpy_methods[] = {\n     \"rclpy_init\", rclpy_init, METH_VARARGS,\n     \"Initialize RCL.\"\n   },\n+  {\n+    \"rclpy_remove_ros_args\", rclpy_remove_ros_args, METH_VARARGS,\n+    \"Remove ROS-specific arguments from argument vector\"\n+  },\n   {\n     \"rclpy_create_node\", rclpy_create_node, METH_VARARGS,\n     \"Create a Node.\""
+        },
+        {
+          "sha": "a285035a1c14f9c1cec05ca293613a8f054fdf66",
+          "filename": "rclpy/test/test_utilities.py",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 0,
+          "changes": 17,
+          "blob_url": "https://github.com/ros2/rclpy/blob/448ef38258088cb52f8f4bc083663bc46d5c39d5/rclpy%2Ftest%2Ftest_utilities.py",
+          "raw_url": "https://github.com/ros2/rclpy/raw/448ef38258088cb52f8f4bc083663bc46d5c39d5/rclpy%2Ftest%2Ftest_utilities.py",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Ftest%2Ftest_utilities.py?ref=448ef38258088cb52f8f4bc083663bc46d5c39d5",
+          "patch": "@@ -18,6 +18,23 @@\n import rclpy.utilities\n \n \n+class TestValidateRemoveRosArgs(unittest.TestCase):\n+\n+    def test_remove_ros_args(self):\n+        args = ['process_name', '-d', '__ns:=/foo/bar', '__ns:=/fiz/buz', '--foo=bar', '--baz']\n+        stripped_args = rclpy.utilities.remove_ros_args(args=args)\n+        self.assertEqual(4, len(stripped_args))\n+        self.assertEqual('process_name', stripped_args[0])\n+        self.assertEqual('-d', stripped_args[1])\n+        self.assertEqual('--foo=bar', stripped_args[2])\n+        self.assertEqual('--baz', stripped_args[3])\n+\n+    def test_remove_ros_args_empty(self):\n+        args = []\n+        with self.assertRaises(RuntimeError):\n+            rclpy.utilities.remove_ros_args(args=args)\n+\n+\n class TestUtilities(unittest.TestCase):\n \n     def test_timeout_sec_to_nsec(self):"
+        }
+      ]
+    },
+    {
+      "author": "Addisu Z. Taddese",
+      "date": "2021-04-02T15:14:44Z",
+      "sha": "946c8e01b66af606b9554370b3c08d701b4baf2f",
+      "message": "Use py::class_ for rmw_service_info_t and rmw_request_id_t (#748)\n\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>",
+      "files_changed": 10,
+      "additions": 51,
+      "deletions": 130,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "6d1807d0ae5abd3422e8a4d6acb56ba29400dd19",
+          "filename": "rclpy/rclpy/executors.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rclpy/blob/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Frclpy%2Fexecutors.py",
+          "raw_url": "https://github.com/ros2/rclpy/raw/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Frclpy%2Fexecutors.py",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Frclpy%2Fexecutors.py?ref=946c8e01b66af606b9554370b3c08d701b4baf2f",
+          "patch": "@@ -347,7 +347,7 @@ async def _execute_client(self, client, seq_and_response):\n         header, response = seq_and_response\n         if header is not None:\n             try:\n-                sequence = _rclpy.rclpy_service_info_get_sequence_number(header)\n+                sequence = header.request_id.sequence_number\n                 future = client._pending_requests[sequence]\n             except KeyError:\n                 # The request was cancelled"
+        },
+        {
+          "sha": "0a9fe5172c2e04b2bcaafb2258faca93bad1320a",
+          "filename": "rclpy/rclpy/service.py",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 2,
+          "changes": 9,
+          "blob_url": "https://github.com/ros2/rclpy/blob/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Frclpy%2Fservice.py",
+          "raw_url": "https://github.com/ros2/rclpy/raw/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Frclpy%2Fservice.py",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Frclpy%2Fservice.py?ref=946c8e01b66af606b9554370b3c08d701b4baf2f",
+          "patch": "@@ -63,15 +63,20 @@ def send_response(self, response: SrvTypeResponse, header) -> None:\n         Send a service response.\n \n         :param response: The service response.\n-        :param header: Capsule pointing to the service header from the original request.\n+        :param header: Service header from the original request.\n         :raises: TypeError if the type of the passed response isn't an instance\n           of the Response type of the provided service when the service was\n           constructed.\n         \"\"\"\n         if not isinstance(response, self.srv_type.Response):\n             raise TypeError()\n         with self.handle as capsule:\n-            _rclpy.rclpy_send_response(capsule, response, header)\n+            if isinstance(header, _rclpy.rmw_service_info_t):\n+                _rclpy.rclpy_send_response(capsule, response, header.request_id)\n+            elif isinstance(header, _rclpy.rmw_request_id_t):\n+                _rclpy.rclpy_send_response(capsule, response, header)\n+            else:\n+                raise TypeError()\n \n     @property\n     def handle(self):"
+        },
+        {
+          "sha": "71f870477aea89c01dde290ed4505bf49fc87555",
+          "filename": "rclpy/src/rclpy/_rclpy_action.cpp",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 25,
+          "changes": 43,
+          "blob_url": "https://github.com/ros2/rclpy/blob/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2F_rclpy_action.cpp",
+          "raw_url": "https://github.com/ros2/rclpy/raw/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2F_rclpy_action.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Fsrc%2Frclpy%2F_rclpy_action.cpp?ref=946c8e01b66af606b9554370b3c08d701b4baf2f",
+          "patch": "@@ -538,7 +538,6 @@ rclpy_action_server_is_available(py::capsule pynode, py::capsule pyaction_client\n \n #define SEND_SERVICE_RESPONSE(Type) \\\n   auto action_server = get_pointer<rcl_action_server_t *>(pyaction_server, \"rcl_action_server_t\"); \\\n-  auto header = get_pointer<rmw_request_id_t *>(pyheader, \"rmw_request_id_t\"); \\\n   destroy_ros_message_signature * destroy_ros_message = NULL; \\\n   void * raw_ros_response = rclpy_convert_from_py(pyresponse.ptr(), &destroy_ros_message); \\\n   if (!raw_ros_response) { \\\n@@ -560,12 +559,9 @@ rclpy_action_server_is_available(py::capsule pynode, py::capsule pyaction_client\n   } \\\n   auto taken_msg_ptr = \\\n     std::unique_ptr<void, destroy_ros_message_signature *>(taken_msg, destroy_ros_message); \\\n-  auto header_deleter = [](rmw_request_id_t * ptr) {PyMem_Free(static_cast<void *>(ptr));}; \\\n-  /* header only destroyed on error in this function */ \\\n-  auto header = std::unique_ptr<rmw_request_id_t, decltype(header_deleter)>( \\\n-    static_cast<rmw_request_id_t *>(PyMem_Malloc(sizeof(rmw_request_id_t))), header_deleter); \\\n+  rmw_request_id_t header; \\\n   rcl_ret_t ret = \\\n-    rcl_action_take_ ## Type ## _request(action_server, header.get(), taken_msg_ptr.get()); \\\n+    rcl_action_take_ ## Type ## _request(action_server, &header, taken_msg_ptr.get()); \\\n   /* Create the tuple to return */ \\\n   py::tuple pytuple(2); \\\n   if (ret == RCL_RET_ACTION_CLIENT_TAKE_FAILED || ret == RCL_RET_ACTION_SERVER_TAKE_FAILED) { \\\n@@ -575,8 +571,7 @@ rclpy_action_server_is_available(py::capsule pynode, py::capsule pyaction_client\n   } else if (ret != RCL_RET_OK) { \\\n     throw rclpy::RCLError(\"Failed to take \" #Type); \\\n   } \\\n-  /* TODO(sloretz) This looks suspicious, what is currently deleting header? */ \\\n-  pytuple[0] = py::capsule(header.release(), \"rmw_request_id_t\"); \\\n+  pytuple[0] = header; \\\n   pytuple[1] = py::reinterpret_steal<py::object>( \\\n     rclpy_convert_to_py(taken_msg_ptr.get(), pymsg_type.ptr())); \\\n   return pytuple;\n@@ -591,11 +586,9 @@ rclpy_action_server_is_available(py::capsule pynode, py::capsule pyaction_client\n   } \\\n   auto taken_msg_ptr = \\\n     std::unique_ptr<void, destroy_ros_message_signature *>(taken_msg, destroy_ros_message); \\\n-  auto header_deleter = [](rmw_request_id_t * ptr) {PyMem_Free(static_cast<void *>(ptr));}; \\\n-  auto header = std::unique_ptr<rmw_request_id_t, decltype(header_deleter)>( \\\n-    static_cast<rmw_request_id_t *>(PyMem_Malloc(sizeof(rmw_request_id_t))), header_deleter); \\\n-  rcl_ret_t ret = rcl_action_take_ ## Type ## _response(action_client, header.get(), taken_msg); \\\n-  int64_t sequence = header->sequence_number; \\\n+  rmw_request_id_t header; \\\n+  rcl_ret_t ret = rcl_action_take_ ## Type ## _response(action_client, &header, taken_msg); \\\n+  int64_t sequence = header.sequence_number; \\\n   /* Create the tuple to return */ \\\n   py::tuple pytuple(2); \\\n   if (ret == RCL_RET_ACTION_CLIENT_TAKE_FAILED || ret == RCL_RET_ACTION_SERVER_TAKE_FAILED) { \\\n@@ -634,8 +627,8 @@ rclpy_action_send_goal_request(py::capsule pyaction_client, py::object pyrequest\n  *\n  * \\param[in] pyaction_server The action server to use when taking the request.\n  * \\param[in] pygoal_request_type An instance of the type of request message to take.\n- * \\return 2-tuple (header, received request message) where the header is a Capsule of\n- *   type \"rmw_request_id_t\", or\n+ * \\return 2-tuple (header, received request message) where the header is an\n+ *   \"rclpy.rmw_request_id_t\" type, or\n  * \\return 2-tuple (None, None) if there as no message to take, or\n  * \\return NULL if there is a failure.\n  */\n@@ -651,14 +644,14 @@ rclpy_action_take_goal_request(py::capsule pyaction_server, py::object pymsg_typ\n  * Raises RuntimeError on failure.\n  *\n  * \\param[in] pyaction_server The action server to use when sending the response.\n- * \\param[in] pyheader Capsule pointer to the message header of type \"rmw_request_id_t\".\n+ * \\param[in] header Pointer to the message header.\n  * \\param[in] pygoal_response The response message to send.\n  * \\return None\n  * \\return NULL if there is a failure.\n  */\n void\n rclpy_action_send_goal_response(\n-  py::capsule pyaction_server, py::capsule pyheader, py::object pyresponse)\n+  py::capsule pyaction_server, rmw_request_id_t * header, py::object pyresponse)\n {\n   SEND_SERVICE_RESPONSE(goal)\n }\n@@ -703,8 +696,8 @@ rclpy_action_send_result_request(py::capsule pyaction_client, py::object pyreque\n  *\n  * \\param[in] pyaction_server The action server to use when taking the request.\n  * \\param[in] pyresult_request_type An instance of the type of request message to take.\n- * \\return 2-tuple (header, received request message) where the header is a Capsule of\n- *   type \"rmw_request_id_t\", or\n+ * \\return 2-tuple (header, received request message) where the header is an\n+ *   \"rclpy.rmw_request_id_t\" type, or\n  * \\return 2-tuple (None, None) if there as no message to take, or\n  * \\return NULL if there is a failure.\n  */\n@@ -720,14 +713,14 @@ rclpy_action_take_result_request(py::capsule pyaction_server, py::object pymsg_t\n  * Raises RuntimeError on failure.\n  *\n  * \\param[in] pyaction_server The action server to use when sending the response.\n- * \\param[in] pyheader Capsule pointer to the message header of type \"rmw_request_id_t\".\n+ * \\param[in] pyheader Pointer to the message header.\n  * \\param[in] pyresult_response The response message to send.\n  * \\return None\n  * \\return NULL if there is a failure.\n  */\n void\n rclpy_action_send_result_response(\n-  py::capsule pyaction_server, py::capsule pyheader, py::object pyresponse)\n+  py::capsule pyaction_server, rmw_request_id_t * header, py::object pyresponse)\n {\n   SEND_SERVICE_RESPONSE(result)\n }\n@@ -772,8 +765,8 @@ rclpy_action_send_cancel_request(py::capsule pyaction_client, py::object pyreque\n  *\n  * \\param[in] pyaction_server The action server to use when taking the request.\n  * \\param[in] pycancel_request_type An instance of the type of request message to take.\n- * \\return 2-tuple (header, received request message) where the header is a Capsule of\n- *   type \"rmw_request_id_t\", or\n+ * \\return 2-tuple (header, received request message) where the header is an\n+ *   \"rmw_request_id_t\" type, or\n  * \\return 2-tuple (None, None) if there as no message to take, or\n  * \\return NULL if there is a failure.\n  */\n@@ -789,14 +782,14 @@ rclpy_action_take_cancel_request(py::capsule pyaction_server, py::object pymsg_t\n  * Raises RuntimeError on failure.\n  *\n  * \\param[in] pyaction_server The action server to use when sending the response.\n- * \\param[in] pyheader Capsule pointer to the message header of type \"rmw_request_id_t\".\n+ * \\param[in] pyheader Pointer to the message header.\n  * \\param[in] pycancel_response The response message to send.\n  * \\return sequence_number PyLong object representing the index of the sent response, or\n  * \\return NULL if there is a failure.\n  */\n void\n rclpy_action_send_cancel_response(\n-  py::capsule pyaction_server, py::capsule pyheader, py::object pyresponse)\n+  py::capsule pyaction_server, rmw_request_id_t * header, py::object pyresponse)\n {\n   SEND_SERVICE_RESPONSE(cancel)\n }"
+        },
+        {
+          "sha": "cf50963e4c8c467ea7506186878c0e6b09ecd5d4",
+          "filename": "rclpy/src/rclpy/_rclpy_pybind11.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 9,
+          "changes": 10,
+          "blob_url": "https://github.com/ros2/rclpy/blob/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2F_rclpy_pybind11.cpp",
+          "raw_url": "https://github.com/ros2/rclpy/raw/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2F_rclpy_pybind11.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Fsrc%2Frclpy%2F_rclpy_pybind11.cpp?ref=946c8e01b66af606b9554370b3c08d701b4baf2f",
+          "patch": "@@ -161,15 +161,7 @@ PYBIND11_MODULE(_rclpy_pybind11, m) {\n     \"rclpy_take_request\", &rclpy::service_take_request,\n     \"rclpy_take_request\");\n \n-  m.def(\n-    \"rclpy_service_info_get_sequence_number\", &rclpy::service_info_get_sequence_number,\n-    \"Retrieve sequence number from service_info\");\n-  m.def(\n-    \"rclpy_service_info_get_source_timestamp\", &rclpy::service_info_get_source_timestamp,\n-    \"Retrieve source timestamp from service_info\");\n-  m.def(\n-    \"rclpy_service_info_get_received_timestamp\", &rclpy::service_info_get_received_timestamp,\n-    \"Retrieve received timestamp from service_info\");\n+  rclpy::define_service_info(m);\n \n   m.def(\n     \"rclpy_qos_check_compatible\", &rclpy::qos_check_compatible,"
+        },
+        {
+          "sha": "8587f527d2c7850ad0164d46e52a75f12b412ce8",
+          "filename": "rclpy/src/rclpy/client.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 16,
+          "changes": 19,
+          "blob_url": "https://github.com/ros2/rclpy/blob/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2Fclient.cpp",
+          "raw_url": "https://github.com/ros2/rclpy/raw/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2Fclient.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Fsrc%2Frclpy%2Fclient.cpp?ref=946c8e01b66af606b9554370b3c08d701b4baf2f",
+          "patch": "@@ -124,28 +124,16 @@ Client::service_server_is_available()\n   return is_ready;\n }\n \n-static void\n-_rclpy_destroy_service_info(PyObject * pycapsule)\n-{\n-  PyMem_Free(PyCapsule_GetPointer(pycapsule, \"rmw_service_info_t\"));\n-}\n-\n py::tuple\n Client::take_response(py::object pyresponse_type)\n {\n   auto taken_response = create_from_py(pyresponse_type);\n \n-  auto deleter = [](rmw_service_info_t * ptr) {PyMem_Free(ptr);};\n-  auto header = std::unique_ptr<rmw_service_info_t, decltype(deleter)>(\n-    static_cast<rmw_service_info_t *>(PyMem_Malloc(sizeof(rmw_service_info_t))),\n-    deleter);\n-  if (!header) {\n-    throw std::bad_alloc();\n-  }\n+  rmw_service_info_t header;\n \n   py::tuple result_tuple(2);\n   rcl_ret_t ret = rcl_take_response_with_info(\n-    rcl_client_.get(), header.get(), taken_response.get());\n+    rcl_client_.get(), &header, taken_response.get());\n   if (ret == RCL_RET_CLIENT_TAKE_FAILED) {\n     result_tuple[0] = py::none();\n     result_tuple[1] = py::none();\n@@ -155,8 +143,7 @@ Client::take_response(py::object pyresponse_type)\n     throw RCLError(\"encountered error when taking client response\");\n   }\n \n-  result_tuple[0] = py::capsule(\n-    header.release(), \"rmw_service_info_t\", _rclpy_destroy_service_info);\n+  result_tuple[0] = header;\n \n   result_tuple[1] = convert_to_py(taken_response.get(), pyresponse_type);\n   // result_tuple now owns the message"
+        },
+        {
+          "sha": "6aca385071d6a3be98d528fca67d0fefe178e44b",
+          "filename": "rclpy/src/rclpy/service.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 20,
+          "changes": 24,
+          "blob_url": "https://github.com/ros2/rclpy/blob/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2Fservice.cpp",
+          "raw_url": "https://github.com/ros2/rclpy/raw/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2Fservice.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Fsrc%2Frclpy%2Fservice.cpp?ref=946c8e01b66af606b9554370b3c08d701b4baf2f",
+          "patch": "@@ -123,7 +123,7 @@ service_create(\n }\n \n void\n-service_send_response(py::capsule pyservice, py::object pyresponse, py::capsule pyheader)\n+service_send_response(py::capsule pyservice, py::object pyresponse, rmw_request_id_t * header)\n {\n   auto srv = static_cast<rclpy_service_t *>(\n     rclpy_handle_get_pointer_from_capsule(pyservice.ptr(), \"rclpy_service_t\"));\n@@ -140,16 +140,6 @@ service_send_response(py::capsule pyservice, py::object pyresponse, py::capsule\n   auto ros_response = std::unique_ptr<void, decltype(message_deleter)>(\n     raw_ros_response, message_deleter);\n \n-  rmw_request_id_t * header;\n-  if (0 == strcmp(\"rmw_request_id_t\", pyheader.name())) {\n-    header = static_cast<rmw_request_id_t *>(pyheader);\n-  } else if (0 == strcmp(\"rmw_service_info_t\", pyheader.name())) {\n-    auto info_header = static_cast<rmw_service_info_t *>(pyheader);\n-    header = &(info_header->request_id);\n-  } else {\n-    throw py::value_error(\"capsule is not an rmw_request_id_t or rmw_service_info_t\");\n-  }\n-\n   rcl_ret_t ret = rcl_send_response(&(srv->service), header, ros_response.get());\n   if (ret != RCL_RET_OK) {\n     throw RCLError(\"failed to send response\");\n@@ -174,24 +164,18 @@ service_take_request(py::capsule pyservice, py::object pyrequest_type)\n   auto taken_request = std::unique_ptr<void, decltype(message_deleter)>(\n     taken_request_ptr, message_deleter);\n \n-  auto deleter = [](rmw_service_info_t * ptr) {PyMem_Free(ptr);};\n-  auto header = std::unique_ptr<rmw_service_info_t, decltype(deleter)>(\n-    static_cast<rmw_service_info_t *>(PyMem_Malloc(sizeof(rmw_service_info_t))),\n-    deleter);\n-  if (!header) {\n-    throw std::bad_alloc();\n-  }\n+  rmw_service_info_t header;\n \n   rcl_ret_t ret = rcl_take_request_with_info(\n-    &(srv->service), header.get(), taken_request.get());\n+    &(srv->service), &header, taken_request.get());\n   if (ret == RCL_RET_SERVICE_TAKE_FAILED) {\n     return py::none();\n   } else if (ret != RCL_RET_OK) {\n     throw RCLError(\"service failed to take request\");\n   }\n \n   py::list result_list(2);\n-  result_list[1] = py::capsule(header.release(), \"rmw_service_info_t\");\n+  result_list[1] = header;\n \n   PyObject * pytaken_request_c = rclpy_convert_to_py(taken_request.get(), pyrequest_type.ptr());\n   if (!pytaken_request_c) {"
+        },
+        {
+          "sha": "0421bdb1565e2bb639f1f062b60b654e2245e86b",
+          "filename": "rclpy/src/rclpy/service.hpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 3,
+          "changes": 7,
+          "blob_url": "https://github.com/ros2/rclpy/blob/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2Fservice.hpp",
+          "raw_url": "https://github.com/ros2/rclpy/raw/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2Fservice.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Fsrc%2Frclpy%2Fservice.hpp?ref=946c8e01b66af606b9554370b3c08d701b4baf2f",
+          "patch": "@@ -17,6 +17,7 @@\n \n #include <pybind11/pybind11.h>\n \n+#include <rmw/types.h>\n #include <string>\n \n namespace py = pybind11;\n@@ -53,10 +54,10 @@ service_create(\n  *\n  * \\param[in] pyservice Capsule pointing to the service\n  * \\param[in] pyresponse reply message to send\n- * \\param[in] pyheader Capsule pointing to the rmw_request_id_t header of the request we respond to\n+ * \\param[in] header Pointer to the rmw_request_id_t header of the request we respond to\n  */\n void\n-service_send_response(py::capsule pyservice, py::object pyresponse, py::capsule pyheader);\n+service_send_response(py::capsule pyservice, py::object pyresponse, rmw_request_id_t * header);\n \n /// Take a request from a given service\n /**\n@@ -68,7 +69,7 @@ service_send_response(py::capsule pyservice, py::object pyresponse, py::capsule\n  * \\return None if there was nothing to take, or\n  * \\return List with 2 elements:\n  *            first element: a Python request message with all fields populated with received request\n- *            second element: a Capsule pointing to the header (rmw_request_id) of the processed request\n+ *            second element: The rmw_request_id header of the processed request\n  */\n py::object\n service_take_request(py::capsule pyservice, py::object pyrequest_type);"
+        },
+        {
+          "sha": "c55c7a50b9865e38264b6b6594ff46fc80261271",
+          "filename": "rclpy/src/rclpy/service_info.cpp",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 25,
+          "changes": 34,
+          "blob_url": "https://github.com/ros2/rclpy/blob/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2Fservice_info.cpp",
+          "raw_url": "https://github.com/ros2/rclpy/raw/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2Fservice_info.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Fsrc%2Frclpy%2Fservice_info.cpp?ref=946c8e01b66af606b9554370b3c08d701b4baf2f",
+          "patch": "@@ -21,33 +21,17 @@\n \n namespace rclpy\n {\n-int64_t\n-service_info_get_sequence_number(py::capsule pyservice_info)\n-{\n-  if (0 != strcmp(\"rmw_service_info_t\", pyservice_info.name())) {\n-    throw py::value_error(\"capsule is not an rmw_service_info_t\");\n-  }\n-  auto service_info = static_cast<rmw_service_info_t *>(pyservice_info);\n-  return service_info->request_id.sequence_number;\n-}\n \n-int64_t\n-service_info_get_source_timestamp(py::capsule pyservice_info)\n+void\n+define_service_info(py::object module)\n {\n-  if (0 != strcmp(\"rmw_service_info_t\", pyservice_info.name())) {\n-    throw py::value_error(\"capsule is not an rmw_service_info_t\");\n-  }\n-  auto service_info = static_cast<rmw_service_info_t *>(pyservice_info);\n-  return service_info->source_timestamp;\n-}\n+  py::class_<rmw_service_info_t>(module, \"rmw_service_info_t\")\n+  .def_readonly(\"source_timestamp\", &rmw_service_info_t::source_timestamp)\n+  .def_readonly(\"received_timestamp\", &rmw_service_info_t::received_timestamp)\n+  .def_readonly(\"request_id\", &rmw_service_info_t::request_id);\n \n-int64_t\n-service_info_get_received_timestamp(py::capsule pyservice_info)\n-{\n-  if (0 != strcmp(\"rmw_service_info_t\", pyservice_info.name())) {\n-    throw py::value_error(\"capsule is not an rmw_service_info_t\");\n-  }\n-  auto service_info = static_cast<rmw_service_info_t *>(pyservice_info);\n-  return service_info->received_timestamp;\n+  py::class_<rmw_request_id_t>(module, \"rmw_request_id_t\")\n+  .def_readonly(\"sequence_number\", &rmw_request_id_t::sequence_number);\n+  // \"writer_guid\" is not included because it's not used by rclpy\n }\n }  // namespace rclpy"
+        },
+        {
+          "sha": "8c9c01bcf34daf208629a7471342bd0b4c4b25ac",
+          "filename": "rclpy/src/rclpy/service_info.hpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 27,
+          "changes": 30,
+          "blob_url": "https://github.com/ros2/rclpy/blob/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2Fservice_info.hpp",
+          "raw_url": "https://github.com/ros2/rclpy/raw/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Fsrc%2Frclpy%2Fservice_info.hpp",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Fsrc%2Frclpy%2Fservice_info.hpp?ref=946c8e01b66af606b9554370b3c08d701b4baf2f",
+          "patch": "@@ -21,35 +21,11 @@ namespace py = pybind11;\n \n namespace rclpy\n {\n-/// Retrieves the sequence number from a rmw_service_info_t capsule\n+/// Define a pybind11 wrapper for an rmw_service_info_t and rmw_request_id_t\n /**\n- * Raises ValueError if pyservice_info is not a service info capsule\n- *\n- * \\param[in] pyservice_info Capsule pointing to the rmw_service_info_t\n- * \\return the sequence number as a long\n+ * \\param[in] module a pybind11 module to add the definition to\n  */\n-int64_t\n-service_info_get_sequence_number(py::capsule pyservice_info);\n-\n-/// Retrieves the source timestamp number from a rmw_service_info_t capsule\n-/**\n- * Raises ValueError if pyservice_info is not a service info capsule\n- *\n- * \\param[in] pyservice_info Capsule pointing to the rmw_service_info_t\n- * \\return the source timestamps as a long\n- */\n-int64_t\n-service_info_get_source_timestamp(py::capsule pyservice_info);\n-\n-/// Retrieves the received timestsamp number from a rmw_service_info_t capsule\n-/**\n- * Raises ValueError if pyservice_info is not a service info capsule\n- *\n- * \\param[in] pyservice_info Capsule pointing to the rmw_service_info_t\n- * \\return the receive timestamp as a long\n- */\n-int64_t\n-service_info_get_received_timestamp(py::capsule pyservice_info);\n+void define_service_info(py::object module);\n }  // namespace rclpy\n \n #endif  // RCLPY__SERVICE_INFO_HPP_"
+        },
+        {
+          "sha": "81459f6bc523633c214601eac10ae85012b01deb",
+          "filename": "rclpy/test/test_client.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 2,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/rclpy/blob/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Ftest%2Ftest_client.py",
+          "raw_url": "https://github.com/ros2/rclpy/raw/946c8e01b66af606b9554370b3c08d701b4baf2f/rclpy%2Ftest%2Ftest_client.py",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Ftest%2Ftest_client.py?ref=946c8e01b66af606b9554370b3c08d701b4baf2f",
+          "patch": "@@ -104,8 +104,7 @@ def test_service_timestamps(self):\n                     result = _rclpy.rclpy_take_request(capsule, srv.srv_type.Request)\n                 if result is not None:\n                     request, header = result\n-                    source_timestamp = _rclpy.rclpy_service_info_get_source_timestamp(header)\n-                    self.assertNotEqual(0, source_timestamp)\n+                    self.assertNotEqual(0, header.source_timestamp)\n                     return\n                 else:\n                     time.sleep(0.1)"
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2016-02-29T03:25:18Z",
+      "sha": "191f5241f7d4a2b08aba058058e2db6b0b49dc5a",
+      "message": "wait_set API change for services",
+      "files_changed": 1,
+      "additions": 8,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "cfe6d7c59d3a86eb85ee56bc7b9266ff0cc261f5",
+          "filename": "rclpy/src/rclpy/_rclpy.c",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 1,
+          "changes": 9,
+          "blob_url": "https://github.com/ros2/rclpy/blob/191f5241f7d4a2b08aba058058e2db6b0b49dc5a/rclpy%2Fsrc%2Frclpy%2F_rclpy.c",
+          "raw_url": "https://github.com/ros2/rclpy/raw/191f5241f7d4a2b08aba058058e2db6b0b49dc5a/rclpy%2Fsrc%2Frclpy%2F_rclpy.c",
+          "contents_url": "https://api.github.com/repos/ros2/rclpy/contents/rclpy%2Fsrc%2Frclpy%2F_rclpy.c?ref=191f5241f7d4a2b08aba058058e2db6b0b49dc5a",
+          "patch": "@@ -189,6 +189,10 @@ rclpy_get_zero_initialized_wait_set(PyObject * Py_UNUSED(self), PyObject * Py_UN\n   wait_set->size_of_guard_conditions = 0;\n   wait_set->timers = NULL;\n   wait_set->size_of_timers = 0;\n+  wait_set->clients = NULL;\n+  wait_set->size_of_clients = 0;\n+  wait_set->services = NULL;\n+  wait_set->size_of_services = 0;\n   wait_set->impl = NULL;\n   PyObject * pywait_set = PyCapsule_New(wait_set, NULL, NULL);\n   return pywait_set;\n@@ -201,6 +205,8 @@ rclpy_wait_set_init(PyObject * Py_UNUSED(self), PyObject * args)\n   unsigned PY_LONG_LONG number_of_subscriptions;\n   unsigned PY_LONG_LONG number_of_guard_conditions;\n   unsigned PY_LONG_LONG number_of_timers;\n+  const unsigned PY_LONG_LONG number_of_clients = 0;\n+  const unsigned PY_LONG_LONG number_of_services = 0;\n \n   if (!PyArg_ParseTuple(\n       args, \"OKKK\", &pywait_set, &number_of_subscriptions,\n@@ -211,9 +217,10 @@ rclpy_wait_set_init(PyObject * Py_UNUSED(self), PyObject * args)\n \n   rcl_wait_set_t * wait_set = (rcl_wait_set_t *)PyCapsule_GetPointer(pywait_set, NULL);\n \n+  // TODO(jacquelinekay) Services.\n   rcl_ret_t ret = rcl_wait_set_init(\n     wait_set, number_of_subscriptions, number_of_guard_conditions, number_of_timers,\n-    rcl_get_default_allocator());\n+    number_of_clients, number_of_services, rcl_get_default_allocator());\n   if (ret != RCL_RET_OK) {\n     PyErr_Format(PyExc_RuntimeError,\n       \"Failed to initialize wait set: %s\", rcl_get_error_string_safe());"
         }
       ]
     }

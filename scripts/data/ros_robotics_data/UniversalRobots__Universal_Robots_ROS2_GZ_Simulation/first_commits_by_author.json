@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:52:59Z",
+    "fetched_at": "2026-09-24T14:53:46Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "UniversalRobots",
-    "repo": "Universal_Robots_ROS2_GZ_Simulation"
+    "repo": "Universal_Robots_ROS2_GZ_Simulation",
+    "refreshed_at": "2026-09-24T14:53:46Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1052,6 +1054,30 @@
           "raw_url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation/raw/88be493513a06a667cca6dbda27e49c0b157471e/LICENSE",
           "contents_url": "https://api.github.com/repos/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation/contents/LICENSE?ref=88be493513a06a667cca6dbda27e49c0b157471e",
           "patch": "@@ -0,0 +1,29 @@\n+BSD 3-Clause License\n+\n+Copyright (c) 2021, Universal Robots A/S\n+All rights reserved.\n+\n+Redistribution and use in source and binary forms, with or without\n+modification, are permitted provided that the following conditions are met:\n+\n+1. Redistributions of source code must retain the above copyright notice, this\n+   list of conditions and the following disclaimer.\n+\n+2. Redistributions in binary form must reproduce the above copyright notice,\n+   this list of conditions and the following disclaimer in the documentation\n+   and/or other materials provided with the distribution.\n+\n+3. Neither the name of the copyright holder nor the names of its\n+   contributors may be used to endorse or promote products derived from\n+   this software without specific prior written permission.\n+\n+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\n+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\n+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\n+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\n+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\n+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\n+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\n+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\n+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\n+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+        }
+      ]
+    },
+    {
+      "author": "JenniferBuehler",
+      "date": "2026-03-04T12:13:58Z",
+      "sha": "c6204bde38c9a2557b38f12e77bf00dd84efe201",
+      "message": "add servo launch argument (#128)",
+      "files_changed": 1,
+      "additions": 9,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "b145c4bd14f858c3ed39f2fff1f013133c136621",
+          "filename": "ur_simulation_gz/launch/ur_sim_moveit.launch.py",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "blob_url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation/blob/c6204bde38c9a2557b38f12e77bf00dd84efe201/ur_simulation_gz%2Flaunch%2Fur_sim_moveit.launch.py",
+          "raw_url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation/raw/c6204bde38c9a2557b38f12e77bf00dd84efe201/ur_simulation_gz%2Flaunch%2Fur_sim_moveit.launch.py",
+          "contents_url": "https://api.github.com/repos/UniversalRobots/Universal_Robots_ROS2_GZ_Simulation/contents/ur_simulation_gz%2Flaunch%2Fur_sim_moveit.launch.py?ref=c6204bde38c9a2557b38f12e77bf00dd84efe201",
+          "patch": "@@ -43,6 +43,7 @@ def launch_setup(context, *args, **kwargs):\n     controllers_file = LaunchConfiguration(\"controllers_file\")\n     description_file = LaunchConfiguration(\"description_file\")\n     moveit_launch_file = LaunchConfiguration(\"moveit_launch_file\")\n+    launch_servo = LaunchConfiguration(\"launch_servo\")\n \n     ur_control_launch = IncludeLaunchDescription(\n         PythonLaunchDescriptionSource(\n@@ -65,6 +66,7 @@ def launch_setup(context, *args, **kwargs):\n             \"ur_type\": ur_type,\n             \"use_sim_time\": \"true\",\n             \"launch_rviz\": \"true\",\n+            \"launch_servo\": launch_servo,\n         }.items(),\n     )\n \n@@ -119,6 +121,13 @@ def generate_launch_description():\n             description=\"Absolute path to YAML file with the controllers configuration.\",\n         )\n     )\n+    declared_arguments.append(\n+        DeclareLaunchArgument(\n+            \"launch_servo\",\n+            default_value=\"false\",\n+            description=\"Launch the MoveIt servo.\",\n+        )\n+    )\n     declared_arguments.append(\n         DeclareLaunchArgument(\n             \"description_file\","
         }
       ]
     }

@@ -1,6 +1,20 @@
-# Generated data and cache
+# Downloads and API caches (rebuilt by the pipeline)
 cache/
-data/ros_robotics_data/
+
+# Developer/maintainer emails mined from package.xml — PII, never commit
+out/package_maintainers.csv
+out/package_maintainers_final_repos.csv
+out/unique_maintainer_emails.csv
+out/unique_maintainer_emails_shuffled.csv
+out/top_maintainers_contact_list.csv
+out/maintainer_full_contact_list.csv
+scripts/data/ros_robotics_data/*/package_maintainers.json
+# Qualtrics mailing-list exports built from the maintainer contact list — real names/emails
+out/export-EMD_*.csv
+# Qualtrics survey responses — recipient names/emails, IPs, locations, identifiable free text
+out/survey_results/
+
+docs
 
 # Python
 __pycache__/
@@ -30,6 +44,7 @@ wheels/
 
 # IDE
 .vscode/
+.claude/
 .idea/
 *.swp
 *.swo
@@ -43,5 +58,3 @@ Thumbs.db
 .env
 .env.local
 
-# caches
-cache/

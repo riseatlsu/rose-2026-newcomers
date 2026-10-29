@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:16:15Z",
+    "fetched_at": "2026-09-24T14:48:35Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "kroshu",
-    "repo": "kuka_robot_descriptions"
+    "repo": "kuka_robot_descriptions",
+    "refreshed_at": "2026-09-24T14:48:35Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -3502,6 +3504,42 @@
           "raw_url": "https://github.com/kroshu/kuka_robot_descriptions/raw/de0c3b06ceefa1f76458d02f8be0f638f50f11bf/README.md",
           "contents_url": "https://api.github.com/repos/kroshu/kuka_robot_descriptions/contents/README.md?ref=de0c3b06ceefa1f76458d02f8be0f638f50f11bf",
           "patch": "@@ -0,0 +1 @@\n+# kuka_simulators\n\\ No newline at end of file"
+        }
+      ]
+    },
+    {
+      "author": "svastits1-maker",
+      "date": "2023-01-04T10:10:30Z",
+      "sha": "8bd7beead77dfc3118199b451353c1966b313d7c",
+      "message": "fix rsi simulator initial timeouts",
+      "files_changed": 2,
+      "additions": 4,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "07fdfb700f9d2058cb07ecf01d5150a8d72268e6",
+          "filename": "kuka_kr6_support/urdf/kr6r700sixx_macro_ros2_control.xacro",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/kroshu/kuka_robot_descriptions/blob/8bd7beead77dfc3118199b451353c1966b313d7c/kuka_kr6_support%2Furdf%2Fkr6r700sixx_macro_ros2_control.xacro",
+          "raw_url": "https://github.com/kroshu/kuka_robot_descriptions/raw/8bd7beead77dfc3118199b451353c1966b313d7c/kuka_kr6_support%2Furdf%2Fkr6r700sixx_macro_ros2_control.xacro",
+          "contents_url": "https://api.github.com/repos/kroshu/kuka_robot_descriptions/contents/kuka_kr6_support%2Furdf%2Fkr6r700sixx_macro_ros2_control.xacro?ref=8bd7beead77dfc3118199b451353c1966b313d7c",
+          "patch": "@@ -180,7 +180,7 @@\n     <ros2_control name=\"KukaRSIHardwareInterface\" type=\"system\">\n       <hardware>\n         <plugin>kuka_rsi_hw_interface::KukaRSIHardwareInterface</plugin>\n-        <param name=\"rsi_ip_address\">\"insert_ip_here\"</param>\n+        <param name=\"rsi_ip_address\">insert_ip_here_without_quotes</param>\n         <param name=\"rsi_port\">59152</param>\n       </hardware>\n       <joint name=\"${prefix}joint_a1\">"
+        },
+        {
+          "sha": "5ef73d3b41fb29da0dca431bc5f02d0c3d2b5b78",
+          "filename": "kuka_rsi_simulator/kuka_rsi_simulator/rsi_simulator.py",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "blob_url": "https://github.com/kroshu/kuka_robot_descriptions/blob/8bd7beead77dfc3118199b451353c1966b313d7c/kuka_rsi_simulator%2Fkuka_rsi_simulator%2Frsi_simulator.py",
+          "raw_url": "https://github.com/kroshu/kuka_robot_descriptions/raw/8bd7beead77dfc3118199b451353c1966b313d7c/kuka_rsi_simulator%2Fkuka_rsi_simulator%2Frsi_simulator.py",
+          "contents_url": "https://api.github.com/repos/kroshu/kuka_robot_descriptions/contents/kuka_rsi_simulator%2Fkuka_rsi_simulator%2Frsi_simulator.py?ref=8bd7beead77dfc3118199b451353c1966b313d7c",
+          "patch": "@@ -52,7 +52,7 @@ def parse_rsi_xml_sen(data):\n \n \n class RSISimulator(Node):\n-    cycle_time = 0.004\n+    cycle_time = 0.04\n     act_joint_pos = np.array([0, -90, 90, 0, 90, 0]).astype(np.float64)\n     initial_joint_pos = act_joint_pos.copy()\n     des_joint_correction_absolute = np.zeros(6)\n@@ -108,7 +108,8 @@ def timer_callback(self):\n             else:\n                 self.get_logger().warn('{}: Packet is late'.format(self.node_name_))\n                 self.get_logger().warn('{}: sent ipoc: {}, received: {}'.format(self.node_name_, self.ipoc, ipoc_recv))\n-                self.timeout_count += 1\n+                if ipoc != 0:\n+                    self.timeout_count += 1\n             self.ipoc += 1\n         except OSError:\n             self.get_logger().warn('{}: Socket timed out'.format(self.node_name_))"
         }
       ]
     }

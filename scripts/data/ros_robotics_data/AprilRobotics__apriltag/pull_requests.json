@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T11:51:40Z",
+    "fetched_at": "2026-10-12T15:20:48Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "AprilRobotics",
@@ -8,6 +8,186 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4576509972,
+      "number": 448,
+      "state": "closed",
+      "title": "Integrate camera",
+      "created_at": "2026-09-19T08:09:13Z",
+      "closed_at": "2026-09-19T08:13:50Z",
+      "merged_at": null,
+      "user": "cching-io"
+    },
+    {
+      "id": 4230299368,
+      "number": 447,
+      "state": "closed",
+      "title": "ignore changes to 'README.md'",
+      "created_at": "2026-08-07T17:09:25Z",
+      "closed_at": "2026-08-07T17:19:29Z",
+      "merged_at": "2026-08-07T17:19:29Z",
+      "user": "christian-rauch"
+    },
+    {
+      "id": 4216379919,
+      "number": 446,
+      "state": "closed",
+      "title": "Add JavaScript/WebAssembly binding to third-party bindings list",
+      "created_at": "2026-08-05T22:35:50Z",
+      "closed_at": "2026-08-07T16:21:54Z",
+      "merged_at": "2026-08-07T16:21:54Z",
+      "user": "AliAlimohamad"
+    },
+    {
+      "id": 3945012886,
+      "number": 445,
+      "state": "open",
+      "title": "Sped up pose estimation by reducing allocations and string parse in matd_op",
+      "created_at": "2026-06-26T21:21:51Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ckorris-imt"
+    },
+    {
+      "id": 3868265582,
+      "number": 444,
+      "state": "closed",
+      "title": "Fix include directory for in-tree usage",
+      "created_at": "2026-06-15T13:50:17Z",
+      "closed_at": "2026-06-15T14:32:00Z",
+      "merged_at": "2026-06-15T14:32:00Z",
+      "user": "Finkman"
+    },
+    {
+      "id": 3732437092,
+      "number": 443,
+      "state": "closed",
+      "title": "update CI and add newer distros",
+      "created_at": "2026-05-22T19:24:22Z",
+      "closed_at": "2026-06-10T21:27:31Z",
+      "merged_at": "2026-06-10T21:27:31Z",
+      "user": "christian-rauch"
+    },
+    {
+      "id": 3637781034,
+      "number": 442,
+      "state": "closed",
+      "title": "update copyright notice in image_u8_parallel related files",
+      "created_at": "2026-05-06T15:30:03Z",
+      "closed_at": "2026-05-06T15:44:21Z",
+      "merged_at": "2026-05-06T15:44:21Z",
+      "user": "MqCreaple"
+    },
+    {
+      "id": 3558899580,
+      "number": 439,
+      "state": "closed",
+      "title": "Fix data race in unionfind_get_representative using relaxed atomics",
+      "created_at": "2026-04-20T23:08:16Z",
+      "closed_at": "2026-04-21T18:45:59Z",
+      "merged_at": "2026-04-21T18:45:59Z",
+      "user": "joshi-bharat"
+    },
+    {
+      "id": 3546171269,
+      "number": 438,
+      "state": "closed",
+      "title": "Optimize unionfind cache locality.",
+      "created_at": "2026-04-17T15:33:58Z",
+      "closed_at": "2026-04-17T15:45:25Z",
+      "merged_at": "2026-04-17T15:45:25Z",
+      "user": "iabdalkader"
+    },
+    {
+      "id": 3491473015,
+      "number": 437,
+      "state": "closed",
+      "title": "docs: improve apriltag_detector_detect comment",
+      "created_at": "2026-04-06T03:25:36Z",
+      "closed_at": "2026-04-06T15:23:29Z",
+      "merged_at": "2026-04-06T15:23:29Z",
+      "user": "lleoliang"
+    },
+    {
+      "id": 3462252919,
+      "number": 436,
+      "state": "closed",
+      "title": "Add ArUco families support",
+      "created_at": "2026-03-29T10:22:10Z",
+      "closed_at": "2026-05-07T05:51:21Z",
+      "merged_at": "2026-05-07T05:51:21Z",
+      "user": "fspindle"
+    },
+    {
+      "id": 3450658318,
+      "number": 435,
+      "state": "closed",
+      "title": "Remove sched_yield() from worker thread task pickup",
+      "created_at": "2026-03-26T11:09:17Z",
+      "closed_at": "2026-05-07T02:32:54Z",
+      "merged_at": "2026-05-07T02:32:54Z",
+      "user": "bouk"
+    },
+    {
+      "id": 3450593598,
+      "number": 434,
+      "state": "open",
+      "title": "Cache unionfind structure across detect calls and lazy-initialize size array",
+      "created_at": "2026-03-26T10:56:41Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "bouk"
+    },
+    {
+      "id": 3450448349,
+      "number": 433,
+      "state": "open",
+      "title": "Use min_cluster_pixels for early gradient cluster rejection",
+      "created_at": "2026-03-26T10:27:05Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "bouk"
+    },
+    {
+      "id": 3445957742,
+      "number": 432,
+      "state": "closed",
+      "title": "Micro optimizations (-15%)",
+      "created_at": "2026-03-25T15:39:55Z",
+      "closed_at": "2026-03-26T09:26:39Z",
+      "merged_at": null,
+      "user": "bouk"
+    },
+    {
+      "id": 3363265300,
+      "number": 431,
+      "state": "closed",
+      "title": "Add get_second_solution() to handle tag pose ambiguity",
+      "created_at": "2026-03-06T10:47:02Z",
+      "closed_at": "2026-03-27T12:12:49Z",
+      "merged_at": null,
+      "user": "fspindle"
+    },
+    {
+      "id": 3358032922,
+      "number": 429,
+      "state": "closed",
+      "title": "Introduce deep-copy utilities",
+      "created_at": "2026-03-05T10:30:03Z",
+      "closed_at": "2026-03-06T09:58:56Z",
+      "merged_at": "2026-03-06T09:58:56Z",
+      "user": "fspindle"
+    },
+    {
+      "id": 3336603352,
+      "number": 428,
+      "state": "closed",
+      "title": "Add ArUco families support, deep-copy utilities, and pose ambiguity handling",
+      "created_at": "2026-02-27T17:15:39Z",
+      "closed_at": "2026-03-31T08:37:53Z",
+      "merged_at": null,
+      "user": "fspindle"
+    },
     {
       "id": 3281726147,
       "number": 427,
@@ -51,11 +231,11 @@
     {
       "id": 3205564075,
       "number": 423,
-      "state": "open",
+      "state": "closed",
       "title": "Remove redundant cluster size check",
       "created_at": "2026-01-24T02:53:21Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-02-28T23:29:17Z",
+      "merged_at": "2026-02-28T23:29:17Z",
       "user": "Gold856"
     },
     {

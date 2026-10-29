@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:51:38Z",
+    "fetched_at": "2026-09-24T14:52:05Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-controls",
-    "repo": "control_toolbox"
+    "repo": "control_toolbox",
+    "refreshed_at": "2026-09-24T14:52:05Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2368,6 +2370,30 @@
           "raw_url": "https://github.com/ros-controls/control_toolbox/raw/1ce270adc9705e34ff64492a030cebfab9ae6a26/srv%2FSetPidGains.srv",
           "contents_url": "https://api.github.com/repos/ros-controls/control_toolbox/contents/srv%2FSetPidGains.srv?ref=1ce270adc9705e34ff64492a030cebfab9ae6a26",
           "patch": "@@ -0,0 +1,5 @@\n+float64 p\n+float64 i\n+float64 d\n+float64 i_clamp\n+---"
+        }
+      ]
+    },
+    {
+      "author": "hjh059",
+      "date": "2026-04-13T12:51:42Z",
+      "sha": "6e947f1ad60ff310c680f286d2b62ab19c04c4d2",
+      "message": "RateLimiter: Don't update parameters before input checks #437 (#554)",
+      "files_changed": 1,
+      "additions": 36,
+      "deletions": 29,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "24b2159cade3ad2b416e1d191a58a57748e85245",
+          "filename": "control_toolbox/include/control_toolbox/rate_limiter.hpp",
+          "status": "modified",
+          "additions": 36,
+          "deletions": 29,
+          "changes": 65,
+          "blob_url": "https://github.com/ros-controls/control_toolbox/blob/6e947f1ad60ff310c680f286d2b62ab19c04c4d2/control_toolbox%2Finclude%2Fcontrol_toolbox%2Frate_limiter.hpp",
+          "raw_url": "https://github.com/ros-controls/control_toolbox/raw/6e947f1ad60ff310c680f286d2b62ab19c04c4d2/control_toolbox%2Finclude%2Fcontrol_toolbox%2Frate_limiter.hpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/control_toolbox/contents/control_toolbox%2Finclude%2Fcontrol_toolbox%2Frate_limiter.hpp?ref=6e947f1ad60ff310c680f286d2b62ab19c04c4d2",
+          "patch": "@@ -171,68 +171,75 @@ void RateLimiter<T>::set_params(\n   T min_first_derivative_pos, T max_first_derivative_neg, T min_second_derivative,\n   T max_second_derivative)\n {\n-  min_value_ = min_value;\n-  max_value_ = max_value;\n-  min_first_derivative_neg_ = min_first_derivative_neg;\n-  max_first_derivative_pos_ = max_first_derivative_pos;\n-  min_first_derivative_pos_ = min_first_derivative_pos;\n-  max_first_derivative_neg_ = max_first_derivative_neg;\n-  min_second_derivative_ = min_second_derivative;\n-  max_second_derivative_ = max_second_derivative;\n+  auto tmp_has_value_limits = has_value_limits_;\n+  auto tmp_has_first_derivative_limits = has_first_derivative_limits_;\n+  auto tmp_has_second_derivative_limits = has_second_derivative_limits_;\n \n-  if (std::isnan(max_value_))\n+  if (std::isnan(max_value))\n   {\n-    has_value_limits_ = false;\n+    tmp_has_value_limits = false;\n   }\n-  if (std::isnan(min_value_))\n+  if (std::isnan(min_value))\n   {\n-    min_value_ = -max_value_;\n+    min_value = -max_value;\n   }\n-  if (has_value_limits_ && min_value_ > max_value_)\n+  if (tmp_has_value_limits && min_value > max_value)\n   {\n     throw std::invalid_argument(\"Invalid value limits\");\n   }\n \n-  if (std::isnan(max_first_derivative_pos_))\n+  if (std::isnan(max_first_derivative_pos))\n   {\n-    has_first_derivative_limits_ = false;\n+    tmp_has_first_derivative_limits = false;\n   }\n-  if (std::isnan(min_first_derivative_neg_))\n+  if (std::isnan(min_first_derivative_neg))\n   {\n-    min_first_derivative_neg_ = -max_first_derivative_pos_;\n+    min_first_derivative_neg = -max_first_derivative_pos;\n   }\n-  if (has_first_derivative_limits_ && min_first_derivative_neg_ > max_first_derivative_pos_)\n+  if (tmp_has_first_derivative_limits && min_first_derivative_neg > max_first_derivative_pos)\n   {\n     throw std::invalid_argument(\"Invalid first derivative limits\");\n   }\n-  if (has_first_derivative_limits_)\n+  if (tmp_has_first_derivative_limits)\n   {\n-    if (std::isnan(max_first_derivative_neg_))\n+    if (std::isnan(max_first_derivative_neg))\n     {\n-      max_first_derivative_neg_ = max_first_derivative_pos_;\n+      max_first_derivative_neg = max_first_derivative_pos;\n     }\n-    if (std::isnan(min_first_derivative_pos_))\n+    if (std::isnan(min_first_derivative_pos))\n     {\n-      min_first_derivative_pos_ = min_first_derivative_neg_;\n+      min_first_derivative_pos = min_first_derivative_neg;\n     }\n-    if (has_first_derivative_limits_ && min_first_derivative_pos_ > max_first_derivative_neg_)\n+    if (tmp_has_first_derivative_limits && min_first_derivative_pos > max_first_derivative_neg)\n     {\n       throw std::invalid_argument(\"Invalid first derivative limits\");\n     }\n   }\n \n-  if (std::isnan(max_second_derivative_))\n+  if (std::isnan(max_second_derivative))\n   {\n-    has_second_derivative_limits_ = false;\n+    tmp_has_second_derivative_limits = false;\n   }\n-  if (std::isnan(min_second_derivative_))\n+  if (std::isnan(min_second_derivative))\n   {\n-    min_second_derivative_ = -max_second_derivative_;\n+    min_second_derivative = -max_second_derivative;\n   }\n-  if (has_second_derivative_limits_ && min_second_derivative_ > max_second_derivative_)\n+  if (tmp_has_second_derivative_limits && min_second_derivative > max_second_derivative)\n   {\n     throw std::invalid_argument(\"Invalid second derivative limits\");\n   }\n+\n+  min_value_ = min_value;\n+  max_value_ = max_value;\n+  min_first_derivative_neg_ = min_first_derivative_neg;\n+  max_first_derivative_pos_ = max_first_derivative_pos;\n+  min_first_derivative_pos_ = min_first_derivative_pos;\n+  max_first_derivative_neg_ = max_first_derivative_neg;\n+  min_second_derivative_ = min_second_derivative;\n+  max_second_derivative_ = max_second_derivative;\n+  has_value_limits_ = tmp_has_value_limits;\n+  has_first_derivative_limits_ = tmp_has_first_derivative_limits;\n+  has_second_derivative_limits_ = tmp_has_second_derivative_limits;\n }\n \n template <typename T>"
         }
       ]
     }

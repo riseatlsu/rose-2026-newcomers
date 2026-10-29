@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:55:41Z",
+    "fetched_at": "2026-09-24T14:49:40Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros",
-    "repo": "diagnostics"
+    "repo": "diagnostics",
+    "refreshed_at": "2026-09-24T14:49:40Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -5094,6 +5096,30 @@
           "raw_url": "https://github.com/ros/diagnostics/raw/dce29bd8eb366e87028dce7d6c389c415248a3b8/life_test%2Fcaster_life_test%2Fsend_description.launch",
           "contents_url": "https://api.github.com/repos/ros/diagnostics/contents/life_test%2Fcaster_life_test%2Fsend_description.launch?ref=dce29bd8eb366e87028dce7d6c389c415248a3b8",
           "patch": "@@ -0,0 +1,6 @@\n+<launch>\n+\n+  <param name=\"robotdesc/pr2\"\n+         command=\"$(find xacro)/xacro.py '$(find caster_life_test)/caster.xml'\" />\n+\n+</launch>"
+        }
+      ]
+    },
+    {
+      "author": "Noel215",
+      "date": "2026-05-06T14:18:04Z",
+      "sha": "d4b2aa03fd7f42548a5e60d651f6cf078579a487",
+      "message": "Fix example relative path (#550)",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "6f776bad730644f4a735a74752d9e052398c9362",
+          "filename": "self_test/README.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros/diagnostics/blob/d4b2aa03fd7f42548a5e60d651f6cf078579a487/self_test%2FREADME.md",
+          "raw_url": "https://github.com/ros/diagnostics/raw/d4b2aa03fd7f42548a5e60d651f6cf078579a487/self_test%2FREADME.md",
+          "contents_url": "https://api.github.com/repos/ros/diagnostics/contents/self_test%2FREADME.md?ref=d4b2aa03fd7f42548a5e60d651f6cf078579a487",
+          "patch": "@@ -8,7 +8,7 @@ It publishes a service for the node to call to perform the self test.\n This then performs multiple user-defined checks on the node and reports the results.\n \n # Example\n-The file [selftest_example.cpp](src/selftest_example.cpp) contains an example of how to use the self_test package.\n+The file [selftest_example.cpp](example/selftest_example.cpp) contains an example of how to use the self_test package.\n \n When we then call `$ ros2 run self_test run_selftest` we get the following output:\n ```"
         }
       ]
     }

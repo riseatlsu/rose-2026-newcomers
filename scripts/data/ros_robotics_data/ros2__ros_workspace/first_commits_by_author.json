@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:23:41Z",
+    "fetched_at": "2026-09-24T14:53:17Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "ros_workspace"
+    "repo": "ros_workspace",
+    "refreshed_at": "2026-09-24T14:53:17Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -256,6 +258,42 @@
           "raw_url": "https://github.com/ros2/ros_workspace/raw/da4e64b639ec9a392ba80505b3ba70053644cfd9/CMakeLists.txt",
           "contents_url": "https://api.github.com/repos/ros2/ros_workspace/contents/CMakeLists.txt?ref=da4e64b639ec9a392ba80505b3ba70053644cfd9",
           "patch": "@@ -1,5 +1,5 @@\n cmake_minimum_required(VERSION 3.5)\n-project(ros_workspace)\n+project(ros_workspace NONE)\n \n find_package(ament_cmake_core REQUIRED)\n "
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2023-02-15T20:59:30Z",
+      "sha": "db49f0ae77098cb631f6a262808b01030ac6f784",
+      "message": "1.0.3\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 2,
+      "additions": 7,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "3da42f6f29c1dbf87664391d698d431fa4c4e481",
+          "filename": "CHANGELOG.rst",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "blob_url": "https://github.com/ros2/ros_workspace/blob/db49f0ae77098cb631f6a262808b01030ac6f784/CHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/ros_workspace/raw/db49f0ae77098cb631f6a262808b01030ac6f784/CHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/ros_workspace/contents/CHANGELOG.rst?ref=db49f0ae77098cb631f6a262808b01030ac6f784",
+          "patch": "@@ -2,6 +2,12 @@\n Changelog for package ros_workspace\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+1.0.3 (2023-02-15)\n+------------------\n+* Remove path hook generation from ament_environment (`#28 <https://github.com/ros2/ros_workspace/issues/28>`_)\n+* [latest] Update maintainers - 2022-11-07 (`#26 <https://github.com/ros2/ros_workspace/issues/26>`_)\n+* Contributors: Audrow Nash, Michael Carroll\n+\n 1.0.2 (2021-02-04)\n ------------------\n * Use GNUInstallDirs to determine multiarch library dir (`#20 <https://github.com/ros2/ros_workspace/issues/20>`_)"
+        },
+        {
+          "sha": "3e1ba3eae9f09f8394d499a649f317404a08b784",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/ros_workspace/blob/db49f0ae77098cb631f6a262808b01030ac6f784/package.xml",
+          "raw_url": "https://github.com/ros2/ros_workspace/raw/db49f0ae77098cb631f6a262808b01030ac6f784/package.xml",
+          "contents_url": "https://api.github.com/repos/ros2/ros_workspace/contents/package.xml?ref=db49f0ae77098cb631f6a262808b01030ac6f784",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format2.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"3\">\n   <name>ros_workspace</name>\n-  <version>1.0.2</version>\n+  <version>1.0.3</version>\n   <description>\n     Provides the prefix level environment files for ROS 2 packages.\n   </description>"
         }
       ]
     }

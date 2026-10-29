@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T00:45:45Z",
+    "fetched_at": "2026-10-12T15:01:20Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ament",
@@ -8,6 +8,236 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4760238683,
+      "number": 602,
+      "state": "open",
+      "title": "Exclude generated files in `build` and `install` folders from linting",
+      "created_at": "2026-10-06T14:31:58Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nim65s"
+    },
+    {
+      "id": 4750746469,
+      "number": 601,
+      "state": "open",
+      "title": "Fix Windows paths and messages in clang-tidy xUnit output",
+      "created_at": "2026-10-05T21:04:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ensignwesley"
+    },
+    {
+      "id": 4720741097,
+      "number": 600,
+      "state": "closed",
+      "title": "Fix build-time dependencies of ament_lint_common (backport #599)",
+      "created_at": "2026-10-02T19:47:34Z",
+      "closed_at": "2026-10-07T07:54:52Z",
+      "merged_at": "2026-10-07T07:54:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4692736129,
+      "number": 599,
+      "state": "closed",
+      "title": "Fix build-time dependencies of ament_lint_common",
+      "created_at": "2026-09-30T15:44:19Z",
+      "closed_at": "2026-10-01T08:04:15Z",
+      "merged_at": "2026-10-01T08:04:15Z",
+      "user": "cottsay"
+    },
+    {
+      "id": 4618291423,
+      "number": 598,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:24:43Z",
+      "closed_at": "2026-09-25T15:11:40Z",
+      "merged_at": "2026-09-25T15:11:40Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4614969624,
+      "number": 597,
+      "state": "closed",
+      "title": "Adding a timeout and graceful handling when schema download fails",
+      "created_at": "2026-09-23T14:44:32Z",
+      "closed_at": "2026-10-06T17:40:47Z",
+      "merged_at": "2026-10-06T17:40:46Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4513424163,
+      "number": 593,
+      "state": "open",
+      "title": "Fix unit test source detection on Windows",
+      "created_at": "2026-09-12T13:20:23Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dskkato"
+    },
+    {
+      "id": 4479686496,
+      "number": 592,
+      "state": "closed",
+      "title": "Fix/ament clang tools windows support (backport #563)",
+      "created_at": "2026-09-09T00:06:27Z",
+      "closed_at": "2026-09-12T18:34:27Z",
+      "merged_at": "2026-09-12T18:34:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4455020387,
+      "number": 591,
+      "state": "closed",
+      "title": "Fix executable lookup on Windows",
+      "created_at": "2026-09-06T07:11:43Z",
+      "closed_at": "2026-09-06T22:25:10Z",
+      "merged_at": null,
+      "user": "dskkato"
+    },
+    {
+      "id": 4444005673,
+      "number": 589,
+      "state": "closed",
+      "title": "Report every file checked by ament_xmllint",
+      "created_at": "2026-09-04T15:23:58Z",
+      "closed_at": "2026-09-07T12:39:09Z",
+      "merged_at": "2026-09-07T12:39:09Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4333347281,
+      "number": 588,
+      "state": "closed",
+      "title": "ament_flake8: disable multiprocessing on Windows",
+      "created_at": "2026-08-21T16:01:33Z",
+      "closed_at": "2026-08-25T07:56:11Z",
+      "merged_at": "2026-08-25T07:56:11Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4324208160,
+      "number": 587,
+      "state": "open",
+      "title": "Update cpplint 2.0.2",
+      "created_at": "2026-08-20T15:20:07Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mini-1235"
+    },
+    {
+      "id": 4104353963,
+      "number": 586,
+      "state": "open",
+      "title": "ruff vendor test",
+      "created_at": "2026-07-22T01:22:10Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3904890417,
+      "number": 585,
+      "state": "open",
+      "title": "[ament_mypy] Fix pretty output in xml",
+      "created_at": "2026-06-20T19:46:49Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3778129793,
+      "number": 583,
+      "state": "open",
+      "title": "[ament_clang_tidy] exclude rclcpp_components/node_main_* files",
+      "created_at": "2026-06-01T02:02:33Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mqcmd196"
+    },
+    {
+      "id": 3644188508,
+      "number": 582,
+      "state": "closed",
+      "title": "Update uncrustify version selection to support >= 0.78.1 (backport #581)",
+      "created_at": "2026-05-07T15:49:20Z",
+      "closed_at": "2026-05-08T00:04:04Z",
+      "merged_at": "2026-05-08T00:04:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3638532565,
+      "number": 581,
+      "state": "closed",
+      "title": "Update uncrustify version selection to support >= 0.78.1",
+      "created_at": "2026-05-06T18:13:52Z",
+      "closed_at": "2026-05-07T15:48:52Z",
+      "merged_at": "2026-05-07T15:48:52Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 3579908376,
+      "number": 580,
+      "state": "closed",
+      "title": "Fix ament_clang_format output with empty files",
+      "created_at": "2026-04-24T15:10:38Z",
+      "closed_at": "2026-09-10T19:54:39Z",
+      "merged_at": "2026-09-10T19:54:39Z",
+      "user": "nwn"
+    },
+    {
+      "id": 3569639716,
+      "number": 579,
+      "state": "closed",
+      "title": "Skip pydocstyle tests if it can't be imported",
+      "created_at": "2026-04-22T21:05:17Z",
+      "closed_at": "2026-04-23T18:29:21Z",
+      "merged_at": "2026-04-23T18:29:21Z",
+      "user": "cottsay"
+    },
+    {
+      "id": 3449061082,
+      "number": 578,
+      "state": "open",
+      "title": "[ament_pep257] Add ruff implementation ",
+      "created_at": "2026-03-26T05:05:45Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3415452201,
+      "number": 575,
+      "state": "closed",
+      "title": "Allow unused ignores in `--ament-strict`",
+      "created_at": "2026-03-18T15:15:02Z",
+      "closed_at": "2026-03-24T22:24:59Z",
+      "merged_at": "2026-03-24T22:24:59Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3368518710,
+      "number": 574,
+      "state": "closed",
+      "title": "[ament_mypy] Fix config for ament_cmake packages and type entrypoints",
+      "created_at": "2026-03-07T22:24:56Z",
+      "closed_at": "2026-03-09T08:32:23Z",
+      "merged_at": "2026-03-09T08:32:23Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3329277851,
+      "number": 573,
+      "state": "closed",
+      "title": "[ament_mypy] Add `--ament-strict` flag for more strict type checking.",
+      "created_at": "2026-02-26T06:29:27Z",
+      "closed_at": "2026-03-07T19:34:31Z",
+      "merged_at": "2026-03-07T19:34:31Z",
+      "user": "InvincibleRMC"
+    },
     {
       "id": 3231265937,
       "number": 572,
@@ -51,10 +281,10 @@
     {
       "id": 3202161696,
       "number": 568,
-      "state": "open",
+      "state": "closed",
       "title": "Typecheck xmllint with ament_mypy",
       "created_at": "2026-01-23T07:05:29Z",
-      "closed_at": null,
+      "closed_at": "2026-06-28T23:05:15Z",
       "merged_at": null,
       "user": "InvincibleRMC"
     },
@@ -101,11 +331,11 @@
     {
       "id": 3029885063,
       "number": 563,
-      "state": "open",
+      "state": "closed",
       "title": "Fix/ament clang tools windows support",
       "created_at": "2025-11-20T13:24:49Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-09-09T00:05:36Z",
+      "merged_at": "2026-09-09T00:05:36Z",
       "user": "tony-p"
     },
     {
@@ -1121,10 +1351,10 @@
     {
       "id": 1106074355,
       "number": 419,
-      "state": "open",
+      "state": "closed",
       "title": "Fix issues with parsing and SARIF generation for SpaceROS",
       "created_at": "2022-11-01T00:23:08Z",
-      "closed_at": null,
+      "closed_at": "2026-03-06T00:03:47Z",
       "merged_at": null,
       "user": "Ronoman"
     },

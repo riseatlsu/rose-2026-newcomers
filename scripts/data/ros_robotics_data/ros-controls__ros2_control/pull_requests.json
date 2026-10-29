@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:25:15Z",
+    "fetched_at": "2026-10-12T15:06:25Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros-controls",
@@ -9,13 +9,4653 @@
   },
   "data": [
     {
-      "id": 3322952393,
-      "number": 3043,
+      "id": 4826105041,
+      "number": 3691,
       "state": "open",
-      "title": "Cache interface name to avoid failing at the destruction time",
-      "created_at": "2026-02-24T23:02:59Z",
+      "title": "Fix data race on the notified_ flag in Handle",
+      "created_at": "2026-10-12T07:11:52Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "Quchaosheng"
+    },
+    {
+      "id": 4822777501,
+      "number": 3689,
+      "state": "closed",
+      "title": "Fix conflicting declarations of HW_IF_ABSOLUTE_POSITION (backport #3667)",
+      "created_at": "2026-10-11T22:13:36Z",
+      "closed_at": "2026-10-12T07:20:13Z",
+      "merged_at": "2026-10-12T07:20:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4822776950,
+      "number": 3688,
+      "state": "closed",
+      "title": "Fix conflicting declarations of HW_IF_ABSOLUTE_POSITION (backport #3667)",
+      "created_at": "2026-10-11T22:13:31Z",
+      "closed_at": "2026-10-12T07:19:57Z",
+      "merged_at": "2026-10-12T07:19:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4821814579,
+      "number": 3687,
+      "state": "closed",
+      "title": "Fix joint limit update reporting via ros parameter updates (backport #3664)",
+      "created_at": "2026-10-11T19:43:33Z",
+      "closed_at": "2026-10-11T20:49:28Z",
+      "merged_at": "2026-10-11T20:49:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4821814069,
+      "number": 3686,
+      "state": "closed",
+      "title": "Fix joint limit update reporting via ros parameter updates (backport #3664)",
+      "created_at": "2026-10-11T19:43:28Z",
+      "closed_at": "2026-10-11T20:49:49Z",
+      "merged_at": "2026-10-11T20:49:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4816192488,
+      "number": 3685,
+      "state": "open",
+      "title": "controller_manager: bound the switch controller timeout by a deadline",
+      "created_at": "2026-10-11T03:07:04Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Quchaosheng"
+    },
+    {
+      "id": 4813905636,
+      "number": 3684,
+      "state": "open",
+      "title": "Update controllers with the time argument when using sim time",
+      "created_at": "2026-10-10T19:36:10Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "JeremiahM37"
+    },
+    {
+      "id": 4812000051,
+      "number": 3682,
+      "state": "open",
+      "title": "Fix SIGINT propagation to spawner by dropping shell=True in launch_utils",
+      "created_at": "2026-10-10T14:41:06Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "saikishor"
+    },
+    {
+      "id": 4811586754,
+      "number": 3681,
+      "state": "closed",
+      "title": "Add <numeric> for std::accumulate (backport #3677)",
+      "created_at": "2026-10-10T13:35:14Z",
+      "closed_at": "2026-10-10T14:24:53Z",
+      "merged_at": "2026-10-10T14:24:53Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4811586305,
+      "number": 3680,
+      "state": "closed",
+      "title": "Add <numeric> for std::accumulate (backport #3677)",
+      "created_at": "2026-10-10T13:35:10Z",
+      "closed_at": "2026-10-10T14:25:02Z",
+      "merged_at": "2026-10-10T14:25:02Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4811315562,
+      "number": 3679,
+      "state": "closed",
+      "title": "fix(FTS): shutdown race with interfaces (backport #3492)",
+      "created_at": "2026-10-10T12:49:33Z",
+      "closed_at": "2026-10-10T13:33:07Z",
+      "merged_at": "2026-10-10T13:33:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4811315139,
+      "number": 3678,
+      "state": "closed",
+      "title": "fix(FTS): shutdown race with interfaces (backport #3492)",
+      "created_at": "2026-10-10T12:49:28Z",
+      "closed_at": "2026-10-10T13:27:57Z",
+      "merged_at": "2026-10-10T13:27:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4801372655,
+      "number": 3677,
+      "state": "closed",
+      "title": "Add <numeric> for std::accumulate",
+      "created_at": "2026-10-09T13:52:48Z",
+      "closed_at": "2026-10-10T13:34:51Z",
+      "merged_at": "2026-10-10T13:34:51Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4793597421,
+      "number": 3675,
+      "state": "open",
+      "title": "Notify state switch callback after hardware error handling",
+      "created_at": "2026-10-08T22:34:28Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "firuzakhmad"
+    },
+    {
+      "id": 4790648744,
+      "number": 3674,
+      "state": "closed",
+      "title": "Update migration notes and docs wrt removed export apis",
+      "created_at": "2026-10-08T17:42:53Z",
+      "closed_at": "2026-10-09T22:59:20Z",
+      "merged_at": "2026-10-09T22:59:20Z",
+      "user": "bmagyar"
+    },
+    {
+      "id": 4787944540,
+      "number": 3673,
+      "state": "closed",
+      "title": "[Humble] Preserve controller names with global node remapping",
+      "created_at": "2026-10-08T14:00:31Z",
+      "closed_at": "2026-10-09T12:45:23Z",
+      "merged_at": null,
+      "user": "huhumeng2"
+    },
+    {
+      "id": 4785004861,
+      "number": 3672,
+      "state": "closed",
+      "title": "Fix missing libstatistics_collector library (backport #3669)",
+      "created_at": "2026-10-08T09:57:43Z",
+      "closed_at": "2026-10-08T11:07:27Z",
+      "merged_at": "2026-10-08T11:07:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4785003784,
+      "number": 3671,
+      "state": "closed",
+      "title": "Fix missing libstatistics_collector library (backport #3669)",
+      "created_at": "2026-10-08T09:57:38Z",
+      "closed_at": "2026-10-08T11:07:17Z",
+      "merged_at": "2026-10-08T11:07:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4780535490,
+      "number": 3670,
+      "state": "open",
+      "title": "fix: propagate ROS args to hardware component nodes",
+      "created_at": "2026-10-08T01:28:40Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "VivekVRobo"
+    },
+    {
+      "id": 4778425551,
+      "number": 3669,
+      "state": "closed",
+      "title": "Fix missing libstatistics_collector library",
+      "created_at": "2026-10-07T21:00:26Z",
+      "closed_at": "2026-10-08T09:56:13Z",
+      "merged_at": "2026-10-08T09:56:13Z",
+      "user": "mosfet80"
+    },
+    {
+      "id": 4765364514,
+      "number": 3667,
+      "state": "closed",
+      "title": "Fix conflicting declarations of HW_IF_ABSOLUTE_POSITION",
+      "created_at": "2026-10-06T22:30:18Z",
+      "closed_at": "2026-10-11T22:13:19Z",
+      "merged_at": "2026-10-11T22:13:19Z",
+      "user": "Cryptoteep"
+    },
+    {
+      "id": 4746967175,
+      "number": 3664,
+      "state": "closed",
+      "title": "Fix joint limit update reporting via ros parameter updates",
+      "created_at": "2026-10-05T15:08:39Z",
+      "closed_at": "2026-10-11T19:42:45Z",
+      "merged_at": "2026-10-11T19:42:45Z",
+      "user": "huxiaoyi-ovo"
+    },
+    {
+      "id": 4729274944,
+      "number": 3662,
+      "state": "closed",
+      "title": "Accumulate the changed flag over the whole parameter batch in check_for_limits_update (backport #3576)",
+      "created_at": "2026-10-03T19:56:17Z",
+      "closed_at": "2026-10-03T20:41:12Z",
+      "merged_at": "2026-10-03T20:41:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4729274589,
+      "number": 3661,
+      "state": "closed",
+      "title": "Accumulate the changed flag over the whole parameter batch in check_for_limits_update (backport #3576)",
+      "created_at": "2026-10-03T19:56:13Z",
+      "closed_at": "2026-10-03T20:41:22Z",
+      "merged_at": "2026-10-03T20:41:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4702195391,
+      "number": 3660,
+      "state": "open",
+      "title": "Fix GPS status values when state-interface reads fail",
+      "created_at": "2026-10-01T10:04:07Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Rimas2200"
+    },
+    {
+      "id": 4702129472,
+      "number": 3659,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3656)",
+      "created_at": "2026-10-01T09:57:29Z",
+      "closed_at": "2026-10-01T10:37:15Z",
+      "merged_at": "2026-10-01T10:37:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4702128701,
+      "number": 3658,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3656)",
+      "created_at": "2026-10-01T09:57:25Z",
+      "closed_at": "2026-10-01T10:37:05Z",
+      "merged_at": "2026-10-01T10:37:05Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4702127996,
+      "number": 3657,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3656)",
+      "created_at": "2026-10-01T09:57:20Z",
+      "closed_at": "2026-10-01T10:36:59Z",
+      "merged_at": "2026-10-01T10:36:59Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4697440094,
+      "number": 3656,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-10-01T00:10:31Z",
+      "closed_at": "2026-10-01T09:57:06Z",
+      "merged_at": "2026-10-01T09:57:06Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 4690890123,
+      "number": 3655,
+      "state": "closed",
+      "title": "fix(transmission_interface): resolve HW_IF_ABSOLUTE_POSITION redefinition",
+      "created_at": "2026-09-30T13:08:35Z",
+      "closed_at": "2026-10-11T22:13:44Z",
+      "merged_at": null,
+      "user": "pranavk-2003"
+    },
+    {
+      "id": 4686245382,
+      "number": 3654,
+      "state": "open",
+      "title": "fix(controller_interface): report unavailable magnetic field axes as NaN",
+      "created_at": "2026-09-30T05:27:49Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "le700"
+    },
+    {
+      "id": 4681539201,
+      "number": 3653,
+      "state": "closed",
+      "title": "Replace RT buffer with realtime thread safe box (backport #3633)",
+      "created_at": "2026-09-29T19:20:57Z",
+      "closed_at": "2026-09-30T13:59:51Z",
+      "merged_at": "2026-09-30T13:59:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4681538339,
+      "number": 3652,
+      "state": "closed",
+      "title": "Replace RT buffer with realtime thread safe box (backport #3633)",
+      "created_at": "2026-09-29T19:20:51Z",
+      "closed_at": "2026-09-30T13:19:15Z",
+      "merged_at": "2026-09-30T13:19:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4681531155,
+      "number": 3651,
+      "state": "closed",
+      "title": "docs(controller_manager): drop misadvised 'priority 99' limits (backport #3640)",
+      "created_at": "2026-09-29T19:20:06Z",
+      "closed_at": "2026-09-30T09:27:52Z",
+      "merged_at": "2026-09-30T09:27:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4681530156,
+      "number": 3650,
+      "state": "closed",
+      "title": "docs(controller_manager): drop misadvised 'priority 99' limits (backport #3640)",
+      "created_at": "2026-09-29T19:20:00Z",
+      "closed_at": "2026-09-30T09:27:40Z",
+      "merged_at": "2026-09-30T09:27:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4668467730,
+      "number": 3645,
+      "state": "open",
+      "title": "Support all primary lifecycle transitions in set_controller_state",
+      "created_at": "2026-09-28T19:44:50Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "le700"
+    },
+    {
+      "id": 4657915782,
+      "number": 3641,
+      "state": "open",
+      "title": "Add lifecycle transitions to set_controller_state verb",
+      "created_at": "2026-09-28T00:41:11Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mmporong"
+    },
+    {
+      "id": 4638331391,
+      "number": 3640,
+      "state": "closed",
+      "title": "docs(controller_manager): drop misadvised 'priority 99' limits",
+      "created_at": "2026-09-25T13:09:08Z",
+      "closed_at": "2026-09-29T19:19:31Z",
+      "merged_at": "2026-09-29T19:19:31Z",
+      "user": "webzuweb"
+    },
+    {
+      "id": 4633390177,
+      "number": 3638,
+      "state": "closed",
+      "title": "Add a fail-on-deprecations workflow (backport #3635)",
+      "created_at": "2026-09-25T02:40:49Z",
+      "closed_at": "2026-09-25T02:45:38Z",
+      "merged_at": "2026-09-25T02:45:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4633389793,
+      "number": 3637,
+      "state": "closed",
+      "title": "Add a fail-on-deprecations workflow (backport #3635)",
+      "created_at": "2026-09-25T02:40:45Z",
+      "closed_at": "2026-09-25T02:45:47Z",
+      "merged_at": "2026-09-25T02:45:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4633389281,
+      "number": 3636,
+      "state": "closed",
+      "title": "Add a fail-on-deprecations workflow (backport #3635)",
+      "created_at": "2026-09-25T02:40:40Z",
+      "closed_at": "2026-09-25T02:45:55Z",
+      "merged_at": "2026-09-25T02:45:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4606472120,
+      "number": 3635,
+      "state": "closed",
+      "title": "Add a fail-on-deprecations workflow",
+      "created_at": "2026-09-22T20:17:34Z",
+      "closed_at": "2026-09-25T02:40:14Z",
+      "merged_at": "2026-09-25T02:40:14Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4595159959,
+      "number": 3633,
+      "state": "closed",
+      "title": "Replace RT buffer with realtime thread safe box",
+      "created_at": "2026-09-21T19:10:59Z",
+      "closed_at": "2026-09-29T19:20:37Z",
+      "merged_at": "2026-09-29T19:20:37Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4575426568,
+      "number": 3632,
+      "state": "open",
+      "title": "Avoid heap allocations in the real-time command limit enforcement",
+      "created_at": "2026-09-19T03:18:11Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Quchaosheng"
+    },
+    {
+      "id": 4574471552,
+      "number": 3631,
+      "state": "open",
+      "title": "Fix data races on RTControllerListWrapper list indices",
+      "created_at": "2026-09-19T00:06:46Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "gshklovs"
+    },
+    {
+      "id": 4566453082,
+      "number": 3630,
+      "state": "open",
+      "title": "Deactivate controllers when their hardware component is deactivated v…",
+      "created_at": "2026-09-18T07:22:52Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Quchaosheng"
+    },
+    {
+      "id": 4566166095,
+      "number": 3629,
+      "state": "open",
+      "title": "Skip command mode switch on hardware fault deactivation paths",
+      "created_at": "2026-09-18T06:42:20Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Quchaosheng"
+    },
+    {
+      "id": 4560843081,
+      "number": 3627,
+      "state": "closed",
+      "title": "Robustify CM tests on CI (backport #3542)",
+      "created_at": "2026-09-17T16:42:08Z",
+      "closed_at": "2026-09-18T00:04:01Z",
+      "merged_at": "2026-09-18T00:04:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4560842504,
+      "number": 3626,
+      "state": "closed",
+      "title": "Robustify CM tests on CI (backport #3542)",
+      "created_at": "2026-09-17T16:42:03Z",
+      "closed_at": "2026-09-18T00:04:53Z",
+      "merged_at": "2026-09-18T00:04:53Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4531137641,
+      "number": 3622,
+      "state": "closed",
+      "title": "Fix data race in overrun warning parameter (backport #3619)",
+      "created_at": "2026-09-14T21:50:14Z",
+      "closed_at": "2026-09-15T09:51:25Z",
+      "merged_at": "2026-09-15T09:51:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4531137208,
+      "number": 3621,
+      "state": "closed",
+      "title": "Fix data race in overrun warning parameter (backport #3619)",
+      "created_at": "2026-09-14T21:50:09Z",
+      "closed_at": "2026-09-15T09:51:18Z",
+      "merged_at": "2026-09-15T09:51:18Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4523483103,
+      "number": 3619,
+      "state": "closed",
+      "title": "Fix data race in overrun warning parameter",
+      "created_at": "2026-09-14T06:20:53Z",
+      "closed_at": "2026-09-14T21:49:35Z",
+      "merged_at": "2026-09-14T21:49:35Z",
+      "user": "Quchaosheng"
+    },
+    {
+      "id": 4522625118,
+      "number": 3617,
+      "state": "open",
+      "title": "Fix data race in introspection sampling vs Handle::set_value (#3613)",
+      "created_at": "2026-09-14T03:43:49Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "SIDDARTHAREDDY8"
+    },
+    {
+      "id": 4522556382,
+      "number": 3616,
+      "state": "open",
+      "title": "Fix: Data race on ResourceManager::handle_exceptions during initialization",
+      "created_at": "2026-09-14T03:28:20Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "SIDDARTHAREDDY8"
+    },
+    {
+      "id": 4520195059,
+      "number": 3615,
+      "state": "closed",
+      "title": "Fix: Data races in RTControllerListWrapper list indices",
+      "created_at": "2026-09-13T18:27:44Z",
+      "closed_at": "2026-09-14T03:27:40Z",
+      "merged_at": null,
+      "user": "SIDDARTHAREDDY8"
+    },
+    {
+      "id": 4504811273,
+      "number": 3610,
+      "state": "closed",
+      "title": "Remove deprecated methods from Rolling and Lyrical",
+      "created_at": "2026-09-11T10:10:23Z",
+      "closed_at": "2026-10-07T17:54:26Z",
+      "merged_at": "2026-10-07T17:54:26Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 4489517267,
+      "number": 3608,
+      "state": "closed",
+      "title": "Wait for the rqt node instead of sleeping a fixed 2s (backport #3592)",
+      "created_at": "2026-09-09T21:24:39Z",
+      "closed_at": "2026-09-10T06:21:15Z",
+      "merged_at": "2026-09-10T06:21:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4489516773,
+      "number": 3607,
+      "state": "closed",
+      "title": "Wait for the rqt node instead of sleeping a fixed 2s (backport #3592)",
+      "created_at": "2026-09-09T21:24:34Z",
+      "closed_at": "2026-09-10T06:21:24Z",
+      "merged_at": "2026-09-10T06:21:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4489516183,
+      "number": 3606,
+      "state": "closed",
+      "title": "Wait for the rqt node instead of sleeping a fixed 2s (backport #3592)",
+      "created_at": "2026-09-09T21:24:29Z",
+      "closed_at": "2026-09-10T06:21:09Z",
+      "merged_at": "2026-09-10T06:21:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4483522527,
+      "number": 3604,
+      "state": "open",
+      "title": "Return hardware statistics by value to avoid diagnostics data race",
+      "created_at": "2026-09-09T09:48:23Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "KR-Ravindra"
+    },
+    {
+      "id": 4477482118,
+      "number": 3601,
+      "state": "closed",
+      "title": "Match complete command interfaces in GenericSystem mode switches (backport #3596)",
+      "created_at": "2026-09-08T18:43:51Z",
+      "closed_at": "2026-09-09T08:43:00Z",
+      "merged_at": "2026-09-09T08:43:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4477481318,
+      "number": 3600,
+      "state": "closed",
+      "title": "Match complete command interfaces in GenericSystem mode switches (backport #3596)",
+      "created_at": "2026-09-08T18:43:46Z",
+      "closed_at": "2026-09-09T05:41:45Z",
+      "merged_at": "2026-09-09T05:41:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4471798871,
+      "number": 3599,
+      "state": "closed",
+      "title": "Add test_depend on launch_testing_ament_cmake to controller_manager (backport #3595)",
+      "created_at": "2026-09-08T07:53:07Z",
+      "closed_at": "2026-09-08T09:03:23Z",
+      "merged_at": "2026-09-08T09:03:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4471798281,
+      "number": 3598,
+      "state": "closed",
+      "title": "Add test_depend on launch_testing_ament_cmake to controller_manager (backport #3595)",
+      "created_at": "2026-09-08T07:53:02Z",
+      "closed_at": "2026-09-08T09:03:19Z",
+      "merged_at": "2026-09-08T09:03:18Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4471797623,
+      "number": 3597,
+      "state": "closed",
+      "title": "Add test_depend on launch_testing_ament_cmake to controller_manager (backport #3595)",
+      "created_at": "2026-09-08T07:52:58Z",
+      "closed_at": "2026-09-08T09:03:40Z",
+      "merged_at": "2026-09-08T09:03:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4470189946,
+      "number": 3596,
+      "state": "closed",
+      "title": "Match complete command interfaces in GenericSystem mode switches",
+      "created_at": "2026-09-08T04:18:10Z",
+      "closed_at": "2026-09-08T18:43:12Z",
+      "merged_at": "2026-09-08T18:43:12Z",
+      "user": "vpfkfl753"
+    },
+    {
+      "id": 4466566641,
+      "number": 3595,
+      "state": "closed",
+      "title": "Add test_depend on launch_testing_ament_cmake to controller_manager",
+      "created_at": "2026-09-07T17:32:08Z",
+      "closed_at": "2026-09-08T07:52:36Z",
+      "merged_at": "2026-09-08T07:52:36Z",
+      "user": "christophebedard"
+    },
+    {
+      "id": 4450887429,
+      "number": 3592,
+      "state": "closed",
+      "title": "Wait for the rqt node instead of sleeping a fixed 2s",
+      "created_at": "2026-09-05T13:32:23Z",
+      "closed_at": "2026-09-09T21:24:14Z",
+      "merged_at": "2026-09-09T21:24:14Z",
+      "user": "catplotlib"
+    },
+    {
+      "id": 4425060336,
+      "number": 3589,
+      "state": "closed",
+      "title": "Fix view_controller_chains (backport #2026)",
+      "created_at": "2026-09-02T17:47:08Z",
+      "closed_at": "2026-09-02T18:31:52Z",
+      "merged_at": "2026-09-02T18:31:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4425058154,
+      "number": 3588,
+      "state": "closed",
+      "title": "Fix view_controller_chains (backport #2026)",
+      "created_at": "2026-09-02T17:46:56Z",
+      "closed_at": "2026-09-02T18:31:57Z",
+      "merged_at": "2026-09-02T18:31:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4425057052,
+      "number": 3587,
+      "state": "closed",
+      "title": "Fix view_controller_chains (backport #2026)",
+      "created_at": "2026-09-02T17:46:48Z",
+      "closed_at": "2026-09-02T18:35:37Z",
+      "merged_at": "2026-09-02T18:35:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4425017163,
+      "number": 3586,
+      "state": "closed",
+      "title": "Install libboost-devel instead of boost with python support (backport #3583)",
+      "created_at": "2026-09-02T17:42:07Z",
+      "closed_at": "2026-09-02T17:44:13Z",
+      "merged_at": "2026-09-02T17:44:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4425015627,
+      "number": 3585,
+      "state": "closed",
+      "title": "Install libboost-devel instead of boost with python support (backport #3583)",
+      "created_at": "2026-09-02T17:41:57Z",
+      "closed_at": "2026-09-02T17:44:24Z",
+      "merged_at": "2026-09-02T17:44:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4425014660,
+      "number": 3584,
+      "state": "closed",
+      "title": "Install libboost-devel instead of boost with python support (backport #3583)",
+      "created_at": "2026-09-02T17:41:50Z",
+      "closed_at": "2026-09-02T17:44:03Z",
+      "merged_at": "2026-09-02T17:44:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4424572429,
+      "number": 3583,
+      "state": "closed",
+      "title": "Install libboost-devel instead of boost with python support",
+      "created_at": "2026-09-02T16:51:20Z",
+      "closed_at": "2026-09-02T17:41:23Z",
+      "merged_at": "2026-09-02T17:41:23Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4417908521,
+      "number": 3580,
+      "state": "closed",
+      "title": "Keep rqt controller queries on the shared executor",
+      "created_at": "2026-09-02T01:51:11Z",
+      "closed_at": "2026-09-02T05:30:00Z",
+      "merged_at": null,
+      "user": "yurekami"
+    },
+    {
+      "id": 4415252682,
+      "number": 3578,
+      "state": "closed",
+      "title": "Avoid re-spinning shared rqt nodes during service waits",
+      "created_at": "2026-09-01T18:50:06Z",
+      "closed_at": "2026-09-02T05:36:33Z",
+      "merged_at": null,
+      "user": "yurekami"
+    },
+    {
+      "id": 4414789349,
+      "number": 3577,
+      "state": "open",
+      "title": "Publish state on read/write failure",
+      "created_at": "2026-09-01T17:48:50Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "cadkin"
+    },
+    {
+      "id": 4414115897,
+      "number": 3576,
+      "state": "closed",
+      "title": "Accumulate the changed flag over the whole parameter batch in check_for_limits_update",
+      "created_at": "2026-09-01T16:20:13Z",
+      "closed_at": "2026-10-03T19:55:19Z",
+      "merged_at": "2026-10-03T19:55:19Z",
+      "user": "dylanpulver"
+    },
+    {
+      "id": 4413090641,
+      "number": 3575,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3571)",
+      "created_at": "2026-09-01T14:20:42Z",
+      "closed_at": "2026-09-01T16:54:44Z",
+      "merged_at": "2026-09-01T16:54:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4413089697,
+      "number": 3574,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3571)",
+      "created_at": "2026-09-01T14:20:36Z",
+      "closed_at": "2026-09-01T16:54:21Z",
+      "merged_at": "2026-09-01T16:54:21Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4413088965,
+      "number": 3573,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3571)",
+      "created_at": "2026-09-01T14:20:30Z",
+      "closed_at": "2026-09-01T16:54:06Z",
+      "merged_at": "2026-09-01T16:54:06Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4407425102,
+      "number": 3571,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-09-01T00:10:14Z",
+      "closed_at": "2026-09-01T14:20:16Z",
+      "merged_at": "2026-09-01T14:20:16Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 4406406562,
+      "number": 3570,
+      "state": "closed",
+      "title": "Fix interface name collisions in view_controller_chains",
+      "created_at": "2026-08-31T21:22:21Z",
+      "closed_at": "2026-09-02T08:34:51Z",
+      "merged_at": "2026-09-02T08:34:51Z",
+      "user": "MarqRazz"
+    },
+    {
+      "id": 4392526129,
+      "number": 3569,
+      "state": "closed",
+      "title": "Fix a few typos (backport #3567)",
+      "created_at": "2026-08-29T17:02:14Z",
+      "closed_at": "2026-08-30T18:56:37Z",
+      "merged_at": "2026-08-30T18:56:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4392525785,
+      "number": 3568,
+      "state": "closed",
+      "title": "Fix a few typos (backport #3567)",
+      "created_at": "2026-08-29T17:02:08Z",
+      "closed_at": "2026-08-30T18:56:46Z",
+      "merged_at": "2026-08-30T18:56:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4391722566,
+      "number": 3567,
+      "state": "closed",
+      "title": "Fix a few typos",
+      "created_at": "2026-08-29T13:26:00Z",
+      "closed_at": "2026-08-29T17:01:50Z",
+      "merged_at": "2026-08-29T17:01:50Z",
+      "user": "peter-mitrano-ar"
+    },
+    {
+      "id": 4357682907,
+      "number": 3565,
+      "state": "open",
+      "title": "Scale joint limit tolerances with the joint's range (#2981)",
+      "created_at": "2026-08-25T12:28:20Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Rishitha2628"
+    },
+    {
+      "id": 4346677709,
+      "number": 3564,
+      "state": "closed",
+      "title": "Publish controller_manager activity on cleanup_controller (backport #3561)",
+      "created_at": "2026-08-24T08:26:49Z",
+      "closed_at": "2026-08-24T09:33:29Z",
+      "merged_at": "2026-08-24T09:33:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4346676642,
+      "number": 3563,
+      "state": "closed",
+      "title": "Publish controller_manager activity on cleanup_controller (backport #3561)",
+      "created_at": "2026-08-24T08:26:40Z",
+      "closed_at": "2026-08-24T09:33:22Z",
+      "merged_at": "2026-08-24T09:33:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4346675214,
+      "number": 3562,
+      "state": "closed",
+      "title": "Publish controller_manager activity on cleanup_controller (backport #3561)",
+      "created_at": "2026-08-24T08:26:30Z",
+      "closed_at": "2026-08-24T08:32:22Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4333066215,
+      "number": 3561,
+      "state": "closed",
+      "title": "Publish controller_manager activity on cleanup_controller",
+      "created_at": "2026-08-21T15:21:53Z",
+      "closed_at": "2026-08-24T08:26:02Z",
+      "merged_at": "2026-08-24T08:26:01Z",
+      "user": "destogl"
+    },
+    {
+      "id": 4327180379,
+      "number": 3560,
+      "state": "open",
+      "title": "move all ControllerManager related method calls into the class",
+      "created_at": "2026-08-20T22:47:58Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "christianrauch"
+    },
+    {
+      "id": 4323185579,
+      "number": 3559,
+      "state": "closed",
+      "title": "Extend unload controller to unload all inactive controllers (backport #3466)",
+      "created_at": "2026-08-20T13:19:33Z",
+      "closed_at": "2026-08-20T13:46:54Z",
+      "merged_at": "2026-08-20T13:46:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4323184665,
+      "number": 3558,
+      "state": "closed",
+      "title": "Extend unload controller to unload all inactive controllers (backport #3466)",
+      "created_at": "2026-08-20T13:19:26Z",
+      "closed_at": "2026-08-20T13:46:44Z",
+      "merged_at": "2026-08-20T13:46:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4313418052,
+      "number": 3557,
+      "state": "open",
+      "title": "Fix controller list handoff data races",
+      "created_at": "2026-08-19T11:45:30Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ktyang512"
+    },
+    {
+      "id": 4311711796,
+      "number": 3556,
+      "state": "closed",
+      "title": "Use a separate PR workflow with gates (backport #3474)",
+      "created_at": "2026-08-19T07:48:48Z",
+      "closed_at": "2026-08-19T07:51:34Z",
+      "merged_at": "2026-08-19T07:51:34Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4311710194,
+      "number": 3555,
+      "state": "closed",
+      "title": "Use a separate PR workflow with gates (backport #3474)",
+      "created_at": "2026-08-19T07:48:37Z",
+      "closed_at": "2026-08-19T07:51:43Z",
+      "merged_at": "2026-08-19T07:51:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4311709146,
+      "number": 3554,
+      "state": "closed",
+      "title": "Use a separate PR workflow with gates (backport #3474)",
+      "created_at": "2026-08-19T07:48:31Z",
+      "closed_at": "2026-08-19T07:51:27Z",
+      "merged_at": "2026-08-19T07:51:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4305155944,
+      "number": 3553,
+      "state": "open",
+      "title": "Add GPIO interface validation tests",
+      "created_at": "2026-08-18T13:41:37Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ktyang512"
+    },
+    {
+      "id": 4304343084,
+      "number": 3552,
+      "state": "closed",
+      "title": "fix(ros2controlcli): keep every record label delimiter in view_controller_chains",
+      "created_at": "2026-08-18T11:58:11Z",
+      "closed_at": "2026-08-25T11:01:15Z",
+      "merged_at": null,
+      "user": "MatthijsBurgh"
+    },
+    {
+      "id": 4302538186,
+      "number": 3551,
+      "state": "closed",
+      "title": "docs: Add documentation for utility scripts in controller_manager (backport #3175)",
+      "created_at": "2026-08-18T07:40:33Z",
+      "closed_at": "2026-08-18T07:45:38Z",
+      "merged_at": "2026-08-18T07:45:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4302537374,
+      "number": 3550,
+      "state": "closed",
+      "title": "docs: Add documentation for utility scripts in controller_manager (backport #3175)",
+      "created_at": "2026-08-18T07:40:25Z",
+      "closed_at": "2026-08-18T07:45:32Z",
+      "merged_at": "2026-08-18T07:45:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4299208454,
+      "number": 3549,
+      "state": "open",
+      "title": "Wait for control-loop activity before shutdown",
+      "created_at": "2026-08-17T21:01:17Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Dylan-Gallagher"
+    },
+    {
+      "id": 4298233427,
+      "number": 3548,
+      "state": "closed",
+      "title": "Change version of gz_ros2_control into ros 'kilted' (backport #3530)",
+      "created_at": "2026-08-17T18:31:58Z",
+      "closed_at": "2026-08-17T19:10:31Z",
+      "merged_at": "2026-08-17T19:10:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4298232403,
+      "number": 3547,
+      "state": "closed",
+      "title": "Change version of gz_ros2_control into ros 'kilted' (backport #3530)",
+      "created_at": "2026-08-17T18:31:47Z",
+      "closed_at": "2026-08-17T18:33:29Z",
+      "merged_at": "2026-08-17T18:33:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4298231271,
+      "number": 3546,
+      "state": "closed",
+      "title": "Change version of gz_ros2_control into ros 'kilted' (backport #3530)",
+      "created_at": "2026-08-17T18:31:38Z",
+      "closed_at": "2026-08-17T18:33:37Z",
+      "merged_at": "2026-08-17T18:33:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4298182040,
+      "number": 3545,
+      "state": "closed",
+      "title": "Change ros2_control_cmake version to jazzy 4 ros jazzy (backport #3533)",
+      "created_at": "2026-08-17T18:23:33Z",
+      "closed_at": "2026-08-17T18:26:32Z",
+      "merged_at": "2026-08-17T18:26:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4298180709,
+      "number": 3544,
+      "state": "closed",
+      "title": "Change ros2_control_cmake version to jazzy 4 ros jazzy (backport #3533)",
+      "created_at": "2026-08-17T18:23:20Z",
+      "closed_at": "2026-08-17T19:04:58Z",
+      "merged_at": "2026-08-17T19:04:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4298179750,
+      "number": 3543,
+      "state": "closed",
+      "title": "Change ros2_control_cmake version to jazzy 4 ros jazzy (backport #3533)",
+      "created_at": "2026-08-17T18:23:12Z",
+      "closed_at": "2026-08-17T18:26:42Z",
+      "merged_at": "2026-08-17T18:26:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4296126175,
+      "number": 3542,
+      "state": "closed",
+      "title": "Robustify CM tests on CI",
+      "created_at": "2026-08-17T12:11:39Z",
+      "closed_at": "2026-09-17T16:41:34Z",
+      "merged_at": "2026-09-17T16:41:34Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4295863299,
+      "number": 3541,
+      "state": "open",
+      "title": "Improve robustness of spawner tests",
+      "created_at": "2026-08-17T11:34:43Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4295624963,
+      "number": 3540,
+      "state": "closed",
+      "title": "Add test for --unload-on-kill spawner lock behavior (backport #3035)",
+      "created_at": "2026-08-17T10:59:48Z",
+      "closed_at": "2026-08-17T12:11:14Z",
+      "merged_at": "2026-08-17T12:11:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4295624375,
+      "number": 3539,
+      "state": "closed",
+      "title": "Add test for --unload-on-kill spawner lock behavior (backport #3035)",
+      "created_at": "2026-08-17T10:59:42Z",
+      "closed_at": "2026-08-17T12:11:09Z",
+      "merged_at": "2026-08-17T12:11:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4295285630,
+      "number": 3538,
+      "state": "closed",
+      "title": "Relax assertions w.r.t. timing on CI runners (backport #3535)",
+      "created_at": "2026-08-17T10:09:25Z",
+      "closed_at": "2026-08-17T10:57:00Z",
+      "merged_at": "2026-08-17T10:57:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4295284242,
+      "number": 3537,
+      "state": "closed",
+      "title": "Relax assertions w.r.t. timing on CI runners (backport #3535)",
+      "created_at": "2026-08-17T10:09:13Z",
+      "closed_at": "2026-08-17T10:57:07Z",
+      "merged_at": "2026-08-17T10:57:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4295283208,
+      "number": 3536,
+      "state": "closed",
+      "title": "Relax assertions w.r.t. timing on CI runners (backport #3535)",
+      "created_at": "2026-08-17T10:09:05Z",
+      "closed_at": "2026-08-17T10:52:07Z",
+      "merged_at": "2026-08-17T10:52:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4294018765,
+      "number": 3535,
+      "state": "closed",
+      "title": "Relax assertions w.r.t. timing on CI runners",
+      "created_at": "2026-08-17T07:03:50Z",
+      "closed_at": "2026-08-17T10:08:51Z",
+      "merged_at": "2026-08-17T10:08:51Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4286017012,
+      "number": 3534,
+      "state": "closed",
+      "title": "docs: fix Jazzy build status badges in README",
+      "created_at": "2026-08-15T11:19:35Z",
+      "closed_at": "2026-09-17T17:29:43Z",
+      "merged_at": null,
+      "user": "dark22chest"
+    },
+    {
+      "id": 4269446175,
+      "number": 3533,
+      "state": "closed",
+      "title": "Change ros2_control_cmake version to jazzy 4 ros jazzy",
+      "created_at": "2026-08-13T08:34:06Z",
+      "closed_at": "2026-08-17T18:22:54Z",
+      "merged_at": "2026-08-17T18:22:54Z",
+      "user": "mosfet80"
+    },
+    {
+      "id": 4266038462,
+      "number": 3530,
+      "state": "closed",
+      "title": "Change version of gz_ros2_control into ros 'kilted'",
+      "created_at": "2026-08-12T21:10:52Z",
+      "closed_at": "2026-08-17T18:31:22Z",
+      "merged_at": "2026-08-17T18:31:22Z",
+      "user": "mosfet80"
+    },
+    {
+      "id": 4226883058,
+      "number": 3529,
+      "state": "closed",
+      "title": "Add RangeSensor unit coverage (backport #3522)",
+      "created_at": "2026-08-07T08:29:34Z",
+      "closed_at": "2026-08-07T09:21:00Z",
+      "merged_at": "2026-08-07T09:21:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4226882063,
+      "number": 3528,
+      "state": "closed",
+      "title": "Add RangeSensor unit coverage (backport #3522)",
+      "created_at": "2026-08-07T08:29:25Z",
+      "closed_at": "2026-08-07T09:06:15Z",
+      "merged_at": "2026-08-07T09:06:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4226870155,
+      "number": 3527,
+      "state": "closed",
+      "title": "Avoid Windows TRUE/FALSE macro collisions in hardware_interface (backport #3486)",
+      "created_at": "2026-08-07T08:27:27Z",
+      "closed_at": "2026-08-10T21:37:05Z",
+      "merged_at": "2026-08-10T21:37:05Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4226869482,
+      "number": 3526,
+      "state": "closed",
+      "title": "Avoid Windows TRUE/FALSE macro collisions in hardware_interface (backport #3486)",
+      "created_at": "2026-08-07T08:27:20Z",
+      "closed_at": "2026-08-10T21:36:48Z",
+      "merged_at": "2026-08-10T21:36:48Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4226538715,
+      "number": 3525,
+      "state": "closed",
+      "title": "Refactor launch test to use launch substitutions instead of os (backport #3142)",
+      "created_at": "2026-08-07T07:31:45Z",
+      "closed_at": "2026-08-07T07:54:44Z",
+      "merged_at": "2026-08-07T07:54:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4226538235,
+      "number": 3524,
+      "state": "closed",
+      "title": "Refactor launch test to use launch substitutions instead of os (backport #3142)",
+      "created_at": "2026-08-07T07:31:39Z",
+      "closed_at": "2026-08-07T07:54:01Z",
+      "merged_at": "2026-08-07T07:54:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4226537732,
+      "number": 3523,
+      "state": "closed",
+      "title": "Refactor launch test to use launch substitutions instead of os (backport #3142)",
+      "created_at": "2026-08-07T07:31:33Z",
+      "closed_at": "2026-08-07T07:54:14Z",
+      "merged_at": "2026-08-07T07:54:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4222088002,
+      "number": 3522,
+      "state": "closed",
+      "title": "Add RangeSensor unit coverage",
+      "created_at": "2026-08-06T15:07:08Z",
+      "closed_at": "2026-08-07T08:28:42Z",
+      "merged_at": "2026-08-07T08:28:42Z",
+      "user": "dlanov"
+    },
+    {
+      "id": 4193888726,
+      "number": 3521,
+      "state": "closed",
+      "title": "Bump actions/stale from 10 to 11",
+      "created_at": "2026-08-03T11:34:26Z",
+      "closed_at": "2026-08-03T12:04:39Z",
+      "merged_at": "2026-08-03T12:04:39Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4193884105,
+      "number": 3520,
+      "state": "closed",
+      "title": "Bump actions/stale from 10 to 11",
+      "created_at": "2026-08-03T11:33:48Z",
+      "closed_at": "2026-08-03T12:04:32Z",
+      "merged_at": "2026-08-03T12:04:32Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4193880975,
+      "number": 3519,
+      "state": "closed",
+      "title": "Bump actions/stale from 10 to 11",
+      "created_at": "2026-08-03T11:33:23Z",
+      "closed_at": "2026-08-03T12:04:25Z",
+      "merged_at": "2026-08-03T12:04:25Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4193880496,
+      "number": 3518,
+      "state": "closed",
+      "title": "Bump actions/stale from 10 to 11",
+      "created_at": "2026-08-03T11:33:18Z",
+      "closed_at": "2026-08-03T12:04:18Z",
+      "merged_at": "2026-08-03T12:04:18Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4183551463,
+      "number": 3517,
+      "state": "closed",
+      "title": "doc: reorder ros2_control TOC (backport #3478)",
+      "created_at": "2026-08-01T10:38:07Z",
+      "closed_at": "2026-08-03T14:47:35Z",
+      "merged_at": "2026-08-03T14:47:35Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4183550888,
+      "number": 3516,
+      "state": "closed",
+      "title": "doc: reorder ros2_control TOC (backport #3478)",
+      "created_at": "2026-08-01T10:37:55Z",
+      "closed_at": "2026-08-03T14:52:28Z",
+      "merged_at": "2026-08-03T14:52:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4182733249,
+      "number": 3515,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3512)",
+      "created_at": "2026-08-01T06:05:07Z",
+      "closed_at": "2026-08-01T06:29:16Z",
+      "merged_at": "2026-08-01T06:29:16Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4182732996,
+      "number": 3514,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3512)",
+      "created_at": "2026-08-01T06:05:00Z",
+      "closed_at": "2026-08-01T06:29:25Z",
+      "merged_at": "2026-08-01T06:29:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4182732611,
+      "number": 3513,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3512)",
+      "created_at": "2026-08-01T06:04:55Z",
+      "closed_at": "2026-08-01T06:29:09Z",
+      "merged_at": "2026-08-01T06:29:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4181962969,
+      "number": 3512,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-08-01T01:49:10Z",
+      "closed_at": "2026-08-01T06:04:41Z",
+      "merged_at": "2026-08-01T06:04:41Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 4161451774,
+      "number": 3511,
+      "state": "closed",
+      "title": "Add tests for launch_utils of controller manager (backport #2768)",
+      "created_at": "2026-07-29T14:33:07Z",
+      "closed_at": "2026-07-29T15:29:55Z",
+      "merged_at": "2026-07-29T15:29:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4161449854,
+      "number": 3510,
+      "state": "closed",
+      "title": "Add tests for launch_utils of controller manager (backport #2768)",
+      "created_at": "2026-07-29T14:32:55Z",
+      "closed_at": "2026-07-29T14:55:18Z",
+      "merged_at": "2026-07-29T14:55:18Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4161449024,
+      "number": 3509,
+      "state": "closed",
+      "title": "Add tests for launch_utils of controller manager (backport #2768)",
+      "created_at": "2026-07-29T14:32:48Z",
+      "closed_at": "2026-07-29T14:52:34Z",
+      "merged_at": "2026-07-29T14:52:34Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4158607668,
+      "number": 3508,
+      "state": "closed",
+      "title": "Document realtime-safe methods (backport #3392)",
+      "created_at": "2026-07-29T08:30:23Z",
+      "closed_at": "2026-07-29T09:04:42Z",
+      "merged_at": "2026-07-29T09:04:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4158606654,
+      "number": 3507,
+      "state": "closed",
+      "title": "Document realtime-safe methods (backport #3392)",
+      "created_at": "2026-07-29T08:30:15Z",
+      "closed_at": "2026-07-29T09:04:51Z",
+      "merged_at": "2026-07-29T09:04:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4158598983,
+      "number": 3506,
+      "state": "closed",
+      "title": "Create spawner logger before lock-result is logged (backport #3462)",
+      "created_at": "2026-07-29T08:29:13Z",
+      "closed_at": "2026-07-29T09:12:42Z",
+      "merged_at": "2026-07-29T09:12:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4158598126,
+      "number": 3505,
+      "state": "closed",
+      "title": "Create spawner logger before lock-result is logged (backport #3462)",
+      "created_at": "2026-07-29T08:29:06Z",
+      "closed_at": "2026-07-29T11:07:05Z",
+      "merged_at": "2026-07-29T11:07:05Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4139200635,
+      "number": 3499,
+      "state": "closed",
+      "title": "fix(controller_manager): forward controller params as NodeOptions parameter overrides",
+      "created_at": "2026-07-27T04:15:33Z",
+      "closed_at": "2026-07-28T03:07:54Z",
+      "merged_at": null,
+      "user": "7emotions"
+    },
+    {
+      "id": 4139171554,
+      "number": 3498,
+      "state": "closed",
+      "title": "fix(controller_manager): forward controller params as NodeOptions parameter overrides (backport #3497)",
+      "created_at": "2026-07-27T04:09:25Z",
+      "closed_at": "2026-07-27T04:15:56Z",
+      "merged_at": null,
+      "user": "7emotions"
+    },
+    {
+      "id": 4123272731,
+      "number": 3496,
+      "state": "closed",
+      "title": "Add cmath for windows build",
+      "created_at": "2026-07-24T08:43:01Z",
+      "closed_at": "2026-07-24T09:14:15Z",
+      "merged_at": "2026-07-24T09:14:15Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4106632433,
+      "number": 3494,
+      "state": "closed",
+      "title": "Fix jazzy bp conflicts for #3394",
+      "created_at": "2026-07-22T08:47:16Z",
+      "closed_at": "2026-07-22T09:08:04Z",
+      "merged_at": "2026-07-22T09:08:04Z",
+      "user": "VitezGabriela"
+    },
+    {
+      "id": 4106323752,
+      "number": 3493,
+      "state": "closed",
+      "title": "Resolve/pr 3394 jazzy conflict",
+      "created_at": "2026-07-22T08:02:28Z",
+      "closed_at": "2026-07-22T08:06:11Z",
+      "merged_at": "2026-07-22T08:06:11Z",
+      "user": "VitezGabriela"
+    },
+    {
+      "id": 4102560916,
+      "number": 3492,
+      "state": "closed",
+      "title": "fix(FTS): shutdown race with interfaces",
+      "created_at": "2026-07-21T19:23:18Z",
+      "closed_at": "2026-10-10T12:49:17Z",
+      "merged_at": "2026-10-10T12:49:17Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4095627227,
+      "number": 3490,
+      "state": "closed",
+      "title": "Jazzy",
+      "created_at": "2026-07-21T00:49:25Z",
+      "closed_at": "2026-07-21T00:53:09Z",
+      "merged_at": null,
+      "user": "vsjoaopedrovs"
+    },
+    {
+      "id": 4093269800,
+      "number": 3489,
+      "state": "open",
+      "title": "[RFC] set initial controller state via configuration",
+      "created_at": "2026-07-20T17:48:23Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "christianrauch"
+    },
+    {
+      "id": 4087453060,
+      "number": 3488,
+      "state": "closed",
+      "title": "remove unused code",
+      "created_at": "2026-07-19T23:06:02Z",
+      "closed_at": "2026-07-20T08:46:56Z",
+      "merged_at": "2026-07-20T08:46:56Z",
+      "user": "christianrauch"
+    },
+    {
+      "id": 4085214093,
+      "number": 3486,
+      "state": "closed",
+      "title": "Avoid Windows TRUE/FALSE macro collisions in hardware_interface",
+      "created_at": "2026-07-19T08:09:42Z",
+      "closed_at": "2026-08-07T08:27:00Z",
+      "merged_at": "2026-08-07T08:27:00Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085213950,
+      "number": 3485,
+      "state": "closed",
+      "title": "Use stream parsing for hardware_interface floats on Apple",
+      "created_at": "2026-07-19T08:09:39Z",
+      "closed_at": "2026-07-20T09:54:15Z",
+      "merged_at": "2026-07-20T09:54:15Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4083386209,
+      "number": 3484,
+      "state": "closed",
+      "title": "Remove deprecated HardwareInfo::thread_priority member",
+      "created_at": "2026-07-18T18:56:14Z",
+      "closed_at": "2026-07-20T20:16:40Z",
+      "merged_at": "2026-07-20T20:16:40Z",
+      "user": "ismetvahidzade986-sketch"
+    },
+    {
+      "id": 4079579692,
+      "number": 3483,
+      "state": "open",
+      "title": "use robot description from parameter instead of topic if provided",
+      "created_at": "2026-07-17T21:39:13Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "christianrauch"
+    },
+    {
+      "id": 4076961216,
+      "number": 3482,
+      "state": "open",
+      "title": "Add thread renaming for components",
+      "created_at": "2026-07-17T13:45:32Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Nibanovic"
+    },
+    {
+      "id": 4076883471,
+      "number": 3481,
+      "state": "open",
+      "title": "Add missing controller async parameter declarations",
+      "created_at": "2026-07-17T13:34:10Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Nibanovic"
+    },
+    {
+      "id": 4059899247,
+      "number": 3478,
+      "state": "closed",
+      "title": "doc: reorder ros2_control TOC",
+      "created_at": "2026-07-15T11:04:28Z",
+      "closed_at": "2026-08-01T10:36:54Z",
+      "merged_at": "2026-08-01T10:36:54Z",
+      "user": "Rudyy75"
+    },
+    {
+      "id": 4059143704,
+      "number": 3477,
+      "state": "closed",
+      "title": "Guard controller update rate against modulo-by-zero UB (backport #3454)",
+      "created_at": "2026-07-15T09:03:28Z",
+      "closed_at": "2026-07-21T19:36:14Z",
+      "merged_at": "2026-07-21T19:36:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4059143164,
+      "number": 3476,
+      "state": "closed",
+      "title": "Guard controller update rate against modulo-by-zero UB (backport #3454)",
+      "created_at": "2026-07-15T09:03:22Z",
+      "closed_at": "2026-07-21T19:36:05Z",
+      "merged_at": "2026-07-21T19:36:05Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4059142472,
+      "number": 3475,
+      "state": "closed",
+      "title": "Guard controller update rate against modulo-by-zero UB (backport #3454)",
+      "created_at": "2026-07-15T09:03:15Z",
+      "closed_at": "2026-07-15T09:04:28Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4052001152,
+      "number": 3474,
+      "state": "closed",
+      "title": "Use a separate PR workflow with gates",
+      "created_at": "2026-07-14T11:26:27Z",
+      "closed_at": "2026-08-19T07:48:13Z",
+      "merged_at": "2026-08-19T07:48:13Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4050963164,
+      "number": 3473,
+      "state": "closed",
+      "title": "Deactivate rolling-main CI job (backport #3468)",
+      "created_at": "2026-07-14T08:42:46Z",
+      "closed_at": "2026-07-14T10:18:36Z",
+      "merged_at": "2026-07-14T10:18:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4050962626,
+      "number": 3472,
+      "state": "closed",
+      "title": "Deactivate rolling-main CI job (backport #3468)",
+      "created_at": "2026-07-14T08:42:40Z",
+      "closed_at": "2026-07-14T10:18:44Z",
+      "merged_at": "2026-07-14T10:18:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4050962088,
+      "number": 3471,
+      "state": "closed",
+      "title": "Deactivate rolling-main CI job (backport #3468)",
+      "created_at": "2026-07-14T08:42:35Z",
+      "closed_at": "2026-07-14T10:18:09Z",
+      "merged_at": "2026-07-14T10:18:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4050730259,
+      "number": 3470,
+      "state": "closed",
+      "title": "fix: add update_rate upper bound validation to prevent narrowing overflow",
+      "created_at": "2026-07-14T08:03:53Z",
+      "closed_at": "2026-07-14T15:42:26Z",
+      "merged_at": null,
+      "user": "Functionhx"
+    },
+    {
+      "id": 4050664884,
+      "number": 3468,
+      "state": "closed",
+      "title": "Deactivate rolling-main CI job",
+      "created_at": "2026-07-14T07:52:17Z",
+      "closed_at": "2026-07-14T08:42:11Z",
+      "merged_at": "2026-07-14T08:42:11Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4047711857,
+      "number": 3466,
+      "state": "closed",
+      "title": "Extend unload controller to unload all inactive controllers",
+      "created_at": "2026-07-13T20:53:30Z",
+      "closed_at": "2026-08-20T13:19:04Z",
+      "merged_at": "2026-08-20T13:19:04Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 4045106915,
+      "number": 3465,
+      "state": "closed",
+      "title": "rqt_cm: Robustify test and fix shutdown races (backport #3396)",
+      "created_at": "2026-07-13T14:14:38Z",
+      "closed_at": "2026-07-14T08:40:57Z",
+      "merged_at": "2026-07-14T08:40:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4045104955,
+      "number": 3464,
+      "state": "closed",
+      "title": "rqt_cm: Robustify test and fix shutdown races (backport #3396)",
+      "created_at": "2026-07-13T14:14:23Z",
+      "closed_at": "2026-07-14T08:41:05Z",
+      "merged_at": "2026-07-14T08:41:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4045103294,
+      "number": 3463,
+      "state": "closed",
+      "title": "rqt_cm: Robustify test and fix shutdown races (backport #3396)",
+      "created_at": "2026-07-13T14:14:11Z",
+      "closed_at": "2026-07-14T08:41:17Z",
+      "merged_at": "2026-07-14T08:41:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4044781915,
+      "number": 3462,
+      "state": "closed",
+      "title": "Create spawner logger before lock-result is logged",
+      "created_at": "2026-07-13T13:29:22Z",
+      "closed_at": "2026-07-29T08:28:55Z",
+      "merged_at": "2026-07-29T08:28:55Z",
+      "user": "Rishitha2628"
+    },
+    {
+      "id": 4044171093,
+      "number": 3461,
+      "state": "open",
+      "title": "Add XML schema validation for ros2_control tag and test assets ",
+      "created_at": "2026-07-13T11:58:33Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "sachinkum0009"
+    },
+    {
+      "id": 4042729505,
+      "number": 3460,
+      "state": "closed",
+      "title": "Fix the initialization of the parsed resource managers (backport #3346)",
+      "created_at": "2026-07-13T08:14:08Z",
+      "closed_at": "2026-07-13T09:34:33Z",
+      "merged_at": "2026-07-13T09:34:33Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4042728424,
+      "number": 3459,
+      "state": "closed",
+      "title": "Fix the initialization of the parsed resource managers (backport #3346)",
+      "created_at": "2026-07-13T08:13:59Z",
+      "closed_at": "2026-07-13T12:11:22Z",
+      "merged_at": "2026-07-13T12:11:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4029181441,
+      "number": 3456,
+      "state": "open",
+      "title": "Warn user when implicit vel exceeds max vel and recal effective acc limits",
+      "created_at": "2026-07-10T12:08:05Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "sachinkum0009"
+    },
+    {
+      "id": 4028856088,
+      "number": 3455,
+      "state": "open",
+      "title": "Refactor code to fns and pre allocate the vectors to eliminate malloc overhead",
+      "created_at": "2026-07-10T11:09:46Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "sachinkum0009"
+    },
+    {
+      "id": 4028564468,
+      "number": 3454,
+      "state": "closed",
+      "title": "Guard controller update rate against modulo-by-zero UB",
+      "created_at": "2026-07-10T10:15:31Z",
+      "closed_at": "2026-07-15T09:02:41Z",
+      "merged_at": "2026-07-15T09:02:41Z",
+      "user": "Functionhx"
+    },
+    {
+      "id": 4020446271,
+      "number": 3453,
+      "state": "closed",
+      "title": "Make sleep in ros2_control node optional (backport #3213)",
+      "created_at": "2026-07-09T08:15:26Z",
+      "closed_at": "2026-07-10T13:40:33Z",
+      "merged_at": "2026-07-10T13:40:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4020445404,
+      "number": 3452,
+      "state": "closed",
+      "title": "Make sleep in ros2_control node optional (backport #3213)",
+      "created_at": "2026-07-09T08:15:15Z",
+      "closed_at": "2026-07-13T11:16:14Z",
+      "merged_at": "2026-07-13T11:16:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3998851560,
+      "number": 3448,
+      "state": "closed",
+      "title": "Fix joint limits namespace wording in docstrings (backport #3445)",
+      "created_at": "2026-07-06T12:45:12Z",
+      "closed_at": "2026-07-06T14:38:57Z",
+      "merged_at": "2026-07-06T14:38:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3998850579,
+      "number": 3447,
+      "state": "closed",
+      "title": "Fix joint limits namespace wording in docstrings (backport #3445)",
+      "created_at": "2026-07-06T12:45:04Z",
+      "closed_at": "2026-07-06T14:38:49Z",
+      "merged_at": "2026-07-06T14:38:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3997541356,
+      "number": 3445,
+      "state": "closed",
+      "title": "Fix joint limits namespace wording in docstrings",
+      "created_at": "2026-07-06T09:22:31Z",
+      "closed_at": "2026-07-06T12:44:48Z",
+      "merged_at": "2026-07-06T12:44:48Z",
+      "user": "mhfakouri"
+    },
+    {
+      "id": 3990430532,
+      "number": 3443,
+      "state": "closed",
+      "title": "Fix invalid URDF being reported as initialized in ResourceManager (jazzy bp)",
+      "created_at": "2026-07-04T11:41:47Z",
+      "closed_at": "2026-07-04T12:05:11Z",
+      "merged_at": "2026-07-04T12:05:11Z",
+      "user": "VitezGabriela"
+    },
+    {
+      "id": 3978116144,
+      "number": 3441,
+      "state": "closed",
+      "title": "Fix merge conflict in docstring",
+      "created_at": "2026-07-02T12:15:56Z",
+      "closed_at": "2026-07-13T13:53:59Z",
+      "merged_at": "2026-07-13T13:53:59Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3972650164,
+      "number": 3440,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3432)",
+      "created_at": "2026-07-01T17:23:12Z",
+      "closed_at": "2026-07-01T19:22:25Z",
+      "merged_at": "2026-07-01T19:22:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3972649786,
+      "number": 3439,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3432)",
+      "created_at": "2026-07-01T17:23:07Z",
+      "closed_at": "2026-07-01T19:22:19Z",
+      "merged_at": "2026-07-01T19:22:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3972649081,
+      "number": 3438,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3432)",
+      "created_at": "2026-07-01T17:23:02Z",
+      "closed_at": "2026-07-01T19:22:32Z",
+      "merged_at": "2026-07-01T19:22:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3969428958,
+      "number": 3437,
+      "state": "closed",
+      "title": "Fix disable velocity and effort limiting feature (backport #3425)",
+      "created_at": "2026-07-01T09:06:23Z",
+      "closed_at": "2026-07-01T10:59:29Z",
+      "merged_at": "2026-07-01T10:59:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3969428440,
+      "number": 3436,
+      "state": "closed",
+      "title": "Fix disable velocity and effort limiting feature (backport #3425)",
+      "created_at": "2026-07-01T09:06:17Z",
+      "closed_at": "2026-07-01T10:57:16Z",
+      "merged_at": "2026-07-01T10:57:16Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3968742263,
+      "number": 3435,
+      "state": "closed",
+      "title": "Fix Windows build: add missing <unordered_set> include in resource_manager (backport #3431)",
+      "created_at": "2026-07-01T07:05:31Z",
+      "closed_at": "2026-07-01T09:06:56Z",
+      "merged_at": "2026-07-01T09:06:56Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3968723434,
+      "number": 3434,
+      "state": "closed",
+      "title": "fixed docstring of joint_limits (backport #3414)",
+      "created_at": "2026-07-01T07:01:53Z",
+      "closed_at": "2026-07-01T09:07:50Z",
+      "merged_at": "2026-07-01T09:07:50Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3968722980,
+      "number": 3433,
+      "state": "closed",
+      "title": "fixed docstring of joint_limits (backport #3414)",
+      "created_at": "2026-07-01T07:01:47Z",
+      "closed_at": "2026-07-01T09:07:32Z",
+      "merged_at": "2026-07-01T09:07:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3967534744,
+      "number": 3432,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-07-01T02:30:01Z",
+      "closed_at": "2026-07-01T07:05:10Z",
+      "merged_at": "2026-07-01T07:05:10Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 3966650605,
+      "number": 3431,
+      "state": "closed",
+      "title": "Fix Windows build: add missing <unordered_set> include in resource_manager",
+      "created_at": "2026-06-30T22:27:12Z",
+      "closed_at": "2026-07-01T07:02:25Z",
+      "merged_at": "2026-07-01T07:02:25Z",
+      "user": "bmagyar"
+    },
+    {
+      "id": 3966647594,
+      "number": 3430,
+      "state": "closed",
+      "title": "Add read_only attribute to JointInfo and ActuatorInfo (backport #3426)",
+      "created_at": "2026-06-30T22:26:22Z",
+      "closed_at": "2026-07-01T10:37:30Z",
+      "merged_at": "2026-07-01T10:37:30Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3966647234,
+      "number": 3429,
+      "state": "closed",
+      "title": "Add read_only attribute to JointInfo and ActuatorInfo (backport #3426)",
+      "created_at": "2026-06-30T22:26:17Z",
+      "closed_at": "2026-07-01T06:21:57Z",
+      "merged_at": "2026-07-01T06:21:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3966147925,
+      "number": 3428,
+      "state": "closed",
+      "title": "Unload controller upon sigterm (backport #3406)",
+      "created_at": "2026-06-30T20:35:41Z",
+      "closed_at": "2026-06-30T21:44:19Z",
+      "merged_at": "2026-06-30T21:44:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3966147404,
+      "number": 3427,
+      "state": "closed",
+      "title": "Unload controller upon sigterm (backport #3406)",
+      "created_at": "2026-06-30T20:35:34Z",
+      "closed_at": "2026-06-30T21:25:31Z",
+      "merged_at": "2026-06-30T21:25:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3965924733,
+      "number": 3426,
+      "state": "closed",
+      "title": "Add read_only attribute to JointInfo and ActuatorInfo",
+      "created_at": "2026-06-30T19:51:59Z",
+      "closed_at": "2026-06-30T22:26:05Z",
+      "merged_at": "2026-06-30T22:26:04Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3961425194,
+      "number": 3425,
+      "state": "closed",
+      "title": "Fix disable velocity and effort limiting feature",
+      "created_at": "2026-06-30T07:48:16Z",
+      "closed_at": "2026-07-01T09:05:58Z",
+      "merged_at": "2026-07-01T09:05:58Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3954570361,
+      "number": 3424,
+      "state": "closed",
+      "title": "Improve docstring of joint_limits for consistency (backport #3391)",
+      "created_at": "2026-06-29T09:30:33Z",
+      "closed_at": "2026-06-29T11:22:21Z",
+      "merged_at": "2026-06-29T11:22:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3954569660,
+      "number": 3423,
+      "state": "closed",
+      "title": "Improve docstring of joint_limits for consistency (backport #3391)",
+      "created_at": "2026-06-29T09:30:26Z",
+      "closed_at": "2026-06-29T11:22:13Z",
+      "merged_at": "2026-06-29T11:22:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3954568358,
+      "number": 3422,
+      "state": "closed",
+      "title": "Improve docstring of the semantic_components for consistency (backport #3338)",
+      "created_at": "2026-06-29T09:30:14Z",
+      "closed_at": "2026-06-29T11:22:45Z",
+      "merged_at": "2026-06-29T11:22:45Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3954567539,
+      "number": 3421,
+      "state": "closed",
+      "title": "Improve docstring of the semantic_components for consistency (backport #3338)",
+      "created_at": "2026-06-29T09:30:08Z",
+      "closed_at": "2026-06-29T11:22:37Z",
+      "merged_at": "2026-06-29T11:22:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3941147993,
+      "number": 3417,
+      "state": "open",
+      "title": "Enhance JointSaturationLimiter with Jerk limits ",
+      "created_at": "2026-06-26T09:02:59Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "sachinkum0009"
+    },
+    {
+      "id": 3932798438,
+      "number": 3414,
+      "state": "closed",
+      "title": "fixed docstring of joint_limits",
+      "created_at": "2026-06-25T05:30:02Z",
+      "closed_at": "2026-07-01T06:59:36Z",
+      "merged_at": "2026-07-01T06:59:36Z",
+      "user": "4rhan"
+    },
+    {
+      "id": 3928820176,
+      "number": 3413,
+      "state": "open",
+      "title": "Parse controller/hardware interface names to support namespacing",
+      "created_at": "2026-06-24T15:27:42Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "cadkin"
+    },
+    {
+      "id": 3926334032,
+      "number": 3412,
+      "state": "open",
+      "title": "docs: comprehensive docstring updates for JointLimiterInterface",
+      "created_at": "2026-06-24T09:02:57Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Rudyy75"
+    },
+    {
+      "id": 3913879530,
+      "number": 3406,
+      "state": "closed",
+      "title": "Unload controller upon sigterm",
+      "created_at": "2026-06-22T17:05:33Z",
+      "closed_at": "2026-06-30T20:34:59Z",
+      "merged_at": "2026-06-30T20:34:59Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3911502749,
+      "number": 3405,
+      "state": "closed",
+      "title": "Bump actions/checkout from 6 to 7",
+      "created_at": "2026-06-22T11:34:16Z",
+      "closed_at": "2026-06-22T12:33:58Z",
+      "merged_at": "2026-06-22T12:33:58Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3911500391,
+      "number": 3404,
+      "state": "closed",
+      "title": "Bump actions/checkout from 6 to 7",
+      "created_at": "2026-06-22T11:33:51Z",
+      "closed_at": "2026-06-22T12:34:10Z",
+      "merged_at": "2026-06-22T12:34:10Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3911494270,
+      "number": 3403,
+      "state": "closed",
+      "title": "Bump actions/checkout from 6 to 7",
+      "created_at": "2026-06-22T11:32:42Z",
+      "closed_at": "2026-06-22T12:34:18Z",
+      "merged_at": "2026-06-22T12:34:18Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3911493955,
+      "number": 3402,
+      "state": "closed",
+      "title": "Bump actions/checkout from 6 to 7",
+      "created_at": "2026-06-22T11:32:39Z",
+      "closed_at": "2026-06-22T12:34:24Z",
+      "merged_at": "2026-06-22T12:34:24Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3906663596,
+      "number": 3400,
+      "state": "closed",
+      "title": "document Ubuntu realtime kernel on Raspberry Pi (backport #3397)",
+      "created_at": "2026-06-21T12:11:38Z",
+      "closed_at": "2026-06-21T12:22:39Z",
+      "merged_at": "2026-06-21T12:22:39Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3906663382,
+      "number": 3399,
+      "state": "closed",
+      "title": "document Ubuntu realtime kernel on Raspberry Pi (backport #3397)",
+      "created_at": "2026-06-21T12:11:32Z",
+      "closed_at": "2026-06-21T12:22:29Z",
+      "merged_at": "2026-06-21T12:22:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3906663053,
+      "number": 3398,
+      "state": "closed",
+      "title": "document Ubuntu realtime kernel on Raspberry Pi (backport #3397)",
+      "created_at": "2026-06-21T12:11:27Z",
+      "closed_at": "2026-06-21T12:22:59Z",
+      "merged_at": "2026-06-21T12:22:59Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3903956563,
+      "number": 3397,
+      "state": "closed",
+      "title": "document Ubuntu realtime kernel on Raspberry Pi",
+      "created_at": "2026-06-20T14:29:17Z",
+      "closed_at": "2026-06-21T12:11:15Z",
+      "merged_at": "2026-06-21T12:11:15Z",
+      "user": "christianrauch"
+    },
+    {
+      "id": 3896743672,
+      "number": 3396,
+      "state": "closed",
+      "title": "rqt_cm: Robustify test and fix shutdown races",
+      "created_at": "2026-06-19T07:03:20Z",
+      "closed_at": "2026-07-13T14:12:19Z",
+      "merged_at": "2026-07-13T14:12:19Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3885537018,
+      "number": 3395,
+      "state": "closed",
+      "title": "Controller Manager recovery from invalid URDF errors (backport #2775)",
+      "created_at": "2026-06-17T17:36:30Z",
+      "closed_at": "2026-06-19T17:34:48Z",
+      "merged_at": "2026-06-19T17:34:48Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3885536111,
+      "number": 3394,
+      "state": "closed",
+      "title": "Controller Manager recovery from invalid URDF errors (backport #2775)",
+      "created_at": "2026-06-17T17:36:21Z",
+      "closed_at": "2026-07-24T13:05:22Z",
+      "merged_at": "2026-07-24T13:05:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3880857707,
+      "number": 3392,
+      "state": "closed",
+      "title": "Document realtime-safe methods",
+      "created_at": "2026-06-17T05:11:14Z",
+      "closed_at": "2026-07-13T13:52:58Z",
+      "merged_at": "2026-07-13T13:52:58Z",
+      "user": "ShivamMaurya14"
+    },
+    {
+      "id": 3877774350,
+      "number": 3391,
+      "state": "closed",
+      "title": "Improve docstring of joint_limits for consistency",
+      "created_at": "2026-06-16T18:04:44Z",
+      "closed_at": "2026-06-29T09:30:01Z",
+      "merged_at": "2026-06-29T09:30:01Z",
+      "user": "MARIANOCEREDA"
+    },
+    {
+      "id": 3859838932,
+      "number": 3390,
+      "state": "closed",
+      "title": "fix typo in 'synchronized' documentation (backport #3388)",
+      "created_at": "2026-06-13T11:57:34Z",
+      "closed_at": "2026-06-18T13:56:55Z",
+      "merged_at": "2026-06-18T13:56:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3859838762,
+      "number": 3389,
+      "state": "closed",
+      "title": "fix typo in 'synchronized' documentation (backport #3388)",
+      "created_at": "2026-06-13T11:57:29Z",
+      "closed_at": "2026-06-18T13:56:26Z",
+      "merged_at": "2026-06-18T13:56:26Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3858186506,
+      "number": 3388,
+      "state": "closed",
+      "title": "fix typo in 'synchronized' documentation",
+      "created_at": "2026-06-12T23:42:55Z",
+      "closed_at": "2026-06-13T11:56:45Z",
+      "merged_at": "2026-06-13T11:56:45Z",
+      "user": "christianrauch"
+    },
+    {
+      "id": 3833258185,
+      "number": 3385,
+      "state": "closed",
+      "title": "Wait to terminate test until spawner exits (backport #3373)",
+      "created_at": "2026-06-09T17:11:45Z",
+      "closed_at": "2026-06-09T18:01:26Z",
+      "merged_at": "2026-06-09T18:01:26Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3833257459,
+      "number": 3384,
+      "state": "closed",
+      "title": "Wait to terminate test until spawner exits (backport #3373)",
+      "created_at": "2026-06-09T17:11:37Z",
+      "closed_at": "2026-06-09T18:01:37Z",
+      "merged_at": "2026-06-09T18:01:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3833256654,
+      "number": 3383,
+      "state": "closed",
+      "title": "Wait to terminate test until spawner exits (backport #3373)",
+      "created_at": "2026-06-09T17:11:31Z",
+      "closed_at": "2026-06-09T18:01:12Z",
+      "merged_at": "2026-06-09T18:01:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3829598025,
+      "number": 3381,
+      "state": "closed",
+      "title": "Increase timeout of test_spawner_unspawner",
+      "created_at": "2026-06-09T07:22:04Z",
+      "closed_at": "2026-06-09T11:44:46Z",
+      "merged_at": "2026-06-09T11:44:46Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3796460591,
+      "number": 3378,
+      "state": "closed",
+      "title": "Fix pure virtual error in the hardware component with async mode (backport #3321)",
+      "created_at": "2026-06-03T15:17:30Z",
+      "closed_at": "2026-06-06T12:29:40Z",
+      "merged_at": "2026-06-06T12:29:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3796459911,
+      "number": 3377,
+      "state": "closed",
+      "title": "Fix pure virtual error in the hardware component with async mode (backport #3321)",
+      "created_at": "2026-06-03T15:17:22Z",
+      "closed_at": "2026-06-06T12:29:19Z",
+      "merged_at": "2026-06-06T12:29:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3782738461,
+      "number": 3373,
+      "state": "closed",
+      "title": "Wait to terminate test until spawner exits",
+      "created_at": "2026-06-01T17:52:37Z",
+      "closed_at": "2026-06-09T17:11:17Z",
+      "merged_at": "2026-06-09T17:11:17Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3780987843,
+      "number": 3372,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3368)",
+      "created_at": "2026-06-01T12:42:00Z",
+      "closed_at": "2026-06-01T16:57:48Z",
+      "merged_at": "2026-06-01T16:57:48Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3780987184,
+      "number": 3371,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3368)",
+      "created_at": "2026-06-01T12:41:52Z",
+      "closed_at": "2026-06-01T16:57:58Z",
+      "merged_at": "2026-06-01T16:57:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3780986639,
+      "number": 3370,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3368)",
+      "created_at": "2026-06-01T12:41:45Z",
+      "closed_at": "2026-06-01T16:57:37Z",
+      "merged_at": "2026-06-01T16:57:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3778229435,
+      "number": 3368,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-06-01T02:37:52Z",
+      "closed_at": "2026-06-01T12:41:22Z",
+      "merged_at": "2026-06-01T12:41:22Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 3776336473,
+      "number": 3367,
+      "state": "closed",
+      "title": "fix Qt API",
+      "created_at": "2026-05-31T12:22:44Z",
+      "closed_at": "2026-06-06T11:45:34Z",
+      "merged_at": "2026-06-06T11:45:34Z",
+      "user": "christianrauch"
+    },
+    {
+      "id": 3773948736,
+      "number": 3366,
+      "state": "closed",
+      "title": "Fix rqt_controller_manger crash on lyrical #3364",
+      "created_at": "2026-05-30T13:01:14Z",
+      "closed_at": "2026-06-02T17:14:23Z",
+      "merged_at": null,
+      "user": "webera"
+    },
+    {
+      "id": 3773584903,
+      "number": 3365,
+      "state": "closed",
+      "title": "feat(ros2controlcli): add lifecycle transition verbs to set_controller_state",
+      "created_at": "2026-05-30T09:23:48Z",
+      "closed_at": "2026-07-03T01:05:10Z",
+      "merged_at": null,
+      "user": "shraavb"
+    },
+    {
+      "id": 3755051450,
+      "number": 3358,
+      "state": "closed",
+      "title": "fix typo in state and reference export methods (backport #3347)",
+      "created_at": "2026-05-27T12:28:58Z",
+      "closed_at": "2026-05-27T19:19:33Z",
+      "merged_at": "2026-05-27T19:19:33Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3755049814,
+      "number": 3357,
+      "state": "closed",
+      "title": "fix typo in state and reference export methods (backport #3347)",
+      "created_at": "2026-05-27T12:28:43Z",
+      "closed_at": "2026-05-27T19:19:24Z",
+      "merged_at": "2026-05-27T19:19:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3746221818,
+      "number": 3352,
+      "state": "closed",
+      "title": "hardware_interface: Fix build error with GCC 15 (backport #3174)",
+      "created_at": "2026-05-26T06:28:13Z",
+      "closed_at": "2026-05-26T07:06:25Z",
+      "merged_at": "2026-05-26T07:06:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3742475334,
+      "number": 3349,
+      "state": "closed",
+      "title": "Enforce cleanup_controller on more exit points of configure_controller (backport #3192)",
+      "created_at": "2026-05-25T14:12:17Z",
+      "closed_at": "2026-05-26T06:29:15Z",
+      "merged_at": "2026-05-26T06:29:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3742474090,
+      "number": 3348,
+      "state": "closed",
+      "title": "Enforce cleanup_controller on more exit points of configure_controller (backport #3192)",
+      "created_at": "2026-05-25T14:12:01Z",
+      "closed_at": "2026-05-26T06:29:09Z",
+      "merged_at": "2026-05-26T06:29:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3741628342,
+      "number": 3347,
+      "state": "closed",
+      "title": "fix typo in state and reference export methods",
+      "created_at": "2026-05-25T11:20:02Z",
+      "closed_at": "2026-05-27T11:57:52Z",
+      "merged_at": "2026-05-27T11:57:52Z",
+      "user": "christianrauch"
+    },
+    {
+      "id": 3726471281,
+      "number": 3346,
+      "state": "closed",
+      "title": "Fix the initialization of the parsed resource managers",
+      "created_at": "2026-05-21T21:38:32Z",
+      "closed_at": "2026-05-22T21:29:25Z",
+      "merged_at": "2026-05-22T21:29:25Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3723384539,
+      "number": 3345,
+      "state": "closed",
+      "title": "Fix plotjuggler link (backport #3342)",
+      "created_at": "2026-05-21T12:25:36Z",
+      "closed_at": "2026-05-21T12:30:37Z",
+      "merged_at": "2026-05-21T12:30:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3723382940,
+      "number": 3344,
+      "state": "closed",
+      "title": "Fix plotjuggler link (backport #3342)",
+      "created_at": "2026-05-21T12:25:17Z",
+      "closed_at": "2026-05-21T12:30:47Z",
+      "merged_at": "2026-05-21T12:30:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3723381457,
+      "number": 3343,
+      "state": "closed",
+      "title": "Fix plotjuggler link (backport #3342)",
+      "created_at": "2026-05-21T12:25:00Z",
+      "closed_at": "2026-05-21T12:26:53Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3723336946,
+      "number": 3342,
+      "state": "closed",
+      "title": "Fix plotjuggler link",
+      "created_at": "2026-05-21T12:16:27Z",
+      "closed_at": "2026-05-21T12:24:30Z",
+      "merged_at": "2026-05-21T12:24:30Z",
+      "user": "bmagyar"
+    },
+    {
+      "id": 3721393747,
+      "number": 3341,
+      "state": "closed",
+      "title": "[hardware_interface_testing] Add tests for hardware components exception handling (backport #3228)",
+      "created_at": "2026-05-21T06:06:28Z",
+      "closed_at": "2026-05-25T11:12:04Z",
+      "merged_at": "2026-05-25T11:12:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3721392944,
+      "number": 3340,
+      "state": "closed",
+      "title": "[hardware_interface_testing] Add tests for hardware components exception handling (backport #3228)",
+      "created_at": "2026-05-21T06:06:17Z",
+      "closed_at": "2026-05-25T11:11:57Z",
+      "merged_at": "2026-05-25T11:11:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3719074902,
+      "number": 3338,
+      "state": "closed",
+      "title": "Improve docstring of the semantic_components for consistency",
+      "created_at": "2026-05-20T19:37:30Z",
+      "closed_at": "2026-06-15T20:31:21Z",
+      "merged_at": "2026-06-15T20:31:21Z",
+      "user": "MARIANOCEREDA"
+    },
+    {
+      "id": 3718721396,
+      "number": 3337,
+      "state": "closed",
+      "title": "Improve docstring of the controller_interface for consistency (backport #3318)",
+      "created_at": "2026-05-20T18:31:21Z",
+      "closed_at": "2026-05-21T05:45:50Z",
+      "merged_at": "2026-05-21T05:45:50Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718720426,
+      "number": 3336,
+      "state": "closed",
+      "title": "Improve docstring of the controller_interface for consistency (backport #3318)",
+      "created_at": "2026-05-20T18:31:09Z",
+      "closed_at": "2026-05-25T11:25:04Z",
+      "merged_at": "2026-05-25T11:25:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718551919,
+      "number": 3335,
+      "state": "closed",
+      "title": "Fixing Hardware components logging spam in tests (backport #2692)",
+      "created_at": "2026-05-20T18:00:02Z",
+      "closed_at": "2026-05-21T05:39:58Z",
+      "merged_at": "2026-05-21T05:39:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718550545,
+      "number": 3334,
+      "state": "closed",
+      "title": "Fixing Hardware components logging spam in tests (backport #2692)",
+      "created_at": "2026-05-20T17:59:47Z",
+      "closed_at": "2026-05-21T08:29:28Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718357633,
+      "number": 3333,
+      "state": "closed",
+      "title": "Fix bad optional access in the joint limiters (backport #3319)",
+      "created_at": "2026-05-20T17:22:37Z",
+      "closed_at": "2026-05-20T21:34:41Z",
+      "merged_at": "2026-05-20T21:34:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3718357001,
+      "number": 3332,
+      "state": "closed",
+      "title": "Fix bad optional access in the joint limiters (backport #3319)",
+      "created_at": "2026-05-20T17:22:29Z",
+      "closed_at": "2026-05-20T21:34:17Z",
+      "merged_at": "2026-05-20T21:34:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3702768684,
+      "number": 3327,
+      "state": "closed",
+      "title": "Fix duplicate fallback controllers from the controller chain (backport #3108)",
+      "created_at": "2026-05-18T14:58:38Z",
+      "closed_at": "2026-05-18T19:19:31Z",
+      "merged_at": "2026-05-18T19:19:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3702767777,
+      "number": 3326,
+      "state": "closed",
+      "title": "Fix duplicate fallback controllers from the controller chain (backport #3108)",
+      "created_at": "2026-05-18T14:58:30Z",
+      "closed_at": "2026-05-18T19:19:03Z",
+      "merged_at": "2026-05-18T19:19:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3702121459,
+      "number": 3325,
+      "state": "closed",
+      "title": "Handle NaNs properly in the joint limiters (backport #3320)",
+      "created_at": "2026-05-18T13:14:13Z",
+      "closed_at": "2026-05-18T14:29:06Z",
+      "merged_at": "2026-05-18T14:29:06Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3702120533,
+      "number": 3324,
+      "state": "closed",
+      "title": "Handle NaNs properly in the joint limiters (backport #3320)",
+      "created_at": "2026-05-18T13:14:03Z",
+      "closed_at": "2026-05-18T19:21:37Z",
+      "merged_at": "2026-05-18T19:21:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3698414452,
+      "number": 3321,
+      "state": "closed",
+      "title": "Fix pure virtual error in the hardware component with async mode",
+      "created_at": "2026-05-17T21:18:30Z",
+      "closed_at": "2026-06-03T15:16:59Z",
+      "merged_at": "2026-06-03T15:16:59Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3697824979,
+      "number": 3320,
+      "state": "closed",
+      "title": "Handle NaNs properly in the joint limiters",
+      "created_at": "2026-05-17T16:52:14Z",
+      "closed_at": "2026-05-18T13:13:23Z",
+      "merged_at": "2026-05-18T13:13:23Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3697813992,
+      "number": 3319,
+      "state": "closed",
+      "title": "Fix bad optional access in the joint limiters",
+      "created_at": "2026-05-17T16:48:16Z",
+      "closed_at": "2026-05-20T17:21:17Z",
+      "merged_at": "2026-05-20T17:21:17Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3695245581,
+      "number": 3318,
+      "state": "closed",
+      "title": "Improve docstring of the controller_interface for consistency",
+      "created_at": "2026-05-16T18:18:21Z",
+      "closed_at": "2026-05-20T18:30:47Z",
+      "merged_at": "2026-05-20T18:30:47Z",
+      "user": "MARIANOCEREDA"
+    },
+    {
+      "id": 3691532216,
+      "number": 3317,
+      "state": "closed",
+      "title": "Add default read() implementation to HardwareComponentInterface",
+      "created_at": "2026-05-15T18:53:34Z",
+      "closed_at": "2026-05-16T03:43:04Z",
+      "merged_at": null,
+      "user": "darshmenon"
+    },
+    {
+      "id": 3682877417,
+      "number": 3314,
+      "state": "closed",
+      "title": "Fix fallback parameter warning spam in controller manager (backport #3270)",
+      "created_at": "2026-05-14T12:34:29Z",
+      "closed_at": "2026-05-14T13:32:05Z",
+      "merged_at": "2026-05-14T13:32:05Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3682730597,
+      "number": 3313,
+      "state": "closed",
+      "title": "Fix fallback parameter warning spam in controller manager (backport #3270)",
+      "created_at": "2026-05-14T12:06:17Z",
+      "closed_at": "2026-05-14T12:31:52Z",
+      "merged_at": "2026-05-14T12:31:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3667479779,
+      "number": 3304,
+      "state": "closed",
+      "title": "Fix size assertion in test_chainable_controller (backport #3284)",
+      "created_at": "2026-05-12T09:01:31Z",
+      "closed_at": "2026-05-12T11:11:07Z",
+      "merged_at": "2026-05-12T11:11:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3667478811,
+      "number": 3303,
+      "state": "closed",
+      "title": "Fix size assertion in test_chainable_controller (backport #3284)",
+      "created_at": "2026-05-12T09:01:23Z",
+      "closed_at": "2026-05-12T11:10:19Z",
+      "merged_at": "2026-05-12T11:10:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3656720690,
+      "number": 3296,
+      "state": "closed",
+      "title": "Bump container version of source build for lyrical/rolling (backport #3293)",
+      "created_at": "2026-05-10T06:29:53Z",
+      "closed_at": "2026-05-10T06:36:29Z",
+      "merged_at": "2026-05-10T06:36:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3656720437,
+      "number": 3295,
+      "state": "closed",
+      "title": "Bump container version of source build for lyrical/rolling (backport #3293)",
+      "created_at": "2026-05-10T06:29:40Z",
+      "closed_at": "2026-05-10T06:36:36Z",
+      "merged_at": "2026-05-10T06:36:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3656720192,
+      "number": 3294,
+      "state": "closed",
+      "title": "Bump container version of source build for lyrical/rolling (backport #3293)",
+      "created_at": "2026-05-10T06:29:28Z",
+      "closed_at": "2026-05-10T06:36:23Z",
+      "merged_at": "2026-05-10T06:36:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3655686010,
+      "number": 3293,
+      "state": "closed",
+      "title": "Bump container version of source build for lyrical/rolling",
+      "created_at": "2026-05-09T19:00:19Z",
+      "closed_at": "2026-05-10T06:29:10Z",
+      "merged_at": "2026-05-10T06:29:10Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3653924517,
+      "number": 3292,
+      "state": "closed",
+      "title": "Add lyrical workflows and update README (backport #3268)",
+      "created_at": "2026-05-09T06:01:03Z",
+      "closed_at": "2026-05-09T08:40:25Z",
+      "merged_at": "2026-05-09T08:40:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3653924130,
+      "number": 3291,
+      "state": "closed",
+      "title": "Add lyrical workflows and update README (backport #3268)",
+      "created_at": "2026-05-09T06:00:50Z",
+      "closed_at": "2026-05-09T09:24:33Z",
+      "merged_at": "2026-05-09T09:24:33Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3653923739,
+      "number": 3290,
+      "state": "closed",
+      "title": "Add lyrical workflows and update README (backport #3268)",
+      "created_at": "2026-05-09T06:00:37Z",
+      "closed_at": "2026-05-09T09:24:25Z",
+      "merged_at": "2026-05-09T09:24:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3651806285,
+      "number": 3289,
+      "state": "closed",
+      "title": "Fix the out of bound access of the std::vector in ChainableController (backport #3287)",
+      "created_at": "2026-05-08T19:51:22Z",
+      "closed_at": "2026-05-08T22:18:57Z",
+      "merged_at": "2026-05-08T22:18:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3651805547,
+      "number": 3288,
+      "state": "closed",
+      "title": "Fix the out of bound access of the std::vector in ChainableController (backport #3287)",
+      "created_at": "2026-05-08T19:51:13Z",
+      "closed_at": "2026-05-08T22:19:08Z",
+      "merged_at": "2026-05-08T22:19:08Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3645855971,
+      "number": 3287,
+      "state": "closed",
+      "title": "Fix the out of bound access of the std::vector in ChainableController",
+      "created_at": "2026-05-07T21:11:00Z",
+      "closed_at": "2026-05-08T19:50:58Z",
+      "merged_at": "2026-05-08T19:50:58Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3644496015,
+      "number": 3286,
+      "state": "closed",
+      "title": "fix(generic_system): Fix loop bound of states (backport #3282)",
+      "created_at": "2026-05-07T16:44:32Z",
+      "closed_at": "2026-05-07T18:28:27Z",
+      "merged_at": "2026-05-07T18:28:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3644495475,
+      "number": 3285,
+      "state": "closed",
+      "title": "fix(generic_system): Fix loop bound of states (backport #3282)",
+      "created_at": "2026-05-07T16:44:26Z",
+      "closed_at": "2026-05-07T18:28:19Z",
+      "merged_at": "2026-05-07T18:28:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3644005763,
+      "number": 3284,
+      "state": "closed",
+      "title": "Fix size assertion in test_chainable_controller",
+      "created_at": "2026-05-07T15:17:12Z",
+      "closed_at": "2026-05-12T09:01:04Z",
+      "merged_at": "2026-05-12T09:01:04Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3643493796,
+      "number": 3282,
+      "state": "closed",
+      "title": "fix(generic_system): Fix loop bound of states",
+      "created_at": "2026-05-07T13:52:37Z",
+      "closed_at": "2026-05-07T16:44:08Z",
+      "merged_at": "2026-05-07T16:44:08Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3641711707,
+      "number": 3281,
+      "state": "closed",
+      "title": "Fix std::clamp regression on Ubuntu 26.04 (backport #3275)",
+      "created_at": "2026-05-07T08:18:13Z",
+      "closed_at": "2026-05-07T10:31:13Z",
+      "merged_at": "2026-05-07T10:31:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3641709593,
+      "number": 3280,
+      "state": "closed",
+      "title": "Fix std::clamp regression on Ubuntu 26.04 (backport #3275)",
+      "created_at": "2026-05-07T08:17:49Z",
+      "closed_at": "2026-05-07T10:31:22Z",
+      "merged_at": "2026-05-07T10:31:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3641214174,
+      "number": 3278,
+      "state": "closed",
+      "title": "Fix pre-commit of ament_cppcheck on rolling Resolute Raccoon (backport #3276)",
+      "created_at": "2026-05-07T06:33:08Z",
+      "closed_at": "2026-05-07T08:12:54Z",
+      "merged_at": "2026-05-07T08:12:53Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3641213576,
+      "number": 3277,
+      "state": "closed",
+      "title": "Fix pre-commit of ament_cppcheck on rolling Resolute Raccoon (backport #3276)",
+      "created_at": "2026-05-07T06:33:01Z",
+      "closed_at": "2026-05-07T08:13:07Z",
+      "merged_at": "2026-05-07T08:13:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3639655373,
+      "number": 3276,
+      "state": "closed",
+      "title": "Fix pre-commit of ament_cppcheck on rolling Resolute Raccoon",
+      "created_at": "2026-05-06T22:10:23Z",
+      "closed_at": "2026-05-07T06:32:48Z",
+      "merged_at": "2026-05-07T06:32:48Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3639610884,
+      "number": 3275,
+      "state": "closed",
+      "title": "Fix std::clamp regression on Ubuntu 26.04",
+      "created_at": "2026-05-06T21:59:53Z",
+      "closed_at": "2026-05-07T08:17:18Z",
+      "merged_at": "2026-05-07T08:17:18Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3633212588,
+      "number": 3273,
+      "state": "open",
+      "title": "Remove hardcoded default update rate",
+      "created_at": "2026-05-05T21:38:14Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "naitikpahwa18"
+    },
+    {
+      "id": 3627468265,
+      "number": 3270,
+      "state": "closed",
+      "title": "Fix fallback parameter warning spam in controller manager",
+      "created_at": "2026-05-05T00:18:16Z",
+      "closed_at": "2026-05-14T12:06:04Z",
+      "merged_at": "2026-05-14T12:06:04Z",
+      "user": "ktgilliam"
+    },
+    {
+      "id": 3620989722,
+      "number": 3268,
+      "state": "closed",
+      "title": "Add lyrical workflows and update README",
+      "created_at": "2026-05-03T21:20:31Z",
+      "closed_at": "2026-05-09T05:59:54Z",
+      "merged_at": "2026-05-09T05:59:54Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3614927512,
+      "number": 3266,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3259)",
+      "created_at": "2026-05-01T16:08:36Z",
+      "closed_at": "2026-05-01T17:54:48Z",
+      "merged_at": "2026-05-01T17:54:48Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3614926627,
+      "number": 3265,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3259)",
+      "created_at": "2026-05-01T16:08:23Z",
+      "closed_at": "2026-05-01T17:54:57Z",
+      "merged_at": "2026-05-01T17:54:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3614925679,
+      "number": 3264,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3259)",
+      "created_at": "2026-05-01T16:08:08Z",
+      "closed_at": "2026-05-01T17:54:37Z",
+      "merged_at": "2026-05-01T17:54:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3613978310,
+      "number": 3263,
+      "state": "closed",
+      "title": "test: add tests for duplicate prevention (fixes #2952) (backport #3189)",
+      "created_at": "2026-05-01T11:52:11Z",
+      "closed_at": "2026-05-01T12:49:38Z",
+      "merged_at": "2026-05-01T12:49:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3613977657,
+      "number": 3262,
+      "state": "closed",
+      "title": "test: add tests for duplicate prevention (fixes #2952) (backport #3189)",
+      "created_at": "2026-05-01T11:51:56Z",
+      "closed_at": "2026-05-01T12:49:28Z",
+      "merged_at": "2026-05-01T12:49:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3612439569,
+      "number": 3259,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-05-01T01:58:39Z",
+      "closed_at": "2026-05-01T16:07:47Z",
+      "merged_at": "2026-05-01T16:07:47Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 3592143181,
+      "number": 3255,
+      "state": "closed",
+      "title": "[doc] Add dedicated documentation page for running controllers asynchronously (backport #3195)",
+      "created_at": "2026-04-27T20:38:42Z",
+      "closed_at": "2026-04-28T06:39:50Z",
+      "merged_at": "2026-04-28T06:39:50Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3592142502,
+      "number": 3254,
+      "state": "closed",
+      "title": "[doc] Add dedicated documentation page for running controllers asynchronously (backport #3195)",
+      "created_at": "2026-04-27T20:38:35Z",
+      "closed_at": "2026-04-28T06:40:00Z",
+      "merged_at": "2026-04-28T06:40:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3583086592,
+      "number": 3253,
+      "state": "closed",
+      "title": "Bump C++ version to C++20",
+      "created_at": "2026-04-25T08:33:10Z",
+      "closed_at": "2026-04-27T08:53:13Z",
+      "merged_at": "2026-04-27T08:53:12Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3577829744,
+      "number": 3252,
+      "state": "closed",
+      "title": "Remove removed packages from CI config (backport #3249)",
+      "created_at": "2026-04-24T07:45:17Z",
+      "closed_at": "2026-04-24T07:51:52Z",
+      "merged_at": "2026-04-24T07:51:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3577829098,
+      "number": 3251,
+      "state": "closed",
+      "title": "Remove removed packages from CI config (backport #3249)",
+      "created_at": "2026-04-24T07:45:09Z",
+      "closed_at": "2026-04-24T07:52:12Z",
+      "merged_at": "2026-04-24T07:52:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3577828363,
+      "number": 3250,
+      "state": "closed",
+      "title": "Remove removed packages from CI config (backport #3249)",
+      "created_at": "2026-04-24T07:45:02Z",
+      "closed_at": "2026-04-24T07:51:46Z",
+      "merged_at": "2026-04-24T07:51:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3577627668,
+      "number": 3249,
+      "state": "closed",
+      "title": "Remove removed packages from CI config",
+      "created_at": "2026-04-24T07:05:36Z",
+      "closed_at": "2026-04-24T07:44:13Z",
+      "merged_at": "2026-04-24T07:44:13Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3573902220,
+      "number": 3248,
+      "state": "closed",
+      "title": "Fix C++20 behavior changes of `std::from_chars` (backport #3244)",
+      "created_at": "2026-04-23T14:55:43Z",
+      "closed_at": "2026-04-23T18:17:17Z",
+      "merged_at": "2026-04-23T18:17:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3573901475,
+      "number": 3247,
+      "state": "closed",
+      "title": "Fix C++20 behavior changes of `std::from_chars` (backport #3244)",
+      "created_at": "2026-04-23T14:55:36Z",
+      "closed_at": "2026-04-23T18:18:43Z",
+      "merged_at": "2026-04-23T18:18:43Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3573898346,
+      "number": 3246,
+      "state": "closed",
+      "title": "Fix LNK2005 in joint*limiter (backport #3243)",
+      "created_at": "2026-04-23T14:55:01Z",
+      "closed_at": "2026-04-23T18:18:25Z",
+      "merged_at": "2026-04-23T18:18:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3573897718,
+      "number": 3245,
+      "state": "closed",
+      "title": "Fix LNK2005 in joint*limiter (backport #3243)",
+      "created_at": "2026-04-23T14:54:54Z",
+      "closed_at": "2026-04-23T18:17:51Z",
+      "merged_at": "2026-04-23T18:17:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3571673637,
+      "number": 3244,
+      "state": "closed",
+      "title": "Fix C++20 behavior changes of `std::from_chars`",
+      "created_at": "2026-04-23T07:23:58Z",
+      "closed_at": "2026-04-23T11:30:17Z",
+      "merged_at": "2026-04-23T11:30:17Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3571603161,
+      "number": 3243,
+      "state": "closed",
+      "title": "Fix LNK2005 in joint*limiter",
+      "created_at": "2026-04-23T07:08:26Z",
+      "closed_at": "2026-04-23T11:26:21Z",
+      "merged_at": "2026-04-23T11:26:21Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3563977221,
+      "number": 3241,
+      "state": "open",
+      "title": "feat(hardware_interface): implement dynamic command toggling for MockHardware ",
+      "created_at": "2026-04-21T20:48:08Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "shlok-mehndiratta"
+    },
+    {
+      "id": 3557969306,
+      "number": 3237,
+      "state": "closed",
+      "title": "Add missing `charconv` header (backport #3234)",
+      "created_at": "2026-04-20T19:23:23Z",
+      "closed_at": "2026-04-20T20:28:37Z",
+      "merged_at": "2026-04-20T20:28:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3557968118,
+      "number": 3236,
+      "state": "closed",
+      "title": "Add missing `charconv` header (backport #3234)",
+      "created_at": "2026-04-20T19:23:11Z",
+      "closed_at": "2026-04-20T20:01:45Z",
+      "merged_at": "2026-04-20T20:01:45Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3557966766,
+      "number": 3235,
+      "state": "closed",
+      "title": "Add missing `charconv` header (backport #3234)",
+      "created_at": "2026-04-20T19:22:56Z",
+      "closed_at": "2026-04-20T19:25:12Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3554361038,
+      "number": 3234,
+      "state": "closed",
+      "title": "Add missing `charconv` header",
+      "created_at": "2026-04-20T07:30:11Z",
+      "closed_at": "2026-04-20T19:22:39Z",
+      "merged_at": "2026-04-20T19:22:39Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3536412854,
+      "number": 3228,
+      "state": "closed",
+      "title": "[hardware_interface_testing] Add tests for hardware components exception handling",
+      "created_at": "2026-04-15T21:44:29Z",
+      "closed_at": "2026-05-21T06:04:12Z",
+      "merged_at": "2026-05-21T06:04:12Z",
+      "user": "shlok-mehndiratta"
+    },
+    {
+      "id": 3535768531,
+      "number": 3227,
+      "state": "closed",
+      "title": "Add 6D robot description to ros2_control_test_assets (backport #3032)",
+      "created_at": "2026-04-15T19:17:38Z",
+      "closed_at": "2026-04-16T08:41:35Z",
+      "merged_at": "2026-04-16T08:41:35Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3535767726,
+      "number": 3226,
+      "state": "closed",
+      "title": "Add 6D robot description to ros2_control_test_assets (backport #3032)",
+      "created_at": "2026-04-15T19:17:26Z",
+      "closed_at": "2026-04-16T08:41:44Z",
+      "merged_at": "2026-04-16T08:41:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3529367455,
+      "number": 3224,
+      "state": "closed",
+      "title": "Change windows CI to semi-binary build (backport #3221)",
+      "created_at": "2026-04-14T16:00:47Z",
+      "closed_at": "2026-04-14T17:07:43Z",
+      "merged_at": "2026-04-14T17:07:43Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3529366692,
+      "number": 3223,
+      "state": "closed",
+      "title": "Change windows CI to semi-binary build (backport #3221)",
+      "created_at": "2026-04-14T16:00:38Z",
+      "closed_at": "2026-04-14T17:07:19Z",
+      "merged_at": "2026-04-14T17:07:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3529365901,
+      "number": 3222,
+      "state": "closed",
+      "title": "Change windows CI to semi-binary build (backport #3221)",
+      "created_at": "2026-04-14T16:00:30Z",
+      "closed_at": "2026-04-14T17:06:50Z",
+      "merged_at": "2026-04-14T17:06:50Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3529259340,
+      "number": 3221,
+      "state": "closed",
+      "title": "Change windows CI to semi-binary build",
+      "created_at": "2026-04-14T15:39:21Z",
+      "closed_at": "2026-04-14T15:59:39Z",
+      "merged_at": "2026-04-14T15:59:39Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3526795109,
+      "number": 3218,
+      "state": "closed",
+      "title": "Unify transmission tests using shared minimal robot URDF in test assets (backport #3031)",
+      "created_at": "2026-04-14T06:29:49Z",
+      "closed_at": "2026-04-17T07:07:03Z",
+      "merged_at": "2026-04-17T07:07:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3526794814,
+      "number": 3217,
+      "state": "closed",
+      "title": "Unify transmission tests using shared minimal robot URDF in test assets (backport #3031)",
+      "created_at": "2026-04-14T06:29:43Z",
+      "closed_at": "2026-04-17T07:06:51Z",
+      "merged_at": "2026-04-17T07:06:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3525037187,
+      "number": 3216,
+      "state": "closed",
+      "title": "Add test_utils file for transition tests (backport #3048)",
+      "created_at": "2026-04-13T20:32:51Z",
+      "closed_at": "2026-04-14T06:29:52Z",
+      "merged_at": "2026-04-14T06:29:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3525036689,
+      "number": 3215,
+      "state": "closed",
+      "title": "Add test_utils file for transition tests (backport #3048)",
+      "created_at": "2026-04-13T20:32:44Z",
+      "closed_at": "2026-04-14T06:29:38Z",
+      "merged_at": "2026-04-14T06:29:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3521953788,
+      "number": 3213,
+      "state": "closed",
+      "title": "Make sleep in ros2_control node optional",
+      "created_at": "2026-04-13T09:10:02Z",
+      "closed_at": "2026-07-01T17:42:38Z",
+      "merged_at": "2026-07-01T17:42:38Z",
+      "user": "urfeex"
+    },
+    {
+      "id": 3520346519,
+      "number": 3212,
+      "state": "open",
+      "title": "Fix recursive naming of chainable controller interfaces",
+      "created_at": "2026-04-12T23:14:20Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "vectorcrumb"
+    },
+    {
+      "id": 3517706872,
+      "number": 3210,
+      "state": "closed",
+      "title": "refactor: replace deprecated ros2param API with native rclpy parameter clients",
+      "created_at": "2026-04-11T14:24:40Z",
+      "closed_at": "2026-04-19T21:12:54Z",
+      "merged_at": "2026-04-19T21:12:54Z",
+      "user": "shlok-mehndiratta"
+    },
+    {
+      "id": 3508222248,
+      "number": 3206,
+      "state": "closed",
+      "title": "lexical_casts: use gMock instead of gTest (backport #3204)",
+      "created_at": "2026-04-09T11:14:15Z",
+      "closed_at": "2026-04-09T11:44:49Z",
+      "merged_at": "2026-04-09T11:44:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3508221552,
+      "number": 3205,
+      "state": "closed",
+      "title": "lexical_casts: use gMock instead of gTest (backport #3204)",
+      "created_at": "2026-04-09T11:14:04Z",
+      "closed_at": "2026-04-09T11:44:42Z",
+      "merged_at": "2026-04-09T11:44:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3508090784,
+      "number": 3204,
+      "state": "closed",
+      "title": "lexical_casts: use gMock instead of gTest",
+      "created_at": "2026-04-09T10:43:06Z",
+      "closed_at": "2026-04-09T11:13:18Z",
+      "merged_at": "2026-04-09T11:13:17Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3499848297,
+      "number": 3201,
+      "state": "closed",
+      "title": "Fix RCLCPP_VERSION_GTE for add_node (backport #3198)",
+      "created_at": "2026-04-07T20:01:30Z",
+      "closed_at": "2026-04-07T20:42:42Z",
+      "merged_at": "2026-04-07T20:42:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3499847726,
+      "number": 3200,
+      "state": "closed",
+      "title": "Fix RCLCPP_VERSION_GTE for add_node (backport #3198)",
+      "created_at": "2026-04-07T20:01:23Z",
+      "closed_at": "2026-04-07T20:42:17Z",
+      "merged_at": "2026-04-07T20:42:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3499846828,
+      "number": 3199,
+      "state": "closed",
+      "title": "Fix RCLCPP_VERSION_GTE for add_node (backport #3198)",
+      "created_at": "2026-04-07T20:01:10Z",
+      "closed_at": "2026-04-07T20:17:06Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3499408980,
+      "number": 3198,
+      "state": "closed",
+      "title": "Fix RCLCPP_VERSION_GTE for add_node",
+      "created_at": "2026-04-07T18:09:30Z",
+      "closed_at": "2026-04-07T20:00:18Z",
+      "merged_at": "2026-04-07T20:00:18Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3498687610,
+      "number": 3197,
+      "state": "closed",
+      "title": "[CM] Migrate controllers_lock_ to RT-safe PI recursive mutex #3145",
+      "created_at": "2026-04-07T15:21:06Z",
+      "closed_at": "2026-04-08T16:54:52Z",
+      "merged_at": "2026-04-08T16:54:52Z",
+      "user": "shlok-mehndiratta"
+    },
+    {
+      "id": 3498555649,
+      "number": 3196,
+      "state": "closed",
+      "title": "Make configure_controller lifecycle transition strict (no multi-hop)",
+      "created_at": "2026-04-07T14:53:41Z",
+      "closed_at": "2026-08-09T19:34:04Z",
+      "merged_at": "2026-08-09T19:34:03Z",
+      "user": "vedh1234"
+    },
+    {
+      "id": 3496461831,
+      "number": 3195,
+      "state": "closed",
+      "title": "[doc] Add dedicated documentation page for running controllers asynchronously",
+      "created_at": "2026-04-07T06:44:44Z",
+      "closed_at": "2026-04-27T20:37:46Z",
+      "merged_at": "2026-04-27T20:37:46Z",
+      "user": "ShahazadAbdulla"
+    },
+    {
+      "id": 3491501272,
+      "number": 3192,
+      "state": "closed",
+      "title": "Enforce cleanup_controller on more exit points of configure_controller",
+      "created_at": "2026-04-06T03:45:00Z",
+      "closed_at": "2026-05-25T14:11:48Z",
+      "merged_at": "2026-05-25T14:11:47Z",
+      "user": "vectorcrumb"
+    },
+    {
+      "id": 3490921080,
+      "number": 3191,
+      "state": "closed",
+      "title": "Fix API breaking change of Executor::add_node (backport #3080)",
+      "created_at": "2026-04-05T20:19:20Z",
+      "closed_at": "2026-04-07T10:33:24Z",
+      "merged_at": "2026-04-07T10:33:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3490921004,
+      "number": 3190,
+      "state": "closed",
+      "title": "Fix API breaking change of Executor::add_node (backport #3080)",
+      "created_at": "2026-04-05T20:19:15Z",
+      "closed_at": "2026-04-07T10:33:16Z",
+      "merged_at": "2026-04-07T10:33:16Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3485398765,
+      "number": 3189,
+      "state": "closed",
+      "title": "test: add tests for duplicate prevention (fixes #2952)",
+      "created_at": "2026-04-03T07:32:15Z",
+      "closed_at": "2026-05-01T11:47:48Z",
+      "merged_at": "2026-05-01T11:47:48Z",
+      "user": "kamal2730"
+    },
+    {
+      "id": 3479499869,
+      "number": 3186,
+      "state": "closed",
+      "title": "Migrate hardware components to new handle API (backport #2987)",
+      "created_at": "2026-04-01T22:15:06Z",
+      "closed_at": "2026-07-13T07:26:28Z",
+      "merged_at": "2026-07-13T07:26:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3479499600,
+      "number": 3185,
+      "state": "closed",
+      "title": "Migrate hardware components to new handle API (backport #2987)",
+      "created_at": "2026-04-01T22:15:00Z",
+      "closed_at": "2026-07-09T19:16:57Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3476274551,
+      "number": 3184,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3181)",
+      "created_at": "2026-04-01T09:43:41Z",
+      "closed_at": "2026-04-01T12:59:14Z",
+      "merged_at": "2026-04-01T12:59:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3476274231,
+      "number": 3183,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3181)",
+      "created_at": "2026-04-01T09:43:36Z",
+      "closed_at": "2026-04-01T12:58:47Z",
+      "merged_at": "2026-04-01T12:58:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3476273883,
+      "number": 3182,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3181)",
+      "created_at": "2026-04-01T09:43:30Z",
+      "closed_at": "2026-04-01T12:59:22Z",
+      "merged_at": "2026-04-01T12:59:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3474772099,
+      "number": 3181,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-04-01T01:26:53Z",
+      "closed_at": "2026-04-01T09:43:11Z",
+      "merged_at": "2026-04-01T09:43:11Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 3468141452,
+      "number": 3180,
+      "state": "closed",
+      "title": "fix: replace broken gdb-refcard link with official sourceware.org source (backport #3176)",
+      "created_at": "2026-03-30T18:42:20Z",
+      "closed_at": "2026-03-30T18:55:29Z",
+      "merged_at": "2026-03-30T18:55:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3468141052,
+      "number": 3179,
+      "state": "closed",
+      "title": "fix: replace broken gdb-refcard link with official sourceware.org source (backport #3176)",
+      "created_at": "2026-03-30T18:42:14Z",
+      "closed_at": "2026-03-30T18:55:37Z",
+      "merged_at": "2026-03-30T18:55:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3468140631,
+      "number": 3178,
+      "state": "closed",
+      "title": "fix: replace broken gdb-refcard link with official sourceware.org source (backport #3176)",
+      "created_at": "2026-03-30T18:42:09Z",
+      "closed_at": "2026-03-30T18:55:23Z",
+      "merged_at": "2026-03-30T18:55:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3467913212,
+      "number": 3177,
+      "state": "closed",
+      "title": "hardware_interface: Fix build error with GCC 15 (backport #3174)",
+      "created_at": "2026-03-30T17:57:08Z",
+      "closed_at": "2026-03-30T18:34:10Z",
+      "merged_at": "2026-03-30T18:34:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3467692239,
+      "number": 3176,
+      "state": "closed",
+      "title": "fix: replace broken gdb-refcard link with official sourceware.org source",
+      "created_at": "2026-03-30T17:13:02Z",
+      "closed_at": "2026-03-30T18:41:42Z",
+      "merged_at": "2026-03-30T18:41:42Z",
+      "user": "khushijmverma-beep"
+    },
+    {
+      "id": 3463503952,
+      "number": 3175,
+      "state": "closed",
+      "title": "docs: Add documentation for utility scripts in controller_manager",
+      "created_at": "2026-03-30T00:10:15Z",
+      "closed_at": "2026-08-18T07:40:09Z",
+      "merged_at": "2026-08-18T07:40:08Z",
+      "user": "ultrasage-danz"
+    },
+    {
+      "id": 3463281200,
+      "number": 3174,
+      "state": "closed",
+      "title": "hardware_interface: Fix build error with GCC 15",
+      "created_at": "2026-03-29T21:28:24Z",
+      "closed_at": "2026-03-30T17:56:16Z",
+      "merged_at": "2026-03-30T17:56:16Z",
+      "user": "wentasah"
+    },
+    {
+      "id": 3462382023,
+      "number": 3173,
+      "state": "closed",
+      "title": "Removed deprecated standalone thread_priority variable ",
+      "created_at": "2026-03-29T12:09:24Z",
+      "closed_at": "2026-07-04T19:24:09Z",
+      "merged_at": null,
+      "user": "gatetub"
+    },
+    {
+      "id": 3462315974,
+      "number": 3172,
+      "state": "closed",
+      "title": "Cleanup standalone thread_priority variable (#3160) (jazzy)",
+      "created_at": "2026-03-29T11:18:17Z",
+      "closed_at": "2026-03-29T11:31:04Z",
+      "merged_at": null,
+      "user": "gatetub"
+    },
+    {
+      "id": 3461491758,
+      "number": 3170,
+      "state": "closed",
+      "title": "Activate hardware components by group sequentially (backport #2984)",
+      "created_at": "2026-03-28T23:00:00Z",
+      "closed_at": "2026-03-29T07:23:46Z",
+      "merged_at": "2026-03-29T07:23:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3461491684,
+      "number": 3169,
+      "state": "closed",
+      "title": "Activate hardware components by group sequentially (backport #2984)",
+      "created_at": "2026-03-28T22:59:56Z",
+      "closed_at": "2026-03-29T07:24:20Z",
+      "merged_at": "2026-03-29T07:24:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3461479797,
+      "number": 3168,
+      "state": "closed",
+      "title": "Add pal_statistics as explicit dependency to controller_interface (backport #3163)",
+      "created_at": "2026-03-28T22:48:58Z",
+      "closed_at": "2026-03-29T00:26:23Z",
+      "merged_at": "2026-03-29T00:26:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3461479724,
+      "number": 3167,
+      "state": "closed",
+      "title": "Add pal_statistics as explicit dependency to controller_interface (backport #3163)",
+      "created_at": "2026-03-28T22:48:54Z",
+      "closed_at": "2026-03-29T00:26:11Z",
+      "merged_at": "2026-03-29T00:26:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3461421236,
+      "number": 3166,
+      "state": "open",
+      "title": "docs: Add configuration and algorithm documentation for joint limits",
+      "created_at": "2026-03-28T21:57:50Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ultrasage-danz"
+    },
+    {
+      "id": 3461419989,
+      "number": 3165,
+      "state": "closed",
+      "title": "Review & update controller_interface documentation on realtime-safe m…",
+      "created_at": "2026-03-28T21:57:12Z",
+      "closed_at": "2026-03-31T05:37:03Z",
+      "merged_at": null,
+      "user": "vedbo"
+    },
+    {
+      "id": 3460735470,
+      "number": 3163,
+      "state": "closed",
+      "title": "Add pal_statistics as explicit dependency to controller_interface",
+      "created_at": "2026-03-28T14:02:31Z",
+      "closed_at": "2026-03-28T22:48:33Z",
+      "merged_at": "2026-03-28T22:48:33Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3460710313,
+      "number": 3162,
+      "state": "closed",
+      "title": "fix(hardware_interface): include component name in parsing error mess… (backport #3144)",
+      "created_at": "2026-03-28T13:42:30Z",
+      "closed_at": "2026-03-28T14:37:26Z",
+      "merged_at": "2026-03-28T14:37:26Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3460710232,
+      "number": 3161,
+      "state": "closed",
+      "title": "fix(hardware_interface): include component name in parsing error mess… (backport #3144)",
+      "created_at": "2026-03-28T13:42:25Z",
+      "closed_at": "2026-03-28T14:11:03Z",
+      "merged_at": "2026-03-28T14:11:02Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3460621312,
+      "number": 3159,
+      "state": "closed",
+      "title": "[rqt_controller_manager] show update_rate and is_async in details window (backport #3154)",
+      "created_at": "2026-03-28T12:27:11Z",
+      "closed_at": "2026-03-28T12:59:18Z",
+      "merged_at": "2026-03-28T12:59:18Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3460621214,
+      "number": 3158,
+      "state": "closed",
+      "title": "[rqt_controller_manager] show update_rate and is_async in details window (backport #3154)",
+      "created_at": "2026-03-28T12:27:06Z",
+      "closed_at": "2026-03-28T12:58:58Z",
+      "merged_at": "2026-03-28T12:58:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3460212912,
+      "number": 3157,
+      "state": "closed",
+      "title": "Add tests for GPIO parsing behavior in component_parser",
+      "created_at": "2026-03-28T07:48:31Z",
+      "closed_at": "2026-08-17T20:15:06Z",
+      "merged_at": null,
+      "user": "Anusha-Sharma-2"
+    },
+    {
+      "id": 3458044394,
+      "number": 3156,
+      "state": "closed",
+      "title": "Export information of supported interfaces from transmissions (backport #3049)",
+      "created_at": "2026-03-27T17:30:58Z",
+      "closed_at": "2026-03-29T00:44:17Z",
+      "merged_at": "2026-03-29T00:44:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3458044122,
+      "number": 3155,
+      "state": "closed",
+      "title": "Export information of supported interfaces from transmissions (backport #3049)",
+      "created_at": "2026-03-27T17:30:53Z",
+      "closed_at": "2026-03-28T23:00:37Z",
+      "merged_at": "2026-03-28T23:00:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3454131427,
+      "number": 3154,
+      "state": "closed",
+      "title": "[rqt_controller_manager] show update_rate and is_async in details window",
+      "created_at": "2026-03-26T22:58:14Z",
+      "closed_at": "2026-03-28T09:51:19Z",
+      "merged_at": "2026-03-28T09:51:19Z",
+      "user": "lakhmanisahil"
+    },
+    {
+      "id": 3447427400,
+      "number": 3152,
+      "state": "closed",
+      "title": "[Spawner] Allow parsing the parameter files parsed from spawner to controllers (backport #3136)",
+      "created_at": "2026-03-25T20:42:40Z",
+      "closed_at": "2026-03-28T06:46:54Z",
+      "merged_at": "2026-03-28T06:46:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3447426989,
+      "number": 3151,
+      "state": "closed",
+      "title": "[Spawner] Allow parsing the parameter files parsed from spawner to controllers (backport #3136)",
+      "created_at": "2026-03-25T20:42:33Z",
+      "closed_at": "2026-03-28T06:46:38Z",
+      "merged_at": "2026-03-28T06:46:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3441616168,
+      "number": 3149,
+      "state": "closed",
+      "title": "(win): Remove ninja_packages input (backport #3146)",
+      "created_at": "2026-03-24T21:10:47Z",
+      "closed_at": "2026-03-24T21:24:13Z",
+      "merged_at": "2026-03-24T21:24:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3441615674,
+      "number": 3148,
+      "state": "closed",
+      "title": "(win): Remove ninja_packages input (backport #3146)",
+      "created_at": "2026-03-24T21:10:39Z",
+      "closed_at": "2026-03-24T21:24:10Z",
+      "merged_at": "2026-03-24T21:24:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3441614751,
+      "number": 3147,
+      "state": "closed",
+      "title": "(win): Remove ninja_packages input (backport #3146)",
+      "created_at": "2026-03-24T21:10:25Z",
+      "closed_at": "2026-03-24T21:13:02Z",
+      "merged_at": "2026-03-24T21:13:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3441529629,
+      "number": 3146,
+      "state": "closed",
+      "title": "(win): Remove ninja_packages input",
+      "created_at": "2026-03-24T20:47:47Z",
+      "closed_at": "2026-03-24T21:10:07Z",
+      "merged_at": "2026-03-24T21:10:07Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3438307318,
+      "number": 3144,
+      "state": "closed",
+      "title": "fix(hardware_interface): include component name in parsing error mess…",
+      "created_at": "2026-03-24T09:32:33Z",
+      "closed_at": "2026-03-28T13:41:47Z",
+      "merged_at": "2026-03-28T13:41:47Z",
+      "user": "shlok-mehndiratta"
+    },
+    {
+      "id": 3437303175,
+      "number": 3143,
+      "state": "open",
+      "title": "Add tests for ControllerManager with non-default CM update rates",
+      "created_at": "2026-03-24T04:34:00Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "AdvityaCode"
+    },
+    {
+      "id": 3436888654,
+      "number": 3142,
+      "state": "closed",
+      "title": "Refactor launch test to use launch substitutions instead of os",
+      "created_at": "2026-03-24T01:20:34Z",
+      "closed_at": "2026-08-07T07:31:14Z",
+      "merged_at": "2026-08-07T07:31:14Z",
+      "user": "AdvityaCode"
+    },
+    {
+      "id": 3435777769,
+      "number": 3141,
+      "state": "closed",
+      "title": "Install cpp-expected for windows job (backport #3138)",
+      "created_at": "2026-03-23T19:43:08Z",
+      "closed_at": "2026-03-23T20:30:24Z",
+      "merged_at": "2026-03-23T20:30:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3435777134,
+      "number": 3140,
+      "state": "closed",
+      "title": "Install cpp-expected for windows job (backport #3138)",
+      "created_at": "2026-03-23T19:43:01Z",
+      "closed_at": "2026-03-23T20:30:31Z",
+      "merged_at": "2026-03-23T20:30:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3435776215,
+      "number": 3139,
+      "state": "closed",
+      "title": "Install cpp-expected for windows job (backport #3138)",
+      "created_at": "2026-03-23T19:42:50Z",
+      "closed_at": "2026-03-23T20:30:18Z",
+      "merged_at": "2026-03-23T20:30:18Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3435514898,
+      "number": 3138,
+      "state": "closed",
+      "title": "Install cpp-expected for windows job",
+      "created_at": "2026-03-23T18:46:02Z",
+      "closed_at": "2026-03-23T19:42:32Z",
+      "merged_at": "2026-03-23T19:42:32Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3434002577,
+      "number": 3137,
+      "state": "closed",
+      "title": "fix(hardware_interface): include component name in parsing error mess…",
+      "created_at": "2026-03-23T13:21:39Z",
+      "closed_at": "2026-03-24T09:35:51Z",
+      "merged_at": null,
+      "user": "shlok-mehndiratta"
+    },
+    {
+      "id": 3433107841,
+      "number": 3136,
+      "state": "closed",
+      "title": "[Spawner] Allow parsing the parameter files parsed from spawner to controllers",
+      "created_at": "2026-03-23T09:54:52Z",
+      "closed_at": "2026-03-25T20:42:16Z",
+      "merged_at": "2026-03-25T20:42:16Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3431342568,
+      "number": 3134,
+      "state": "closed",
+      "title": "fix(ros2controlcli): use lifecycle nomenclature and add finalized sta…",
+      "created_at": "2026-03-22T21:08:23Z",
+      "closed_at": "2026-07-03T01:05:10Z",
+      "merged_at": null,
+      "user": "shraavb"
+    },
+    {
+      "id": 3415726183,
+      "number": 3129,
+      "state": "open",
+      "title": "Test/add cli tests",
+      "created_at": "2026-03-18T16:06:58Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ielson"
+    },
+    {
+      "id": 3411858587,
+      "number": 3128,
+      "state": "closed",
+      "title": "[Spawner] Fix exception of time.sleep in spawner (backport #3124)",
+      "created_at": "2026-03-17T21:55:39Z",
+      "closed_at": "2026-03-23T21:30:22Z",
+      "merged_at": "2026-03-23T21:30:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3406079131,
+      "number": 3127,
+      "state": "closed",
+      "title": "[Spawner] Block further SIGINTs with unload_on_kill option (backport #3075)",
+      "created_at": "2026-03-16T19:29:18Z",
+      "closed_at": "2026-03-17T21:39:52Z",
+      "merged_at": "2026-03-17T21:39:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3399140173,
+      "number": 3126,
+      "state": "closed",
+      "title": "[Spawner] Fix exception of time.sleep in spawner (backport #3124)",
+      "created_at": "2026-03-14T13:38:45Z",
+      "closed_at": "2026-03-24T11:42:49Z",
+      "merged_at": "2026-03-24T11:42:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3399139929,
+      "number": 3125,
+      "state": "closed",
+      "title": "[Spawner] Fix exception of time.sleep in spawner (backport #3124)",
+      "created_at": "2026-03-14T13:38:40Z",
+      "closed_at": "2026-03-24T18:32:59Z",
+      "merged_at": "2026-03-24T18:32:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3398982194,
+      "number": 3124,
+      "state": "closed",
+      "title": "[Spawner] Fix exception of time.sleep in spawner",
+      "created_at": "2026-03-14T11:48:26Z",
+      "closed_at": "2026-03-14T12:50:47Z",
+      "merged_at": "2026-03-14T12:50:47Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3395769567,
+      "number": 3122,
+      "state": "open",
+      "title": "Add `launch_ros2_control` launch extension",
+      "created_at": "2026-03-13T15:40:16Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "SuperJappie08"
+    },
+    {
+      "id": 3388374413,
+      "number": 3118,
+      "state": "closed",
+      "title": "Fix forwarding handle_exceptions parameter to resource manager (backport #3107)",
+      "created_at": "2026-03-12T09:12:46Z",
+      "closed_at": "2026-03-12T12:17:49Z",
+      "merged_at": "2026-03-12T12:17:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3388373889,
+      "number": 3117,
+      "state": "closed",
+      "title": "Fix forwarding handle_exceptions parameter to resource manager (backport #3107)",
+      "created_at": "2026-03-12T09:12:38Z",
+      "closed_at": "2026-03-14T12:41:20Z",
+      "merged_at": "2026-03-14T12:41:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3385728024,
+      "number": 3114,
+      "state": "closed",
+      "title": "Fix the conditioning in extract_command_interfaces_for_controller method (backport #3109)",
+      "created_at": "2026-03-11T19:03:40Z",
+      "closed_at": "2026-03-11T21:43:11Z",
+      "merged_at": "2026-03-11T21:43:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3385727604,
+      "number": 3113,
+      "state": "closed",
+      "title": "Fix the conditioning in extract_command_interfaces_for_controller method (backport #3109)",
+      "created_at": "2026-03-11T19:03:33Z",
+      "closed_at": "2026-03-11T21:43:20Z",
+      "merged_at": "2026-03-11T21:43:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3385546336,
+      "number": 3112,
+      "state": "closed",
+      "title": "Protect controller switching, when switching from nonRT loop (backport #3060)",
+      "created_at": "2026-03-11T18:22:15Z",
+      "closed_at": "2026-03-11T21:43:43Z",
+      "merged_at": "2026-03-11T21:43:43Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3385545833,
+      "number": 3111,
+      "state": "closed",
+      "title": "Protect controller switching, when switching from nonRT loop (backport #3060)",
+      "created_at": "2026-03-11T18:22:09Z",
+      "closed_at": "2026-03-11T19:00:34Z",
+      "merged_at": "2026-03-11T19:00:34Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3380838784,
+      "number": 3109,
+      "state": "closed",
+      "title": "Fix the conditioning in extract_command_interfaces_for_controller method",
+      "created_at": "2026-03-10T21:33:20Z",
+      "closed_at": "2026-03-11T19:02:55Z",
+      "merged_at": "2026-03-11T19:02:55Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3380663613,
+      "number": 3108,
+      "state": "closed",
+      "title": "Fix duplicate fallback controllers from the controller chain",
+      "created_at": "2026-03-10T20:44:03Z",
+      "closed_at": "2026-05-18T14:58:07Z",
+      "merged_at": "2026-05-18T14:58:07Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3380599426,
+      "number": 3107,
+      "state": "closed",
+      "title": "Fix forwarding handle_exceptions parameter to resource manager",
+      "created_at": "2026-03-10T20:27:21Z",
+      "closed_at": "2026-03-12T09:12:22Z",
+      "merged_at": "2026-03-12T09:12:22Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3379058339,
+      "number": 3106,
+      "state": "closed",
+      "title": "Run all workflows also on push to cache ccache (backport #3103)",
+      "created_at": "2026-03-10T14:38:25Z",
+      "closed_at": "2026-03-10T16:51:01Z",
+      "merged_at": "2026-03-10T16:51:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3379057748,
+      "number": 3105,
+      "state": "closed",
+      "title": "Run all workflows also on push to cache ccache (backport #3103)",
+      "created_at": "2026-03-10T14:38:17Z",
+      "closed_at": "2026-03-10T16:51:10Z",
+      "merged_at": "2026-03-10T16:51:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3379056570,
+      "number": 3104,
+      "state": "closed",
+      "title": "Run all workflows also on push to cache ccache (backport #3103)",
+      "created_at": "2026-03-10T14:38:06Z",
+      "closed_at": "2026-03-10T14:49:55Z",
+      "merged_at": "2026-03-10T14:49:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3378848562,
+      "number": 3103,
+      "state": "closed",
+      "title": "Run all workflows also on push to cache ccache",
+      "created_at": "2026-03-10T13:58:38Z",
+      "closed_at": "2026-03-10T14:37:45Z",
+      "merged_at": "2026-03-10T14:37:45Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3373125340,
+      "number": 3100,
+      "state": "closed",
+      "title": "Bump docker/login-action from 3 to 4",
+      "created_at": "2026-03-09T12:08:02Z",
+      "closed_at": "2026-03-10T07:23:00Z",
+      "merged_at": "2026-03-10T07:23:00Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373125119,
+      "number": 3099,
+      "state": "closed",
+      "title": "Bump docker/setup-buildx-action from 3 to 4",
+      "created_at": "2026-03-09T12:07:59Z",
+      "closed_at": "2026-03-10T07:25:43Z",
+      "merged_at": "2026-03-10T07:25:43Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373124893,
+      "number": 3098,
+      "state": "closed",
+      "title": "Bump docker/metadata-action from 5 to 6",
+      "created_at": "2026-03-09T12:07:55Z",
+      "closed_at": "2026-03-10T07:25:35Z",
+      "merged_at": "2026-03-10T07:25:35Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373124686,
+      "number": 3097,
+      "state": "closed",
+      "title": "Bump docker/build-push-action from 6 to 7",
+      "created_at": "2026-03-09T12:07:51Z",
+      "closed_at": "2026-03-10T07:25:27Z",
+      "merged_at": "2026-03-10T07:25:27Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373118602,
+      "number": 3096,
+      "state": "closed",
+      "title": "Bump docker/setup-buildx-action from 3 to 4",
+      "created_at": "2026-03-09T12:06:12Z",
+      "closed_at": "2026-03-10T07:25:17Z",
+      "merged_at": "2026-03-10T07:25:16Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373118418,
+      "number": 3095,
+      "state": "closed",
+      "title": "Bump docker/login-action from 3 to 4",
+      "created_at": "2026-03-09T12:06:09Z",
+      "closed_at": "2026-03-10T07:25:02Z",
+      "merged_at": "2026-03-10T07:25:01Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373118209,
+      "number": 3094,
+      "state": "closed",
+      "title": "Bump docker/build-push-action from 6 to 7",
+      "created_at": "2026-03-09T12:06:06Z",
+      "closed_at": "2026-03-10T07:24:33Z",
+      "merged_at": "2026-03-10T07:24:33Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373118015,
+      "number": 3093,
+      "state": "closed",
+      "title": "Bump docker/metadata-action from 5 to 6",
+      "created_at": "2026-03-09T12:06:02Z",
+      "closed_at": "2026-03-10T07:24:25Z",
+      "merged_at": "2026-03-10T07:24:25Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373108601,
+      "number": 3092,
+      "state": "closed",
+      "title": "Bump docker/setup-buildx-action from 3 to 4",
+      "created_at": "2026-03-09T12:03:41Z",
+      "closed_at": "2026-03-10T07:24:16Z",
+      "merged_at": "2026-03-10T07:24:16Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373108360,
+      "number": 3091,
+      "state": "closed",
+      "title": "Bump docker/login-action from 3 to 4",
+      "created_at": "2026-03-09T12:03:37Z",
+      "closed_at": "2026-03-10T07:24:08Z",
+      "merged_at": "2026-03-10T07:24:08Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373108162,
+      "number": 3090,
+      "state": "closed",
+      "title": "Bump docker/build-push-action from 6 to 7",
+      "created_at": "2026-03-09T12:03:33Z",
+      "closed_at": "2026-03-10T07:23:55Z",
+      "merged_at": "2026-03-10T07:23:55Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373107872,
+      "number": 3089,
+      "state": "closed",
+      "title": "Bump docker/metadata-action from 5 to 6",
+      "created_at": "2026-03-09T12:03:28Z",
+      "closed_at": "2026-03-10T07:23:46Z",
+      "merged_at": "2026-03-10T07:23:46Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373106379,
+      "number": 3088,
+      "state": "closed",
+      "title": "Bump docker/build-push-action from 6 to 7",
+      "created_at": "2026-03-09T12:03:03Z",
+      "closed_at": "2026-03-10T07:23:39Z",
+      "merged_at": "2026-03-10T07:23:38Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373106180,
+      "number": 3087,
+      "state": "closed",
+      "title": "Bump docker/login-action from 3 to 4",
+      "created_at": "2026-03-09T12:03:00Z",
+      "closed_at": "2026-03-10T07:23:28Z",
+      "merged_at": "2026-03-10T07:23:28Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373105973,
+      "number": 3086,
+      "state": "closed",
+      "title": "Bump docker/metadata-action from 5 to 6",
+      "created_at": "2026-03-09T12:02:56Z",
+      "closed_at": "2026-03-10T07:23:19Z",
+      "merged_at": "2026-03-10T07:23:19Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3373105779,
+      "number": 3085,
+      "state": "closed",
+      "title": "Bump docker/setup-buildx-action from 3 to 4",
+      "created_at": "2026-03-09T12:02:53Z",
+      "closed_at": "2026-03-10T07:23:09Z",
+      "merged_at": "2026-03-10T07:23:09Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 3352685098,
+      "number": 3080,
+      "state": "closed",
+      "title": "Fix API breaking change of Executor::add_node",
+      "created_at": "2026-03-04T10:10:02Z",
+      "closed_at": "2026-04-05T20:17:53Z",
+      "merged_at": "2026-04-05T20:17:52Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3352635614,
+      "number": 3078,
+      "state": "closed",
+      "title": "[Spawner] Block further SIGINTs with unload_on_kill option (backport #3075)",
+      "created_at": "2026-03-04T09:56:32Z",
+      "closed_at": "2026-03-23T21:30:38Z",
+      "merged_at": "2026-03-23T21:30:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3352635239,
+      "number": 3077,
+      "state": "closed",
+      "title": "[Spawner] Block further SIGINTs with unload_on_kill option (backport #3075)",
+      "created_at": "2026-03-04T09:56:25Z",
+      "closed_at": "2026-03-24T11:42:30Z",
+      "merged_at": "2026-03-24T11:42:30Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3352611137,
+      "number": 3076,
+      "state": "closed",
+      "title": "Test rhel/debian workflows",
+      "created_at": "2026-03-04T09:49:32Z",
+      "closed_at": "2026-03-04T10:08:24Z",
+      "merged_at": null,
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3352432130,
+      "number": 3075,
+      "state": "closed",
+      "title": "[Spawner] Block further SIGINTs with unload_on_kill option",
+      "created_at": "2026-03-04T09:00:31Z",
+      "closed_at": "2026-03-04T09:53:57Z",
+      "merged_at": "2026-03-04T09:53:57Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3348781583,
+      "number": 3071,
+      "state": "closed",
+      "title": "Win-CI: Build also the tests, but don't run them (backport #3068)",
+      "created_at": "2026-03-03T13:05:32Z",
+      "closed_at": "2026-03-03T15:18:02Z",
+      "merged_at": "2026-03-03T15:18:02Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3348781265,
+      "number": 3070,
+      "state": "closed",
+      "title": "Win-CI: Build also the tests, but don't run them (backport #3068)",
+      "created_at": "2026-03-03T13:05:26Z",
+      "closed_at": "2026-03-03T15:18:12Z",
+      "merged_at": "2026-03-03T15:18:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3348780917,
+      "number": 3069,
+      "state": "closed",
+      "title": "Win-CI: Build also the tests, but don't run them (backport #3068)",
+      "created_at": "2026-03-03T13:05:21Z",
+      "closed_at": "2026-03-03T15:17:56Z",
+      "merged_at": "2026-03-03T15:17:56Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3348648735,
+      "number": 3068,
+      "state": "closed",
+      "title": "Win-CI: Build also the tests, but don't run them",
+      "created_at": "2026-03-03T12:32:02Z",
+      "closed_at": "2026-03-03T13:04:51Z",
+      "merged_at": "2026-03-03T13:04:51Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3348474989,
+      "number": 3067,
+      "state": "closed",
+      "title": "Consistently add <cmath> include with define for windows (backport #3061)",
+      "created_at": "2026-03-03T11:42:57Z",
+      "closed_at": "2026-03-03T12:28:52Z",
+      "merged_at": "2026-03-03T12:28:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3348474614,
+      "number": 3066,
+      "state": "closed",
+      "title": "Consistently add <cmath> include with define for windows (backport #3061)",
+      "created_at": "2026-03-03T11:42:50Z",
+      "closed_at": "2026-03-03T12:41:00Z",
+      "merged_at": "2026-03-03T12:41:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3348474199,
+      "number": 3065,
+      "state": "closed",
+      "title": "Consistently add <cmath> include with define for windows (backport #3061)",
+      "created_at": "2026-03-03T11:42:43Z",
+      "closed_at": "2026-03-03T12:28:46Z",
+      "merged_at": "2026-03-03T12:28:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3347668789,
+      "number": 3064,
+      "state": "closed",
+      "title": "Remove linters from msg package (backport #3059)",
+      "created_at": "2026-03-03T08:00:13Z",
+      "closed_at": "2026-03-03T09:21:21Z",
+      "merged_at": "2026-03-03T09:21:21Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3347668530,
+      "number": 3063,
+      "state": "closed",
+      "title": "Remove linters from msg package (backport #3059)",
+      "created_at": "2026-03-03T08:00:07Z",
+      "closed_at": "2026-03-03T09:21:28Z",
+      "merged_at": "2026-03-03T09:21:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3347668175,
+      "number": 3062,
+      "state": "closed",
+      "title": "Remove linters from msg package (backport #3059)",
+      "created_at": "2026-03-03T07:59:59Z",
+      "closed_at": "2026-03-03T09:21:46Z",
+      "merged_at": "2026-03-03T09:21:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3347589875,
+      "number": 3061,
+      "state": "closed",
+      "title": "Consistently add <cmath> include with define for windows",
+      "created_at": "2026-03-03T07:31:23Z",
+      "closed_at": "2026-03-03T11:42:22Z",
+      "merged_at": "2026-03-03T11:42:22Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3346056873,
+      "number": 3060,
+      "state": "closed",
+      "title": "Protect controller switching, when switching from nonRT loop",
+      "created_at": "2026-03-02T21:24:16Z",
+      "closed_at": "2026-03-11T18:21:51Z",
+      "merged_at": "2026-03-11T18:21:51Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3344890850,
+      "number": 3059,
+      "state": "closed",
+      "title": "Remove linters from msg package",
+      "created_at": "2026-03-02T16:06:31Z",
+      "closed_at": "2026-03-03T07:59:48Z",
+      "merged_at": "2026-03-03T07:59:48Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3343685467,
+      "number": 3058,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3055)",
+      "created_at": "2026-03-02T11:02:54Z",
+      "closed_at": "2026-03-02T12:15:15Z",
+      "merged_at": "2026-03-02T12:15:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3343684739,
+      "number": 3057,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3055)",
+      "created_at": "2026-03-02T11:02:43Z",
+      "closed_at": "2026-03-02T15:56:59Z",
+      "merged_at": "2026-03-02T15:56:59Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3343684353,
+      "number": 3056,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #3055)",
+      "created_at": "2026-03-02T11:02:37Z",
+      "closed_at": "2026-03-02T12:15:07Z",
+      "merged_at": "2026-03-02T12:15:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3339684156,
+      "number": 3055,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-03-01T01:17:16Z",
+      "closed_at": "2026-03-02T11:02:19Z",
+      "merged_at": "2026-03-02T11:02:19Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 3330602238,
+      "number": 3053,
+      "state": "closed",
+      "title": "[Spawner] Allow arguments per controller instead of global args (backport #2895)",
+      "created_at": "2026-02-26T11:50:38Z",
+      "closed_at": "2026-03-26T13:37:43Z",
+      "merged_at": "2026-03-26T13:37:43Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3330601824,
+      "number": 3052,
+      "state": "closed",
+      "title": "[Spawner] Allow arguments per controller instead of global args (backport #2895)",
+      "created_at": "2026-02-26T11:50:31Z",
+      "closed_at": "2026-03-26T13:37:01Z",
+      "merged_at": "2026-03-26T13:37:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3327331079,
+      "number": 3051,
+      "state": "closed",
+      "title": "Add new API for chainable controller interface exporting (backport #2988)",
+      "created_at": "2026-02-25T19:24:15Z",
+      "closed_at": "2026-03-12T12:18:00Z",
+      "merged_at": "2026-03-12T12:18:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3327330532,
+      "number": 3050,
+      "state": "closed",
+      "title": "Add new API for chainable controller interface exporting (backport #2988)",
+      "created_at": "2026-02-25T19:24:08Z",
+      "closed_at": "2026-03-12T12:18:10Z",
+      "merged_at": "2026-03-12T12:18:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3324752056,
+      "number": 3049,
+      "state": "closed",
+      "title": "Export information of supported interfaces from transmissions",
+      "created_at": "2026-02-25T09:41:13Z",
+      "closed_at": "2026-03-27T17:30:17Z",
+      "merged_at": "2026-03-27T17:30:17Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 3324472132,
+      "number": 3048,
+      "state": "closed",
+      "title": "Add test_utils file for transition tests",
+      "created_at": "2026-02-25T08:39:39Z",
+      "closed_at": "2026-04-13T19:38:32Z",
+      "merged_at": "2026-04-13T19:38:32Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3324257625,
+      "number": 3047,
+      "state": "closed",
+      "title": "Cache interface name to avoid failing at the destruction time (backport #3043)",
+      "created_at": "2026-02-25T07:42:13Z",
+      "closed_at": "2026-02-25T12:07:06Z",
+      "merged_at": "2026-02-25T12:07:06Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3324240449,
+      "number": 3046,
+      "state": "closed",
+      "title": "Cache interface name to avoid failing at the destruction time (backport #3043)",
+      "created_at": "2026-02-25T07:37:07Z",
+      "closed_at": "2026-02-25T08:40:42Z",
+      "merged_at": "2026-02-25T08:40:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3322952393,
+      "number": 3043,
+      "state": "closed",
+      "title": "Cache interface name to avoid failing at the destruction time",
+      "created_at": "2026-02-24T23:02:59Z",
+      "closed_at": "2026-02-25T07:36:50Z",
+      "merged_at": "2026-02-25T07:36:50Z",
       "user": "saikishor"
     },
     {
@@ -61,41 +4701,41 @@
     {
       "id": 3310255247,
       "number": 3036,
-      "state": "open",
+      "state": "closed",
       "title": "Add benchmark for hardware interface access patterns (re: #2816)",
       "created_at": "2026-02-21T05:02:20Z",
-      "closed_at": null,
+      "closed_at": "2026-03-27T15:56:24Z",
       "merged_at": null,
       "user": "alltheseas"
     },
     {
       "id": 3303727840,
       "number": 3035,
-      "state": "open",
+      "state": "closed",
       "title": "Add test for --unload-on-kill spawner lock behavior",
       "created_at": "2026-02-19T15:57:46Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-08-17T10:59:08Z",
+      "merged_at": "2026-08-17T10:59:08Z",
       "user": "naitikpahwa18"
     },
     {
       "id": 3290432285,
       "number": 3032,
-      "state": "open",
+      "state": "closed",
       "title": "Add 6D robot description to ros2_control_test_assets",
       "created_at": "2026-02-16T15:16:28Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-15T19:16:42Z",
+      "merged_at": "2026-04-15T19:16:42Z",
       "user": "naitikpahwa18"
     },
     {
       "id": 3286868550,
       "number": 3031,
-      "state": "open",
+      "state": "closed",
       "title": "Unify transmission tests using shared minimal robot URDF in test assets",
       "created_at": "2026-02-15T13:10:17Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-14T06:29:15Z",
+      "merged_at": "2026-04-14T06:29:15Z",
       "user": "naitikpahwa18"
     },
     {
@@ -121,11 +4761,11 @@
     {
       "id": 3240329191,
       "number": 3016,
-      "state": "open",
+      "state": "closed",
       "title": "Stop forwarding controller manager node options",
       "created_at": "2026-02-03T09:32:49Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-11T18:21:27Z",
+      "merged_at": "2026-03-11T18:21:27Z",
       "user": "saikishor"
     },
     {
@@ -351,21 +4991,21 @@
     {
       "id": 3212354751,
       "number": 2988,
-      "state": "open",
+      "state": "closed",
       "title": "Add new API for chainable controller interface exporting",
       "created_at": "2026-01-26T22:48:24Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-02-25T19:23:30Z",
+      "merged_at": "2026-02-25T19:23:30Z",
       "user": "saikishor"
     },
     {
       "id": 3212095078,
       "number": 2987,
-      "state": "open",
+      "state": "closed",
       "title": "Migrate hardware components to new handle API",
       "created_at": "2026-01-26T21:21:30Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-01T22:14:17Z",
+      "merged_at": "2026-04-01T22:14:17Z",
       "user": "saikishor"
     },
     {
@@ -381,11 +5021,11 @@
     {
       "id": 3208189997,
       "number": 2984,
-      "state": "open",
+      "state": "closed",
       "title": "Activate hardware components by group sequentially",
       "created_at": "2026-01-25T10:58:56Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-28T22:59:37Z",
+      "merged_at": "2026-03-28T22:59:37Z",
       "user": "saikishor"
     },
     {
@@ -471,10 +5111,10 @@
     {
       "id": 3190330723,
       "number": 2971,
-      "state": "open",
-      "title": "Draft: Nb/slave mode controller",
+      "state": "closed",
+      "title": "Feature \"async\" - \"slave\" controller getting synchronized with a hardware",
       "created_at": "2026-01-20T08:33:57Z",
-      "closed_at": null,
+      "closed_at": "2026-04-07T13:58:46Z",
       "merged_at": null,
       "user": "Nibanovic"
     },
@@ -741,10 +5381,10 @@
     {
       "id": 3123910836,
       "number": 2926,
-      "state": "open",
+      "state": "closed",
       "title": "Write first than read",
       "created_at": "2025-12-22T19:01:53Z",
-      "closed_at": null,
+      "closed_at": "2026-04-22T17:50:15Z",
       "merged_at": null,
       "user": "destogl"
     },
@@ -951,11 +5591,11 @@
     {
       "id": 3078273480,
       "number": 2895,
-      "state": "open",
+      "state": "closed",
       "title": "[Spawner] Allow arguments per controller instead of global args",
       "created_at": "2025-12-06T22:10:46Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-02-26T11:49:57Z",
+      "merged_at": "2026-02-26T11:49:57Z",
       "user": "saikishor"
     },
     {
@@ -1741,10 +6381,10 @@
     {
       "id": 2992777212,
       "number": 2789,
-      "state": "open",
+      "state": "closed",
       "title": "Refactor test setup to use PathSubstitution for file paths",
       "created_at": "2025-11-09T15:27:57Z",
-      "closed_at": null,
+      "closed_at": "2026-03-27T11:17:04Z",
       "merged_at": null,
       "user": "shrujanus"
     },
@@ -1831,11 +6471,11 @@
     {
       "id": 2973222314,
       "number": 2775,
-      "state": "open",
+      "state": "closed",
       "title": "Controller Manager recovery from invalid URDF errors",
       "created_at": "2025-11-03T15:49:43Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-05-20T21:33:39Z",
+      "merged_at": "2026-05-20T21:33:39Z",
       "user": "VitezGabriela"
     },
     {
@@ -1871,11 +6511,11 @@
     {
       "id": 2970192219,
       "number": 2768,
-      "state": "open",
-      "title": "Add tests for launch_utils of controller manager (#2147)",
+      "state": "closed",
+      "title": "Add tests for launch_utils of controller manager",
       "created_at": "2025-11-02T07:03:37Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-07-29T14:32:09Z",
+      "merged_at": "2026-07-29T14:32:09Z",
       "user": "robkwan"
     },
     {
@@ -2321,11 +6961,11 @@
     {
       "id": 2923506378,
       "number": 2692,
-      "state": "open",
+      "state": "closed",
       "title": "Fixing Hardware components logging spam in tests",
       "created_at": "2025-10-17T08:28:48Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-05-20T17:58:34Z",
+      "merged_at": "2026-05-20T17:58:34Z",
       "user": "soham2560"
     },
     {
@@ -3911,10 +8551,10 @@
     {
       "id": 2750599954,
       "number": 2466,
-      "state": "open",
+      "state": "closed",
       "title": "Add XML schema validation for ros2_control tag and test assets",
       "created_at": "2025-08-16T16:41:19Z",
-      "closed_at": null,
+      "closed_at": "2026-06-22T15:32:00Z",
       "merged_at": null,
       "user": "sachinkum0009"
     },
@@ -6681,11 +11321,11 @@
     {
       "id": 2309958709,
       "number": 2026,
-      "state": "open",
+      "state": "closed",
       "title": "Fix view_controller_chains",
       "created_at": "2025-01-31T20:10:21Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-09-02T17:46:35Z",
+      "merged_at": "2026-09-02T17:46:35Z",
       "user": "christophfroehlich"
     },
     {
@@ -8491,10 +13131,10 @@
     {
       "id": 2075022962,
       "number": 1755,
-      "state": "open",
+      "state": "closed",
       "title": "Fix hardware component unconfiguration",
       "created_at": "2024-09-16T22:17:11Z",
-      "closed_at": null,
+      "closed_at": "2026-07-04T21:25:05Z",
       "merged_at": null,
       "user": "sahand-ghaffari-ocado"
     },
@@ -16251,10 +20891,10 @@
     {
       "id": 924678483,
       "number": 714,
-      "state": "open",
+      "state": "closed",
       "title": "Proposal for solving multiple issues with implict interface in hardware.",
       "created_at": "2022-04-30T15:35:13Z",
-      "closed_at": null,
+      "closed_at": "2026-04-30T16:07:37Z",
       "merged_at": null,
       "user": "destogl"
     },

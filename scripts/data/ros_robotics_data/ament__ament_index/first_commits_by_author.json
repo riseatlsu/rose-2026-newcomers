@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:57:08Z",
+    "fetched_at": "2026-09-24T14:51:04Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ament",
-    "repo": "ament_index"
+    "repo": "ament_index",
+    "refreshed_at": "2026-09-24T14:51:04Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1347,6 +1349,90 @@
           "raw_url": "https://github.com/ament/ament_index/raw/67ac92ff892bd3fcdd45b0d94d3ceb0573fd94a1/ament_index_cpp%2Fsrc%2Fget_search_paths.cpp",
           "contents_url": "https://api.github.com/repos/ament/ament_index/contents/ament_index_cpp%2Fsrc%2Fget_search_paths.cpp?ref=67ac92ff892bd3fcdd45b0d94d3ceb0573fd94a1",
           "patch": "@@ -16,6 +16,7 @@\n \n #include <sys/stat.h>\n \n+#include <cstdlib>\n #include <list>\n #include <sstream>\n #include <stdexcept>"
+        }
+      ]
+    },
+    {
+      "author": "Timple",
+      "date": "2026-02-25T09:53:07Z",
+      "sha": "acfcac6161db4237fd2dfffd63f32649dc29504d",
+      "message": "Use get_package_share_path just as python (#112)\n\nSigned-off-by: Tim Clephas <tim.clephas@nobleo.nl>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>",
+      "files_changed": 6,
+      "additions": 80,
+      "deletions": 11,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "800fce7adf71d21e46b72f64d3501a7e984733c7",
+          "filename": "ament_index_cpp/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ament/ament_index/blob/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ament/ament_index/raw/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ament/ament_index/contents/ament_index_cpp%2FCMakeLists.txt?ref=acfcac6161db4237fd2dfffd63f32649dc29504d",
+          "patch": "@@ -24,6 +24,7 @@ find_package(ament_cmake_gen_version_h REQUIRED)\n add_library(${PROJECT_NAME}\n   src/get_package_prefix.cpp\n   src/get_package_share_directory.cpp\n+  src/get_package_share_path.cpp\n   src/get_packages_with_prefixes.cpp\n   src/get_resource.cpp\n   src/get_resources.cpp"
+        },
+        {
+          "sha": "80663a5425f6b4c82bc375a0e7b8a6039d4ce3ee",
+          "filename": "ament_index_cpp/include/ament_index_cpp/get_package_share_directory.hpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/ament/ament_index/blob/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2Finclude%2Fament_index_cpp%2Fget_package_share_directory.hpp",
+          "raw_url": "https://github.com/ament/ament_index/raw/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2Finclude%2Fament_index_cpp%2Fget_package_share_directory.hpp",
+          "contents_url": "https://api.github.com/repos/ament/ament_index/contents/ament_index_cpp%2Finclude%2Fament_index_cpp%2Fget_package_share_directory.hpp?ref=acfcac6161db4237fd2dfffd63f32649dc29504d",
+          "patch": "@@ -29,7 +29,7 @@ namespace ament_index_cpp\n  * \\return share path of the package.\n  * \\throws PackageNotFoundError when the given package is not found.\n  */\n-[[deprecated(\"Use get_package_share_directory(..., std::filesystem::path) instead\")]]\n+[[deprecated(\"Use get_package_share_path(...) instead\")]]\n AMENT_INDEX_CPP_PUBLIC\n std::string\n get_package_share_directory(const std::string & package_name);\n@@ -41,6 +41,7 @@ get_package_share_directory(const std::string & package_name);\n  * \\return\n  * \\throws PackageNotFoundError when the given package is not found.\n  */\n+[[deprecated(\"Use get_package_share_path(...) instead\")]]\n AMENT_INDEX_CPP_PUBLIC\n void\n get_package_share_directory(const std::string & package_name, std::filesystem::path & path);"
+        },
+        {
+          "sha": "6dbc2eb5f169cf35b6e78c15cefa804dce7d9d0c",
+          "filename": "ament_index_cpp/include/ament_index_cpp/get_package_share_path.hpp",
+          "status": "added",
+          "additions": 38,
+          "deletions": 0,
+          "changes": 38,
+          "blob_url": "https://github.com/ament/ament_index/blob/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2Finclude%2Fament_index_cpp%2Fget_package_share_path.hpp",
+          "raw_url": "https://github.com/ament/ament_index/raw/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2Finclude%2Fament_index_cpp%2Fget_package_share_path.hpp",
+          "contents_url": "https://api.github.com/repos/ament/ament_index/contents/ament_index_cpp%2Finclude%2Fament_index_cpp%2Fget_package_share_path.hpp?ref=acfcac6161db4237fd2dfffd63f32649dc29504d",
+          "patch": "@@ -0,0 +1,38 @@\n+// Copyright 2026 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#ifndef AMENT_INDEX_CPP__GET_PACKAGE_SHARE_PATH_HPP_\n+#define AMENT_INDEX_CPP__GET_PACKAGE_SHARE_PATH_HPP_\n+\n+#include <filesystem>\n+#include <string>\n+\n+#include \"ament_index_cpp/visibility_control.h\"\n+\n+namespace ament_index_cpp\n+{\n+\n+/// Return the share directory of the given package if found.\n+/**\n+ * \\param[in] package_name the name of the package to locate.\n+ * \\return share path of the package.\n+ * \\throws PackageNotFoundError when the given package is not found.\n+ */\n+AMENT_INDEX_CPP_PUBLIC\n+std::filesystem::path\n+get_package_share_path(const std::string & package_name);\n+\n+}  // namespace ament_index_cpp\n+\n+#endif  // AMENT_INDEX_CPP__GET_PACKAGE_SHARE_PATH_HPP_"
+        },
+        {
+          "sha": "f5b5c0c72f597b2e63f974a6cde482c8ae94b736",
+          "filename": "ament_index_cpp/src/get_package_share_directory.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 6,
+          "changes": 9,
+          "blob_url": "https://github.com/ament/ament_index/blob/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2Fsrc%2Fget_package_share_directory.cpp",
+          "raw_url": "https://github.com/ament/ament_index/raw/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2Fsrc%2Fget_package_share_directory.cpp",
+          "contents_url": "https://api.github.com/repos/ament/ament_index/contents/ament_index_cpp%2Fsrc%2Fget_package_share_directory.cpp?ref=acfcac6161db4237fd2dfffd63f32649dc29504d",
+          "patch": "@@ -13,6 +13,7 @@\n // limitations under the License.\n \n #include \"ament_index_cpp/get_package_share_directory.hpp\"\n+#include \"ament_index_cpp/get_package_share_path.hpp\"\n \n #include <filesystem>\n #include <string>\n@@ -25,18 +26,14 @@ namespace ament_index_cpp\n std::string\n get_package_share_directory(const std::string & package_name)\n {\n-  std::filesystem::path result;\n-  get_package_share_directory(package_name, result);\n-  return result.string();\n+  return get_package_share_path(package_name).string();\n }\n \n void get_package_share_directory(\n   const std::string & package_name,\n   std::filesystem::path & path)\n {\n-  std::filesystem::path result;\n-  get_package_prefix(package_name, result);\n-  path = result / \"share\" / package_name;\n+  path = get_package_share_path(package_name);\n }\n \n }  // namespace ament_index_cpp"
+        },
+        {
+          "sha": "336026d07f615614d0a18e4826239f3f05f4bbae",
+          "filename": "ament_index_cpp/src/get_package_share_path.cpp",
+          "status": "added",
+          "additions": 33,
+          "deletions": 0,
+          "changes": 33,
+          "blob_url": "https://github.com/ament/ament_index/blob/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2Fsrc%2Fget_package_share_path.cpp",
+          "raw_url": "https://github.com/ament/ament_index/raw/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2Fsrc%2Fget_package_share_path.cpp",
+          "contents_url": "https://api.github.com/repos/ament/ament_index/contents/ament_index_cpp%2Fsrc%2Fget_package_share_path.cpp?ref=acfcac6161db4237fd2dfffd63f32649dc29504d",
+          "patch": "@@ -0,0 +1,33 @@\n+// Copyright 2026 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#include \"ament_index_cpp/get_package_share_path.hpp\"\n+\n+#include <filesystem>\n+#include <string>\n+\n+#include \"ament_index_cpp/get_package_prefix.hpp\"\n+\n+namespace ament_index_cpp\n+{\n+\n+std::filesystem::path get_package_share_path(\n+  const std::string & package_name)\n+{\n+  std::filesystem::path result;\n+  get_package_prefix(package_name, result);\n+  return result / \"share\" / package_name;\n+}\n+\n+}  // namespace ament_index_cpp"
+        },
+        {
+          "sha": "82848930c904eecf811dc374a630149afb10a00f",
+          "filename": "ament_index_cpp/test/utest.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 4,
+          "changes": 7,
+          "blob_url": "https://github.com/ament/ament_index/blob/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2Ftest%2Futest.cpp",
+          "raw_url": "https://github.com/ament/ament_index/raw/acfcac6161db4237fd2dfffd63f32649dc29504d/ament_index_cpp%2Ftest%2Futest.cpp",
+          "contents_url": "https://api.github.com/repos/ament/ament_index/contents/ament_index_cpp%2Ftest%2Futest.cpp?ref=acfcac6161db4237fd2dfffd63f32649dc29504d",
+          "patch": "@@ -22,7 +22,7 @@\n #include <string>\n \n #include \"ament_index_cpp/get_package_prefix.hpp\"\n-#include \"ament_index_cpp/get_package_share_directory.hpp\"\n+#include \"ament_index_cpp/get_package_share_path.hpp\"\n #include \"ament_index_cpp/get_packages_with_prefixes.hpp\"\n #include \"ament_index_cpp/get_resource.hpp\"\n #include \"ament_index_cpp/get_resources.hpp\"\n@@ -242,15 +242,14 @@ TEST(AmentIndexCpp, get_package_prefix) {\n     ament_index_cpp::PackageNotFoundError);\n }\n \n-TEST(AmentIndexCpp, get_package_share_directory) {\n+TEST(AmentIndexCpp, get_package_share_path) {\n   // Ensure that a known to exist package is found and the share directory is correct.\n   std::list<std::string> subfolders;\n   subfolders.push_back(\"prefix1\");  // only contains foo and bar packages\n   subfolders.push_back(\"prefix2\");  // only contains bar and baz packages\n   set_ament_prefix_path(subfolders);\n   // bar is in both, but prefix 1 takes precedence\n-  std::filesystem::path path_result;\n-  ament_index_cpp::get_package_share_directory(\"bar\", path_result);\n+  auto path_result = ament_index_cpp::get_package_share_path(\"bar\");\n   EXPECT_EQ(\n     std::filesystem::path(generate_subfolder_path(\"prefix1\")) / \"share\" / \"bar\",\n     path_result);"
         }
       ]
     }

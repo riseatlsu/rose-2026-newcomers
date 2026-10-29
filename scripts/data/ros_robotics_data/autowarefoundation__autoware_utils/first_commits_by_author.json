@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:23:00Z",
+    "fetched_at": "2026-09-24T14:48:55Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "autowarefoundation",
-    "repo": "autoware_utils"
+    "repo": "autoware_utils",
+    "refreshed_at": "2026-09-24T14:48:55Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1923,6 +1925,30 @@
           "raw_url": "https://github.com/autowarefoundation/autoware_utils/raw/467e3b1b10fcf3dd841e40554ce3f4db5054cb93/package.xml",
           "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_utils/contents/package.xml?ref=467e3b1b10fcf3dd841e40554ce3f4db5054cb93",
           "patch": "@@ -9,8 +9,7 @@\n   <license>Apache License 2.0</license>\n \n   <buildtool_depend>ament_cmake_auto</buildtool_depend>\n-\n-  <build_depend>autoware_cmake</build_depend>\n+  <buildtool_depend>autoware_cmake</buildtool_depend>\n \n   <depend>builtin_interfaces</depend>\n   <depend>rclcpp</depend>"
+        }
+      ]
+    },
+    {
+      "author": "Koichi98",
+      "date": "2026-03-12T07:32:20Z",
+      "sha": "93d65ee6aadbc917d312a39d9c98e3a9c5e097f6",
+      "message": "feat: make DebugPublisher's node argument as template type (#97)\n\n* Make DebugPublisher's node argument as template type\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\n\n* style(pre-commit): autofix\n\n---------\n\nSigned-off-by: Koichi Imai <koichi.imai.2@tier4.jp>\nCo-authored-by: pre-commit-ci[bot] <66853113+pre-commit-ci[bot]@users.noreply.github.com>",
+      "files_changed": 1,
+      "additions": 12,
+      "deletions": 6,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "bb933ecace34a90633594a5535e92c7285f53e93",
+          "filename": "autoware_utils_debug/include/autoware_utils_debug/debug_publisher.hpp",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 6,
+          "changes": 18,
+          "blob_url": "https://github.com/autowarefoundation/autoware_utils/blob/93d65ee6aadbc917d312a39d9c98e3a9c5e097f6/autoware_utils_debug%2Finclude%2Fautoware_utils_debug%2Fdebug_publisher.hpp",
+          "raw_url": "https://github.com/autowarefoundation/autoware_utils/raw/93d65ee6aadbc917d312a39d9c98e3a9c5e097f6/autoware_utils_debug%2Finclude%2Fautoware_utils_debug%2Fdebug_publisher.hpp",
+          "contents_url": "https://api.github.com/repos/autowarefoundation/autoware_utils/contents/autoware_utils_debug%2Finclude%2Fautoware_utils_debug%2Fdebug_publisher.hpp?ref=93d65ee6aadbc917d312a39d9c98e3a9c5e097f6",
+          "patch": "@@ -21,6 +21,7 @@\n #include <rclcpp/rclcpp.hpp>\n #include <rosidl_runtime_cpp/traits.hpp>\n \n+#include <any>\n #include <memory>\n #include <string>\n #include <unordered_map>\n@@ -42,21 +43,24 @@ T_msg to_debug_msg(const T & data, const rclcpp::Time & stamp)\n }\n }  // namespace debug_publisher\n \n-class DebugPublisher\n+template <typename NodeT = rclcpp::Node>\n+class BasicDebugPublisher\n {\n public:\n-  explicit DebugPublisher(rclcpp::Node * node, const char * ns) : node_(node), ns_(ns) {}\n+  explicit BasicDebugPublisher(NodeT * node, const char * ns) : node_(node), ns_(ns) {}\n \n   template <\n     class T,\n     std::enable_if_t<rosidl_generator_traits::is_message<T>::value, std::nullptr_t> = nullptr>\n   void publish(const std::string & name, const T & data, const rclcpp::QoS & qos = rclcpp::QoS(1))\n   {\n+    using PubPtr = decltype(node_->template create_publisher<T>(std::string{}, rclcpp::QoS(1)));\n+\n     if (pub_map_.count(name) == 0) {\n-      pub_map_[name] = node_->create_publisher<T>(std::string(ns_) + \"/\" + name, qos);\n+      pub_map_[name] = node_->template create_publisher<T>(std::string(ns_) + \"/\" + name, qos);\n     }\n \n-    std::dynamic_pointer_cast<rclcpp::Publisher<T>>(pub_map_.at(name))->publish(data);\n+    std::any_cast<PubPtr &>(pub_map_.at(name))->publish(data);\n   }\n \n   template <\n@@ -68,10 +72,12 @@ class DebugPublisher\n   }\n \n private:\n-  rclcpp::Node * node_;\n+  NodeT * node_;\n   const char * ns_;\n-  std::unordered_map<std::string, std::shared_ptr<rclcpp::PublisherBase>> pub_map_;\n+  std::unordered_map<std::string, std::any> pub_map_;\n };\n+\n+using DebugPublisher = BasicDebugPublisher<rclcpp::Node>;\n }  // namespace autoware_utils_debug\n \n #endif  // AUTOWARE_UTILS_DEBUG__DEBUG_PUBLISHER_HPP_"
         }
       ]
     }

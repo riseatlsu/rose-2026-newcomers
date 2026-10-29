@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:58:27Z",
+    "fetched_at": "2026-09-24T14:49:25Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "launch"
+    "repo": "launch",
+    "refreshed_at": "2026-09-24T14:49:25Z",
+    "refresh_note": "incrementally added 4 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -5697,6 +5699,306 @@
           "raw_url": "https://github.com/ros2/launch/raw/9e123a9cb9a63888b31ea7d37a2969892b3f49ce/launch_testing%2Fsetup.py",
           "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_testing%2Fsetup.py?ref=9e123a9cb9a63888b31ea7d37a2969892b3f49ce",
           "patch": "@@ -0,0 +1,26 @@\n+from setuptools import find_packages\n+from setuptools import setup\n+\n+setup(\n+    name='launch_testing',\n+    version='0.0.0',\n+    packages=find_packages(exclude=['test']),\n+    install_requires=['setuptools'],\n+    author='Esteve Fernandez',\n+    author_email='esteve@osrfoundation.org',\n+    maintainer='Esteve Fernandez',\n+    maintainer_email='esteve@osrfoundation.org',\n+    url='https://github.com/ros2/launch',\n+    download_url='https://github.com/ros2/launch/releases',\n+    keywords=['ROS'],\n+    classifiers=[\n+        'Intended Audience :: Developers',\n+        'License :: OSI Approved :: Apache Software License',\n+        'Programming Language :: Python',\n+        'Topic :: Software Development',\n+    ],\n+    description='Test the output of a process.',\n+    long_description='''\\\n+This package provides helper scripts for writing tests that use the ROS launch tool.''',\n+    license='Apache License, Version 2.0',\n+)"
+        }
+      ]
+    },
+    {
+      "author": "augustelalande",
+      "date": "2026-04-01T07:31:08Z",
+      "sha": "b51d67a0fb3c572a8255855ac73364ca53ed3691",
+      "message": "Correct typos (#961)\n\nSigned-off-by: augustelalande <auguste.lalande@gmail.com>",
+      "files_changed": 14,
+      "additions": 21,
+      "deletions": 21,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "a5b485d3146ee6b98c4c0701cdd92c894b3dab89",
+          "filename": "launch/launch/actions/execute_local.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Factions%2Fexecute_local.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Factions%2Fexecute_local.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch%2Flaunch%2Factions%2Fexecute_local.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -709,7 +709,7 @@ def execute(self, context: LaunchContext) -> None:\n             self.__shutdown_future = context.asyncio_loop.create_future()\n             self.__logger = launch.logging.get_logger(name)\n             if name is None:\n-                raise RuntimeError('Cannot get Ouput Loggers with None name')\n+                raise RuntimeError('Cannot get Output Loggers with None name')\n             if not isinstance(self.__output, dict):\n                 self.__stdout_logger, self.__stderr_logger = \\\n                     launch.logging.get_output_loggers("
+        },
+        {
+          "sha": "c74d062d8f635625c6b873fc6d31bdfc4840edda",
+          "filename": "launch/launch/actions/execute_process.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Factions%2Fexecute_process.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Factions%2Fexecute_process.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch%2Flaunch%2Factions%2Fexecute_process.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -409,8 +409,8 @@ def parse(\n \n         if 'additional_env' not in ignore:\n             # Conditions won't be allowed in the `env` tag.\n-            # If that feature is needed, `set_enviroment_variable` and\n-            # `unset_enviroment_variable` actions should be used.\n+            # If that feature is needed, `set_environment_variable` and\n+            # `unset_environment_variable` actions should be used.\n             env = entity.get_attr('env', data_type=List[Entity], optional=True)\n             if env is not None:\n                 kwargs['additional_env'] = {"
+        },
+        {
+          "sha": "0f70a3f0e11ad0df1053f7e24f9d088795ca3513",
+          "filename": "launch/launch/actions/for_loop.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Factions%2Ffor_loop.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Factions%2Ffor_loop.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch%2Flaunch%2Factions%2Ffor_loop.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -111,7 +111,7 @@ def generate_launch_description():\n                     - log_info:\n                         message: \"'$(for-var name)' id=$(for-var id)\"\n \n-    The above examples would ouput the following log messages by default:\n+    The above examples would output the following log messages by default:\n \n     .. code-block:: text\n \n@@ -306,7 +306,7 @@ def generate_launch_description():\n                     - log_info:\n                         message: i=$(index i)\n \n-    The above examples would ouput the following log messages by default:\n+    The above examples would output the following log messages by default:\n \n     .. code-block:: text\n "
+        },
+        {
+          "sha": "5cdf28d2d0ef2e27f485303d9086386f3655281a",
+          "filename": "launch/launch/launch_introspector.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Flaunch_introspector.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Flaunch_introspector.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch%2Flaunch%2Flaunch_introspector.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -32,9 +32,9 @@\n from .utilities import normalize_to_list_of_substitutions\n \n \n-def indent(lines: List[Text], indention: Text = '    ') -> List[Text]:\n+def indent(lines: List[Text], indentation: Text = '    ') -> List[Text]:\n     \"\"\"Indent a list of strings and return them.\"\"\"\n-    return ['{}{}'.format(indention, line) for line in lines]\n+    return ['{}{}'.format(indentation, line) for line in lines]\n \n \n def tree_like_indent(lines: List[Text]) -> List[Text]:"
+        },
+        {
+          "sha": "6b40544ca37fe92a14a4a714baf8b21140df1049",
+          "filename": "launch/launch/substitutions/environment_variable.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Fsubstitutions%2Fenvironment_variable.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Fsubstitutions%2Fenvironment_variable.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch%2Flaunch%2Fsubstitutions%2Fenvironment_variable.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -69,7 +69,7 @@ def __init__(\n     @classmethod\n     def parse(cls, data: Sequence[SomeSubstitutionsType]\n               ) -> Tuple[Type['EnvironmentVariable'], Dict[str, Any]]:\n-        \"\"\"Parse `EnviromentVariable` substitution.\"\"\"\n+        \"\"\"Parse `EnvironmentVariable` substitution.\"\"\"\n         if len(data) < 1 or len(data) > 2:\n             raise TypeError('env substitution expects 1 or 2 arguments')\n         kwargs = {'name': data[0]}"
+        },
+        {
+          "sha": "169ffe8bcc7175bb1c4cf43dcebcdb9caabfbc8e",
+          "filename": "launch/launch/substitutions/string_join_substitution.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Fsubstitutions%2Fstring_join_substitution.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Fsubstitutions%2Fstring_join_substitution.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch%2Flaunch%2Fsubstitutions%2Fstring_join_substitution.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -30,7 +30,7 @@ class StringJoinSubstitution(Substitution):\n \n     This takes in a list of string components as substitutions.\n     The substitutions for each string component are performed and concatenated,\n-    and then all string components are joined with a specified delimiter as seperation.\n+    and then all string components are joined with a specified delimiter as separation.\n \n     For example:\n \n@@ -76,7 +76,7 @@ def __init__(\n         Create a StringJoinSubstitution.\n \n         :param substitutions: the list of string component substitutions to join\n-        :param delimiter: the text inbetween two consecutive components (default no text)\n+        :param delimiter: the text in between two consecutive components (default no text)\n         \"\"\"\n         from ..utilities import normalize_to_list_of_substitutions\n "
+        },
+        {
+          "sha": "da6a503ad407f8fb759c934f41781f0dc9451869",
+          "filename": "launch/launch/utilities/type_utils.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Futilities%2Ftype_utils.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch%2Flaunch%2Futilities%2Ftype_utils.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch%2Flaunch%2Futilities%2Ftype_utils.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -349,7 +349,7 @@ def get_typed_value(\n \n \n # Unfortunately, mypy is unable to correctly infer that `is_substitution` can\n-# only return True when the passed tpe is either a substitution or a mixed\n+# only return True when the passed type is either a substitution or a mixed\n # list of strings and substitutions. Indeed, there is no way that I could find\n # using overloads to describe \"anything else than the above two types\".\n # Can be redone properly with TypeIs once mypy version 1.10+ is available on all platforms"
+        },
+        {
+          "sha": "6863950359d1fbe2d8b3ff4f4c6e912366b194a0",
+          "filename": "launch_testing/launch_testing/asserts/assert_sequential_output.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_testing%2Flaunch_testing%2Fasserts%2Fassert_sequential_output.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_testing%2Flaunch_testing%2Fasserts%2Fassert_sequential_output.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_testing%2Flaunch_testing%2Fasserts%2Fassert_sequential_output.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -69,7 +69,7 @@ def assertInStdout(self, msg):\n \n     def get_nearby_lines(self):\n \n-        # This works by concatinating a few of the process_io outputs that we received, then\n+        # This works by concatenating a few of the process_io outputs that we received, then\n         # searching forward and backward for two return-lines in each direction, then returning\n         # just that portion to give context about where a failure happened\n "
+        },
+        {
+          "sha": "9c5cbcc0f1559cf8c737a52e9eda1977035dc0b1",
+          "filename": "launch_testing/launch_testing/markers.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_testing%2Flaunch_testing%2Fmarkers.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_testing%2Flaunch_testing%2Fmarkers.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_testing%2Flaunch_testing%2Fmarkers.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -30,7 +30,7 @@ def retry_on_failure(*, times, delay=None):\n     \"\"\"\n     Mark a test case to be retried up to `times` on AssertionError.\n \n-    :param times: The number of times to rety the test.\n+    :param times: The number of times to retry the test.\n     :param delay: The time to wait between retries, in seconds.\n       A value of None will result in zero delay.\n     \"\"\""
+        },
+        {
+          "sha": "0e93a596e2fa90bbab7dc47768fec82c1a4e2aba",
+          "filename": "launch_testing/launch_testing/test_runner.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_testing%2Flaunch_testing%2Ftest_runner.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_testing%2Flaunch_testing%2Ftest_runner.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_testing%2Flaunch_testing%2Ftest_runner.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -225,7 +225,7 @@ def __init__(self,\n         \"\"\"\n         Create an LaunchTestRunner object.\n \n-        :param callable gen_launch_description_fn: A function that returns a ros2 LaunchDesription\n+        :param callable gen_launch_description_fn: A function that returns a ros2 LaunchDescription\n         for launching the processes under test.  This function should take a callable as a\n         parameter which will be called when the processes under test are ready for the test to\n         start"
+        },
+        {
+          "sha": "076e32554a3ed2a5dd8e804bf8c33d1cecb895fc",
+          "filename": "launch_testing/test/launch_testing/test_io_handler_and_assertions.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_testing%2Ftest%2Flaunch_testing%2Ftest_io_handler_and_assertions.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_testing%2Ftest%2Flaunch_testing%2Ftest_io_handler_and_assertions.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_testing%2Ftest%2Flaunch_testing%2Ftest_io_handler_and_assertions.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -106,7 +106,7 @@ def test_only_one_process_had_arguments(self):\n         matches = [t for t in text_lines if 'Called with arguments' in t]\n         print('Called with arguments: {}'.format(matches))\n \n-        # Two process have args, because thats how process names are passed down\n+        # Two process have args, because that's how process names are passed down\n         self.assertEqual(2, len(matches))\n \n         matches_extra = [t for t in matches if '--extra' in t]"
+        },
+        {
+          "sha": "5c65580219c45d94ab2737106161be4c837a70c8",
+          "filename": "launch_testing/test/launch_testing/test_resolve_process.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_testing%2Ftest%2Flaunch_testing%2Ftest_resolve_process.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_testing%2Ftest%2Flaunch_testing%2Ftest_resolve_process.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_testing%2Ftest%2Flaunch_testing%2Ftest_resolve_process.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -48,7 +48,7 @@ def test_unlaunched_process_lookup(self):\n                 process=lookup_obj\n             )\n \n-        # We'll get a good error mesasge here because there were no substitutions in\n+        # We'll get a good error message here because there were no substitutions in\n         # the execute process cmd - it's all text\n         self.assertIn('python -c', str(cm.exception))\n \n@@ -69,7 +69,7 @@ def test_backward_compatible_unlaunched_process_lookup(self):\n                 process=lookup_obj\n             )\n \n-        # We'll get a good error mesasge here because there were no substitutions in\n+        # We'll get a good error message here because there were no substitutions in\n         # the execute process cmd - it's all text\n         self.assertIn('python -c', str(cm.exception))\n "
+        },
+        {
+          "sha": "7072cd441cfe852cff1d7f5d881c57254ab87595",
+          "filename": "launch_xml/test/launch_xml/test_for_loop.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_xml%2Ftest%2Flaunch_xml%2Ftest_for_loop.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_xml%2Ftest%2Flaunch_xml%2Ftest_for_loop.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_xml%2Ftest%2Flaunch_xml%2Ftest_for_loop.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -57,7 +57,7 @@ def test_for_each():\n     #   2 OpaqueFunction\n     #   N user-defined entities\n     #   1 OpaqueFunction\n-    # = 3 + N entitites/iteration\n+    # = 3 + N entities/iteration\n     assert len(actions) == 3 * (3 + 1)\n     assert isinstance(actions[0], OpaqueFunction)\n     assert isinstance(actions[1], OpaqueFunction)\n@@ -128,7 +128,7 @@ def test_for_loop():\n     #   2 OpaqueFunction\n     #   N user-defined entities\n     #   1 OpaqueFunction\n-    # = 3 + N entitites/iteration\n+    # = 3 + N entities/iteration\n     assert len(actions_for_each) == 2 * (3 + 1)\n     assert isinstance(actions_for_each[0], OpaqueFunction)\n     assert isinstance(actions_for_each[1], OpaqueFunction)"
+        },
+        {
+          "sha": "d19b5245fcdc252d126df9cc2b4a18a3a64fded4",
+          "filename": "launch_yaml/test/launch_yaml/test_for_loop.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/launch/blob/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_yaml%2Ftest%2Flaunch_yaml%2Ftest_for_loop.py",
+          "raw_url": "https://github.com/ros2/launch/raw/b51d67a0fb3c572a8255855ac73364ca53ed3691/launch_yaml%2Ftest%2Flaunch_yaml%2Ftest_for_loop.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_yaml%2Ftest%2Flaunch_yaml%2Ftest_for_loop.py?ref=b51d67a0fb3c572a8255855ac73364ca53ed3691",
+          "patch": "@@ -57,7 +57,7 @@ def test_for_each():\n     #   2 OpaqueFunction\n     #   N user-defined entities\n     #   1 OpaqueFunction\n-    # = 3 + N entitites/iteration\n+    # = 3 + N entities/iteration\n     assert len(actions) == 3 * (3 + 1)\n     assert isinstance(actions[0], OpaqueFunction)\n     assert isinstance(actions[1], OpaqueFunction)\n@@ -132,7 +132,7 @@ def test_for_loop():\n     #   2 OpaqueFunction\n     #   N user-defined entities\n     #   1 OpaqueFunction\n-    # = 3 + N entitites/iteration\n+    # = 3 + N entities/iteration\n     assert len(actions_for_each) == 2 * (3 + 1)\n     assert isinstance(actions_for_each[0], OpaqueFunction)\n     assert isinstance(actions_for_each[1], OpaqueFunction)"
+        }
+      ]
+    },
+    {
+      "author": "wep21",
+      "date": "2026-03-24T15:51:15Z",
+      "sha": "40422a85d60055892ef720f2c72955deaa67b6d1",
+      "message": "fix: add get_launch_test_fixture_scope for pytest compatibility (#949)\n\n* fix: add get_launch_test_fixture_scope for pytest compatibility\n\nSigned-off-by: wep21 <daisuke.nishimatsu1021@gmail.com>\n\n* Use _pytest.fixtures.getfixturemarker()\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n* Remove now unused imports\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\n\n---------\n\nSigned-off-by: wep21 <daisuke.nishimatsu1021@gmail.com>\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\nCo-authored-by: Shane Loretz <sloretz@intrinsic.ai>",
+      "files_changed": 1,
+      "additions": 14,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "45b07534b39d578d4effb6946bca5c36ebaa5ec1",
+          "filename": "launch_pytest/launch_pytest/plugin.py",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 3,
+          "changes": 17,
+          "blob_url": "https://github.com/ros2/launch/blob/40422a85d60055892ef720f2c72955deaa67b6d1/launch_pytest%2Flaunch_pytest%2Fplugin.py",
+          "raw_url": "https://github.com/ros2/launch/raw/40422a85d60055892ef720f2c72955deaa67b6d1/launch_pytest%2Flaunch_pytest%2Fplugin.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_pytest%2Flaunch_pytest%2Fplugin.py?ref=40422a85d60055892ef720f2c72955deaa67b6d1",
+          "patch": "@@ -17,6 +17,7 @@\n import functools\n import inspect\n \n+from _pytest.fixtures import getfixturemarker\n from _pytest.outcomes import fail\n from _pytest.outcomes import skip\n \n@@ -169,6 +170,16 @@ def get_launch_test_fixturename(item):\n     return None if fixture is None else fixture.__name__\n \n \n+def get_launch_test_fixture_scope(fixture):\n+    \"\"\"Return launch fixture scope for multiple pytest fixture representations.\"\"\"\n+    fixture_marker = getfixturemarker(fixture)\n+    if fixture_marker is None:\n+        raise AttributeError(\n+            f'Unable to retrieve fixture scope from fixture {fixture!r}.'\n+        )\n+    return fixture_marker.scope\n+\n+\n def is_valid_test_item(obj):\n     \"\"\"Return true if obj is a valid launch test item.\"\"\"\n     return (\n@@ -236,7 +247,7 @@ def pytest_pycollect_makeitem(collector, name, obj):\n                 return [item]\n             fixture = get_launch_test_fixture(item)\n             fixturename = fixture.__name__\n-            scope = fixture._pytestfixturefunction.scope\n+            scope = get_launch_test_fixture_scope(fixture)\n             is_shutdown = has_shutdown_kwarg(item)\n             items = generate_test_items(\n                 collector, name, obj, fixturename, is_shutdown=is_shutdown, needs_renaming=False)\n@@ -264,7 +275,7 @@ def is_same_launch_test_fixture(left_item, right_item):\n         return False\n     if lfn is not rfn:\n         return False\n-    if lfn._pytestfixturefunction.scope == 'function':\n+    if get_launch_test_fixture_scope(lfn) == 'function':\n         return False\n     name = lfn.__name__\n \n@@ -331,7 +342,7 @@ def pytest_pyfunc_call(pyfuncitem):\n         return\n     shutdown_test = is_shutdown_test(pyfuncitem)\n     fixture = get_launch_test_fixture(pyfuncitem)\n-    scope = fixture._pytestfixturefunction.scope\n+    scope = get_launch_test_fixture_scope(fixture)\n     event_loop = pyfuncitem.funcargs['event_loop']\n     ls = pyfuncitem.funcargs['launch_service']\n     auto_shutdown = fixture._launch_pytest_fixture_options['auto_shutdown']"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-11-15T20:58:45Z",
+      "sha": "282fb0857659088145ceac85aa732d5538d3ce70",
+      "message": "Ensure that shutdown event is handled correctly (#154)\n\nThere is a potential race condition in bewteen when the shutdown event\r\nis emitted and the rest of the shutdown handling code.  This introduces\r\nan additional await to ensure that the event is emitted before\r\nproceeding.",
+      "files_changed": 2,
+      "additions": 17,
+      "deletions": 8,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "899a19426344dc6885121ccc30f1c5a050cbe937",
+          "filename": "launch/launch/launch_service.py",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 7,
+          "changes": 23,
+          "blob_url": "https://github.com/ros2/launch/blob/282fb0857659088145ceac85aa732d5538d3ce70/launch%2Flaunch%2Flaunch_service.py",
+          "raw_url": "https://github.com/ros2/launch/raw/282fb0857659088145ceac85aa732d5538d3ce70/launch%2Flaunch%2Flaunch_service.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch%2Flaunch%2Flaunch_service.py?ref=282fb0857659088145ceac85aa732d5538d3ce70",
+          "patch": "@@ -208,7 +208,9 @@ async def __run_loop(self) -> None:\n             # Check if we're idle, i.e. no on-going entities (actions) or events in the queue\n             is_idle = self._is_idle()  # self._entity_future_pairs is pruned here\n             if not self.__shutting_down and self.__shutdown_when_idle and is_idle:\n-                self._shutdown(reason='idle', due_to_sigint=False)\n+                coroutine = self._shutdown(reason='idle', due_to_sigint=False)\n+                await coroutine\n+                continue\n \n             if self.__loop_from_run_thread is None:\n                 raise RuntimeError('__loop_from_run_thread unexpectedly None')\n@@ -297,7 +299,8 @@ def _on_sigint(signum, frame):\n                 base_msg = 'user interrupted with ctrl-c (SIGINT)'\n                 if not sigint_received:\n                     _logger.warn(base_msg)\n-                    self._shutdown(reason='ctrl-c (SIGINT)', due_to_sigint=True)\n+                    ret = self._shutdown(reason='ctrl-c (SIGINT)', due_to_sigint=True)\n+                    assert ret is None, ret\n                     sigint_received = True\n                 else:\n                     _logger.warn('{} again, ignoring...'.format(base_msg))\n@@ -347,7 +350,8 @@ def _on_sigquit(signum, frame):\n                     _logger.debug(traceback.format_exc())\n                     _logger.error(msg)\n                     self.__return_code = 1\n-                    self._shutdown(reason=msg, due_to_sigint=False)\n+                    ret = self._shutdown(reason=msg, due_to_sigint=False, force_sync=True)\n+                    assert ret is None, ret\n                     # restart run loop to let it shutdown properly\n                     run_loop_task = self.__loop_from_run_thread.create_task(self.__run_loop())\n         finally:\n@@ -371,8 +375,9 @@ def __on_shutdown(self, event: Event, context: LaunchContext) -> Optional[SomeAc\n         self.__shutting_down = True\n         return None\n \n-    def _shutdown(self, *, reason, due_to_sigint):\n+    def _shutdown(self, *, reason, due_to_sigint, force_sync=False):\n         # Assumption is that this method is only called when running.\n+        retval = None\n         if not self.__shutting_down:\n             shutdown_event = Shutdown(reason=reason, due_to_sigint=due_to_sigint)\n             asyncio_event_loop = None\n@@ -382,14 +387,17 @@ def _shutdown(self, *, reason, due_to_sigint):\n                 # If no event loop is set for this thread, asyncio will raise an exception.\n                 # The exception type depends on the version of Python, so just catch both.\n                 pass\n-            if self.__loop_from_run_thread == asyncio_event_loop:\n+            if force_sync:\n+                self.__context.emit_event_sync(shutdown_event)\n+            elif self.__loop_from_run_thread == asyncio_event_loop:\n                 # If in the thread of the loop.\n-                self.__loop_from_run_thread.create_task(self.__context.emit_event(shutdown_event))\n+                retval = self.__context.emit_event(shutdown_event)\n             else:\n                 # Otherwise in a different thread, so use the thread-safe method.\n                 self.emit_event(shutdown_event)\n         self.__shutting_down = True\n         self.__context._set_is_shutdown(True)\n+        return retval\n \n     def shutdown(self) -> None:\n         \"\"\"\n@@ -403,4 +411,5 @@ def shutdown(self) -> None:\n         \"\"\"\n         with self.__loop_from_run_thread_lock:\n             if self.__loop_from_run_thread is not None:\n-                self._shutdown(reason='LaunchService.shutdown() called', due_to_sigint=False)\n+                ret = self._shutdown(reason='LaunchService.shutdown() called', due_to_sigint=False)\n+                assert ret is None, ret"
+        },
+        {
+          "sha": "fa0489738b6e75697936d2c0c0fdc9c535c09b41",
+          "filename": "test_launch_ros/test/test_launch_ros/actions/test_node.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/launch/blob/282fb0857659088145ceac85aa732d5538d3ce70/test_launch_ros%2Ftest%2Ftest_launch_ros%2Factions%2Ftest_node.py",
+          "raw_url": "https://github.com/ros2/launch/raw/282fb0857659088145ceac85aa732d5538d3ce70/test_launch_ros%2Ftest%2Ftest_launch_ros%2Factions%2Ftest_node.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/test_launch_ros%2Ftest%2Ftest_launch_ros%2Factions%2Ftest_node.py?ref=282fb0857659088145ceac85aa732d5538d3ce70",
+          "patch": "@@ -57,7 +57,7 @@ def _assert_type_error_creating_node(self, *, parameters=None, remappings=None):\n     def test_launch_invalid_node(self):\n         \"\"\"Test launching an invalid node.\"\"\"\n         node_action = launch_ros.actions.Node(\n-            package='nonexistent_package', node_executable='node', output='screen'),\n+            package='nonexistent_package', node_executable='node', output='screen')\n         self._assert_launch_errors([node_action])\n \n     def test_launch_node(self):"
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2015-12-17T00:57:24Z",
+      "sha": "7886a66af4fb32a19b68644f90e5c89e59d7f40f",
+      "message": "Merge pull request #19 from ros2/complete_matching\n\nComplete matching",
+      "files_changed": 4,
+      "additions": 107,
+      "deletions": 12,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "1dbd8fa3abf77a340b55481f26fe1cb5521ded95",
+          "filename": "launch_testing/launch_testing/__init__.py",
+          "status": "modified",
+          "additions": 14,
+          "deletions": 12,
+          "changes": 26,
+          "blob_url": "https://github.com/ros2/launch/blob/7886a66af4fb32a19b68644f90e5c89e59d7f40f/launch_testing%2Flaunch_testing%2F__init__.py",
+          "raw_url": "https://github.com/ros2/launch/raw/7886a66af4fb32a19b68644f90e5c89e59d7f40f/launch_testing%2Flaunch_testing%2F__init__.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_testing%2Flaunch_testing%2F__init__.py?ref=7886a66af4fb32a19b68644f90e5c89e59d7f40f",
+          "patch": "@@ -35,6 +35,7 @@ def __init__(\n         self.name = name\n         self.launch_descriptor = launch_descriptor\n         self.expected_lines = expected_lines\n+        self.expected_output = b'\\n'.join(self.expected_lines)\n         self.killed = False\n         self.left_over_stdout = b''\n         self.left_over_stderr = b''\n@@ -52,20 +53,21 @@ def on_stdout_lines(self, lines):\n             if any([line.startswith(prefix) for prefix in self.filtered_prefixes]):\n                 continue\n             self.stdout_data.write(line + b'\\n')\n-\n-            # Are we ready to quit?\n-            if self.regex_match:\n-                self.matched = re.match(self.expected_lines[0], line)\n-            else:\n+            if not self.regex_match and not self.matched:\n                 output_lines = self.stdout_data.getvalue().splitlines()\n                 self.matched = output_lines == self.expected_lines\n-            if self.matched:\n-                # We have enough output to compare; shut down my child\n-                for td in self.launch_descriptor.task_descriptors:\n-                    if td.name == self.name:\n-                        td.terminate()\n-                        self.killed = True\n-                        return\n+\n+        # Are we ready to quit?\n+        if self.regex_match and not self.matched:\n+            self.matched = re.search(self.expected_output, self.stdout_data.getvalue())\n+\n+        if self.matched:\n+            # We have enough output to compare; shut down my child\n+            for td in self.launch_descriptor.task_descriptors:\n+                if td.name == self.name:\n+                    td.terminate()\n+                    self.killed = True\n+                    return\n \n     def on_stderr_lines(self, lines):\n         self.stderr_data.write(lines)"
+        },
+        {
+          "sha": "4f5894c27f8ce049fdc4d3d8ea6a887ad20876b9",
+          "filename": "launch_testing/setup.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/launch/blob/7886a66af4fb32a19b68644f90e5c89e59d7f40f/launch_testing%2Fsetup.py",
+          "raw_url": "https://github.com/ros2/launch/raw/7886a66af4fb32a19b68644f90e5c89e59d7f40f/launch_testing%2Fsetup.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_testing%2Fsetup.py?ref=7886a66af4fb32a19b68644f90e5c89e59d7f40f",
+          "patch": "@@ -23,4 +23,5 @@\n     long_description='''\\\n This package provides helper scripts for writing tests that use the ROS launch tool.''',\n     license='Apache License, Version 2.0',\n+    test_suite='test',\n )"
+        },
+        {
+          "sha": "b82e8b293404da21b85ab8c42711bcd1805e0ebe",
+          "filename": "launch_testing/test/matching.py",
+          "status": "added",
+          "additions": 26,
+          "deletions": 0,
+          "changes": 26,
+          "blob_url": "https://github.com/ros2/launch/blob/7886a66af4fb32a19b68644f90e5c89e59d7f40f/launch_testing%2Ftest%2Fmatching.py",
+          "raw_url": "https://github.com/ros2/launch/raw/7886a66af4fb32a19b68644f90e5c89e59d7f40f/launch_testing%2Ftest%2Fmatching.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_testing%2Ftest%2Fmatching.py?ref=7886a66af4fb32a19b68644f90e5c89e59d7f40f",
+          "patch": "@@ -0,0 +1,26 @@\n+#!/usr/bin/env python3\n+\n+# Copyright 2015 Open Source Robotics Foundation, Inc.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+import sys\n+\n+\n+def main():\n+    print(\"this is line 1\", file=sys.stdout)\n+    print(\"this is line b\", file=sys.stdout)\n+    return 0\n+\n+if __name__ == '__main__':\n+    sys.exit(main())"
+        },
+        {
+          "sha": "9fce64c9d4ee52aff00549f9167c490fa2086e62",
+          "filename": "launch_testing/test/test_matching.py",
+          "status": "added",
+          "additions": 66,
+          "deletions": 0,
+          "changes": 66,
+          "blob_url": "https://github.com/ros2/launch/blob/7886a66af4fb32a19b68644f90e5c89e59d7f40f/launch_testing%2Ftest%2Ftest_matching.py",
+          "raw_url": "https://github.com/ros2/launch/raw/7886a66af4fb32a19b68644f90e5c89e59d7f40f/launch_testing%2Ftest%2Ftest_matching.py",
+          "contents_url": "https://api.github.com/repos/ros2/launch/contents/launch_testing%2Ftest%2Ftest_matching.py?ref=7886a66af4fb32a19b68644f90e5c89e59d7f40f",
+          "patch": "@@ -0,0 +1,66 @@\n+# Copyright 2015 Open Source Robotics Foundation, Inc.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+import os\n+import sys\n+import tempfile\n+from launch import LaunchDescriptor\n+from launch.exit_handler import ignore_exit_handler\n+from launch.launcher import DefaultLauncher\n+from launch_testing import create_handler\n+\n+\n+def test_matching():\n+    output_handlers = []\n+\n+    launch_descriptor = LaunchDescriptor()\n+\n+    # This temporary directory and files contained in it will be deleted when the process ends.\n+    tempdir = tempfile.mkdtemp()\n+    output_file = tempdir + os.sep + \"testfile\"\n+    full_output_file = output_file + \".regex\"\n+    with open(full_output_file, 'w+') as f:\n+        f.write('this is line \\d\\nthis is line [a-z]')\n+\n+    name = \"test_executable_0\"\n+\n+    handler = create_handler(name, launch_descriptor, output_file)\n+\n+    assert handler, 'Cannot find appropriate handler for %s' % output_file\n+\n+    output_handlers.append(handler)\n+\n+    executable_command = [\n+        sys.executable,\n+        os.path.join(os.path.abspath(os.path.dirname(__file__)), 'matching.py')]\n+\n+    launch_descriptor.add_process(\n+        cmd=executable_command,\n+        name=name,\n+        exit_handler=ignore_exit_handler,\n+        output_handlers=output_handlers)\n+\n+    launcher = DefaultLauncher()\n+    launcher.add_launch_descriptor(launch_descriptor)\n+    rc = launcher.launch()\n+\n+    assert rc == 0, \\\n+        \"The launch file failed with exit code '\" + str(rc) + \"'. \"\n+\n+    for handler in output_handlers:\n+        handler.check()\n+\n+\n+if __name__ == '__main__':\n+    test_matching()"
         }
       ]
     }

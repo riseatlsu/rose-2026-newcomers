@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:39:16Z",
+    "fetched_at": "2026-09-24T14:52:34Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-planning",
-    "repo": "navigation_msgs"
+    "repo": "navigation_msgs",
+    "refreshed_at": "2026-09-24T14:52:34Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -831,6 +833,66 @@
           "raw_url": "https://github.com/ros-planning/navigation_msgs/raw/98cb208916a9f69e78affef3a9306a94cae9588c/stack.xml",
           "contents_url": "https://api.github.com/repos/ros-planning/navigation_msgs/contents/stack.xml?ref=98cb208916a9f69e78affef3a9306a94cae9588c",
           "patch": "@@ -1,15 +0,0 @@\n-<stack>\n-  <version>0.0.1</version>\n-  <description brief=\"map_msgs\">\n-  \n-    This unary stack defines messages commonly used in mapping packages.\n-  \n-  </description>\n-  <author>Stéphane Magnenat</author>\n-  <license>BSD</license>  \n-  <review status=\"unreviewed\" notes=\"\"/>\n-  <url>http://ros.org/wiki/map_msgs</url>\n-  <depend stack=\"common_msgs\" />\n-  <depend stack=\"ros_comm\" />\n-\n-</stack>"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-09-30T18:19:35Z",
+      "sha": "fe880e99d993e9d4dfbf37f00d839d32994610e1",
+      "message": "2.0.2",
+      "files_changed": 4,
+      "additions": 10,
+      "deletions": 2,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "4b5e7e774848b9b88fb8ad8fe61b9606173dec49",
+          "filename": "map_msgs/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros-planning/navigation_msgs/blob/fe880e99d993e9d4dfbf37f00d839d32994610e1/map_msgs%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-planning/navigation_msgs/raw/fe880e99d993e9d4dfbf37f00d839d32994610e1/map_msgs%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-planning/navigation_msgs/contents/map_msgs%2FCHANGELOG.rst?ref=fe880e99d993e9d4dfbf37f00d839d32994610e1",
+          "patch": "@@ -2,6 +2,9 @@\n Changelog for package map_msgs\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+2.0.2 (2019-09-30)\n+------------------\n+\n 2.0.1 (2019-04-19)\n ------------------\n * Changed cmake code to use ``add_compile_options`` instead of setting only cxx flags."
+        },
+        {
+          "sha": "1be66cf5351d4155388944980748bbcd7fa2173a",
+          "filename": "map_msgs/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-planning/navigation_msgs/blob/fe880e99d993e9d4dfbf37f00d839d32994610e1/map_msgs%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-planning/navigation_msgs/raw/fe880e99d993e9d4dfbf37f00d839d32994610e1/map_msgs%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-planning/navigation_msgs/contents/map_msgs%2Fpackage.xml?ref=fe880e99d993e9d4dfbf37f00d839d32994610e1",
+          "patch": "@@ -4,7 +4,7 @@\n     schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"3\">\n     <name>map_msgs</name>\n-    <version>2.0.1</version>\n+    <version>2.0.2</version>\n     <description>\n         This package defines messages commonly used in mapping packages.\n     </description>"
+        },
+        {
+          "sha": "806cae26e73bd3a35ff14d82371528d0e95d3e68",
+          "filename": "move_base_msgs/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-planning/navigation_msgs/blob/fe880e99d993e9d4dfbf37f00d839d32994610e1/move_base_msgs%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-planning/navigation_msgs/raw/fe880e99d993e9d4dfbf37f00d839d32994610e1/move_base_msgs%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-planning/navigation_msgs/contents/move_base_msgs%2FCHANGELOG.rst?ref=fe880e99d993e9d4dfbf37f00d839d32994610e1",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package move_base_msgs\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+2.0.2 (2019-09-30)\n+------------------\n+* port move_base_msgs to ROS2 actions (`#10 <https://github.com/ros-planning/navigation_msgs/issues/10>`_)\n+* Contributors: Steven Macenski\n+\n 2.0.0 (2018-06-27)\n ------------------\n * Contributors: William Woodall"
+        },
+        {
+          "sha": "990823a84952a2b4dda4e7824ee07bf89b494432",
+          "filename": "move_base_msgs/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-planning/navigation_msgs/blob/fe880e99d993e9d4dfbf37f00d839d32994610e1/move_base_msgs%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-planning/navigation_msgs/raw/fe880e99d993e9d4dfbf37f00d839d32994610e1/move_base_msgs%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-planning/navigation_msgs/contents/move_base_msgs%2Fpackage.xml?ref=fe880e99d993e9d4dfbf37f00d839d32994610e1",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format3.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"3\">\n     <name>move_base_msgs</name>\n-    <version>2.0.0</version>\n+    <version>2.0.2</version>\n     <description>\n \n         Holds the action description and relevant messages for the move_base package."
         }
       ]
     }

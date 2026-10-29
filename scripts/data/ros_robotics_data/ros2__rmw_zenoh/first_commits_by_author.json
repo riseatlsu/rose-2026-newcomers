@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:55:59Z",
+    "fetched_at": "2026-09-24T14:50:42Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rmw_zenoh"
+    "repo": "rmw_zenoh",
+    "refreshed_at": "2026-09-24T14:50:42Z",
+    "refresh_note": "incrementally added 4 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1396,6 +1398,114 @@
           "raw_url": "https://github.com/ros2/rmw_zenoh/raw/08da489b448a38c6d16c16e0d0e74b24f3a2ca0b/zenoh_ament%2Fpackage.xml",
           "contents_url": "https://api.github.com/repos/ros2/rmw_zenoh/contents/zenoh_ament%2Fpackage.xml?ref=08da489b448a38c6d16c16e0d0e74b24f3a2ca0b",
           "patch": "@@ -0,0 +1,15 @@\n+<?xml version=\"1.0\"?>\n+<?xml-model href=\"http://download.ros.org/schema/package_format3.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n+<package format=\"3\">\n+  <name>zenoh_ament</name>\n+  <version>0.0.0</version>\n+  <description>Ament wrapper package for the zenoh-net ffi</description>\n+  <maintainer email=\"brandon@osrfoundation.org\">Brandon Ong</maintainer>\n+  <license>Apache License 2.0</license>\n+\n+  <buildtool_depend>ament_cmake</buildtool_depend>\n+\n+  <export>\n+    <build_type>ament_cmake</build_type>\n+  </export>\n+</package>"
+        }
+      ]
+    },
+    {
+      "author": "sloretz",
+      "date": "2026-04-05T08:59:22Z",
+      "sha": "860546a412e08735c2fa1b85fe322011a1f54fb7",
+      "message": "Build against rust >= 1.75 for ROS Lyrical (#945)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\nSigned-off-by: Julien Enoch <julien.e@zettascale.tech>\nCo-authored-by: Julien Enoch <julien.e@zettascale.tech>",
+      "files_changed": 2,
+      "additions": 42,
+      "deletions": 24,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "45ffa4463ffb3fc5df4a2cfe8a0a20b201be4d29",
+          "filename": "zenoh_cpp_vendor/CMakeLists.txt",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 24,
+          "changes": 40,
+          "blob_url": "https://github.com/ros2/rmw_zenoh/blob/860546a412e08735c2fa1b85fe322011a1f54fb7/zenoh_cpp_vendor%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rmw_zenoh/raw/860546a412e08735c2fa1b85fe322011a1f54fb7/zenoh_cpp_vendor%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_zenoh/contents/zenoh_cpp_vendor%2FCMakeLists.txt?ref=860546a412e08735c2fa1b85fe322011a1f54fb7",
+          "patch": "@@ -25,36 +25,28 @@ else()\n   # latter is a list separater in cmake and hence the string will be split into two when expanded.\n   set(ZENOHC_CARGO_FLAGS \"--features=shared-memory zenoh/transport_serial\")\n \n-  # Set VCS_VERSION to 1.8.0 commits of zenoh/zenoh-c/zenoh-cpp to benefit from:\n-  # * Query cancellation\n-  #   - https://github.com/eclipse-zenoh/zenoh/pull/2223\n-  #   - https://github.com/eclipse-zenoh/zenoh-c/pull/1134\n-  #   - https://github.com/eclipse-zenoh/zenoh-cpp/pull/663\n-  # * Access to transport optimization SHM provider\n-  #   - https://github.com/eclipse-zenoh/zenoh/pull/2221\n-  #   - https://github.com/eclipse-zenoh/zenoh-c/pull/1132\n-  #   - https://github.com/eclipse-zenoh/zenoh-cpp/pull/654\n-  # * Metrics per key (requires to add \"zenoh/stats\" feature to ZENOHC_CARGO_FLAGS for build)\n-  #   - https://github.com/eclipse-zenoh/zenoh/pull/2284\n-  # * Add support for TOML configuration files:\n-  #   - https://github.com/eclipse-zenoh/zenoh/pull/2364\n-  # * Fix handling wrapping of sequence numbers in advanced pub/sub\n-  #   - https://github.com/eclipse-zenoh/zenoh/pull/2318\n-  # * Fix bugs in gossip scouting:\n-  #   - https://github.com/eclipse-zenoh/zenoh/pull/2347\n-  # * Fix liveliness token memory leak:\n-  #   - https://github.com/eclipse-zenoh/zenoh/pull/2357\n-  # * Fixes for TLS:\n-  #   - https://github.com/eclipse-zenoh/zenoh/pull/2401\n-  #   - https://github.com/eclipse-zenoh/zenoh/pull/2432\n+  include(get_cargo_version.cmake)\n+  get_cargo_version()\n+\n+  # By default, use commit id corresponding to zenoh-c 1.8.0 + https://github.com/eclipse-zenoh/zenoh/pull/2493\n+  # See https://github.com/eclipse-zenoh/zenoh-c/blob/c1a477d3f5efc3abc0f0cf95e0773225d00dea3b/Cargo.lock#L4229\n+  # pointing to zenoh https://github.com/eclipse-zenoh/zenoh/commit/69b410e705e94531902a41a51b74d0c7b098264c\n+  set(zenoh_c_commit c1a477d3f5efc3abc0f0cf95e0773225d00dea3b)\n+\n+  # If Rust version below Zenoh MSRV (currently 1.88), use equivalent commit from branch ROS/rust-1.75\n+  # See https://github.com/eclipse-zenoh/zenoh-c/blob/0e3ec084142382096d09f7fc2ad59385998b92e6/Cargo.lock#L4237\n+  # pointing to zenoh https://github.com/eclipse-zenoh/zenoh/commit/f27282e78c6e42e04249349049fa68cfbc941369\n+  if(CARGO_VERSION VERSION_GREATER_EQUAL \"1.75\" AND CARGO_VERSION VERSION_LESS \"1.88\")\n+    set(zenoh_c_commit 0e3ec084142382096d09f7fc2ad59385998b92e6)\n+  endif()\n+\n   ament_vendor(zenoh_c_vendor\n     VCS_URL https://github.com/eclipse-zenoh/zenoh-c.git\n-    VCS_VERSION c1a477d3f5efc3abc0f0cf95e0773225d00dea3b\n+    VCS_VERSION ${zenoh_c_commit}\n     CMAKE_ARGS\n       \"-DZENOHC_CARGO_FLAGS=${ZENOHC_CARGO_FLAGS}\"\n       \"-DZENOHC_BUILD_WITH_UNSTABLE_API=TRUE\"\n       \"-DZENOHC_CUSTOM_TARGET=${ZENOHC_CUSTOM_TARGET}\"\n-      \"-DZENOHC_MSRV_1_75=TRUE\"\n   )\n \n   ament_vendor(zenoh_cpp_vendor"
+        },
+        {
+          "sha": "b18b2e58e73e9d512be6003269b50373df53a188",
+          "filename": "zenoh_cpp_vendor/get_cargo_version.cmake",
+          "status": "added",
+          "additions": 26,
+          "deletions": 0,
+          "changes": 26,
+          "blob_url": "https://github.com/ros2/rmw_zenoh/blob/860546a412e08735c2fa1b85fe322011a1f54fb7/zenoh_cpp_vendor%2Fget_cargo_version.cmake",
+          "raw_url": "https://github.com/ros2/rmw_zenoh/raw/860546a412e08735c2fa1b85fe322011a1f54fb7/zenoh_cpp_vendor%2Fget_cargo_version.cmake",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_zenoh/contents/zenoh_cpp_vendor%2Fget_cargo_version.cmake?ref=860546a412e08735c2fa1b85fe322011a1f54fb7",
+          "patch": "@@ -0,0 +1,26 @@\n+# Function: get_cargo_version\n+# Sets the CARGO_VERSION variable in the parent scope (e.g., \"1.75.0\")\n+function(get_cargo_version)\n+    find_program(CARGO_EXECUTABLE cargo)\n+\n+    if(NOT CARGO_EXECUTABLE)\n+        message(WARNING \"Cargo executable not found. CARGO_VERSION will be unset.\")\n+        set(CARGO_VERSION \"NOTFOUND\" PARENT_SCOPE)\n+        return()\n+    endif()\n+\n+    execute_process(\n+        COMMAND ${CARGO_EXECUTABLE} --version\n+        OUTPUT_VARIABLE CARGO_VERSION_RAW\n+        ERROR_QUIET\n+        OUTPUT_STRIP_TRAILING_WHITESPACE\n+    )\n+\n+    # Regex captures the standard 'cargo X.Y.Z' format\n+    if(CARGO_VERSION_RAW MATCHES \"cargo ([0-9]+\\\\.[0-9]+\\\\.[0-9]+)\")\n+        set(CARGO_VERSION \"${CMAKE_MATCH_1}\" PARENT_SCOPE)\n+    else()\n+        message(WARNING \"Could not parse Cargo version from string: ${CARGO_VERSION_RAW}\")\n+        set(CARGO_VERSION \"UNKNOWN\" PARENT_SCOPE)\n+    endif()\n+endfunction()"
+        }
+      ]
+    },
+    {
+      "author": "haudren-woven",
+      "date": "2026-04-05T20:55:05Z",
+      "sha": "ea35231f504724624a8762a4c124b3f83d447846",
+      "message": "Don't hold both locks when processing event data (#937)\n\n* Don't hold both locks when processing event data\n\nFixes #921. A deadlock can happen due to two code paths acquiring both\nlocks in opposite order. The simplest fix is to take the locks in\nsequence, but not at the same time.\n\nSigned-off-by: herve.audren@woven.toyota",
+      "files_changed": 1,
+      "additions": 11,
+      "deletions": 5,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "0256f3e42e46a08153239d49410f7e7537b9cd08",
+          "filename": "rmw_zenoh_cpp/src/detail/event.cpp",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 5,
+          "changes": 16,
+          "blob_url": "https://github.com/ros2/rmw_zenoh/blob/ea35231f504724624a8762a4c124b3f83d447846/rmw_zenoh_cpp%2Fsrc%2Fdetail%2Fevent.cpp",
+          "raw_url": "https://github.com/ros2/rmw_zenoh/raw/ea35231f504724624a8762a4c124b3f83d447846/rmw_zenoh_cpp%2Fsrc%2Fdetail%2Fevent.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_zenoh/contents/rmw_zenoh_cpp%2Fsrc%2Fdetail%2Fevent.cpp?ref=ea35231f504724624a8762a4c124b3f83d447846",
+          "patch": "@@ -252,11 +252,17 @@ void EventsManager::notify_event(rmw_zenoh_event_type_t event_id)\n     return;\n   }\n \n-  std::lock_guard<std::mutex> lock(event_condition_mutex_);\n-  if (wait_set_data_[event_id] != nullptr) {\n-    std::lock_guard<std::mutex> wait_set_lock(wait_set_data_[event_id]->condition_mutex);\n-    wait_set_data_[event_id]->triggered = true;\n-    wait_set_data_[event_id]->condition_variable.notify_one();\n+  /* Make sure to not lock both event_mutex_ and event_condition_mutex_ at the same time to avoid\n+   * deadlocks with rmw_wait */\n+  rmw_wait_set_data_t * wait_set_data = nullptr;\n+  {\n+    std::lock_guard<std::mutex> lock(event_condition_mutex_);\n+    wait_set_data = wait_set_data_[event_id];\n+  }\n+  if (wait_set_data != nullptr) {\n+    std::lock_guard<std::mutex> wait_set_lock(wait_set_data->condition_mutex);\n+    wait_set_data->triggered = true;\n+    wait_set_data->condition_variable.notify_one();\n   }\n }\n }  // namespace rmw_zenoh_cpp"
+        }
+      ]
+    },
+    {
+      "author": "Nibanovic",
+      "date": "2026-03-13T14:16:33Z",
+      "sha": "944a8715f5af6f58e74e318d31510409f69a5e6e",
+      "message": "Catch `PackageNotFoundError` during default config uri loading to prevent crash (#915)",
+      "files_changed": 1,
+      "additions": 15,
+      "deletions": 5,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "796706abc62511e757747163805720fc7ef08ce7",
+          "filename": "rmw_zenoh_cpp/src/detail/zenoh_config.cpp",
+          "status": "modified",
+          "additions": 15,
+          "deletions": 5,
+          "changes": 20,
+          "blob_url": "https://github.com/ros2/rmw_zenoh/blob/944a8715f5af6f58e74e318d31510409f69a5e6e/rmw_zenoh_cpp%2Fsrc%2Fdetail%2Fzenoh_config.cpp",
+          "raw_url": "https://github.com/ros2/rmw_zenoh/raw/944a8715f5af6f58e74e318d31510409f69a5e6e/rmw_zenoh_cpp%2Fsrc%2Fdetail%2Fzenoh_config.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_zenoh/contents/rmw_zenoh_cpp%2Fsrc%2Fdetail%2Fzenoh_config.cpp?ref=944a8715f5af6f58e74e318d31510409f69a5e6e",
+          "patch": "@@ -26,6 +26,7 @@\n #include \"logging_macros.hpp\"\n \n #include <ament_index_cpp/get_package_share_path.hpp>\n+#include <ament_index_cpp/get_package_prefix.hpp> /* for PackageNotFoundError */\n #include <rmw/impl/cpp/macros.hpp>\n \n ///=============================================================================\n@@ -119,12 +120,21 @@ std::optional<zenoh::Config> get_z_config(const ConfigurableEntity & entity)\n       \"rmw_zenoh_cpp\", \"get_z_config called with invalid ConfigurableEntity.\");\n     return std::nullopt;\n   }\n-  // Get the absolute path to the default configuration file.\n-  std::filesystem::path path_to_config_folder =\n-    ament_index_cpp::get_package_share_path(\"rmw_zenoh_cpp\") / \"config\";\n \n-  const std::filesystem::path default_config_path =\n-    path_to_config_folder / envar_map_it->second.second;\n+  std::filesystem::path default_config_path;\n+\n+  try {\n+    // Get the absolute path to the default configuration file.\n+    std::filesystem::path path_to_config_folder =\n+      ament_index_cpp::get_package_share_path(\"rmw_zenoh_cpp\") / \"config\";\n+\n+    default_config_path = path_to_config_folder / envar_map_it->second.second;\n+  } catch (const ament_index_cpp::PackageNotFoundError & e) {\n+    RMW_ZENOH_LOG_WARN_NAMED(\n+      \"rmw_zenoh_cpp\",\n+      \"Failed to find rmw_zenoh_cpp package in ament_index (%s). \"\n+      \"Relying on 'ZENOH_*_CONFIG_URI' ENV vars.\", e.what());\n+  }\n \n   return _get_z_config(envar_map_it->second.first, default_config_path);\n }"
+        }
+      ]
+    },
+    {
+      "author": "romainreignier",
+      "date": "2026-03-11T22:42:30Z",
+      "sha": "7df1400c6bf1a2649b379a0d0fd5d5b42fef48dd",
+      "message": "Fix the domain id in the liveliness token examples of the design doc (#925)\n\nChecked on real system.",
+      "files_changed": 1,
+      "additions": 5,
+      "deletions": 5,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "f3b127990f4b4074ae632451c231086a44fb3594",
+          "filename": "docs/design.md",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5,
+          "changes": 10,
+          "blob_url": "https://github.com/ros2/rmw_zenoh/blob/7df1400c6bf1a2649b379a0d0fd5d5b42fef48dd/docs%2Fdesign.md",
+          "raw_url": "https://github.com/ros2/rmw_zenoh/raw/7df1400c6bf1a2649b379a0d0fd5d5b42fef48dd/docs%2Fdesign.md",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_zenoh/contents/docs%2Fdesign.md?ref=7df1400c6bf1a2649b379a0d0fd5d5b42fef48dd",
+          "patch": "@@ -215,31 +215,31 @@ Examples using the demo_nodes_cpp package:\n * `listener` node (with `ROS_DOMAIN_ID=0` by default):\n \n   ```text\n-  @ros2_lv/2/aac3178e146ba6f1fc6e6a4085e77f21/0/0/NN/%/%/listener\n+  @ros2_lv/0/aac3178e146ba6f1fc6e6a4085e77f21/0/0/NN/%/%/listener\n   ```\n \n * `listener` node's subscription on `chatter` topic:\n \n   ```text\n-  @ros2_lv/2/aac3178e146ba6f1fc6e6a4085e77f21/0/10/MS/%/%/listener/%chatter/std_msgs::msg::dds_::String_/RIHS01_df668c740482bbd48fb39d76a70dfd4bd59db1288021743503259e948f6b1a18/::,10:,:,:,,\n+  @ros2_lv/0/aac3178e146ba6f1fc6e6a4085e77f21/0/10/MS/%/%/listener/%chatter/std_msgs::msg::dds_::String_/RIHS01_df668c740482bbd48fb39d76a70dfd4bd59db1288021743503259e948f6b1a18/::,10:,:,:,,\n   ```\n \n * `talker` node's publisher on `chatter` topic:\n \n   ```text\n-  @ros2_lv/2/8b20917502ee955ac4476e0266340d5c/0/10/MP/%/%/talker/%chatter/std_msgs::msg::dds_::String_/RIHS01_df668c740482bbd48fb39d76a70dfd4bd59db1288021743503259e948f6b1a18/::,7:,:,:,,\n+  @ros2_lv/0/8b20917502ee955ac4476e0266340d5c/0/10/MP/%/%/talker/%chatter/std_msgs::msg::dds_::String_/RIHS01_df668c740482bbd48fb39d76a70dfd4bd59db1288021743503259e948f6b1a18/::,7:,:,:,,\n   ```\n \n * `add_two_ints_server` node's service server:\n \n   ```text\n-  @ros2_lv/2/f9980ee0495eaafb3e38f0d19e2eae12/0/10/SS/%/%/add_two_ints_server/%add_two_ints/example_interfaces::srv::dds_::AddTwoInts_/RIHS01_e118de6bf5eeb66a2491b5bda11202e7b68f198d6f67922cf30364858239c81a/::,10:,:,:,,\n+  @ros2_lv/0/f9980ee0495eaafb3e38f0d19e2eae12/0/10/SS/%/%/add_two_ints_server/%add_two_ints/example_interfaces::srv::dds_::AddTwoInts_/RIHS01_e118de6bf5eeb66a2491b5bda11202e7b68f198d6f67922cf30364858239c81a/::,10:,:,:,,\n   ```\n \n * `add_two_ints_client` node's service client:\n \n   ```text\n-  @ros2_lv/2/e1dc8d1b45ae8717fce78689cc655685/0/10/SC/%/%/add_two_ints_client/%add_two_ints/example_interfaces::srv::dds_::AddTwoInts_/RIHS01_e118de6bf5eeb66a2491b5bda11202e7b68f198d6f67922cf30364858239c81a/::,10:,:,:,,\n+  @ros2_lv/0/e1dc8d1b45ae8717fce78689cc655685/0/10/SC/%/%/add_two_ints_client/%add_two_ints/example_interfaces::srv::dds_::AddTwoInts_/RIHS01_e118de6bf5eeb66a2491b5bda11202e7b68f198d6f67922cf30364858239c81a/::,10:,:,:,,\n   ```\n \n "
         }
       ]
     }

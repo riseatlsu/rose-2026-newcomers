@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:43:41Z",
+    "fetched_at": "2026-10-12T15:07:40Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros-perception",
@@ -8,6 +8,626 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4788533009,
+      "number": 1199,
+      "state": "closed",
+      "title": "Use supported NumPy bytes and ROS logger APIs in calibration",
+      "created_at": "2026-10-08T14:44:43Z",
+      "closed_at": "2026-10-09T13:08:14Z",
+      "merged_at": null,
+      "user": "huhumeng2"
+    },
+    {
+      "id": 4287651955,
+      "number": 1197,
+      "state": "closed",
+      "title": "[camera_calibration] Avoid duplicate shutdown after Commit",
+      "created_at": "2026-08-15T20:34:39Z",
+      "closed_at": "2026-08-27T08:37:41Z",
+      "merged_at": "2026-08-27T08:37:41Z",
+      "user": "fallenmi"
+    },
+    {
+      "id": 4085579818,
+      "number": 1196,
+      "state": "closed",
+      "title": "Export image_publisher symbols on Windows",
+      "created_at": "2026-07-19T10:51:48Z",
+      "closed_at": "2026-07-20T10:27:18Z",
+      "merged_at": "2026-07-20T10:27:18Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085213484,
+      "number": 1195,
+      "state": "closed",
+      "title": "Require Eigen3 in depth_image_proc",
+      "created_at": "2026-07-19T08:09:25Z",
+      "closed_at": "2026-07-20T10:26:08Z",
+      "merged_at": "2026-07-20T10:26:08Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085056074,
+      "number": 1194,
+      "state": "closed",
+      "title": "Export image_view symbols on Windows",
+      "created_at": "2026-07-19T07:04:57Z",
+      "closed_at": "2026-07-20T10:25:51Z",
+      "merged_at": "2026-07-20T10:25:51Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085055980,
+      "number": 1193,
+      "state": "closed",
+      "title": "Export image_proc symbols on Windows",
+      "created_at": "2026-07-19T07:04:54Z",
+      "closed_at": "2026-07-20T09:45:23Z",
+      "merged_at": "2026-07-20T09:45:23Z",
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4028522912,
+      "number": 1192,
+      "state": "closed",
+      "title": "Replace tests_require with extras_require",
+      "created_at": "2026-07-10T10:08:07Z",
+      "closed_at": "2026-08-26T17:43:21Z",
+      "merged_at": "2026-08-26T17:43:21Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3825382823,
+      "number": 1191,
+      "state": "closed",
+      "title": "Updated CMake minimum version (backport #1181)",
+      "created_at": "2026-06-08T17:10:31Z",
+      "closed_at": "2026-06-08T17:17:37Z",
+      "merged_at": "2026-06-08T17:17:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3825382204,
+      "number": 1190,
+      "state": "closed",
+      "title": "Updated CMake minimum version (backport #1181)",
+      "created_at": "2026-06-08T17:10:25Z",
+      "closed_at": "2026-06-08T17:17:31Z",
+      "merged_at": "2026-06-08T17:17:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3812390747,
+      "number": 1189,
+      "state": "closed",
+      "title": "Remove Inactive Maintainer (backport #1184)",
+      "created_at": "2026-06-05T19:32:43Z",
+      "closed_at": "2026-06-05T19:36:46Z",
+      "merged_at": "2026-06-05T19:36:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3812390242,
+      "number": 1188,
+      "state": "closed",
+      "title": "Remove Inactive Maintainer (backport #1184)",
+      "created_at": "2026-06-05T19:32:38Z",
+      "closed_at": "2026-06-05T19:36:30Z",
+      "merged_at": "2026-06-05T19:36:30Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3812389762,
+      "number": 1187,
+      "state": "closed",
+      "title": "Remove Inactive Maintainer (backport #1184)",
+      "created_at": "2026-06-05T19:32:33Z",
+      "closed_at": "2026-06-05T19:35:55Z",
+      "merged_at": "2026-06-05T19:35:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3812389140,
+      "number": 1186,
+      "state": "closed",
+      "title": "Remove Inactive Maintainer (backport #1184)",
+      "created_at": "2026-06-05T19:32:27Z",
+      "closed_at": "2026-06-05T19:35:38Z",
+      "merged_at": "2026-06-05T19:35:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3812388760,
+      "number": 1185,
+      "state": "closed",
+      "title": "Remove Inactive Maintainer (backport #1184)",
+      "created_at": "2026-06-05T19:32:22Z",
+      "closed_at": "2026-06-05T19:35:11Z",
+      "merged_at": "2026-06-05T19:35:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3812365280,
+      "number": 1184,
+      "state": "closed",
+      "title": "Remove Inactive Maintainer",
+      "created_at": "2026-06-05T19:28:16Z",
+      "closed_at": "2026-06-05T19:30:32Z",
+      "merged_at": "2026-06-05T19:30:32Z",
+      "user": "JWhitleyWork"
+    },
+    {
+      "id": 3809730650,
+      "number": 1183,
+      "state": "closed",
+      "title": "Kilted: update README badge",
+      "created_at": "2026-06-05T11:23:26Z",
+      "closed_at": "2026-06-08T15:40:28Z",
+      "merged_at": "2026-06-08T15:40:28Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3809601514,
+      "number": 1182,
+      "state": "closed",
+      "title": "Lyrical: update badge",
+      "created_at": "2026-06-05T10:59:27Z",
+      "closed_at": "2026-06-08T16:40:23Z",
+      "merged_at": "2026-06-08T16:40:23Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3809592788,
+      "number": 1181,
+      "state": "closed",
+      "title": "Updated CMake minimum version",
+      "created_at": "2026-06-05T10:57:49Z",
+      "closed_at": "2026-06-08T16:40:47Z",
+      "merged_at": "2026-06-08T16:40:47Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3809571981,
+      "number": 1180,
+      "state": "closed",
+      "title": "Update badge README.md",
+      "created_at": "2026-06-05T10:54:00Z",
+      "closed_at": "2026-06-09T18:12:02Z",
+      "merged_at": "2026-06-09T18:12:02Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3806237897,
+      "number": 1179,
+      "state": "open",
+      "title": "Tutorial: Choosing Good Stereo Parameters",
+      "created_at": "2026-06-04T21:57:34Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 3790067153,
+      "number": 1178,
+      "state": "closed",
+      "title": "Export image_publisher target",
+      "created_at": "2026-06-02T17:51:19Z",
+      "closed_at": "2026-06-03T09:40:04Z",
+      "merged_at": "2026-06-03T09:40:04Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3789915845,
+      "number": 1177,
+      "state": "closed",
+      "title": "Added flake8 and pep257 to camera calibration",
+      "created_at": "2026-06-02T17:23:21Z",
+      "closed_at": "2026-07-10T07:38:06Z",
+      "merged_at": "2026-07-10T07:38:05Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3786969014,
+      "number": 1176,
+      "state": "closed",
+      "title": "Use no discard",
+      "created_at": "2026-06-02T09:23:49Z",
+      "closed_at": "2026-06-29T11:04:30Z",
+      "merged_at": "2026-06-29T11:04:30Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3786810673,
+      "number": 1175,
+      "state": "closed",
+      "title": "update Rolling CI",
+      "created_at": "2026-06-02T08:54:56Z",
+      "closed_at": "2026-06-02T09:16:52Z",
+      "merged_at": "2026-06-02T09:16:52Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3786724061,
+      "number": 1174,
+      "state": "closed",
+      "title": "Use std::filesystem",
+      "created_at": "2026-06-02T08:39:19Z",
+      "closed_at": "2026-06-29T10:56:50Z",
+      "merged_at": "2026-06-29T10:56:50Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3786582169,
+      "number": 1173,
+      "state": "closed",
+      "title": "Use constexpr instead of inline",
+      "created_at": "2026-06-02T08:13:38Z",
+      "closed_at": "2026-06-29T10:47:09Z",
+      "merged_at": "2026-06-29T10:47:09Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3782849706,
+      "number": 1172,
+      "state": "closed",
+      "title": "Use std::make_shared",
+      "created_at": "2026-06-01T18:15:02Z",
+      "closed_at": "2026-06-29T10:37:52Z",
+      "merged_at": "2026-06-29T10:37:52Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3782218726,
+      "number": 1171,
+      "state": "closed",
+      "title": "Use std::numbers",
+      "created_at": "2026-06-01T16:12:17Z",
+      "closed_at": "2026-06-29T08:40:35Z",
+      "merged_at": "2026-06-29T08:40:35Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3782174412,
+      "number": 1170,
+      "state": "closed",
+      "title": "Use lambdas, replace NULL with nullptr and std::format",
+      "created_at": "2026-06-01T16:04:31Z",
+      "closed_at": "2026-06-29T08:30:44Z",
+      "merged_at": "2026-06-29T08:30:44Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3781423164,
+      "number": 1169,
+      "state": "closed",
+      "title": "switch to C++20 (backport #1165)",
+      "created_at": "2026-06-01T13:58:14Z",
+      "closed_at": "2026-06-02T13:43:58Z",
+      "merged_at": "2026-06-02T13:43:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3727307663,
+      "number": 1167,
+      "state": "open",
+      "title": "[Rolling] Allow disabling of matched_events to always run",
+      "created_at": "2026-05-22T01:35:40Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "SteveMacenski"
+    },
+    {
+      "id": 3727306534,
+      "number": 1166,
+      "state": "open",
+      "title": "[Jazzy] Allow disabling of matched_events to always run",
+      "created_at": "2026-05-22T01:35:18Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "SteveMacenski"
+    },
+    {
+      "id": 3726417790,
+      "number": 1165,
+      "state": "closed",
+      "title": "switch to C++20",
+      "created_at": "2026-05-21T21:25:46Z",
+      "closed_at": "2026-06-01T13:57:25Z",
+      "merged_at": "2026-06-01T13:57:25Z",
+      "user": "christianrauch"
+    },
+    {
+      "id": 3720078268,
+      "number": 1164,
+      "state": "open",
+      "title": "improve image rendering performance by less waited locking",
+      "created_at": "2026-05-20T23:36:04Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "christianrauch"
+    },
+    {
+      "id": 3700864829,
+      "number": 1163,
+      "state": "closed",
+      "title": "Fix issue 1149 (backport #1152)",
+      "created_at": "2026-05-18T09:30:05Z",
+      "closed_at": "2026-06-02T13:46:05Z",
+      "merged_at": "2026-06-02T13:46:05Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3700842249,
+      "number": 1162,
+      "state": "closed",
+      "title": "PointCloudXyzrgbNode can trigger a heap-buffer-overflow read in convertDepth() when image metadata and payload size diverge during a topology-transition mismatch (backport #1154)",
+      "created_at": "2026-05-18T09:26:59Z",
+      "closed_at": "2026-06-02T13:44:18Z",
+      "merged_at": "2026-06-02T13:44:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3700185510,
+      "number": 1161,
+      "state": "closed",
+      "title": "Updated kilted CI",
+      "created_at": "2026-05-18T07:28:51Z",
+      "closed_at": "2026-05-18T09:26:23Z",
+      "merged_at": "2026-05-18T09:26:23Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3700184091,
+      "number": 1160,
+      "state": "closed",
+      "title": "Fix issue 1149 (backport #1152)",
+      "created_at": "2026-05-18T07:28:32Z",
+      "closed_at": "2026-05-18T12:21:25Z",
+      "merged_at": "2026-05-18T12:21:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3700183414,
+      "number": 1159,
+      "state": "closed",
+      "title": "Fix issue 1149 (backport #1152)",
+      "created_at": "2026-05-18T07:28:25Z",
+      "closed_at": "2026-05-18T12:08:14Z",
+      "merged_at": "2026-05-18T12:08:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3700102328,
+      "number": 1158,
+      "state": "closed",
+      "title": "Updated lyrical CI",
+      "created_at": "2026-05-18T07:12:53Z",
+      "closed_at": "2026-06-02T09:25:23Z",
+      "merged_at": "2026-06-02T09:25:23Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3700074109,
+      "number": 1157,
+      "state": "closed",
+      "title": "PointCloudXyzrgbNode can trigger a heap-buffer-overflow read in convertDepth() when image metadata and payload size diverge during a topology-transition mismatch (backport #1154)",
+      "created_at": "2026-05-18T07:06:52Z",
+      "closed_at": "2026-06-02T19:42:27Z",
+      "merged_at": "2026-06-02T19:42:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3700073578,
+      "number": 1156,
+      "state": "closed",
+      "title": "PointCloudXyzrgbNode can trigger a heap-buffer-overflow read in convertDepth() when image metadata and payload size diverge during a topology-transition mismatch (backport #1154)",
+      "created_at": "2026-05-18T07:06:45Z",
+      "closed_at": "2026-05-18T12:20:54Z",
+      "merged_at": "2026-05-18T12:20:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3662597918,
+      "number": 1155,
+      "state": "closed",
+      "title": "Removed the deprecated getTopicQosProfile() function",
+      "created_at": "2026-05-11T15:16:56Z",
+      "closed_at": "2026-05-12T13:01:23Z",
+      "merged_at": "2026-05-12T13:01:23Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3594924569,
+      "number": 1154,
+      "state": "closed",
+      "title": "PointCloudXyzrgbNode can trigger a heap-buffer-overflow read in convertDepth() when image metadata and payload size diverge during a topology-transition mismatch",
+      "created_at": "2026-04-28T09:30:04Z",
+      "closed_at": "2026-05-18T07:05:52Z",
+      "merged_at": "2026-05-18T07:05:52Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3594393177,
+      "number": 1152,
+      "state": "closed",
+      "title": "Fix issue 1149",
+      "created_at": "2026-04-28T07:39:04Z",
+      "closed_at": "2026-05-18T07:06:53Z",
+      "merged_at": "2026-05-18T07:06:53Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3594273499,
+      "number": 1151,
+      "state": "closed",
+      "title": "PointCloudXyzrgbNode throws if resoluitions differ (backport #1148)",
+      "created_at": "2026-04-28T07:10:38Z",
+      "closed_at": "2026-04-28T07:31:23Z",
+      "merged_at": "2026-04-28T07:31:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3594273049,
+      "number": 1150,
+      "state": "closed",
+      "title": "PointCloudXyzrgbNode throws if resoluitions differ (backport #1148)",
+      "created_at": "2026-04-28T07:10:30Z",
+      "closed_at": "2026-04-28T07:22:13Z",
+      "merged_at": "2026-04-28T07:22:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3588347240,
+      "number": 1148,
+      "state": "closed",
+      "title": "PointCloudXyzrgbNode throws if resoluitions differ",
+      "created_at": "2026-04-27T08:25:19Z",
+      "closed_at": "2026-04-28T07:09:28Z",
+      "merged_at": "2026-04-28T07:09:28Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3573141647,
+      "number": 1146,
+      "state": "closed",
+      "title": "heap-buffer-overflow write in PointCloudXyzNode / convertDepth<unsigned short>() with oversized depth Image dimensions (backport #1136)",
+      "created_at": "2026-04-23T12:40:54Z",
+      "closed_at": "2026-04-23T14:04:24Z",
+      "merged_at": "2026-04-23T14:04:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3573141152,
+      "number": 1145,
+      "state": "closed",
+      "title": "heap-buffer-overflow write in PointCloudXyzNode / convertDepth<unsigned short>() with oversized depth Image dimensions (backport #1136)",
+      "created_at": "2026-04-23T12:40:48Z",
+      "closed_at": "2026-04-23T13:19:19Z",
+      "merged_at": "2026-04-23T13:19:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3573108602,
+      "number": 1144,
+      "state": "closed",
+      "title": "ConvertMetricNode crashes on malformed Image with empty data (backport #1135)",
+      "created_at": "2026-04-23T12:33:52Z",
+      "closed_at": "2026-04-23T12:40:23Z",
+      "merged_at": "2026-04-23T12:40:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3573108127,
+      "number": 1143,
+      "state": "closed",
+      "title": "ConvertMetricNode crashes on malformed Image with empty data (backport #1135)",
+      "created_at": "2026-04-23T12:33:45Z",
+      "closed_at": "2026-04-23T12:40:19Z",
+      "merged_at": "2026-04-23T12:40:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3572962819,
+      "number": 1142,
+      "state": "closed",
+      "title": "Cleanup bsd 3 clause license usage (backport #1125)",
+      "created_at": "2026-04-23T12:03:22Z",
+      "closed_at": "2026-04-23T12:25:13Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3572962053,
+      "number": 1141,
+      "state": "closed",
+      "title": "Cleanup bsd 3 clause license usage (backport #1125)",
+      "created_at": "2026-04-23T12:03:10Z",
+      "closed_at": "2026-04-23T12:10:18Z",
+      "merged_at": "2026-04-23T12:10:18Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3572961568,
+      "number": 1140,
+      "state": "closed",
+      "title": "Cleanup bsd 3 clause license usage (backport #1125)",
+      "created_at": "2026-04-23T12:03:04Z",
+      "closed_at": "2026-04-23T12:10:14Z",
+      "merged_at": "2026-04-23T12:10:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3572888921,
+      "number": 1139,
+      "state": "closed",
+      "title": "Segmentation fault (Null Pointer Dereference) in CropNonZeroNode when processing all-black images (backport #1134)",
+      "created_at": "2026-04-23T11:47:06Z",
+      "closed_at": "2026-04-23T12:32:14Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3572888479,
+      "number": 1138,
+      "state": "closed",
+      "title": "Segmentation fault (Null Pointer Dereference) in CropNonZeroNode when processing all-black images (backport #1134)",
+      "created_at": "2026-04-23T11:46:59Z",
+      "closed_at": "2026-04-23T12:23:44Z",
+      "merged_at": "2026-04-23T12:23:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3572888033,
+      "number": 1137,
+      "state": "closed",
+      "title": "Segmentation fault (Null Pointer Dereference) in CropNonZeroNode when processing all-black images (backport #1134)",
+      "created_at": "2026-04-23T11:46:53Z",
+      "closed_at": "2026-04-23T12:17:49Z",
+      "merged_at": "2026-04-23T12:17:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3567854168,
+      "number": 1136,
+      "state": "closed",
+      "title": "heap-buffer-overflow write in PointCloudXyzNode / convertDepth<unsigned short>() with oversized depth Image dimensions",
+      "created_at": "2026-04-22T14:39:25Z",
+      "closed_at": "2026-04-22T20:54:38Z",
+      "merged_at": "2026-04-22T20:54:38Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3567798865,
+      "number": 1135,
+      "state": "closed",
+      "title": "ConvertMetricNode crashes on malformed Image with empty data",
+      "created_at": "2026-04-22T14:29:30Z",
+      "closed_at": "2026-04-22T18:54:33Z",
+      "merged_at": "2026-04-22T18:54:33Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3567619678,
+      "number": 1134,
+      "state": "closed",
+      "title": "Segmentation fault (Null Pointer Dereference) in CropNonZeroNode when processing all-black images",
+      "created_at": "2026-04-22T13:57:02Z",
+      "closed_at": "2026-04-22T18:55:01Z",
+      "merged_at": "2026-04-22T18:55:01Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3406448581,
+      "number": 1128,
+      "state": "open",
+      "title": "fix(camera_calibration): fisheye stereo calibration fixes",
+      "created_at": "2026-03-16T21:11:04Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "diegomarzaa"
+    },
     {
       "id": 3308646507,
       "number": 1127,

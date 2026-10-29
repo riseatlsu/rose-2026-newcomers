@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:57:10Z",
+    "fetched_at": "2026-09-24T14:51:04Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "vtalpaert",
-    "repo": "ardrone-ros2"
+    "repo": "ardrone-ros2",
+    "refreshed_at": "2026-09-24T14:51:04Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -159,6 +161,30 @@
           "raw_url": "https://github.com/vtalpaert/ardrone-ros2/raw/8edb995cad461db9ea39ded8ae4e3ced540729e8/src%2Fardrone_sumo%2FCMakeLists.txt",
           "contents_url": "https://api.github.com/repos/vtalpaert/ardrone-ros2/contents/src%2Fardrone_sumo%2FCMakeLists.txt?ref=8edb995cad461db9ea39ded8ae4e3ced540729e8",
           "patch": "@@ -19,12 +19,12 @@ find_package(OpenCV REQUIRED)\n find_package(cv_bridge REQUIRED)\n \n add_executable(jumping_sumo src/jumping_sumo.cpp)\n-ament_target_dependencies(jumping_sumo \n-  rclcpp\n-  sensor_msgs\n-  ardrone_sdk\n-  OpenCV\n-  cv_bridge\n+target_link_libraries(jumping_sumo PUBLIC\n+  ${sensor_msgs_TARGETS}\n+  ardrone_sdk::ardrone_sdk\n+  cv_bridge::cv_bridge\n+  rclcpp::rclcpp\n+  sensor_msgs::sensor_msgs_library\n )\n \n install(TARGETS"
+        }
+      ]
+    },
+    {
+      "author": "wentasah",
+      "date": "2026-03-07T06:47:08Z",
+      "sha": "4d5a608277ca1c6e731aae0b617a060b10fecc01",
+      "message": "Add missing pkg-config to package.xml\n\nCMakeLists.txt needs pkg-config, but it's not declared as dependency\nin package.xml. Without this, the package fails to build under the Nix\npackage manager, which compiles packages independently in a sandbox.",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "1f5873e2e40aab5154c1552589364cb183c20c32",
+          "filename": "src/ardrone_sdk/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/vtalpaert/ardrone-ros2/blob/4d5a608277ca1c6e731aae0b617a060b10fecc01/src%2Fardrone_sdk%2Fpackage.xml",
+          "raw_url": "https://github.com/vtalpaert/ardrone-ros2/raw/4d5a608277ca1c6e731aae0b617a060b10fecc01/src%2Fardrone_sdk%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/vtalpaert/ardrone-ros2/contents/src%2Fardrone_sdk%2Fpackage.xml?ref=4d5a608277ca1c6e731aae0b617a060b10fecc01",
+          "patch": "@@ -8,6 +8,7 @@\n   <license>BSD-3-Clause</license>\n \n   <buildtool_depend>ament_cmake</buildtool_depend>\n+  <buildtool_depend>pkg-config</buildtool_depend>\n \n   <depend>ffmpeg</depend>\n   <depend>libavahi-client-dev</depend>"
         }
       ]
     }

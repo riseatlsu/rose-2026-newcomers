@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:26:18Z",
+    "fetched_at": "2026-09-24T14:50:31Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rcl"
+    "repo": "rcl",
+    "refreshed_at": "2026-09-24T14:50:31Z",
+    "refresh_note": "incrementally added 11 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -6495,6 +6497,486 @@
           "raw_url": "https://github.com/ros2/rcl/raw/e7bbeeb25c657e17251012787e919c14695bc5c8/rcl%2Finclude%2Frcl%2Ftypes.h",
           "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Finclude%2Frcl%2Ftypes.h?ref=e7bbeeb25c657e17251012787e919c14695bc5c8",
           "patch": "@@ -12,8 +12,8 @@\n // See the License for the specific language governing permissions and\n // limitations under the License.\n \n-#ifndef RCL_RCL_TYPES_H_\n-#define RCL_RCL_TYPES_H_\n+#ifndef RCL__TYPES_H_\n+#define RCL__TYPES_H_\n \n #include <rmw/types.h>\n \n@@ -46,7 +46,7 @@ typedef struct rcl_timer_info_t\n \n typedef struct rcl_executor_helper_t\n {\n-  // TODO: fill with something\n+  // TODO(wjwwood): fill with something\n } rcl_executor_helper_t;\n \n typedef struct rcl_any_executable_t\n@@ -55,4 +55,4 @@ typedef struct rcl_any_executable_t\n   rcl_timer_info_t ** timer_info;\n } rcl_any_executable_t;\n \n-#endif  /* RCL_RCL_TYPES_H_ */\n+#endif  // RCL__TYPES_H_"
+        }
+      ]
+    },
+    {
+      "author": "aki1770-del",
+      "date": "2026-04-14T20:03:55Z",
+      "sha": "cdfcc557e7889d23c9c331e8eeb58957a7251506",
+      "message": "Preserve rmw_create_node error state in rcl_node_init (#1313)\n\nWhen rmw_create_node or rmw_node_get_graph_guard_condition return NULL,\nthey have already set a descriptive RMW error message.  The previous\nRCL_CHECK_FOR_NULL_WITH_MSG calls overwrote that message with\nrmw_get_error_string().str, triggering the rcutils \"overwriting error\nstate\" warning and permanently discarding the root-cause context.\n\nReplace both checks with explicit NULL guards that use the new\nRCL_EXPECT_ERROR_IS_SET macro (introduced in #1312) to preserve the\nRMW error rather than overwrite it.\n\nFixes #983\n\nSigned-off-by: aki1770-del <aki1770@gmail.com>",
+      "files_changed": 2,
+      "additions": 33,
+      "deletions": 4,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "c1d286a2638078a402806fcde19bf20fd3ee8035",
+          "filename": "rcl/src/rcl/node.c",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 4,
+          "changes": 16,
+          "blob_url": "https://github.com/ros2/rcl/blob/cdfcc557e7889d23c9c331e8eeb58957a7251506/rcl%2Fsrc%2Frcl%2Fnode.c",
+          "raw_url": "https://github.com/ros2/rcl/raw/cdfcc557e7889d23c9c331e8eeb58957a7251506/rcl%2Fsrc%2Frcl%2Fnode.c",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Fsrc%2Frcl%2Fnode.c?ref=cdfcc557e7889d23c9c331e8eeb58957a7251506",
+          "patch": "@@ -246,13 +246,21 @@ rcl_node_init(\n   node->impl->rmw_node_handle = rmw_create_node(\n     &(node->context->impl->rmw_context),\n     name, local_namespace_);\n-  RCL_CHECK_FOR_NULL_WITH_MSG(\n-    node->impl->rmw_node_handle, rmw_get_error_string().str, ret = RCL_RET_ERROR; goto fail);\n+  if (NULL == node->impl->rmw_node_handle) {\n+    // Preserve the error set by rmw_create_node rather than overwriting it.\n+    RCL_EXPECT_ERROR_IS_SET(RCL_RET_ERROR);\n+    ret = RCL_RET_ERROR;\n+    goto fail;\n+  }\n \n   // graph guard condition\n   rmw_graph_guard_condition = rmw_node_get_graph_guard_condition(node->impl->rmw_node_handle);\n-  RCL_CHECK_FOR_NULL_WITH_MSG(\n-    rmw_graph_guard_condition, rmw_get_error_string().str, ret = RCL_RET_ERROR; goto fail);\n+  if (NULL == rmw_graph_guard_condition) {\n+    // Preserve the error set by rmw_node_get_graph_guard_condition.\n+    RCL_EXPECT_ERROR_IS_SET(RCL_RET_ERROR);\n+    ret = RCL_RET_ERROR;\n+    goto fail;\n+  }\n \n   node->impl->graph_guard_condition = (rcl_guard_condition_t *)allocator->allocate(\n     sizeof(rcl_guard_condition_t), allocator->state);"
+        },
+        {
+          "sha": "6b24aa7fc8f1e49e0d6d99bf5c61960dfaa70677",
+          "filename": "rcl/test/rcl/test_node.cpp",
+          "status": "modified",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "blob_url": "https://github.com/ros2/rcl/blob/cdfcc557e7889d23c9c331e8eeb58957a7251506/rcl%2Ftest%2Frcl%2Ftest_node.cpp",
+          "raw_url": "https://github.com/ros2/rcl/raw/cdfcc557e7889d23c9c331e8eeb58957a7251506/rcl%2Ftest%2Frcl%2Ftest_node.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Ftest%2Frcl%2Ftest_node.cpp?ref=cdfcc557e7889d23c9c331e8eeb58957a7251506",
+          "patch": "@@ -20,6 +20,7 @@\n \n #include \"rcl/rcl.h\"\n #include \"rcl/node.h\"\n+#include \"rmw/error_handling.h\"\n #include \"rmw/rmw.h\"  // For rmw_get_implementation_identifier.\n #include \"rmw/validate_namespace.h\"\n #include \"rmw/validate_node_name.h\"\n@@ -492,6 +493,26 @@ TEST_F(TestNodeFixture, test_rcl_node_init_with_internal_errors) {\n     rcl_reset_error();\n   }\n \n+  // Verify rmw_create_node error message is preserved through rcl_node_init failure path.\n+  // Regression test for https://github.com/ros2/rcl/issues/983\n+  {\n+    auto mock = mocking_utils::patch(\n+      \"lib:rcl\", rmw_create_node,\n+      [](auto, auto, auto) -> rmw_node_t * {\n+        RMW_SET_ERROR_MSG(\"test_rmw_create_node_failure_reason\");\n+        return nullptr;\n+      });\n+    ret = rcl_node_init(&node, name, namespace_, &context, &options);\n+    EXPECT_EQ(RCL_RET_ERROR, ret);\n+    ASSERT_TRUE(rcl_error_is_set());\n+    // The RMW error message must be preserved, not overwritten with\n+    // the generic \"rcl node's rmw handle is invalid\" message.\n+    EXPECT_NE(\n+      std::string(rcl_get_error_string().str).find(\"test_rmw_create_node_failure_reason\"),\n+      std::string::npos) << \"RMW error was overwritten: \" << rcl_get_error_string().str;\n+    rcl_reset_error();\n+  }\n+\n   {\n     auto mock = mocking_utils::patch_and_return(\n       \"lib:rcl\", rmw_node_get_graph_guard_condition, nullptr);"
+        }
+      ]
+    },
+    {
+      "author": "rushsahay",
+      "date": "2026-04-07T09:16:20Z",
+      "sha": "7695aa4f00319cb95407f80fcce2a89901660062",
+      "message": "Improved documentation of rcl_XYZ_set_on_new_XYZ_callback (#1289)\n\n* Improved documentation of rcl_XYZ_set_on_new_XYZ_callback\n\nSigned-off-by: Rushsahay <rushhaank.sahay@gmail.com>\n\n* Added description to rcl_client_set_on_new_response_callback\n\nSigned-off-by: Rushsahay <rushhaank.sahay@gmail.com>\n\n* Specify consequences of blocking\n\nSigned-off-by: Rushsahay <rushhaank.sahay@gmail.com>\n\n* Refix the message after fixing signing off\n\nSigned-off-by: Rushsahay <rushhaank.sahay@gmail.com>\n\n* Added possible consequences and why it should not be blocking\n\nSigned-off-by: Rushsahay <rushhaank.sahay@gmail.com>\n\n* Reformatted using uncrustify\n\nSigned-off-by: Rushsahay <rushhaank.sahay@gmail.com>\n\n* Fixed formatting\n\nSigned-off-by: Rushsahay <rushhaank.sahay@gmail.com>\n\n---------\n\nSigned-off-by: Rushsahay <rushhaank.sahay@gmail.com>",
+      "files_changed": 3,
+      "additions": 33,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "f1875fd4404f982496fe1991f67db438059f622e",
+          "filename": "rcl/include/rcl/client.h",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "blob_url": "https://github.com/ros2/rcl/blob/7695aa4f00319cb95407f80fcce2a89901660062/rcl%2Finclude%2Frcl%2Fclient.h",
+          "raw_url": "https://github.com/ros2/rcl/raw/7695aa4f00319cb95407f80fcce2a89901660062/rcl%2Finclude%2Frcl%2Fclient.h",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Finclude%2Frcl%2Fclient.h?ref=7695aa4f00319cb95407f80fcce2a89901660062",
+          "patch": "@@ -475,6 +475,17 @@ rcl_client_response_subscription_get_actual_qos(const rcl_client_t * client);\n  *\n  * \\sa rmw_client_set_on_new_response_callback for details about this function.\n  *\n+ * Since this callback is called from the middleware, you should\n+ * aim to make it fast and not blocking. This callback\n+ * is intended to implement an event driven executor and\n+ * not process data directly.\n+ *\n+ * Doing work in this callback can cause delays,\n+ * deadlocks, or latency due to cross thread waiting\n+ * as this process runs on middleware managed threads\n+ * and is meant only to notify the executor that new data\n+ * is available in the middleware queue.\n+ *\n  * <hr>\n  * Attribute          | Adherence\n  * ------------------ | -------------"
+        },
+        {
+          "sha": "dff5f97b1a886ca6aff738c40dcc5de02f3fa7c6",
+          "filename": "rcl/include/rcl/service.h",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "blob_url": "https://github.com/ros2/rcl/blob/7695aa4f00319cb95407f80fcce2a89901660062/rcl%2Finclude%2Frcl%2Fservice.h",
+          "raw_url": "https://github.com/ros2/rcl/raw/7695aa4f00319cb95407f80fcce2a89901660062/rcl%2Finclude%2Frcl%2Fservice.h",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Finclude%2Frcl%2Fservice.h?ref=7695aa4f00319cb95407f80fcce2a89901660062",
+          "patch": "@@ -507,6 +507,17 @@ rcl_service_response_publisher_get_actual_qos(const rcl_service_t * service);\n  *\n  * \\sa rmw_service_set_on_new_request_callback for details about this function.\n  *\n+ * Since this callback is called from the middleware, you should\n+ * aim to make it fast and not blocking. This callback\n+ * is intended to implement an event driven executor and\n+ * not process data directly.\n+ *\n+ * Doing work in this callback can cause delays,\n+ * deadlocks, or latency due to cross thread waiting\n+ * as this process runs on middleware managed threads\n+ * and is meant only to notify the executor that new data\n+ * is available in the middleware queue.\n+ *\n  * <hr>\n  * Attribute          | Adherence\n  * ------------------ | -------------"
+        },
+        {
+          "sha": "f067baba549f0315e098c5d82522ab109936b273",
+          "filename": "rcl/include/rcl/subscription.h",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "blob_url": "https://github.com/ros2/rcl/blob/7695aa4f00319cb95407f80fcce2a89901660062/rcl%2Finclude%2Frcl%2Fsubscription.h",
+          "raw_url": "https://github.com/ros2/rcl/raw/7695aa4f00319cb95407f80fcce2a89901660062/rcl%2Finclude%2Frcl%2Fsubscription.h",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Finclude%2Frcl%2Fsubscription.h?ref=7695aa4f00319cb95407f80fcce2a89901660062",
+          "patch": "@@ -910,6 +910,17 @@ rcl_subscription_can_loan_messages(const rcl_subscription_t * subscription);\n  * \\sa rmw_subscription_set_on_new_message_callback for details about this\n  * function.\n  *\n+ * Since this callback is called from the middleware, you should\n+ * aim to make it fast and not blocking. This callback\n+ * is intended to implement an event driven executor and\n+ * not process data directly.\n+ *\n+ * Doing work in this callback can cause delays,\n+ * deadlocks, or latency due to cross thread waiting\n+ * as this process runs on middleware managed threads\n+ * and is meant only to notify the executor that new data\n+ * is available in the middleware queue.\n+ *\n  * <hr>\n  * Attribute          | Adherence\n  * ------------------ | -------------"
+        }
+      ]
+    },
+    {
+      "author": "YuanYuYuan",
+      "date": "2026-04-01T07:29:19Z",
+      "sha": "4d8f22a7cdcacecc855edf7a09e9809f73e64132",
+      "message": "fix(rcl_action): use RMW isolation for cross-node tests (#1311)\n\ntest_action_communication, test_action_interaction, and test_graph all\nspawn two nodes in separate processes that must discover each other.\nThese tests were using ZENOH_CONFIG_OVERRIDE=scouting/multicast/enabled=true\nas a workaround, but multicast is unreliable in CI environments (and\nunavailable on Windows), causing intermittent failures.\n\nReplace the multicast workaround with ament_add_ros_isolated_gtest_test,\nwhich wraps the test with run_test_isolated.py and rmw_test_isolation_start()\nto start an in-process router and configure all subprocesses to connect to it.\nThis is the same mechanism already used by rcl/test/CMakeLists.txt for its\nown test_graph and other cross-node tests.\n\nSigned-off-by: yuanyuyuan <az6980522@gmail.com>",
+      "files_changed": 1,
+      "additions": 3,
+      "deletions": 11,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "ef6763aca11a26634a2d7cc38557bf1d45478c6d",
+          "filename": "rcl_action/CMakeLists.txt",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 11,
+          "changes": 14,
+          "blob_url": "https://github.com/ros2/rcl/blob/4d8f22a7cdcacecc855edf7a09e9809f73e64132/rcl_action%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rcl/raw/4d8f22a7cdcacecc855edf7a09e9809f73e64132/rcl_action%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl_action%2FCMakeLists.txt?ref=4d8f22a7cdcacecc855edf7a09e9809f73e64132",
+          "patch": "@@ -136,25 +136,17 @@ if(BUILD_TESTING)\n     message(STATUS \"Creating tests for '${rmw_implementation}'\")\n     set(rmw_implementation_env_var RMW_IMPLEMENTATION=${rmw_implementation})\n \n-    # If the rmw_implementation is rmw_zenoh_cpp, run the tests with multicast discovery enabled.\n-    # Note: This is a temporary change that will be reverted before we branch into Kilted.\n-    if(rmw_implementation STREQUAL \"rmw_zenoh_cpp\")\n-      list(APPEND rmw_implementation_env_var\n-        ZENOH_CONFIG_OVERRIDE=scouting/multicast/enabled=true\n-      )\n-    endif()\n-\n-    ament_add_gtest_test(test_action_communication\n+    ament_add_ros_isolated_gtest_test(test_action_communication\n       TEST_NAME test_action_communication${target_suffix}\n       ENV ${rmw_implementation_env_var}\n     )\n \n-    ament_add_gtest_test(test_action_interaction\n+    ament_add_ros_isolated_gtest_test(test_action_interaction\n       TEST_NAME test_action_interaction${target_suffix}\n       ENV ${rmw_implementation_env_var}\n     )\n \n-    ament_add_gtest_test(test_graph\n+    ament_add_ros_isolated_gtest_test(test_graph\n       TEST_NAME test_graph${target_suffix}\n       ENV ${rmw_implementation_env_var}\n       TIMEOUT 180"
+        }
+      ]
+    },
+    {
+      "author": "nvcyc",
+      "date": "2026-03-31T07:27:06Z",
+      "sha": "2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778",
+      "message": "Add rcl_subscription_options_set_acceptable_buffer_backends with proper lifetime management (#1308)\n\nSigned-off-by: CY Chen <cyc@nvidia.com>",
+      "files_changed": 4,
+      "additions": 173,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "5c10658e8bc68abfbe228f1b45894c915eaaec78",
+          "filename": "rcl/include/rcl/subscription.h",
+          "status": "modified",
+          "additions": 24,
+          "deletions": 0,
+          "changes": 24,
+          "blob_url": "https://github.com/ros2/rcl/blob/2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778/rcl%2Finclude%2Frcl%2Fsubscription.h",
+          "raw_url": "https://github.com/ros2/rcl/raw/2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778/rcl%2Finclude%2Frcl%2Fsubscription.h",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Finclude%2Frcl%2Fsubscription.h?ref=2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778",
+          "patch": "@@ -268,6 +268,30 @@ rcl_subscription_options_set_content_filter_options(\n   const char * expression_parameter_argv[],\n   rcl_subscription_options_t * options);\n \n+/// Set the acceptable buffer backends for the given subscription options.\n+/**\n+ * <hr>\n+ * Attribute          | Adherence\n+ * ------------------ | -------------\n+ * Allocates Memory   | Yes\n+ * Thread-Safe        | No\n+ * Uses Atomics       | No\n+ * Lock-Free          | No\n+ *\n+ * \\param[in] acceptable_buffer_backends Comma-separated list of acceptable buffer backend names.\n+ *   NULL or empty string means CPU-only (default). \"any\" means all installed backends.\n+ * \\param[out] options The subscription options to be set.\n+ * \\return `RCL_RET_OK` if set options successfully, or\n+ * \\return `RCL_RET_INVALID_ARGUMENT` if options is NULL, or\n+ * \\return `RCL_RET_BAD_ALLOC` if allocating memory fails.\n+ */\n+RCL_PUBLIC\n+RCL_WARN_UNUSED\n+rcl_ret_t\n+rcl_subscription_options_set_acceptable_buffer_backends(\n+  const char * acceptable_buffer_backends,\n+  rcl_subscription_options_t * options);\n+\n /// Return the zero initialized subscription content filter options.\n RCL_PUBLIC\n RCL_WARN_UNUSED"
+        },
+        {
+          "sha": "2ec71546c46898de28dfe86fd421b9770100e438",
+          "filename": "rcl/src/rcl/subscription.c",
+          "status": "modified",
+          "additions": 37,
+          "deletions": 0,
+          "changes": 37,
+          "blob_url": "https://github.com/ros2/rcl/blob/2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778/rcl%2Fsrc%2Frcl%2Fsubscription.c",
+          "raw_url": "https://github.com/ros2/rcl/raw/2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778/rcl%2Fsrc%2Frcl%2Fsubscription.c",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Fsrc%2Frcl%2Fsubscription.c?ref=2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778",
+          "patch": "@@ -273,6 +273,43 @@ rcl_subscription_options_fini(rcl_subscription_options_t * option)\n       option->rmw_subscription_options.content_filter_options, allocator->state);\n     option->rmw_subscription_options.content_filter_options = NULL;\n   }\n+\n+  if (option->rmw_subscription_options.acceptable_buffer_backends) {\n+    allocator->deallocate(\n+      (char *)option->rmw_subscription_options.acceptable_buffer_backends, allocator->state);\n+    option->rmw_subscription_options.acceptable_buffer_backends = NULL;\n+  }\n+\n+  return RCL_RET_OK;\n+}\n+\n+rcl_ret_t\n+rcl_subscription_options_set_acceptable_buffer_backends(\n+  const char * acceptable_buffer_backends,\n+  rcl_subscription_options_t * options)\n+{\n+  RCL_CHECK_ARGUMENT_FOR_NULL(options, RCL_RET_INVALID_ARGUMENT);\n+  const rcl_allocator_t * allocator = &options->allocator;\n+  RCL_CHECK_ALLOCATOR_WITH_MSG(allocator, \"invalid allocator\", return RCL_RET_INVALID_ARGUMENT);\n+\n+  // Free any previously allocated value\n+  if (options->rmw_subscription_options.acceptable_buffer_backends) {\n+    allocator->deallocate(\n+      (char *)options->rmw_subscription_options.acceptable_buffer_backends, allocator->state);\n+    options->rmw_subscription_options.acceptable_buffer_backends = NULL;\n+  }\n+\n+  if (NULL == acceptable_buffer_backends || '\\0' == acceptable_buffer_backends[0]) {\n+    return RCL_RET_OK;\n+  }\n+\n+  char * dup = rcutils_strdup(acceptable_buffer_backends, *allocator);\n+  if (NULL == dup) {\n+    RCL_SET_ERROR_MSG(\"failed to allocate acceptable_buffer_backends string\");\n+    return RCL_RET_BAD_ALLOC;\n+  }\n+  options->rmw_subscription_options.acceptable_buffer_backends = dup;\n+\n   return RCL_RET_OK;\n }\n "
+        },
+        {
+          "sha": "a21d9d398c490d5ad0225ca6a7427fb682b0c9f3",
+          "filename": "rcl/test/CMakeLists.txt",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "blob_url": "https://github.com/ros2/rcl/blob/2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778/rcl%2Ftest%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rcl/raw/2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778/rcl%2Ftest%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Ftest%2FCMakeLists.txt?ref=2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778",
+          "patch": "@@ -537,6 +537,12 @@ rcl_add_custom_gtest(test_subscription_content_filter_options\n   LIBRARIES ${PROJECT_NAME} osrf_testing_tools_cpp::memory_tools test_msgs::test_msgs\n )\n \n+rcl_add_custom_gtest(test_subscription_buffer_backend_options\n+  SRCS rcl/test_subscription_buffer_backend_options.cpp\n+  APPEND_LIBRARY_DIRS ${extra_lib_dirs}\n+  LIBRARIES ${PROJECT_NAME}\n+)\n+\n rcl_add_custom_gtest(test_type_hash\n   SRCS rcl/test_type_hash.cpp\n   APPEND_LIBRARY_DIRS ${extra_lib_dirs}"
+        },
+        {
+          "sha": "7851a8c53d59aa8ce0b085d9170542b222833bd8",
+          "filename": "rcl/test/rcl/test_subscription_buffer_backend_options.cpp",
+          "status": "added",
+          "additions": 106,
+          "deletions": 0,
+          "changes": 106,
+          "blob_url": "https://github.com/ros2/rcl/blob/2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778/rcl%2Ftest%2Frcl%2Ftest_subscription_buffer_backend_options.cpp",
+          "raw_url": "https://github.com/ros2/rcl/raw/2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778/rcl%2Ftest%2Frcl%2Ftest_subscription_buffer_backend_options.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Ftest%2Frcl%2Ftest_subscription_buffer_backend_options.cpp?ref=2b2d0638eeb8a8f8e8949539bcfb8ed8dacf8778",
+          "patch": "@@ -0,0 +1,106 @@\n+// Copyright 2026 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#include <gtest/gtest.h>\n+\n+#include \"rcl/error_handling.h\"\n+#include \"rcl/subscription.h\"\n+\n+\n+TEST(TestSubscriptionOptionsBufferBackends, set_null_options) {\n+  EXPECT_EQ(\n+    RCL_RET_INVALID_ARGUMENT,\n+    rcl_subscription_options_set_acceptable_buffer_backends(\"cpu\", nullptr)\n+  );\n+  rcl_reset_error();\n+}\n+\n+TEST(TestSubscriptionOptionsBufferBackends, set_and_verify) {\n+  rcl_subscription_options_t options = rcl_subscription_get_default_options();\n+\n+  // Default should be NULL\n+  EXPECT_EQ(options.rmw_subscription_options.acceptable_buffer_backends, nullptr);\n+\n+  // Set a single backend\n+  EXPECT_EQ(\n+    RCL_RET_OK,\n+    rcl_subscription_options_set_acceptable_buffer_backends(\"cuda\", &options)\n+  );\n+  ASSERT_NE(options.rmw_subscription_options.acceptable_buffer_backends, nullptr);\n+  EXPECT_STREQ(options.rmw_subscription_options.acceptable_buffer_backends, \"cuda\");\n+\n+  // Overwrite with a comma-separated list\n+  EXPECT_EQ(\n+    RCL_RET_OK,\n+    rcl_subscription_options_set_acceptable_buffer_backends(\"cuda,demo\", &options)\n+  );\n+  ASSERT_NE(options.rmw_subscription_options.acceptable_buffer_backends, nullptr);\n+  EXPECT_STREQ(options.rmw_subscription_options.acceptable_buffer_backends, \"cuda,demo\");\n+\n+  // Set to \"any\"\n+  EXPECT_EQ(\n+    RCL_RET_OK,\n+    rcl_subscription_options_set_acceptable_buffer_backends(\"any\", &options)\n+  );\n+  ASSERT_NE(options.rmw_subscription_options.acceptable_buffer_backends, nullptr);\n+  EXPECT_STREQ(options.rmw_subscription_options.acceptable_buffer_backends, \"any\");\n+\n+  EXPECT_EQ(RCL_RET_OK, rcl_subscription_options_fini(&options));\n+  EXPECT_EQ(options.rmw_subscription_options.acceptable_buffer_backends, nullptr);\n+}\n+\n+TEST(TestSubscriptionOptionsBufferBackends, set_null_clears) {\n+  rcl_subscription_options_t options = rcl_subscription_get_default_options();\n+\n+  EXPECT_EQ(\n+    RCL_RET_OK,\n+    rcl_subscription_options_set_acceptable_buffer_backends(\"demo\", &options)\n+  );\n+  ASSERT_NE(options.rmw_subscription_options.acceptable_buffer_backends, nullptr);\n+\n+  // Setting NULL should clear\n+  EXPECT_EQ(\n+    RCL_RET_OK,\n+    rcl_subscription_options_set_acceptable_buffer_backends(NULL, &options)\n+  );\n+  EXPECT_EQ(options.rmw_subscription_options.acceptable_buffer_backends, nullptr);\n+\n+  EXPECT_EQ(RCL_RET_OK, rcl_subscription_options_fini(&options));\n+}\n+\n+TEST(TestSubscriptionOptionsBufferBackends, set_empty_string_clears) {\n+  rcl_subscription_options_t options = rcl_subscription_get_default_options();\n+\n+  EXPECT_EQ(\n+    RCL_RET_OK,\n+    rcl_subscription_options_set_acceptable_buffer_backends(\"demo\", &options)\n+  );\n+  ASSERT_NE(options.rmw_subscription_options.acceptable_buffer_backends, nullptr);\n+\n+  // Setting empty string should clear\n+  EXPECT_EQ(\n+    RCL_RET_OK,\n+    rcl_subscription_options_set_acceptable_buffer_backends(\"\", &options)\n+  );\n+  EXPECT_EQ(options.rmw_subscription_options.acceptable_buffer_backends, nullptr);\n+\n+  EXPECT_EQ(RCL_RET_OK, rcl_subscription_options_fini(&options));\n+}\n+\n+TEST(TestSubscriptionOptionsBufferBackends, fini_with_no_backends_set) {\n+  rcl_subscription_options_t options = rcl_subscription_get_default_options();\n+\n+  // fini on default options (NULL backends) should succeed\n+  EXPECT_EQ(RCL_RET_OK, rcl_subscription_options_fini(&options));\n+}"
+        }
+      ]
+    },
+    {
+      "author": "nightduck",
+      "date": "2026-03-30T23:56:39Z",
+      "sha": "919ce8c73c07e55572ffe0d72f433c34f5f94400",
+      "message": "Added tracepoint to rcl_take_loaned_message (#1300)\n\nSigned-off-by: Oren Bell <oren.bell@autonomous-teaming.ai>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "578a17182712e561ab350dbbdf1d59d297254df8",
+          "filename": "rcl/src/rcl/subscription.c",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/rcl/blob/919ce8c73c07e55572ffe0d72f433c34f5f94400/rcl%2Fsrc%2Frcl%2Fsubscription.c",
+          "raw_url": "https://github.com/ros2/rcl/raw/919ce8c73c07e55572ffe0d72f433c34f5f94400/rcl%2Fsrc%2Frcl%2Fsubscription.c",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Fsrc%2Frcl%2Fsubscription.c?ref=919ce8c73c07e55572ffe0d72f433c34f5f94400",
+          "patch": "@@ -715,6 +715,7 @@ rcl_take_loaned_message(\n   }\n   RCUTILS_LOG_DEBUG_NAMED(\n     ROS_PACKAGE_NAME, \"Subscription loaned take succeeded: %s\", taken ? \"true\" : \"false\");\n+  TRACETOOLS_TRACEPOINT(rcl_take, (const void *)(*loaned_message));\n   if (!taken) {\n     return RCL_RET_SUBSCRIPTION_TAKE_FAILED;\n   }"
+        }
+      ]
+    },
+    {
+      "author": "InvincibleRMC",
+      "date": "2026-03-29T15:48:41Z",
+      "sha": "ef352da7c7d3dd8d66174ac9e43be52c11d639e1",
+      "message": "fix (#1310)\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "7cfd75a28570bc5a4d4c27c138855f4942fe5b6f",
+          "filename": "rcl_yaml_param_parser/src/parse.c",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rcl/blob/ef352da7c7d3dd8d66174ac9e43be52c11d639e1/rcl_yaml_param_parser%2Fsrc%2Fparse.c",
+          "raw_url": "https://github.com/ros2/rcl/raw/ef352da7c7d3dd8d66174ac9e43be52c11d639e1/rcl_yaml_param_parser%2Fsrc%2Fparse.c",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl_yaml_param_parser%2Fsrc%2Fparse.c?ref=ef352da7c7d3dd8d66174ac9e43be52c11d639e1",
+          "patch": "@@ -570,7 +570,7 @@ _validate_name(const char * name, rcutils_allocator_t allocator)\n   }\n \n   rcutils_ret_t ret = RCUTILS_RET_OK;\n-  char * separator_pos = strrchr(name, '/');\n+  const char * separator_pos = strrchr(name, '/');\n   char * node_name = NULL;\n   char * absolute_namespace = NULL;\n   if (NULL == separator_pos) {"
+        }
+      ]
+    },
+    {
+      "author": "Zyrin",
+      "date": "2026-03-26T20:03:23Z",
+      "sha": "cbbcaf3259c8d06f6f9eecd8ecfccb85ad26226e",
+      "message": "Apply change from \"Use new aggregate rosidl target instead of _TARGETS (#1302)\" on some leftovers (#1309)\n\nSigned-off-by: Alexis Tsogias <a.tsogias@cellumation.com>\nCo-authored-by: Alexis Tsogias <a.tsogias@cellumation.com>",
+      "files_changed": 3,
+      "additions": 22,
+      "deletions": 19,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "4757315b7703795c7a01032607d22ebd080aefa4",
+          "filename": "rcl/test/CMakeLists.txt",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 3,
+          "changes": 7,
+          "blob_url": "https://github.com/ros2/rcl/blob/cbbcaf3259c8d06f6f9eecd8ecfccb85ad26226e/rcl%2Ftest%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rcl/raw/cbbcaf3259c8d06f6f9eecd8ecfccb85ad26226e/rcl%2Ftest%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Ftest%2FCMakeLists.txt?ref=cbbcaf3259c8d06f6f9eecd8ecfccb85ad26226e",
+          "patch": "@@ -142,7 +142,7 @@ target_link_libraries(test_wait ${PROJECT_NAME} mimick osrf_testing_tools_cpp::m\n ament_add_gtest_executable(test_logging_rosout\n   rcl/test_logging_rosout.cpp\n )\n-target_link_libraries(test_logging_rosout ${PROJECT_NAME} osrf_testing_tools_cpp::memory_tools ${rcl_interfaces_TARGETS})\n+target_link_libraries(test_logging_rosout ${PROJECT_NAME} osrf_testing_tools_cpp::memory_tools rcl_interfaces::rcl_interfaces)\n \n ament_add_gtest_executable(test_namespace\n   rcl/test_namespace.cpp\n@@ -182,7 +182,8 @@ ament_add_gtest_executable(test_get_type_description_service\n )\n target_include_directories(test_get_type_description_service PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../src/rcl/)\n target_link_libraries(test_get_type_description_service\n-  ${PROJECT_NAME} mimick wait_for_entity_helpers osrf_testing_tools_cpp::memory_tools ${type_description_interfaces_TARGETS})\n+  ${PROJECT_NAME} mimick wait_for_entity_helpers osrf_testing_tools_cpp::memory_tools\n+  type_description_interfaces::type_description_interfaces)\n \n function(test_target)\n   message(STATUS \"Creating tests for '${rmw_implementation}'\")\n@@ -491,7 +492,7 @@ ament_add_test_label(test_domain_id mimick)\n rcl_add_custom_gtest(test_logging\n   SRCS rcl/test_logging.cpp\n   APPEND_LIBRARY_DIRS ${extra_lib_dirs}\n-  LIBRARIES ${PROJECT_NAME} mimick ${rcl_interfaces_TARGETS}\n+  LIBRARIES ${PROJECT_NAME} mimick rcl_interfaces::rcl_interfaces\n     rcl_logging_interface::rcl_logging_interface ${RCL_LOGGING_IMPL}::${RCL_LOGGING_IMPL} osrf_testing_tools_cpp::memory_tools\n )\n ament_add_test_label(test_logging mimick)"
+        },
+        {
+          "sha": "5c8eb5d8993fabdc6d925fe2fbc67fc3d44f8dd8",
+          "filename": "rcl_action/CMakeLists.txt",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 12,
+          "changes": 24,
+          "blob_url": "https://github.com/ros2/rcl/blob/cbbcaf3259c8d06f6f9eecd8ecfccb85ad26226e/rcl_action%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rcl/raw/cbbcaf3259c8d06f6f9eecd8ecfccb85ad26226e/rcl_action%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl_action%2FCMakeLists.txt?ref=cbbcaf3259c8d06f6f9eecd8ecfccb85ad26226e",
+          "patch": "@@ -50,7 +50,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC\n   \"$<INSTALL_INTERFACE:include/${PROJECT_NAME}>\")\n \n target_link_libraries(${PROJECT_NAME} PUBLIC\n-  ${action_msgs_TARGETS}\n+  action_msgs::action_msgs\n   rcl::rcl\n   rmw::rmw\n   rosidl_runtime_c::rosidl_runtime_c\n@@ -97,7 +97,7 @@ if(BUILD_TESTING)\n       osrf_testing_tools_cpp::memory_tools\n       rcl::rcl\n       rcutils::rcutils\n-      ${test_msgs_TARGETS}\n+      test_msgs::test_msgs\n     )\n     target_compile_definitions(test_action_client PUBLIC RCUTILS_ENABLE_FAULT_INJECTION)\n   endif()\n@@ -106,31 +106,31 @@ if(BUILD_TESTING)\n   target_include_directories(test_action_communication PUBLIC src)\n   target_link_libraries(test_action_communication\n     ${PROJECT_NAME}\n-    ${action_msgs_TARGETS}\n+    action_msgs::action_msgs\n     osrf_testing_tools_cpp::memory_tools\n     rcl::rcl\n     rosidl_runtime_c::rosidl_runtime_c\n-    ${test_msgs_TARGETS})\n+    test_msgs::test_msgs)\n \n   ament_add_gtest_executable(test_action_interaction test/rcl_action/test_action_interaction.cpp)\n   target_link_libraries(test_action_interaction\n     ${PROJECT_NAME}\n-    ${action_msgs_TARGETS}\n+    action_msgs::action_msgs\n     osrf_testing_tools_cpp::memory_tools\n     rcl::rcl\n     rosidl_runtime_c::rosidl_runtime_c\n-    ${test_msgs_TARGETS})\n+    test_msgs::test_msgs)\n \n   ament_add_gtest_executable(test_graph test/rcl_action/test_graph.cpp)\n   target_compile_definitions(test_graph PUBLIC RCUTILS_ENABLE_FAULT_INJECTION)\n   target_link_libraries(test_graph\n     ${PROJECT_NAME}\n-    ${action_msgs_TARGETS}\n+    action_msgs::action_msgs\n     osrf_testing_tools_cpp::memory_tools\n     rcl::rcl\n     rcutils::rcutils\n     rosidl_runtime_c::rosidl_runtime_c\n-    ${test_msgs_TARGETS})\n+    test_msgs::test_msgs)\n \n   function(test_targets)\n     message(STATUS \"Creating tests for '${rmw_implementation}'\")\n@@ -173,10 +173,10 @@ if(BUILD_TESTING)\n     )\n     target_link_libraries(test_action_server\n       ${PROJECT_NAME}\n-      ${action_msgs_TARGETS}\n+      action_msgs::action_msgs\n       osrf_testing_tools_cpp::memory_tools\n       rcl::rcl\n-      ${test_msgs_TARGETS}\n+      test_msgs::test_msgs\n     )\n     target_compile_definitions(test_action_server PUBLIC RCUTILS_ENABLE_FAULT_INJECTION)\n   endif()\n@@ -223,7 +223,7 @@ if(BUILD_TESTING)\n       ${PROJECT_NAME}\n       osrf_testing_tools_cpp::memory_tools\n       rcl::rcl\n-      ${test_msgs_TARGETS}\n+      test_msgs::test_msgs\n     )\n     target_include_directories(test_wait PRIVATE\n       src\n@@ -237,7 +237,7 @@ if(BUILD_TESTING)\n       ${PROJECT_NAME}\n       osrf_testing_tools_cpp::memory_tools\n       rcl::rcl\n-      ${test_msgs_TARGETS}\n+      test_msgs::test_msgs\n     )\n     target_include_directories(test_action_name_remapping PRIVATE\n       src"
+        },
+        {
+          "sha": "07486d651fe59c5c5b12084f1387864066ee8a34",
+          "filename": "rcl_lifecycle/CMakeLists.txt",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 4,
+          "changes": 10,
+          "blob_url": "https://github.com/ros2/rcl/blob/cbbcaf3259c8d06f6f9eecd8ecfccb85ad26226e/rcl_lifecycle%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rcl/raw/cbbcaf3259c8d06f6f9eecd8ecfccb85ad26226e/rcl_lifecycle%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl_lifecycle%2FCMakeLists.txt?ref=cbbcaf3259c8d06f6f9eecd8ecfccb85ad26226e",
+          "patch": "@@ -50,7 +50,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC\n   \"$<INSTALL_INTERFACE:include/${PROJECT_NAME}>\")\n \n target_link_libraries(${PROJECT_NAME} PUBLIC\n-  ${lifecycle_msgs_TARGETS}\n+  lifecycle_msgs::lifecycle_msgs\n   rcl::rcl\n )\n \n@@ -87,7 +87,7 @@ if(BUILD_TESTING)\n   if(TARGET test_default_state_machine)\n     target_link_libraries(test_default_state_machine\n       ${PROJECT_NAME}\n-      ${lifecycle_msgs_TARGETS}\n+      lifecycle_msgs::lifecycle_msgs\n       osrf_testing_tools_cpp::memory_tools\n       rcl::rcl\n       rcutils::rcutils\n@@ -100,15 +100,17 @@ if(BUILD_TESTING)\n     test/test_multiple_instances.cpp\n   )\n   if(TARGET test_multiple_instances)\n-    target_link_libraries(test_multiple_instances ${PROJECT_NAME} ${lifecycle_msgs_TARGETS} osrf_testing_tools_cpp::memory_tools rcl::rcl)\n+    target_link_libraries(test_multiple_instances ${PROJECT_NAME} lifecycle_msgs::lifecycle_msgs\n+      osrf_testing_tools_cpp::memory_tools rcl::rcl\n+    )\n   endif()\n   ament_add_ros_isolated_gtest(test_rcl_lifecycle\n     test/test_rcl_lifecycle.cpp\n   )\n   if(TARGET test_rcl_lifecycle)\n     target_link_libraries(test_rcl_lifecycle\n       ${PROJECT_NAME}\n-      ${lifecycle_msgs_TARGETS}\n+      lifecycle_msgs::lifecycle_msgs\n       osrf_testing_tools_cpp::memory_tools\n       rcl::rcl\n       rcutils::rcutils"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2018-03-26T19:10:37Z",
+      "sha": "f2591483e5eb603924f5a43758db3a9512babe5e",
+      "message": "Fix an issue with signed time difference. (#224)\n\n* Fix an issue with signed time difference.",
+      "files_changed": 2,
+      "additions": 54,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "17ef21a2737cc9729bc7eb345735ff99c8e4f876",
+          "filename": "rcl/src/rcl/time.c",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rcl/blob/f2591483e5eb603924f5a43758db3a9512babe5e/rcl%2Fsrc%2Frcl%2Ftime.c",
+          "raw_url": "https://github.com/ros2/rcl/raw/f2591483e5eb603924f5a43758db3a9512babe5e/rcl%2Fsrc%2Frcl%2Ftime.c",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Fsrc%2Frcl%2Ftime.c?ref=f2591483e5eb603924f5a43758db3a9512babe5e",
+          "patch": "@@ -218,9 +218,9 @@ rcl_difference_times(\n   }\n   if (finish->nanoseconds < start->nanoseconds) {\n     rcl_time_point_value_t intermediate = start->nanoseconds - finish->nanoseconds;\n-    delta->nanoseconds = -1 * (int) intermediate;\n+    delta->nanoseconds = -1 * (int64_t) intermediate;\n   } else {\n-    delta->nanoseconds = (int)(finish->nanoseconds - start->nanoseconds);\n+    delta->nanoseconds = (int64_t)(finish->nanoseconds - start->nanoseconds);\n   }\n   return RCL_RET_OK;\n }"
+        },
+        {
+          "sha": "8955092019c53e65021db4fcd485a09f6b799d9b",
+          "filename": "rcl/test/rcl/test_time.cpp",
+          "status": "modified",
+          "additions": 52,
+          "deletions": 0,
+          "changes": 52,
+          "blob_url": "https://github.com/ros2/rcl/blob/f2591483e5eb603924f5a43758db3a9512babe5e/rcl%2Ftest%2Frcl%2Ftest_time.cpp",
+          "raw_url": "https://github.com/ros2/rcl/raw/f2591483e5eb603924f5a43758db3a9512babe5e/rcl%2Ftest%2Frcl%2Ftest_time.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Ftest%2Frcl%2Ftest_time.cpp?ref=f2591483e5eb603924f5a43758db3a9512babe5e",
+          "patch": "@@ -279,6 +279,58 @@ TEST(CLASSNAME(rcl_time, RMW_IMPLEMENTATION), rcl_time_difference) {\n   EXPECT_EQ(d.nanoseconds, -1000);\n }\n \n+TEST(CLASSNAME(rcl_time, RMW_IMPLEMENTATION), rcl_time_difference_signed) {\n+  rcl_allocator_t allocator = rcl_get_default_allocator();\n+  rcl_clock_t * ros_clock =\n+    reinterpret_cast<rcl_clock_t *>(allocator.allocate(sizeof(rcl_clock_t), allocator.state));\n+  rcl_ret_t retval = rcl_ros_clock_init(ros_clock, &allocator);\n+  EXPECT_EQ(retval, RCL_RET_OK) << rcl_get_error_string_safe();\n+\n+  rcl_time_point_t a, b;\n+  a.nanoseconds = RCL_S_TO_NS(0LL) + 0LL;\n+  b.nanoseconds = RCL_S_TO_NS(10LL) + 0LL;\n+  a.clock_type = RCL_ROS_TIME;\n+  b.clock_type = RCL_ROS_TIME;\n+\n+  {\n+    rcl_duration_t d;\n+    rcl_ret_t ret;\n+    ret = rcl_difference_times(&a, &b, &d);\n+    EXPECT_EQ(ret, RCL_RET_OK) << rcl_get_error_string_safe();\n+    EXPECT_EQ(d.nanoseconds, RCL_S_TO_NS(10LL));\n+  }\n+\n+  {\n+    rcl_duration_t d;\n+    rcl_ret_t ret;\n+    ret = rcl_difference_times(&b, &a, &d);\n+    EXPECT_EQ(ret, RCL_RET_OK) << rcl_get_error_string_safe();\n+    EXPECT_EQ(d.nanoseconds, RCL_S_TO_NS(-10LL));\n+  }\n+\n+  // Construct example from issue.\n+  a.nanoseconds = RCL_S_TO_NS(1514423496LL) + 0LL;\n+  b.nanoseconds = RCL_S_TO_NS(1514423498LL) + 147483647LL;\n+\n+  {\n+    rcl_duration_t d;\n+    rcl_ret_t ret;\n+    ret = rcl_difference_times(&a, &b, &d);\n+    EXPECT_EQ(ret, RCL_RET_OK) << rcl_get_error_string_safe();\n+    EXPECT_EQ(d.nanoseconds, 2147483647LL);\n+  }\n+\n+  {\n+    rcl_duration_t d;\n+    rcl_ret_t ret;\n+    ret = rcl_difference_times(&b, &a, &d);\n+    EXPECT_EQ(ret, RCL_RET_OK) << rcl_get_error_string_safe();\n+    // The erroneous value was -2147483648 (https://github.com/ros2/rcl/issues/204)\n+    EXPECT_EQ(d.nanoseconds, -2147483647LL);\n+  }\n+}\n+\n+\n static bool pre_callback_called = false;\n static bool post_callback_called = false;\n "
+        }
+      ]
+    },
+    {
+      "author": "skyegalaxy",
+      "date": "2026-03-18T15:36:47Z",
+      "sha": "33ad697c5386ffd89cea386a2b530649fdb4e5fd",
+      "message": "Add API for client libraries to set action server goal expiration callbacks (#1295)\n\n* allow data to be passed into the timer callback\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* change variable name for clarity\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* make non const\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* make callback data atomic and use exchange\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* Add rcl_event_callback_with_data_t\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* API to set goal expiration callback in action server\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* Update rcl/include/rcl/timer.h\n\nCo-authored-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* Update rcl/include/rcl/timer.h\n\nCo-authored-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* Update rcl/include/rcl/timer.h\n\nCo-authored-by: Tomoya Fujita <Tomoya.Fujita@sony.com>\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* validate timer data is being passed into the callback\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* copyright + cpplint fix\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* use atomic load to fix windows CI failure\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n* null initialize callback data, check for null\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\n\n---------\n\nSigned-off-by: Skyler Medeiros <skye.galaxy@proton.me>\nCo-authored-by: Tomoya Fujita <Tomoya.Fujita@sony.com>",
+      "files_changed": 9,
+      "additions": 211,
+      "deletions": 11,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "6ba36de274e92b3b72d972a1375796a36a78f48f",
+          "filename": "rcl/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/rcl/blob/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rcl/raw/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2FCMakeLists.txt?ref=33ad697c5386ffd89cea386a2b530649fdb4e5fd",
+          "patch": "@@ -49,6 +49,7 @@ set(${PROJECT_NAME}_sources\n   src/rcl/domain_id.c\n   src/rcl/dynamic_message_type_support.c\n   src/rcl/event.c\n+  src/rcl/event_callback.c\n   src/rcl/expand_topic_name.c\n   src/rcl/graph.c\n   src/rcl/guard_condition.c"
+        },
+        {
+          "sha": "5cd486c52f16cb5c85a8bcb4234d3bccdecdbeb6",
+          "filename": "rcl/include/rcl/event_callback.h",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "blob_url": "https://github.com/ros2/rcl/blob/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2Finclude%2Frcl%2Fevent_callback.h",
+          "raw_url": "https://github.com/ros2/rcl/raw/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2Finclude%2Frcl%2Fevent_callback.h",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Finclude%2Frcl%2Fevent_callback.h?ref=33ad697c5386ffd89cea386a2b530649fdb4e5fd",
+          "patch": "@@ -16,6 +16,8 @@\n #define RCL__EVENT_CALLBACK_H_\n \n #include \"rmw/event_callback_type.h\"\n+#include \"rcl/visibility_control.h\"\n+#include \"rcl/macros.h\"\n \n #ifdef __cplusplus\n extern \"C\"\n@@ -24,6 +26,17 @@ extern \"C\"\n \n typedef rmw_event_callback_t rcl_event_callback_t;\n \n+typedef struct rcl_event_callback_with_data_s\n+{\n+  rcl_event_callback_t callback;\n+  const void * user_data;\n+} rcl_event_callback_with_data_t;\n+\n+RCL_PUBLIC\n+RCL_WARN_UNUSED\n+rcl_event_callback_with_data_t\n+rcl_get_zero_initialized_event_callback_with_data();\n+\n #ifdef __cplusplus\n }\n #endif"
+        },
+        {
+          "sha": "81602740863ec7046d7fadf225723d1cf3ab9bad",
+          "filename": "rcl/include/rcl/timer.h",
+          "status": "modified",
+          "additions": 54,
+          "deletions": 1,
+          "changes": 55,
+          "blob_url": "https://github.com/ros2/rcl/blob/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2Finclude%2Frcl%2Ftimer.h",
+          "raw_url": "https://github.com/ros2/rcl/raw/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2Finclude%2Frcl%2Ftimer.h",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Finclude%2Frcl%2Ftimer.h?ref=33ad697c5386ffd89cea386a2b530649fdb4e5fd",
+          "patch": "@@ -70,8 +70,10 @@ typedef struct rcl_timer_call_info_s\n  * Therefore the second argument given is the time since the previous callback\n  * was called, because that information is no longer accessible via the timer.\n  * The time since the last callback call is given in nanoseconds.\n+ *\n+ * The third argument allows for type erased data to be passed into the timer callback.\n  */\n-typedef void (* rcl_timer_callback_t)(rcl_timer_t *, int64_t);\n+typedef void (* rcl_timer_callback_t)(rcl_timer_t *, int64_t, uintptr_t);\n \n /// Return a zero initialized timer.\n RCL_PUBLIC\n@@ -509,6 +511,29 @@ RCL_WARN_UNUSED\n rcl_timer_callback_t\n rcl_timer_get_callback(const rcl_timer_t * timer);\n \n+/// Return the current timer callback data.\n+/**\n+ * This function can fail, and therefore return `NULL`, if:\n+ *   - timer is `NULL`\n+ *   - timer has not been initialized (the implementation is invalid)\n+ *\n+ * <hr>\n+ * Attribute          | Adherence\n+ * ------------------ | -------------\n+ * Allocates Memory   | No\n+ * Thread-Safe        | Yes\n+ * Uses Atomics       | Yes\n+ * Lock-Free          | Yes [1]\n+ * <i>[1] if `atomic_is_lock_free()` returns true for `atomic_int_least64_t`</i>\n+ *\n+ * \\param[in] timer handle to the timer from the callback data that should be returned\n+ * \\return pointer to the callback data, or `NULL` if an error occurred\n+ */\n+RCL_PUBLIC\n+RCL_WARN_UNUSED\n+uintptr_t\n+rcl_timer_get_callback_data(const rcl_timer_t * timer);\n+\n /// Exchange the current timer callback and return the current callback.\n /**\n  * This function can fail, and therefore return `NULL`, if:\n@@ -536,6 +561,34 @@ RCL_WARN_UNUSED\n rcl_timer_callback_t\n rcl_timer_exchange_callback(rcl_timer_t * timer, const rcl_timer_callback_t new_callback);\n \n+/// Set the type erased data that the timer callback will be called with.\n+/**\n+ * This function can fail, and therefore return `NULL`, if:\n+ *   - timer is `NULL`\n+ *   - timer has not been initialized (the implementation is invalid)\n+ *\n+ * This function can set callback to `NULL`, in which case the callback is\n+ * ignored when rcl_timer_call is called.\n+ *\n+ * <hr>\n+ * Attribute          | Adherence\n+ * ------------------ | -------------\n+ * Allocates Memory   | No\n+ * Thread-Safe        | Yes\n+ * Uses Atomics       | Yes\n+ * Lock-Free          | Yes\n+ *\n+ * \\param[inout] timer handle to the timer from the callback should be exchanged\n+ * \\param[in] data pointer to user data to be passed into the callback\n+ * \\return #RCL_RET_OK if the data was set successfully, or\n+ * \\return #RCL_RET_INVALID_ARGUMENT if any arguments are invalid, or\n+ * \\return #RCL_RET_TIMER_INVALID if the timer is invalid. */\n+RCL_PUBLIC\n+RCL_WARN_UNUSED\n+uintptr_t\n+rcl_timer_exchange_callback_data(rcl_timer_t * timer, uintptr_t data);\n+\n+\n /// Cancel a timer.\n /**\n  * When a timer is canceled, rcl_timer_is_ready() will return false for that"
+        },
+        {
+          "sha": "8ea192f3adf2ca2b243ae4516f68e91301ac9e62",
+          "filename": "rcl/src/rcl/event_callback.c",
+          "status": "added",
+          "additions": 32,
+          "deletions": 0,
+          "changes": 32,
+          "blob_url": "https://github.com/ros2/rcl/blob/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2Fsrc%2Frcl%2Fevent_callback.c",
+          "raw_url": "https://github.com/ros2/rcl/raw/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2Fsrc%2Frcl%2Fevent_callback.c",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Fsrc%2Frcl%2Fevent_callback.c?ref=33ad697c5386ffd89cea386a2b530649fdb4e5fd",
+          "patch": "@@ -0,0 +1,32 @@\n+// Copyright 2026 Open Source Robotics Foundation, Inc.\n+//\n+// Licensed under the Apache License, Version 2.0 (the \"License\");\n+// you may not use this file except in compliance with the License.\n+// You may obtain a copy of the License at\n+//\n+//     http://www.apache.org/licenses/LICENSE-2.0\n+//\n+// Unless required by applicable law or agreed to in writing, software\n+// distributed under the License is distributed on an \"AS IS\" BASIS,\n+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+// See the License for the specific language governing permissions and\n+// limitations under the License.\n+\n+#include \"rcl/event_callback.h\"\n+\n+#ifdef __cplusplus\n+extern \"C\"\n+{\n+#endif\n+\n+\n+rcl_event_callback_with_data_t\n+rcl_get_zero_initialized_event_callback_with_data()\n+{\n+  static rcl_event_callback_with_data_t event_callback;\n+  return event_callback;\n+}\n+\n+#ifdef __cplusplus\n+}\n+#endif"
+        },
+        {
+          "sha": "61aa27386e4bd092132f3c39a0e29d2c5ca1d91e",
+          "filename": "rcl/src/rcl/timer.c",
+          "status": "modified",
+          "additions": 29,
+          "deletions": 7,
+          "changes": 36,
+          "blob_url": "https://github.com/ros2/rcl/blob/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2Fsrc%2Frcl%2Ftimer.c",
+          "raw_url": "https://github.com/ros2/rcl/raw/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2Fsrc%2Frcl%2Ftimer.c",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Fsrc%2Frcl%2Ftimer.c?ref=33ad697c5386ffd89cea386a2b530649fdb4e5fd",
+          "patch": "@@ -38,6 +38,9 @@ struct rcl_timer_impl_s\n   rcl_guard_condition_t guard_condition;\n   // The user supplied callback.\n   atomic_uintptr_t callback;\n+  // optionally user supplied data which will be passed into the callback\n+  atomic_uintptr_t callback_data;\n+\n   // This is a duration in nanoseconds, which is initialized as int64_t\n   // to be used for internal time calculation.\n   atomic_int_least64_t period;\n@@ -52,7 +55,7 @@ struct rcl_timer_impl_s\n   // The user supplied allocator.\n   rcl_allocator_t allocator;\n   // The user supplied on reset callback data.\n-  rcl_timer_on_reset_callback_data_t callback_data;\n+  rcl_timer_on_reset_callback_data_t reset_callback_data;\n };\n \n rcl_timer_t\n@@ -166,6 +169,7 @@ rcl_timer_init2(\n   }\n \n   atomic_init(&impl.callback, (uintptr_t)callback);\n+  atomic_init(&impl.callback_data, (uintptr_t)NULL);\n   atomic_init(&impl.period, period);\n   atomic_init(&impl.time_credit, 0);\n   atomic_init(&impl.last_call_time, now);\n@@ -174,9 +178,9 @@ rcl_timer_init2(\n   impl.allocator = allocator;\n \n   // Empty init on reset callback data\n-  impl.callback_data.on_reset_callback = NULL;\n-  impl.callback_data.user_data = NULL;\n-  impl.callback_data.reset_counter = 0;\n+  impl.reset_callback_data.on_reset_callback = NULL;\n+  impl.reset_callback_data.user_data = NULL;\n+  impl.reset_callback_data.reset_counter = 0;\n \n   timer->impl = (rcl_timer_impl_t *)allocator.allocate(sizeof(rcl_timer_impl_t), allocator.state);\n   if (NULL == timer->impl) {\n@@ -315,7 +319,8 @@ rcl_timer_call_with_info(rcl_timer_t * timer, rcl_timer_call_info_t * call_info)\n \n   if (typed_callback != NULL) {\n     int64_t since_last_call = now - previous_ns;\n-    typed_callback(timer, since_last_call);\n+    uintptr_t callback_data = rcl_timer_get_callback_data(timer);\n+    typed_callback(timer, since_last_call, callback_data);\n   }\n   return RCL_RET_OK;\n }\n@@ -424,6 +429,14 @@ rcl_timer_get_callback(const rcl_timer_t * timer)\n   return (rcl_timer_callback_t)rcutils_atomic_load_uintptr_t(&timer->impl->callback);\n }\n \n+uintptr_t\n+rcl_timer_get_callback_data(const rcl_timer_t * timer)\n+{\n+  RCL_CHECK_ARGUMENT_FOR_NULL(timer, (uintptr_t)NULL);\n+  RCL_CHECK_FOR_NULL_WITH_MSG(timer->impl, \"timer is invalid\", return (uintptr_t)NULL);\n+  return (uintptr_t)rcutils_atomic_load_uintptr_t(&timer->impl->callback_data);\n+}\n+\n rcl_timer_callback_t\n rcl_timer_exchange_callback(rcl_timer_t * timer, const rcl_timer_callback_t new_callback)\n {\n@@ -434,6 +447,15 @@ rcl_timer_exchange_callback(rcl_timer_t * timer, const rcl_timer_callback_t new_\n     &timer->impl->callback, (uintptr_t)new_callback);\n }\n \n+uintptr_t\n+rcl_timer_exchange_callback_data(rcl_timer_t * timer, uintptr_t data)\n+{\n+  RCL_CHECK_ARGUMENT_FOR_NULL(timer, RCL_RET_INVALID_ARGUMENT);\n+  RCL_CHECK_FOR_NULL_WITH_MSG(timer->impl, \"timer is invalid\", return RCL_RET_TIMER_INVALID);\n+\n+  return rcutils_atomic_exchange_uintptr_t(&timer->impl->callback_data, data);\n+}\n+\n rcl_ret_t\n rcl_timer_cancel(rcl_timer_t * timer)\n {\n@@ -474,7 +496,7 @@ rcl_timer_reset(rcl_timer_t * timer)\n   rcutils_atomic_store(&timer->impl->canceled, false);\n   rcl_ret_t ret = rcl_trigger_guard_condition(&timer->impl->guard_condition);\n \n-  rcl_timer_on_reset_callback_data_t * cb_data = &timer->impl->callback_data;\n+  rcl_timer_on_reset_callback_data_t * cb_data = &timer->impl->reset_callback_data;\n \n   if (cb_data->on_reset_callback) {\n     cb_data->on_reset_callback(cb_data->user_data, 1);\n@@ -514,7 +536,7 @@ rcl_timer_set_on_reset_callback(\n {\n   RCL_CHECK_ARGUMENT_FOR_NULL(timer, RCL_RET_INVALID_ARGUMENT);\n \n-  rcl_timer_on_reset_callback_data_t * cb_data = &timer->impl->callback_data;\n+  rcl_timer_on_reset_callback_data_t * cb_data = &timer->impl->reset_callback_data;\n \n   if (on_reset_callback) {\n     cb_data->on_reset_callback = on_reset_callback;"
+        },
+        {
+          "sha": "dbc1955d061f0334f1da1887afc83872be0238d6",
+          "filename": "rcl/test/rcl/test_timer.cpp",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 2,
+          "changes": 13,
+          "blob_url": "https://github.com/ros2/rcl/blob/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2Ftest%2Frcl%2Ftest_timer.cpp",
+          "raw_url": "https://github.com/ros2/rcl/raw/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl%2Ftest%2Frcl%2Ftest_timer.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Ftest%2Frcl%2Ftest_timer.cpp?ref=33ad697c5386ffd89cea386a2b530649fdb4e5fd",
+          "patch": "@@ -68,16 +68,19 @@ class TestTimerFixture : public ::testing::Test\n };\n \n static uint8_t times_called = 0;\n-static void callback_function(rcl_timer_t * timer, int64_t last_call)\n+static void callback_function(rcl_timer_t * timer, int64_t last_call, const uintptr_t data)\n {\n   (void) timer;\n   (void) last_call;\n+  const char * typed_data = reinterpret_cast<char *>(data);\n+  ASSERT_EQ(strcmp(\"callback_data\", typed_data), 0);\n   times_called++;\n }\n-static void callback_function_changed(rcl_timer_t * timer, int64_t last_call)\n+static void callback_function_changed(rcl_timer_t * timer, int64_t last_call, const uintptr_t data)\n {\n   (void) timer;\n   (void) last_call;\n+  (void) data;\n   times_called--;\n }\n \n@@ -101,6 +104,8 @@ class TestPreInitTimer : public TestTimerFixture\n   rcl_timer_t timer;\n   rcl_timer_callback_t timer_callback_test = &callback_function;\n   rcl_timer_callback_t timer_callback_changed = &callback_function_changed;\n+  const char * test_string = \"callback_data\";\n+  uintptr_t timer_callback_test_data = (uintptr_t)test_string;\n \n   void SetUp() override\n   {\n@@ -115,6 +120,10 @@ class TestPreInitTimer : public TestTimerFixture\n     ret = rcl_timer_init2(\n       &timer, &clock, this->context_ptr, RCL_S_TO_NS(1), timer_callback_test,\n       rcl_get_default_allocator(), true);\n+\n+    uintptr_t dontcare = rcl_timer_exchange_callback_data(&timer, timer_callback_test_data);\n+    (void) dontcare;\n+\n     ASSERT_EQ(RCL_RET_OK, ret) << rcl_get_error_string().str;\n   }\n "
+        },
+        {
+          "sha": "1ab9be76201f4e796e2cc85e542bd5a797c66365",
+          "filename": "rcl_action/include/rcl_action/action_server.h",
+          "status": "modified",
+          "additions": 24,
+          "deletions": 0,
+          "changes": 24,
+          "blob_url": "https://github.com/ros2/rcl/blob/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl_action%2Finclude%2Frcl_action%2Faction_server.h",
+          "raw_url": "https://github.com/ros2/rcl/raw/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl_action%2Finclude%2Frcl_action%2Faction_server.h",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl_action%2Finclude%2Frcl_action%2Faction_server.h?ref=33ad697c5386ffd89cea386a2b530649fdb4e5fd",
+          "patch": "@@ -986,6 +986,30 @@ rcl_action_server_configure_action_introspection(\n   const rcl_publisher_options_t publisher_options,\n   rcl_service_introspection_state_t introspection_state);\n \n+/// Set an event callback which will be called when the action goal expiration timer fires.\n+/**\n+ * This should be invoked from action servers registering callbacks\n+ * for events based execution.\n+ * <hr>\n+ * Attribute          | Adherence\n+ * ------------------ | -------------\n+ * Allocates Memory   | No\n+ * Thread-Safe        | No\n+ * Uses Atomics       | No\n+ * Lock-Free          | No\n+ *\n+ * \\param[in] action_server the action server on which to add a callback\n+ * \\param[in] callback *event* callback which will be invoked by the expire timer's *timer* callback\n+ * \\param[in] user_data data that can be passed to the *event* callback\n+ */\n+RCL_ACTION_PUBLIC\n+RCL_WARN_UNUSED\n+rcl_ret_t\n+rcl_action_server_set_expired_event_callback(\n+  const rcl_action_server_t * action_server,\n+  const rcl_event_callback_t callback,\n+  const void * user_data);\n+\n RCL_ACTION_PUBLIC\n RCL_WARN_UNUSED\n rcl_ret_t"
+        },
+        {
+          "sha": "175545440f633e5c4a8a24c38fa324276d76e6f4",
+          "filename": "rcl_action/src/rcl_action/action_server.c",
+          "status": "modified",
+          "additions": 46,
+          "deletions": 1,
+          "changes": 47,
+          "blob_url": "https://github.com/ros2/rcl/blob/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl_action%2Fsrc%2Frcl_action%2Faction_server.c",
+          "raw_url": "https://github.com/ros2/rcl/raw/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl_action%2Fsrc%2Frcl_action%2Faction_server.c",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl_action%2Fsrc%2Frcl_action%2Faction_server.c?ref=33ad697c5386ffd89cea386a2b530649fdb4e5fd",
+          "patch": "@@ -101,6 +101,26 @@ rcl_action_get_zero_initialized_server(void)\n     goto fail; \\\n   }\n \n+// Implementation only\n+static void\n+_enqueue_check_expired_goals(\n+  rcl_timer_t * timer,\n+  int64_t last_call,\n+  const uintptr_t type_erased_event_callback)\n+{\n+  (void)timer;\n+  (void)last_call;\n+\n+  if ((uintptr_t)NULL != type_erased_event_callback) {\n+    rcl_event_callback_with_data_t * typed_cb_with_data =\n+      (rcl_event_callback_with_data_t *)type_erased_event_callback;\n+\n+    if (typed_cb_with_data->callback) {\n+      typed_cb_with_data->callback(typed_cb_with_data->user_data, 1);\n+    }\n+  }\n+}\n+\n rcl_ret_t\n rcl_action_server_init(\n   rcl_action_server_t * action_server,\n@@ -135,7 +155,7 @@ rcl_action_server_init(\n \n   ret = rcl_action_server_init2(action_server, node, &expire_timer,\n                                 type_support, action_name, options);\n-  if(ret != RCL_RET_OK) {\n+  if(RCL_RET_OK != ret) {\n     // we need to release the timer in error case\n     if (rcl_timer_fini(&expire_timer) != RCL_RET_OK) {\n       ret = RCL_RET_ERROR;\n@@ -184,6 +204,9 @@ rcl_action_server_init2(\n   action_server->impl->cancel_service = rcl_get_zero_initialized_service();\n   action_server->impl->result_service = rcl_get_zero_initialized_service();\n   action_server->impl->expire_timer = *expire_timer;\n+  action_server->impl->goal_expire_callback =\n+    rcl_get_zero_initialized_event_callback_with_data();\n+\n   action_server->impl->owns_expire_timer = false;\n   action_server->impl->feedback_publisher = rcl_get_zero_initialized_publisher();\n   action_server->impl->status_publisher = rcl_get_zero_initialized_publisher();\n@@ -247,6 +270,11 @@ rcl_action_server_init2(\n     goto fail;\n   }\n \n+  // Set the callback for the timer to call the callback that enqueues action expiration events\n+  rcl_timer_callback_t dont_care = rcl_timer_exchange_callback(&action_server->impl->expire_timer,\n+    &_enqueue_check_expired_goals);\n+  (void) dont_care;\n+\n   // Store type hash\n   ret = rcl_node_type_cache_register_type(\n       node, type_support->get_type_hash_func(type_support),\n@@ -1266,6 +1294,23 @@ rcl_action_server_configure_action_introspection(\n   return RCL_RET_OK;\n }\n \n+rcl_ret_t\n+rcl_action_server_set_expired_event_callback(\n+  const rcl_action_server_t * action_server,\n+  const rcl_event_callback_t callback,\n+  const void * user_data)\n+{\n+  RCL_CHECK_ARGUMENT_FOR_NULL(action_server, RCL_RET_INVALID_ARGUMENT);\n+\n+  action_server->impl->goal_expire_callback.callback = callback;\n+  action_server->impl->goal_expire_callback.user_data = user_data;\n+\n+  uintptr_t dont_care = rcl_timer_exchange_callback_data(&action_server->impl->expire_timer,\n+      (uintptr_t)&action_server->impl->goal_expire_callback);\n+  (void) dont_care;\n+  return RCL_RET_OK;\n+}\n+\n #ifdef __cplusplus\n }\n #endif"
+        },
+        {
+          "sha": "8e6a1eb691003228e4601083a2db23392d9e25f3",
+          "filename": "rcl_action/src/rcl_action/action_server_impl.h",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/rcl/blob/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl_action%2Fsrc%2Frcl_action%2Faction_server_impl.h",
+          "raw_url": "https://github.com/ros2/rcl/raw/33ad697c5386ffd89cea386a2b530649fdb4e5fd/rcl_action%2Fsrc%2Frcl_action%2Faction_server_impl.h",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl_action%2Fsrc%2Frcl_action%2Faction_server_impl.h?ref=33ad697c5386ffd89cea386a2b530649fdb4e5fd",
+          "patch": "@@ -27,6 +27,7 @@ typedef struct rcl_action_server_impl_s\n   rcl_publisher_t feedback_publisher;\n   rcl_publisher_t status_publisher;\n   rcl_timer_t expire_timer;\n+  rcl_event_callback_with_data_t goal_expire_callback;\n   char * remapped_action_name;\n   bool owns_expire_timer;\n   rcl_action_server_options_t options;"
+        }
+      ]
+    },
+    {
+      "author": "Hugal31",
+      "date": "2026-03-12T23:51:20Z",
+      "sha": "7491b25e9dc920ca0da102af0d176d8084fa9bff",
+      "message": "Use the POSIX locale to parse YAML double (#1292)\n\n* fix(rcl_yaml_param_parser): use the POSIX locale to parse YAML doubles (#1288)\n\nCall `strtod` with `uselocale(POSIX-locale)` to parse double following\nthe YAML standard even if the LC_NUMERIC locale do not uses dots as\nthe decimal separator.\n\nSigned-off-by: Hugo Laloge <hugo.laloge@gmail.com>\n\n* fix(rcl_yaml_param_parser): make strtod_posix_locale work on windows\n\nRename it to `strtod_locale_indepdendent` as well.\n\nSigned-off-by: Hugo Laloge <hugo.laloge@gmail.com>\n\n* test(rcl_yaml_param_parser): remove redundant return after GTEST_SKIP\n\nSigned-off-by: Hugo Laloge <hugo.laloge@gmail.com>\n\n* fix(rcl_yaml_param_parser): check if newlocale fails before calling strtod\n\nSigned-off-by: Hugo Laloge <hugo.laloge@gmail.com>\n\n* fix(rcl_yaml_param_parser): prevent multiple concurrent initialization of c_locale\n\nSigned-off-by: Hugo Laloge <hugo.laloge@gmail.com>\n\n---------\n\nSigned-off-by: Hugo Laloge <hugo.laloge@gmail.com>",
+      "files_changed": 2,
+      "additions": 121,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "af6e78f84622152abf75b771fd4e6b8d9c71d39a",
+          "filename": "rcl_yaml_param_parser/src/parse.c",
+          "status": "modified",
+          "additions": 73,
+          "deletions": 2,
+          "changes": 75,
+          "blob_url": "https://github.com/ros2/rcl/blob/7491b25e9dc920ca0da102af0d176d8084fa9bff/rcl_yaml_param_parser%2Fsrc%2Fparse.c",
+          "raw_url": "https://github.com/ros2/rcl/raw/7491b25e9dc920ca0da102af0d176d8084fa9bff/rcl_yaml_param_parser%2Fsrc%2Fparse.c",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl_yaml_param_parser%2Fsrc%2Fparse.c?ref=7491b25e9dc920ca0da102af0d176d8084fa9bff",
+          "patch": "@@ -14,9 +14,16 @@\n \n #include <ctype.h>\n #include <errno.h>\n+#include <locale.h>\n #include <stdlib.h>\n #include <string.h>\n \n+#ifdef _WIN32\n+#include <windows.h>\n+#else\n+#include <threads.h>\n+#endif\n+\n #include <yaml.h>\n \n #include \"rcutils/allocator.h\"\n@@ -779,6 +786,70 @@ _get_int_value(\n   return RCUTILS_RET_ERROR;\n }\n \n+// Initialization of c_locale, used by strtod_locale_independent.\n+#ifdef _WIN32\n+static _locale_t c_locale = NULL;\n+static INIT_ONCE c_locale_once_flag = INIT_ONCE_STATIC_INIT;\n+\n+BOOL CALLBACK init_c_locale(\n+  PINIT_ONCE init_once,\n+  PVOID parameter,\n+  PVOID *context)\n+{\n+  (void)init_once;\n+  (void)parameter;\n+  (void)context;\n+  c_locale = _create_locale(LC_NUMERIC, \"C\");\n+  return TRUE;\n+}\n+#else\n+static locale_t c_locale = 0;\n+static once_flag c_locale_once_flag = ONCE_FLAG_INIT;\n+\n+static void init_c_locale()\n+{\n+  c_locale = newlocale(LC_NUMERIC_MASK, \"C\", 0);\n+}\n+#endif\n+\n+///\n+/// Calls strtod with the default \"C\" locale.\n+/// \\param[in] nptr the string to parse.\n+/// \\param[out] endptr if not NULL, the location to store the end of the parsed string.\n+/// \\return The parsed value if something was parsed.\n+/// \\return 0. if no conversion could be performed.\n+/// \\return 0. if an error occured, errno will be set, and if not NULL, endptr will be set to nptr.\n+///\n+static double strtod_locale_independent(const char *restrict nptr, char **restrict endptr)\n+{\n+#ifdef _WIN32\n+  InitOnceExecuteOnce(&c_locale_once_flag, init_c_locale, NULL, NULL);\n+\n+  if (NULL == c_locale) {\n+    if (NULL != endptr) {\n+      *endptr = (char *)nptr;\n+    }\n+    return 0.;\n+  }\n+\n+  return _strtod_l(nptr, endptr, c_locale);\n+#else\n+  call_once(&c_locale_once_flag, init_c_locale);\n+\n+  if (0 == c_locale) {\n+    if (NULL != endptr) {\n+      *endptr = (char *)nptr;\n+    }\n+    return 0.;\n+  }\n+\n+  locale_t old_locale = uselocale(c_locale);\n+  double result = strtod(nptr, endptr);\n+  uselocale(old_locale);\n+  return result;\n+#endif\n+}\n+\n rcutils_ret_t\n _get_float_value(\n   const char * const value,\n@@ -807,12 +878,12 @@ _get_float_value(\n     for (iter_ptr = value; !isalpha(*iter_ptr); ) {\n       iter_ptr += 1;\n     }\n-    dval = strtod(iter_ptr, &endptr);\n+    dval = strtod_locale_independent(iter_ptr, &endptr);\n     if (*value == '-') {\n       dval = -dval;\n     }\n   } else {\n-    dval = strtod(value, &endptr);\n+    dval = strtod_locale_independent(value, &endptr);\n   }\n   if ((0 == errno) && (NULL != endptr)) {\n     if ((NULL != endptr) && (endptr != value)) {"
+        },
+        {
+          "sha": "78a6e564f09058b62928f8d3fadf0e33385c04ab",
+          "filename": "rcl_yaml_param_parser/test/test_parse.cpp",
+          "status": "modified",
+          "additions": 48,
+          "deletions": 0,
+          "changes": 48,
+          "blob_url": "https://github.com/ros2/rcl/blob/7491b25e9dc920ca0da102af0d176d8084fa9bff/rcl_yaml_param_parser%2Ftest%2Ftest_parse.cpp",
+          "raw_url": "https://github.com/ros2/rcl/raw/7491b25e9dc920ca0da102af0d176d8084fa9bff/rcl_yaml_param_parser%2Ftest%2Ftest_parse.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl_yaml_param_parser%2Ftest%2Ftest_parse.cpp?ref=7491b25e9dc920ca0da102af0d176d8084fa9bff",
+          "patch": "@@ -17,6 +17,7 @@\n #include <yaml.h>\n \n #include <cstring>\n+#include <locale>\n \n #include \"osrf_testing_tools_cpp/scope_exit.hpp\"\n #include \"rcl_yaml_param_parser/parser.h\"\n@@ -153,6 +154,53 @@ TEST(TestParse, parse_value) {\n   event.data.scalar.tag = NULL;\n }\n \n+TEST(TestParse, parse_value_locale_independent) {\n+  if (!std::setlocale(LC_NUMERIC, \"fr_FR.UTF-8\") && !std::setlocale(LC_NUMERIC, \"de_DE.UTF-8\")) {\n+    GTEST_SKIP() << \"Could not set LC_NUMERIC to FR or DE\";\n+  }\n+  OSRF_TESTING_TOOLS_CPP_SCOPE_EXIT(\n+  {\n+    std::setlocale(LC_NUMERIC, \"C\");\n+  });\n+\n+  rcutils_allocator_t allocator = rcutils_get_default_allocator();\n+  yaml_event_t event;\n+  event.type = YAML_NO_EVENT;\n+  event.start_mark = {0u, 0u, 0u};\n+  event.end_mark = {0u, 0u, 0u};\n+  event.data.scalar = {NULL, NULL, NULL, 1u, 0, 0, YAML_ANY_SCALAR_STYLE};\n+\n+  bool is_seq = false;\n+  size_t node_idx = 0u;\n+  size_t parameter_idx = 0u;\n+  data_types_t seq_data_type = DATA_TYPE_UNKNOWN;\n+  rcl_params_t * params_st = rcl_yaml_node_struct_init(allocator);\n+  ASSERT_NE(nullptr, params_st);\n+  OSRF_TESTING_TOOLS_CPP_SCOPE_EXIT(\n+  {\n+    rcl_yaml_node_struct_fini(params_st);\n+  });\n+\n+  ASSERT_EQ(RCUTILS_RET_OK, node_params_init(&params_st->params[0], allocator));\n+  params_st->num_nodes = 1u;\n+\n+  // double value\n+  yaml_char_t double_value[] = \"3.14159\";\n+  const size_t double_value_length = sizeof(double_value) / sizeof(double_value[0]);\n+  event.data.scalar.value = double_value;\n+  event.data.scalar.length = double_value_length;\n+\n+  EXPECT_EQ(\n+    RCUTILS_RET_OK,\n+    parse_value(event, is_seq, node_idx, parameter_idx, &seq_data_type, params_st)) <<\n+    rcutils_get_error_string().str;\n+  ASSERT_NE(nullptr, params_st->params[node_idx].parameter_values[parameter_idx].double_value);\n+  EXPECT_EQ(3.14159, *params_st->params[node_idx].parameter_values[parameter_idx].double_value);\n+  allocator.deallocate(\n+    params_st->params[node_idx].parameter_values[parameter_idx].double_value, allocator.state);\n+  params_st->params[node_idx].parameter_values[parameter_idx].double_value = nullptr;\n+}\n+\n TEST(TestParse, parse_value_sequence) {\n   rcutils_allocator_t allocator = rcutils_get_default_allocator();\n   yaml_event_t event;"
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2015-12-18T19:35:20Z",
+      "sha": "6d25f5656886e8e21fcdba9e13d92ce1cfc40294",
+      "message": "fix for waitset api change",
+      "files_changed": 1,
+      "additions": 5,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "12ff30b950a211f630e13a711bec7b02453a6530",
+          "filename": "rcl/src/rcl/wait.c",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros2/rcl/blob/6d25f5656886e8e21fcdba9e13d92ce1cfc40294/rcl%2Fsrc%2Frcl%2Fwait.c",
+          "raw_url": "https://github.com/ros2/rcl/raw/6d25f5656886e8e21fcdba9e13d92ce1cfc40294/rcl%2Fsrc%2Frcl%2Fwait.c",
+          "contents_url": "https://api.github.com/repos/ros2/rcl/contents/rcl%2Fsrc%2Frcl%2Fwait.c?ref=6d25f5656886e8e21fcdba9e13d92ce1cfc40294",
+          "patch": "@@ -35,6 +35,7 @@ typedef struct rcl_wait_set_impl_t\n   rmw_subscriptions_t rmw_subscriptions;\n   size_t guard_condition_index;\n   rmw_guard_conditions_t rmw_guard_conditions;\n+  rmw_waitset_t * rmw_waitset;\n   size_t timer_index;\n   rcl_allocator_t allocator;\n } rcl_wait_set_impl_t;\n@@ -113,6 +114,9 @@ rcl_wait_set_init(\n   wait_set->impl->rmw_subscriptions.subscriber_count = 0;\n   wait_set->impl->rmw_guard_conditions.guard_conditions = NULL;\n   wait_set->impl->rmw_guard_conditions.guard_condition_count = 0;\n+  wait_set->impl->rmw_waitset = rmw_create_waitset(\n+    NULL, 2*number_of_subscriptions + number_of_guard_conditions);\n+\n   // Initialize subscription space.\n   rcl_ret_t ret;\n   if ((ret = rcl_wait_set_resize_subscriptions(wait_set, number_of_subscriptions)) != RCL_RET_OK) {\n@@ -409,6 +413,7 @@ rcl_wait(rcl_wait_set_t * wait_set, int64_t timeout)\n     &wait_set->impl->rmw_guard_conditions,\n     &dummy_services,\n     &dummy_clients,\n+    wait_set->impl->rmw_waitset,\n     timeout_argument);\n   // Check for error.\n   if (ret != RMW_RET_OK) {"
         }
       ]
     }

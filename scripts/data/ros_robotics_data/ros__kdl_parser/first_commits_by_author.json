@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:15:23Z",
+    "fetched_at": "2026-09-24T14:52:26Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros",
-    "repo": "kdl_parser"
+    "repo": "kdl_parser",
+    "refreshed_at": "2026-09-24T14:52:26Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -4687,6 +4689,148 @@
           "raw_url": "https://github.com/ros/kdl_parser/raw/c30e3247121f976bcdccd31d38285c756f387361/robot_state_publisher%2Fsrc%2Frobot_state_publisher.cpp",
           "contents_url": "https://api.github.com/repos/ros/kdl_parser/contents/robot_state_publisher%2Fsrc%2Frobot_state_publisher.cpp?ref=c30e3247121f976bcdccd31d38285c756f387361",
           "patch": "@@ -56,7 +56,7 @@ RobotStatePublisher::RobotStatePublisher(const Tree& tree)\n   solver_.reset(new TreeFkSolverPosFull_recursive(tree_));\n \n   // advertise tf message\n-  tf_publisher_ = n_.advertise<tf::tfMessage>(\"/tf_message\", 5);\n+  tf_publisher_ = n_.advertise<tf::tfMessage>(\"/tf\", 5);\n   tf_msg_.transforms.resize(tree.getNrOfSegments()-1);\n \n   // get the 'real' root segment of the tree, which is the first child of \"root\""
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2020-07-21T17:58:34Z",
+      "sha": "ed3f071c6ba1d1e5fbfe32dc0def40bf551ce869",
+      "message": "Remove unused find_library call (#40)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 1,
+      "additions": 0,
+      "deletions": 3,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "2f9393c257e87cb73fd82378c19ad59c29ed6182",
+          "filename": "kdl_parser/CMakeLists.txt",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 3,
+          "changes": 3,
+          "blob_url": "https://github.com/ros/kdl_parser/blob/ed3f071c6ba1d1e5fbfe32dc0def40bf551ce869/kdl_parser%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros/kdl_parser/raw/ed3f071c6ba1d1e5fbfe32dc0def40bf551ce869/kdl_parser%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros/kdl_parser/contents/kdl_parser%2FCMakeLists.txt?ref=ed3f071c6ba1d1e5fbfe32dc0def40bf551ce869",
+          "patch": "@@ -8,9 +8,6 @@ find_package(tinyxml_vendor REQUIRED)\n find_package(TinyXML REQUIRED)\n find_package(urdf REQUIRED)\n find_package(urdfdom_headers REQUIRED)\n-find_library(KDL_LIBRARY REQUIRED\n-  NAMES orocos-kdl\n-  HINTS ${orocos_kdl_LIBRARY_DIRS})\n \n # Default to C++14\n if(NOT CMAKE_CXX_STANDARD)"
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2015-12-09T19:09:17Z",
+      "sha": "fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569",
+      "message": "Merge pull request #114 from ros/kdl_parser_py\n\nCreate new package from kdl_parser_py",
+      "files_changed": 9,
+      "additions": 300854,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "7f723003808c973be6094491c2b2ac949ffa0342",
+          "filename": "kdl_parser_py/CMakeLists.txt",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "blob_url": "https://github.com/ros/kdl_parser/blob/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros/kdl_parser/raw/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros/kdl_parser/contents/kdl_parser_py%2FCMakeLists.txt?ref=fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569",
+          "patch": "@@ -0,0 +1,22 @@\n+cmake_minimum_required(VERSION 2.8.3)\n+\n+project(kdl_parser_py)\n+\n+find_package(catkin REQUIRED\n+  COMPONENTS urdf cmake_modules\n+)\n+\n+catkin_package(\n+  LIBRARIES ${PROJECT_NAME}\n+  CATKIN_DEPENDS urdf\n+)\n+\n+catkin_python_setup()\n+\n+catkin_install_python(PROGRAMS ${PROJECT_NAME}/urdf.py\n+  DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})\n+\n+if(CATKIN_ENABLE_TESTING)\n+  find_package(catkin REQUIRED COMPONENTS rostest)\n+  add_rostest(test/test_kdl_parser.launch)\n+endif()"
+        },
+        {
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filename": "kdl_parser_py/kdl_parser_py/__init__.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros/kdl_parser/blob/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Fkdl_parser_py%2F__init__.py",
+          "raw_url": "https://github.com/ros/kdl_parser/raw/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Fkdl_parser_py%2F__init__.py",
+          "contents_url": "https://api.github.com/repos/ros/kdl_parser/contents/kdl_parser_py%2Fkdl_parser_py%2F__init__.py?ref=fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569"
+        },
+        {
+          "sha": "99f1c4ca19840481819a937297cc85588229e054",
+          "filename": "kdl_parser_py/kdl_parser_py/urdf.py",
+          "status": "added",
+          "additions": 125,
+          "deletions": 0,
+          "changes": 125,
+          "blob_url": "https://github.com/ros/kdl_parser/blob/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Fkdl_parser_py%2Furdf.py",
+          "raw_url": "https://github.com/ros/kdl_parser/raw/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Fkdl_parser_py%2Furdf.py",
+          "contents_url": "https://api.github.com/repos/ros/kdl_parser/contents/kdl_parser_py%2Fkdl_parser_py%2Furdf.py?ref=fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569",
+          "patch": "@@ -0,0 +1,125 @@\n+\n+from __future__ import print_function\n+\n+import urdf_parser_py.urdf as urdf\n+\n+import PyKDL as kdl\n+\n+def treeFromFile(filename):\n+    \"\"\"\n+    Construct a PyKDL.Tree from an URDF file.\n+    :param filename: URDF file path\n+    \"\"\"\n+\n+    with open(filename) as urdf_file:\n+        return treeFromUrdfModel(urdf.URDF.from_xml_string(urdf_file.read()))\n+\n+def treeFromParam(param):\n+    \"\"\"\n+    Construct a PyKDL.Tree from an URDF in a ROS parameter.\n+    :param param: Parameter name, ``str``\n+    \"\"\"\n+\n+    return treeFromUrdfModel(urdf.URDF.from_parameter_server())\n+\n+def treeFromString(xml):\n+    \"\"\"\n+    Construct a PyKDL.Tree from an URDF xml string.\n+    :param xml: URDF xml string, ``str``\n+    \"\"\"\n+\n+    return treeFromUrdfModel(urdf.URDF.from_xml_string(xml))\n+\n+def _toKdlPose(pose):\n+    if pose and pose.rpy and len(pose.rpy) == 3 and pose.xyz and len(pose.xyz) == 3:\n+        return kdl.Frame(\n+              kdl.Rotation.RPY(*pose.rpy),\n+              kdl.Vector(*pose.xyz))\n+    else:\n+        return kdl.Frame.Identity()\n+\n+def _toKdlInertia(i):\n+    # kdl specifies the inertia in the reference frame of the link, the urdf\n+    # specifies the inertia in the inertia reference frame\n+    origin = _toKdlPose(i.origin)\n+    inertia = i.inertia\n+    return origin.M * kdl.RigidBodyInertia(\n+            i.mass, origin.p,\n+            kdl.RotationalInertia(inertia.ixx, inertia.iyy, inertia.izz, inertia.ixy, inertia.ixz, inertia.iyz));\n+\n+def _toKdlJoint(jnt):\n+\n+    fixed = lambda j,F: kdl.Joint(j.name, kdl.Joint.None)\n+    rotational = lambda j,F: kdl.Joint(j.name, F.p, F.M * kdl.Vector(*j.axis), kdl.Joint.RotAxis)\n+    translational = lambda j,F: kdl.Joint(j.name, F.p, F.M * kdl.Vector(*j.axis), kdl.Joint.TransAxis)\n+\n+    type_map = {\n+            'fixed': fixed,\n+            'revolute': rotational,\n+            'continuous': rotational,\n+            'prismatic': translational,\n+            'floating': fixed,\n+            'planar': fixed,\n+            'unknown': fixed,\n+            }\n+\n+    return type_map[jnt.type](jnt, _toKdlPose(jnt.origin))\n+\n+def _add_children_to_tree(robot_model, root, tree):\n+\n+\n+    # constructs the optional inertia\n+    inert = kdl.RigidBodyInertia(0)\n+    if root.inertial:\n+        inert = _toKdlInertia(root.inertial)\n+\n+    # constructs the kdl joint\n+    (parent_joint_name, parent_link_name) = robot_model.parent_map[root.name]\n+    parent_joint = robot_model.joint_map[parent_joint_name]\n+\n+    # construct the kdl segment\n+    sgm = kdl.Segment(\n+        root.name,\n+        _toKdlJoint(parent_joint),\n+        _toKdlPose(parent_joint.origin),\n+        inert)\n+\n+    # add segment to tree\n+    if not tree.addSegment(sgm, parent_link_name):\n+        return False\n+\n+    if root.name not in robot_model.child_map:\n+        return True\n+\n+    children = [robot_model.link_map[l] for (j,l) in robot_model.child_map[root.name]]\n+\n+    # recurslively add all children\n+    for child in children:\n+        if not _add_children_to_tree(robot_model, child, tree):\n+            return False\n+\n+    return True;\n+\n+def treeFromUrdfModel(robot_model, quiet=False):\n+    \"\"\"\n+    Construct a PyKDL.Tree from an URDF model from urdf_parser_python.\n+\n+    :param robot_model: URDF xml string, ``str``\n+    :param quiet: If true suppress messages to stdout, ``bool``\n+    \"\"\"\n+\n+    root = robot_model.link_map[robot_model.get_root()]\n+\n+    if root.inertial and not quiet:\n+        print(\"The root link %s has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.\" % root.name);\n+\n+    ok = True\n+    tree = kdl.Tree(root.name)\n+\n+    #  add all children\n+    for (joint,child) in robot_model.child_map[root.name]:\n+        if not _add_children_to_tree(robot_model, robot_model.link_map[child], tree):\n+            ok = False\n+            break\n+  \n+    return (ok, tree)"
+        },
+        {
+          "sha": "3479c3e7f13783c5a17ca9bb39bbbf456481a1e7",
+          "filename": "kdl_parser_py/package.xml",
+          "status": "added",
+          "additions": 31,
+          "deletions": 0,
+          "changes": 31,
+          "blob_url": "https://github.com/ros/kdl_parser/blob/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Fpackage.xml",
+          "raw_url": "https://github.com/ros/kdl_parser/raw/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros/kdl_parser/contents/kdl_parser_py%2Fpackage.xml?ref=fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569",
+          "patch": "@@ -0,0 +1,31 @@\n+<package>\n+  <name>kdl_parser_py</name>\n+  <version>1.11.8</version>\n+  <description>\n+   The Kinematics and Dynamics Library (KDL) defines a tree structure\n+   to represent the kinematic and dynamic parameters of a robot\n+   mechanism. <tt>kdl_parser_py</tt> provides Python tools to construct a KDL\n+   tree from an XML robot representation in URDF.\n+  </description>\n+\n+  <author email=\"jonathan.bohren@gmail.com\">Jonathan Bohren</author>\n+  <maintainer email=\"jackie@osrfoundation.org\">Jackie Kay</maintainer>\n+\n+  <license>BSD</license>\n+\n+  <url type=\"website\">http://ros.org/wiki/kdl_parser_py</url>\n+  <url type=\"repository\">https://github.com/ros/robot_model</url>\n+  <url type=\"bugtracker\">https://github.com/ros/robot_model/issues</url>\n+\n+  <buildtool_depend version_gte=\"0.5.68\">catkin</buildtool_depend>\n+\n+  <build_depend version_gte=\"1.3.0\">orocos_kdl</build_depend>\n+  <build_depend>urdf</build_depend>\n+  <build_depend>rostest</build_depend>\n+\n+  <run_depend version_gte=\"1.3.0\">orocos_kdl</run_depend>\n+  <run_depend>urdf</run_depend>\n+  <run_depend>urdf_parser_py</run_depend>\n+  <run_depend>python_orocos_kdl</run_depend>\n+\n+</package>"
+        },
+        {
+          "sha": "0ff6afe5a3e95adc005280c1d871b46ea32ccc0d",
+          "filename": "kdl_parser_py/setup.py",
+          "status": "added",
+          "additions": 11,
+          "deletions": 0,
+          "changes": 11,
+          "blob_url": "https://github.com/ros/kdl_parser/blob/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Fsetup.py",
+          "raw_url": "https://github.com/ros/kdl_parser/raw/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Fsetup.py",
+          "contents_url": "https://api.github.com/repos/ros/kdl_parser/contents/kdl_parser_py%2Fsetup.py?ref=fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569",
+          "patch": "@@ -0,0 +1,11 @@\n+#!/usr/bin/env python\n+\n+from distutils.core import setup\n+from catkin_pkg.python_setup import generate_distutils_setup\n+\n+d = generate_distutils_setup(\n+   packages=['kdl_parser_py'],\n+   package_dir={'': ''}\n+)\n+\n+setup(**d)"
+        },
+        {
+          "sha": "d7e86be096be927686685eddf51e9e92d790c052",
+          "filename": "kdl_parser_py/test/kdl_parser_py.urdf",
+          "status": "added",
+          "additions": 300391,
+          "deletions": 0,
+          "changes": 300391,
+          "blob_url": "https://github.com/ros/kdl_parser/blob/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Ftest%2Fkdl_parser_py.urdf",
+          "raw_url": "https://github.com/ros/kdl_parser/raw/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Ftest%2Fkdl_parser_py.urdf",
+          "contents_url": "https://api.github.com/repos/ros/kdl_parser/contents/kdl_parser_py%2Ftest%2Fkdl_parser_py.urdf?ref=fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569"
+        },
+        {
+          "sha": "d36d6d90400b6f4f492baca3ecb694317fb1a5af",
+          "filename": "kdl_parser_py/test/test.urdf",
+          "status": "added",
+          "additions": 235,
+          "deletions": 0,
+          "changes": 235,
+          "blob_url": "https://github.com/ros/kdl_parser/blob/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Ftest%2Ftest.urdf",
+          "raw_url": "https://github.com/ros/kdl_parser/raw/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Ftest%2Ftest.urdf",
+          "contents_url": "https://api.github.com/repos/ros/kdl_parser/contents/kdl_parser_py%2Ftest%2Ftest.urdf?ref=fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569",
+          "patch": "@@ -0,0 +1,235 @@\n+<?xml version=\"1.0\"?>\n+<!-- original: https://github.com/ros/urdf_tutorial/\n+     TODO(jacquelinekay): currently released version of urdf_parser_py doesn't\n+     allow joints without limits specified. once fixed, revert limitless joints\n+     TODO(jacquelinekay): currently released version of urdf_parser_py doesn't\n+     allow materials without color specified/aggregate materials. once fixed,\n+     revert materials\n+-->\n+<robot name=\"physics\">\n+  <link name=\"base_link\">\n+    <collision>\n+      <geometry>\n+        <cylinder length=\"0.6\" radius=\"0.2\"/>\n+      </geometry>\n+    </collision>\n+  </link>\n+\n+  <joint name=\"base_to_right_leg\" type=\"fixed\">\n+    <parent link=\"base_link\"/>\n+    <child link=\"right_base\"/>\n+    <origin xyz=\"0.22 0 .25\"/>\n+  </joint>\n+\n+  <!-- link 1 -->\n+  <link name=\"right_base\">\n+    <collision>\n+      <geometry>\n+        <box size=\".1 0.4 .1\"/>\n+      </geometry>\n+    </collision>\n+    <inertial>\n+      <mass value=\"10\"/>\n+      <inertia ixx=\"1.0\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"1.0\" iyz=\"0.0\" izz=\"1.0\"/>\n+    </inertial>\n+  </link>\n+\n+  <!-- link 2 -->\n+  <link name=\"right_front_wheel\">\n+    <collision>\n+      <geometry>\n+        <cylinder length=\".1\" radius=\"0.035\"/>\n+      </geometry>\n+    </collision>\n+    <inertial>\n+      <mass value=\"1\"/>\n+      <inertia ixx=\"1.0\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"1.0\" iyz=\"0.0\" izz=\"1.0\"/>\n+    </inertial>\n+  </link>\n+\n+  <!-- joint 1 -->\n+  <joint name=\"right_front_wheel_joint\" type=\"continuous\">\n+    <axis xyz=\"0 0 1\"/>\n+    <parent link=\"right_base\"/>\n+    <child link=\"right_front_wheel\"/>\n+    <origin rpy=\"0 1.57075 0\" xyz=\"0 0.133333333333 -0.085\"/>\n+    <limit effort=\"100.0\" lower=\"0\" upper=\"0\" velocity=\"0.5\"/>\n+  </joint>\n+\n+  <!-- link 3 -->\n+  <link name=\"right_back_wheel\">\n+    <collision>\n+      <geometry>\n+        <cylinder length=\".1\" radius=\"0.035\"/>\n+      </geometry>\n+    </collision>\n+    <inertial>\n+      <mass value=\"1\"/>\n+      <inertia ixx=\"1.0\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"1.0\" iyz=\"0.0\" izz=\"1.0\"/>\n+    </inertial>\n+  </link>\n+\n+  <!-- joint 2 -->\n+  <joint name=\"right_back_wheel_joint\" type=\"continuous\">\n+    <axis xyz=\"0 0 1\"/>\n+    <parent link=\"right_base\"/>\n+    <child link=\"right_back_wheel\"/>\n+    <origin rpy=\"0 1.57075 0\" xyz=\"0 -0.133333333333 -0.085\"/>\n+    <limit effort=\"100.0\" lower=\"0\" upper=\"0\" velocity=\"0.5\"/>\n+  </joint>\n+\n+  <joint name=\"base_to_left_leg\" type=\"fixed\">\n+    <parent link=\"base_link\"/>\n+    <child link=\"left_base\"/>\n+    <origin xyz=\"-0.22 0 .25\"/>\n+  </joint>\n+\n+  <!-- link 4 -->\n+  <link name=\"left_base\">\n+    <collision>\n+      <geometry>\n+        <box size=\".1 0.4 .1\"/>\n+      </geometry>\n+    </collision>\n+    <inertial>\n+      <mass value=\"10\"/>\n+      <inertia ixx=\"1.0\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"1.0\" iyz=\"0.0\" izz=\"1.0\"/>\n+    </inertial>\n+  </link>\n+\n+  <!-- link 5 -->\n+  <link name=\"left_front_wheel\">\n+    <collision>\n+      <geometry>\n+        <cylinder length=\".1\" radius=\"0.035\"/>\n+      </geometry>\n+    </collision>\n+    <inertial>\n+      <mass value=\"1\"/>\n+      <inertia ixx=\"1.0\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"1.0\" iyz=\"0.0\" izz=\"1.0\"/>\n+    </inertial>\n+  </link>\n+\n+  <!-- joint 3 -->\n+  <joint name=\"left_front_wheel_joint\" type=\"continuous\">\n+    <axis xyz=\"0 0 1\"/>\n+    <parent link=\"left_base\"/>\n+    <child link=\"left_front_wheel\"/>\n+    <origin rpy=\"0 1.57075 0\" xyz=\"0 0.133333333333 -0.085\"/>\n+    <limit effort=\"100.0\" lower=\"0\" upper=\"0\" velocity=\"0.5\"/>\n+  </joint>\n+\n+  <!-- link 6 -->\n+  <link name=\"left_back_wheel\">\n+    <collision>\n+      <geometry>\n+        <cylinder length=\".1\" radius=\"0.035\"/>\n+      </geometry>\n+    </collision>\n+    <inertial>\n+      <mass value=\"1\"/>\n+      <inertia ixx=\"1.0\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"1.0\" iyz=\"0.0\" izz=\"1.0\"/>\n+    </inertial>\n+  </link>\n+\n+  <!-- joint 4 -->\n+  <joint name=\"left_back_wheel_joint\" type=\"continuous\">\n+    <axis xyz=\"0 0 1\"/>\n+    <parent link=\"left_base\"/>\n+    <child link=\"left_back_wheel\"/>\n+    <origin rpy=\"0 1.57075 0\" xyz=\"0 -0.133333333333 -0.085\"/>\n+    <limit effort=\"100.0\" lower=\"0\" upper=\"0\" velocity=\"0.5\"/>\n+  </joint>\n+\n+  <!-- joint 5 -->\n+  <joint name=\"gripper_extension\" type=\"prismatic\">\n+    <!-- TODO(jacquelinekay): axis default not used in urdf_parser_py, needed for prismatic links -->\n+    <axis xyz=\"1 0 0\" />\n+    <parent link=\"base_link\"/>\n+    <child link=\"gripper_pole\"/>\n+    <limit effort=\"1000.0\" lower=\"-0.38\" upper=\"0\" velocity=\"0.5\"/>\n+    <origin rpy=\"0 0 1.57075\" xyz=\"0 0.19 .2\"/>\n+  </joint>\n+\n+  <!-- link 7 -->\n+  <link name=\"gripper_pole\">\n+    <collision>\n+      <geometry>\n+        <cylinder length=\"0.2\" radius=\".01\"/>\n+      </geometry>\n+      <origin rpy=\"0 1.57075 0 \" xyz=\"0.1 0 0\"/>\n+    </collision>\n+    <inertial>\n+      <mass value=\"0.05\"/>\n+      <inertia ixx=\"1.0\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"1.0\" iyz=\"0.0\" izz=\"1.0\"/>\n+    </inertial>\n+  </link>\n+\n+  <!-- joint 6 -->\n+  <joint name=\"left_gripper_joint\" type=\"revolute\">\n+    <axis xyz=\"0 0 1\"/>\n+    <limit effort=\"1000.0\" lower=\"0.0\" upper=\"0.548\" velocity=\"0.5\"/>\n+    <origin rpy=\"0 0 0\" xyz=\"0.2 0.01 0\"/>\n+    <parent link=\"gripper_pole\"/>\n+    <child link=\"left_gripper\"/>\n+  </joint>\n+\n+  <!-- link 8 -->\n+  <link name=\"left_gripper\">\n+    <collision>\n+      <geometry>\n+        <mesh filename=\"package://pr2_description/meshes/gripper_v0/l_finger.dae\"/>\n+      </geometry>\n+      <origin rpy=\"0.0 0 0\" xyz=\"0 0 0\"/>\n+    </collision>\n+    <inertial>\n+      <mass value=\"0.05\"/>\n+      <inertia ixx=\"1.0\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"1.0\" iyz=\"0.0\" izz=\"1.0\"/>\n+    </inertial>\n+  </link>\n+\n+  <!-- joint 7 -->\n+  <joint name=\"right_gripper_joint\" type=\"revolute\">\n+    <axis xyz=\"0 0 -1\"/>\n+    <limit effort=\"1000.0\" lower=\"0.0\" upper=\"0.548\" velocity=\"0.5\"/>\n+    <origin rpy=\"0 0 0\" xyz=\"0.2 -0.01 0\"/>\n+    <parent link=\"gripper_pole\"/>\n+    <child link=\"right_gripper\"/>\n+  </joint>\n+\n+  <!-- link 9 -->\n+  <link name=\"right_gripper\">\n+    <collision>\n+      <geometry>\n+        <mesh filename=\"package://pr2_description/meshes/gripper_v0/l_finger.dae\"/>\n+      </geometry>\n+      <origin rpy=\"-3.1415 0 0\" xyz=\"0 0 0\"/>\n+    </collision>\n+    <inertial>\n+      <mass value=\"0.05\"/>\n+      <inertia ixx=\"1.0\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"1.0\" iyz=\"0.0\" izz=\"1.0\"/>\n+    </inertial>\n+  </link>\n+\n+  <!-- link 10 -->\n+  <link name=\"head\">\n+    <collision>\n+      <geometry>\n+        <sphere radius=\"0.2\"/>\n+      </geometry>\n+    </collision>\n+    <inertial>\n+      <mass value=\"10\"/>\n+      <inertia ixx=\"1.0\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"1.0\" iyz=\"0.0\" izz=\"1.0\"/>\n+    </inertial>\n+  </link>\n+\n+  <!-- joint 8 -->\n+  <joint name=\"head_swivel\" type=\"continuous\">\n+    <parent link=\"base_link\"/>\n+    <child link=\"head\"/>\n+    <axis xyz=\"0 0 1\"/>\n+    <origin xyz=\"0 0 0.3\"/>\n+  </joint>\n+\n+</robot>"
+        },
+        {
+          "sha": "f6e41a0993111a76c7f93241c0818fb0bf5647f3",
+          "filename": "kdl_parser_py/test/test_kdl_parser.launch",
+          "status": "added",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros/kdl_parser/blob/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Ftest%2Ftest_kdl_parser.launch",
+          "raw_url": "https://github.com/ros/kdl_parser/raw/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Ftest%2Ftest_kdl_parser.launch",
+          "contents_url": "https://api.github.com/repos/ros/kdl_parser/contents/kdl_parser_py%2Ftest%2Ftest_kdl_parser.launch?ref=fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569",
+          "patch": "@@ -0,0 +1,3 @@\n+<launch>\n+  <test test-name=\"test_kdl_parser\" pkg=\"kdl_parser_py\" type=\"test_kdl_parser.py\" args=\"$(find kdl_parser_py)/test/test.urdf\"/>\n+</launch>"
+        },
+        {
+          "sha": "5b7fbb76cf7ee6de7c5a4ad0a2e81f38fc6af139",
+          "filename": "kdl_parser_py/test/test_kdl_parser.py",
+          "status": "added",
+          "additions": 36,
+          "deletions": 0,
+          "changes": 36,
+          "blob_url": "https://github.com/ros/kdl_parser/blob/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Ftest%2Ftest_kdl_parser.py",
+          "raw_url": "https://github.com/ros/kdl_parser/raw/fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569/kdl_parser_py%2Ftest%2Ftest_kdl_parser.py",
+          "contents_url": "https://api.github.com/repos/ros/kdl_parser/contents/kdl_parser_py%2Ftest%2Ftest_kdl_parser.py?ref=fbd03cc7e6d15397cd8c8570bf1b3b8c32e0f569",
+          "patch": "@@ -0,0 +1,36 @@\n+#!/usr/bin/env python\n+\n+import sys\n+\n+import kdl_parser_py.urdf\n+import unittest\n+\n+import rostest\n+\n+PKG = \"kdl_parser_py\"\n+NAME = \"test_kdl_parser\"\n+\n+class TestKdlParser(unittest.TestCase):\n+    def runTest(self):\n+        filename = None\n+        if (sys.argv > 1):\n+            filename = sys.argv[1]\n+        else:\n+            self.fail(\"Expected filename!\")\n+        (ok, tree) = kdl_parser_py.urdf.treeFromFile(filename)\n+        self.assertTrue(ok)\n+        # KDL doesn't count fixed joints (since they aren't kinematic)\n+        self.assertEqual(tree.getNrOfJoints(), 8)\n+        # KDL doesn't count base link (since it's attached by fixed links\n+        self.assertEqual(tree.getNrOfSegments(), 10)\n+        chain = tree.getChain(\"base_link\", \"right_gripper\")\n+        self.assertEqual(chain.getNrOfSegments(), 2)\n+        self.assertEqual(chain.getNrOfJoints(), 2)\n+        self.assertEqual(chain.getSegment(0).getName(), \"gripper_pole\")\n+        self.assertEqual(chain.getSegment(0).getJoint().getName(), \"gripper_extension\")\n+        self.assertEqual(chain.getSegment(1).getName(), \"right_gripper\")\n+        self.assertEqual(chain.getSegment(1).getJoint().getName(), \"right_gripper_joint\")\n+\n+\n+if __name__ == '__main__':\n+    rostest.run(PKG, NAME, TestKdlParser, sys.argv)"
         }
       ]
     }

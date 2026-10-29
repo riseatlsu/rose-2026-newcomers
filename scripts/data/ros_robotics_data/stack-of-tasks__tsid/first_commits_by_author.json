@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:48:52Z",
+    "fetched_at": "2026-09-24T14:53:41Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "stack-of-tasks",
-    "repo": "tsid"
+    "repo": "tsid",
+    "refreshed_at": "2026-09-24T14:53:41Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -5928,6 +5930,66 @@
           "raw_url": "https://github.com/stack-of-tasks/tsid/raw/4cd23f3a3664f41f9e898a08e782e261b39824ae/src%2Ftasks%2Ftask-joint-posture.cpp",
           "contents_url": "https://api.github.com/repos/stack-of-tasks/tsid/contents/src%2Ftasks%2Ftask-joint-posture.cpp?ref=4cd23f3a3664f41f9e898a08e782e261b39824ae",
           "patch": "@@ -43,18 +43,18 @@ namespace tsid\n       return m_mask;\n     }\n \n-    bool TaskJointPosture::mask(const Vector & mask)\n+    void TaskJointPosture::mask(const Vector & m)\n     {\n-      assert(mask.size()==m_robot.nv()-6);\n-      m_mask = mask;\n-      const unsigned int dim = mask.sum();\n+      assert(m.size()==m_robot.nv()-6);\n+      m_mask = m;\n+      const unsigned int dim = m.sum();\n       Matrix S = Matrix::Zero(dim, m_robot.nv());\n       m_activeAxes.resize(dim);\n       unsigned int j=0;\n-      for(unsigned int i=0; i<mask.size(); i++)\n-        if(mask(i)!=0.0)\n+      for(unsigned int i=0; i<m.size(); i++)\n+        if(m(i)!=0.0)\n         {\n-          assert(mask(i)==1.0);\n+          assert(m(i)==1.0);\n           S(j,6+i) = 1.0;\n           m_activeAxes(j) = i;\n           j++;"
+        }
+      ]
+    },
+    {
+      "author": "mergify[bot]",
+      "date": "2026-05-02T10:43:22Z",
+      "sha": "839cb596d357bfb67f8b5660b5e0639222f01fe1",
+      "message": "Merge pull request #316 from stack-of-tasks/dependabot/github_actions/conda-incubator/setup-miniconda-4\n\nBump conda-incubator/setup-miniconda from 3 to 4",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "a7f55dad230ed8e789b036e9e8c0ca12cc89fc6a",
+          "filename": ".github/workflows/ci-linux-osx-conda.yml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/stack-of-tasks/tsid/blob/839cb596d357bfb67f8b5660b5e0639222f01fe1/.github%2Fworkflows%2Fci-linux-osx-conda.yml",
+          "raw_url": "https://github.com/stack-of-tasks/tsid/raw/839cb596d357bfb67f8b5660b5e0639222f01fe1/.github%2Fworkflows%2Fci-linux-osx-conda.yml",
+          "contents_url": "https://api.github.com/repos/stack-of-tasks/tsid/contents/.github%2Fworkflows%2Fci-linux-osx-conda.yml?ref=839cb596d357bfb67f8b5660b5e0639222f01fe1",
+          "patch": "@@ -46,7 +46,7 @@ jobs:\n       run: |\n         echo \"CCACHE_COMPILERTYPE=gcc\" >> \"$GITHUB_ENV\"\n \n-    - uses: conda-incubator/setup-miniconda@v3\n+    - uses: conda-incubator/setup-miniconda@v4\n       with:\n         miniforge-version: latest\n         activate-environment: tsid"
+        }
+      ]
+    },
+    {
+      "author": "alpha-soliton",
+      "date": "2026-03-26T11:41:46Z",
+      "sha": "56072107f90fc196ca147def90de69014051437d",
+      "message": "Fix inverted condition in setSupportLimitsXAxis/YAxis (#312)\n\n* Fix setSupportLimits condition and add capture point inequality tests\n\nThe condition in setSupportLimitsXAxis/YAxis was inverted: it used\nx_min >= x_max instead of x_min <= x_max, causing valid inputs to\nthrow and invalid inputs to pass through silently.\n\nAlso add test case for TaskCapturePointInequality covering input\nvalidation and basic compute behavior.\n\n---------\n\nAuthored-by: alpha-soliton",
+      "files_changed": 2,
+      "additions": 67,
+      "deletions": 6,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "b3f02597c42e6fe6ef278c00c0a1310a41545823",
+          "filename": "src/tasks/task-capture-point-inequality.cpp",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 6,
+          "changes": 14,
+          "blob_url": "https://github.com/stack-of-tasks/tsid/blob/56072107f90fc196ca147def90de69014051437d/src%2Ftasks%2Ftask-capture-point-inequality.cpp",
+          "raw_url": "https://github.com/stack-of-tasks/tsid/raw/56072107f90fc196ca147def90de69014051437d/src%2Ftasks%2Ftask-capture-point-inequality.cpp",
+          "contents_url": "https://api.github.com/repos/stack-of-tasks/tsid/contents/src%2Ftasks%2Ftask-capture-point-inequality.cpp?ref=56072107f90fc196ca147def90de69014051437d",
+          "patch": "@@ -58,18 +58,20 @@ const ConstraintBase& TaskCapturePointInequality::getConstraint() const {\n \n void TaskCapturePointInequality::setSupportLimitsXAxis(const double x_min,\n                                                        const double x_max) {\n-  PINOCCHIO_CHECK_INPUT_ARGUMENT(x_min >= x_max,\n-                                 \"The minimum limit for x needs to be greater \"\n-                                 \"or equal to the maximum limit\");\n+  PINOCCHIO_CHECK_INPUT_ARGUMENT(\n+      x_min <= x_max,\n+      \"The minimum limit for x needs to be less than \"\n+      \"or equal to the maximum limit\");\n   m_support_limits_x(0) = x_min;\n   m_support_limits_x(1) = x_max;\n }\n \n void TaskCapturePointInequality::setSupportLimitsYAxis(const double y_min,\n                                                        const double y_max) {\n-  PINOCCHIO_CHECK_INPUT_ARGUMENT(y_min >= y_max,\n-                                 \"The minimum limit for y needs to be greater \"\n-                                 \"or equal to the maximum limit\");\n+  PINOCCHIO_CHECK_INPUT_ARGUMENT(\n+      y_min <= y_max,\n+      \"The minimum limit for y needs to be less than \"\n+      \"or equal to the maximum limit\");\n   m_support_limits_y(0) = y_min;\n   m_support_limits_y(1) = y_max;\n }"
+        },
+        {
+          "sha": "b771aa1dbd557ef951e16dd123b2785642bc5bca",
+          "filename": "tests/tasks.cpp",
+          "status": "modified",
+          "additions": 59,
+          "deletions": 0,
+          "changes": 59,
+          "blob_url": "https://github.com/stack-of-tasks/tsid/blob/56072107f90fc196ca147def90de69014051437d/tests%2Ftasks.cpp",
+          "raw_url": "https://github.com/stack-of-tasks/tsid/raw/56072107f90fc196ca147def90de69014051437d/tests%2Ftasks.cpp",
+          "contents_url": "https://api.github.com/repos/stack-of-tasks/tsid/contents/tests%2Ftasks.cpp?ref=56072107f90fc196ca147def90de69014051437d",
+          "patch": "@@ -15,6 +15,7 @@\n #include <tsid/tasks/task-joint-posture.hpp>\n #include <tsid/tasks/task-joint-bounds.hpp>\n #include <tsid/tasks/task-joint-posVelAcc-bounds.hpp>\n+#include <tsid/tasks/task-capture-point-inequality.hpp>\n \n #include <tsid/trajectories/trajectory-se3.hpp>\n #include <tsid/trajectories/trajectory-euclidian.hpp>\n@@ -344,4 +345,62 @@ BOOST_AUTO_TEST_CASE(test_task_joint_posVelAcc_bounds) {\n   }\n }\n \n+BOOST_AUTO_TEST_CASE(test_task_capture_point_inequality) {\n+  cout << \"\\n\\n*********** TEST TASK CAPTURE POINT INEQUALITY ***********\\n\";\n+  vector<string> package_dirs;\n+  package_dirs.push_back(romeo_model_path);\n+  string urdfFileName = package_dirs[0] + \"/urdf/romeo.urdf\";\n+  RobotWrapper robot(urdfFileName, package_dirs,\n+                     pinocchio::JointModelFreeFlyer(), false);\n+\n+  const double dt = 0.001;\n+  TaskCapturePointInequality task(\"task-capture-point\", robot, dt);\n+\n+  // Test setSupportLimitsXAxis with valid inputs (x_min <= x_max)\n+  BOOST_CHECK_NO_THROW(task.setSupportLimitsXAxis(-0.1, 0.1));\n+  BOOST_CHECK_NO_THROW(task.setSupportLimitsXAxis(0.0, 0.0));  // equal is valid\n+  BOOST_CHECK_NO_THROW(task.setSupportLimitsXAxis(-0.5, 0.5));\n+\n+  // Test setSupportLimitsYAxis with valid inputs (y_min <= y_max)\n+  BOOST_CHECK_NO_THROW(task.setSupportLimitsYAxis(-0.1, 0.1));\n+  BOOST_CHECK_NO_THROW(task.setSupportLimitsYAxis(0.0, 0.0));  // equal is valid\n+  BOOST_CHECK_NO_THROW(task.setSupportLimitsYAxis(-0.3, 0.3));\n+\n+  // Test setSupportLimitsXAxis with invalid inputs (x_min > x_max)\n+  BOOST_CHECK_THROW(task.setSupportLimitsXAxis(0.1, -0.1),\n+                    std::invalid_argument);\n+\n+  // Test setSupportLimitsYAxis with invalid inputs (y_min > y_max)\n+  BOOST_CHECK_THROW(task.setSupportLimitsYAxis(0.1, -0.1),\n+                    std::invalid_argument);\n+\n+  // Test setSafetyMargin\n+  task.setSafetyMargin(0.01, 0.01);\n+\n+  // Test compute\n+  task.setSupportLimitsXAxis(-0.1, 0.1);\n+  task.setSupportLimitsYAxis(-0.05, 0.05);\n+  task.setSafetyMargin(0.01, 0.01);\n+\n+  VectorXd q = neutral(robot.model());\n+  q(2) += 0.84;\n+  VectorXd v = VectorXd::Zero(robot.nv());\n+  pinocchio::Data data(robot.model());\n+\n+  double t = 0.0;\n+  robot.computeAllTerms(data, q, v);\n+  const ConstraintBase& constraint = task.compute(t, q, v, data);\n+  BOOST_CHECK(constraint.rows() == 2);\n+  BOOST_CHECK(static_cast<tsid::math::Index>(constraint.cols()) ==\n+              static_cast<tsid::math::Index>(robot.nv()));\n+  BOOST_REQUIRE(isFinite(constraint.matrix()));\n+  BOOST_REQUIRE(isFinite(constraint.lowerBound()));\n+  BOOST_REQUIRE(isFinite(constraint.upperBound()));\n+\n+  // Lower bound should be <= upper bound\n+  for (int i = 0; i < 2; i++) {\n+    BOOST_CHECK(constraint.lowerBound()(i) <= constraint.upperBound()(i));\n+  }\n+}\n+\n BOOST_AUTO_TEST_SUITE_END()"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:13:02Z",
+    "fetched_at": "2026-09-24T14:50:10Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-visualization",
-    "repo": "rqt"
+    "repo": "rqt",
+    "refreshed_at": "2026-09-24T14:50:10Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2506,6 +2508,102 @@
           "raw_url": "https://github.com/ros-visualization/rqt/raw/2285f83412213f6af340c80e8be76c9a6d309662/rosgui%2Fsrc%2Frosgui%2FRosguiDockWidgetTitleBar.ui",
           "contents_url": "https://api.github.com/repos/ros-visualization/rqt/contents/rosgui%2Fsrc%2Frosgui%2FRosguiDockWidgetTitleBar.ui?ref=2285f83412213f6af340c80e8be76c9a6d309662",
           "patch": "@@ -0,0 +1,285 @@\n+<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n+<ui version=\"4.0\">\n+ <class>Form</class>\n+ <widget class=\"QWidget\" name=\"Form\">\n+  <property name=\"geometry\">\n+   <rect>\n+    <x>0</x>\n+    <y>0</y>\n+    <width>570</width>\n+    <height>22</height>\n+   </rect>\n+  </property>\n+  <property name=\"sizePolicy\">\n+   <sizepolicy hsizetype=\"Preferred\" vsizetype=\"Fixed\">\n+    <horstretch>0</horstretch>\n+    <verstretch>0</verstretch>\n+   </sizepolicy>\n+  </property>\n+  <property name=\"minimumSize\">\n+   <size>\n+    <width>0</width>\n+    <height>22</height>\n+   </size>\n+  </property>\n+  <property name=\"maximumSize\">\n+   <size>\n+    <width>16777215</width>\n+    <height>22</height>\n+   </size>\n+  </property>\n+  <property name=\"windowTitle\">\n+   <string>Form</string>\n+  </property>\n+  <layout class=\"QHBoxLayout\" name=\"horizontalLayout\">\n+   <property name=\"spacing\">\n+    <number>0</number>\n+   </property>\n+   <property name=\"leftMargin\">\n+    <number>0</number>\n+   </property>\n+   <property name=\"topMargin\">\n+    <number>4</number>\n+   </property>\n+   <property name=\"rightMargin\">\n+    <number>0</number>\n+   </property>\n+   <property name=\"bottomMargin\">\n+    <number>0</number>\n+   </property>\n+   <item>\n+    <widget class=\"QLabel\" name=\"labelTitle\">\n+     <property name=\"lineWidth\">\n+      <number>0</number>\n+     </property>\n+     <property name=\"text\">\n+      <string>CustomDockWidget</string>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <spacer name=\"horizontalSpacer_2\">\n+     <property name=\"orientation\">\n+      <enum>Qt::Horizontal</enum>\n+     </property>\n+     <property name=\"sizeHint\" stdset=\"0\">\n+      <size>\n+       <width>383</width>\n+       <height>10</height>\n+      </size>\n+     </property>\n+    </spacer>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonDockable\">\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Toggle Dockable</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>D</string>\n+     </property>\n+     <property name=\"checkable\">\n+      <bool>true</bool>\n+     </property>\n+     <property name=\"checked\">\n+      <bool>true</bool>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonSettings\">\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Settings</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>S</string>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonReload\">\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Reload</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>R</string>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonHelp\">\n+     <property name=\"sizePolicy\">\n+      <sizepolicy hsizetype=\"Fixed\" vsizetype=\"Fixed\">\n+       <horstretch>0</horstretch>\n+       <verstretch>0</verstretch>\n+      </sizepolicy>\n+     </property>\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Help</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>?</string>\n+     </property>\n+     <property name=\"iconSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <spacer name=\"horizontalSpacer\">\n+     <property name=\"orientation\">\n+      <enum>Qt::Horizontal</enum>\n+     </property>\n+     <property name=\"sizeType\">\n+      <enum>QSizePolicy::Fixed</enum>\n+     </property>\n+     <property name=\"sizeHint\" stdset=\"0\">\n+      <size>\n+       <width>8</width>\n+       <height>10</height>\n+      </size>\n+     </property>\n+    </spacer>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonFloat\">\n+     <property name=\"sizePolicy\">\n+      <sizepolicy hsizetype=\"Fixed\" vsizetype=\"Fixed\">\n+       <horstretch>0</horstretch>\n+       <verstretch>0</verstretch>\n+      </sizepolicy>\n+     </property>\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Toggle Floating</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>O</string>\n+     </property>\n+     <property name=\"iconSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <widget class=\"QPushButton\" name=\"buttonClose\">\n+     <property name=\"sizePolicy\">\n+      <sizepolicy hsizetype=\"Fixed\" vsizetype=\"Fixed\">\n+       <horstretch>0</horstretch>\n+       <verstretch>0</verstretch>\n+      </sizepolicy>\n+     </property>\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"toolTip\">\n+      <string>Close</string>\n+     </property>\n+     <property name=\"text\">\n+      <string>X</string>\n+     </property>\n+     <property name=\"iconSize\">\n+      <size>\n+       <width>16</width>\n+       <height>16</height>\n+      </size>\n+     </property>\n+     <property name=\"flat\">\n+      <bool>true</bool>\n+     </property>\n+    </widget>\n+   </item>\n+  </layout>\n+ </widget>\n+ <resources/>\n+ <connections/>\n+</ui>"
+        }
+      ]
+    },
+    {
+      "author": "wep21",
+      "date": "2026-04-13T12:00:37Z",
+      "sha": "2b896cb2f1c29ab67160399c4c659d91178ece01",
+      "message": "fix: include unistd.h for getpid (#341)",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "3ec0f2a44399ebcd8de21364c70050e9e49abf8e",
+          "filename": "rqt_gui_cpp/src/rqt_gui_cpp/nodelet_plugin_provider.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-visualization/rqt/blob/2b896cb2f1c29ab67160399c4c659d91178ece01/rqt_gui_cpp%2Fsrc%2Frqt_gui_cpp%2Fnodelet_plugin_provider.cpp",
+          "raw_url": "https://github.com/ros-visualization/rqt/raw/2b896cb2f1c29ab67160399c4c659d91178ece01/rqt_gui_cpp%2Fsrc%2Frqt_gui_cpp%2Fnodelet_plugin_provider.cpp",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt/contents/rqt_gui_cpp%2Fsrc%2Frqt_gui_cpp%2Fnodelet_plugin_provider.cpp?ref=2b896cb2f1c29ab67160399c4c659d91178ece01",
+          "patch": "@@ -32,6 +32,7 @@\n \n #include \"nodelet_plugin_provider.hpp\"\n \n+#include <unistd.h>\n #include <memory>\n #include <stdexcept>\n #include <string>"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2023-02-14T15:52:10Z",
+      "sha": "26f71cd9e932324cbfb4f47e280f8092e9f71329",
+      "message": "Changelog.\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 5,
+      "additions": 26,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "67847d7b6cb399f008f3e32d792a3198af9f7478",
+          "filename": "rqt/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-visualization/rqt/blob/26f71cd9e932324cbfb4f47e280f8092e9f71329/rqt%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/rqt/raw/26f71cd9e932324cbfb4f47e280f8092e9f71329/rqt%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt/contents/rqt%2FCHANGELOG.rst?ref=26f71cd9e932324cbfb4f47e280f8092e9f71329",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package rqt\n ^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+* [rolling] Update maintainers - 2022-11-07 (`#283 <https://github.com/ros-visualization/rqt/issues/283>`_)\n+* Contributors: Audrow Nash, Dharini Dutia, quarkytale\n+\n 1.2.0 (2022-05-10)\n ------------------\n * Fix up the package description. (`#250 <https://github.com/ros-visualization/rqt/issues/250>`_)"
+        },
+        {
+          "sha": "1135b71dce376056a56e5264095c647ff4ebc2fe",
+          "filename": "rqt_gui/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-visualization/rqt/blob/26f71cd9e932324cbfb4f47e280f8092e9f71329/rqt_gui%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/rqt/raw/26f71cd9e932324cbfb4f47e280f8092e9f71329/rqt_gui%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt/contents/rqt_gui%2FCHANGELOG.rst?ref=26f71cd9e932324cbfb4f47e280f8092e9f71329",
+          "patch": "@@ -1,6 +1,11 @@\n Changelog for package rqt_gui\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+* [rolling] Update maintainers - 2022-11-07 (`#283 <https://github.com/ros-visualization/rqt/issues/283>`_)\n+* Contributors: Audrow Nash, Dharini Dutia, quarkytale\n+\n 1.2.0 (2022-05-10)\n ------------------\n * Display basic help information when no plugins are loaded (`#268 <https://github.com/ros-visualization/rqt/issues/268>`_)"
+        },
+        {
+          "sha": "c3e648231107ef81cc28aab1746b0d524156ac8b",
+          "filename": "rqt_gui_cpp/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "blob_url": "https://github.com/ros-visualization/rqt/blob/26f71cd9e932324cbfb4f47e280f8092e9f71329/rqt_gui_cpp%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/rqt/raw/26f71cd9e932324cbfb4f47e280f8092e9f71329/rqt_gui_cpp%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt/contents/rqt_gui_cpp%2FCHANGELOG.rst?ref=26f71cd9e932324cbfb4f47e280f8092e9f71329",
+          "patch": "@@ -2,6 +2,12 @@\n Changelog for package rqt_gui_cpp\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+* Update rqt to C++17. (`#285 <https://github.com/ros-visualization/rqt/issues/285>`_)\n+* [rolling] Update maintainers - 2022-11-07 (`#283 <https://github.com/ros-visualization/rqt/issues/283>`_)\n+* Contributors: Audrow Nash, Chris Lalancette, Dharini Dutia, quarkytale\n+\n 1.2.0 (2022-05-10)\n ------------------\n "
+        },
+        {
+          "sha": "ea86af952e92f3c211b563e262a8658db027922f",
+          "filename": "rqt_gui_py/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-visualization/rqt/blob/26f71cd9e932324cbfb4f47e280f8092e9f71329/rqt_gui_py%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/rqt/raw/26f71cd9e932324cbfb4f47e280f8092e9f71329/rqt_gui_py%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt/contents/rqt_gui_py%2FCHANGELOG.rst?ref=26f71cd9e932324cbfb4f47e280f8092e9f71329",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package rqt_gui_py\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+* [rolling] Update maintainers - 2022-11-07 (`#283 <https://github.com/ros-visualization/rqt/issues/283>`_)\n+* Contributors: Audrow Nash, Dharini Dutia, quarkytale\n+\n 1.2.0 (2022-05-10)\n ------------------\n "
+        },
+        {
+          "sha": "64b62af4accca8b33de8a440754e9b37a0c61bd7",
+          "filename": "rqt_py_common/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-visualization/rqt/blob/26f71cd9e932324cbfb4f47e280f8092e9f71329/rqt_py_common%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/rqt/raw/26f71cd9e932324cbfb4f47e280f8092e9f71329/rqt_py_common%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt/contents/rqt_py_common%2FCHANGELOG.rst?ref=26f71cd9e932324cbfb4f47e280f8092e9f71329",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package rqt_py_common\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+* [rolling] Update maintainers - 2022-11-07 (`#283 <https://github.com/ros-visualization/rqt/issues/283>`_)\n+* Contributors: Audrow Nash, Dharini Dutia, quarkytale\n+\n 1.2.0 (2022-05-10)\n ------------------\n "
         }
       ]
     }

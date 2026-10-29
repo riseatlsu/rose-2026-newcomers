@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:11:27Z",
+    "fetched_at": "2026-09-24T14:52:21Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros4hri",
-    "repo": "hri_msgs"
+    "repo": "hri_msgs",
+    "refreshed_at": "2026-09-24T14:52:21Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -433,6 +435,30 @@
           "raw_url": "https://github.com/ros4hri/hri_msgs/raw/79162c9499cb94754b77ff4a58ea1d000c2861bd/msg%2FExpression.msg",
           "contents_url": "https://api.github.com/repos/ros4hri/hri_msgs/contents/msg%2FExpression.msg?ref=79162c9499cb94754b77ff4a58ea1d000c2861bd",
           "patch": "@@ -3,13 +3,13 @@\n \n \n # Eckman model of emotions\n-uint8 NEUTRAL=0\n+uint8 neutral=0\n uint8 happy=1\n uint8 sad=2\n uint8 anger=3\n-uint8 SURPRISE=4\n-uint8 DISGUST=5\n-uint8 FEAR=6\n+uint8 surprise=4\n+uint8 disgust=5\n+uint8 fear=6\n \n uint8 expression\n "
+        }
+      ]
+    },
+    {
+      "author": "skadge",
+      "date": "2026-02-10T06:54:41Z",
+      "sha": "91fff726987af6dda19770119b243163caf4ffee",
+      "message": "mark package as architecture indepednent",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "2521a7319b6a44f19d5f0b0aedc048782a8fa517",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros4hri/hri_msgs/blob/91fff726987af6dda19770119b243163caf4ffee/package.xml",
+          "raw_url": "https://github.com/ros4hri/hri_msgs/raw/91fff726987af6dda19770119b243163caf4ffee/package.xml",
+          "contents_url": "https://api.github.com/repos/ros4hri/hri_msgs/contents/package.xml?ref=91fff726987af6dda19770119b243163caf4ffee",
+          "patch": "@@ -21,6 +21,7 @@\n   <member_of_group>rosidl_interface_packages</member_of_group>\n \n   <export>\n+    <architecture_independent/>\n     <build_type>ament_cmake</build_type>\n   </export>\n </package>"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:22:26Z",
+    "fetched_at": "2026-09-24T14:53:15Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "ros1_bridge"
+    "repo": "ros1_bridge",
+    "refreshed_at": "2026-09-24T14:53:15Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1876,6 +1878,66 @@
           "raw_url": "https://github.com/ros2/ros1_bridge/raw/07a937a3dcc8a48a3137e834cb6abbf0348c3caa/src%2Fsimple_bridge_1_to_2.cpp",
           "contents_url": "https://api.github.com/repos/ros2/ros1_bridge/contents/src%2Fsimple_bridge_1_to_2.cpp?ref=07a937a3dcc8a48a3137e834cb6abbf0348c3caa",
           "patch": "@@ -23,7 +23,7 @@\n #include \"std_msgs/msg/string.hpp\"\n \n \n-publisher::Publisher::SharedPtr pub;\n+publisher::Publisher<std_msgs::msg::String>::SharedPtr pub;\n \n void chatterCallback(const std_msgs::String::ConstPtr & ros1_msg)\n {"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-09-27T16:00:24Z",
+      "sha": "e8568f19c85c70fe677a0470c4281e411f338311",
+      "message": "0.8.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 2,
+      "additions": 118,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "e848cdc40a3206cc7ffc67b28c08bf87e250ddb2",
+          "filename": "CHANGELOG.rst",
+          "status": "added",
+          "additions": 117,
+          "deletions": 0,
+          "changes": 117,
+          "blob_url": "https://github.com/ros2/ros1_bridge/blob/e8568f19c85c70fe677a0470c4281e411f338311/CHANGELOG.rst",
+          "raw_url": "https://github.com/ros2/ros1_bridge/raw/e8568f19c85c70fe677a0470c4281e411f338311/CHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros2/ros1_bridge/contents/CHANGELOG.rst?ref=e8568f19c85c70fe677a0470c4281e411f338311",
+          "patch": "@@ -0,0 +1,117 @@\n+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n+Changelog for package ros1_bridge\n+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n+\n+0.8.0 (2019-09-27)\n+------------------\n+* Promote special CLI rules to flags. (`#217 <https://github.com/ros2/ros1_bridge/issues/217>`_)\n+* Update __log_rosout_disable workaround to use --ros-args. (`#216 <https://github.com/ros2/ros1_bridge/issues/216>`_)\n+* Clearer instructions for example (`#211 <https://github.com/ros2/ros1_bridge/issues/211>`_)\n+* add services bridging to parameter_bridge (`#176 <https://github.com/ros2/ros1_bridge/issues/176>`_)\n+* Contributors: Jose Luis Blanco-Claraco, Michel Hidalgo, cyrilleberger\n+\n+0.7.3 (2019-08-02)\n+------------------\n+* fix typename in static bridge (`#209 <https://github.com/ros2/ros1_bridge/issues/209>`_)\n+* fix cosmetic in message (`#207 <https://github.com/ros2/ros1_bridge/issues/207>`_)\n+* Use %zu print format for size_t (`#204 <https://github.com/ros2/ros1_bridge/issues/204>`_)\n+* Fix parameter bridge for topic if ros1 and ros2 type have a different name (`#177 <https://github.com/ros2/ros1_bridge/issues/177>`_)\n+* Contributors: Dirk Thomas, Emerson Knapp, cyrilleberger\n+\n+0.7.2 (2019-05-29)\n+------------------\n+* add note about rostopic echo (`#202 <https://github.com/ros2/ros1_bridge/issues/202>`_)\n+* add workspace setup documentation (`#201 <https://github.com/ros2/ros1_bridge/issues/201>`_)\n+* Contributors: Mabel Zhang\n+\n+0.7.1 (2019-05-20)\n+------------------\n+* Disable rosout logging for the bridge (`#197 <https://github.com/ros2/ros1_bridge/issues/197>`_)\n+* Handle launch_testing assertExitCodes correctly (`#193 <https://github.com/ros2/ros1_bridge/issues/193>`_)\n+* Support field selection  (`#174 <https://github.com/ros2/ros1_bridge/issues/174>`_)\n+* Use interface kind names properly in ROS2 interface type names. (`#194 <https://github.com/ros2/ros1_bridge/issues/194>`_)\n+* Contributors: Juan Rodriguez Hortala, Michel Hidalgo, ivanpauno\n+\n+0.7.0 (2019-05-08)\n+------------------\n+* Adds interface type to ROS2 message type name. (`#191 <https://github.com/ros2/ros1_bridge/issues/191>`_)\n+* fix build by passing options (`#192 <https://github.com/ros2/ros1_bridge/issues/192>`_)\n+* changes to avoid deprecated API's (`#189 <https://github.com/ros2/ros1_bridge/issues/189>`_)\n+* Corrected publish calls with shared_ptr signature, leftovers (`#190 <https://github.com/ros2/ros1_bridge/issues/190>`_)\n+* Corrected publish calls with shared_ptr signature (`#188 <https://github.com/ros2/ros1_bridge/issues/188>`_)\n+* Migrate launch tests to new launch_testing features & API (`#179 <https://github.com/ros2/ros1_bridge/issues/179>`_)\n+* Some small fixes to the README (`#186 <https://github.com/ros2/ros1_bridge/issues/186>`_)\n+* Fix the generator. (`#185 <https://github.com/ros2/ros1_bridge/issues/185>`_)\n+* Merge pull request `#183 <https://github.com/ros2/ros1_bridge/issues/183>`_ from ros2/interface_specific_compilation_units\n+* remove note about memory usage from README\n+* split into interface specific compilation units\n+* duplicate template before modifying it to track history\n+* fix log messages (`#182 <https://github.com/ros2/ros1_bridge/issues/182>`_)\n+* use safe_load instead of deprecated load (`#180 <https://github.com/ros2/ros1_bridge/issues/180>`_)\n+* Merge pull request `#178 <https://github.com/ros2/ros1_bridge/issues/178>`_ from ros2/gonzalodepedro/fix-propagate-args-to-rcl-init\n+* Allows propagations of cmd args to rclcpp::init\n+* add section about DCO to CONTRIBUTING.md\n+* Add launch along with launch_testing as test dependencies. (`#171 <https://github.com/ros2/ros1_bridge/issues/171>`_)\n+* Switch to rclcpp logging and improve messages (`#167 <https://github.com/ros2/ros1_bridge/issues/167>`_)\n+* invalidate wrong cached result for diagnostic_msgs (`#170 <https://github.com/ros2/ros1_bridge/issues/170>`_)\n+* Drops legacy launch API usage. (`#163 <https://github.com/ros2/ros1_bridge/issues/163>`_)\n+* export find_ros1_package cmake (`#164 <https://github.com/ros2/ros1_bridge/issues/164>`_)\n+* ensure that the diagnostic_msgs package is from ROS 2 (`#169 <https://github.com/ros2/ros1_bridge/issues/169>`_)\n+* Allow latching for ROS1 pub, and custom qos for ROS2 components (`#162 <https://github.com/ros2/ros1_bridge/issues/162>`_)\n+* Allow external use of ros1_bridge library factories (`#160 <https://github.com/ros2/ros1_bridge/issues/160>`_)\n+* Contributors: Chris Lalancette, Dirk Thomas, Gonzalo de Pedro, Gonzo, Karsten Knese, Michel Hidalgo, Mikael Arguedas, Paul Bovbel, William Woodall, ivanpauno\n+\n+0.6.1 (2018-12-12)\n+------------------\n+* exclude ros1 nodelets (`#152 <https://github.com/ros2/ros1_bridge/issues/152>`_)\n+* fix is_package_mapping check (`#151 <https://github.com/ros2/ros1_bridge/issues/151>`_)\n+* Contributors: Dirk Thomas, Karsten Knese\n+\n+0.6.0 (2018-12-08)\n+------------------\n+* expose convert function (`#146 <https://github.com/ros2/ros1_bridge/issues/146>`_)\n+* support for custom field mapping for services (`#147 <https://github.com/ros2/ros1_bridge/issues/147>`_)\n+* handle idl files correctly (`#145 <https://github.com/ros2/ros1_bridge/issues/145>`_)\n+* Fix for actions subfolder introduction in ros2 message bridge (`#143 <https://github.com/ros2/ros1_bridge/issues/143>`_)\n+* use new error handling API from rcutils (`#141 <https://github.com/ros2/ros1_bridge/issues/141>`_)\n+* changed cmake message logger level (`#138 <https://github.com/ros2/ros1_bridge/issues/138>`_)\n+* Contributors: Alberto Soragna, Dirk Thomas, Karsten Knese, Samuel Servulo, William Woodall\n+\n+0.5.1 (2018-08-20)\n+------------------\n+* Merge pull request `#136 <https://github.com/ros2/ros1_bridge/issues/136>`_ from ros2/update_docs_135\n+* update doc to reflect that any mapping combination is supported\n+* rule can be a message mapping even if a field mapping is provided as well (`#135 <https://github.com/ros2/ros1_bridge/issues/135>`_)\n+* Contributors: Mikael Arguedas\n+\n+0.5.0 (2018-06-27)\n+------------------\n+* remove --build-tests which is an ament argument from colcon invocation\n+* print service pairs as well (`#124 <https://github.com/ros2/ros1_bridge/issues/124>`_)\n+* print message for all ROS 2 message pkgs (`#123 <https://github.com/ros2/ros1_bridge/issues/123>`_)\n+* update README to use colcon and ROS Melodic (`#122 <https://github.com/ros2/ros1_bridge/issues/122>`_)\n+* include module name which wasn't found in error message (`#121 <https://github.com/ros2/ros1_bridge/issues/121>`_)\n+* use catkin_pkg to parse packages (`#119 <https://github.com/ros2/ros1_bridge/issues/119>`_)\n+* migrate launch -> launch.legacy (`#117 <https://github.com/ros2/ros1_bridge/issues/117>`_)\n+* Duplicate messages in bidirectional_bridge fix (`#113 <https://github.com/ros2/ros1_bridge/issues/113>`_)\n+* Fix linter failures from includes (`#110 <https://github.com/ros2/ros1_bridge/issues/110>`_)\n+* Map duration and time messages (`#106 <https://github.com/ros2/ros1_bridge/issues/106>`_)\n+* clarify that all field must be listed explicitly (`#109 <https://github.com/ros2/ros1_bridge/issues/109>`_)\n+* add an error message if the mapping rules are not a list (`#107 <https://github.com/ros2/ros1_bridge/issues/107>`_)\n+* advise to ask questions on ROS answers\n+* Contributors: ArkadiuszNiemiec, Dirk Thomas, Mikael Arguedas, Tully Foote, William Woodall, dhood\n+\n+0.4.0 (2017-12-08)\n+------------------\n+* match topic name printed in console (`#102 <https://github.com/ros2/ros1_bridge/issues/102>`_)\n+* Update for rclcpp namespace removals (`#101 <https://github.com/ros2/ros1_bridge/issues/101>`_)\n+* cmake 3.10 compatibility: pass absolute path to file(GENERATE) function (`#100 <https://github.com/ros2/ros1_bridge/issues/100>`_)\n+* depend on rosidl_interfaces_packages group (`#99 <https://github.com/ros2/ros1_bridge/issues/99>`_)\n+* Fix building of ros1_bridge against newer roscpp. (`#98 <https://github.com/ros2/ros1_bridge/issues/98>`_)\n+* Merge pull request `#97 <https://github.com/ros2/ros1_bridge/issues/97>`_ from ros2/ament_cmake_pytest\n+* use ament_cmake_pytest instead of ament_cmake_nose\n+* Merge pull request `#96 <https://github.com/ros2/ros1_bridge/issues/96>`_ from ros2/print_type_names\n+* print bridged type names\n+* Increase timeout waiting for server for ros2 client in tests (`#94 <https://github.com/ros2/ros1_bridge/issues/94>`_)\n+* update style to match latest uncrustify (`#93 <https://github.com/ros2/ros1_bridge/issues/93>`_)\n+* Contributors: Brian Gerkey, Chris Lalancette, Dirk Thomas, Esteve Fernandez, Hunter Allen, Jackie Kay, Karsten Knese, Mikael Arguedas, Morgan Quigley, Rafal Kozik, Rafał Kozik, Steven! Ragnarök, Tully Foote, William Woodall, dhood, gerkey"
+        },
+        {
+          "sha": "7a9f57effb6ca5526d59b6cff143517bb5bf7b88",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/ros1_bridge/blob/e8568f19c85c70fe677a0470c4281e411f338311/package.xml",
+          "raw_url": "https://github.com/ros2/ros1_bridge/raw/e8568f19c85c70fe677a0470c4281e411f338311/package.xml",
+          "contents_url": "https://api.github.com/repos/ros2/ros1_bridge/contents/package.xml?ref=e8568f19c85c70fe677a0470c4281e411f338311",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format3.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"3\">\n   <name>ros1_bridge</name>\n-  <version>0.7.3</version>\n+  <version>0.8.0</version>\n   <description>A simple bridge between ROS 1 and ROS 2</description>\n   <maintainer email=\"dthomas@osrfoundation.org\">Dirk Thomas</maintainer>\n   <license>Apache License 2.0</license>"
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2016-04-05T22:54:08Z",
+      "sha": "52e8c2d5510c85392520b98c23354af40ffd3325",
+      "message": "Add note to README about not using fastrtps\n\n* Add note to README about not using fastrtps",
+      "files_changed": 1,
+      "additions": 3,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "a7130740afe0bb0e6a59cbfc45eac01e8ed1db49",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/ros1_bridge/blob/52e8c2d5510c85392520b98c23354af40ffd3325/README.md",
+          "raw_url": "https://github.com/ros2/ros1_bridge/raw/52e8c2d5510c85392520b98c23354af40ffd3325/README.md",
+          "contents_url": "https://api.github.com/repos/ros2/ros1_bridge/contents/README.md?ref=52e8c2d5510c85392520b98c23354af40ffd3325",
+          "patch": "@@ -25,6 +25,9 @@ The following ROS 1 packages are required to build and use the bridge:\n * `std_msgs`\n * as well as the Python package `rospkg`\n \n+**WARNING**: The ROS 1 bridge currently does not work if ROS 2 is built with the FastRTPS middleware,\n+due to https://github.com/eProsima/ROS-RMW-Fast-RTPS-cpp/issues/14.\n+If you installed ROS 2 from source, make sure you built it with another supported middleware (Opensplice or Connext).\n \n ### Build the bridge from source\n "
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:13:03Z",
+    "fetched_at": "2026-09-24T14:52:23Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-visualization",
-    "repo": "interactive_markers"
+    "repo": "interactive_markers",
+    "refreshed_at": "2026-09-24T14:52:23Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1551,6 +1553,78 @@
           "raw_url": "https://github.com/ros-visualization/interactive_markers/raw/f024470a2030c1a0165d718354fc32cadc26e36a/manifest.xml",
           "contents_url": "https://api.github.com/repos/ros-visualization/interactive_markers/contents/manifest.xml?ref=f024470a2030c1a0165d718354fc32cadc26e36a",
           "patch": "@@ -1,7 +1,9 @@\n <package>\n   <description brief=\"interactive_markers\">\n \n-     interactive_markers\n+     Interactive markers enable developers to create custom UI controls in RViz. \n+     These controls communication with a separate interactive marker server that \n+     enables the development of specialized applications, like robot teleoperation.\n \n   </description>\n   <author>David Gossow</author>"
+        }
+      ]
+    },
+    {
+      "author": "jmachowinski",
+      "date": "2026-04-17T16:19:34Z",
+      "sha": "1befd7d453813df6a5a26451dde55fef8b15dd58",
+      "message": "fix: Fix compilation on MSVC 2022 (#120)\n\nSigned-off-by: Janosch Machowinski <J.Machowinski@cellumation.com>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "37ed3019ceeaf1f588a43bda30be8292a601364e",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-visualization/interactive_markers/blob/1befd7d453813df6a5a26451dde55fef8b15dd58/CMakeLists.txt",
+          "raw_url": "https://github.com/ros-visualization/interactive_markers/raw/1befd7d453813df6a5a26451dde55fef8b15dd58/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-visualization/interactive_markers/contents/CMakeLists.txt?ref=1befd7d453813df6a5a26451dde55fef8b15dd58",
+          "patch": "@@ -73,7 +73,7 @@ if(BUILD_TESTING)\n \n   ament_lint_auto_find_test_dependencies()\n \n-  add_library(interactive_marker_fixtures\n+  add_library(interactive_marker_fixtures STATIC\n     test/${PROJECT_NAME}/interactive_marker_fixtures.cpp\n   )\n   target_link_libraries(interactive_marker_fixtures PRIVATE"
+        }
+      ]
+    },
+    {
+      "author": "emersonknapp",
+      "date": "2026-03-24T08:56:40Z",
+      "sha": "0436b7aad97d5f017085fe01be243eb086fbf7fa",
+      "message": "Use new ROSIDL aggregate CMake target (#119)\n\nSigned-off-by: Emerson Knapp <emerson.b.knapp@gmail.com>",
+      "files_changed": 1,
+      "additions": 10,
+      "deletions": 10,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "624ddb1747b39c2651024bd3aef5503dab19297d",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 10,
+          "changes": 20,
+          "blob_url": "https://github.com/ros-visualization/interactive_markers/blob/0436b7aad97d5f017085fe01be243eb086fbf7fa/CMakeLists.txt",
+          "raw_url": "https://github.com/ros-visualization/interactive_markers/raw/0436b7aad97d5f017085fe01be243eb086fbf7fa/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-visualization/interactive_markers/contents/CMakeLists.txt?ref=0436b7aad97d5f017085fe01be243eb086fbf7fa",
+          "patch": "@@ -35,12 +35,12 @@ target_include_directories(${PROJECT_NAME} PUBLIC\n   \"$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>\"\n   \"$<INSTALL_INTERFACE:include/${PROJECT_NAME}>\")\n target_link_libraries(${PROJECT_NAME} PUBLIC\n-  ${geometry_msgs_TARGETS}\n+  geometry_msgs::geometry_msgs\n   rclcpp::rclcpp\n   rcutils::rcutils\n-  ${std_msgs_TARGETS}\n+  std_msgs::std_msgs\n   tf2::tf2\n-  ${visualization_msgs_TARGETS})\n+  visualization_msgs::visualization_msgs)\n target_link_libraries(${PROJECT_NAME} PRIVATE\n   rmw::rmw\n   tf2_geometry_msgs::tf2_geometry_msgs)\n@@ -77,7 +77,7 @@ if(BUILD_TESTING)\n     test/${PROJECT_NAME}/interactive_marker_fixtures.cpp\n   )\n   target_link_libraries(interactive_marker_fixtures PRIVATE\n-    ${visualization_msgs_TARGETS}\n+    visualization_msgs::visualization_msgs\n   )\n \n   ament_add_gtest(test_interactive_marker_server\n@@ -87,10 +87,10 @@ if(BUILD_TESTING)\n   target_link_libraries(test_interactive_marker_server\n     ${PROJECT_NAME}\n     interactive_marker_fixtures\n-    ${geometry_msgs_TARGETS}\n+    geometry_msgs::geometry_msgs\n     rclcpp::rclcpp\n-    ${std_msgs_TARGETS}\n-    ${visualization_msgs_TARGETS}\n+    std_msgs::std_msgs\n+    visualization_msgs::visualization_msgs\n   )\n \n   ament_add_gtest(test_interactive_marker_client\n@@ -99,11 +99,11 @@ if(BUILD_TESTING)\n   target_link_libraries(test_interactive_marker_client\n     ${PROJECT_NAME}\n     interactive_marker_fixtures\n-    ${builtin_interfaces_TARGETS}\n-    ${geometry_msgs_TARGETS}\n+    builtin_interfaces::builtin_interfaces\n+    geometry_msgs::geometry_msgs\n     rclcpp::rclcpp\n     tf2::tf2\n-    ${visualization_msgs_TARGETS}\n+    visualization_msgs::visualization_msgs\n   )\n endif()\n "
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2023-02-14T15:45:51Z",
+      "sha": "1d90081bc43779d15389695cb4287b99b841f349",
+      "message": "Changelog.\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 1,
+      "additions": 8,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "6ceb1c04c196d1908852d4e551a193369e47d464",
+          "filename": "CHANGELOG.rst",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "blob_url": "https://github.com/ros-visualization/interactive_markers/blob/1d90081bc43779d15389695cb4287b99b841f349/CHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/interactive_markers/raw/1d90081bc43779d15389695cb4287b99b841f349/CHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/interactive_markers/contents/CHANGELOG.rst?ref=1d90081bc43779d15389695cb4287b99b841f349",
+          "patch": "@@ -2,6 +2,14 @@\n Changelog for package interactive_markers\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+* Update interactive_markers to C++17. (`#99 <https://github.com/ros-visualization/interactive_markers/issues/99>`_)\n+* Update maintainers (`#98 <https://github.com/ros-visualization/interactive_markers/issues/98>`_)\n+* Mirror rolling to ros2\n+* update maintainer (`#92 <https://github.com/ros-visualization/interactive_markers/issues/92>`_)\n+* Contributors: Audrow Nash, Chris Lalancette, Dharini Dutia\n+\n 2.3.2 (2022-04-08)\n ------------------\n * Do not publish if context is invalid during shutdown (`#89 <https://github.com/ros-visualization/interactive_markers/issues/89>`_)"
         }
       ]
     }

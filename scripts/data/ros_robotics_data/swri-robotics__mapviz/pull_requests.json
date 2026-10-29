@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T04:55:59Z",
+    "fetched_at": "2026-10-12T15:11:46Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "swri-robotics",
@@ -8,6 +8,816 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4690265134,
+      "number": 985,
+      "state": "closed",
+      "title": "Skip GPS and NavSat fixes without a position",
+      "created_at": "2026-09-30T12:10:34Z",
+      "closed_at": "2026-09-30T12:31:57Z",
+      "merged_at": "2026-09-30T12:31:57Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4658581691,
+      "number": 983,
+      "state": "closed",
+      "title": "Fxing screen and video capture with new OpenGL functionality",
+      "created_at": "2026-09-28T02:37:15Z",
+      "closed_at": "2026-09-28T02:37:33Z",
+      "merged_at": "2026-09-28T02:37:33Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4658547709,
+      "number": 981,
+      "state": "closed",
+      "title": "Fixing signal type and scaling viewport by device pixel ratio",
+      "created_at": "2026-09-28T02:31:13Z",
+      "closed_at": "2026-09-28T02:32:01Z",
+      "merged_at": "2026-09-28T02:32:01Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4658466454,
+      "number": 980,
+      "state": "closed",
+      "title": "Adding font compatibility layer for switching between Qt5 and Qt6",
+      "created_at": "2026-09-28T02:16:46Z",
+      "closed_at": "2026-09-28T02:27:35Z",
+      "merged_at": "2026-09-28T02:27:35Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4658194051,
+      "number": 978,
+      "state": "closed",
+      "title": "Adding tests for malformed messages, Qt signal connections, and confi…",
+      "created_at": "2026-09-28T01:32:37Z",
+      "closed_at": "2026-09-28T01:32:46Z",
+      "merged_at": "2026-09-28T01:32:46Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4658187571,
+      "number": 977,
+      "state": "closed",
+      "title": "Keeping an unreadable config file from stopping startup",
+      "created_at": "2026-09-28T01:31:29Z",
+      "closed_at": "2026-09-28T01:31:55Z",
+      "merged_at": "2026-09-28T01:31:55Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4658182595,
+      "number": 976,
+      "state": "closed",
+      "title": "Dropping point clouds whose fields don't fit inside a point",
+      "created_at": "2026-09-28T01:30:36Z",
+      "closed_at": "2026-09-28T01:30:46Z",
+      "merged_at": "2026-09-28T01:30:46Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4658173871,
+      "number": 975,
+      "state": "closed",
+      "title": "Rejecting occupancy grids and updates that don't fit their data",
+      "created_at": "2026-09-28T01:29:06Z",
+      "closed_at": "2026-09-28T01:29:22Z",
+      "merged_at": "2026-09-28T01:29:21Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4658111311,
+      "number": 974,
+      "state": "closed",
+      "title": "Connecting combo boxes with a signal that exists in Qt 6",
+      "created_at": "2026-09-28T01:17:35Z",
+      "closed_at": "2026-09-28T01:27:51Z",
+      "merged_at": "2026-09-28T01:27:51Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4657784451,
+      "number": 968,
+      "state": "closed",
+      "title": "Add unit testing based on recent bug discoveries.",
+      "created_at": "2026-09-28T00:15:38Z",
+      "closed_at": "2026-09-28T00:15:51Z",
+      "merged_at": "2026-09-28T00:15:51Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4657774115,
+      "number": 967,
+      "state": "closed",
+      "title": "Adding robustness to plugin load failures",
+      "created_at": "2026-09-28T00:14:08Z",
+      "closed_at": "2026-09-28T00:14:19Z",
+      "merged_at": "2026-09-28T00:14:19Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4657693200,
+      "number": 966,
+      "state": "closed",
+      "title": "Reporting invalid topic names instead of throwing",
+      "created_at": "2026-09-28T00:00:17Z",
+      "closed_at": "2026-09-28T00:00:30Z",
+      "merged_at": "2026-09-28T00:00:30Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4657534305,
+      "number": 963,
+      "state": "closed",
+      "title": "Fixing GPS, Odometry, and Pose saving the wrong buffer size with laps on",
+      "created_at": "2026-09-27T23:27:04Z",
+      "closed_at": "2026-09-27T23:27:13Z",
+      "merged_at": "2026-09-27T23:27:13Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4657528071,
+      "number": 962,
+      "state": "closed",
+      "title": "Fixing PointCloud2 losing its color transformer when saved before a c…",
+      "created_at": "2026-09-27T23:25:42Z",
+      "closed_at": "2026-09-27T23:25:53Z",
+      "merged_at": "2026-09-27T23:25:53Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4657522805,
+      "number": 961,
+      "state": "closed",
+      "title": "Fixing Laser Scan display never loading its saved maximum value",
+      "created_at": "2026-09-27T23:24:37Z",
+      "closed_at": "2026-09-27T23:24:46Z",
+      "merged_at": "2026-09-27T23:24:46Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4657286298,
+      "number": 960,
+      "state": "closed",
+      "title": "Fixing Plan Route never receiving a planned route",
+      "created_at": "2026-09-27T22:41:59Z",
+      "closed_at": "2026-09-27T22:42:14Z",
+      "merged_at": "2026-09-27T22:42:14Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4656991259,
+      "number": 955,
+      "state": "closed",
+      "title": "Subscribing to multi-type topics with only their published type",
+      "created_at": "2026-09-27T21:48:50Z",
+      "closed_at": "2026-09-27T21:49:03Z",
+      "merged_at": "2026-09-27T21:49:03Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4656970477,
+      "number": 953,
+      "state": "closed",
+      "title": "Exporting USE_CVBRIDGE_H_FILES with the mapviz_plugins target",
+      "created_at": "2026-09-27T21:45:16Z",
+      "closed_at": "2026-09-27T21:45:39Z",
+      "merged_at": "2026-09-27T21:45:39Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4656953451,
+      "number": 951,
+      "state": "closed",
+      "title": "Fixing route position topic not resubscribing after being cleared",
+      "created_at": "2026-09-27T21:42:27Z",
+      "closed_at": "2026-09-27T21:42:46Z",
+      "merged_at": "2026-09-27T21:42:46Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4656942044,
+      "number": 949,
+      "state": "closed",
+      "title": "Fixing occupancy grid update checkbox never connecting",
+      "created_at": "2026-09-27T21:40:11Z",
+      "closed_at": "2026-09-27T21:40:34Z",
+      "merged_at": "2026-09-27T21:40:34Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4656663668,
+      "number": 947,
+      "state": "closed",
+      "title": "Work around lack of transform equality check",
+      "created_at": "2026-09-27T20:47:08Z",
+      "closed_at": "2026-09-27T20:47:32Z",
+      "merged_at": "2026-09-27T20:47:32Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4634070966,
+      "number": 944,
+      "state": "closed",
+      "title": "Standardize BSD license headers and enable ament_copyright",
+      "created_at": "2026-09-25T04:29:12Z",
+      "closed_at": "2026-09-27T18:50:36Z",
+      "merged_at": "2026-09-27T18:50:36Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4634069985,
+      "number": 943,
+      "state": "closed",
+      "title": "Enable cppcheck",
+      "created_at": "2026-09-25T04:29:04Z",
+      "closed_at": "2026-09-27T18:49:24Z",
+      "merged_at": "2026-09-27T18:49:24Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4634069535,
+      "number": 942,
+      "state": "closed",
+      "title": "Enable cpplint",
+      "created_at": "2026-09-25T04:28:58Z",
+      "closed_at": "2026-09-27T18:47:40Z",
+      "merged_at": "2026-09-27T18:47:40Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4634068916,
+      "number": 941,
+      "state": "closed",
+      "title": "Reformat C++ with ament_uncrustify and enable uncrustify",
+      "created_at": "2026-09-25T04:28:51Z",
+      "closed_at": "2026-09-27T18:45:56Z",
+      "merged_at": "2026-09-27T18:45:56Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4634068071,
+      "number": 940,
+      "state": "closed",
+      "title": "Enable flake8 and pep257",
+      "created_at": "2026-09-25T04:28:44Z",
+      "closed_at": "2026-09-27T18:43:27Z",
+      "merged_at": "2026-09-27T18:43:27Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4634067421,
+      "number": 939,
+      "state": "closed",
+      "title": "Add ament_lint_auto and pre-commit, enable xmllint and lint_cmake",
+      "created_at": "2026-09-25T04:28:36Z",
+      "closed_at": "2026-09-27T18:40:42Z",
+      "merged_at": "2026-09-27T18:40:42Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4631646664,
+      "number": 937,
+      "state": "closed",
+      "title": "Make nav2_msgs an optional dependency for Rolling because it has not …",
+      "created_at": "2026-09-24T22:14:53Z",
+      "closed_at": "2026-09-24T22:24:05Z",
+      "merged_at": "2026-09-24T22:24:05Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4587655729,
+      "number": 936,
+      "state": "closed",
+      "title": "Fixing Arm build badges",
+      "created_at": "2026-09-21T03:35:13Z",
+      "closed_at": "2026-09-21T03:35:22Z",
+      "merged_at": "2026-09-21T03:35:22Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4587637768,
+      "number": 935,
+      "state": "closed",
+      "title": "Removing highgui so that Qt5 libraries are not transitively pulled in",
+      "created_at": "2026-09-21T03:31:15Z",
+      "closed_at": "2026-09-21T03:31:24Z",
+      "merged_at": "2026-09-21T03:31:24Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4587191410,
+      "number": 933,
+      "state": "closed",
+      "title": "Refactoring workflows so it is clear where a failure occurs",
+      "created_at": "2026-09-21T01:50:28Z",
+      "closed_at": "2026-09-21T01:50:39Z",
+      "merged_at": "2026-09-21T01:50:39Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4586762340,
+      "number": 932,
+      "state": "closed",
+      "title": "Fixing how Qt signals were wired",
+      "created_at": "2026-09-21T00:09:59Z",
+      "closed_at": "2026-09-21T00:10:08Z",
+      "merged_at": "2026-09-21T00:10:08Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4586701419,
+      "number": 931,
+      "state": "closed",
+      "title": "Add speedometer plugin",
+      "created_at": "2026-09-20T23:53:50Z",
+      "closed_at": "2026-09-20T23:54:03Z",
+      "merged_at": "2026-09-20T23:54:03Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4586635535,
+      "number": 930,
+      "state": "closed",
+      "title": "Adding marker drawing plugin",
+      "created_at": "2026-09-20T23:34:45Z",
+      "closed_at": "2026-09-20T23:34:54Z",
+      "merged_at": "2026-09-20T23:34:54Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4586585095,
+      "number": 929,
+      "state": "closed",
+      "title": "Making it easier to build a local tilemap",
+      "created_at": "2026-09-20T23:21:50Z",
+      "closed_at": "2026-09-20T23:22:41Z",
+      "merged_at": "2026-09-20T23:22:40Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4586511752,
+      "number": 928,
+      "state": "closed",
+      "title": "Adding Duplicate and Rename plugin buttons",
+      "created_at": "2026-09-20T23:03:13Z",
+      "closed_at": "2026-09-20T23:03:26Z",
+      "merged_at": "2026-09-20T23:03:26Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4586472303,
+      "number": 927,
+      "state": "closed",
+      "title": "Adding ability to clamp zoom scale",
+      "created_at": "2026-09-20T22:51:42Z",
+      "closed_at": "2026-09-20T22:52:06Z",
+      "merged_at": "2026-09-20T22:52:06Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4586422211,
+      "number": 926,
+      "state": "closed",
+      "title": "Adding ability to clear paths and laser scans",
+      "created_at": "2026-09-20T22:37:58Z",
+      "closed_at": "2026-09-20T22:38:18Z",
+      "merged_at": "2026-09-20T22:38:18Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4586342392,
+      "number": 925,
+      "state": "closed",
+      "title": "Fixing measurement text when clicking at 0, 0",
+      "created_at": "2026-09-20T22:14:54Z",
+      "closed_at": "2026-09-20T22:15:48Z",
+      "merged_at": "2026-09-20T22:15:48Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4586298803,
+      "number": 923,
+      "state": "closed",
+      "title": "Fix build warnings",
+      "created_at": "2026-09-20T22:03:22Z",
+      "closed_at": "2026-09-20T22:06:50Z",
+      "merged_at": "2026-09-20T22:06:50Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4586218477,
+      "number": 920,
+      "state": "closed",
+      "title": "Cleaning up dependencies, versions, scopes, etc.",
+      "created_at": "2026-09-20T21:41:56Z",
+      "closed_at": "2026-09-20T21:45:23Z",
+      "merged_at": "2026-09-20T21:45:23Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4554320840,
+      "number": 919,
+      "state": "closed",
+      "title": "Fixing various bugs related to selecting a plugin topic",
+      "created_at": "2026-09-17T03:33:53Z",
+      "closed_at": "2026-09-17T03:34:15Z",
+      "merged_at": "2026-09-17T03:34:15Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4554073603,
+      "number": 917,
+      "state": "closed",
+      "title": "Fixing SIGINT termination",
+      "created_at": "2026-09-17T02:46:48Z",
+      "closed_at": "2026-09-17T02:47:49Z",
+      "merged_at": "2026-09-17T02:47:49Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4553988084,
+      "number": 916,
+      "state": "closed",
+      "title": "Fixing route topic not updating correctly",
+      "created_at": "2026-09-17T02:31:02Z",
+      "closed_at": "2026-09-17T02:32:07Z",
+      "merged_at": "2026-09-17T02:32:07Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4393776611,
+      "number": 912,
+      "state": "closed",
+      "title": "Fixing tile subdivision grid spanning more than one tile at low zoom",
+      "created_at": "2026-08-29T23:46:40Z",
+      "closed_at": "2026-08-30T00:39:55Z",
+      "merged_at": "2026-08-30T00:39:55Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4393669298,
+      "number": 910,
+      "state": "closed",
+      "title": "Fixing tile map drawn in degrees when the local origin is at lat/lon 0,0",
+      "created_at": "2026-08-29T23:07:07Z",
+      "closed_at": "2026-09-11T14:40:34Z",
+      "merged_at": "2026-09-11T14:40:34Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4339021851,
+      "number": 908,
+      "state": "closed",
+      "title": "Improved visualization of build status",
+      "created_at": "2026-08-22T16:47:39Z",
+      "closed_at": "2026-08-22T16:47:51Z",
+      "merged_at": "2026-08-22T16:47:51Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4336566084,
+      "number": 907,
+      "state": "closed",
+      "title": "Updating to use new tf2_ros API",
+      "created_at": "2026-08-22T03:15:57Z",
+      "closed_at": "2026-08-22T03:43:58Z",
+      "merged_at": "2026-08-22T03:43:58Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4310422836,
+      "number": 906,
+      "state": "closed",
+      "title": "Improving readme badges and making CI workflow more granular",
+      "created_at": "2026-08-19T03:47:53Z",
+      "closed_at": "2026-08-19T03:48:10Z",
+      "merged_at": "2026-08-19T03:48:10Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4285216462,
+      "number": 905,
+      "state": "closed",
+      "title": "mapviz: Export pkg-config dependency",
+      "created_at": "2026-08-15T06:57:05Z",
+      "closed_at": "2026-08-15T14:39:15Z",
+      "merged_at": "2026-08-15T14:39:15Z",
+      "user": "wentasah"
+    },
+    {
+      "id": 4272139670,
+      "number": 904,
+      "state": "closed",
+      "title": "Checking cv_bridge version when setting compile flag",
+      "created_at": "2026-08-13T14:41:34Z",
+      "closed_at": "2026-08-13T14:50:07Z",
+      "merged_at": "2026-08-13T14:50:07Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4121425264,
+      "number": 902,
+      "state": "closed",
+      "title": "Update Drawn Route When Transforms Change",
+      "created_at": "2026-07-24T02:28:36Z",
+      "closed_at": "2026-08-10T15:01:50Z",
+      "merged_at": "2026-08-10T15:01:50Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4121359697,
+      "number": 901,
+      "state": "closed",
+      "title": "Improving autocalculation of pointcloud colors",
+      "created_at": "2026-07-24T02:11:21Z",
+      "closed_at": "2026-07-24T02:14:12Z",
+      "merged_at": "2026-07-24T02:14:12Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4120837073,
+      "number": 900,
+      "state": "closed",
+      "title": "Clear cur_point_ when other points are cleared",
+      "created_at": "2026-07-24T00:04:37Z",
+      "closed_at": "2026-07-24T00:04:49Z",
+      "merged_at": "2026-07-24T00:04:49Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4082616222,
+      "number": 899,
+      "state": "closed",
+      "title": "Switching to prefer Qt5 over Qt6 for systems where both are installed",
+      "created_at": "2026-07-18T14:28:54Z",
+      "closed_at": "2026-07-18T14:29:02Z",
+      "merged_at": "2026-07-18T14:29:02Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4065403920,
+      "number": 898,
+      "state": "closed",
+      "title": "Use ellipse z when rendering covariance",
+      "created_at": "2026-07-16T03:08:50Z",
+      "closed_at": "2026-07-16T03:09:00Z",
+      "merged_at": "2026-07-16T03:09:00Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4065311407,
+      "number": 897,
+      "state": "closed",
+      "title": "Using marker rotation when rendering",
+      "created_at": "2026-07-16T02:48:47Z",
+      "closed_at": "2026-07-16T02:49:08Z",
+      "merged_at": "2026-07-16T02:49:08Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4057318007,
+      "number": 896,
+      "state": "closed",
+      "title": "Respecting the occupancy grid orientation",
+      "created_at": "2026-07-15T02:44:21Z",
+      "closed_at": "2026-07-16T02:27:01Z",
+      "merged_at": "2026-07-16T02:27:01Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4057288500,
+      "number": 895,
+      "state": "closed",
+      "title": "Adding option to display markers scaled to either meters or pixels",
+      "created_at": "2026-07-15T02:36:31Z",
+      "closed_at": "2026-07-16T02:27:23Z",
+      "merged_at": "2026-07-16T02:27:23Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4057231697,
+      "number": 894,
+      "state": "closed",
+      "title": "Adding ROS 2 Version of multires tile loader",
+      "created_at": "2026-07-15T02:20:57Z",
+      "closed_at": "2026-07-15T02:21:16Z",
+      "merged_at": "2026-07-15T02:21:16Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4056921082,
+      "number": 893,
+      "state": "closed",
+      "title": "Re-Add move_base Plugin",
+      "created_at": "2026-07-15T01:03:31Z",
+      "closed_at": "2026-07-15T01:03:53Z",
+      "merged_at": "2026-07-15T01:03:53Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4056537481,
+      "number": 892,
+      "state": "closed",
+      "title": "Added example plugin skeleton code to documentation",
+      "created_at": "2026-07-14T23:31:54Z",
+      "closed_at": "2026-07-14T23:35:24Z",
+      "merged_at": "2026-07-14T23:35:24Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4049044264,
+      "number": 890,
+      "state": "closed",
+      "title": "Add Helper Functions for New Threading Model",
+      "created_at": "2026-07-14T01:47:16Z",
+      "closed_at": "2026-07-14T15:50:35Z",
+      "merged_at": "2026-07-14T15:50:35Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4039121397,
+      "number": 887,
+      "state": "closed",
+      "title": "Separate ROS and UI Threads",
+      "created_at": "2026-07-12T13:46:43Z",
+      "closed_at": "2026-07-13T16:38:51Z",
+      "merged_at": "2026-07-13T16:38:51Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4035898955,
+      "number": 886,
+      "state": "closed",
+      "title": "Fixing Incorrect Profiling Code",
+      "created_at": "2026-07-11T15:23:53Z",
+      "closed_at": "2026-07-11T15:24:03Z",
+      "merged_at": "2026-07-11T15:24:03Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 4026610790,
+      "number": 885,
+      "state": "closed",
+      "title": "Update for Deprecated Functionality",
+      "created_at": "2026-07-10T03:43:46Z",
+      "closed_at": "2026-07-10T20:10:17Z",
+      "merged_at": "2026-07-10T20:10:17Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 3974077442,
+      "number": 884,
+      "state": "closed",
+      "title": "Improved tf handling",
+      "created_at": "2026-07-01T21:50:29Z",
+      "closed_at": "2026-07-13T16:30:12Z",
+      "merged_at": null,
+      "user": "agyoungs"
+    },
+    {
+      "id": 3973551738,
+      "number": 883,
+      "state": "closed",
+      "title": "Remove config panel pin check",
+      "created_at": "2026-07-01T20:05:03Z",
+      "closed_at": "2026-07-01T22:45:59Z",
+      "merged_at": "2026-07-01T22:45:59Z",
+      "user": "agyoungs"
+    },
+    {
+      "id": 3973157406,
+      "number": 882,
+      "state": "closed",
+      "title": "Robot Model Plugin",
+      "created_at": "2026-07-01T18:51:31Z",
+      "closed_at": "2026-07-01T20:02:20Z",
+      "merged_at": "2026-07-01T20:02:20Z",
+      "user": "agyoungs"
+    },
+    {
+      "id": 3896997714,
+      "number": 881,
+      "state": "closed",
+      "title": "Persistent config dock size",
+      "created_at": "2026-06-19T07:51:24Z",
+      "closed_at": "2026-07-01T17:55:50Z",
+      "merged_at": "2026-07-01T17:55:50Z",
+      "user": "agyoungs"
+    },
+    {
+      "id": 3896795707,
+      "number": 880,
+      "state": "closed",
+      "title": "Plugin panel eliding",
+      "created_at": "2026-06-19T07:12:21Z",
+      "closed_at": "2026-07-01T17:54:57Z",
+      "merged_at": "2026-07-01T17:54:57Z",
+      "user": "agyoungs"
+    },
+    {
+      "id": 3896664241,
+      "number": 879,
+      "state": "closed",
+      "title": "Adjust UI element size properties to work for higher resolutions/scaling",
+      "created_at": "2026-06-19T06:49:12Z",
+      "closed_at": "2026-07-01T17:54:17Z",
+      "merged_at": "2026-07-01T17:54:17Z",
+      "user": "agyoungs"
+    },
+    {
+      "id": 3896375078,
+      "number": 878,
+      "state": "closed",
+      "title": "Fixed bad initial path import for multires image plugin",
+      "created_at": "2026-06-19T05:38:16Z",
+      "closed_at": "2026-07-01T17:52:31Z",
+      "merged_at": "2026-07-01T17:52:31Z",
+      "user": "agyoungs"
+    },
+    {
+      "id": 3885552365,
+      "number": 877,
+      "state": "closed",
+      "title": "Tilemap Plugin Peformance/Stability Improvements",
+      "created_at": "2026-06-17T17:38:46Z",
+      "closed_at": "2026-07-01T17:39:20Z",
+      "merged_at": "2026-07-01T17:39:20Z",
+      "user": "agyoungs"
+    },
+    {
+      "id": 3759418521,
+      "number": 876,
+      "state": "closed",
+      "title": "Fixing bad cherry pick",
+      "created_at": "2026-05-28T03:07:38Z",
+      "closed_at": "2026-05-29T15:49:26Z",
+      "merged_at": "2026-05-29T15:49:26Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 3757453622,
+      "number": 875,
+      "state": "closed",
+      "title": "Fix plugin export",
+      "created_at": "2026-05-27T19:22:18Z",
+      "closed_at": "2026-05-27T19:31:17Z",
+      "merged_at": "2026-05-27T19:31:17Z",
+      "user": "DangitBen"
+    },
+    {
+      "id": 3702849476,
+      "number": 873,
+      "state": "closed",
+      "title": "Dual Support for Qt5 and Qt6",
+      "created_at": "2026-05-18T15:12:06Z",
+      "closed_at": "2026-07-08T20:37:38Z",
+      "merged_at": "2026-07-08T20:37:37Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 3649804756,
+      "number": 872,
+      "state": "closed",
+      "title": "736 ros2 add plugin duplicate",
+      "created_at": "2026-05-08T13:15:25Z",
+      "closed_at": "2026-05-10T20:08:05Z",
+      "merged_at": "2026-05-10T20:08:05Z",
+      "user": "rjb0026"
+    },
+    {
+      "id": 3638995171,
+      "number": 871,
+      "state": "closed",
+      "title": "Refactor OpenGL Interface",
+      "created_at": "2026-05-06T19:52:14Z",
+      "closed_at": "2026-05-11T00:24:00Z",
+      "merged_at": "2026-05-11T00:24:00Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 3592352914,
+      "number": 869,
+      "state": "closed",
+      "title": "Adding conditional include",
+      "created_at": "2026-04-27T21:26:26Z",
+      "closed_at": "2026-04-27T21:36:33Z",
+      "merged_at": "2026-04-27T21:36:33Z",
+      "user": "danthony06"
+    },
+    {
+      "id": 3405864108,
+      "number": 866,
+      "state": "closed",
+      "title": "Fixed YAML parsing of doubles for image_plugin",
+      "created_at": "2026-03-16T18:33:28Z",
+      "closed_at": "2026-03-17T02:04:59Z",
+      "merged_at": "2026-03-17T02:04:59Z",
+      "user": "agyoungs"
+    },
     {
       "id": 3153863388,
       "number": 865,
@@ -401,10 +1211,10 @@
     {
       "id": 1596591916,
       "number": 798,
-      "state": "open",
+      "state": "closed",
       "title": "added action panel in addition to config panel",
       "created_at": "2023-11-10T17:30:46Z",
-      "closed_at": null,
+      "closed_at": "2026-05-06T21:39:16Z",
       "merged_at": null,
       "user": "AnthonyZJiang"
     },
@@ -601,10 +1411,10 @@
     {
       "id": 662714526,
       "number": 737,
-      "state": "open",
+      "state": "closed",
       "title": "736 add a duplicate feature for plugins",
       "created_at": "2021-06-06T02:26:55Z",
-      "closed_at": null,
+      "closed_at": "2026-05-06T21:38:32Z",
       "merged_at": null,
       "user": "rjb0026"
     },
@@ -1011,10 +1821,10 @@
     {
       "id": 364623561,
       "number": 668,
-      "state": "open",
+      "state": "closed",
       "title": "Remove extension test",
       "created_at": "2020-01-20T03:18:55Z",
-      "closed_at": null,
+      "closed_at": "2026-05-06T21:35:36Z",
       "merged_at": null,
       "user": "matt-attack"
     },
@@ -1431,10 +2241,10 @@
     {
       "id": 204390180,
       "number": 590,
-      "state": "open",
+      "state": "closed",
       "title": "Right_Click_Services",
       "created_at": "2018-07-27T10:19:31Z",
-      "closed_at": null,
+      "closed_at": "2026-05-06T21:37:35Z",
       "merged_at": null,
       "user": "alex94263"
     },
@@ -1661,10 +2471,10 @@
     {
       "id": 158092149,
       "number": 554,
-      "state": "open",
+      "state": "closed",
       "title": "plan_route_plugin: waypoints_ relative to target_frame",
       "created_at": "2017-12-13T13:22:53Z",
-      "closed_at": null,
+      "closed_at": "2026-05-06T21:36:10Z",
       "merged_at": null,
       "user": "facontidavide"
     },

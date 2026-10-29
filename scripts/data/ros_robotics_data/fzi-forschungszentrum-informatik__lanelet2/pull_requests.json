@@ -1,31 +1,181 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:30:57Z",
+    "fetched_at": "2026-10-12T15:06:31Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "fzi-forschungszentrum-informatik",
-    "repo": "lanelet2",
+    "repo": "Lanelet2",
     "per_page": 100
   },
   "data": [
     {
+      "id": 4730302005,
+      "number": 436,
+      "state": "closed",
+      "title": "[WIP] Fix the failing GitHub Actions job full_conan_installation (3.12)",
+      "created_at": "2026-10-03T22:48:17Z",
+      "closed_at": "2026-10-03T22:51:29Z",
+      "merged_at": null,
+      "user": "Copilot"
+    },
+    {
+      "id": 4714462575,
+      "number": 435,
+      "state": "closed",
+      "title": "update maintainer in Codeowners and package.xml",
+      "created_at": "2026-10-02T08:43:26Z",
+      "closed_at": "2026-10-10T21:39:39Z",
+      "merged_at": "2026-10-10T21:39:39Z",
+      "user": "j-merkert"
+    },
+    {
+      "id": 4558427733,
+      "number": 434,
+      "state": "open",
+      "title": "Feature: lanechange routing over bikelanes to remove the need for artificially wide lanelets",
+      "created_at": "2026-09-17T12:30:45Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "R-Fehler"
+    },
+    {
+      "id": 4088988858,
+      "number": 432,
+      "state": "open",
+      "title": "Pixi CI + Improve lanelet2_core MSVC compatibility",
+      "created_at": "2026-07-20T07:00:59Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085213608,
+      "number": 431,
+      "state": "open",
+      "title": "Make lanelet2_examples tempfile creation portable",
+      "created_at": "2026-07-19T08:09:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085095986,
+      "number": 430,
+      "state": "open",
+      "title": "Support MSVC builds in lanelet2_matching",
+      "created_at": "2026-07-19T07:20:42Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085095891,
+      "number": 429,
+      "state": "open",
+      "title": "Export lanelet2_traffic_rules symbols on Windows",
+      "created_at": "2026-07-19T07:20:39Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085095880,
+      "number": 428,
+      "state": "open",
+      "title": "Export lanelet2_projection symbols on Windows",
+      "created_at": "2026-07-19T07:20:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085095876,
+      "number": 427,
+      "state": "open",
+      "title": "Export lanelet2_validation symbols on Windows",
+      "created_at": "2026-07-19T07:20:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085095873,
+      "number": 426,
+      "state": "open",
+      "title": "Support MSVC builds in lanelet2_io",
+      "created_at": "2026-07-19T07:20:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085095848,
+      "number": 425,
+      "state": "open",
+      "title": "Use /bigobj for lanelet2_python on MSVC",
+      "created_at": "2026-07-19T07:20:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4085095841,
+      "number": 424,
+      "state": "open",
+      "title": "Support MSVC builds in lanelet2_routing",
+      "created_at": "2026-07-19T07:20:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 3883683131,
+      "number": 422,
+      "state": "closed",
+      "title": "Update wheel build to include the type stubs",
+      "created_at": "2026-06-17T13:05:17Z",
+      "closed_at": "2026-06-17T16:10:28Z",
+      "merged_at": "2026-06-17T16:10:28Z",
+      "user": "poggenhans"
+    },
+    {
+      "id": 3876994493,
+      "number": 421,
+      "state": "closed",
+      "title": "Release 1.2.3",
+      "created_at": "2026-06-16T15:50:52Z",
+      "closed_at": "2026-06-18T12:52:49Z",
+      "merged_at": "2026-06-18T12:52:49Z",
+      "user": "immel-f"
+    },
+    {
+      "id": 3829370804,
+      "number": 419,
+      "state": "closed",
+      "title": "ci: update GitHub Actions runner from ubuntu-22.04 to ubuntu-24.04",
+      "created_at": "2026-06-09T06:44:14Z",
+      "closed_at": "2026-06-09T06:50:38Z",
+      "merged_at": null,
+      "user": "shmpwk"
+    },
+    {
       "id": 3318471217,
       "number": 416,
-      "state": "open",
+      "state": "closed",
       "title": "Fix broken image paths in documentation site",
       "created_at": "2026-02-24T02:06:16Z",
-      "closed_at": null,
+      "closed_at": "2026-09-10T06:21:15Z",
       "merged_at": null,
       "user": "dhruvildarji"
     },
     {
       "id": 3263389097,
       "number": 414,
-      "state": "open",
+      "state": "closed",
       "title": "Add BusLane to ParticipantMap and SpeedLimitLookup",
       "created_at": "2026-02-09T15:31:56Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-05-12T13:48:29Z",
+      "merged_at": "2026-05-12T13:48:29Z",
       "user": "geopimik"
     },
     {
@@ -91,11 +241,11 @@
     {
       "id": 2968492540,
       "number": 406,
-      "state": "open",
+      "state": "closed",
       "title": "lanelet2_maps: Remove empty C++ library",
       "created_at": "2025-11-01T00:29:45Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-06-16T12:45:26Z",
+      "merged_at": "2026-06-16T12:45:26Z",
       "user": "wentasah"
     },
     {
@@ -556,7 +706,7 @@
       "created_at": "2023-09-13T02:49:03Z",
       "closed_at": "2023-10-09T23:36:09Z",
       "merged_at": null,
-      "user": "felixf4xu"
+      "user": "felixfeixu"
     },
     {
       "id": 1439437733,

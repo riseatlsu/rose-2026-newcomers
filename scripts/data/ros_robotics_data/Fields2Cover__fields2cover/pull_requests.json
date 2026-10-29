@@ -1,13 +1,283 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T14:28:15Z",
+    "fetched_at": "2026-10-12T15:26:46Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "Fields2Cover",
-    "repo": "fields2cover",
+    "repo": "Fields2Cover",
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4605268808,
+      "number": 255,
+      "state": "open",
+      "title": "Drive the cells in the order they are worth reaching",
+      "created_at": "2026-09-22T18:06:47Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "u33549"
+    },
+    {
+      "id": 4602613098,
+      "number": 254,
+      "state": "closed",
+      "title": "Add a common interface for the route generators",
+      "created_at": "2026-09-22T13:23:21Z",
+      "closed_at": "2026-09-22T17:07:18Z",
+      "merged_at": "2026-09-22T17:07:18Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4576921293,
+      "number": 253,
+      "state": "closed",
+      "title": "Drop border detail the machine cannot act on before decomposing",
+      "created_at": "2026-09-19T10:01:01Z",
+      "closed_at": "2026-09-22T13:46:54Z",
+      "merged_at": "2026-09-22T13:46:54Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4571508264,
+      "number": 252,
+      "state": "closed",
+      "title": "Hand a graph's nodes back in id order",
+      "created_at": "2026-09-18T17:51:58Z",
+      "closed_at": "2026-09-22T12:56:11Z",
+      "merged_at": "2026-09-22T12:56:11Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4425439386,
+      "number": 251,
+      "state": "closed",
+      "title": "Order swaths per cell, and let the orderers produce a connected route",
+      "created_at": "2026-09-02T18:33:20Z",
+      "closed_at": "2026-09-22T09:39:12Z",
+      "merged_at": "2026-09-22T09:39:12Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4416083316,
+      "number": 250,
+      "state": "closed",
+      "title": "Fix ReqHL producing a mainland smaller or larger than it should",
+      "created_at": "2026-09-01T20:34:53Z",
+      "closed_at": "2026-09-22T12:51:49Z",
+      "merged_at": "2026-09-22T12:51:49Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4407712137,
+      "number": 249,
+      "state": "closed",
+      "title": "Fix Cells::splitByLine throwing on a pinched split",
+      "created_at": "2026-09-01T01:11:15Z",
+      "closed_at": "2026-09-03T14:37:32Z",
+      "merged_at": "2026-09-03T14:37:32Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4397447295,
+      "number": 248,
+      "state": "closed",
+      "title": "Report which cell gives each corridor, and let callers ask for a fair split",
+      "created_at": "2026-08-30T20:31:30Z",
+      "closed_at": "2026-09-03T21:04:48Z",
+      "merged_at": "2026-09-03T21:04:48Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4393686689,
+      "number": 247,
+      "state": "closed",
+      "title": "Backport the required-width headland generator from v3.0",
+      "created_at": "2026-08-29T23:13:48Z",
+      "closed_at": "2026-08-30T20:09:16Z",
+      "merged_at": "2026-08-30T20:09:16Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4380894117,
+      "number": 244,
+      "state": "closed",
+      "title": "Turn the README into a quick-start entry point and restructure the docs",
+      "created_at": "2026-08-28T01:14:24Z",
+      "closed_at": "2026-08-28T22:25:18Z",
+      "merged_at": "2026-08-28T22:25:18Z",
+      "user": "pascalzauberzeug"
+    },
+    {
+      "id": 4379959685,
+      "number": 243,
+      "state": "closed",
+      "title": "Carve a corridor between decomposed cells, and fix three silent failures",
+      "created_at": "2026-08-27T21:59:45Z",
+      "closed_at": "2026-08-29T22:53:48Z",
+      "merged_at": "2026-08-29T22:53:47Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4344203369,
+      "number": 241,
+      "state": "closed",
+      "title": "Publish the python package to PyPI on GitHub releases",
+      "created_at": "2026-08-23T23:26:02Z",
+      "closed_at": "2026-08-27T09:54:06Z",
+      "merged_at": "2026-08-27T09:54:06Z",
+      "user": "pascalzauberzeug"
+    },
+    {
+      "id": 4338343172,
+      "number": 239,
+      "state": "closed",
+      "title": "Harden the shortest-path graph: node accounting, node lookup, and border edges",
+      "created_at": "2026-08-22T13:10:02Z",
+      "closed_at": "2026-08-27T09:53:26Z",
+      "merged_at": "2026-08-27T09:53:26Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4336668075,
+      "number": 238,
+      "state": "closed",
+      "title": "Build the python module with scikit-build-core so it installs with pip",
+      "created_at": "2026-08-22T03:54:45Z",
+      "closed_at": "2026-08-23T16:21:13Z",
+      "merged_at": "2026-08-23T16:21:13Z",
+      "user": "pascalzauberzeug"
+    },
+    {
+      "id": 4336211373,
+      "number": 237,
+      "state": "closed",
+      "title": "Keep SWIG 4.5 from wrapping uninheritable copy/move constructors",
+      "created_at": "2026-08-22T01:10:30Z",
+      "closed_at": "2026-08-22T09:12:16Z",
+      "merged_at": "2026-08-22T09:12:16Z",
+      "user": "pascalzauberzeug"
+    },
+    {
+      "id": 4304948454,
+      "number": 234,
+      "state": "closed",
+      "title": "Follow connection polylines instead of cutting across them",
+      "created_at": "2026-08-18T13:16:00Z",
+      "closed_at": "2026-08-22T08:35:04Z",
+      "merged_at": "2026-08-22T08:35:04Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4279073173,
+      "number": 233,
+      "state": "closed",
+      "title": "Small API additions: Route::reverse, TurningBase::hasContinuousCurvature, public getSmoothTurningRadius",
+      "created_at": "2026-08-14T10:41:03Z",
+      "closed_at": "2026-08-18T08:09:12Z",
+      "merged_at": "2026-08-18T08:09:12Z",
+      "user": "u33549"
+    },
+    {
+      "id": 4087797836,
+      "number": 230,
+      "state": "closed",
+      "title": "Update Dockerfile image base and multistage",
+      "created_at": "2026-07-20T01:53:45Z",
+      "closed_at": "2026-08-10T08:59:42Z",
+      "merged_at": "2026-08-10T08:59:42Z",
+      "user": "lcsvillela"
+    },
+    {
+      "id": 4044006559,
+      "number": 228,
+      "state": "closed",
+      "title": "Add macOS arm64 CI job and installation guide",
+      "created_at": "2026-07-13T11:33:55Z",
+      "closed_at": "2026-08-25T12:05:28Z",
+      "merged_at": "2026-08-25T12:05:28Z",
+      "user": "pascalzauberzeug"
+    },
+    {
+      "id": 4044004231,
+      "number": 227,
+      "state": "closed",
+      "title": "Fail early with guidance when no or-tools tarball fits the platform",
+      "created_at": "2026-07-13T11:33:32Z",
+      "closed_at": "2026-07-15T12:50:53Z",
+      "merged_at": "2026-07-15T12:50:53Z",
+      "user": "pascalzauberzeug"
+    },
+    {
+      "id": 4043996643,
+      "number": 226,
+      "state": "closed",
+      "title": "Find GEOS and TBB via find_package with imported targets",
+      "created_at": "2026-07-13T11:32:13Z",
+      "closed_at": "2026-07-15T07:03:23Z",
+      "merged_at": "2026-07-15T07:03:23Z",
+      "user": "pascalzauberzeug"
+    },
+    {
+      "id": 4043996450,
+      "number": 225,
+      "state": "closed",
+      "title": "Include GDAL headers without the distro-specific gdal/ prefix",
+      "created_at": "2026-07-13T11:32:11Z",
+      "closed_at": "2026-07-15T06:00:44Z",
+      "merged_at": "2026-07-15T06:00:44Z",
+      "user": "pascalzauberzeug"
+    },
+    {
+      "id": 4043996260,
+      "number": 224,
+      "state": "closed",
+      "title": "Don't link libpython into the Python module on macOS",
+      "created_at": "2026-07-13T11:32:09Z",
+      "closed_at": "2026-07-14T18:37:42Z",
+      "merged_at": "2026-07-14T18:37:42Z",
+      "user": "pascalzauberzeug"
+    },
+    {
+      "id": 4043996079,
+      "number": 223,
+      "state": "closed",
+      "title": "Fix UTM zone regex rejected by libc++ at runtime",
+      "created_at": "2026-07-13T11:32:07Z",
+      "closed_at": "2026-07-14T18:32:44Z",
+      "merged_at": "2026-07-14T18:32:44Z",
+      "user": "pascalzauberzeug"
+    },
+    {
+      "id": 4026077210,
+      "number": 222,
+      "state": "closed",
+      "title": "Fix segfault in FieldCoverage::computeCost when swaths is empty",
+      "created_at": "2026-07-10T01:14:52Z",
+      "closed_at": "2026-08-18T07:43:10Z",
+      "merged_at": "2026-08-18T07:43:10Z",
+      "user": "SAY-5"
+    },
+    {
+      "id": 3715508213,
+      "number": 219,
+      "state": "closed",
+      "title": "Improvement: reduce memory usage",
+      "created_at": "2026-05-20T09:48:39Z",
+      "closed_at": "2026-05-21T20:12:34Z",
+      "merged_at": "2026-05-21T20:12:34Z",
+      "user": "icpmoles"
+    },
+    {
+      "id": 3424506229,
+      "number": 218,
+      "state": "closed",
+      "title": "Disable visualizer and tutorials by default, fix Python deprecation w…",
+      "created_at": "2026-03-20T11:13:14Z",
+      "closed_at": "2026-03-20T14:21:40Z",
+      "merged_at": null,
+      "user": "OTL"
+    },
     {
       "id": 3159912195,
       "number": 215,
@@ -31,10 +301,10 @@
     {
       "id": 2495635657,
       "number": 205,
-      "state": "open",
+      "state": "closed",
       "title": "Demonstrate Mac OSX build",
       "created_at": "2025-05-02T13:02:46Z",
-      "closed_at": null,
+      "closed_at": "2026-08-26T17:17:21Z",
       "merged_at": null,
       "user": "rodja"
     },

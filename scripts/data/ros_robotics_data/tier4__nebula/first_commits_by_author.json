@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:49:37Z",
+    "fetched_at": "2026-09-24T14:48:16Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "tier4",
-    "repo": "nebula"
+    "repo": "nebula",
+    "refreshed_at": "2026-09-24T14:48:16Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -3397,6 +3399,89 @@
           "raw_url": "https://github.com/tier4/nebula/raw/fee37a33450dfb6910eb3a3a6c2c109d00b7f3f9/README.md",
           "contents_url": "https://api.github.com/repos/tier4/nebula/contents/README.md?ref=fee37a33450dfb6910eb3a3a6c2c109d00b7f3f9",
           "patch": "@@ -0,0 +1,2 @@\n+# ros2-project-template\n+Project template for ROS2"
+        }
+      ]
+    },
+    {
+      "author": "koji-oka-fsi",
+      "date": "2026-04-24T02:57:36Z",
+      "sha": "1887574f9ca0a0b98734ea4ffb54b256a038019f",
+      "message": "fix(nebula_velodyne): fix inconsistent angle units in phase_diff logic (#441)\n\n* Fix inconsistent angle units in phase_diff logic\n\n* Replace magic number 90 with named constant for angle threshold\n\n* Update VLP16 decoder test to handle angle unit mismatch\n\n* Regenerate ground truth PCDs using PCDWriter\n\n* Revert \"Update VLP16 decoder test to handle angle unit mismatch\"\n\nThis reverts commit 313a80c6e484e7e02291b8949f322880bf46f0dc.",
+      "files_changed": 3,
+      "additions": 4,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "9fde77665474565e4f6036eda9176e2a64f3bbfd",
+          "filename": "src/nebula_velodyne/nebula_velodyne/test_resources/decoder_ground_truth/vlp16/1673400472138016708.pcd",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/tier4/nebula/blob/1887574f9ca0a0b98734ea4ffb54b256a038019f/src%2Fnebula_velodyne%2Fnebula_velodyne%2Ftest_resources%2Fdecoder_ground_truth%2Fvlp16%2F1673400472138016708.pcd",
+          "raw_url": "https://github.com/tier4/nebula/raw/1887574f9ca0a0b98734ea4ffb54b256a038019f/src%2Fnebula_velodyne%2Fnebula_velodyne%2Ftest_resources%2Fdecoder_ground_truth%2Fvlp16%2F1673400472138016708.pcd",
+          "contents_url": "https://api.github.com/repos/tier4/nebula/contents/src%2Fnebula_velodyne%2Fnebula_velodyne%2Ftest_resources%2Fdecoder_ground_truth%2Fvlp16%2F1673400472138016708.pcd?ref=1887574f9ca0a0b98734ea4ffb54b256a038019f"
+        },
+        {
+          "sha": "6620d2ba18684dd43e369ad3b5d0802a74028109",
+          "filename": "src/nebula_velodyne/nebula_velodyne_decoders/src/decoders/vlp16_decoder.cpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/tier4/nebula/blob/1887574f9ca0a0b98734ea4ffb54b256a038019f/src%2Fnebula_velodyne%2Fnebula_velodyne_decoders%2Fsrc%2Fdecoders%2Fvlp16_decoder.cpp",
+          "raw_url": "https://github.com/tier4/nebula/raw/1887574f9ca0a0b98734ea4ffb54b256a038019f/src%2Fnebula_velodyne%2Fnebula_velodyne_decoders%2Fsrc%2Fdecoders%2Fvlp16_decoder.cpp",
+          "contents_url": "https://api.github.com/repos/tier4/nebula/contents/src%2Fnebula_velodyne%2Fnebula_velodyne_decoders%2Fsrc%2Fdecoders%2Fvlp16_decoder.cpp?ref=1887574f9ca0a0b98734ea4ffb54b256a038019f",
+          "patch": "@@ -67,7 +67,8 @@ std::tuple<drivers::NebulaPointCloudPtr, double> Vlp16Decoder::get_pointcloud()\n     auto current_azimuth = scan_pc_->back().azimuth;\n     auto phase_diff =\n       static_cast<size_t>(angles::to_degrees(2 * M_PI + current_azimuth - phase)) % 360;\n-    while (phase_diff < M_PI_2 && !scan_pc_->empty()) {\n+    size_t kQuarterTurnDeg = static_cast<size_t>(angles::to_degrees(M_PI_2));\n+    while (phase_diff < kQuarterTurnDeg && !scan_pc_->empty()) {\n       overflow_pc_->push_back(scan_pc_->back());\n       scan_pc_->pop_back();\n       current_azimuth = scan_pc_->back().azimuth;"
+        },
+        {
+          "sha": "8da4dd75f67a2857e26158f77d6ee63ab335c660",
+          "filename": "src/nebula_velodyne/nebula_velodyne_decoders/src/decoders/vls128_decoder.cpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/tier4/nebula/blob/1887574f9ca0a0b98734ea4ffb54b256a038019f/src%2Fnebula_velodyne%2Fnebula_velodyne_decoders%2Fsrc%2Fdecoders%2Fvls128_decoder.cpp",
+          "raw_url": "https://github.com/tier4/nebula/raw/1887574f9ca0a0b98734ea4ffb54b256a038019f/src%2Fnebula_velodyne%2Fnebula_velodyne_decoders%2Fsrc%2Fdecoders%2Fvls128_decoder.cpp",
+          "contents_url": "https://api.github.com/repos/tier4/nebula/contents/src%2Fnebula_velodyne%2Fnebula_velodyne_decoders%2Fsrc%2Fdecoders%2Fvls128_decoder.cpp?ref=1887574f9ca0a0b98734ea4ffb54b256a038019f",
+          "patch": "@@ -68,7 +68,8 @@ std::tuple<drivers::NebulaPointCloudPtr, double> Vls128Decoder::get_pointcloud()\n     auto current_azimuth = scan_pc_->back().azimuth;\n     auto phase_diff =\n       static_cast<size_t>(angles::to_degrees(2 * M_PI + current_azimuth - phase)) % 360;\n-    while (phase_diff < M_PI_2 && !scan_pc_->empty()) {\n+    size_t kQuarterTurnDeg = static_cast<size_t>(angles::to_degrees(M_PI_2));\n+    while (phase_diff < kQuarterTurnDeg && !scan_pc_->empty()) {\n       overflow_pc_->push_back(scan_pc_->back());\n       scan_pc_->pop_back();\n       current_azimuth = scan_pc_->back().azimuth;"
+        }
+      ]
+    },
+    {
+      "author": "atsushi421",
+      "date": "2026-03-19T06:43:41Z",
+      "sha": "431f8fe91fc3c3291046eb95f9ca31eff49234a5",
+      "message": "chore: bump agnocast from 2.1.2 to 2.3.1 (#420)\n\n* chore: bump agnocast from 2.1.2 to 2.3.1\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n* docs: update Agnocast version in README to 2.3.1\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>\n\n---------\n\nSigned-off-by: atsushi421 <atsushi.yano.2@tier4.jp>",
+      "files_changed": 2,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "469e8f81cfd38795fa185143cc43c55639c66dff",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/tier4/nebula/blob/431f8fe91fc3c3291046eb95f9ca31eff49234a5/README.md",
+          "raw_url": "https://github.com/tier4/nebula/raw/431f8fe91fc3c3291046eb95f9ca31eff49234a5/README.md",
+          "contents_url": "https://api.github.com/repos/tier4/nebula/contents/README.md?ref=431f8fe91fc3c3291046eb95f9ca31eff49234a5",
+          "patch": "@@ -115,7 +115,7 @@ The following apt dependencies are required at run time:\n ```bash\n sudo add-apt-repository ppa:t4-system-software/agnocast\n sudo apt-get update\n-sudo apt-get install agnocast-heaphook-v2.1.2 agnocast-kmod-v2.1.2\n+sudo apt-get install agnocast-heaphook-v2.3.1 agnocast-kmod-v2.3.1\n ```\n \n Nebula binaries that have been compiled with Agnocast support require the following environment"
+        },
+        {
+          "sha": "cec19257bb3cfef4547429e1007a42cfe84b999c",
+          "filename": "build_depends-humble.repos",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/tier4/nebula/blob/431f8fe91fc3c3291046eb95f9ca31eff49234a5/build_depends-humble.repos",
+          "raw_url": "https://github.com/tier4/nebula/raw/431f8fe91fc3c3291046eb95f9ca31eff49234a5/build_depends-humble.repos",
+          "contents_url": "https://api.github.com/repos/tier4/nebula/contents/build_depends-humble.repos?ref=431f8fe91fc3c3291046eb95f9ca31eff49234a5",
+          "patch": "@@ -6,4 +6,4 @@ repositories:\n   agnocast:\n     type: git\n     url: https://github.com/tier4/agnocast\n-    version: 2.1.2\n+    version: 2.3.1"
         }
       ]
     }

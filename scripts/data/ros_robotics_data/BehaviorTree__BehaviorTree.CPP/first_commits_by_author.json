@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:44:00Z",
+    "fetched_at": "2026-09-24T14:51:58Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "BehaviorTree",
-    "repo": "BehaviorTree.CPP"
+    "repo": "BehaviorTree.CPP",
+    "refreshed_at": "2026-09-24T14:51:58Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -7762,6 +7764,102 @@
           "raw_url": "https://github.com/BehaviorTree/BehaviorTree.CPP/raw/d02888394f368d7a80820a4f32e35b88f5adc692/src%2Ftest.cpp",
           "contents_url": "https://api.github.com/repos/BehaviorTree/BehaviorTree.CPP/contents/src%2Ftest.cpp?ref=d02888394f368d7a80820a4f32e35b88f5adc692",
           "patch": "@@ -1,49 +0,0 @@\n-#include \"BehaviorTree.h\"\n-\n-using namespace BT;\n-\n-int main(int argc, char **argv)\n-{\n-    try\n-    {\n-        int TickPeriod_milliseconds = 1000;\n-\n-        ActionTestNode* test1 = new ActionTestNode(\"A1\");\n-        ActionTestNode* test2 = new ActionTestNode(\"A2\");\n-        ActionTestNode* test3 = new ActionTestNode(\"A3\");\n-        ActionTestNode* test4 = new ActionTestNode(\"A4\");\n-\n-        SequenceStarNode* sequence1 = new SequenceStarNode(\"seq1\");\n-        SelectorStarNode* selector1 = new SelectorStarNode(\"sel1\");\n-        SelectorStarNode* selector2 = new SelectorStarNode(\"sel12\");\n-\n-        SequenceStarNode* root = new SequenceStarNode(\"root\");\n-\n-        test1->SetBehavior(Success);\n-        test1->SetTime(3);\n-        test2->SetBehavior(Success);\n-        test2->SetTime(2);\n-        test3->SetBehavior(Failure);\n-        test4->SetBehavior(Success);\n-        test4->SetTime(5);\n-\n-        selector1->AddChild(test1);\n-        selector1->AddChild(test2);\n-        \n-        selector2->AddChild(test3);\n-        selector2->AddChild(test4);\n-\n-        root->AddChild(selector1);\n-        root->AddChild(selector2);\n-\n-        Execute(root, TickPeriod_milliseconds);//from BehaviorTree.cpp\n-}\n-    catch (BehaviorTreeException& Exception)\n-    {\n-        std::cout << Exception.what() << std::endl;\n-    }\n-\n-return 0;\n-}\n-\n-"
+        }
+      ]
+    },
+    {
+      "author": "XinyuKhan",
+      "date": "2026-04-07T08:46:34Z",
+      "sha": "8b2c01f76478d490ca5f74c5937a8ec75131ac7a",
+      "message": "Rename header guard for shared_library.h",
+      "files_changed": 1,
+      "additions": 3,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "c4b292fd4ec66b9929ae6049dc1aff91017844e5",
+          "filename": "include/behaviortree_cpp/utils/shared_library.h",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "blob_url": "https://github.com/BehaviorTree/BehaviorTree.CPP/blob/8b2c01f76478d490ca5f74c5937a8ec75131ac7a/include%2Fbehaviortree_cpp%2Futils%2Fshared_library.h",
+          "raw_url": "https://github.com/BehaviorTree/BehaviorTree.CPP/raw/8b2c01f76478d490ca5f74c5937a8ec75131ac7a/include%2Fbehaviortree_cpp%2Futils%2Fshared_library.h",
+          "contents_url": "https://api.github.com/repos/BehaviorTree/BehaviorTree.CPP/contents/include%2Fbehaviortree_cpp%2Futils%2Fshared_library.h?ref=8b2c01f76478d490ca5f74c5937a8ec75131ac7a",
+          "patch": "@@ -35,8 +35,8 @@\n // DEALINGS IN THE SOFTWARE.\n //\n \n-#ifndef Foundation_SharedLibrary_INCLUDED\n-#define Foundation_SharedLibrary_INCLUDED\n+#ifndef BT_Foundation_SharedLibrary_INCLUDED\n+#define BT_Foundation_SharedLibrary_INCLUDED\n \n #include \"platform.hpp\"\n \n@@ -143,4 +143,4 @@ class SharedLibrary\n \n }  // namespace BT\n \n-#endif  // Foundation_SharedLibrary_INCLUDED\n+#endif  // BT_Foundation_SharedLibrary_INCLUDED"
+        }
+      ]
+    },
+    {
+      "author": "tonynajjar",
+      "date": "2026-04-04T11:29:24Z",
+      "sha": "5ec2e9bf8fcb54e22944b3b573b63abe8dd5ca51",
+      "message": "Add support for custom sleep override function in Tree class\n\nSigned-off-by: Tony Najjar <tony.najjar@dexory.com>",
+      "files_changed": 2,
+      "additions": 25,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "e859cfde39e173463d23a453ef339d474afc17fe",
+          "filename": "include/behaviortree_cpp/bt_factory.h",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 0,
+          "changes": 16,
+          "blob_url": "https://github.com/BehaviorTree/BehaviorTree.CPP/blob/5ec2e9bf8fcb54e22944b3b573b63abe8dd5ca51/include%2Fbehaviortree_cpp%2Fbt_factory.h",
+          "raw_url": "https://github.com/BehaviorTree/BehaviorTree.CPP/raw/5ec2e9bf8fcb54e22944b3b573b63abe8dd5ca51/include%2Fbehaviortree_cpp%2Fbt_factory.h",
+          "contents_url": "https://api.github.com/repos/BehaviorTree/BehaviorTree.CPP/contents/include%2Fbehaviortree_cpp%2Fbt_factory.h?ref=5ec2e9bf8fcb54e22944b3b573b63abe8dd5ca51",
+          "patch": "@@ -122,6 +122,13 @@ class Tree\n \n   [[nodiscard]] TreeNode* rootNode() const;\n \n+  /// Function signature for a custom sleep override.\n+  /// The function receives the desired sleep duration and a reference to the\n+  /// WakeUpSignal so it can check for early wake-up.\n+  /// Return true if woken up before the timeout, false if the full duration elapsed.\n+  using SleepOverrideFunc =\n+    std::function<bool(std::chrono::system_clock::duration, WakeUpSignal&)>;\n+\n   /**\n     * @brief Sleep for a certain amount of time. This sleep could be interrupted by the methods\n     * TreeNode::emitWakeUpSignal() or Tree::emitWakeUpSignal()\n@@ -137,6 +144,14 @@ class Tree\n    */\n   void emitWakeUpSignal();\n \n+  /**\n+   * @brief Set a custom sleep override function. When set, Tree::sleep()\n+   * will delegate to this function instead of using the default\n+   * WakeUpSignal::waitFor(). This allows integrating with external clock\n+   * sources (e.g. ROS sim time) while preserving wake-up signal support.\n+   */\n+  void setSleepOverride(SleepOverrideFunc func);\n+\n   ~Tree();\n \n   /// Tick the root of the tree once, even if a node invoked\n@@ -196,6 +211,7 @@ class Tree\n   friend class BehaviorTreeFactory;\n \n   std::shared_ptr<WakeUpSignal> wake_up_;\n+  SleepOverrideFunc sleep_override_;\n \n   enum TickOption\n   {"
+        },
+        {
+          "sha": "ce554c6d3b150ed9cac572017e7e06019224403d",
+          "filename": "src/bt_factory.cpp",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "blob_url": "https://github.com/BehaviorTree/BehaviorTree.CPP/blob/5ec2e9bf8fcb54e22944b3b573b63abe8dd5ca51/src%2Fbt_factory.cpp",
+          "raw_url": "https://github.com/BehaviorTree/BehaviorTree.CPP/raw/5ec2e9bf8fcb54e22944b3b573b63abe8dd5ca51/src%2Fbt_factory.cpp",
+          "contents_url": "https://api.github.com/repos/BehaviorTree/BehaviorTree.CPP/contents/src%2Fbt_factory.cpp?ref=5ec2e9bf8fcb54e22944b3b573b63abe8dd5ca51",
+          "patch": "@@ -655,6 +655,10 @@ TreeNode* Tree::rootNode() const\n \n bool Tree::sleep(std::chrono::system_clock::duration timeout)\n {\n+  if(sleep_override_)\n+  {\n+    return sleep_override_(timeout, *wake_up_);\n+  }\n   return wake_up_->waitFor(\n       std::chrono::duration_cast<std::chrono::milliseconds>(timeout));\n }\n@@ -664,6 +668,11 @@ void Tree::emitWakeUpSignal()\n   wake_up_->emitSignal();\n }\n \n+void Tree::setSleepOverride(SleepOverrideFunc func)\n+{\n+  sleep_override_ = std::move(func);\n+}\n+\n Tree::~Tree()\n {\n   haltTree();"
+        }
+      ]
+    },
+    {
+      "author": "L4co77",
+      "date": "2026-03-12T08:59:21Z",
+      "sha": "5e5f65b9475e8fb55484be2a66be103349402acb",
+      "message": "Preserve numeric types for literal subtree port values\n\nWhen literal values are passed to SubTree ports (not blackboard remapping),\ndetect numeric types (int64_t, double) before storing them in the child\nblackboard. Previously all literals were stored as std::string, which caused\ntype-mismatch errors in Script expressions that tried to do arithmetic.\n\nCo-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>",
+      "files_changed": 2,
+      "additions": 91,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "b50fbdd72b7713c621796f725b9aef6607a623d1",
+          "filename": "src/xml_parsing.cpp",
+          "status": "modified",
+          "additions": 53,
+          "deletions": 2,
+          "changes": 55,
+          "blob_url": "https://github.com/BehaviorTree/BehaviorTree.CPP/blob/5e5f65b9475e8fb55484be2a66be103349402acb/src%2Fxml_parsing.cpp",
+          "raw_url": "https://github.com/BehaviorTree/BehaviorTree.CPP/raw/5e5f65b9475e8fb55484be2a66be103349402acb/src%2Fxml_parsing.cpp",
+          "contents_url": "https://api.github.com/repos/BehaviorTree/BehaviorTree.CPP/contents/src%2Fxml_parsing.cpp?ref=5e5f65b9475e8fb55484be2a66be103349402acb",
+          "patch": "@@ -12,10 +12,12 @@\n \n #include \"behaviortree_cpp/basic_types.h\"\n \n+#include <charconv>\n #include <cstdio>\n #include <cstring>\n #include <functional>\n #include <iostream>\n+#include <limits>\n #include <list>\n #include <sstream>\n #include <string>\n@@ -1147,10 +1149,59 @@ void BT::XMLParser::PImpl::recursivelyCreateSubtree(\n         }\n         else\n         {\n-          // constant string: just set that constant value into the BB\n+          // constant value: set it into the BB with appropriate type\n           // IMPORTANT: this must not be autoremapped!!!\n           new_bb->enableAutoRemapping(false);\n-          new_bb->set(attr_name, static_cast<std::string>(attr_value));\n+          const std::string str_value(attr_value);\n+\n+          // Try to preserve numeric types so that Script expressions\n+          // can perform arithmetic without type-mismatch errors.\n+          // Use std::from_chars with strict full-string validation to avoid\n+          // false positives on compound strings like \"1;2;3\" or \"2.2;2.4\".\n+          bool stored = false;\n+          if(!str_value.empty())\n+          {\n+            const char* begin = str_value.data();\n+            const char* end = begin + str_value.size();\n+            // Try integer first (no decimal point, no exponent notation).\n+            // Use int when the value fits, to match the most common port\n+            // declarations. Fall back to int64_t for larger values.\n+            if(str_value.find('.') == std::string::npos &&\n+               str_value.find('e') == std::string::npos &&\n+               str_value.find('E') == std::string::npos)\n+            {\n+              int64_t int_val = 0;\n+              auto [ptr, ec] = std::from_chars(begin, end, int_val);\n+              if(ec == std::errc() && ptr == end)\n+              {\n+                if(int_val >= std::numeric_limits<int>::min() &&\n+                   int_val <= std::numeric_limits<int>::max())\n+                {\n+                  new_bb->set(attr_name, static_cast<int>(int_val));\n+                }\n+                else\n+                {\n+                  new_bb->set(attr_name, int_val);\n+                }\n+                stored = true;\n+              }\n+            }\n+            // Try double\n+            if(!stored)\n+            {\n+              double dbl_val = 0;\n+              auto [ptr, ec] = std::from_chars(begin, end, dbl_val);\n+              if(ec == std::errc() && ptr == end)\n+              {\n+                new_bb->set(attr_name, dbl_val);\n+                stored = true;\n+              }\n+            }\n+          }\n+          if(!stored)\n+          {\n+            new_bb->set(attr_name, str_value);\n+          }\n           new_bb->enableAutoRemapping(do_autoremap);\n         }\n       }"
+        },
+        {
+          "sha": "cda5d68a85986eb3c24ee42a32d1683e4f2020fa",
+          "filename": "tests/gtest_subtree.cpp",
+          "status": "modified",
+          "additions": 38,
+          "deletions": 0,
+          "changes": 38,
+          "blob_url": "https://github.com/BehaviorTree/BehaviorTree.CPP/blob/5e5f65b9475e8fb55484be2a66be103349402acb/tests%2Fgtest_subtree.cpp",
+          "raw_url": "https://github.com/BehaviorTree/BehaviorTree.CPP/raw/5e5f65b9475e8fb55484be2a66be103349402acb/tests%2Fgtest_subtree.cpp",
+          "contents_url": "https://api.github.com/repos/BehaviorTree/BehaviorTree.CPP/contents/tests%2Fgtest_subtree.cpp?ref=5e5f65b9475e8fb55484be2a66be103349402acb",
+          "patch": "@@ -974,3 +974,41 @@ TEST(SubTree, NestedDuplicateNames_ShouldFail)\n   // Should throw RuntimeError because of duplicate SubTree names\n   ASSERT_THROW((void)factory.createTreeFromText(xml_text), RuntimeError);\n }\n+\n+// Regression test: literal numeric values passed to subtrees should preserve\n+// their numeric type so that Script expressions can do arithmetic.\n+TEST(SubTree, LiteralNumericPortsPreserveType)\n+{\n+  // clang-format off\n+  static const char* xml_text = R\"(\n+<root BTCPP_format=\"4\" main_tree_to_execute=\"MainTree\">\n+\n+    <BehaviorTree ID=\"MainTree\">\n+        <Sequence>\n+            <SubTree ID=\"DoMath\" int_val=\"42\" dbl_val=\"3.14\" str_val=\"hello\"\n+                     remapped_val=\"{from_parent}\" />\n+        </Sequence>\n+    </BehaviorTree>\n+\n+    <BehaviorTree ID=\"DoMath\">\n+        <Sequence>\n+            <ScriptCondition code=\" int_val + 1 == 43 \" />\n+            <ScriptCondition code=\" dbl_val > 3.0 \" />\n+            <ScriptCondition code=\" remapped_val + 1 == 101 \" />\n+        </Sequence>\n+    </BehaviorTree>\n+\n+</root>\n+)\";\n+  // clang-format on\n+\n+  BehaviorTreeFactory factory;\n+\n+  auto tree = factory.createTreeFromText(xml_text);\n+\n+  // Set the remapped parent value as an integer\n+  tree.rootBlackboard()->set(\"from_parent\", 100);\n+\n+  const auto status = tree.tickWhileRunning();\n+  ASSERT_EQ(status, NodeStatus::SUCCESS);\n+}"
         }
       ]
     }

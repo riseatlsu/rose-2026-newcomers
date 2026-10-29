@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:25:20Z",
+    "fetched_at": "2026-09-24T14:48:54Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "gazebosim",
-    "repo": "ros_gz"
+    "repo": "ros_gz",
+    "refreshed_at": "2026-09-24T14:48:54Z",
+    "refresh_note": "incrementally added 4 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -7179,6 +7181,210 @@
           "raw_url": "https://github.com/gazebosim/ros_gz/raw/3debaf550aae9f25a3088a59692fe1615b725eb0/test%2Ftest_utils.h",
           "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/test%2Ftest_utils.h?ref=3debaf550aae9f25a3088a59692fe1615b725eb0",
           "patch": "@@ -29,6 +29,7 @@\n #include <geometry_msgs/TransformStamped.h>\n #include <geometry_msgs/Quaternion.h>\n #include <geometry_msgs/Vector3.h>\n+#include <rosgraph_msgs/Clock.h>\n #include <sensor_msgs/Image.h>\n #include <sensor_msgs/Imu.h>\n #include <sensor_msgs/LaserScan.h>\n@@ -177,6 +178,14 @@ namespace testing\n     EXPECT_EQ(3, _msg.z);\n   }\n \n+  /// \\brief Create a message used for testing.\n+  /// \\param[out] _msg The message populated.\n+  void createTestMsg(rosgraph_msgs::Clock &_msg)\n+  {\n+    _msg.clock.sec  = 1;\n+    _msg.clock.nsec = 2;\n+  }\n+\n   /// \\brief Create a message used for testing.\n   /// \\param[out] _msg The message populated.\n   void createTestMsg(geometry_msgs::Point &_msg)\n@@ -186,6 +195,17 @@ namespace testing\n     _msg.z = 3;\n   }\n \n+  /// \\brief Compare a message with the populated for testing.\n+  /// \\param[in] _msg The message to compare.\n+  void compareTestMsg(const rosgraph_msgs::Clock &_msg)\n+  {\n+    rosgraph_msgs::Clock expected_msg;\n+    createTestMsg(expected_msg);\n+\n+    EXPECT_EQ(expected_msg.clock.sec, _msg.clock.sec);\n+    EXPECT_EQ(expected_msg.clock.nsec, _msg.clock.nsec);\n+  }\n+\n   /// \\brief Compare a message with the populated for testing.\n   /// \\param[in] _msg The message to compare.\n   void compareTestMsg(const geometry_msgs::Point &_msg)\n@@ -461,6 +481,25 @@ namespace testing\n     EXPECT_EQ(expected_msg.data(1).value(0), _msg.data(1).value(0));\n   }\n \n+  /// \\brief Create a message used for testing.\n+  /// \\param[out] _msg The message populated.\n+  void createTestMsg(ignition::msgs::Clock &_msg)\n+  {\n+    _msg.mutable_sim()->set_sec(1);\n+    _msg.mutable_sim()->set_nsec(2);\n+  }\n+\n+  /// \\brief Compare a message with the populated for testing.\n+  /// \\param[in] _msg The message to compare.\n+  void compareTestMsg(const ignition::msgs::Clock &_msg)\n+  {\n+    ignition::msgs::Clock expected_msg;\n+    createTestMsg(expected_msg);\n+\n+    EXPECT_EQ(expected_msg.sim().sec(),    _msg.sim().sec());\n+    EXPECT_EQ(expected_msg.sim().nsec(),   _msg.sim().nsec());\n+  }\n+\n   /// \\brief Create a message used for testing.\n   /// \\param[out] _msg The message populated.\n   void createTestMsg(ignition::msgs::StringMsg &_msg)"
+        }
+      ]
+    },
+    {
+      "author": "TannerGilbert",
+      "date": "2026-03-16T11:54:17Z",
+      "sha": "3611d5eb91476eb193abfade711bc20ff5acbb79",
+      "message": "fix: Node level lazy parameter fix (#852)\n\nSigned-off-by: Tanner, Gilbert <gilbertta@edu.aau.at>\nSigned-off-by: Alejandro Hernández Cordero <ahcorde@gmail.com>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>",
+      "files_changed": 5,
+      "additions": 53,
+      "deletions": 16,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "2687e5c5fc92cc9957c0503c0dfedac6823ff92c",
+          "filename": "ros_gz_bridge/include/ros_gz_bridge/bridge_config.hpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/3611d5eb91476eb193abfade711bc20ff5acbb79/ros_gz_bridge%2Finclude%2Fros_gz_bridge%2Fbridge_config.hpp",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/3611d5eb91476eb193abfade711bc20ff5acbb79/ros_gz_bridge%2Finclude%2Fros_gz_bridge%2Fbridge_config.hpp",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/ros_gz_bridge%2Finclude%2Fros_gz_bridge%2Fbridge_config.hpp?ref=3611d5eb91476eb193abfade711bc20ff5acbb79",
+          "patch": "@@ -75,8 +75,9 @@ struct BridgeConfig\n   /// \\brief Depth of the publisher queue\n   std::optional<size_t> publisher_queue_size;\n \n-  /// \\brief Flag to change the \"laziness\" of the bridge\n-  bool is_lazy = kDefaultLazy;\n+  /// \\brief Flag to change the \"laziness\" of the bridge.\n+  /// When std::nullopt, the node-level lazy parameter is used as the default.\n+  std::optional<bool> is_lazy;\n \n   /// \\brief QoS profile (unresolved, might have wrong depth).\n   /// \\note Use PublisherQoS() and SubscriberQoS() to get the final QoS."
+        },
+        {
+          "sha": "9108c6028a6bae0afa44b5ba46123c298228f91d",
+          "filename": "ros_gz_bridge/src/bridge_handle.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/3611d5eb91476eb193abfade711bc20ff5acbb79/ros_gz_bridge%2Fsrc%2Fbridge_handle.cpp",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/3611d5eb91476eb193abfade711bc20ff5acbb79/ros_gz_bridge%2Fsrc%2Fbridge_handle.cpp",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/ros_gz_bridge%2Fsrc%2Fbridge_handle.cpp?ref=3611d5eb91476eb193abfade711bc20ff5acbb79",
+          "patch": "@@ -36,7 +36,7 @@ BridgeHandle::~BridgeHandle() = default;\n \n bool BridgeHandle::IsLazy() const\n {\n-  return config_.is_lazy;\n+  return config_.is_lazy.value_or(kDefaultLazy);\n }\n \n void BridgeHandle::Start()"
+        },
+        {
+          "sha": "071f43370ed2a46f7317855b4366d88859af8992",
+          "filename": "ros_gz_bridge/src/parameter_bridge.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/3611d5eb91476eb193abfade711bc20ff5acbb79/ros_gz_bridge%2Fsrc%2Fparameter_bridge.cpp",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/3611d5eb91476eb193abfade711bc20ff5acbb79/ros_gz_bridge%2Fsrc%2Fparameter_bridge.cpp",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/ros_gz_bridge%2Fsrc%2Fparameter_bridge.cpp?ref=3611d5eb91476eb193abfade711bc20ff5acbb79",
+          "patch": "@@ -81,7 +81,6 @@ int main(int argc, char * argv[])\n \n   // Set lazy subscriber on a global basis\n   bool lazy_subscription = false;\n-  bridge_node->declare_parameter<bool>(\"lazy\", false);\n   bridge_node->get_parameter(\"lazy\", lazy_subscription);\n \n   const std::string delim = \"@\";\n@@ -166,6 +165,7 @@ int main(int argc, char * argv[])\n       return -1;\n     }\n     config.gz_type_name = arg;\n+    config.is_lazy = lazy_subscription;\n     bridge_node->add_bridge(config);\n   }\n "
+        },
+        {
+          "sha": "03b1363218da4da94be6ea6a41b7dc3fb3649b65",
+          "filename": "ros_gz_bridge/src/ros_gz_bridge.cpp",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 4,
+          "changes": 21,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/3611d5eb91476eb193abfade711bc20ff5acbb79/ros_gz_bridge%2Fsrc%2Fros_gz_bridge.cpp",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/3611d5eb91476eb193abfade711bc20ff5acbb79/ros_gz_bridge%2Fsrc%2Fros_gz_bridge.cpp",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/ros_gz_bridge%2Fsrc%2Fros_gz_bridge.cpp?ref=3611d5eb91476eb193abfade711bc20ff5acbb79",
+          "patch": "@@ -34,6 +34,7 @@ RosGzBridge::RosGzBridge(const rclcpp::NodeOptions & options)\n \n   this->declare_parameter<int>(\"subscription_heartbeat\", 1000);\n   this->declare_parameter<std::string>(\"config_file\", \"\");\n+  this->declare_parameter<bool>(\"lazy\", kDefaultLazy);\n   this->declare_parameter<bool>(\"expand_gz_topic_names\", false);\n   this->declare_parameter<bool>(\"override_timestamps_with_wall_time\", false);\n   this->declare_parameter<std::string>(\"override_frame_id\", \"\");\n@@ -87,7 +88,7 @@ RosGzBridge::RosGzBridge(const rclcpp::NodeOptions & options)\n       // If it is defined, they are applied only if they are non-negative.\n       this->declare_parameter(prefix + \"publisher_queue\", -1);\n       this->declare_parameter(prefix + \"subscriber_queue\", -1);\n-      this->declare_parameter(prefix + \"lazy\", false);\n+      this->declare_parameter(prefix + \"lazy\", this->get_parameter(\"lazy\").as_bool());\n       this->declare_parameter(prefix + \"qos_profile\", \"\");\n     } else {\n       const auto gz_req_type = this->declare_parameter(prefix + \"gz_req_type_name\",\n@@ -126,6 +127,9 @@ void RosGzBridge::spin()\n     const std::string ros_ns = this->get_namespace();\n     const std::string ros_node_name = this->get_name();\n \n+    bool lazy;\n+    this->get_parameter(\"lazy\", lazy);\n+\n     // Add bridges from config file\n     if (!config_file.empty()) {\n       auto entries = readFromYamlFile(config_file);\n@@ -134,6 +138,7 @@ void RosGzBridge::spin()\n           entry.gz_topic_name = rclcpp::expand_topic_or_service_name(\n             entry.gz_topic_name, ros_node_name, ros_ns, false);\n         }\n+        entry.is_lazy = entry.is_lazy.value_or(lazy);\n         if (entry.service_name.empty()) {\n           this->add_bridge(entry);\n         } else {\n@@ -233,8 +238,16 @@ void RosGzBridge::spin()\n   }\n }\n \n-void RosGzBridge::add_bridge(const BridgeConfig & config)\n+void RosGzBridge::add_bridge(const BridgeConfig & input_config)\n {\n+  // Resolve the laziness: if the caller left is_lazy as nullopt, inherit the\n+  // node-level \"lazy\" parameter so that the effective value is always explicit.\n+  BridgeConfig config = input_config;\n+  if (!config.is_lazy.has_value()) {\n+    bool node_lazy = kDefaultLazy;\n+    this->get_parameter(\"lazy\", node_lazy);\n+    config.is_lazy = node_lazy;\n+  }\n   bool gz_to_ros = false;\n   bool ros_to_gz = false;\n \n@@ -258,7 +271,7 @@ void RosGzBridge::add_bridge(const BridgeConfig & config)\n         \"Creating GZ->ROS Bridge: [%s (%s) -> %s (%s)] (Lazy %d)\",\n         config.gz_topic_name.c_str(), config.gz_type_name.c_str(),\n         config.ros_topic_name.c_str(), config.ros_type_name.c_str(),\n-        config.is_lazy);\n+        config.is_lazy.value_or(kDefaultLazy));\n       handles_.push_back(\n         std::make_unique<ros_gz_bridge::BridgeHandleGzToRos>(\n           shared_from_this(), gz_node_,\n@@ -273,7 +286,7 @@ void RosGzBridge::add_bridge(const BridgeConfig & config)\n         \"Creating ROS->GZ Bridge: [%s (%s) -> %s (%s)] (Lazy %d)\",\n         config.ros_topic_name.c_str(), config.ros_type_name.c_str(),\n         config.gz_topic_name.c_str(), config.gz_type_name.c_str(),\n-        config.is_lazy);\n+        config.is_lazy.value_or(kDefaultLazy));\n       handles_.push_back(\n         std::make_unique<ros_gz_bridge::BridgeHandleRosToGz>(\n           shared_from_this(), gz_node_,"
+        },
+        {
+          "sha": "ea03e1701142fd32b2482d667ee199364436327a",
+          "filename": "ros_gz_bridge/test/bridge_config.cpp",
+          "status": "modified",
+          "additions": 31,
+          "deletions": 8,
+          "changes": 39,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/3611d5eb91476eb193abfade711bc20ff5acbb79/ros_gz_bridge%2Ftest%2Fbridge_config.cpp",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/3611d5eb91476eb193abfade711bc20ff5acbb79/ros_gz_bridge%2Ftest%2Fbridge_config.cpp",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/ros_gz_bridge%2Ftest%2Fbridge_config.cpp?ref=3611d5eb91476eb193abfade711bc20ff5acbb79",
+          "patch": "@@ -81,7 +81,7 @@ TEST_F(BridgeConfig, Minimum)\n     EXPECT_EQ(\"ignition.msgs.StringMsg\", config.gz_type_name);\n     EXPECT_FALSE(config.publisher_queue_size.has_value());\n     EXPECT_FALSE(config.subscriber_queue_size.has_value());\n-    EXPECT_EQ(ros_gz_bridge::kDefaultLazy, config.is_lazy);\n+    EXPECT_EQ(std::nullopt, config.is_lazy);\n     EXPECT_FALSE(config.qos_profile.has_value());\n     EXPECT_EQ(rclcpp::QoS(rclcpp::KeepLast(10u)), config.PublisherQoS());\n     EXPECT_EQ(rclcpp::QoS(rclcpp::KeepLast(10u)), config.SubscriberQoS());\n@@ -94,7 +94,7 @@ TEST_F(BridgeConfig, Minimum)\n     EXPECT_EQ(\"ignition.msgs.StringMsg\", config.gz_type_name);\n     EXPECT_FALSE(config.publisher_queue_size.has_value());\n     EXPECT_FALSE(config.subscriber_queue_size.has_value());\n-    EXPECT_EQ(ros_gz_bridge::kDefaultLazy, config.is_lazy);\n+    EXPECT_EQ(std::nullopt, config.is_lazy);\n     EXPECT_FALSE(config.qos_profile.has_value());\n     EXPECT_EQ(rclcpp::QoS(rclcpp::KeepLast(10u)), config.PublisherQoS());\n     EXPECT_EQ(rclcpp::QoS(rclcpp::KeepLast(10u)), config.SubscriberQoS());\n@@ -107,7 +107,7 @@ TEST_F(BridgeConfig, Minimum)\n     EXPECT_EQ(\"ignition.msgs.StringMsg\", config.gz_type_name);\n     EXPECT_FALSE(config.publisher_queue_size.has_value());\n     EXPECT_FALSE(config.subscriber_queue_size.has_value());\n-    EXPECT_EQ(ros_gz_bridge::kDefaultLazy, config.is_lazy);\n+    EXPECT_EQ(std::nullopt, config.is_lazy);\n     EXPECT_FALSE(config.qos_profile.has_value());\n     EXPECT_EQ(rclcpp::QoS(rclcpp::KeepLast(10u)), config.PublisherQoS());\n     EXPECT_EQ(rclcpp::QoS(rclcpp::KeepLast(10u)), config.SubscriberQoS());\n@@ -120,7 +120,7 @@ TEST_F(BridgeConfig, Minimum)\n     EXPECT_EQ(\"ignition.msgs.StringMsg\", config.gz_type_name);\n     EXPECT_FALSE(config.publisher_queue_size.has_value());\n     EXPECT_FALSE(config.subscriber_queue_size.has_value());\n-    EXPECT_EQ(ros_gz_bridge::kDefaultLazy, config.is_lazy);\n+    EXPECT_EQ(std::nullopt, config.is_lazy);\n     EXPECT_FALSE(config.qos_profile.has_value());\n     EXPECT_EQ(rclcpp::QoS(rclcpp::KeepLast(10u)), config.PublisherQoS());\n     EXPECT_EQ(rclcpp::QoS(rclcpp::KeepLast(10u)), config.SubscriberQoS());\n@@ -147,7 +147,7 @@ TEST_F(BridgeConfig, FullGz)\n     EXPECT_EQ(\"ignition.msgs.StringMsg\", config.gz_type_name);\n     EXPECT_EQ(6u, config.publisher_queue_size.value_or(0));\n     EXPECT_EQ(5u, config.subscriber_queue_size.value_or(0));\n-    EXPECT_EQ(true, config.is_lazy);\n+    EXPECT_EQ(std::optional<bool>(true), config.is_lazy);\n     EXPECT_EQ(ros_gz_bridge::BridgeDirection::ROS_TO_GZ, config.direction);\n     EXPECT_FALSE(config.qos_profile.has_value());\n     EXPECT_EQ(rclcpp::QoS(rclcpp::KeepLast(6u)), config.PublisherQoS());\n@@ -162,7 +162,7 @@ TEST_F(BridgeConfig, FullGz)\n     EXPECT_EQ(\"ignition.msgs.StringMsg\", config.gz_type_name);\n     EXPECT_EQ(20u, config.publisher_queue_size.value_or(0));\n     EXPECT_EQ(10u, config.subscriber_queue_size.value_or(0));\n-    EXPECT_EQ(false, config.is_lazy);\n+    EXPECT_EQ(std::optional<bool>(false), config.is_lazy);\n     EXPECT_EQ(ros_gz_bridge::BridgeDirection::GZ_TO_ROS, config.direction);\n     EXPECT_FALSE(config.qos_profile.has_value());\n     EXPECT_EQ(rclcpp::QoS(rclcpp::KeepLast(20u)), config.PublisherQoS());\n@@ -191,7 +191,7 @@ TEST_F(BridgeConfig, QoSFullGz)\n     EXPECT_EQ(\"ignition.msgs.StringMsg\", config.gz_type_name);\n     EXPECT_FALSE(config.publisher_queue_size.has_value());\n     EXPECT_FALSE(config.subscriber_queue_size.has_value());\n-    EXPECT_EQ(true, config.is_lazy);\n+    EXPECT_EQ(std::optional<bool>(true), config.is_lazy);\n     EXPECT_EQ(ros_gz_bridge::BridgeDirection::ROS_TO_GZ, config.direction);\n     ASSERT_TRUE(config.qos_profile.has_value());\n     EXPECT_EQ(rclcpp::SensorDataQoS(), *config.qos_profile);\n@@ -207,7 +207,7 @@ TEST_F(BridgeConfig, QoSFullGz)\n     EXPECT_EQ(\"ignition.msgs.StringMsg\", config.gz_type_name);\n     EXPECT_EQ(20u, config.publisher_queue_size.value_or(0));\n     EXPECT_FALSE(config.subscriber_queue_size.has_value());\n-    EXPECT_EQ(false, config.is_lazy);\n+    EXPECT_EQ(std::optional<bool>(false), config.is_lazy);\n     EXPECT_EQ(ros_gz_bridge::BridgeDirection::GZ_TO_ROS, config.direction);\n     ASSERT_TRUE(config.qos_profile.has_value());\n     EXPECT_EQ(rclcpp::ClockQoS(), *config.qos_profile);\n@@ -362,3 +362,26 @@ TEST_F(BridgeConfig, EmptyYAML)\n     \"Could not parse config: file empty [test/config/empty.yaml]\",\n     g_last_log_event.message);\n }\n+\n+// Verify that BridgeHandle::IsLazy() falls back to kDefaultLazy when\n+// BridgeConfig::is_lazy is std::nullopt, and returns the explicit value\n+// when it is set.\n+TEST(BridgeHandleIsLazy, NulloptFallsBackToDefault)\n+{\n+  ros_gz_bridge::BridgeConfig config;\n+  config.is_lazy = std::nullopt;\n+  // IsLazy() must return the hard-coded default when no value is set.\n+  EXPECT_EQ(ros_gz_bridge::kDefaultLazy, config.is_lazy.value_or(ros_gz_bridge::kDefaultLazy));\n+}\n+TEST(BridgeHandleIsLazy, ExplicitTrueIsRespected)\n+{\n+  ros_gz_bridge::BridgeConfig config;\n+  config.is_lazy = true;\n+  EXPECT_TRUE(config.is_lazy.value_or(ros_gz_bridge::kDefaultLazy));\n+}\n+TEST(BridgeHandleIsLazy, ExplicitFalseIsRespected)\n+{\n+  ros_gz_bridge::BridgeConfig config;\n+  config.is_lazy = false;\n+  EXPECT_FALSE(config.is_lazy.value_or(ros_gz_bridge::kDefaultLazy));\n+}"
+        }
+      ]
+    },
+    {
+      "author": "Jose Luis Rivero",
+      "date": "2019-03-20T17:16:13Z",
+      "sha": "7fef104b13873d60beb6fb35d8e0e42f76691ace",
+      "message": "Missing dependencies (#5)\n\n* Missing dependencies\r\n\r\n* Move rostest to test_depènd",
+      "files_changed": 2,
+      "additions": 10,
+      "deletions": 3,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "79a75a9c3d77650df41f1ff260be1f8107cce496",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 2,
+          "changes": 9,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/7fef104b13873d60beb6fb35d8e0e42f76691ace/CMakeLists.txt",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/7fef104b13873d60beb6fb35d8e0e42f76691ace/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/CMakeLists.txt?ref=7fef104b13873d60beb6fb35d8e0e42f76691ace",
+          "patch": "@@ -10,7 +10,12 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES \"Clang\")\n   add_compile_options(-Wall -Wextra)\n endif()\n \n-find_package(catkin REQUIRED COMPONENTS roscpp std_msgs)\n+find_package(catkin REQUIRED COMPONENTS\n+               geometry_msgs\n+               roscpp\n+               rostest\n+               sensor_msgs\n+               std_msgs)\n \n find_package(ignition-msgs3 QUIET REQUIRED)\n set(IGN_MSGS_VER ${ignition-msgs3_VERSION_MAJOR})\n@@ -43,7 +48,7 @@ foreach(bridge ${bridge_executables})\n     ignition-transport${IGN_TRANSPORT_VER}::core\n   )\n   install(TARGETS ${bridge}\n-          DESTINATION lib/${PROJECT_NAME}\n+          DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}\n   )\n endforeach(bridge)\n "
+        },
+        {
+          "sha": "50dd8efa415735160ac54921a44847f03485027b",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/7fef104b13873d60beb6fb35d8e0e42f76691ace/package.xml",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/7fef104b13873d60beb6fb35d8e0e42f76691ace/package.xml",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/package.xml?ref=7fef104b13873d60beb6fb35d8e0e42f76691ace",
+          "patch": "@@ -7,11 +7,13 @@\n \n   <buildtool_depend>catkin</buildtool_depend>\n \n+  <depend>geometry_msgs</depend>\n   <depend>roscpp</depend>\n+  <depend>sensor_msgs</depend>\n   <depend>std_msgs</depend>\n   <depend>std_srvs</depend>\n \n   <build_depend>message_generation</build_depend>\n   <exec_depend>message_runtime</exec_depend>\n-\n+  <test_depend>rostest</test_depend>\n </package>"
+        }
+      ]
+    },
+    {
+      "author": "Addisu Z. Taddese",
+      "date": "2022-11-22T18:10:37Z",
+      "sha": "bbbb3627513e12ac1adc3ab4f1b626e1202185e7",
+      "message": "Fix typo in ROS version (#333)\n\nI think the link to the melodic branch refers to ROS, not ROS 2.\r\n\r\nSigned-off-by: Addisu Z. Taddese <addisu@openrobotics.org>",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "00727b4a11c25b1b9aadf58937704217bf971112",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/bbbb3627513e12ac1adc3ab4f1b626e1202185e7/README.md",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/bbbb3627513e12ac1adc3ab4f1b626e1202185e7/README.md",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/README.md?ref=bbbb3627513e12ac1adc3ab4f1b626e1202185e7",
+          "patch": "@@ -12,7 +12,7 @@ Rolling | Edifice | [ros2](https://github.com/gazebosim/ros_gz/tree/ros2) | only\n Rolling | Fortress | [ros2](https://github.com/gazebosim/ros_gz/tree/ros2) | https://packages.ros.org\n Rolling | Garden | [ros2](https://github.com/gazebosim/ros_gz/tree/ros2) | only from source\n \n-For information on ROS 2 and Gazebo compatibility, refer to the [melodic branch README](https://github.com/gazebosim/ros_gz/tree/melodic)\n+For information on ROS(1) and Gazebo compatibility, refer to the [melodic branch README](https://github.com/gazebosim/ros_gz/tree/melodic)\n \n > Please [ticket an issue](https://github.com/gazebosim/ros_gz/issues/) if you'd like support to be added for some combination.\n "
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-11-15T21:03:52Z",
+      "sha": "05502de7fb521bc4079642d5f2cfe201b53cd987",
+      "message": "Add support for std_msgs/Bool (#50)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 5,
+      "additions": 86,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "c59cc8ee5ddaed9ec4394ee7ba78410070f610cf",
+          "filename": "ros_ign_bridge/README.md",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/05502de7fb521bc4079642d5f2cfe201b53cd987/ros_ign_bridge%2FREADME.md",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/05502de7fb521bc4079642d5f2cfe201b53cd987/ros_ign_bridge%2FREADME.md",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/ros_ign_bridge%2FREADME.md?ref=05502de7fb521bc4079642d5f2cfe201b53cd987",
+          "patch": "@@ -6,8 +6,9 @@ between ROS and Ignition Transport.\n The bridge is currently implemented in C++. At this point there's no support for\n service calls. Its support is limited to only the following message types:\n \n-| ROS type                     | Ignition Transport type          |\n+| ROS type                       | Ignition Transport type          |\n |--------------------------------|:--------------------------------:|\n+| std_msgs/Bool                  | ignition::msgs::Boolean          |\n | std_msgs/Float32               | ignition::msgs::Float            |\n | std_msgs/Header                | ignition::msgs::Header           |\n | std_msgs/String                | ignition::msgs::StringMsg        |"
+        },
+        {
+          "sha": "327e421653b60b5840004e7b93b6c822d58ddb8d",
+          "filename": "ros_ign_bridge/include/ros_ign_bridge/builtin_interfaces_factories.hpp",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 0,
+          "changes": 19,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/05502de7fb521bc4079642d5f2cfe201b53cd987/ros_ign_bridge%2Finclude%2Fros_ign_bridge%2Fbuiltin_interfaces_factories.hpp",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/05502de7fb521bc4079642d5f2cfe201b53cd987/ros_ign_bridge%2Finclude%2Fros_ign_bridge%2Fbuiltin_interfaces_factories.hpp",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/ros_ign_bridge%2Finclude%2Fros_ign_bridge%2Fbuiltin_interfaces_factories.hpp?ref=05502de7fb521bc4079642d5f2cfe201b53cd987",
+          "patch": "@@ -34,6 +34,7 @@\n #include <sensor_msgs/msg/laser_scan.hpp>\n #include <sensor_msgs/msg/magnetic_field.hpp>\n #include <sensor_msgs/msg/point_cloud2.hpp>\n+#include <std_msgs/msg/bool.hpp>\n #include <std_msgs/msg/float32.hpp>\n #include <std_msgs/msg/string.hpp>\n \n@@ -61,6 +62,24 @@ get_factory(\n // conversion functions for available interfaces\n \n // std_msgs\n+template<>\n+void\n+Factory<\n+  std_msgs::msg::Bool,\n+  ignition::msgs::Boolean\n+>::convert_ros_to_ign(\n+  const std_msgs::msg::Bool & ros_msg,\n+  ignition::msgs::Boolean & ign_msg);\n+\n+template<>\n+void\n+Factory<\n+  std_msgs::msg::Bool,\n+  ignition::msgs::Boolean\n+>::convert_ign_to_ros(\n+  const ignition::msgs::Boolean & ign_msg,\n+  std_msgs::msg::Bool & ros_msg);\n+\n template<>\n void\n Factory<"
+        },
+        {
+          "sha": "dee68e7ca7343fa9baba96ca4ebc94f9854e97d6",
+          "filename": "ros_ign_bridge/include/ros_ign_bridge/convert_builtin_interfaces.hpp",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/05502de7fb521bc4079642d5f2cfe201b53cd987/ros_ign_bridge%2Finclude%2Fros_ign_bridge%2Fconvert_builtin_interfaces.hpp",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/05502de7fb521bc4079642d5f2cfe201b53cd987/ros_ign_bridge%2Finclude%2Fros_ign_bridge%2Fconvert_builtin_interfaces.hpp",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/ros_ign_bridge%2Finclude%2Fros_ign_bridge%2Fconvert_builtin_interfaces.hpp?ref=05502de7fb521bc4079642d5f2cfe201b53cd987",
+          "patch": "@@ -36,6 +36,7 @@\n #include <sensor_msgs/msg/laser_scan.hpp>\n #include <sensor_msgs/msg/magnetic_field.hpp>\n #include <sensor_msgs/msg/point_cloud2.hpp>\n+#include <std_msgs/msg/bool.hpp>\n #include <std_msgs/msg/float32.hpp>\n #include <std_msgs/msg/string.hpp>\n \n@@ -48,6 +49,18 @@ namespace ros_ign_bridge\n {\n \n // std_msgs\n+template<>\n+void\n+convert_ros_to_ign(\n+  const std_msgs::msg::Bool & ros_msg,\n+  ignition::msgs::Boolean & ign_msg);\n+\n+template<>\n+void\n+convert_ign_to_ros(\n+  const ignition::msgs::Boolean & ign_msg,\n+  std_msgs::msg::Bool & ros_msg);\n+\n template<>\n void\n convert_ros_to_ign("
+        },
+        {
+          "sha": "25c2038e63abc83dd3610d07b172a362d5509931",
+          "filename": "ros_ign_bridge/src/builtin_interfaces_factories.cpp",
+          "status": "modified",
+          "additions": 34,
+          "deletions": 0,
+          "changes": 34,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/05502de7fb521bc4079642d5f2cfe201b53cd987/ros_ign_bridge%2Fsrc%2Fbuiltin_interfaces_factories.cpp",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/05502de7fb521bc4079642d5f2cfe201b53cd987/ros_ign_bridge%2Fsrc%2Fbuiltin_interfaces_factories.cpp",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/ros_ign_bridge%2Fsrc%2Fbuiltin_interfaces_factories.cpp?ref=05502de7fb521bc4079642d5f2cfe201b53cd987",
+          "patch": "@@ -28,6 +28,16 @@ get_factory_builtin_interfaces(\n   const std::string & ign_type_name)\n {\n   // mapping from string to specialized template\n+  if ((ros_type_name == \"std_msgs/msg/Bool\" || ros_type_name.empty()) &&\n+    ign_type_name == \"ignition.msgs.Boolean\")\n+  {\n+    return std::make_shared<\n+      Factory<\n+        std_msgs::msg::Bool,\n+        ignition::msgs::Boolean\n+      >\n+    >(\"std_msgs/msg/Bool\", ign_type_name);\n+  }\n   if ((ros_type_name == \"std_msgs/msg/Float32\" || ros_type_name.empty()) &&\n     ign_type_name == \"ignition.msgs.Float\")\n   {\n@@ -280,6 +290,30 @@ get_factory(\n // conversion functions for available interfaces\n \n // std_msgs\n+template<>\n+void\n+Factory<\n+  std_msgs::msg::Bool,\n+  ignition::msgs::Boolean\n+>::convert_ros_to_ign(\n+  const std_msgs::msg::Bool & ros_msg,\n+  ignition::msgs::Boolean & ign_msg)\n+{\n+  ros_ign_bridge::convert_ros_to_ign(ros_msg, ign_msg);\n+}\n+\n+template<>\n+void\n+Factory<\n+  std_msgs::msg::Bool,\n+  ignition::msgs::Boolean\n+>::convert_ign_to_ros(\n+  const ignition::msgs::Boolean & ign_msg,\n+  std_msgs::msg::Bool & ros_msg)\n+{\n+  ros_ign_bridge::convert_ign_to_ros(ign_msg, ros_msg);\n+}\n+\n template<>\n void\n Factory<"
+        },
+        {
+          "sha": "10a5c2de4768c31dde29731173951d23eeb06e6f",
+          "filename": "ros_ign_bridge/src/convert_builtin_interfaces.cpp",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "blob_url": "https://github.com/gazebosim/ros_gz/blob/05502de7fb521bc4079642d5f2cfe201b53cd987/ros_ign_bridge%2Fsrc%2Fconvert_builtin_interfaces.cpp",
+          "raw_url": "https://github.com/gazebosim/ros_gz/raw/05502de7fb521bc4079642d5f2cfe201b53cd987/ros_ign_bridge%2Fsrc%2Fconvert_builtin_interfaces.cpp",
+          "contents_url": "https://api.github.com/repos/gazebosim/ros_gz/contents/ros_ign_bridge%2Fsrc%2Fconvert_builtin_interfaces.cpp?ref=05502de7fb521bc4079642d5f2cfe201b53cd987",
+          "patch": "@@ -50,6 +50,24 @@ std::string frame_id_ign_to_ros(const std::string & frame_id)\n   return replace_delimiter(frame_id, \"::\", \"/\");\n }\n \n+template<>\n+void\n+convert_ros_to_ign(\n+  const std_msgs::msg::Bool & ros_msg,\n+  ignition::msgs::Boolean & ign_msg)\n+{\n+  ign_msg.set_data(ros_msg.data);\n+}\n+\n+template<>\n+void\n+convert_ign_to_ros(\n+  const ignition::msgs::Boolean & ign_msg,\n+  std_msgs::msg::Bool & ros_msg)\n+{\n+  ros_msg.data = ign_msg.data();\n+}\n+\n template<>\n void\n convert_ros_to_ign("
         }
       ]
     }

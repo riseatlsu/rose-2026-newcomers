@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:01:37Z",
+    "fetched_at": "2026-09-24T14:49:49Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "ament_cmake_ros"
+    "repo": "ament_cmake_ros",
+    "refreshed_at": "2026-09-24T14:49:49Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1351,6 +1353,126 @@
           "raw_url": "https://github.com/ros2/ament_cmake_ros/raw/8cf878bd9b2ef21b7bccbf4ed95e0719485104b6/ament_cmake_ros%2FCMakeLists.txt",
           "contents_url": "https://api.github.com/repos/ros2/ament_cmake_ros/contents/ament_cmake_ros%2FCMakeLists.txt?ref=8cf878bd9b2ef21b7bccbf4ed95e0719485104b6",
           "patch": "@@ -4,6 +4,8 @@ project(ament_cmake_ros NONE)\n \n find_package(ament_cmake REQUIRED)\n \n+ament_export_dependencies(ament_cmake)\n+\n if(BUILD_TESTING)\n   find_package(ament_lint_auto REQUIRED)\n   ament_lint_auto_find_test_dependencies()"
+        }
+      ]
+    },
+    {
+      "author": "InvincibleRMC",
+      "date": "2026-04-17T21:35:08Z",
+      "sha": "6a84b6f31dc047adfe525fa0d01af4eef8652c35",
+      "message": "Add `ament_ros_defaults` target (#62)\n\n* Init\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Move into seperate file\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* nits + c17\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Add other defaults\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Add missing targets to export\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Apply suggestion from @ahcorde\n\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Remove duped package name + build settings\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Remove other targets and REQUIRED property\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n---------\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\nCo-authored-by: Alejandro Hernández Cordero <ahcorde@gmail.com>",
+      "files_changed": 5,
+      "additions": 47,
+      "deletions": 5,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "8bc94323a6cabd23d8ecb7182fc95e611243f371",
+          "filename": "ament_cmake_ros_core/CMakeLists.txt",
+          "status": "modified",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "blob_url": "https://github.com/ros2/ament_cmake_ros/blob/6a84b6f31dc047adfe525fa0d01af4eef8652c35/ament_cmake_ros_core%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/ament_cmake_ros/raw/6a84b6f31dc047adfe525fa0d01af4eef8652c35/ament_cmake_ros_core%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/ament_cmake_ros/contents/ament_cmake_ros_core%2FCMakeLists.txt?ref=6a84b6f31dc047adfe525fa0d01af4eef8652c35",
+          "patch": "@@ -4,6 +4,7 @@ project(ament_cmake_ros_core NONE)\n \n find_package(ament_cmake_core REQUIRED)\n find_package(ament_cmake_export_dependencies REQUIRED)\n+find_package(ament_cmake_export_targets REQUIRED)\n \n ament_export_dependencies(ament_cmake_core)\n \n@@ -12,6 +13,20 @@ if(BUILD_TESTING)\n   ament_lint_auto_find_test_dependencies()\n endif()\n \n+include(\"${CMAKE_CURRENT_LIST_DIR}/cmake/ament_ros_defaults.cmake\")\n+\n+install(\n+  TARGETS\n+    ament_ros_defaults\n+    ament_ros_cxx_standard\n+    ament_ros_c_standard\n+  EXPORT ament_ros_core_targets\n+)\n+\n+ament_export_targets(\n+  ament_ros_core_targets\n+)\n+\n ament_package(\n   CONFIG_EXTRAS \"ament_cmake_ros_core-extras.cmake.in\"\n )"
+        },
+        {
+          "sha": "8c37c1db0d22d0e1d3fc781c3777b6d6cc433fd2",
+          "filename": "ament_cmake_ros_core/cmake/ament_ros_defaults.cmake",
+          "status": "added",
+          "additions": 25,
+          "deletions": 0,
+          "changes": 25,
+          "blob_url": "https://github.com/ros2/ament_cmake_ros/blob/6a84b6f31dc047adfe525fa0d01af4eef8652c35/ament_cmake_ros_core%2Fcmake%2Fament_ros_defaults.cmake",
+          "raw_url": "https://github.com/ros2/ament_cmake_ros/raw/6a84b6f31dc047adfe525fa0d01af4eef8652c35/ament_cmake_ros_core%2Fcmake%2Fament_ros_defaults.cmake",
+          "contents_url": "https://api.github.com/repos/ros2/ament_cmake_ros/contents/ament_cmake_ros_core%2Fcmake%2Fament_ros_defaults.cmake?ref=6a84b6f31dc047adfe525fa0d01af4eef8652c35",
+          "patch": "@@ -0,0 +1,25 @@\n+# Copyright 2026 Open Source Robotics Foundation, Inc.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+add_library(ament_ros_cxx_standard INTERFACE)\n+target_compile_features(ament_ros_cxx_standard INTERFACE cxx_std_20)\n+\n+add_library(ament_ros_c_standard INTERFACE)\n+target_compile_features(ament_ros_c_standard INTERFACE c_std_17)\n+\n+add_library(ament_ros_defaults INTERFACE)\n+target_link_libraries(ament_ros_defaults INTERFACE\n+  ament_ros_cxx_standard\n+  ament_ros_c_standard\n+)"
+        },
+        {
+          "sha": "a346e16cd063d621404ade39ffa8623db463c930",
+          "filename": "ament_cmake_ros_core/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/ament_cmake_ros/blob/6a84b6f31dc047adfe525fa0d01af4eef8652c35/ament_cmake_ros_core%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/ament_cmake_ros/raw/6a84b6f31dc047adfe525fa0d01af4eef8652c35/ament_cmake_ros_core%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/ament_cmake_ros/contents/ament_cmake_ros_core%2Fpackage.xml?ref=6a84b6f31dc047adfe525fa0d01af4eef8652c35",
+          "patch": "@@ -14,6 +14,7 @@\n \n   <buildtool_depend>ament_cmake_core</buildtool_depend>\n   <buildtool_depend>ament_cmake_export_dependencies</buildtool_depend>\n+  <buildtool_depend>ament_cmake_export_targets</buildtool_depend>\n \n   <buildtool_export_depend>ament_cmake_core</buildtool_export_depend>\n   <buildtool_export_depend>ament_cmake_libraries</buildtool_export_depend>"
+        },
+        {
+          "sha": "906c3d1dde8f7460f7852e2e35eda59d92f5c6c9",
+          "filename": "rmw_test_fixture_implementation/CMakeLists.txt",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 5,
+          "changes": 8,
+          "blob_url": "https://github.com/ros2/ament_cmake_ros/blob/6a84b6f31dc047adfe525fa0d01af4eef8652c35/rmw_test_fixture_implementation%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/ament_cmake_ros/raw/6a84b6f31dc047adfe525fa0d01af4eef8652c35/rmw_test_fixture_implementation%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/ament_cmake_ros/contents/rmw_test_fixture_implementation%2FCMakeLists.txt?ref=6a84b6f31dc047adfe525fa0d01af4eef8652c35",
+          "patch": "@@ -1,11 +1,6 @@\n cmake_minimum_required(VERSION 3.20)\n project(rmw_test_fixture_implementation LANGUAGES C CXX)\n \n-# Default to C++17\n-if(NOT CMAKE_CXX_STANDARD)\n-  set(CMAKE_CXX_STANDARD 17)\n-endif()\n-\n if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES \"Clang\")\n   add_compile_options(-Wall -Wextra -Wpedantic)\n endif()\n@@ -50,6 +45,7 @@ target_compile_definitions(rmw_test_fixture_implementation PRIVATE\n   \"RMW_TEST_FIXTURE_BUILDING_DLL\"\n )\n target_link_libraries(rmw_test_fixture_implementation PRIVATE\n+  ament_cmake_ros_core::ament_ros_defaults\n   rcpputils::rcpputils\n   rcutils::rcutils\n   rmw::rmw\n@@ -72,6 +68,7 @@ add_executable(run_rmw_isolated\n   src/run_rmw_isolated.c\n )\n target_link_libraries(run_rmw_isolated\n+  ament_cmake_ros_core::ament_ros_defaults\n   rcutils::rcutils\n   rmw_test_fixture_implementation\n )\n@@ -94,6 +91,7 @@ if(WIN32 AND CMAKE_BUILD_TYPE STREQUAL \"Debug\")\n endif()\n \n target_link_libraries(_rmw_test_fixture_implementation PRIVATE\n+  ament_cmake_ros_core::ament_ros_defaults\n   rcutils::rcutils\n   rmw::rmw\n   rmw_test_fixture_implementation"
+        },
+        {
+          "sha": "1fb8b638059a2e1b823d1f38de9f4b636a878cab",
+          "filename": "rmw_test_fixture_implementation/test/CMakeLists.txt",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 0,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2/ament_cmake_ros/blob/6a84b6f31dc047adfe525fa0d01af4eef8652c35/rmw_test_fixture_implementation%2Ftest%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/ament_cmake_ros/raw/6a84b6f31dc047adfe525fa0d01af4eef8652c35/rmw_test_fixture_implementation%2Ftest%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/ament_cmake_ros/contents/rmw_test_fixture_implementation%2Ftest%2FCMakeLists.txt?ref=6a84b6f31dc047adfe525fa0d01af4eef8652c35",
+          "patch": "@@ -1,5 +1,6 @@\n find_package(ament_cmake_gtest REQUIRED)\n find_package(ament_cmake_pytest REQUIRED)\n+find_package(ament_cmake_ros_core REQUIRED)\n \n add_library(rmw_mockmock_test_fixture SHARED\n   rmw_mockmock_test_fixture.c\n@@ -11,6 +12,7 @@ target_compile_definitions(rmw_mockmock_test_fixture PRIVATE\n \n target_link_libraries(rmw_mockmock_test_fixture\n   PRIVATE\n+    ament_cmake_ros_core::ament_ros_defaults\n     rcutils::rcutils\n     rmw_test_fixture::rmw_test_fixture\n )\n@@ -24,6 +26,7 @@ ament_add_gtest(test_fixture_start_stop\n )\n \n target_link_libraries(test_fixture_start_stop\n+  ament_cmake_ros_core::ament_ros_defaults\n   rcpputils::rcpputils\n   rmw_test_fixture::rmw_test_fixture\n   rmw_test_fixture_implementation"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-09-24T17:00:33Z",
+      "sha": "e7c18f52a32e42f8847e65661d0521e5c29238c4",
+      "message": "0.8.0\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 3,
+      "additions": 3,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "54541a2ad781e5314e809673c5f9589f4c2f7a2d",
+          "filename": "ament_cmake_ros/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/ament_cmake_ros/blob/e7c18f52a32e42f8847e65661d0521e5c29238c4/ament_cmake_ros%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/ament_cmake_ros/raw/e7c18f52a32e42f8847e65661d0521e5c29238c4/ament_cmake_ros%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/ament_cmake_ros/contents/ament_cmake_ros%2Fpackage.xml?ref=e7c18f52a32e42f8847e65661d0521e5c29238c4",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format2.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"2\">\n   <name>ament_cmake_ros</name>\n-  <version>0.7.0</version>\n+  <version>0.8.0</version>\n   <description>The ROS specific CMake bits in the ament buildsystem.</description>\n   <maintainer email=\"dthomas@osrfoundation.org\">Dirk Thomas</maintainer>\n   <license>Apache License 2.0</license>"
+        },
+        {
+          "sha": "4836f57b237c90b069cd224058e8c8665d843fb5",
+          "filename": "domain_coordinator/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/ament_cmake_ros/blob/e7c18f52a32e42f8847e65661d0521e5c29238c4/domain_coordinator%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/ament_cmake_ros/raw/e7c18f52a32e42f8847e65661d0521e5c29238c4/domain_coordinator%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/ament_cmake_ros/contents/domain_coordinator%2Fpackage.xml?ref=e7c18f52a32e42f8847e65661d0521e5c29238c4",
+          "patch": "@@ -2,7 +2,7 @@\n <?xml-model href=\"http://download.ros.org/schema/package_format2.xsd\" schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n <package format=\"2\">\n   <name>domain_coordinator</name>\n-  <version>0.7.0</version>\n+  <version>0.8.0</version>\n   <description>A tool to coordinate unique ROS_DOMAIN_IDs across multiple processes</description>\n   <maintainer email=\"pete.baughman@apex.ai\">Pete Baughman</maintainer>\n   <license>Apache License 2.0</license>"
+        },
+        {
+          "sha": "b02f1056e3ed3cc03c3e62ae5554394793fd1c0f",
+          "filename": "domain_coordinator/setup.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/ament_cmake_ros/blob/e7c18f52a32e42f8847e65661d0521e5c29238c4/domain_coordinator%2Fsetup.py",
+          "raw_url": "https://github.com/ros2/ament_cmake_ros/raw/e7c18f52a32e42f8847e65661d0521e5c29238c4/domain_coordinator%2Fsetup.py",
+          "contents_url": "https://api.github.com/repos/ros2/ament_cmake_ros/contents/domain_coordinator%2Fsetup.py?ref=e7c18f52a32e42f8847e65661d0521e5c29238c4",
+          "patch": "@@ -6,7 +6,7 @@\n \n setup(\n     name=package_name,\n-    version='0.7.0',\n+    version='0.8.0',\n     packages=[\n         'domain_coordinator',\n     ],"
         }
       ]
     }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:53:41Z",
+    "fetched_at": "2026-09-24T14:50:40Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rmw_connextdds"
+    "repo": "rmw_connextdds",
+    "refreshed_at": "2026-09-24T14:50:40Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2463,6 +2465,102 @@
           "raw_url": "https://github.com/ros2/rmw_connextdds/raw/2007717b5968d9da7b3d739538a55d950c3fba60/rmw_connextdds_common%2Fsrc%2Fcommon%2Frmw_subscription.cpp",
           "contents_url": "https://api.github.com/repos/ros2/rmw_connextdds/contents/rmw_connextdds_common%2Fsrc%2Fcommon%2Frmw_subscription.cpp?ref=2007717b5968d9da7b3d739538a55d950c3fba60",
           "patch": "@@ -64,6 +64,12 @@ rmw_api_connextdds_create_subscription(\n   RMW_CHECK_ARGUMENT_FOR_NULL(topic_name, nullptr);\n   RMW_CHECK_ARGUMENT_FOR_NULL(qos_policies, nullptr);\n   RMW_CHECK_ARGUMENT_FOR_NULL(subscription_options, nullptr);\n+  if (subscription_options->require_unique_network_flow_endpoints ==\n+    RMW_UNIQUE_NETWORK_FLOW_ENDPOINTS_STRICTLY_REQUIRED)\n+  {\n+    RMW_CONNEXT_LOG_ERROR_SET(\"Strict requirement on unique network flow endpoints for subscriptions not supported\");\n+    return nullptr;\n+  }\n \n   RMW_CONNEXT_LOG_DEBUG_A(\n     \"creating new subscription: topic=%s\","
+        }
+      ]
+    },
+    {
+      "author": "jmachowinski",
+      "date": "2026-04-20T22:24:53Z",
+      "sha": "0e1ba33cdc339f110e7b578400b30f4555d3f78f",
+      "message": "fix: Fixed compilation on MSVC 2022 (#225)\n\nwindows defines a min and max macro which causes compilation errors in rmw_connextdds_common.\nThis commit undefines those macros to allow the code to compile successfully.",
+      "files_changed": 3,
+      "additions": 5,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "f10489f6f538a77421b9e2ec8da07bfdc85cf17b",
+          "filename": "rmw_connextdds/CMakeLists.txt",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rmw_connextdds/blob/0e1ba33cdc339f110e7b578400b30f4555d3f78f/rmw_connextdds%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rmw_connextdds/raw/0e1ba33cdc339f110e7b578400b30f4555d3f78f/rmw_connextdds%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_connextdds/contents/rmw_connextdds%2FCMakeLists.txt?ref=0e1ba33cdc339f110e7b578400b30f4555d3f78f",
+          "patch": "@@ -48,6 +48,8 @@ target_include_directories(${PROJECT_NAME} PRIVATE\n target_link_libraries(${PROJECT_NAME}\n     rmw_connextdds_common::rmw_connextdds_common_pro)\n \n+target_compile_definitions(${PROJECT_NAME} PRIVATE $<$<PLATFORM_ID:Windows>:NOMINMAX>)\n+\n configure_rmw_library(${PROJECT_NAME})\n \n register_rmw_implementation("
+        },
+        {
+          "sha": "b408f7584d6d62d6560b23e899e4777c8f5edce4",
+          "filename": "rmw_connextdds_common/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros2/rmw_connextdds/blob/0e1ba33cdc339f110e7b578400b30f4555d3f78f/rmw_connextdds_common%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rmw_connextdds/raw/0e1ba33cdc339f110e7b578400b30f4555d3f78f/rmw_connextdds_common%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_connextdds/contents/rmw_connextdds_common%2FCMakeLists.txt?ref=0e1ba33cdc339f110e7b578400b30f4555d3f78f",
+          "patch": "@@ -71,6 +71,7 @@ function(rtirmw_add_library)\n             RMW_VERSION_MINOR=${rmw_VERSION_MINOR}\n             RMW_VERSION_PATCH=${rmw_VERSION_PATCH}\n             RMW_CONNEXT_DDS_API=RMW_CONNEXT_DDS_API_${_rti_build_API}\n+            $<$<PLATFORM_ID:Windows>:NOMINMAX>\n             ${_rti_build_DEFINES}\n             ${_extra_defines}\n     )"
+        },
+        {
+          "sha": "07124df7eb7ac673508cb6c11512bd371c149902",
+          "filename": "rmw_connextddsmicro/CMakeLists.txt",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rmw_connextdds/blob/0e1ba33cdc339f110e7b578400b30f4555d3f78f/rmw_connextddsmicro%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rmw_connextdds/raw/0e1ba33cdc339f110e7b578400b30f4555d3f78f/rmw_connextddsmicro%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_connextdds/contents/rmw_connextddsmicro%2FCMakeLists.txt?ref=0e1ba33cdc339f110e7b578400b30f4555d3f78f",
+          "patch": "@@ -55,6 +55,8 @@ target_link_libraries(${PROJECT_NAME}\n   PUBLIC\n     rmw_connextdds_common::rmw_connextdds_common_micro)\n \n+target_compile_definitions(${PROJECT_NAME} PRIVATE $<$<PLATFORM_ID:Windows>:NOMINMAX>)\n+\n configure_rmw_library(${PROJECT_NAME})\n \n register_rmw_implementation("
+        }
+      ]
+    },
+    {
+      "author": "Jose Luis Rivero",
+      "date": "2022-05-03T17:34:59Z",
+      "sha": "d267159188db5837ac7acd4a2e4df092d7f7d35e",
+      "message": "Handle 'best_available' QoS policies in common  (#85)\n\nIf users set certain QoS policies to BEST_AVAILABLE, then we query the graph for endpoint info.\r\nThe policy is updated such that it is compatible with all endpoints while maintaining the\r\nhighest possible level of service.\r\n\r\n* Handle best available policies for services and clients\r\n\r\nCo-authored-by: Jacob Perron <jacob@openrobotics.org>\r\nSigned-off-by: Jose Luis Rivero <jrivero@osrfoundation.org>",
+      "files_changed": 3,
+      "additions": 26,
+      "deletions": 4,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "e13aff548b3f02f373d4442ae6cd25ede4c88605",
+          "filename": "rmw_connextdds_common/src/common/rmw_publication.cpp",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 1,
+          "changes": 10,
+          "blob_url": "https://github.com/ros2/rmw_connextdds/blob/d267159188db5837ac7acd4a2e4df092d7f7d35e/rmw_connextdds_common%2Fsrc%2Fcommon%2Frmw_publication.cpp",
+          "raw_url": "https://github.com/ros2/rmw_connextdds/raw/d267159188db5837ac7acd4a2e4df092d7f7d35e/rmw_connextdds_common%2Fsrc%2Fcommon%2Frmw_publication.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_connextdds/contents/rmw_connextdds_common%2Fsrc%2Fcommon%2Frmw_publication.cpp?ref=d267159188db5837ac7acd4a2e4df092d7f7d35e",
+          "patch": "@@ -166,6 +166,14 @@ rmw_api_connextdds_create_publisher(\n     }\n   }\n \n+  // Adapt any 'best available' QoS options\n+  rmw_qos_profile_t adapted_qos_policies = *qos_policies;\n+  rmw_ret_t ret = rmw_dds_common::qos_profile_get_best_available_for_topic_publisher(\n+    node, topic_name, &adapted_qos_policies, rmw_api_connextdds_get_subscriptions_info_by_topic);\n+  if (RMW_RET_OK != ret) {\n+    return nullptr;\n+  }\n+\n   rmw_context_impl_t * ctx = node->context->impl;\n \n   rmw_publisher_t * const rmw_pub =\n@@ -176,7 +184,7 @@ rmw_api_connextdds_create_publisher(\n     ctx->dds_pub,\n     type_supports,\n     topic_name,\n-    qos_policies,\n+    &adapted_qos_policies,\n     publisher_options);\n \n   if (nullptr == rmw_pub) {"
+        },
+        {
+          "sha": "ce733ee9b42fe3c80b9e1af143d65965bb76f94f",
+          "filename": "rmw_connextdds_common/src/common/rmw_service.cpp",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 2,
+          "changes": 10,
+          "blob_url": "https://github.com/ros2/rmw_connextdds/blob/d267159188db5837ac7acd4a2e4df092d7f7d35e/rmw_connextdds_common%2Fsrc%2Fcommon%2Frmw_service.cpp",
+          "raw_url": "https://github.com/ros2/rmw_connextdds/raw/d267159188db5837ac7acd4a2e4df092d7f7d35e/rmw_connextdds_common%2Fsrc%2Fcommon%2Frmw_service.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_connextdds/contents/rmw_connextdds_common%2Fsrc%2Fcommon%2Frmw_service.cpp?ref=d267159188db5837ac7acd4a2e4df092d7f7d35e",
+          "patch": "@@ -156,6 +156,9 @@ rmw_api_connextdds_create_client(\n     \"name=%s\",\n     service_name)\n \n+  rmw_qos_profile_t adapted_qos_policies =\n+    rmw_dds_common::qos_profile_update_best_available_for_services(*qos_policies);\n+\n   rmw_context_impl_t * ctx = node->context->impl;\n   std::lock_guard<std::mutex> guard(ctx->endpoint_mutex);\n \n@@ -167,7 +170,7 @@ rmw_api_connextdds_create_client(\n     ctx->dds_sub,\n     type_supports,\n     service_name,\n-    qos_policies);\n+    &adapted_qos_policies);\n \n   if (nullptr == client_impl) {\n     RMW_CONNEXT_LOG_ERROR(\n@@ -351,6 +354,9 @@ rmw_api_connextdds_create_service(\n     \"name=%s\",\n     service_name)\n \n+  rmw_qos_profile_t adapted_qos_policies =\n+    rmw_dds_common::qos_profile_update_best_available_for_services(*qos_policies);\n+\n   rmw_context_impl_t * ctx = node->context->impl;\n   std::lock_guard<std::mutex> guard(ctx->endpoint_mutex);\n \n@@ -362,7 +368,7 @@ rmw_api_connextdds_create_service(\n     ctx->dds_sub,\n     type_supports,\n     service_name,\n-    qos_policies);\n+    &adapted_qos_policies);\n \n   if (nullptr == svc_impl) {\n     RMW_CONNEXT_LOG_ERROR("
+        },
+        {
+          "sha": "e0a0ca43a2aecf6bbeb5b51894d14cbb375d8b76",
+          "filename": "rmw_connextdds_common/src/common/rmw_subscription.cpp",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 1,
+          "changes": 10,
+          "blob_url": "https://github.com/ros2/rmw_connextdds/blob/d267159188db5837ac7acd4a2e4df092d7f7d35e/rmw_connextdds_common%2Fsrc%2Fcommon%2Frmw_subscription.cpp",
+          "raw_url": "https://github.com/ros2/rmw_connextdds/raw/d267159188db5837ac7acd4a2e4df092d7f7d35e/rmw_connextdds_common%2Fsrc%2Fcommon%2Frmw_subscription.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/rmw_connextdds/contents/rmw_connextdds_common%2Fsrc%2Fcommon%2Frmw_subscription.cpp?ref=d267159188db5837ac7acd4a2e4df092d7f7d35e",
+          "patch": "@@ -98,6 +98,14 @@ rmw_api_connextdds_create_subscription(\n     }\n   }\n \n+  // Adapt any 'best available' QoS options\n+  rmw_qos_profile_t adapted_qos_policies = *qos_policies;\n+  rmw_ret_t ret = rmw_dds_common::qos_profile_get_best_available_for_topic_subscription(\n+    node, topic_name, &adapted_qos_policies, rmw_api_connextdds_get_publishers_info_by_topic);\n+  if (RMW_RET_OK != ret) {\n+    return nullptr;\n+  }\n+\n   rmw_context_impl_t * ctx = node->context->impl;\n \n   rmw_subscription_t * const rmw_sub =\n@@ -108,7 +116,7 @@ rmw_api_connextdds_create_subscription(\n     ctx->dds_sub,\n     type_supports,\n     topic_name,\n-    qos_policies,\n+    &adapted_qos_policies,\n     subscription_options);\n \n   if (nullptr == rmw_sub) {"
         }
       ]
     }

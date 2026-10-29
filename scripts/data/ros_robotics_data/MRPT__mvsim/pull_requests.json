@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T22:10:15Z",
+    "fetched_at": "2026-10-12T15:30:44Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "MRPT",
@@ -9,13 +9,563 @@
   },
   "data": [
     {
-      "id": 3317784139,
-      "number": 95,
+      "id": 4818633361,
+      "number": 153,
+      "state": "closed",
+      "title": "ackermann.vehicle.xml: select the controller with the 'controller' include variable",
+      "created_at": "2026-10-11T11:12:53Z",
+      "closed_at": "2026-10-11T15:24:13Z",
+      "merged_at": "2026-10-11T15:24:13Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4818583873,
+      "number": 152,
+      "state": "closed",
+      "title": "Collision footprint of sparse models covers all their pieces",
+      "created_at": "2026-10-11T11:04:13Z",
+      "closed_at": "2026-10-11T11:14:35Z",
+      "merged_at": "2026-10-11T11:14:35Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4818520559,
+      "number": 151,
+      "state": "closed",
+      "title": "Per-axis model scale; collision shapes follow per-instance scale",
+      "created_at": "2026-10-11T10:52:14Z",
+      "closed_at": "2026-10-11T11:03:29Z",
+      "merged_at": "2026-10-11T11:03:29Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4815163144,
+      "number": 150,
+      "state": "closed",
+      "title": "Faster RGBD and 3D lidar sensor simulation",
+      "created_at": "2026-10-10T23:23:46Z",
+      "closed_at": "2026-10-11T00:11:27Z",
+      "merged_at": "2026-10-11T00:11:27Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4814765260,
+      "number": 149,
+      "state": "closed",
+      "title": "Faster physics steps in worlds with many static blocks",
+      "created_at": "2026-10-10T22:05:58Z",
+      "closed_at": "2026-10-10T22:16:15Z",
+      "merged_at": "2026-10-10T22:16:14Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4811103111,
+      "number": 148,
+      "state": "closed",
+      "title": "mvsim_node: sensor data of a vehicle published with another vehicle's publishers",
+      "created_at": "2026-10-10T12:13:37Z",
+      "closed_at": "2026-10-10T13:32:44Z",
+      "merged_at": "2026-10-10T13:32:44Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4810932666,
+      "number": 147,
+      "state": "closed",
+      "title": "CMake: explicit file lists instead of globs",
+      "created_at": "2026-10-10T11:41:50Z",
+      "closed_at": "2026-10-10T13:45:12Z",
+      "merged_at": "2026-10-10T13:45:12Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4810336064,
+      "number": 146,
+      "state": "closed",
+      "title": "CI: ROS 2 builds and tests for humble, jazzy and lyrical",
+      "created_at": "2026-10-10T09:54:13Z",
+      "closed_at": "2026-10-10T10:14:45Z",
+      "merged_at": "2026-10-10T10:14:45Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4808974285,
+      "number": 145,
+      "state": "closed",
+      "title": "CI: hold firefox to avoid random 'apt-get upgrade' failures",
+      "created_at": "2026-10-10T05:27:10Z",
+      "closed_at": "2026-10-10T11:07:20Z",
+      "merged_at": "2026-10-10T11:07:20Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4808969155,
+      "number": 144,
+      "state": "closed",
+      "title": "Docs: headless sensor rendering with no display (EGL); Xvfb for the GUI",
+      "created_at": "2026-10-10T05:26:11Z",
+      "closed_at": "2026-10-10T11:11:01Z",
+      "merged_at": "2026-10-10T11:11:01Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4808955625,
+      "number": 143,
+      "state": "closed",
+      "title": "Ground texture (orthophoto) placed by its geodetic corners",
+      "created_at": "2026-10-10T05:23:20Z",
+      "closed_at": "2026-10-10T15:25:29Z",
+      "merged_at": "2026-10-10T15:25:29Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4808939148,
+      "number": 142,
+      "state": "closed",
+      "title": "Camera: optional plumb_bob lens distortion and image noise",
+      "created_at": "2026-10-10T05:19:38Z",
+      "closed_at": "2026-10-10T18:21:58Z",
+      "merged_at": "2026-10-10T18:21:58Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4808911887,
+      "number": 141,
+      "state": "closed",
+      "title": "RGB-D in ROS: depth frame in optical convention, 16UC1 always in mm, optional 32FC1",
+      "created_at": "2026-10-10T05:13:53Z",
+      "closed_at": "2026-10-10T11:09:03Z",
+      "merged_at": "2026-10-10T11:09:03Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4808880546,
+      "number": 140,
+      "state": "closed",
+      "title": "GNSS fix types and degradation events; IMU covariances from noise parameters",
+      "created_at": "2026-10-10T05:07:46Z",
+      "closed_at": "2026-10-10T15:10:26Z",
+      "merged_at": "2026-10-10T15:10:26Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4807153074,
+      "number": 139,
+      "state": "closed",
+      "title": "As-fast-as-possible simulation mode (realtime_factor <= 0)",
+      "created_at": "2026-10-10T00:00:12Z",
+      "closed_at": "2026-10-10T18:46:44Z",
+      "merged_at": "2026-10-10T18:46:44Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4807098123,
+      "number": 138,
+      "state": "closed",
+      "title": "2D LiDAR: fix raytrace_3d for apertures < 150 deg; tilted scan planes",
+      "created_at": "2026-10-09T23:50:56Z",
+      "closed_at": "2026-10-10T11:10:10Z",
+      "merged_at": "2026-10-10T11:10:10Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4807096671,
+      "number": 137,
+      "state": "closed",
+      "title": "Headless rendering: create one EGL context per World",
+      "created_at": "2026-10-09T23:50:40Z",
+      "closed_at": "2026-10-10T07:28:55Z",
+      "merged_at": "2026-10-10T07:28:55Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4807043697,
+      "number": 136,
       "state": "open",
-      "title": "Nav benchmark greenhouse",
-      "created_at": "2026-02-23T21:35:32Z",
+      "title": "mvsim-urdf2xml: generate/check MVSim vehicle XML from a URDF",
+      "created_at": "2026-10-09T23:41:42Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4806973527,
+      "number": 135,
+      "state": "closed",
+      "title": "Performance diagnostics: per-sensor cost and rate, physics time, achieved RTF",
+      "created_at": "2026-10-09T23:32:36Z",
+      "closed_at": "2026-10-10T18:58:34Z",
+      "merged_at": "2026-10-10T18:58:34Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4806931246,
+      "number": 134,
+      "state": "open",
+      "title": "ros2_control integration (differential and skid-steer vehicles)",
+      "created_at": "2026-10-09T23:25:40Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4806614796,
+      "number": 133,
+      "state": "open",
+      "title": "Runtime objects, entities inserted/removed at runtime (ZMQ, ROS 2 simulation_interfaces), ground truth",
+      "created_at": "2026-10-09T22:39:13Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4806367339,
+      "number": 132,
+      "state": "closed",
+      "title": "Wheel: continuous (unwrapped) spin angle",
+      "created_at": "2026-10-09T22:06:32Z",
+      "closed_at": "2026-10-10T06:52:19Z",
+      "merged_at": "2026-10-10T06:52:19Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4806364860,
+      "number": 131,
+      "state": "closed",
+      "title": "Fix builds without ZeroMQ",
+      "created_at": "2026-10-09T22:06:16Z",
+      "closed_at": "2026-10-10T06:48:40Z",
+      "merged_at": "2026-10-10T06:48:40Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4764788930,
+      "number": 130,
+      "state": "closed",
+      "title": "GUI: custom panels for applications, and fix a race with user objects",
+      "created_at": "2026-10-06T21:21:30Z",
+      "closed_at": "2026-10-06T21:44:53Z",
+      "merged_at": "2026-10-06T21:44:53Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4762543496,
+      "number": 129,
+      "state": "closed",
+      "title": "Headless: free sensor OpenGL resources in their own thread",
+      "created_at": "2026-10-06T17:45:45Z",
+      "closed_at": "2026-10-06T19:01:59Z",
+      "merged_at": "2026-10-06T19:01:59Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4758955764,
+      "number": 128,
+      "state": "closed",
+      "title": "GUI: port from nanogui to Dear ImGui, with dockable panels",
+      "created_at": "2026-10-06T12:50:00Z",
+      "closed_at": "2026-10-06T17:40:00Z",
+      "merged_at": "2026-10-06T17:40:00Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4757983084,
+      "number": 127,
+      "state": "closed",
+      "title": "Warehouse demo: truck with all its tires on the ground",
+      "created_at": "2026-10-06T11:22:29Z",
+      "closed_at": "2026-10-06T11:33:19Z",
+      "merged_at": "2026-10-06T11:33:19Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4757925297,
+      "number": 126,
+      "state": "closed",
+      "title": "GUI opens before loading the world; faster CPU usage metric; lights off if too slow",
+      "created_at": "2026-10-06T11:16:51Z",
+      "closed_at": "2026-10-06T11:33:29Z",
+      "merged_at": "2026-10-06T11:33:29Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4755688919,
+      "number": 125,
+      "state": "closed",
+      "title": "CMake: MRPT 3.x package names in the exported config files",
+      "created_at": "2026-10-06T07:39:12Z",
+      "closed_at": "2026-10-06T07:50:29Z",
+      "merged_at": "2026-10-06T07:50:29Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4755392654,
+      "number": 124,
+      "state": "closed",
+      "title": "Switchable lights on vehicles and blocks (light groups)",
+      "created_at": "2026-10-06T07:08:28Z",
+      "closed_at": "2026-10-06T08:20:24Z",
+      "merged_at": "2026-10-06T08:20:24Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4733282119,
+      "number": 123,
+      "state": "closed",
+      "title": "Fail fast if the ZMQ port is busy and fall back to a free one in mvsim launch",
+      "created_at": "2026-10-04T09:28:10Z",
+      "closed_at": "2026-10-04T09:59:57Z",
+      "merged_at": "2026-10-04T09:59:57Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4732678912,
+      "number": 122,
+      "state": "closed",
+      "title": "Faster camera sensors: fewer shadow cascades (new <sensor_shadow_cascades>)",
+      "created_at": "2026-10-04T07:29:38Z",
+      "closed_at": "2026-10-04T07:41:12Z",
+      "merged_at": "2026-10-04T07:41:12Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4730459224,
+      "number": 121,
+      "state": "closed",
+      "title": "README: update the demo animation",
+      "created_at": "2026-10-03T23:11:45Z",
+      "closed_at": "2026-10-03T23:32:07Z",
+      "merged_at": "2026-10-03T23:32:07Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4730211509,
+      "number": 120,
+      "state": "closed",
+      "title": "Remove model_split_size",
+      "created_at": "2026-10-03T22:35:42Z",
+      "closed_at": "2026-10-03T22:57:42Z",
+      "merged_at": "2026-10-03T22:57:42Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4729968514,
+      "number": 119,
+      "state": "closed",
+      "title": "Faster elevation queries: 2D spatial index of world elements",
+      "created_at": "2026-10-03T21:57:43Z",
+      "closed_at": "2026-10-03T23:16:52Z",
+      "merged_at": "2026-10-03T23:16:52Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4729821427,
+      "number": 118,
+      "state": "closed",
+      "title": "New warehouse world, and new demo videos for all worlds",
+      "created_at": "2026-10-03T21:29:57Z",
+      "closed_at": "2026-10-03T22:26:04Z",
+      "merged_at": "2026-10-03T22:26:04Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4729134119,
+      "number": 117,
+      "state": "closed",
+      "title": "GUI options to hide the panels and the depth previews",
+      "created_at": "2026-10-03T19:31:07Z",
+      "closed_at": "2026-10-03T22:43:22Z",
+      "merged_at": "2026-10-03T22:43:22Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4727071077,
+      "number": 116,
+      "state": "closed",
+      "title": "New demo_home world, and <gui><show_sensor_previews> option",
+      "created_at": "2026-10-03T13:55:11Z",
+      "closed_at": "2026-10-03T14:58:45Z",
+      "merged_at": "2026-10-03T14:58:45Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4727012852,
+      "number": 115,
+      "state": "closed",
+      "title": "Honor <gui><headless> from the world file",
+      "created_at": "2026-10-03T13:46:07Z",
+      "closed_at": "2026-10-03T15:13:13Z",
+      "merged_at": "2026-10-03T15:13:13Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4726493157,
+      "number": 114,
+      "state": "closed",
+      "title": "demo_logistics_center: use renamed asphalt normal map",
+      "created_at": "2026-10-03T12:20:37Z",
+      "closed_at": "2026-10-03T14:48:04Z",
+      "merged_at": "2026-10-03T14:48:03Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4726171263,
+      "number": 113,
+      "state": "closed",
+      "title": "Normal maps for textured surfaces, nicer default robot visuals",
+      "created_at": "2026-10-03T11:22:02Z",
+      "closed_at": "2026-10-03T11:50:55Z",
+      "merged_at": "2026-10-03T11:50:55Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4605708615,
+      "number": 112,
+      "state": "closed",
+      "title": "LiDAR raytracer dataset generator CLI",
+      "created_at": "2026-09-22T18:56:22Z",
+      "closed_at": "2026-09-22T20:47:38Z",
+      "merged_at": "2026-09-22T20:47:38Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4533301799,
+      "number": 111,
+      "state": "closed",
+      "title": "prepend vehicle namespace before their respective link names",
+      "created_at": "2026-09-15T04:42:52Z",
+      "closed_at": "2026-10-06T07:39:34Z",
+      "merged_at": null,
+      "user": "atkroy"
+    },
+    {
+      "id": 4067226020,
+      "number": 110,
+      "state": "closed",
+      "title": "fix(ros): populate twist in /odom topic",
+      "created_at": "2026-07-16T09:05:52Z",
+      "closed_at": "2026-07-16T09:22:48Z",
+      "merged_at": "2026-07-16T09:22:48Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4066668184,
+      "number": 109,
+      "state": "closed",
+      "title": "feat(ros): add disable_sim_time_clock param to opt out of sim clock",
+      "created_at": "2026-07-16T07:36:08Z",
+      "closed_at": "2026-07-16T08:14:46Z",
+      "merged_at": "2026-07-16T08:14:46Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4065966049,
+      "number": 108,
+      "state": "closed",
+      "title": "feat(ros): use simulation time for stamps and publish /clock",
+      "created_at": "2026-07-16T05:21:26Z",
+      "closed_at": "2026-07-16T06:25:21Z",
+      "merged_at": "2026-07-16T06:25:21Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4034548789,
+      "number": 107,
+      "state": "closed",
+      "title": "feat: allow sensors' GUI preview subwindow to start minimized",
+      "created_at": "2026-07-11T07:52:08Z",
+      "closed_at": "2026-07-11T08:02:38Z",
+      "merged_at": "2026-07-11T08:02:38Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4027439118,
+      "number": 106,
+      "state": "closed",
+      "title": "fix: GNSS ROS publisher never set NavSatFix.status.status",
+      "created_at": "2026-07-10T06:53:42Z",
+      "closed_at": "2026-07-10T08:37:41Z",
+      "merged_at": "2026-07-10T08:37:41Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 4010291344,
+      "number": 105,
+      "state": "closed",
+      "title": "feat: add exactly reproducible trajectories controller",
+      "created_at": "2026-07-07T22:18:55Z",
+      "closed_at": "2026-07-07T23:15:50Z",
+      "merged_at": "2026-07-07T23:15:50Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3959429161,
+      "number": 104,
+      "state": "closed",
+      "title": "build: auto-enable ccache when available",
+      "created_at": "2026-06-29T23:45:51Z",
+      "closed_at": "2026-06-29T23:57:52Z",
+      "merged_at": "2026-06-29T23:57:52Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3935535895,
+      "number": 103,
+      "state": "closed",
+      "title": "fix: improve robustness of remote resource downloads",
+      "created_at": "2026-06-25T13:26:18Z",
+      "closed_at": "2026-06-25T14:26:23Z",
+      "merged_at": "2026-06-25T14:26:23Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3711035728,
+      "number": 102,
+      "state": "closed",
+      "title": "fix: XYZ wheel-corner markers must not appear in camera/sensor images",
+      "created_at": "2026-05-19T18:19:34Z",
+      "closed_at": "2026-05-19T19:15:45Z",
+      "merged_at": "2026-05-19T19:15:45Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3704731242,
+      "number": 101,
+      "state": "closed",
+      "title": "fix: robust against corrupted downloads",
+      "created_at": "2026-05-18T20:46:30Z",
+      "closed_at": "2026-05-19T05:36:41Z",
+      "merged_at": "2026-05-19T05:36:41Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3641851308,
+      "number": 99,
+      "state": "closed",
+      "title": "FIX: visual artifact bug; bump cmake version",
+      "created_at": "2026-05-07T08:46:03Z",
+      "closed_at": "2026-05-07T09:16:22Z",
+      "merged_at": "2026-05-07T09:16:22Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3367299783,
+      "number": 97,
+      "state": "closed",
+      "title": "Port code to mrpt3",
+      "created_at": "2026-03-07T10:50:31Z",
+      "closed_at": "2026-09-22T15:07:03Z",
+      "merged_at": "2026-09-22T15:07:03Z",
+      "user": "jlblancoc"
+    },
+    {
+      "id": 3317784139,
+      "number": 95,
+      "state": "closed",
+      "title": "Nav benchmark greenhouse",
+      "created_at": "2026-02-23T21:35:32Z",
+      "closed_at": "2026-03-01T11:58:29Z",
+      "merged_at": "2026-03-01T11:58:29Z",
       "user": "jlblancoc"
     },
     {

@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:10:50Z",
+    "fetched_at": "2026-10-12T15:33:01Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -8,6 +8,1016 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4738477053,
+      "number": 1741,
+      "state": "closed",
+      "title": "Timer Class takes nanoseconds, not seconds.",
+      "created_at": "2026-10-04T23:40:07Z",
+      "closed_at": "2026-10-05T17:57:22Z",
+      "merged_at": "2026-10-05T17:57:22Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4712820623,
+      "number": 1739,
+      "state": "closed",
+      "title": "Allow overriding the entity class in every Node.create_* method",
+      "created_at": "2026-10-02T04:52:22Z",
+      "closed_at": "2026-10-05T08:02:37Z",
+      "merged_at": "2026-10-05T08:02:37Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4669120203,
+      "number": 1738,
+      "state": "open",
+      "title": "Preserve SimpleManagedEntity callback results",
+      "created_at": "2026-09-28T20:47:27Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "le700"
+    },
+    {
+      "id": 4659605851,
+      "number": 1737,
+      "state": "open",
+      "title": "Fix ScopedWith destructor segfault: acquire GIL before calling Python",
+      "created_at": "2026-09-28T05:20:15Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "n8hui"
+    },
+    {
+      "id": 4653864902,
+      "number": 1735,
+      "state": "closed",
+      "title": "Preserve worker pool after shutdown timeout",
+      "created_at": "2026-09-27T12:37:41Z",
+      "closed_at": "2026-09-27T12:50:17Z",
+      "merged_at": "2026-09-27T12:50:17Z",
+      "user": "Miko997"
+    },
+    {
+      "id": 4643835166,
+      "number": 1734,
+      "state": "closed",
+      "title": "Tolerate a finalized sigint guard condition in Executor.__del__",
+      "created_at": "2026-09-26T00:17:55Z",
+      "closed_at": "2026-10-02T08:19:59Z",
+      "merged_at": "2026-10-02T08:19:59Z",
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 4643107897,
+      "number": 1732,
+      "state": "open",
+      "title": "Raise ExternalShutdownException from spin_once after context shutdown",
+      "created_at": "2026-09-25T22:01:15Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 4639585094,
+      "number": 1730,
+      "state": "open",
+      "title": "Stub the C extension for docs builds and drop the rclpy.* doc_depends",
+      "created_at": "2026-09-25T15:15:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4639471387,
+      "number": 1729,
+      "state": "open",
+      "title": "Use Union for ServiceHeader so rclpy.node imports under mocks",
+      "created_at": "2026-09-25T15:03:27Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4639242402,
+      "number": 1728,
+      "state": "closed",
+      "title": "Remove rclpy.* doc_depends used to mock imports",
+      "created_at": "2026-09-25T14:40:59Z",
+      "closed_at": "2026-09-25T14:48:52Z",
+      "merged_at": null,
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4618308930,
+      "number": 1727,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:26:27Z",
+      "closed_at": "2026-09-25T14:50:41Z",
+      "merged_at": "2026-09-25T14:50:40Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4586704582,
+      "number": 1726,
+      "state": "closed",
+      "title": "Fix performance bug in MultiThreadedExecutor (hopefully) (backport #1547)",
+      "created_at": "2026-09-20T23:54:50Z",
+      "closed_at": "2026-09-28T17:54:22Z",
+      "merged_at": "2026-09-28T17:54:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4586704360,
+      "number": 1725,
+      "state": "closed",
+      "title": "Fix performance bug in MultiThreadedExecutor (hopefully) (backport #1547)",
+      "created_at": "2026-09-20T23:54:46Z",
+      "closed_at": "2026-09-28T17:54:19Z",
+      "merged_at": "2026-09-28T17:54:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4563471166,
+      "number": 1723,
+      "state": "open",
+      "title": "Notify AsyncNode on new events via socket",
+      "created_at": "2026-09-17T22:20:42Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 4520620701,
+      "number": 1721,
+      "state": "open",
+      "title": "fix: narrowing conversion building rcutils_log_location_t on 32-bit targets",
+      "created_at": "2026-09-13T20:03:04Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4442932427,
+      "number": 1718,
+      "state": "closed",
+      "title": "Fix EventsExecutor segfault when a task raises an exception",
+      "created_at": "2026-09-04T13:29:24Z",
+      "closed_at": "2026-09-08T10:29:04Z",
+      "merged_at": "2026-09-08T10:29:03Z",
+      "user": "catplotlib"
+    },
+    {
+      "id": 4415197550,
+      "number": 1717,
+      "state": "closed",
+      "title": "Preserve numeric parameter types loaded from YAML files",
+      "created_at": "2026-09-01T18:43:04Z",
+      "closed_at": "2026-09-02T01:03:55Z",
+      "merged_at": null,
+      "user": "yurekami"
+    },
+    {
+      "id": 4371534773,
+      "number": 1716,
+      "state": "closed",
+      "title": "Fix future-wait callback accumulation on every spin path (backport #1702)",
+      "created_at": "2026-08-26T23:46:05Z",
+      "closed_at": "2026-08-31T20:04:00Z",
+      "merged_at": "2026-08-31T20:04:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4337137237,
+      "number": 1715,
+      "state": "closed",
+      "title": "Use perf_counter() rather than monotonic() for consistency. (backport #1712)",
+      "created_at": "2026-08-22T06:21:51Z",
+      "closed_at": "2026-08-24T10:27:15Z",
+      "merged_at": "2026-08-24T10:27:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4332740889,
+      "number": 1714,
+      "state": "closed",
+      "title": "fix: node lingering after destroy (backport lyrical #1711)",
+      "created_at": "2026-08-21T14:38:14Z",
+      "closed_at": "2026-08-25T17:18:27Z",
+      "merged_at": "2026-08-25T17:18:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4330987566,
+      "number": 1713,
+      "state": "closed",
+      "title": "Fix merge conflicts in #1653 humble backport",
+      "created_at": "2026-08-21T10:29:17Z",
+      "closed_at": "2026-08-21T10:49:08Z",
+      "merged_at": "2026-08-21T10:49:08Z",
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 4320859080,
+      "number": 1712,
+      "state": "closed",
+      "title": "Use perf_counter() rather than monotonic() for consistency.",
+      "created_at": "2026-08-20T07:58:23Z",
+      "closed_at": "2026-08-22T06:21:02Z",
+      "merged_at": "2026-08-22T06:21:02Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4283726444,
+      "number": 1711,
+      "state": "closed",
+      "title": "fix: node lingering after destroy",
+      "created_at": "2026-08-14T23:02:03Z",
+      "closed_at": "2026-08-21T07:48:18Z",
+      "merged_at": "2026-08-21T07:48:18Z",
+      "user": "emersonknapp"
+    },
+    {
+      "id": 4185000124,
+      "number": 1707,
+      "state": "open",
+      "title": "Migrate from pybind11 to nanobind",
+      "created_at": "2026-08-01T18:33:36Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "sea-bass"
+    },
+    {
+      "id": 4159260394,
+      "number": 1706,
+      "state": "closed",
+      "title": "Include what you use",
+      "created_at": "2026-07-29T09:56:08Z",
+      "closed_at": "2026-07-31T06:54:32Z",
+      "merged_at": "2026-07-31T06:54:32Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4124861616,
+      "number": 1705,
+      "state": "closed",
+      "title": "Cache callback coroutine-ness for subscription dispatch",
+      "created_at": "2026-07-24T13:00:26Z",
+      "closed_at": "2026-07-28T00:57:51Z",
+      "merged_at": null,
+      "user": "hugogo1998"
+    },
+    {
+      "id": 4121970425,
+      "number": 1704,
+      "state": "closed",
+      "title": "Speed up ActionClient.execute() feedback/status dispatch",
+      "created_at": "2026-07-24T04:44:45Z",
+      "closed_at": "2026-07-28T00:55:59Z",
+      "merged_at": null,
+      "user": "hugogo1998"
+    },
+    {
+      "id": 4121909848,
+      "number": 1703,
+      "state": "closed",
+      "title": "Avoid scanning pending requests on service response completion",
+      "created_at": "2026-07-24T04:29:50Z",
+      "closed_at": "2026-07-28T00:56:15Z",
+      "merged_at": null,
+      "user": "hugogo1998"
+    },
+    {
+      "id": 4121576997,
+      "number": 1702,
+      "state": "closed",
+      "title": "Fix future-wait callback accumulation on every spin path",
+      "created_at": "2026-07-24T03:04:48Z",
+      "closed_at": "2026-08-24T10:45:12Z",
+      "merged_at": "2026-08-24T10:45:11Z",
+      "user": "hugogo1998"
+    },
+    {
+      "id": 4093615905,
+      "number": 1701,
+      "state": "closed",
+      "title": "Handle exceptions in lifecycle transition callbacks (backport #1696)",
+      "created_at": "2026-07-20T18:38:20Z",
+      "closed_at": "2026-07-21T10:44:01Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4093614320,
+      "number": 1700,
+      "state": "closed",
+      "title": "Handle exceptions in lifecycle transition callbacks (backport #1696)",
+      "created_at": "2026-07-20T18:38:08Z",
+      "closed_at": "2026-07-21T10:43:59Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4093613608,
+      "number": 1699,
+      "state": "closed",
+      "title": "Handle exceptions in lifecycle transition callbacks (backport #1696)",
+      "created_at": "2026-07-20T18:38:02Z",
+      "closed_at": "2026-07-22T14:37:47Z",
+      "merged_at": "2026-07-22T14:37:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4093612746,
+      "number": 1698,
+      "state": "closed",
+      "title": "Handle exceptions in lifecycle transition callbacks (backport #1696)",
+      "created_at": "2026-07-20T18:37:56Z",
+      "closed_at": "2026-07-22T07:46:17Z",
+      "merged_at": "2026-07-22T07:46:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4087497497,
+      "number": 1697,
+      "state": "closed",
+      "title": "introduce ActionEndpointInfo to support \"ros2 action info (-v)\".",
+      "created_at": "2026-07-19T23:26:58Z",
+      "closed_at": "2026-08-07T04:46:45Z",
+      "merged_at": "2026-08-07T04:46:45Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4074891880,
+      "number": 1696,
+      "state": "closed",
+      "title": "Handle exceptions in lifecycle transition callbacks",
+      "created_at": "2026-07-17T08:18:59Z",
+      "closed_at": "2026-07-20T18:37:30Z",
+      "merged_at": "2026-07-20T18:37:30Z",
+      "user": "saikishor"
+    },
+    {
+      "id": 4012643547,
+      "number": 1695,
+      "state": "closed",
+      "title": "Fix incorrect parameter names in docstrings (backport #1685)",
+      "created_at": "2026-07-08T07:42:52Z",
+      "closed_at": "2026-07-09T08:32:06Z",
+      "merged_at": "2026-07-09T08:32:06Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4012642893,
+      "number": 1694,
+      "state": "closed",
+      "title": "Fix incorrect parameter names in docstrings (backport #1685)",
+      "created_at": "2026-07-08T07:42:45Z",
+      "closed_at": "2026-07-08T07:42:48Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4012642464,
+      "number": 1693,
+      "state": "closed",
+      "title": "Fix incorrect parameter names in docstrings (backport #1685)",
+      "created_at": "2026-07-08T07:42:40Z",
+      "closed_at": "2026-07-08T17:55:35Z",
+      "merged_at": "2026-07-08T17:55:35Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4012641895,
+      "number": 1692,
+      "state": "closed",
+      "title": "Fix incorrect parameter names in docstrings (backport #1685)",
+      "created_at": "2026-07-08T07:42:35Z",
+      "closed_at": "2026-07-09T08:31:52Z",
+      "merged_at": "2026-07-09T08:31:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4012641327,
+      "number": 1691,
+      "state": "closed",
+      "title": "Fix incorrect parameter names in docstrings (backport #1685)",
+      "created_at": "2026-07-08T07:42:29Z",
+      "closed_at": "2026-07-08T17:55:23Z",
+      "merged_at": "2026-07-08T17:55:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3992739530,
+      "number": 1690,
+      "state": "closed",
+      "title": "use C++ 20 in default.",
+      "created_at": "2026-07-05T05:27:13Z",
+      "closed_at": "2026-07-07T16:48:40Z",
+      "merged_at": "2026-07-07T16:48:40Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3983861859,
+      "number": 1689,
+      "state": "closed",
+      "title": "Fix incorrect parameter names in docstrings (backport #1683)",
+      "created_at": "2026-07-03T06:31:19Z",
+      "closed_at": "2026-07-03T14:14:43Z",
+      "merged_at": "2026-07-03T14:14:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3983861539,
+      "number": 1688,
+      "state": "closed",
+      "title": "Fix incorrect parameter names in docstrings (backport #1683)",
+      "created_at": "2026-07-03T06:31:14Z",
+      "closed_at": "2026-07-03T14:14:24Z",
+      "merged_at": "2026-07-03T14:14:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3983861210,
+      "number": 1687,
+      "state": "closed",
+      "title": "Fix incorrect parameter names in docstrings (backport #1683)",
+      "created_at": "2026-07-03T06:31:09Z",
+      "closed_at": "2026-07-03T13:06:28Z",
+      "merged_at": "2026-07-03T13:06:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3983860820,
+      "number": 1686,
+      "state": "closed",
+      "title": "Fix incorrect parameter names in docstrings (backport #1683)",
+      "created_at": "2026-07-03T06:31:05Z",
+      "closed_at": "2026-07-03T13:06:52Z",
+      "merged_at": "2026-07-03T13:06:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3983198201,
+      "number": 1685,
+      "state": "closed",
+      "title": "Fix incorrect parameter names in docstrings",
+      "created_at": "2026-07-03T03:51:11Z",
+      "closed_at": "2026-07-08T07:41:48Z",
+      "merged_at": "2026-07-08T07:41:48Z",
+      "user": "eeshsaxena"
+    },
+    {
+      "id": 3967630738,
+      "number": 1684,
+      "state": "closed",
+      "title": "Fix InvalidQoSProfileException message prefix",
+      "created_at": "2026-07-01T02:52:18Z",
+      "closed_at": "2026-07-06T15:07:07Z",
+      "merged_at": "2026-07-06T15:07:07Z",
+      "user": "longway-code"
+    },
+    {
+      "id": 3960338640,
+      "number": 1683,
+      "state": "closed",
+      "title": "Fix incorrect parameter names in docstrings",
+      "created_at": "2026-06-30T03:51:45Z",
+      "closed_at": "2026-07-02T16:42:46Z",
+      "merged_at": "2026-07-02T16:42:46Z",
+      "user": "eeshsaxena"
+    },
+    {
+      "id": 3915143284,
+      "number": 1682,
+      "state": "open",
+      "title": "fix(docs): mock rcl_interfaces to fix empty Node API page",
+      "created_at": "2026-06-22T20:32:00Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mjcarroll"
+    },
+    {
+      "id": 3901880516,
+      "number": 1680,
+      "state": "closed",
+      "title": "Add ament_mypy",
+      "created_at": "2026-06-20T01:17:50Z",
+      "closed_at": "2026-08-31T07:38:05Z",
+      "merged_at": "2026-08-31T07:38:05Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3820294974,
+      "number": 1679,
+      "state": "closed",
+      "title": "Fix async type bugs",
+      "created_at": "2026-06-07T23:32:10Z",
+      "closed_at": "2026-06-14T14:31:25Z",
+      "merged_at": "2026-06-14T14:31:25Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3812030084,
+      "number": 1678,
+      "state": "open",
+      "title": "Show rosidl buffer backend metadata in topic endpoint info",
+      "created_at": "2026-06-05T18:28:13Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nvcyc"
+    },
+    {
+      "id": 3788563012,
+      "number": 1676,
+      "state": "closed",
+      "title": "Fix rclpy async executor sleep. (backport #1661)",
+      "created_at": "2026-06-02T13:51:42Z",
+      "closed_at": "2026-08-21T07:38:22Z",
+      "merged_at": "2026-08-21T07:38:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3777898659,
+      "number": 1675,
+      "state": "closed",
+      "title": "Preserve float type in parameter_dict_from_yaml_file",
+      "created_at": "2026-06-01T00:30:57Z",
+      "closed_at": "2026-06-13T10:53:25Z",
+      "merged_at": null,
+      "user": "Lots-ninety-nine"
+    },
+    {
+      "id": 3771479311,
+      "number": 1674,
+      "state": "closed",
+      "title": "Test waiter leak on timeout",
+      "created_at": "2026-05-29T20:33:37Z",
+      "closed_at": "2026-06-02T13:11:47Z",
+      "merged_at": "2026-06-02T13:11:47Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 3754105702,
+      "number": 1673,
+      "state": "open",
+      "title": "Let exceptions from lifecycle transition callbacks bubble up.",
+      "created_at": "2026-05-27T09:28:23Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "de-vri-es"
+    },
+    {
+      "id": 3716866660,
+      "number": 1671,
+      "state": "open",
+      "title": "Properly backport #947 to fix callback shutdown deadlock (humble)",
+      "created_at": "2026-05-20T13:19:36Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dbwls99706"
+    },
+    {
+      "id": 3706182691,
+      "number": 1670,
+      "state": "closed",
+      "title": "shutdown ThreadPoolExecutor in MultiThreadedExecutor. (backport #1309)",
+      "created_at": "2026-05-19T03:36:07Z",
+      "closed_at": "2026-07-07T08:05:52Z",
+      "merged_at": "2026-07-07T08:05:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3699970766,
+      "number": 1669,
+      "state": "closed",
+      "title": "address unsafe list mutation during iteration and bypasses exception …",
+      "created_at": "2026-05-18T06:44:34Z",
+      "closed_at": "2026-08-07T04:53:46Z",
+      "merged_at": "2026-08-07T04:53:46Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3696941259,
+      "number": 1668,
+      "state": "open",
+      "title": "Lock the goal-handle / result-future registry in ActionServer",
+      "created_at": "2026-05-17T09:41:41Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "zeon01"
+    },
+    {
+      "id": 3694431516,
+      "number": 1666,
+      "state": "open",
+      "title": "Fix the flaky immediate shutdown.",
+      "created_at": "2026-05-16T12:07:04Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "clalancette"
+    },
+    {
+      "id": 3689341821,
+      "number": 1663,
+      "state": "closed",
+      "title": "Switch back to using ROS time for the async_clock.",
+      "created_at": "2026-05-15T11:53:23Z",
+      "closed_at": "2026-05-16T12:04:32Z",
+      "merged_at": null,
+      "user": "clalancette"
+    },
+    {
+      "id": 3684667976,
+      "number": 1662,
+      "state": "closed",
+      "title": "Fix a race in the executors.",
+      "created_at": "2026-05-14T17:54:25Z",
+      "closed_at": "2026-05-15T11:45:45Z",
+      "merged_at": "2026-05-15T11:45:45Z",
+      "user": "clalancette"
+    },
+    {
+      "id": 3679306467,
+      "number": 1661,
+      "state": "closed",
+      "title": "Fix rclpy async executor sleep.",
+      "created_at": "2026-05-13T22:18:52Z",
+      "closed_at": "2026-05-14T16:36:00Z",
+      "merged_at": "2026-05-14T16:36:00Z",
+      "user": "clalancette"
+    },
+    {
+      "id": 3620985581,
+      "number": 1660,
+      "state": "closed",
+      "title": "Fix Windows failures in `test_sleep_multiple_concurrent_waiters`",
+      "created_at": "2026-05-03T21:17:51Z",
+      "closed_at": "2026-05-28T16:50:48Z",
+      "merged_at": "2026-05-28T16:50:48Z",
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 3589438441,
+      "number": 1658,
+      "state": "closed",
+      "title": "Refactor warn_fini_failure",
+      "created_at": "2026-04-27T11:50:44Z",
+      "closed_at": "2026-04-30T23:46:45Z",
+      "merged_at": "2026-04-30T23:46:45Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3589419841,
+      "number": 1657,
+      "state": "closed",
+      "title": "Removed dead code",
+      "created_at": "2026-04-27T11:47:06Z",
+      "closed_at": "2026-04-30T23:47:30Z",
+      "merged_at": "2026-04-30T23:47:30Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3589390323,
+      "number": 1656,
+      "state": "closed",
+      "title": "Fixed error messages",
+      "created_at": "2026-04-27T11:41:36Z",
+      "closed_at": "2026-05-01T12:50:02Z",
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 3568955376,
+      "number": 1655,
+      "state": "closed",
+      "title": "Fix incorrect action client/server callback type hints (backport #1616)",
+      "created_at": "2026-04-22T18:27:23Z",
+      "closed_at": "2026-06-20T01:33:05Z",
+      "merged_at": "2026-06-20T01:33:05Z",
+      "user": "bjsowa"
+    },
+    {
+      "id": 3558725362,
+      "number": 1654,
+      "state": "closed",
+      "title": "[kilted] Fix incorrect action client feedback callback type hint",
+      "created_at": "2026-04-20T22:15:39Z",
+      "closed_at": "2026-04-22T18:48:20Z",
+      "merged_at": null,
+      "user": "laser"
+    },
+    {
+      "id": 3550786979,
+      "number": 1653,
+      "state": "closed",
+      "title": "Bugfix: executor doesn't propagate exception from task that awaited a future (backport #1643)",
+      "created_at": "2026-04-18T22:18:45Z",
+      "closed_at": "2026-08-28T08:38:12Z",
+      "merged_at": "2026-08-28T08:38:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3550786885,
+      "number": 1652,
+      "state": "open",
+      "title": "Bugfix: executor doesn't propagate exception from task that awaited a future (backport #1643)",
+      "created_at": "2026-04-18T22:18:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3550786802,
+      "number": 1651,
+      "state": "closed",
+      "title": "Bugfix: executor doesn't propagate exception from task that awaited a future (backport #1643)",
+      "created_at": "2026-04-18T22:18:33Z",
+      "closed_at": "2026-07-16T19:58:15Z",
+      "merged_at": "2026-07-16T19:58:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3548943581,
+      "number": 1650,
+      "state": "open",
+      "title": "Add tests for parameter_dict_from_yaml_file type and namespace handling",
+      "created_at": "2026-04-18T06:10:19Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "aki1770-del"
+    },
+    {
+      "id": 3547412905,
+      "number": 1649,
+      "state": "closed",
+      "title": "Fix: skip flaky executor test",
+      "created_at": "2026-04-17T20:31:32Z",
+      "closed_at": "2026-04-18T14:33:05Z",
+      "merged_at": "2026-04-18T14:33:05Z",
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 3536561954,
+      "number": 1647,
+      "state": "closed",
+      "title": "add publisher/subscription_event_type_is_supported().",
+      "created_at": "2026-04-15T22:24:35Z",
+      "closed_at": "2026-05-21T09:40:13Z",
+      "merged_at": "2026-05-21T09:40:13Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3517881477,
+      "number": 1645,
+      "state": "closed",
+      "title": "Refactor: move Node initialization to BaseNode",
+      "created_at": "2026-04-11T16:40:44Z",
+      "closed_at": "2026-04-19T18:41:18Z",
+      "merged_at": "2026-04-19T18:41:18Z",
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 3498625557,
+      "number": 1643,
+      "state": "closed",
+      "title": "Bugfix: executor doesn't propagate exception from task that awaited a future",
+      "created_at": "2026-04-07T15:07:23Z",
+      "closed_at": "2026-04-18T18:04:35Z",
+      "merged_at": "2026-04-18T18:04:35Z",
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 3470728889,
+      "number": 1639,
+      "state": "closed",
+      "title": "publish_feedback should effect only on executing state.",
+      "created_at": "2026-03-31T08:26:55Z",
+      "closed_at": "2026-04-01T07:30:18Z",
+      "merged_at": "2026-04-01T07:30:18Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3461054518,
+      "number": 1637,
+      "state": "closed",
+      "title": "Refactor: base node",
+      "created_at": "2026-03-28T17:47:20Z",
+      "closed_at": "2026-04-19T11:13:34Z",
+      "merged_at": "2026-04-19T11:13:34Z",
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 3443172175,
+      "number": 1636,
+      "state": "closed",
+      "title": "fix flaky test_multi_threaded_executor_closes_threads.",
+      "created_at": "2026-03-25T05:54:39Z",
+      "closed_at": "2026-03-26T20:45:53Z",
+      "merged_at": "2026-03-26T20:45:53Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3442146339,
+      "number": 1635,
+      "state": "closed",
+      "title": "Fix pep765 violation",
+      "created_at": "2026-03-24T23:35:12Z",
+      "closed_at": "2026-03-26T17:44:58Z",
+      "merged_at": "2026-03-26T17:44:58Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3436846829,
+      "number": 1634,
+      "state": "closed",
+      "title": "Fix future flake8 for ubuntu26",
+      "created_at": "2026-03-24T01:00:41Z",
+      "closed_at": "2026-03-24T14:52:19Z",
+      "merged_at": "2026-03-24T14:52:19Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3432608209,
+      "number": 1633,
+      "state": "closed",
+      "title": "Support to configure feedback subscription content filter for action client",
+      "created_at": "2026-03-23T07:53:31Z",
+      "closed_at": "2026-03-27T00:32:15Z",
+      "merged_at": "2026-03-27T00:32:15Z",
+      "user": "Barry-Xu-2018"
+    },
+    {
+      "id": 3430180764,
+      "number": 1632,
+      "state": "closed",
+      "title": "Fix test_executor types",
+      "created_at": "2026-03-22T05:34:47Z",
+      "closed_at": "2026-03-24T23:39:46Z",
+      "merged_at": "2026-03-24T23:39:45Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3427581036,
+      "number": 1631,
+      "state": "closed",
+      "title": "Update type hints for parameters",
+      "created_at": "2026-03-21T02:17:54Z",
+      "closed_at": "2026-03-22T04:11:27Z",
+      "merged_at": "2026-03-22T04:11:27Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3427041631,
+      "number": 1630,
+      "state": "closed",
+      "title": "Use new ROSIDL aggregate CMake target",
+      "created_at": "2026-03-20T22:17:21Z",
+      "closed_at": "2026-03-24T08:59:24Z",
+      "merged_at": "2026-03-24T08:59:24Z",
+      "user": "emersonknapp"
+    },
+    {
+      "id": 3415501284,
+      "number": 1629,
+      "state": "closed",
+      "title": "Feature: streamlined entity destroy",
+      "created_at": "2026-03-18T15:23:32Z",
+      "closed_at": "2026-04-12T17:33:24Z",
+      "merged_at": "2026-04-12T17:33:24Z",
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 3406507851,
+      "number": 1628,
+      "state": "closed",
+      "title": "Add acceptable_buffer_backends as subscription option in rclpy",
+      "created_at": "2026-03-16T21:29:20Z",
+      "closed_at": "2026-04-01T16:09:15Z",
+      "merged_at": "2026-04-01T16:09:15Z",
+      "user": "nvcyc"
+    },
+    {
+      "id": 3405132122,
+      "number": 1627,
+      "state": "closed",
+      "title": "Refactor: base clock",
+      "created_at": "2026-03-16T15:40:32Z",
+      "closed_at": "2026-03-24T22:26:49Z",
+      "merged_at": "2026-03-24T22:26:49Z",
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 3401888295,
+      "number": 1626,
+      "state": "closed",
+      "title": "Fix more test typings and remove unused type aliases",
+      "created_at": "2026-03-15T23:06:12Z",
+      "closed_at": "2026-03-16T08:50:53Z",
+      "merged_at": "2026-03-16T08:50:53Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3400639611,
+      "number": 1625,
+      "state": "closed",
+      "title": "Add types to `test_waitable.py`",
+      "created_at": "2026-03-15T06:49:22Z",
+      "closed_at": "2026-03-15T21:54:02Z",
+      "merged_at": "2026-03-15T21:54:02Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3399808433,
+      "number": 1624,
+      "state": "closed",
+      "title": "Refactor: base entity classes",
+      "created_at": "2026-03-14T20:53:39Z",
+      "closed_at": "2026-03-17T14:25:00Z",
+      "merged_at": "2026-03-17T14:25:00Z",
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 3388245772,
+      "number": 1623,
+      "state": "closed",
+      "title": "Correct typos (backport #1619)",
+      "created_at": "2026-03-12T08:42:26Z",
+      "closed_at": "2026-03-12T15:00:24Z",
+      "merged_at": "2026-03-12T15:00:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3388245305,
+      "number": 1622,
+      "state": "closed",
+      "title": "Correct typos (backport #1619)",
+      "created_at": "2026-03-12T08:42:19Z",
+      "closed_at": "2026-03-12T14:59:57Z",
+      "merged_at": "2026-03-12T14:59:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3388244985,
+      "number": 1621,
+      "state": "closed",
+      "title": "Correct typos (backport #1619)",
+      "created_at": "2026-03-12T08:42:14Z",
+      "closed_at": "2026-03-12T14:59:46Z",
+      "merged_at": "2026-03-12T14:59:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3386161673,
+      "number": 1620,
+      "state": "closed",
+      "title": "Feature: async node",
+      "created_at": "2026-03-11T20:46:15Z",
+      "closed_at": "2026-04-21T07:32:21Z",
+      "merged_at": "2026-04-21T07:32:21Z",
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 3385332981,
+      "number": 1619,
+      "state": "closed",
+      "title": "Correct typos",
+      "created_at": "2026-03-11T17:32:10Z",
+      "closed_at": "2026-03-12T08:41:47Z",
+      "merged_at": "2026-03-12T08:41:47Z",
+      "user": "augustelalande"
+    },
+    {
+      "id": 3376889102,
+      "number": 1618,
+      "state": "closed",
+      "title": "Add support check for content filter feature in subscription",
+      "created_at": "2026-03-10T06:04:30Z",
+      "closed_at": "2026-03-17T21:55:13Z",
+      "merged_at": "2026-03-17T21:55:13Z",
+      "user": "Barry-Xu-2018"
+    },
+    {
+      "id": 3342177279,
+      "number": 1616,
+      "state": "closed",
+      "title": "Fix incorrect action client/server callback type hints",
+      "created_at": "2026-03-02T01:56:12Z",
+      "closed_at": "2026-03-06T14:23:31Z",
+      "merged_at": "2026-03-06T14:23:31Z",
+      "user": "bjsowa"
+    },
+    {
+      "id": 3333746312,
+      "number": 1615,
+      "state": "closed",
+      "title": "avoid stale parameter events in content filter tests.",
+      "created_at": "2026-02-27T02:41:41Z",
+      "closed_at": "2026-03-02T23:59:51Z",
+      "merged_at": "2026-03-02T23:59:51Z",
+      "user": "fujitatomoya"
+    },
     {
       "id": 3323929606,
       "number": 1614,
@@ -21,11 +1031,11 @@
     {
       "id": 3313820565,
       "number": 1613,
-      "state": "open",
+      "state": "closed",
       "title": "EventsExecutor: Handle async callbacks for services and subscriptions (backport #1478)",
       "created_at": "2026-02-22T23:15:32Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-17T21:46:33Z",
+      "merged_at": "2026-03-17T21:46:32Z",
       "user": "bjsowa"
     },
     {
@@ -231,11 +1241,11 @@
     {
       "id": 3185942646,
       "number": 1582,
-      "state": "open",
+      "state": "closed",
       "title": "Fix issues with resuming async tasks awaiting a future (backport #1469)",
       "created_at": "2026-01-19T00:23:30Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-02-26T23:29:52Z",
+      "merged_at": "2026-02-26T23:29:52Z",
       "user": "bjsowa"
     },
     {
@@ -996,7 +2006,7 @@
       "created_at": "2025-08-30T13:27:10Z",
       "closed_at": null,
       "merged_at": null,
-      "user": "Rahul-K-A"
+      "user": "rahul-k-a"
     },
     {
       "id": 2756088800,
@@ -1151,10 +2161,10 @@
     {
       "id": 2593445058,
       "number": 1470,
-      "state": "open",
+      "state": "closed",
       "title": "Feature: add AbstractExecutor and BaseExecutor",
       "created_at": "2025-06-15T11:19:58Z",
-      "closed_at": null,
+      "closed_at": "2026-03-18T15:05:48Z",
       "merged_at": null,
       "user": "nadavelkabets"
     },
@@ -1621,10 +2631,10 @@
     {
       "id": 2279557130,
       "number": 1399,
-      "state": "open",
+      "state": "closed",
       "title": "Feature: new asyncio executor",
       "created_at": "2025-01-15T16:04:23Z",
-      "closed_at": null,
+      "closed_at": "2026-03-11T20:50:58Z",
       "merged_at": null,
       "user": "nadavelkabets"
     },
@@ -1651,10 +2661,10 @@
     {
       "id": 2260522573,
       "number": 1395,
-      "state": "open",
+      "state": "closed",
       "title": "Ignore exceptions raised in user created tasks",
       "created_at": "2025-01-04T20:54:35Z",
-      "closed_at": null,
+      "closed_at": "2026-03-18T15:06:43Z",
       "merged_at": null,
       "user": "nadavelkabets"
     },
@@ -3251,10 +4261,10 @@
     {
       "id": 1518388764,
       "number": 1164,
-      "state": "open",
+      "state": "closed",
       "title": "Fix race conditions in action client",
       "created_at": "2023-09-17T04:17:57Z",
-      "closed_at": null,
+      "closed_at": "2026-03-11T16:57:46Z",
       "merged_at": null,
       "user": "augustelalande"
     },
@@ -4511,10 +5521,10 @@
     {
       "id": 999787084,
       "number": 971,
-      "state": "open",
+      "state": "closed",
       "title": "Enable limited use of asyncio with executors",
       "created_at": "2022-07-18T19:11:20Z",
-      "closed_at": null,
+      "closed_at": "2026-04-21T14:12:51Z",
       "merged_at": null,
       "user": "sloretz"
     },
@@ -11596,7 +12606,7 @@
       "created_at": "2016-04-30T01:23:02Z",
       "closed_at": "2016-05-02T22:17:58Z",
       "merged_at": "2016-05-02T22:17:58Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 68316130,
@@ -11626,7 +12636,7 @@
       "created_at": "2016-04-18T23:42:51Z",
       "closed_at": "2016-04-18T23:55:20Z",
       "merged_at": "2016-04-18T23:55:20Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 66254217,
@@ -11646,7 +12656,7 @@
       "created_at": "2016-04-06T22:14:31Z",
       "closed_at": "2016-04-30T00:11:15Z",
       "merged_at": null,
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 65491579,
@@ -11706,7 +12716,7 @@
       "created_at": "2016-03-11T22:23:01Z",
       "closed_at": "2016-03-17T21:30:56Z",
       "merged_at": null,
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 61023448,
@@ -11716,7 +12726,7 @@
       "created_at": "2016-02-29T03:31:04Z",
       "closed_at": "2016-03-24T23:54:23Z",
       "merged_at": "2016-03-24T23:54:23Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 60765341,
@@ -11726,7 +12736,7 @@
       "created_at": "2016-02-25T23:18:41Z",
       "closed_at": "2016-03-09T21:03:15Z",
       "merged_at": "2016-03-09T21:03:15Z",
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 60733771,

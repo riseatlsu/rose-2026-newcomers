@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T01:38:07Z",
+    "fetched_at": "2026-10-12T15:03:39Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -9,13 +9,953 @@
   },
   "data": [
     {
-      "id": 3316841266,
-      "number": 896,
+      "id": 4828971314,
+      "number": 999,
       "state": "open",
-      "title": "Fix misleading extrapolation time in buffer_core (#832)",
-      "created_at": "2026-02-23T16:53:51Z",
+      "title": "Validate frame IDs in canTransform and lookupTransform before same-frame check (#799)",
+      "created_at": "2026-10-12T11:50:37Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "paneendrakumar0"
+    },
+    {
+      "id": 4823719962,
+      "number": 998,
+      "state": "open",
+      "title": "Preserve static transforms when clearing tf2 buffer",
+      "created_at": "2026-10-12T01:04:31Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "dlanov"
+    },
+    {
+      "id": 4641121627,
+      "number": 996,
+      "state": "closed",
+      "title": "Delete old-style ament_export_include_directories() and ament_export_…",
+      "created_at": "2026-09-25T18:04:23Z",
+      "closed_at": "2026-09-30T11:14:52Z",
+      "merged_at": "2026-09-30T11:14:52Z",
+      "user": "gtfrans2re"
+    },
+    {
+      "id": 4618296030,
+      "number": 993,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:25:08Z",
+      "closed_at": "2026-09-24T13:52:15Z",
+      "merged_at": "2026-09-24T13:52:15Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4495592975,
+      "number": 991,
+      "state": "closed",
+      "title": "Removed rcutils dependency",
+      "created_at": "2026-09-10T12:20:23Z",
+      "closed_at": "2026-09-15T08:15:33Z",
+      "merged_at": "2026-09-15T08:15:33Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4466618032,
+      "number": 990,
+      "state": "closed",
+      "title": "Fix ABBA deadlock between `waitForTransform` and `testTransformableRequests` (backport #982)",
+      "created_at": "2026-09-07T17:41:10Z",
+      "closed_at": "2026-09-10T08:16:00Z",
+      "merged_at": "2026-09-10T08:16:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4466616975,
+      "number": 989,
+      "state": "closed",
+      "title": "Fix ABBA deadlock between `waitForTransform` and `testTransformableRequests` (backport #982)",
+      "created_at": "2026-09-07T17:40:59Z",
+      "closed_at": "2026-09-08T21:21:51Z",
+      "merged_at": "2026-09-08T21:21:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4466616370,
+      "number": 988,
+      "state": "closed",
+      "title": "Fix ABBA deadlock between `waitForTransform` and `testTransformableRequests` (backport #982)",
+      "created_at": "2026-09-07T17:40:52Z",
+      "closed_at": "2026-09-08T07:54:31Z",
+      "merged_at": "2026-09-08T07:54:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4466615868,
+      "number": 987,
+      "state": "closed",
+      "title": "Fix ABBA deadlock between `waitForTransform` and `testTransformableRequests` (backport #982)",
+      "created_at": "2026-09-07T17:40:46Z",
+      "closed_at": "2026-09-08T07:27:55Z",
+      "merged_at": "2026-09-08T07:27:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4458402431,
+      "number": 986,
+      "state": "open",
+      "title": "Prevent stale MessageFilter futures after callback race",
+      "created_at": "2026-09-06T21:43:48Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Parth-Oza"
+    },
+    {
+      "id": 4430213450,
+      "number": 985,
+      "state": "closed",
+      "title": "Enable RMW isolation for single process tests (backport #983)",
+      "created_at": "2026-09-03T07:11:41Z",
+      "closed_at": "2026-09-08T21:22:38Z",
+      "merged_at": "2026-09-08T21:22:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4413792808,
+      "number": 984,
+      "state": "closed",
+      "title": "granular rclcpp/rclcpp.hpp and include what you use",
+      "created_at": "2026-09-01T15:40:22Z",
+      "closed_at": "2026-09-14T15:28:43Z",
+      "merged_at": "2026-09-14T15:28:43Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4406404337,
+      "number": 983,
+      "state": "closed",
+      "title": "Enable RMW isolation for single process tests",
+      "created_at": "2026-08-31T21:22:01Z",
+      "closed_at": "2026-09-03T07:04:59Z",
+      "merged_at": "2026-09-03T07:04:59Z",
+      "user": "Yadunund"
+    },
+    {
+      "id": 4403610124,
+      "number": 982,
+      "state": "closed",
+      "title": "Fix ABBA deadlock between `waitForTransform` and `testTransformableRequests`",
+      "created_at": "2026-08-31T15:07:48Z",
+      "closed_at": "2026-09-07T17:40:30Z",
+      "merged_at": "2026-09-07T17:40:30Z",
+      "user": "alireza-moayyedi"
+    },
+    {
+      "id": 4370729992,
+      "number": 980,
+      "state": "closed",
+      "title": "Add regression test for waitForTransform/testTransformableRequests deadlock",
+      "created_at": "2026-08-26T21:01:05Z",
+      "closed_at": "2026-09-07T13:21:43Z",
+      "merged_at": null,
+      "user": "jplapp"
+    },
+    {
+      "id": 4360389944,
+      "number": 979,
+      "state": "closed",
+      "title": "Fix deadlock in buffer core",
+      "created_at": "2026-08-25T18:10:24Z",
+      "closed_at": "2026-09-01T14:31:15Z",
+      "merged_at": null,
+      "user": "mini-1235"
+    },
+    {
+      "id": 4332003091,
+      "number": 978,
+      "state": "closed",
+      "title": "[tf2_ros] Fixed sub 10ms timeout (backport #967)",
+      "created_at": "2026-08-21T13:03:33Z",
+      "closed_at": "2026-08-24T08:23:06Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4332002105,
+      "number": 977,
+      "state": "closed",
+      "title": "[tf2_ros] Fixed sub 10ms timeout (backport #967)",
+      "created_at": "2026-08-21T13:03:25Z",
+      "closed_at": "2026-08-24T08:22:57Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4332000969,
+      "number": 976,
+      "state": "closed",
+      "title": "[tf2_ros] Fixed sub 10ms timeout (backport #967)",
+      "created_at": "2026-08-21T13:03:17Z",
+      "closed_at": "2026-08-24T08:22:50Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4332000126,
+      "number": 975,
+      "state": "closed",
+      "title": "[tf2_ros] Fixed sub 10ms timeout (backport #967)",
+      "created_at": "2026-08-21T13:03:11Z",
+      "closed_at": "2026-08-24T08:23:47Z",
+      "merged_at": "2026-08-24T08:23:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4324596712,
+      "number": 974,
+      "state": "closed",
+      "title": "[tf2_ros] Fix `waitForTransform` race condition (backport #966)",
+      "created_at": "2026-08-20T16:09:07Z",
+      "closed_at": "2026-08-24T17:45:44Z",
+      "merged_at": "2026-08-24T17:45:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4324595775,
+      "number": 973,
+      "state": "closed",
+      "title": "[tf2_ros] Fix `waitForTransform` race condition (backport #966)",
+      "created_at": "2026-08-20T16:08:59Z",
+      "closed_at": "2026-08-24T08:22:08Z",
+      "merged_at": "2026-08-24T08:22:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4324594818,
+      "number": 972,
+      "state": "closed",
+      "title": "[tf2_ros] Fix `waitForTransform` race condition (backport #966)",
+      "created_at": "2026-08-20T16:08:51Z",
+      "closed_at": "2026-08-24T08:21:59Z",
+      "merged_at": "2026-08-24T08:21:59Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4324593834,
+      "number": 971,
+      "state": "closed",
+      "title": "[tf2_ros] Fix `waitForTransform` race condition (backport #966)",
+      "created_at": "2026-08-20T16:08:43Z",
+      "closed_at": "2026-08-24T08:21:48Z",
+      "merged_at": "2026-08-24T08:21:48Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4279908841,
+      "number": 969,
+      "state": "open",
+      "title": "Spin TransformListener internal node callback groups",
+      "created_at": "2026-08-14T12:56:21Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ktyang512"
+    },
+    {
+      "id": 4245649313,
+      "number": 967,
+      "state": "closed",
+      "title": "[tf2_ros] Fixed sub 10ms timeout",
+      "created_at": "2026-08-10T14:40:19Z",
+      "closed_at": "2026-08-21T12:57:37Z",
+      "merged_at": "2026-08-21T12:57:36Z",
+      "user": "alireza-moayyedi"
+    },
+    {
+      "id": 4161190656,
+      "number": 966,
+      "state": "closed",
+      "title": "[tf2_ros] Fix `waitForTransform` race condition",
+      "created_at": "2026-07-29T14:02:02Z",
+      "closed_at": "2026-07-31T12:29:46Z",
+      "merged_at": "2026-07-31T12:29:46Z",
+      "user": "alireza-moayyedi"
+    },
+    {
+      "id": 4158010052,
+      "number": 965,
+      "state": "closed",
+      "title": "Cleanup headers",
+      "created_at": "2026-07-29T07:04:36Z",
+      "closed_at": "2026-07-31T06:57:01Z",
+      "merged_at": "2026-07-31T06:57:01Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4126287449,
+      "number": 964,
+      "state": "closed",
+      "title": "Removed redundant header in tf2_eigen",
+      "created_at": "2026-07-24T16:35:04Z",
+      "closed_at": "2026-07-27T21:26:40Z",
+      "merged_at": "2026-07-27T21:26:40Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4126265847,
+      "number": 963,
+      "state": "closed",
+      "title": "Cleanup message filters headers",
+      "created_at": "2026-07-24T16:31:19Z",
+      "closed_at": "2026-07-27T21:26:19Z",
+      "merged_at": "2026-07-27T21:26:19Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4118219432,
+      "number": 962,
+      "state": "closed",
+      "title": "Run RMW tests in isolation (backport #960)",
+      "created_at": "2026-07-23T16:22:56Z",
+      "closed_at": "2026-07-24T01:45:16Z",
+      "merged_at": "2026-07-24T01:45:16Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4118218691,
+      "number": 961,
+      "state": "closed",
+      "title": "Run RMW tests in isolation (backport #960)",
+      "created_at": "2026-07-23T16:22:50Z",
+      "closed_at": "2026-07-24T01:45:11Z",
+      "merged_at": "2026-07-24T01:45:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4112857806,
+      "number": 960,
+      "state": "closed",
+      "title": "Run RMW tests in isolation",
+      "created_at": "2026-07-23T01:09:37Z",
+      "closed_at": "2026-07-23T16:22:13Z",
+      "merged_at": "2026-07-23T16:22:13Z",
+      "user": "Yadunund"
+    },
+    {
+      "id": 4076661912,
+      "number": 959,
+      "state": "closed",
+      "title": "Add generated version header for tf2_ros (backport #955)",
+      "created_at": "2026-07-17T12:58:28Z",
+      "closed_at": "2026-07-17T19:58:12Z",
+      "merged_at": "2026-07-17T19:58:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4076661156,
+      "number": 958,
+      "state": "closed",
+      "title": "Add generated version header for tf2_ros (backport #955)",
+      "created_at": "2026-07-17T12:58:22Z",
+      "closed_at": "2026-07-17T19:58:04Z",
+      "merged_at": "2026-07-17T19:58:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4076660559,
+      "number": 957,
+      "state": "closed",
+      "title": "Add generated version header for tf2_ros (backport #955)",
+      "created_at": "2026-07-17T12:58:16Z",
+      "closed_at": "2026-07-17T19:57:56Z",
+      "merged_at": "2026-07-17T19:57:56Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4076659761,
+      "number": 956,
+      "state": "closed",
+      "title": "Add generated version header for tf2_ros (backport #955)",
+      "created_at": "2026-07-17T12:58:09Z",
+      "closed_at": "2026-07-17T19:57:44Z",
+      "merged_at": "2026-07-17T19:57:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4075338752,
+      "number": 955,
+      "state": "closed",
+      "title": "Add generated version header for tf2_ros",
+      "created_at": "2026-07-17T09:26:49Z",
+      "closed_at": "2026-07-17T12:57:24Z",
+      "merged_at": "2026-07-17T12:57:24Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4030407124,
+      "number": 954,
+      "state": "closed",
+      "title": "Removed warning in tf2_tools",
+      "created_at": "2026-07-10T15:16:43Z",
+      "closed_at": "2026-07-13T12:12:09Z",
+      "merged_at": "2026-07-13T12:12:09Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3992729288,
+      "number": 953,
+      "state": "closed",
+      "title": "use C++ 20 in default.",
+      "created_at": "2026-07-05T05:20:51Z",
+      "closed_at": "2026-07-07T16:47:50Z",
+      "merged_at": "2026-07-07T16:47:50Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3886948248,
+      "number": 952,
+      "state": "closed",
+      "title": "Optimize header includes",
+      "created_at": "2026-06-17T21:40:57Z",
+      "closed_at": "2026-06-29T16:51:14Z",
+      "merged_at": "2026-06-29T16:51:14Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3886699781,
+      "number": 951,
+      "state": "closed",
+      "title": "Move implementation from hpp to cpp",
+      "created_at": "2026-06-17T20:50:09Z",
+      "closed_at": "2026-06-25T15:43:57Z",
+      "merged_at": "2026-06-25T15:43:57Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3781820057,
+      "number": 950,
+      "state": "closed",
+      "title": "Change constructor overloads to sidestep uncrustify differences (backport #949)",
+      "created_at": "2026-06-01T15:02:21Z",
+      "closed_at": "2026-07-14T12:26:31Z",
+      "merged_at": "2026-07-14T12:26:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3774251161,
+      "number": 949,
+      "state": "closed",
+      "title": "Change constructor overloads to sidestep uncrustify differences",
+      "created_at": "2026-05-30T15:29:28Z",
+      "closed_at": "2026-06-01T15:01:43Z",
+      "merged_at": "2026-06-01T15:01:43Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 3767387684,
+      "number": 948,
+      "state": "closed",
+      "title": "Backport of #673 (\"Adding static transform listener\") to jazzy with ABI compatibility preserved (backport #927)",
+      "created_at": "2026-05-29T07:50:14Z",
+      "closed_at": "2026-06-15T14:55:14Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3767386086,
+      "number": 947,
+      "state": "open",
+      "title": "Backport of #673 (\"Adding static transform listener\") to jazzy with ABI compatibility preserved (backport #927)",
+      "created_at": "2026-05-29T07:49:59Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3729240202,
+      "number": 946,
+      "state": "closed",
+      "title": "Cleanup headers (backport #928)",
+      "created_at": "2026-05-22T09:04:44Z",
+      "closed_at": "2026-05-25T13:37:31Z",
+      "merged_at": "2026-05-25T13:37:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3729239361,
+      "number": 945,
+      "state": "closed",
+      "title": "Cleanup headers (backport #928)",
+      "created_at": "2026-05-22T09:04:35Z",
+      "closed_at": "2026-05-25T13:37:19Z",
+      "merged_at": "2026-05-25T13:37:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3729238561,
+      "number": 944,
+      "state": "closed",
+      "title": "Cleanup headers (backport #928)",
+      "created_at": "2026-05-22T09:04:24Z",
+      "closed_at": "2026-05-25T13:36:57Z",
+      "merged_at": "2026-05-25T13:36:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3729237644,
+      "number": 943,
+      "state": "closed",
+      "title": "Cleanup headers (backport #928)",
+      "created_at": "2026-05-22T09:04:14Z",
+      "closed_at": "2026-05-25T13:35:37Z",
+      "merged_at": "2026-05-25T13:35:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3687448715,
+      "number": 942,
+      "state": "closed",
+      "title": "address RHEL uncrustify warnings.",
+      "created_at": "2026-05-15T05:07:39Z",
+      "closed_at": "2026-06-02T01:23:00Z",
+      "merged_at": null,
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3662609676,
+      "number": 940,
+      "state": "closed",
+      "title": "Removed deprecated code",
+      "created_at": "2026-05-11T15:19:03Z",
+      "closed_at": "2026-07-01T09:15:19Z",
+      "merged_at": "2026-07-01T09:15:19Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3643358382,
+      "number": 939,
+      "state": "closed",
+      "title": "tf2_ros_py: Make node parameter optional in TransformListener (backport #935)",
+      "created_at": "2026-05-07T13:28:34Z",
+      "closed_at": "2026-05-08T07:33:21Z",
+      "merged_at": "2026-05-08T07:33:21Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3643357039,
+      "number": 938,
+      "state": "closed",
+      "title": "tf2_ros_py: Make node parameter optional in TransformListener (backport #935)",
+      "created_at": "2026-05-07T13:28:21Z",
+      "closed_at": "2026-05-08T07:33:26Z",
+      "merged_at": "2026-05-08T07:33:26Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3643355725,
+      "number": 937,
+      "state": "closed",
+      "title": "tf2_ros_py: Make node parameter optional in TransformListener (backport #935)",
+      "created_at": "2026-05-07T13:28:07Z",
+      "closed_at": "2026-05-08T07:33:41Z",
+      "merged_at": "2026-05-08T07:33:41Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3643354476,
+      "number": 936,
+      "state": "closed",
+      "title": "tf2_ros_py: Make node parameter optional in TransformListener (backport #935)",
+      "created_at": "2026-05-07T13:27:54Z",
+      "closed_at": "2026-05-08T07:33:45Z",
+      "merged_at": "2026-05-08T07:33:45Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3635968648,
+      "number": 935,
+      "state": "closed",
+      "title": "tf2_ros_py: Make node parameter optional in TransformListener",
+      "created_at": "2026-05-06T10:10:46Z",
+      "closed_at": "2026-05-07T13:23:30Z",
+      "merged_at": "2026-05-07T13:23:30Z",
+      "user": "peci1"
+    },
+    {
+      "id": 3635617865,
+      "number": 934,
+      "state": "closed",
+      "title": "tf2_ros_py: Ignore ExternalShutdownException in background thread (backport #930)",
+      "created_at": "2026-05-06T09:06:02Z",
+      "closed_at": "2026-05-06T13:48:39Z",
+      "merged_at": "2026-05-06T13:48:39Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3635617268,
+      "number": 933,
+      "state": "closed",
+      "title": "tf2_ros_py: Ignore ExternalShutdownException in background thread (backport #930)",
+      "created_at": "2026-05-06T09:05:56Z",
+      "closed_at": "2026-05-06T13:48:53Z",
+      "merged_at": "2026-05-06T13:48:53Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3635616678,
+      "number": 932,
+      "state": "closed",
+      "title": "tf2_ros_py: Ignore ExternalShutdownException in background thread (backport #930)",
+      "created_at": "2026-05-06T09:05:50Z",
+      "closed_at": "2026-05-06T13:49:06Z",
+      "merged_at": "2026-05-06T13:49:05Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3635616073,
+      "number": 931,
+      "state": "closed",
+      "title": "tf2_ros_py: Ignore ExternalShutdownException in background thread (backport #930)",
+      "created_at": "2026-05-06T09:05:44Z",
+      "closed_at": "2026-05-06T13:49:14Z",
+      "merged_at": "2026-05-06T13:49:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3629080929,
+      "number": 930,
+      "state": "closed",
+      "title": "tf2_ros_py: Ignore ExternalShutdownException in background thread",
+      "created_at": "2026-05-05T07:56:56Z",
+      "closed_at": "2026-05-06T09:05:18Z",
+      "merged_at": "2026-05-06T09:05:18Z",
+      "user": "peci1"
+    },
+    {
+      "id": 3598701858,
+      "number": 929,
+      "state": "closed",
+      "title": "Improve tf2_ros::MessageFilter test reliability",
+      "created_at": "2026-04-28T21:39:23Z",
+      "closed_at": "2026-05-01T13:13:45Z",
+      "merged_at": "2026-05-01T13:13:45Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 3590830942,
+      "number": 928,
+      "state": "closed",
+      "title": "Cleanup headers",
+      "created_at": "2026-04-27T16:02:53Z",
+      "closed_at": "2026-05-22T09:03:39Z",
+      "merged_at": "2026-05-22T09:03:39Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3549726798,
+      "number": 927,
+      "state": "closed",
+      "title": "Backport of #673 (\"Adding static transform listener\") to jazzy with ABI compatibility preserved",
+      "created_at": "2026-04-18T12:31:26Z",
+      "closed_at": "2026-05-29T07:49:12Z",
+      "merged_at": "2026-05-29T07:49:12Z",
+      "user": "araitaiga"
+    },
+    {
+      "id": 3538228859,
+      "number": 925,
+      "state": "open",
+      "title": "Catching lookupTransform()",
+      "created_at": "2026-04-16T08:11:57Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "moritzboeker"
+    },
+    {
+      "id": 3466659087,
+      "number": 924,
+      "state": "closed",
+      "title": "Correct typos (backport #921)",
+      "created_at": "2026-03-30T13:50:13Z",
+      "closed_at": "2026-03-30T20:10:02Z",
+      "merged_at": "2026-03-30T20:10:02Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3466657370,
+      "number": 923,
+      "state": "closed",
+      "title": "Correct typos (backport #921)",
+      "created_at": "2026-03-30T13:49:52Z",
+      "closed_at": "2026-03-30T20:09:49Z",
+      "merged_at": "2026-03-30T20:09:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3466655754,
+      "number": 922,
+      "state": "closed",
+      "title": "Correct typos (backport #921)",
+      "created_at": "2026-03-30T13:49:32Z",
+      "closed_at": "2026-03-31T07:12:25Z",
+      "merged_at": "2026-03-31T07:12:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3459840446,
+      "number": 921,
+      "state": "closed",
+      "title": "Correct typos",
+      "created_at": "2026-03-28T04:50:55Z",
+      "closed_at": "2026-03-30T13:48:24Z",
+      "merged_at": "2026-03-30T13:48:24Z",
+      "user": "augustelalande"
+    },
+    {
+      "id": 3438766119,
+      "number": 920,
+      "state": "closed",
+      "title": "Added tests for static cache",
+      "created_at": "2026-03-24T11:02:55Z",
+      "closed_at": "2026-04-01T17:01:52Z",
+      "merged_at": "2026-04-01T17:01:52Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3436919005,
+      "number": 919,
+      "state": "closed",
+      "title": "flake8 fixes",
+      "created_at": "2026-03-24T01:35:44Z",
+      "closed_at": "2026-03-24T14:46:55Z",
+      "merged_at": "2026-03-24T14:46:55Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3434574422,
+      "number": 918,
+      "state": "closed",
+      "title": "local variable tf2 no longer shadows the tf2:: (backport #903)",
+      "created_at": "2026-03-23T15:14:43Z",
+      "closed_at": "2026-03-24T09:01:14Z",
+      "merged_at": "2026-03-24T09:01:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3434573766,
+      "number": 917,
+      "state": "closed",
+      "title": "local variable tf2 no longer shadows the tf2:: (backport #903)",
+      "created_at": "2026-03-23T15:14:36Z",
+      "closed_at": "2026-03-24T09:01:03Z",
+      "merged_at": "2026-03-24T09:01:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3434573250,
+      "number": 916,
+      "state": "closed",
+      "title": "local variable tf2 no longer shadows the tf2:: (backport #903)",
+      "created_at": "2026-03-23T15:14:29Z",
+      "closed_at": "2026-03-24T09:00:56Z",
+      "merged_at": "2026-03-24T09:00:56Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3432916052,
+      "number": 915,
+      "state": "closed",
+      "title": "prevent AttributeError when static_only=true (backport #906)",
+      "created_at": "2026-03-23T09:10:08Z",
+      "closed_at": "2026-03-24T09:03:18Z",
+      "merged_at": "2026-03-24T09:03:18Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3432915250,
+      "number": 914,
+      "state": "closed",
+      "title": "prevent AttributeError when static_only=true (backport #906)",
+      "created_at": "2026-03-23T09:09:58Z",
+      "closed_at": "2026-03-24T14:46:33Z",
+      "merged_at": "2026-03-24T14:46:33Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3432914928,
+      "number": 913,
+      "state": "closed",
+      "title": "prevent AttributeError when static_only=true (backport #906)",
+      "created_at": "2026-03-23T09:09:52Z",
+      "closed_at": "2026-03-23T19:37:31Z",
+      "merged_at": "2026-03-23T19:37:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3432909223,
+      "number": 912,
+      "state": "closed",
+      "title": "fixed typo in buffer.py (backport #905)",
+      "created_at": "2026-03-23T09:08:35Z",
+      "closed_at": "2026-03-23T12:45:58Z",
+      "merged_at": "2026-03-23T12:45:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3432908922,
+      "number": 911,
+      "state": "closed",
+      "title": "fixed typo in buffer.py (backport #905)",
+      "created_at": "2026-03-23T09:08:30Z",
+      "closed_at": "2026-03-23T11:45:03Z",
+      "merged_at": "2026-03-23T11:45:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3432908497,
+      "number": 910,
+      "state": "closed",
+      "title": "fixed typo in buffer.py (backport #905)",
+      "created_at": "2026-03-23T09:08:25Z",
+      "closed_at": "2026-03-23T11:45:01Z",
+      "merged_at": "2026-03-23T11:45:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3430350860,
+      "number": 909,
+      "state": "closed",
+      "title": "fix: doTransform of VelocityStamped added input vector after transform",
+      "created_at": "2026-03-22T08:22:01Z",
+      "closed_at": "2026-03-24T09:02:21Z",
+      "merged_at": "2026-03-24T09:02:21Z",
+      "user": "cramke"
+    },
+    {
+      "id": 3429135975,
+      "number": 908,
+      "state": "closed",
+      "title": "Fix StaticCache::getData() returning true on empty cache",
+      "created_at": "2026-03-21T18:57:08Z",
+      "closed_at": "2026-03-24T09:01:29Z",
+      "merged_at": "2026-03-24T09:01:29Z",
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3427026070,
+      "number": 907,
+      "state": "closed",
+      "title": "Use new ROSIDL aggregate CMake target",
+      "created_at": "2026-03-20T22:10:50Z",
+      "closed_at": "2026-03-24T09:00:17Z",
+      "merged_at": "2026-03-24T09:00:17Z",
+      "user": "emersonknapp"
+    },
+    {
+      "id": 3425770159,
+      "number": 906,
+      "state": "closed",
+      "title": "prevent AttributeError when static_only=true",
+      "created_at": "2026-03-20T16:24:54Z",
+      "closed_at": "2026-03-23T09:08:05Z",
+      "merged_at": "2026-03-23T09:08:05Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3425741046,
+      "number": 905,
+      "state": "closed",
+      "title": "fixed typo in buffer.py",
+      "created_at": "2026-03-20T16:16:58Z",
+      "closed_at": "2026-03-23T09:07:39Z",
+      "merged_at": "2026-03-23T09:07:39Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3425314058,
+      "number": 904,
+      "state": "closed",
+      "title": "Replaced char* with std::string",
+      "created_at": "2026-03-20T14:36:13Z",
+      "closed_at": "2026-03-23T15:13:15Z",
+      "merged_at": "2026-03-23T15:13:15Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3425288592,
+      "number": 903,
+      "state": "closed",
+      "title": "local variable tf2 no longer shadows the tf2::",
+      "created_at": "2026-03-20T14:31:09Z",
+      "closed_at": "2026-03-23T15:14:00Z",
+      "merged_at": "2026-03-23T15:14:00Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3425271713,
+      "number": 902,
+      "state": "closed",
+      "title": "Fix CPP style in tf2",
+      "created_at": "2026-03-20T14:27:49Z",
+      "closed_at": "2026-03-23T19:37:58Z",
+      "merged_at": "2026-03-23T19:37:58Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3425227732,
+      "number": 901,
+      "state": "closed",
+      "title": "Replacing with clean index-based iteration and avoid division by zero",
+      "created_at": "2026-03-20T14:19:25Z",
+      "closed_at": "2026-04-01T14:36:54Z",
+      "merged_at": "2026-04-01T14:36:54Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3417009105,
+      "number": 900,
+      "state": "closed",
+      "title": "tf2: backport error code handling to humble",
+      "created_at": "2026-03-18T21:18:03Z",
+      "closed_at": "2026-03-18T21:22:21Z",
+      "merged_at": "2026-03-18T21:22:21Z",
+      "user": "selimrecep"
+    },
+    {
+      "id": 3416142826,
+      "number": 899,
+      "state": "closed",
+      "title": "Fix misleading extrapolation time in buffer_core (#832) (backport #896)",
+      "created_at": "2026-03-18T17:35:32Z",
+      "closed_at": "2026-03-19T15:50:15Z",
+      "merged_at": "2026-03-19T15:50:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3416142309,
+      "number": 898,
+      "state": "closed",
+      "title": "Fix misleading extrapolation time in buffer_core (#832) (backport #896)",
+      "created_at": "2026-03-18T17:35:26Z",
+      "closed_at": "2026-03-18T20:43:37Z",
+      "merged_at": "2026-03-18T20:43:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3416141976,
+      "number": 897,
+      "state": "closed",
+      "title": "Fix misleading extrapolation time in buffer_core (#832) (backport #896)",
+      "created_at": "2026-03-18T17:35:21Z",
+      "closed_at": "2026-03-19T07:58:45Z",
+      "merged_at": "2026-03-19T07:58:45Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3316841266,
+      "number": 896,
+      "state": "closed",
+      "title": "Fix misleading extrapolation time in buffer_core (#832)",
+      "created_at": "2026-02-23T16:53:51Z",
+      "closed_at": "2026-03-18T17:02:16Z",
+      "merged_at": "2026-03-18T17:02:16Z",
       "user": "selimrecep"
     },
     {
@@ -31,10 +971,10 @@
     {
       "id": 3184764923,
       "number": 893,
-      "state": "open",
+      "state": "closed",
       "title": "switch to list from tuple",
       "created_at": "2026-01-17T23:59:11Z",
-      "closed_at": null,
+      "closed_at": "2026-02-25T05:53:21Z",
       "merged_at": null,
       "user": "InvincibleRMC"
     },
@@ -556,7 +1496,7 @@
       "created_at": "2025-10-29T08:15:46Z",
       "closed_at": "2025-11-04T14:40:48Z",
       "merged_at": null,
-      "user": "Omega3395"
+      "user": "albgcln"
     },
     {
       "id": 2937637308,
@@ -806,7 +1746,7 @@
       "created_at": "2025-06-30T12:21:44Z",
       "closed_at": "2025-07-02T07:28:02Z",
       "merged_at": "2025-07-02T07:28:02Z",
-      "user": "Omega3395"
+      "user": "albgcln"
     },
     {
       "id": 2628475444,
@@ -816,7 +1756,7 @@
       "created_at": "2025-06-30T10:26:44Z",
       "closed_at": "2025-06-30T11:58:52Z",
       "merged_at": null,
-      "user": "Omega3395"
+      "user": "albgcln"
     },
     {
       "id": 2601990952,
@@ -2316,7 +3256,7 @@
       "created_at": "2023-03-29T14:18:56Z",
       "closed_at": "2023-07-17T13:54:56Z",
       "merged_at": "2023-07-17T13:54:56Z",
-      "user": "vineet131"
+      "user": "oss-vineet"
     },
     {
       "id": 1287811231,
@@ -3346,7 +4286,7 @@
       "created_at": "2021-09-05T13:52:22Z",
       "closed_at": "2021-09-27T17:55:55Z",
       "merged_at": "2021-09-27T17:55:55Z",
-      "user": "vineet131"
+      "user": "oss-vineet"
     },
     {
       "id": 726585326,

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:46:17Z",
+    "fetched_at": "2026-09-24T14:52:03Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "tier4",
-    "repo": "caret_analyze_cpp_impl"
+    "repo": "caret_analyze_cpp_impl",
+    "refreshed_at": "2026-09-24T14:52:03Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -820,6 +822,66 @@
           "raw_url": "https://github.com/tier4/caret_analyze_cpp_impl/raw/f307858a2caafb9cf3a2b0ea007428265fa35a51/CPPLINT.cfg",
           "contents_url": "https://api.github.com/repos/tier4/caret_analyze_cpp_impl/contents/CPPLINT.cfg?ref=f307858a2caafb9cf3a2b0ea007428265fa35a51",
           "patch": "@@ -0,0 +1,14 @@\n+# Modified from https://github.com/ament/ament_lint/blob/ebd524bb9973d5ec1dc48a670ce54f958a5a0243/ament_cpplint/ament_cpplint/main.py#L64-L120\n+set noparent\n+linelength=100\n+includeorder=standardcfirst\n+filter=-build/c++11               # we do allow C++11\n+filter=-build/namespaces_literals # we allow using namespace for literals\n+filter=-runtime/references        # we consider passing non-const references to be ok\n+filter=-whitespace/braces         # we wrap open curly braces for namespaces, classes and functions\n+filter=-whitespace/indent         # we don't indent keywords like public, protected and private with one space\n+filter=-whitespace/parens         # we allow closing parenthesis to be on the next line\n+filter=-whitespace/semicolon      # we allow the developer to decide about whitespace after a semicolon\n+filter=-build/header_guard        # we automatically fix the names of header guards using pre-commit\n+filter=-build/include_order       # we use the custom include order\n+filter=-build/include_subdir      # we allow the style of \"foo.hpp\""
+        }
+      ]
+    },
+    {
+      "author": "ver033",
+      "date": "2022-09-12T23:25:08Z",
+      "sha": "b01bf790354f637fdb9960c85f5d8d2d67abc93b",
+      "message": "fix(word): typo error (#25)\n\nSigned-off-by: Bo Peng <82485734+bopeng-saitama@users.noreply.github.com>\r\n\r\nSigned-off-by: Bo Peng <82485734+bopeng-saitama@users.noreply.github.com>",
+      "files_changed": 4,
+      "additions": 23,
+      "deletions": 23,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "711203e0b6ff703d3f9f456e01ec25fad8521f2a",
+          "filename": "CARET_analyze_cpp_impl/include/caret_analyze_cpp_impl/records_base.hpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/tier4/caret_analyze_cpp_impl/blob/b01bf790354f637fdb9960c85f5d8d2d67abc93b/CARET_analyze_cpp_impl%2Finclude%2Fcaret_analyze_cpp_impl%2Frecords_base.hpp",
+          "raw_url": "https://github.com/tier4/caret_analyze_cpp_impl/raw/b01bf790354f637fdb9960c85f5d8d2d67abc93b/CARET_analyze_cpp_impl%2Finclude%2Fcaret_analyze_cpp_impl%2Frecords_base.hpp",
+          "contents_url": "https://api.github.com/repos/tier4/caret_analyze_cpp_impl/contents/CARET_analyze_cpp_impl%2Finclude%2Fcaret_analyze_cpp_impl%2Frecords_base.hpp?ref=b01bf790354f637fdb9960c85f5d8d2d67abc93b",
+          "patch": "@@ -87,7 +87,7 @@ class RecordsBase\n     std::string progress_label = \"\"\n   );\n \n-  std::unique_ptr<RecordsBase> merge_sequencial(\n+  std::unique_ptr<RecordsBase> merge_sequential(\n     const RecordsBase & right_records,\n     std::string left_stamp_key,\n     std::string right_stamp_key,\n@@ -97,7 +97,7 @@ class RecordsBase\n     std::string how,\n     std::string progress_label = \"\");\n \n-  std::unique_ptr<RecordsBase> merge_sequencial_for_addr_track(\n+  std::unique_ptr<RecordsBase> merge_sequential_for_addr_track(\n     std::string source_stamp_key,\n     std::string source_key,\n     const RecordsBase & copy_records,"
+        },
+        {
+          "sha": "c4e7dca4ad69ffe5d0fa25bb3bd27ba2cadf9049",
+          "filename": "CARET_analyze_cpp_impl/src/merge_sample.cpp",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 16,
+          "changes": 32,
+          "blob_url": "https://github.com/tier4/caret_analyze_cpp_impl/blob/b01bf790354f637fdb9960c85f5d8d2d67abc93b/CARET_analyze_cpp_impl%2Fsrc%2Fmerge_sample.cpp",
+          "raw_url": "https://github.com/tier4/caret_analyze_cpp_impl/raw/b01bf790354f637fdb9960c85f5d8d2d67abc93b/CARET_analyze_cpp_impl%2Fsrc%2Fmerge_sample.cpp",
+          "contents_url": "https://api.github.com/repos/tier4/caret_analyze_cpp_impl/contents/CARET_analyze_cpp_impl%2Fsrc%2Fmerge_sample.cpp?ref=b01bf790354f637fdb9960c85f5d8d2d67abc93b",
+          "patch": "@@ -20,10 +20,10 @@\n void print_records(const RecordsBase & records);\n void run_merge(std::string how);\n void run_merge_with_drop(std::string how);\n-void run_merge_sequencial_for_addr_track();\n-void run_merge_sequencial_with_key(std::string how);\n-void run_merge_sequencial_with_loss(std::string how);\n-void run_merge_sequencial_without_key(std::string how);\n+void run_merge_sequential_for_addr_track();\n+void run_merge_sequential_with_key(std::string how);\n+void run_merge_sequential_with_loss(std::string how);\n+void run_merge_sequential_without_key(std::string how);\n \n int main(int argc, char ** argvs)\n {\n@@ -39,11 +39,11 @@ int main(int argc, char ** argvs)\n   // run_merge_with_drop(\"right\");\n   // run_merge_with_drop(\"outer\");\n \n-  // run_merge_sequencial_for_addr_track();\n+  // run_merge_sequential_for_addr_track();\n \n-  // run_merge_sequencial_with_key(\"inner\");\n-  // run_merge_sequencial_without_key(\"inner\");\n-  // run_merge_sequencial_with_loss(\"inner\");\n+  // run_merge_sequential_with_key(\"inner\");\n+  // run_merge_sequential_without_key(\"inner\");\n+  // run_merge_sequential_with_loss(\"inner\");\n   return 0;\n }\n \n@@ -122,7 +122,7 @@ void run_merge_with_drop(std::string how)\n   print_records(*merged_records);\n }\n \n-void run_merge_sequencial_for_addr_track()\n+void run_merge_sequential_for_addr_track()\n {\n   RecordsVectorImpl source_records;\n   source_records.append(Record({{\"source_addr\", 1}, {\"source_stamp\", 0}}));\n@@ -143,7 +143,7 @@ void run_merge_sequencial_for_addr_track()\n   sink_records.append(Record({{\"sink_addr\", 13}, {\"sink_stamp\", 24}}));\n   sink_records.append(Record({{\"sink_addr\", 3}, {\"sink_stamp\", 25}}));\n \n-  auto merged_records = source_records.merge_sequencial_for_addr_track(\n+  auto merged_records = source_records.merge_sequential_for_addr_track(\n     \"source_stamp\",\n     \"source_addr\",\n     copy_records,\n@@ -158,7 +158,7 @@ void run_merge_sequencial_for_addr_track()\n   print_records(*merged_records);\n }\n \n-void run_merge_sequencial_with_key(std::string how)\n+void run_merge_sequential_with_key(std::string how)\n {\n   RecordsVectorImpl left_records;\n   left_records.append(Record({{\"key\", 1}, {\"stamp\", 0}}));\n@@ -172,15 +172,15 @@ void run_merge_sequencial_with_key(std::string how)\n   right_records.append(Record({{\"key\", 1}, {\"sub_stamp\", 4}}));\n   right_records.append(Record({{\"key\", 2}, {\"sub_stamp\", 5}}));\n \n-  auto merged_records = left_records.merge_sequencial(\n+  auto merged_records = left_records.merge_sequential(\n     right_records, \"stamp\", \"sub_stamp\", \"key\",\n     \"key\", {\"key\", \"stamp\", \"sub_stamp\"},\n     how);\n \n   print_records(*merged_records);\n }\n \n-void run_merge_sequencial_without_key(std::string how)\n+void run_merge_sequential_without_key(std::string how)\n {\n   RecordsVectorImpl left_records;\n   left_records.append(Record({{\"stamp\", 0}}));\n@@ -194,15 +194,15 @@ void run_merge_sequencial_without_key(std::string how)\n   right_records.append(Record({{\"sub_stamp\", 6}}));\n   right_records.append(Record({{\"sub_stamp\", 7}}));\n \n-  auto merged_records = left_records.merge_sequencial(\n+  auto merged_records = left_records.merge_sequential(\n     right_records, \"stamp\", \"sub_stamp\",\n     \"\", \"\", {\"stamp\", \"sub_stamp\"}, how);\n \n   print_records(*merged_records);\n }\n \n \n-void run_merge_sequencial_with_loss(std::string how)\n+void run_merge_sequential_with_loss(std::string how)\n {\n   RecordsVectorImpl left_records;\n   left_records.append(Record({{\"other_stamp\", 4}, {\"stamp\", 1}, {\"value\", 1}}));\n@@ -216,7 +216,7 @@ void run_merge_sequencial_with_loss(std::string how)\n   right_records.append(Record({{\"other_stamp_\", 10}}));\n   right_records.append(Record({{\"other_stamp_\", 14}}));\n \n-  auto merged_records = left_records.merge_sequencial(\n+  auto merged_records = left_records.merge_sequential(\n     right_records, \"stamp\", \"sub_stamp\", \"value\", \"value\",\n     {\"other_stamp\", \"stamp\", \"value\", \"other_stamp_\"},\n     how);"
+        },
+        {
+          "sha": "04a755aee3d96e3e496c68754a9eeaf333e4edea",
+          "filename": "CARET_analyze_cpp_impl/src/pybind.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "blob_url": "https://github.com/tier4/caret_analyze_cpp_impl/blob/b01bf790354f637fdb9960c85f5d8d2d67abc93b/CARET_analyze_cpp_impl%2Fsrc%2Fpybind.cpp",
+          "raw_url": "https://github.com/tier4/caret_analyze_cpp_impl/raw/b01bf790354f637fdb9960c85f5d8d2d67abc93b/CARET_analyze_cpp_impl%2Fsrc%2Fpybind.cpp",
+          "contents_url": "https://api.github.com/repos/tier4/caret_analyze_cpp_impl/contents/CARET_analyze_cpp_impl%2Fsrc%2Fpybind.cpp?ref=b01bf790354f637fdb9960c85f5d8d2d67abc93b",
+          "patch": "@@ -125,14 +125,14 @@ PYBIND11_MODULE(record_cpp_impl, m) {\n     \"merge\", &RecordsBase::merge,\n     py::call_guard<py::scoped_ostream_redirect, py::scoped_estream_redirect>())\n   .def(\n-    \"merge_sequencial\", &RecordsBase::merge_sequencial,\n+    \"merge_sequential\", &RecordsBase::merge_sequential,\n     py::call_guard<py::scoped_ostream_redirect, py::scoped_estream_redirect>())\n   .def(\n     \"bind_drop_as_delay\", &RecordsBase::bind_drop_as_delay,\n     py::call_guard<py::scoped_ostream_redirect, py::scoped_estream_redirect>())\n   .def(\n-    \"merge_sequencial_for_addr_track\",\n-    &RecordsBase::merge_sequencial_for_addr_track,\n+    \"merge_sequential_for_addr_track\",\n+    &RecordsBase::merge_sequential_for_addr_track,\n     py::call_guard<py::scoped_ostream_redirect, py::scoped_estream_redirect>())\n   .def(\n     \"groupby\","
+        },
+        {
+          "sha": "863f5625e3f954e22fbf1ab88b1b9aa6b370c421",
+          "filename": "CARET_analyze_cpp_impl/src/records_base.cpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/tier4/caret_analyze_cpp_impl/blob/b01bf790354f637fdb9960c85f5d8d2d67abc93b/CARET_analyze_cpp_impl%2Fsrc%2Frecords_base.cpp",
+          "raw_url": "https://github.com/tier4/caret_analyze_cpp_impl/raw/b01bf790354f637fdb9960c85f5d8d2d67abc93b/CARET_analyze_cpp_impl%2Fsrc%2Frecords_base.cpp",
+          "contents_url": "https://api.github.com/repos/tier4/caret_analyze_cpp_impl/contents/CARET_analyze_cpp_impl%2Fsrc%2Frecords_base.cpp?ref=b01bf790354f637fdb9960c85f5d8d2d67abc93b",
+          "patch": "@@ -356,7 +356,7 @@ std::unique_ptr<RecordsBase> RecordsBase::merge(\n }\n \n \n-std::unique_ptr<RecordsBase> RecordsBase::merge_sequencial(\n+std::unique_ptr<RecordsBase> RecordsBase::merge_sequential(\n   const RecordsBase & right_records,\n   std::string left_stamp_key,\n   std::string right_stamp_key,\n@@ -566,7 +566,7 @@ void RecordsBase::reindex(std::vector<std::string> columns)\n   set_columns(columns);\n }\n \n-std::unique_ptr<RecordsBase> RecordsBase::merge_sequencial_for_addr_track(\n+std::unique_ptr<RecordsBase> RecordsBase::merge_sequential_for_addr_track(\n   std::string source_stamp_key,\n   std::string source_key,\n   const RecordsBase & copy_records,"
         }
       ]
     }

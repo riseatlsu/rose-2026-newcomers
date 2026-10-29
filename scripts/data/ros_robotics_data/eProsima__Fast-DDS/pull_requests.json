@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T19:42:13Z",
+    "fetched_at": "2026-10-12T15:18:15Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "eProsima",
@@ -9,33 +9,1843 @@
   },
   "data": [
     {
-      "id": 3324647032,
-      "number": 6320,
+      "id": 4801813088,
+      "number": 6568,
       "state": "open",
-      "title": "Add context to type support operations",
-      "created_at": "2026-02-25T09:20:26Z",
+      "title": "Warn when receiver locator mutation succeeds",
+      "created_at": "2026-10-09T14:30:06Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "devinhuang2001"
+    },
+    {
+      "id": 4799768286,
+      "number": 6566,
+      "state": "open",
+      "title": "Update fastcdr to 2.3.7",
+      "created_at": "2026-10-09T11:26:41Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ZakariaTalbi"
+    },
+    {
+      "id": 4782562294,
+      "number": 6565,
+      "state": "closed",
+      "title": "Fix volatile reader desync after initial positioning GAP (backport #6542) (backport #6544)",
+      "created_at": "2026-10-08T06:04:51Z",
+      "closed_at": "2026-10-08T14:48:11Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4745960742,
+      "number": 6564,
+      "state": "open",
+      "title": "Optimize unittest build",
+      "created_at": "2026-10-05T13:52:40Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4729100391,
+      "number": 6563,
+      "state": "open",
+      "title": "UDPTransportInterface: normalize timeval tv_sec and tv_usec for SO_SNDTIMEO",
+      "created_at": "2026-10-03T19:24:58Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tyagiquamar"
+    },
+    {
+      "id": 4722003162,
+      "number": 6562,
+      "state": "open",
+      "title": "FlowControllerImpl: use RecursiveTimedMutex for mutex_ to prevent self-deadlock",
+      "created_at": "2026-10-02T22:11:14Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tyagiquamar"
+    },
+    {
+      "id": 4714876941,
+      "number": 6561,
+      "state": "closed",
+      "title": "Fix GAP messages are not sent when there is no Reader requesting the DATA (backport #6181) (backport #6198)",
+      "created_at": "2026-10-02T09:29:59Z",
+      "closed_at": "2026-10-05T06:15:48Z",
+      "merged_at": "2026-10-05T06:15:48Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4684576750,
+      "number": 6559,
+      "state": "open",
+      "title": "Avoid a 333 ms wait when opening a healthy shared memory port",
+      "created_at": "2026-09-30T01:31:08Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Quchaosheng"
+    },
+    {
+      "id": 4684333547,
+      "number": 6558,
+      "state": "open",
+      "title": "Fix UDP send timeout for durations of one second or longer",
+      "created_at": "2026-09-30T00:53:53Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Quchaosheng"
+    },
+    {
+      "id": 4684256543,
+      "number": 6557,
+      "state": "open",
+      "title": "Fix a race that lets the payload pool registry hand out a null pool",
+      "created_at": "2026-09-30T00:41:07Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Quchaosheng"
+    },
+    {
+      "id": 4678766862,
+      "number": 6556,
+      "state": "closed",
+      "title": "Set max ASIO buffers based on IOV_MAX (backport #6554)",
+      "created_at": "2026-09-29T14:52:46Z",
+      "closed_at": "2026-09-30T06:58:12Z",
+      "merged_at": "2026-09-30T06:58:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4675123933,
+      "number": 6555,
+      "state": "open",
+      "title": "add foonathan_memory to 3rdparty, no need to install first",
+      "created_at": "2026-09-29T09:16:14Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "BestUO"
+    },
+    {
+      "id": 4664401046,
+      "number": 6554,
+      "state": "closed",
+      "title": "Set max ASIO buffers based on IOV_MAX",
+      "created_at": "2026-09-28T13:34:23Z",
+      "closed_at": "2026-09-29T14:52:31Z",
+      "merged_at": "2026-09-29T14:52:31Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4654254152,
+      "number": 6552,
+      "state": "open",
+      "title": "Validate key material length when deserializing crypto tokens",
+      "created_at": "2026-09-27T13:51:34Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Alearner12"
+    },
+    {
+      "id": 4636746997,
+      "number": 6550,
+      "state": "closed",
+      "title": "[25658] Custom security policy",
+      "created_at": "2026-09-25T10:06:33Z",
+      "closed_at": "2026-09-30T09:46:45Z",
+      "merged_at": "2026-09-30T09:46:45Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 4623032206,
+      "number": 6549,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in package.xml license tag (backport #6546)",
+      "created_at": "2026-09-24T07:37:28Z",
+      "closed_at": "2026-09-24T07:48:01Z",
+      "merged_at": "2026-09-24T07:48:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4623031359,
+      "number": 6548,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in package.xml license tag (backport #6546)",
+      "created_at": "2026-09-24T07:37:22Z",
+      "closed_at": "2026-09-24T07:47:17Z",
+      "merged_at": "2026-09-24T07:47:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4623030728,
+      "number": 6547,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in package.xml license tag (backport #6546)",
+      "created_at": "2026-09-24T07:37:17Z",
+      "closed_at": "2026-09-24T07:45:24Z",
+      "merged_at": "2026-09-24T07:45:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4622506595,
+      "number": 6546,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in package.xml license tag",
+      "created_at": "2026-09-24T06:38:55Z",
+      "closed_at": "2026-09-24T07:36:46Z",
+      "merged_at": "2026-09-24T07:36:46Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 4610600984,
+      "number": 6545,
+      "state": "closed",
+      "title": "Fix volatile reader desync after initial positioning GAP (backport #6542)",
+      "created_at": "2026-09-23T06:46:20Z",
+      "closed_at": "2026-10-02T10:01:19Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4610599851,
+      "number": 6544,
+      "state": "closed",
+      "title": "Fix volatile reader desync after initial positioning GAP (backport #6542)",
+      "created_at": "2026-09-23T06:46:12Z",
+      "closed_at": "2026-10-08T06:04:36Z",
+      "merged_at": "2026-10-08T06:04:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4610599077,
+      "number": 6543,
+      "state": "closed",
+      "title": "Fix volatile reader desync after initial positioning GAP (backport #6542)",
+      "created_at": "2026-09-23T06:46:06Z",
+      "closed_at": "2026-10-05T10:40:00Z",
+      "merged_at": "2026-10-05T10:40:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4603708859,
+      "number": 6542,
+      "state": "closed",
+      "title": "Fix volatile reader desync after initial positioning GAP",
+      "created_at": "2026-09-22T15:10:48Z",
+      "closed_at": "2026-09-23T06:45:38Z",
+      "merged_at": "2026-09-23T06:45:37Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4592657359,
+      "number": 6541,
+      "state": "closed",
+      "title": "[25659] Fix leak in UDP when opening input channels (backport #6540)",
+      "created_at": "2026-09-21T14:32:18Z",
+      "closed_at": "2026-10-01T06:00:06Z",
+      "merged_at": "2026-10-01T06:00:06Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4588733711,
+      "number": 6540,
+      "state": "closed",
+      "title": "[25659] Fix leak in UDP when opening input channels",
+      "created_at": "2026-09-21T06:49:02Z",
+      "closed_at": "2026-09-21T14:31:30Z",
+      "merged_at": "2026-09-21T14:31:30Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4565808348,
+      "number": 6538,
+      "state": "open",
+      "title": "[25633] Avoid using `latency_data_in_` when using loans in LatencyTestPublisher (backport #6536)",
+      "created_at": "2026-09-18T05:42:50Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4559375837,
+      "number": 6536,
+      "state": "closed",
+      "title": "[25633] Avoid using `latency_data_in_` when using loans in LatencyTestPublisher",
+      "created_at": "2026-09-17T14:07:43Z",
+      "closed_at": "2026-09-18T05:42:29Z",
+      "merged_at": "2026-09-18T05:42:29Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 4526670462,
+      "number": 6534,
+      "state": "open",
+      "title": "Fix default history depth in examples",
+      "created_at": "2026-09-14T13:06:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "raulojeda22"
+    },
+    {
+      "id": 4493923977,
+      "number": 6533,
+      "state": "closed",
+      "title": "Enable UBSan in nightlies",
+      "created_at": "2026-09-10T09:00:54Z",
+      "closed_at": "2026-09-10T09:14:39Z",
+      "merged_at": "2026-09-10T09:14:39Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4485270221,
+      "number": 6532,
+      "state": "closed",
+      "title": "[25633] Fix SEGV in latency test (backport #6531)",
+      "created_at": "2026-09-09T13:10:38Z",
+      "closed_at": "2026-09-15T06:52:52Z",
+      "merged_at": "2026-09-15T06:52:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4482137320,
+      "number": 6531,
+      "state": "closed",
+      "title": "[25633] Fix SEGV in latency test",
+      "created_at": "2026-09-09T07:05:15Z",
+      "closed_at": "2026-09-09T13:09:29Z",
+      "merged_at": "2026-09-09T13:09:29Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 4475383157,
+      "number": 6530,
+      "state": "open",
+      "title": "Fix array declarations in IDL serialization",
+      "created_at": "2026-09-08T14:38:01Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "vpfkfl753"
+    },
+    {
+      "id": 4471650655,
+      "number": 6529,
+      "state": "closed",
+      "title": "[24173] Update with v2.14.7",
+      "created_at": "2026-09-08T07:35:57Z",
+      "closed_at": "2026-09-08T08:09:15Z",
+      "merged_at": "2026-09-08T08:09:15Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4455251194,
+      "number": 6527,
+      "state": "open",
+      "title": "Forward arguments in ResourceLimitedVector::emplace_back",
+      "created_at": "2026-09-06T08:16:47Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "MaxFreedomPollard"
+    },
+    {
+      "id": 4433454906,
+      "number": 6525,
+      "state": "open",
+      "title": "OSS-Fuzz: Add new fuzzer and corpora targets content filter",
+      "created_at": "2026-09-03T13:36:04Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "arthurscchan"
+    },
+    {
+      "id": 4429747093,
+      "number": 6523,
+      "state": "open",
+      "title": "Fix build of docs after HTML refactor (backport #6521)",
+      "created_at": "2026-09-03T06:06:21Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4429399358,
+      "number": 6522,
+      "state": "closed",
+      "title": "Fix Docs after HTML zip refactor",
+      "created_at": "2026-09-03T05:09:09Z",
+      "closed_at": "2026-09-03T09:51:34Z",
+      "merged_at": "2026-09-03T09:51:34Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4423669708,
+      "number": 6521,
+      "state": "closed",
+      "title": "Fix build of docs after HTML refactor",
+      "created_at": "2026-09-02T15:07:42Z",
+      "closed_at": "2026-09-03T06:05:13Z",
+      "merged_at": "2026-09-03T06:05:13Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4412840842,
+      "number": 6520,
+      "state": "closed",
+      "title": "[24173] Bump version to 2.14.7",
+      "created_at": "2026-09-01T13:53:37Z",
+      "closed_at": "2026-09-02T14:20:09Z",
+      "merged_at": "2026-09-02T14:20:09Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4410053006,
+      "number": 6519,
+      "state": "closed",
+      "title": "Refs #24173: Update Fast CDR submodule",
+      "created_at": "2026-09-01T08:07:04Z",
+      "closed_at": "2026-09-01T13:52:32Z",
+      "merged_at": "2026-09-01T13:52:31Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4395915024,
+      "number": 6518,
+      "state": "open",
+      "title": "TypeLookupRequestListener: sanitize remote continuation point before advancing iterator",
+      "created_at": "2026-08-30T13:08:57Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "liuqingman"
+    },
+    {
+      "id": 4382755847,
+      "number": 6515,
+      "state": "closed",
+      "title": "[24173] Regenerate types with Fast DDS Gen 3.3.3",
+      "created_at": "2026-08-28T07:41:45Z",
+      "closed_at": "2026-09-01T05:24:11Z",
+      "merged_at": "2026-09-01T05:24:11Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4335389781,
+      "number": 6511,
+      "state": "open",
+      "title": "Guard matched-status counters with the endpoint mutex",
+      "created_at": "2026-08-21T21:34:50Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 4335125858,
+      "number": 6510,
+      "state": "open",
+      "title": "Detach conditions from WaitSets before the vtable is rewritten",
+      "created_at": "2026-08-21T20:45:14Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 4278863271,
+      "number": 6508,
+      "state": "closed",
+      "title": "[25560] Fix shared-memory segment crash on port open (backport #6503)",
+      "created_at": "2026-08-14T10:06:17Z",
+      "closed_at": "2026-10-08T18:10:24Z",
+      "merged_at": "2026-10-08T18:10:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4278861851,
+      "number": 6507,
+      "state": "closed",
+      "title": "[25560] Fix shared-memory segment crash on port open (backport #6503)",
+      "created_at": "2026-08-14T10:06:07Z",
+      "closed_at": "2026-08-19T06:14:09Z",
+      "merged_at": "2026-08-19T06:14:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4278860403,
+      "number": 6506,
+      "state": "closed",
+      "title": "[25560] Fix shared-memory segment crash on port open (backport #6503)",
+      "created_at": "2026-08-14T10:05:58Z",
+      "closed_at": "2026-09-09T13:46:20Z",
+      "merged_at": "2026-09-09T13:46:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4251630873,
+      "number": 6505,
+      "state": "closed",
+      "title": "[25557] Renaming Fast DDS Monitor to DDS Monitor",
+      "created_at": "2026-08-11T08:49:50Z",
+      "closed_at": "2026-08-13T06:31:29Z",
+      "merged_at": "2026-08-13T06:31:29Z",
+      "user": "zesk1999"
+    },
+    {
+      "id": 4250941255,
+      "number": 6504,
+      "state": "closed",
+      "title": "[25557] Renaming Fast DDS Monitor to DDS Monitor",
+      "created_at": "2026-08-11T06:57:39Z",
+      "closed_at": "2026-08-11T08:49:56Z",
+      "merged_at": null,
+      "user": "zesk1999"
+    },
+    {
+      "id": 4248935239,
+      "number": 6503,
+      "state": "closed",
+      "title": "[25560] Fix shared-memory segment crash on port open",
+      "created_at": "2026-08-10T23:18:09Z",
+      "closed_at": "2026-08-14T10:05:02Z",
+      "merged_at": "2026-08-14T10:05:02Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4210749741,
+      "number": 6499,
+      "state": "closed",
+      "title": "[24507] Account for padding when protecting payloads with GMAC only (backport #6498)",
+      "created_at": "2026-08-05T08:58:52Z",
+      "closed_at": "2026-09-09T13:45:23Z",
+      "merged_at": "2026-09-09T13:45:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4203345193,
+      "number": 6498,
+      "state": "closed",
+      "title": "[24507] Account for padding when protecting payloads with GMAC only",
+      "created_at": "2026-08-04T12:30:34Z",
+      "closed_at": "2026-08-05T08:57:49Z",
+      "merged_at": "2026-08-05T08:57:49Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 4202542516,
+      "number": 6497,
+      "state": "open",
+      "title": "Fix SharedMem self-deadlock in blocked-processing recovery",
+      "created_at": "2026-08-04T10:44:08Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "zacheryasc"
+    },
+    {
+      "id": 4167427048,
+      "number": 6496,
+      "state": "closed",
+      "title": "[23986] Fix handling of InstanceHandle use cases (backport #6194)",
+      "created_at": "2026-07-30T07:45:15Z",
+      "closed_at": "2026-07-30T07:46:30Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4167425586,
+      "number": 6495,
+      "state": "closed",
+      "title": "[23986] Fix handling of InstanceHandle use cases (backport #6194)",
+      "created_at": "2026-07-30T07:45:03Z",
+      "closed_at": "2026-07-30T07:46:15Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4167388469,
+      "number": 6494,
+      "state": "closed",
+      "title": "[25538] Fix datasharing infinite loop (backport #6490)",
+      "created_at": "2026-07-30T07:38:49Z",
+      "closed_at": "2026-07-31T05:54:43Z",
+      "merged_at": "2026-07-31T05:54:43Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4167387422,
+      "number": 6493,
+      "state": "closed",
+      "title": "[25538] Fix datasharing infinite loop (backport #6490)",
+      "created_at": "2026-07-30T07:38:38Z",
+      "closed_at": "2026-07-31T05:55:14Z",
+      "merged_at": "2026-07-31T05:55:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4159725396,
+      "number": 6490,
+      "state": "closed",
+      "title": "[25538] Fix datasharing infinite loop",
+      "created_at": "2026-07-29T10:56:21Z",
+      "closed_at": "2026-07-30T07:38:00Z",
+      "merged_at": "2026-07-30T07:38:00Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 4114733488,
+      "number": 6487,
+      "state": "open",
+      "title": "Fix FTBFS against OpenSSL 4.0",
+      "created_at": "2026-07-23T07:56:36Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "amrelsh"
+    },
+    {
+      "id": 4106905407,
+      "number": 6486,
+      "state": "closed",
+      "title": "[24261] Update Release Support with v3.2.5 & v2.6.12",
+      "created_at": "2026-07-22T09:29:23Z",
+      "closed_at": "2026-07-31T05:55:53Z",
+      "merged_at": "2026-07-31T05:55:53Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4100460367,
+      "number": 6483,
+      "state": "closed",
+      "title": "[24005] Bump version to 2.6.12",
+      "created_at": "2026-07-21T14:26:00Z",
+      "closed_at": "2026-07-22T12:32:41Z",
+      "merged_at": "2026-07-22T12:32:41Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4097404229,
+      "number": 6482,
+      "state": "closed",
+      "title": "[24261] Bump version to 3.2.5",
+      "created_at": "2026-07-21T07:15:32Z",
+      "closed_at": "2026-07-21T12:30:11Z",
+      "merged_at": "2026-07-21T12:30:11Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4090189190,
+      "number": 6480,
+      "state": "closed",
+      "title": "[24261] Test Fast DDS Gen 4.3.1",
+      "created_at": "2026-07-20T10:14:13Z",
+      "closed_at": "2026-07-21T09:35:04Z",
+      "merged_at": null,
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4089687982,
+      "number": 6479,
+      "state": "closed",
+      "title": "[24261] Regenerate types with Fast DDS Gen 4.0.7",
+      "created_at": "2026-07-20T09:00:26Z",
+      "closed_at": "2026-07-21T12:28:31Z",
+      "merged_at": "2026-07-21T12:28:31Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4088985823,
+      "number": 6478,
+      "state": "open",
+      "title": "Use a hard link for the Windows discovery alias",
+      "created_at": "2026-07-20T07:00:24Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4088983986,
+      "number": 6477,
+      "state": "open",
+      "title": "Guard IOKit main port usage on macOS",
+      "created_at": "2026-07-20T07:00:05Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tobias-Fischer"
+    },
+    {
+      "id": 4075554619,
+      "number": 6475,
+      "state": "closed",
+      "title": "[24261] Bump version to 3.2.5",
+      "created_at": "2026-07-17T10:00:06Z",
+      "closed_at": "2026-07-17T10:01:41Z",
+      "merged_at": null,
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 4037698585,
+      "number": 6474,
+      "state": "open",
+      "title": "fix: interpret permission validity timestamps as UTC",
+      "created_at": "2026-07-12T03:04:50Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Functionhx"
+    },
+    {
+      "id": 4035553847,
+      "number": 6473,
+      "state": "closed",
+      "title": "[2.6.x] Fix StatefulReader iterator invalidation during listener callback",
+      "created_at": "2026-07-11T13:37:18Z",
+      "closed_at": "2026-07-14T05:52:52Z",
+      "merged_at": "2026-07-14T05:52:52Z",
+      "user": "betterylb"
+    },
+    {
+      "id": 4025022208,
+      "number": 6471,
+      "state": "open",
+      "title": "Set SO_REUSEPORT on multicast input sockets for Apple platforms",
+      "created_at": "2026-07-09T21:02:17Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "keskinonur"
+    },
+    {
+      "id": 4019799449,
+      "number": 6469,
+      "state": "closed",
+      "title": "[25464] Implement payload release in move assignment (backport #6454)",
+      "created_at": "2026-07-09T06:22:17Z",
+      "closed_at": "2026-07-09T13:41:26Z",
+      "merged_at": "2026-07-09T13:41:26Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4013697419,
+      "number": 6468,
+      "state": "closed",
+      "title": "[25574] Fix TSAN report warnings for interleaved logs",
+      "created_at": "2026-07-08T10:30:53Z",
+      "closed_at": "2026-08-24T07:12:42Z",
+      "merged_at": "2026-08-24T07:12:42Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3997685003,
+      "number": 6466,
+      "state": "closed",
+      "title": "[24502] Fix unused variable warning on GCC 16 (backport #6392)",
+      "created_at": "2026-07-06T09:44:46Z",
+      "closed_at": "2026-07-27T13:12:24Z",
+      "merged_at": "2026-07-27T13:12:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3997684027,
+      "number": 6465,
+      "state": "closed",
+      "title": "[24502] Fix several warnings on several GCC versions (backport #6392) (backport #6298)",
+      "created_at": "2026-07-06T09:44:37Z",
+      "closed_at": "2026-07-08T13:06:02Z",
+      "merged_at": "2026-07-08T13:06:02Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3983699770,
+      "number": 6464,
+      "state": "closed",
+      "title": "[25475] Several fixes in TopicPayloadPool (backport #6462, backport #3606)",
+      "created_at": "2026-07-03T06:01:43Z",
+      "closed_at": "2026-07-06T15:00:29Z",
+      "merged_at": "2026-07-06T15:00:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3978506556,
+      "number": 6463,
+      "state": "closed",
+      "title": "Tsan/2.6.x/flowcontroler loi deadlock",
+      "created_at": "2026-07-02T13:13:44Z",
+      "closed_at": "2026-07-07T09:37:16Z",
+      "merged_at": "2026-07-07T09:37:16Z",
+      "user": "ZakariaTalbi"
+    },
+    {
+      "id": 3973366409,
+      "number": 6462,
+      "state": "closed",
+      "title": "[25475] Catch exception when constructing a payload pool Node (backport #6460)",
+      "created_at": "2026-07-01T19:29:43Z",
+      "closed_at": "2026-07-03T05:59:55Z",
+      "merged_at": "2026-07-03T05:59:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3973365812,
+      "number": 6461,
+      "state": "closed",
+      "title": "[25475] Catch exception when constructing a payload pool Node (backport #6460)",
+      "created_at": "2026-07-01T19:29:36Z",
+      "closed_at": "2026-07-03T06:01:10Z",
+      "merged_at": "2026-07-03T06:01:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3968821781,
+      "number": 6460,
+      "state": "closed",
+      "title": "[25475] Catch exception when constructing a payload pool Node",
+      "created_at": "2026-07-01T07:21:19Z",
+      "closed_at": "2026-07-01T19:29:23Z",
+      "merged_at": "2026-07-01T19:29:23Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3964018713,
+      "number": 6459,
+      "state": "closed",
+      "title": "[24549] Remove stale tcp channels (backport #6421)",
+      "created_at": "2026-06-30T14:42:08Z",
+      "closed_at": "2026-07-24T06:17:41Z",
+      "merged_at": "2026-07-24T06:17:41Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3964017498,
+      "number": 6458,
+      "state": "closed",
+      "title": "[24549] Remove stale tcp channels (backport #6421)",
+      "created_at": "2026-06-30T14:41:58Z",
+      "closed_at": "2026-07-15T08:45:38Z",
+      "merged_at": "2026-07-15T08:45:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3963775134,
+      "number": 6457,
+      "state": "closed",
+      "title": "[24616] Tests and fixes for type support context-aware operations",
+      "created_at": "2026-06-30T14:06:37Z",
+      "closed_at": "2026-07-01T19:30:27Z",
+      "merged_at": "2026-07-01T19:30:27Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3941489150,
+      "number": 6456,
+      "state": "closed",
+      "title": "Fix volatile reader desync after initial positioning GAP",
+      "created_at": "2026-06-26T10:06:37Z",
+      "closed_at": "2026-09-23T08:32:56Z",
+      "merged_at": null,
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3940906301,
+      "number": 6455,
+      "state": "closed",
+      "title": "Bump version 3.6.2",
+      "created_at": "2026-06-26T08:18:21Z",
+      "closed_at": "2026-07-01T12:22:38Z",
+      "merged_at": "2026-07-01T12:22:38Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3929058613,
+      "number": 6454,
+      "state": "closed",
+      "title": "[25464] Implement payload release in move assignment",
+      "created_at": "2026-06-24T16:04:29Z",
+      "closed_at": "2026-07-09T06:21:39Z",
+      "merged_at": "2026-07-09T06:21:39Z",
+      "user": "caicaiking"
+    },
+    {
+      "id": 3929009833,
+      "number": 6453,
+      "state": "closed",
+      "title": "    Implement payload release in copy assignment",
+      "created_at": "2026-06-24T15:57:03Z",
+      "closed_at": "2026-06-24T16:04:06Z",
+      "merged_at": null,
+      "user": "caicaiking"
+    },
+    {
+      "id": 3928950682,
+      "number": 6452,
+      "state": "closed",
+      "title": "Implement payload release in move assignment",
+      "created_at": "2026-06-24T15:48:03Z",
+      "closed_at": "2026-06-24T15:48:15Z",
+      "merged_at": null,
+      "user": "caicaiking"
+    },
+    {
+      "id": 3928915294,
+      "number": 6451,
+      "state": "closed",
+      "title": "Implement payload release in move assignment and add unit tests",
+      "created_at": "2026-06-24T15:42:24Z",
+      "closed_at": "2026-06-24T15:44:18Z",
+      "merged_at": null,
+      "user": "caicaiking"
+    },
+    {
+      "id": 3928862164,
+      "number": 6450,
+      "state": "closed",
+      "title": "    Implement payload release in copy assignment",
+      "created_at": "2026-06-24T15:33:48Z",
+      "closed_at": "2026-06-24T15:34:06Z",
+      "merged_at": null,
+      "user": "caicaiking"
+    },
+    {
+      "id": 3928826995,
+      "number": 6449,
+      "state": "closed",
+      "title": "Implement payload release in move assignment and add unit tests",
+      "created_at": "2026-06-24T15:28:43Z",
+      "closed_at": "2026-06-24T15:34:44Z",
+      "merged_at": null,
+      "user": "caicaiking"
+    },
+    {
+      "id": 3928771698,
+      "number": 6448,
+      "state": "closed",
+      "title": "Implement payload release in move assignment and add unit test for it",
+      "created_at": "2026-06-24T15:20:56Z",
+      "closed_at": "2026-06-24T15:23:36Z",
+      "merged_at": null,
+      "user": "caicaiking"
+    },
+    {
+      "id": 3928736113,
+      "number": 6447,
+      "state": "closed",
+      "title": "Implement payload release in move assignment and do unit tests",
+      "created_at": "2026-06-24T15:15:28Z",
+      "closed_at": "2026-06-24T15:17:00Z",
+      "merged_at": null,
+      "user": "caicaiking"
+    },
+    {
+      "id": 3928697554,
+      "number": 6446,
+      "state": "closed",
+      "title": "Implement payload release in copy assignment and unit tests",
+      "created_at": "2026-06-24T15:09:35Z",
+      "closed_at": "2026-06-24T15:12:46Z",
+      "merged_at": null,
+      "user": "caicaiking"
+    },
+    {
+      "id": 3926491579,
+      "number": 6445,
+      "state": "closed",
+      "title": "[25442] Make `skip-ci` label report required statuses as pass (backport #6442) (backport #6443)",
+      "created_at": "2026-06-24T09:28:59Z",
+      "closed_at": "2026-06-24T12:08:51Z",
+      "merged_at": "2026-06-24T12:08:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3920568104,
+      "number": 6444,
+      "state": "closed",
+      "title": "[25442] Make `skip-ci` label report required statuses as pass (backport #6442)",
+      "created_at": "2026-06-23T14:04:57Z",
+      "closed_at": "2026-06-24T07:08:18Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3920566588,
+      "number": 6443,
+      "state": "closed",
+      "title": "[25442] Make `skip-ci` label report required statuses as pass (backport #6442)",
+      "created_at": "2026-06-23T14:04:44Z",
+      "closed_at": "2026-06-24T09:28:42Z",
+      "merged_at": "2026-06-24T09:28:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3910286919,
+      "number": 6442,
+      "state": "closed",
+      "title": "[25442] Make `skip-ci` label report required statuses as pass",
+      "created_at": "2026-06-22T08:19:15Z",
+      "closed_at": "2026-06-23T14:03:56Z",
+      "merged_at": "2026-06-23T14:03:56Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3906999738,
+      "number": 6441,
+      "state": "closed",
+      "title": "Implement payload release in copy assignment",
+      "created_at": "2026-06-21T14:36:18Z",
+      "closed_at": "2026-06-24T15:13:15Z",
+      "merged_at": null,
+      "user": "caicaiking"
+    },
+    {
+      "id": 3902853758,
+      "number": 6440,
+      "state": "open",
+      "title": "cross compile error",
+      "created_at": "2026-06-20T08:30:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ZouJiu1"
+    },
+    {
+      "id": 3890905967,
+      "number": 6438,
+      "state": "closed",
+      "title": "[24136] Mark 3.4.x as EOL",
+      "created_at": "2026-06-18T11:27:34Z",
+      "closed_at": "2026-06-18T12:28:40Z",
+      "merged_at": "2026-06-18T12:28:40Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3876509719,
+      "number": 6435,
+      "state": "closed",
+      "title": "Fix IDL parser for scoped enum literals and leading comments",
+      "created_at": "2026-06-16T14:41:50Z",
+      "closed_at": "2026-07-03T10:26:34Z",
+      "merged_at": null,
+      "user": "ZakariaTalbi"
+    },
+    {
+      "id": 3863482580,
+      "number": 6434,
+      "state": "open",
+      "title": "Add pkg-config file",
+      "created_at": "2026-06-14T17:46:47Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "panicgh"
+    },
+    {
+      "id": 3853331807,
+      "number": 6433,
+      "state": "closed",
+      "title": "[24612] Changes after fastcdr branch-out to 2.4.x",
+      "created_at": "2026-06-12T08:37:34Z",
+      "closed_at": "2026-06-16T06:00:29Z",
+      "merged_at": "2026-06-16T06:00:29Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3846270139,
+      "number": 6431,
+      "state": "closed",
+      "title": "[24261] Update RELEASE_SUPPORT.md to only have link to master version",
+      "created_at": "2026-06-11T10:00:51Z",
+      "closed_at": "2026-06-11T10:27:00Z",
+      "merged_at": "2026-06-11T10:27:00Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3846224758,
+      "number": 6430,
+      "state": "closed",
+      "title": "[24136] Prepare for release 3.4.3 (EOL)",
+      "created_at": "2026-06-11T09:52:53Z",
+      "closed_at": "2026-06-11T10:27:46Z",
+      "merged_at": "2026-06-11T10:27:46Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3846136772,
+      "number": 6429,
+      "state": "closed",
+      "title": "Bump version to 3.4.3",
+      "created_at": "2026-06-11T09:37:38Z",
+      "closed_at": "2026-06-11T09:44:10Z",
+      "merged_at": null,
+      "user": "ZakariaTalbi"
+    },
+    {
+      "id": 3830846347,
+      "number": 6425,
+      "state": "open",
+      "title": "bound key material lengths in KeyMaterialCDRDeserialize",
+      "created_at": "2026-06-09T10:45:29Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "alhudz"
+    },
+    {
+      "id": 3829034282,
+      "number": 6424,
+      "state": "closed",
+      "title": "[23767] Fix data races on DataWriterImpl qos access (backport #6409)",
+      "created_at": "2026-06-09T05:38:43Z",
+      "closed_at": "2026-07-24T06:16:43Z",
+      "merged_at": "2026-07-24T06:16:43Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3829033625,
+      "number": 6423,
+      "state": "closed",
+      "title": "[23767] Fix data races on DataWriterImpl qos access (backport #6409)",
+      "created_at": "2026-06-09T05:38:33Z",
+      "closed_at": "2026-07-15T07:24:10Z",
+      "merged_at": "2026-07-15T07:24:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3822793319,
+      "number": 6422,
+      "state": "closed",
+      "title": "[24604] Fix minor dataraces",
+      "created_at": "2026-06-08T10:19:48Z",
+      "closed_at": "2026-08-20T07:18:18Z",
+      "merged_at": "2026-08-20T07:18:18Z",
+      "user": "ZakariaTalbi"
+    },
+    {
+      "id": 3803434623,
+      "number": 6421,
+      "state": "closed",
+      "title": "[24549] Remove stale tcp channels",
+      "created_at": "2026-06-04T13:46:31Z",
+      "closed_at": "2026-06-12T05:51:46Z",
+      "merged_at": "2026-06-12T05:51:46Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3801807008,
+      "number": 6420,
+      "state": "closed",
+      "title": "[24365] Revert ABI extension to protect UBSan error",
+      "created_at": "2026-06-04T09:00:41Z",
+      "closed_at": "2026-06-05T11:01:51Z",
+      "merged_at": "2026-06-05T11:01:51Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3801392784,
+      "number": 6419,
+      "state": "closed",
+      "title": "[#24594] Fix typo in workflow step name",
+      "created_at": "2026-06-04T07:45:01Z",
+      "closed_at": "2026-10-07T06:42:10Z",
+      "merged_at": "2026-10-07T06:42:10Z",
+      "user": "Danipiza"
+    },
+    {
+      "id": 3795607064,
+      "number": 6418,
+      "state": "closed",
+      "title": "[24364 & 24365] Add UBSan workflow and solve its errors (backport #6386)",
+      "created_at": "2026-06-03T13:18:42Z",
+      "closed_at": "2026-06-03T13:28:07Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3795605612,
+      "number": 6417,
+      "state": "closed",
+      "title": "[24364 & 24365] Add UBSan workflow and solve its errors (backport #6386)",
+      "created_at": "2026-06-03T13:18:28Z",
+      "closed_at": "2026-08-06T11:21:40Z",
+      "merged_at": "2026-08-06T11:21:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3795603945,
+      "number": 6416,
+      "state": "closed",
+      "title": "[24364 & 24365] Add UBSan workflow and solve its errors (backport #6386)",
+      "created_at": "2026-06-03T13:18:12Z",
+      "closed_at": "2026-07-14T07:28:10Z",
+      "merged_at": "2026-07-14T07:28:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3786401286,
+      "number": 6415,
+      "state": "closed",
+      "title": "[#24584] Fix TypeObjectRegistry null pass to a callee",
+      "created_at": "2026-06-02T07:40:26Z",
+      "closed_at": "2026-06-10T07:57:17Z",
+      "merged_at": "2026-06-10T07:57:17Z",
+      "user": "Danipiza"
+    },
+    {
+      "id": 3779248230,
+      "number": 6414,
+      "state": "closed",
+      "title": "[24372] Assert liveliness with periodic heartbeats in secure participants (backport #6411)",
+      "created_at": "2026-06-01T07:17:49Z",
+      "closed_at": "2026-07-17T06:01:14Z",
+      "merged_at": "2026-07-17T06:01:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3779247126,
+      "number": 6413,
+      "state": "closed",
+      "title": "[24372] Assert liveliness with periodic heartbeats in secure participants (backport #6411)",
+      "created_at": "2026-06-01T07:17:39Z",
+      "closed_at": "2026-07-14T10:17:10Z",
+      "merged_at": "2026-07-14T10:17:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3760662849,
+      "number": 6411,
+      "state": "closed",
+      "title": "[24372] Assert liveliness with periodic heartbeats in secure participants",
+      "created_at": "2026-05-28T08:23:21Z",
+      "closed_at": "2026-06-01T07:17:10Z",
+      "merged_at": "2026-06-01T07:17:10Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3724071794,
+      "number": 6409,
+      "state": "closed",
+      "title": "[23767] Fix data races on DataWriterImpl qos access",
+      "created_at": "2026-05-21T14:19:18Z",
+      "closed_at": "2026-06-09T05:37:54Z",
+      "merged_at": "2026-06-09T05:37:54Z",
+      "user": "ZakariaTalbi"
+    },
+    {
+      "id": 3722117547,
+      "number": 6408,
+      "state": "open",
+      "title": "git commit -m \"PDP: release locks and remove change on domain-id mism…",
+      "created_at": "2026-05-21T08:33:23Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "lobmoo"
+    },
+    {
+      "id": 3721237120,
+      "number": 6407,
+      "state": "closed",
+      "title": "[24547] Fix dereference error of 'shared_secret_handle' (backport #6404)",
+      "created_at": "2026-05-21T05:28:23Z",
+      "closed_at": "2026-07-15T07:20:55Z",
+      "merged_at": "2026-07-15T07:20:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3721236315,
+      "number": 6406,
+      "state": "closed",
+      "title": "[24547] Fix dereference error of 'shared_secret_handle' (backport #6404)",
+      "created_at": "2026-05-21T05:28:10Z",
+      "closed_at": "2026-07-13T13:09:13Z",
+      "merged_at": "2026-07-13T13:09:13Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3721235327,
+      "number": 6405,
+      "state": "closed",
+      "title": "[24547] Fix dereference error of 'shared_secret_handle' (backport #6404)",
+      "created_at": "2026-05-21T05:27:57Z",
+      "closed_at": "2026-05-28T07:34:12Z",
+      "merged_at": "2026-05-28T07:34:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3717207009,
+      "number": 6404,
+      "state": "closed",
+      "title": "[24547] Fix dereference error of 'shared_secret_handle'",
+      "created_at": "2026-05-20T14:09:55Z",
+      "closed_at": "2026-05-21T05:27:10Z",
+      "merged_at": "2026-05-21T05:27:09Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3699756089,
+      "number": 6402,
+      "state": "closed",
+      "title": "[24442] Remove deprecated input from nightly",
+      "created_at": "2026-05-18T05:52:02Z",
+      "closed_at": "2026-05-18T12:27:19Z",
+      "merged_at": "2026-05-18T12:27:18Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3683442787,
+      "number": 6399,
+      "state": "closed",
+      "title": "[24518] Fix null-dereference build (backport #6393)",
+      "created_at": "2026-05-14T14:12:37Z",
+      "closed_at": "2026-07-14T10:23:12Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3683440363,
+      "number": 6398,
+      "state": "closed",
+      "title": "[24518] Fix null-dereference build (backport #6393)",
+      "created_at": "2026-05-14T14:12:11Z",
+      "closed_at": "2026-07-09T05:36:28Z",
+      "merged_at": "2026-07-09T05:36:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3683438072,
+      "number": 6397,
+      "state": "closed",
+      "title": "[24518] Fix null-dereference build (backport #6393)",
+      "created_at": "2026-05-14T14:11:46Z",
+      "closed_at": "2026-05-28T07:30:46Z",
+      "merged_at": "2026-05-28T07:30:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3681317016,
+      "number": 6396,
+      "state": "closed",
+      "title": "[24046] Update security tests to use governance-based encryption configuration (backport #6277)",
+      "created_at": "2026-05-14T07:31:39Z",
+      "closed_at": "2026-07-13T13:08:34Z",
+      "merged_at": "2026-07-13T13:08:34Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3681315485,
+      "number": 6395,
+      "state": "closed",
+      "title": "[24046] Update security tests to use governance-based encryption configuration (backport #6277)",
+      "created_at": "2026-05-14T07:31:23Z",
+      "closed_at": "2026-07-13T05:59:19Z",
+      "merged_at": "2026-07-13T05:59:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3681314495,
+      "number": 6394,
+      "state": "closed",
+      "title": "[24046] Update security tests to use governance-based encryption configuration (backport #6277)",
+      "created_at": "2026-05-14T07:31:10Z",
+      "closed_at": "2026-05-29T08:42:48Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3680978772,
+      "number": 6393,
+      "state": "closed",
+      "title": "[24518] Fix null-dereference build",
+      "created_at": "2026-05-14T06:15:20Z",
+      "closed_at": "2026-05-14T14:10:59Z",
+      "merged_at": "2026-05-14T14:10:59Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3660042705,
+      "number": 6392,
+      "state": "closed",
+      "title": "[24502] Fix unused variable warning on GCC 16",
+      "created_at": "2026-05-11T07:50:56Z",
+      "closed_at": "2026-05-12T12:46:23Z",
+      "merged_at": "2026-05-12T12:46:23Z",
+      "user": "richiware"
+    },
+    {
+      "id": 3636645431,
+      "number": 6390,
+      "state": "open",
+      "title": "Add new fuzzing harnesses to be consumed by OSS-Fuzz",
+      "created_at": "2026-05-06T12:24:27Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "DavidKorczynski"
+    },
+    {
+      "id": 3634955390,
+      "number": 6389,
+      "state": "closed",
+      "title": "[23923] Fix RTPSParticipantAttributes internal data races (backport #6370)",
+      "created_at": "2026-05-06T06:43:55Z",
+      "closed_at": "2026-06-04T05:29:57Z",
+      "merged_at": "2026-06-04T05:29:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3634954148,
+      "number": 6388,
+      "state": "closed",
+      "title": "[23923] Fix RTPSParticipantAttributes internal data races (backport #6370)",
+      "created_at": "2026-05-06T06:43:43Z",
+      "closed_at": "2026-06-01T14:19:35Z",
+      "merged_at": "2026-06-01T14:19:35Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3634953546,
+      "number": 6387,
+      "state": "closed",
+      "title": "[23923] Fix RTPSParticipantAttributes internal data races (backport #6370)",
+      "created_at": "2026-05-06T06:43:32Z",
+      "closed_at": "2026-05-28T07:29:04Z",
+      "merged_at": "2026-05-28T07:29:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3609194554,
+      "number": 6386,
+      "state": "closed",
+      "title": "[24364 & 24365] Add UBSan workflow and solve its errors",
+      "created_at": "2026-04-30T13:43:20Z",
+      "closed_at": "2026-06-03T13:17:12Z",
+      "merged_at": "2026-06-03T13:17:12Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3602139641,
+      "number": 6385,
+      "state": "open",
+      "title": "fix: fix missing syscall.h file issue on QNX8",
+      "created_at": "2026-04-29T12:05:19Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "hnuduanyang"
+    },
+    {
+      "id": 3600639114,
+      "number": 6384,
+      "state": "closed",
+      "title": "[24442] Rearrange ASAN workflow",
+      "created_at": "2026-04-29T07:27:49Z",
+      "closed_at": "2026-05-04T07:18:37Z",
+      "merged_at": "2026-05-04T07:18:37Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3596548095,
+      "number": 6382,
+      "state": "closed",
+      "title": "[21355] Make `on_xxx_matched` thread-safe (backport #6371)",
+      "created_at": "2026-04-28T14:23:50Z",
+      "closed_at": "2026-07-23T13:11:29Z",
+      "merged_at": "2026-07-23T13:11:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3596546349,
+      "number": 6381,
+      "state": "closed",
+      "title": "[21355] Make `on_xxx_matched` thread-safe (backport #6371)",
+      "created_at": "2026-04-28T14:23:34Z",
+      "closed_at": "2026-07-13T13:07:54Z",
+      "merged_at": "2026-07-13T13:07:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3596544719,
+      "number": 6380,
+      "state": "closed",
+      "title": "[21355] Make `on_xxx_matched` thread-safe (backport #6371)",
+      "created_at": "2026-04-28T14:23:16Z",
+      "closed_at": "2026-06-01T05:52:50Z",
+      "merged_at": "2026-06-01T05:52:50Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3594045492,
+      "number": 6379,
+      "state": "closed",
+      "title": "Lower minimum CMake version in examples",
+      "created_at": "2026-04-28T06:11:54Z",
+      "closed_at": "2026-04-28T08:16:29Z",
+      "merged_at": "2026-04-28T08:16:29Z",
+      "user": "juanlofer-eprosima"
+    },
+    {
+      "id": 3589191291,
+      "number": 6378,
+      "state": "closed",
+      "title": "[24379] Fix TCP reconnection with listening port",
+      "created_at": "2026-04-27T11:04:29Z",
+      "closed_at": "2026-05-06T06:23:23Z",
+      "merged_at": "2026-05-06T06:23:23Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3588506753,
+      "number": 6377,
+      "state": "closed",
+      "title": "[24338] Improve windows tests (backport #6373)",
+      "created_at": "2026-04-27T08:56:19Z",
+      "closed_at": "2026-07-13T07:16:24Z",
+      "merged_at": "2026-07-13T07:16:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3588505100,
+      "number": 6376,
+      "state": "closed",
+      "title": "[24338] Improve windows tests (backport #6373)",
+      "created_at": "2026-04-27T08:56:01Z",
+      "closed_at": "2026-07-08T08:23:46Z",
+      "merged_at": "2026-07-08T08:23:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3588503614,
+      "number": 6375,
+      "state": "closed",
+      "title": "[24338] Improve windows tests (backport #6373)",
+      "created_at": "2026-04-27T08:55:43Z",
+      "closed_at": "2026-05-27T08:08:09Z",
+      "merged_at": "2026-05-27T08:08:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3573159497,
+      "number": 6374,
+      "state": "closed",
+      "title": "[24377] Set Fast DDS version 3.5 as EOL",
+      "created_at": "2026-04-23T12:44:18Z",
+      "closed_at": "2026-04-29T06:29:36Z",
+      "merged_at": "2026-04-29T06:29:36Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3572128910,
+      "number": 6373,
+      "state": "closed",
+      "title": "[24338] Improve windows tests",
+      "created_at": "2026-04-23T09:01:34Z",
+      "closed_at": "2026-04-27T08:55:00Z",
+      "merged_at": "2026-04-27T08:55:00Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3555894733,
+      "number": 6372,
+      "state": "closed",
+      "title": "[24322] Bump version to 3.6.1",
+      "created_at": "2026-04-20T12:37:59Z",
+      "closed_at": "2026-04-21T09:45:13Z",
+      "merged_at": "2026-04-21T09:45:13Z",
+      "user": "emiliocuestaf"
+    },
+    {
+      "id": 3554488893,
+      "number": 6371,
+      "state": "closed",
+      "title": "[21355] Make `on_xxx_matched` thread-safe",
+      "created_at": "2026-04-20T07:56:26Z",
+      "closed_at": "2026-04-28T14:22:13Z",
+      "merged_at": "2026-04-28T14:22:13Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3539968879,
+      "number": 6370,
+      "state": "closed",
+      "title": "[23923] Fix RTPSParticipantAttributes internal data races",
+      "created_at": "2026-04-16T14:28:55Z",
+      "closed_at": "2026-05-04T08:39:17Z",
+      "merged_at": "2026-05-04T08:39:17Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3521237608,
+      "number": 6369,
+      "state": "closed",
+      "title": "Remove deprecated doxygen warnings (backport #6356)",
+      "created_at": "2026-04-13T06:08:19Z",
+      "closed_at": "2026-06-01T07:10:05Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3521237179,
+      "number": 6368,
+      "state": "closed",
+      "title": "Remove deprecated doxygen warnings (backport #6356)",
+      "created_at": "2026-04-13T06:08:10Z",
+      "closed_at": "2026-05-27T08:09:29Z",
+      "merged_at": "2026-05-27T08:09:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3521236713,
+      "number": 6367,
+      "state": "closed",
+      "title": "Remove deprecated doxygen warnings (backport #6356)",
+      "created_at": "2026-04-13T06:08:01Z",
+      "closed_at": "2026-04-13T06:24:20Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3502421204,
+      "number": 6357,
+      "state": "closed",
+      "title": "[24125] Add get_inline_qos_overhead to WriterHistory API",
+      "created_at": "2026-04-08T09:39:14Z",
+      "closed_at": "2026-04-21T09:33:42Z",
+      "merged_at": null,
+      "user": "juanlofer-eprosima"
+    },
+    {
+      "id": 3501894569,
+      "number": 6356,
+      "state": "closed",
+      "title": "Remove deprecated doxygen warnings",
+      "created_at": "2026-04-08T07:40:22Z",
+      "closed_at": "2026-04-13T06:06:37Z",
+      "merged_at": "2026-04-13T06:06:37Z",
+      "user": "cferreiragonz"
+    },
+    {
+      "id": 3494600751,
+      "number": 6355,
+      "state": "closed",
+      "title": "[2.6.x] Fix non-builtin related_sample_identity interoperability with the standard RPC-over-DDS PID",
+      "created_at": "2026-04-06T19:21:53Z",
+      "closed_at": "2026-04-07T08:06:06Z",
+      "merged_at": null,
+      "user": "Yu1iWoowah"
+    },
+    {
+      "id": 3493585327,
+      "number": 6354,
+      "state": "closed",
+      "title": "[Resolute] Apply sqlite3 patch to eliminate const issue",
+      "created_at": "2026-04-06T14:52:19Z",
+      "closed_at": "2026-04-07T07:49:54Z",
+      "merged_at": "2026-04-07T07:49:54Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3489958450,
+      "number": 6353,
+      "state": "closed",
+      "title": "[2.6.x] Fix related_sample_identity interoperability with the standard RPC-over-DDS PID",
+      "created_at": "2026-04-05T05:44:39Z",
+      "closed_at": "2026-04-06T04:44:44Z",
+      "merged_at": null,
+      "user": "Yu1iWoowah"
+    },
+    {
+      "id": 3477759322,
+      "number": 6351,
+      "state": "closed",
+      "title": "[24178] Fix failure setting default locator in empty multicast locator list",
+      "created_at": "2026-04-01T15:06:56Z",
+      "closed_at": "2026-05-06T06:27:52Z",
+      "merged_at": "2026-05-06T06:27:52Z",
+      "user": "emiliocuestaf"
+    },
+    {
+      "id": 3464443054,
+      "number": 6349,
+      "state": "closed",
+      "title": "feat: RTI Connext Micro 2.4.9 interop patches",
+      "created_at": "2026-03-30T06:00:18Z",
+      "closed_at": "2026-03-30T06:00:38Z",
+      "merged_at": null,
+      "user": "sneiiler"
+    },
+    {
+      "id": 3456462326,
+      "number": 6347,
+      "state": "closed",
+      "title": "Bump version to 3.6.0",
+      "created_at": "2026-03-27T11:30:58Z",
+      "closed_at": "2026-03-30T06:33:50Z",
+      "merged_at": "2026-03-30T06:33:50Z",
+      "user": "emiliocuestaf"
+    },
+    {
+      "id": 3429560179,
+      "number": 6344,
+      "state": "closed",
+      "title": "Fix race between Condition destruction and WaitSet iteration",
+      "created_at": "2026-03-21T21:59:22Z",
+      "closed_at": "2026-05-23T20:07:00Z",
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3429559763,
+      "number": 6343,
+      "state": "closed",
+      "title": "Fix infinite loop in VOLATILE DataReader init_shared_segment",
+      "created_at": "2026-03-21T21:59:09Z",
+      "closed_at": "2026-05-23T20:06:53Z",
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3429559381,
+      "number": 6342,
+      "state": "closed",
+      "title": "Fix data race on has_been_removed flag in DataSharingPayloadPool",
+      "created_at": "2026-03-21T21:58:56Z",
+      "closed_at": "2026-05-23T20:06:47Z",
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3429559034,
+      "number": 6341,
+      "state": "closed",
+      "title": "Fix double serialization of type_information in ReaderProxyData",
+      "created_at": "2026-03-21T21:58:44Z",
+      "closed_at": "2026-05-23T20:06:40Z",
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3429410187,
+      "number": 6339,
+      "state": "closed",
+      "title": "Fix data race in TopicPayloadPool payload acquisition",
+      "created_at": "2026-03-21T20:37:18Z",
+      "closed_at": "2026-05-23T20:06:34Z",
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3423967807,
+      "number": 6337,
+      "state": "closed",
+      "title": "Branch out 3.6.x",
+      "created_at": "2026-03-20T08:37:35Z",
+      "closed_at": "2026-03-24T15:48:59Z",
+      "merged_at": "2026-03-24T15:48:59Z",
+      "user": "emiliocuestaf"
+    },
+    {
+      "id": 3420692534,
+      "number": 6336,
+      "state": "closed",
+      "title": "[24282] Add should_endpoints_match callback in DomainParticipant and RTPSParticipant",
+      "created_at": "2026-03-19T15:40:45Z",
+      "closed_at": "2026-03-25T10:06:15Z",
+      "merged_at": "2026-03-25T10:06:15Z",
+      "user": "emiliocuestaf"
+    },
+    {
+      "id": 3419017689,
+      "number": 6335,
+      "state": "open",
+      "title": "Fix duplicated word in DomainParticipantImpl::register_type comment",
+      "created_at": "2026-03-19T09:03:55Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "xuqiufu"
+    },
+    {
+      "id": 3401732267,
+      "number": 6333,
+      "state": "open",
+      "title": "Fix XML parser null-dereference bugs on 2.6.x",
+      "created_at": "2026-03-15T21:09:00Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3401677662,
+      "number": 6332,
+      "state": "open",
+      "title": "Backport #5796: Add missing #include <cstdint> in DDSSQLFilter headers to 2.6.x",
+      "created_at": "2026-03-15T20:24:49Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "PavelGuzenfeld"
+    },
+    {
+      "id": 3394011849,
+      "number": 6329,
+      "state": "closed",
+      "title": "[24263] Fix TinyXML2 library resolution in tests",
+      "created_at": "2026-03-13T08:56:08Z",
+      "closed_at": "2026-03-23T09:06:35Z",
+      "merged_at": "2026-03-23T09:06:35Z",
+      "user": "raulojeda22"
+    },
+    {
+      "id": 3389591198,
+      "number": 6328,
+      "state": "closed",
+      "title": "[23874] Bump version to 3.2.4",
+      "created_at": "2026-03-12T13:25:13Z",
+      "closed_at": "2026-03-12T16:00:40Z",
+      "merged_at": "2026-03-12T16:00:40Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3388892376,
+      "number": 6327,
+      "state": "closed",
+      "title": "[24047] Fix abi break in register_service_type",
+      "created_at": "2026-03-12T11:00:31Z",
+      "closed_at": "2026-03-16T06:35:39Z",
+      "merged_at": "2026-03-16T06:35:39Z",
+      "user": "raulojeda22"
+    },
+    {
+      "id": 3384721798,
+      "number": 6326,
+      "state": "closed",
+      "title": "[23874] Regenerate code with Fast DDS Gen v4.0.6",
+      "created_at": "2026-03-11T15:27:25Z",
+      "closed_at": "2026-03-12T08:32:59Z",
+      "merged_at": "2026-03-12T08:32:59Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3378937059,
+      "number": 6325,
+      "state": "closed",
+      "title": "Change default python branch from 'main' to 'master'",
+      "created_at": "2026-03-10T14:15:08Z",
+      "closed_at": "2026-03-10T14:20:02Z",
+      "merged_at": "2026-03-10T14:20:02Z",
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3324647032,
+      "number": 6320,
+      "state": "closed",
+      "title": "[24215] Add context to type support operations",
+      "created_at": "2026-02-25T09:20:26Z",
+      "closed_at": "2026-03-28T09:15:48Z",
+      "merged_at": "2026-03-28T09:15:48Z",
       "user": "MiguelCompany"
     },
     {
       "id": 3324212024,
       "number": 6319,
-      "state": "open",
+      "state": "closed",
       "title": "Fix ABI compliance",
       "created_at": "2026-02-25T07:28:28Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-02-26T08:27:17Z",
+      "merged_at": "2026-02-26T08:27:17Z",
       "user": "richiware"
     },
     {
       "id": 3319571094,
       "number": 6318,
-      "state": "open",
+      "state": "closed",
       "title": "[23857] Regenerate types with Fast DDS Gen 4.3.0",
       "created_at": "2026-02-24T08:51:41Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-02-26T07:20:18Z",
+      "merged_at": "2026-02-26T07:20:18Z",
       "user": "cferreiragonz"
     },
     {
@@ -61,11 +1871,11 @@
     {
       "id": 3274754841,
       "number": 6313,
-      "state": "open",
+      "state": "closed",
       "title": "Update RELEASE_SUPPORT.md",
       "created_at": "2026-02-12T06:49:25Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-03T10:07:10Z",
+      "merged_at": "2026-03-03T10:07:10Z",
       "user": "emiliocuestaf"
     },
     {
@@ -92,7 +1902,7 @@
       "id": 3265776912,
       "number": 6307,
       "state": "open",
-      "title": "[WIP] Notify readers about participant internal writers",
+      "title": "Notify readers about participant internal writers",
       "created_at": "2026-02-10T06:47:38Z",
       "closed_at": null,
       "merged_at": null,
@@ -161,11 +1971,11 @@
     {
       "id": 3248772624,
       "number": 6298,
-      "state": "open",
+      "state": "closed",
       "title": "[24165] Fix compilation warnings and errors in Ubuntu Focal",
       "created_at": "2026-02-05T06:30:52Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-04-20T08:02:08Z",
+      "merged_at": "2026-04-20T08:02:08Z",
       "user": "richiware"
     },
     {
@@ -211,21 +2021,21 @@
     {
       "id": 3238488158,
       "number": 6293,
-      "state": "open",
+      "state": "closed",
       "title": "Add missing include for cstdint in SharedSecretHandle.cpp",
       "created_at": "2026-02-02T23:36:25Z",
-      "closed_at": null,
+      "closed_at": "2026-07-31T10:02:51Z",
       "merged_at": null,
       "user": "Kaweees"
     },
     {
       "id": 3237204689,
       "number": 6292,
-      "state": "open",
+      "state": "closed",
       "title": "[23468] Updates after v3.3.1 EOL (backport #6282)",
       "created_at": "2026-02-02T15:49:20Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-05-28T07:42:32Z",
+      "merged_at": "2026-05-28T07:42:32Z",
       "user": "mergify[bot]"
     },
     {
@@ -291,11 +2101,11 @@
     {
       "id": 3217520394,
       "number": 6284,
-      "state": "open",
+      "state": "closed",
       "title": "[23974] Fix DataReader history enforcement to respect max_samples_per_instance (backport #6228)",
       "created_at": "2026-01-28T07:21:32Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-11T15:04:47Z",
+      "merged_at": "2026-03-11T15:04:46Z",
       "user": "mergify[bot]"
     },
     {
@@ -331,21 +2141,21 @@
     {
       "id": 3213575112,
       "number": 6280,
-      "state": "open",
+      "state": "closed",
       "title": "[24110] Fix wrong update of default locators (backport #6273)",
       "created_at": "2026-01-27T08:32:02Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-10T09:11:30Z",
+      "merged_at": "2026-03-10T09:11:30Z",
       "user": "mergify[bot]"
     },
     {
       "id": 3213574813,
       "number": 6279,
-      "state": "open",
+      "state": "closed",
       "title": "[24110] Fix wrong update of default locators (backport #6273)",
       "created_at": "2026-01-27T08:31:54Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-05-28T07:37:23Z",
+      "merged_at": "2026-05-28T07:37:23Z",
       "user": "mergify[bot]"
     },
     {
@@ -361,11 +2171,11 @@
     {
       "id": 3210235809,
       "number": 6277,
-      "state": "open",
+      "state": "closed",
       "title": "[24046] Update security tests to use governance-based encryption configuration",
       "created_at": "2026-01-26T11:22:04Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-05-14T07:28:33Z",
+      "merged_at": "2026-05-14T07:28:33Z",
       "user": "emiliocuestaf"
     },
     {
@@ -391,11 +2201,11 @@
     {
       "id": 3203078844,
       "number": 6274,
-      "state": "open",
+      "state": "closed",
       "title": "[23859] Update CMake minimum required and Tier1",
       "created_at": "2026-01-23T12:12:00Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-02-26T08:27:38Z",
+      "merged_at": "2026-02-26T08:27:38Z",
       "user": "raulojeda22"
     },
     {
@@ -721,11 +2531,11 @@
     {
       "id": 3155039542,
       "number": 6237,
-      "state": "open",
+      "state": "closed",
       "title": "[23929] Allow to send empty payloads in dispose/unregister ops (backport #6217)",
       "created_at": "2026-01-08T06:49:37Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-10T16:28:53Z",
+      "merged_at": "2026-03-10T16:28:53Z",
       "user": "mergify[bot]"
     },
     {
@@ -1301,10 +3111,10 @@
     {
       "id": 3002607016,
       "number": 6168,
-      "state": "open",
+      "state": "closed",
       "title": "Ignore this",
       "created_at": "2025-11-12T12:19:03Z",
-      "closed_at": null,
+      "closed_at": "2026-04-17T08:59:14Z",
       "merged_at": null,
       "user": "juanlofer-eprosima"
     },
@@ -1441,11 +3251,11 @@
     {
       "id": 2981027316,
       "number": 6153,
-      "state": "open",
+      "state": "closed",
       "title": "[23822] Protect PDPStatelessWriter attributes (backport #6100)",
       "created_at": "2025-11-05T15:32:59Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-06T09:19:36Z",
+      "merged_at": "2026-03-06T09:19:36Z",
       "user": "mergify[bot]"
     },
     {
@@ -1511,11 +3321,11 @@
     {
       "id": 2975787088,
       "number": 6145,
-      "state": "open",
+      "state": "closed",
       "title": "[23637] Avoid `PROJECT_SOURCE_DIR` and `make_unique` when building blackbox tests (backport #6140)",
       "created_at": "2025-11-04T09:37:31Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-10T11:01:47Z",
+      "merged_at": "2026-03-10T11:01:47Z",
       "user": "mergify[bot]"
     },
     {
@@ -2911,10 +4721,10 @@
     {
       "id": 2726209696,
       "number": 5979,
-      "state": "open",
+      "state": "closed",
       "title": "fix: properly clean tcp channel resources on perform_listen_operation…",
       "created_at": "2025-08-07T03:08:27Z",
-      "closed_at": null,
+      "closed_at": "2026-06-12T05:59:41Z",
       "merged_at": null,
       "user": "1574944154"
     },
@@ -5251,10 +7061,10 @@
     {
       "id": 2355448127,
       "number": 5664,
-      "state": "open",
+      "state": "closed",
       "title": "Make status changes thread-safe",
       "created_at": "2025-02-25T05:04:28Z",
-      "closed_at": null,
+      "closed_at": "2026-04-20T13:37:07Z",
       "merged_at": null,
       "user": "Carlosespicur"
     },
@@ -21196,7 +23006,7 @@
       "created_at": "2023-06-05T09:24:38Z",
       "closed_at": "2023-06-12T08:55:44Z",
       "merged_at": null,
-      "user": "briansoe66"
+      "user": "bsoe-flexiv"
     },
     {
       "id": 1375410333,
@@ -42606,7 +44416,7 @@
       "created_at": "2019-06-13T04:18:40Z",
       "closed_at": "2019-06-18T12:23:00Z",
       "merged_at": "2019-06-18T12:23:00Z",
-      "user": "breezZe"
+      "user": "breeze-lg"
     },
     {
       "id": 287074048,
@@ -45406,7 +47216,7 @@
       "created_at": "2016-06-04T01:35:27Z",
       "closed_at": "2016-06-23T09:40:57Z",
       "merged_at": null,
-      "user": "jacquelinekay"
+      "user": "jackieokay"
     },
     {
       "id": 72445445,

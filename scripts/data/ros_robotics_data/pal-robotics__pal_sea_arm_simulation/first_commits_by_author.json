@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:19:53Z",
+    "fetched_at": "2026-09-24T14:51:26Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "pal-robotics",
-    "repo": "pal_sea_arm_simulation"
+    "repo": "pal_sea_arm_simulation",
+    "refreshed_at": "2026-09-24T14:51:26Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1013,6 +1015,54 @@
           "raw_url": "https://github.com/pal-robotics/pal_sea_arm_simulation/raw/ea2c906a6aa2ad0e13f187656f5cbfcc17315fae/README.md",
           "contents_url": "https://api.github.com/repos/pal-robotics/pal_sea_arm_simulation/contents/README.md?ref=ea2c906a6aa2ad0e13f187656f5cbfcc17315fae",
           "patch": "@@ -0,0 +1 @@\n+"
+        }
+      ]
+    },
+    {
+      "author": "susannamastromauro",
+      "date": "2026-02-27T11:19:05Z",
+      "sha": "53205d0d92bece1df88e54ed61035d376eeb3446",
+      "message": "adding script",
+      "files_changed": 3,
+      "additions": 123,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "2e1e6a0ed3cd6ae64bc10ed232b5e829dcd4500a",
+          "filename": "pal_sea_arm_gazebo/CMakeLists.txt",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/pal-robotics/pal_sea_arm_simulation/blob/53205d0d92bece1df88e54ed61035d376eeb3446/pal_sea_arm_gazebo%2FCMakeLists.txt",
+          "raw_url": "https://github.com/pal-robotics/pal_sea_arm_simulation/raw/53205d0d92bece1df88e54ed61035d376eeb3446/pal_sea_arm_gazebo%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/pal-robotics/pal_sea_arm_simulation/contents/pal_sea_arm_gazebo%2FCMakeLists.txt?ref=53205d0d92bece1df88e54ed61035d376eeb3446",
+          "patch": "@@ -4,6 +4,11 @@ project(pal_sea_arm_gazebo)\n find_package(ament_cmake_auto REQUIRED)\n ament_auto_find_build_dependencies()\n \n+install(\n+  PROGRAMS scripts/tuck_arm.py\n+  DESTINATION lib/${PROJECT_NAME}\n+)\n+\n if(BUILD_TESTING)\n   find_package(ament_lint_auto REQUIRED)\n   ament_lint_auto_find_test_dependencies()"
+        },
+        {
+          "sha": "359a6b6ea7eb8adf7b796854079d3baf0a68f06c",
+          "filename": "pal_sea_arm_gazebo/config/rviz/pal_sea_arm.rviz",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/pal-robotics/pal_sea_arm_simulation/blob/53205d0d92bece1df88e54ed61035d376eeb3446/pal_sea_arm_gazebo%2Fconfig%2Frviz%2Fpal_sea_arm.rviz",
+          "raw_url": "https://github.com/pal-robotics/pal_sea_arm_simulation/raw/53205d0d92bece1df88e54ed61035d376eeb3446/pal_sea_arm_gazebo%2Fconfig%2Frviz%2Fpal_sea_arm.rviz",
+          "contents_url": "https://api.github.com/repos/pal-robotics/pal_sea_arm_simulation/contents/pal_sea_arm_gazebo%2Fconfig%2Frviz%2Fpal_sea_arm.rviz?ref=53205d0d92bece1df88e54ed61035d376eeb3446",
+          "patch": "@@ -156,6 +156,11 @@ Visualization Manager:\n           Alpha: 1\n           Show Axes: false\n           Show Trail: false\n+        base_link:\n+          Alpha: 1\n+          Show Axes: false\n+          Show Trail: false\n+          Value: true\n       Name: PAL_SEA_ARM\n       Robot Description: robot_description\n       TF Prefix: \"\""
+        },
+        {
+          "sha": "702c3c31a43b5684b61e31621deaba14b53397c2",
+          "filename": "pal_sea_arm_gazebo/scripts/tuck_arm.py",
+          "status": "added",
+          "additions": 113,
+          "deletions": 0,
+          "changes": 113,
+          "blob_url": "https://github.com/pal-robotics/pal_sea_arm_simulation/blob/53205d0d92bece1df88e54ed61035d376eeb3446/pal_sea_arm_gazebo%2Fscripts%2Ftuck_arm.py",
+          "raw_url": "https://github.com/pal-robotics/pal_sea_arm_simulation/raw/53205d0d92bece1df88e54ed61035d376eeb3446/pal_sea_arm_gazebo%2Fscripts%2Ftuck_arm.py",
+          "contents_url": "https://api.github.com/repos/pal-robotics/pal_sea_arm_simulation/contents/pal_sea_arm_gazebo%2Fscripts%2Ftuck_arm.py?ref=53205d0d92bece1df88e54ed61035d376eeb3446",
+          "patch": "@@ -0,0 +1,113 @@\n+#!/usr/bin/env python3\n+# Copyright (c) 2026 PAL Robotics S.L. All rights reserved.\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+import time\n+import rclpy\n+from rclpy.action import ActionClient\n+from rclpy.node import Node\n+from play_motion2_msgs.action import PlayMotion2\n+from play_motion2_msgs.srv import IsMotionReady\n+\n+\n+class PlayMotionActionClient(Node):\n+    def __init__(self):\n+        super().__init__(\"arm_starter\")\n+        self._play_motion_client = ActionClient(\n+            self, PlayMotion2, \"play_motion2\")\n+        self._is_ready_client = self.create_client(\n+            IsMotionReady, \"/play_motion2/is_motion_ready\"\n+        )\n+        self._is_successful = None\n+\n+    def wait_for_server(self, motion_name):\n+        self.get_logger().info(\"Waiting for play_motion2 server...\")\n+        self._play_motion_client.wait_for_server()\n+\n+        while not self._is_ready_client.wait_for_service(timeout_sec=1.0):\n+            self.get_logger().error(\"is_ready service not ready, waiting...\")\n+\n+        request = IsMotionReady.Request()\n+        request.motion_key = motion_name\n+\n+        is_ready = False\n+        while rclpy.ok() and not is_ready:\n+            self.get_logger().info(\n+                f\"Checking if motion '{motion_name}' is ready...\")\n+            future = self._is_ready_client.call_async(request)\n+            rclpy.spin_until_future_complete(self, future)\n+\n+            response = future.result()\n+            if response and response.is_ready:\n+                is_ready = True\n+                self.get_logger().info(\n+                    f\"Motion '{motion_name}' is ready to go!\")\n+            else:\n+                self.get_logger().warn(\n+                    f\"Motion '{motion_name}' not ready yet. Retrying in 2s...\")\n+                time.sleep(2.0)\n+\n+    def send_goal(self, motion_name, skip_planning):\n+        self._is_successful = None\n+        goal_msg = PlayMotion2.Goal()\n+        goal_msg.motion_name = motion_name\n+        goal_msg.skip_planning = skip_planning\n+\n+        self.get_logger().info(f\"Sending goal for motion: {motion_name}\")\n+        send_goal_future = self._play_motion_client.send_goal_async(goal_msg)\n+\n+        rclpy.spin_until_future_complete(self, send_goal_future)\n+        goal_handle = send_goal_future.result()\n+\n+        if not goal_handle.accepted:\n+            self.get_logger().error(\"Goal rejected by server\")\n+            self._is_successful = False\n+            return\n+\n+        self.get_logger().info(\"Goal accepted, waiting for result...\")\n+        result_future = goal_handle.get_result_async()\n+        rclpy.spin_until_future_complete(self, result_future)\n+\n+        result = result_future.result().result\n+        if result.error == \"\":\n+            self._is_successful = True\n+            self.get_logger().info(\"Motion succeeded!\")\n+        else:\n+            self._is_successful = False\n+            self.get_logger().error(\n+                f\"Motion failed with error: {result.error}\")\n+\n+\n+def main(args=None):\n+    rclpy.init(args=args)\n+    action_client = PlayMotionActionClient()\n+\n+    MOTION = \"start_arm\"\n+\n+    action_client.wait_for_server(MOTION)\n+\n+    action_client.get_logger().info(f\"Starting execution of {MOTION}...\")\n+    action_client.send_goal(MOTION, True)\n+\n+    if action_client._is_successful:\n+        action_client.get_logger().info(\"Robot is in START position.\")\n+    else:\n+        action_client.get_logger().error(\"Failed to move robot to START position.\")\n+\n+    time.sleep(2.0)\n+    rclpy.shutdown()\n+\n+\n+if __name__ == \"__main__\":\n+    main()"
         }
       ]
     }

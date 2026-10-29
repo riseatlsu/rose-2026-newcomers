@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:44:15Z",
+    "fetched_at": "2026-09-24T14:51:59Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "dfki-ric",
-    "repo": "better_launch"
+    "repo": "better_launch",
+    "refreshed_at": "2026-09-24T14:51:59Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -409,6 +411,30 @@
           "raw_url": "https://github.com/dfki-ric/better_launch/raw/3f24e8e322f8cde614f1b862f1914bf0e394fabf/scripts%2Fbl",
           "contents_url": "https://api.github.com/repos/dfki-ric/better_launch/contents/scripts%2Fbl?ref=3f24e8e322f8cde614f1b862f1914bf0e394fabf",
           "patch": "@@ -36,9 +36,9 @@ try:\n \n     get_parameter_value = lambda s: get_parameter_value_humble(string_value=s)\n     parameter_value_to_python = lambda p: get_value_humble(parameter_value=p)\n-except:\n+except ImportError:\n     # Jazzy\n-    from rclpy import get_parameter_value, parameter_value_to_python\n+    from rclpy.parameter import get_parameter_value, parameter_value_to_python\n \n \n from better_launch import __version__"
+        }
+      ]
+    },
+    {
+      "author": "AroRobot",
+      "date": "2025-10-21T17:41:20Z",
+      "sha": "1f7f1c383a61ce1f56735f1d1026e115081a94f7",
+      "message": "fix: missing third capture group",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "a2ec55f33deacf6c11514a485bd9d563569949d6",
+          "filename": "better_launch/gazebo.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/dfki-ric/better_launch/blob/1f7f1c383a61ce1f56735f1d1026e115081a94f7/better_launch%2Fgazebo.py",
+          "raw_url": "https://github.com/dfki-ric/better_launch/raw/1f7f1c383a61ce1f56735f1d1026e115081a94f7/better_launch%2Fgazebo.py",
+          "contents_url": "https://api.github.com/repos/dfki-ric/better_launch/contents/better_launch%2Fgazebo.py?ref=1f7f1c383a61ce1f56735f1d1026e115081a94f7",
+          "patch": "@@ -574,7 +574,7 @@ def from_string(cls, bridge: str, remaps: dict[str, str] = None) -> \"GazeboBridg\n         ValueError\n             If the bridge string doesn't match the expected pattern.\n         \"\"\"\n-        m = re.match(r\"(.+)@(.+)[\\[\\]@](.+)\", bridge)\n+        m = re.match(r\"(.+)@(.+)([\\[\\]@])(.+)\", bridge)\n \n         if not m:\n             raise ValueError(bridge + \" is not a valid bridge string\")"
         }
       ]
     }

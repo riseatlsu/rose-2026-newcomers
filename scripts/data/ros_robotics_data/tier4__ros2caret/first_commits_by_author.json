@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:22:55Z",
+    "fetched_at": "2026-09-24T14:53:16Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "tier4",
-    "repo": "ros2caret"
+    "repo": "ros2caret",
+    "refreshed_at": "2026-09-24T14:53:16Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -820,6 +822,78 @@
           "raw_url": "https://github.com/tier4/ros2caret/raw/91356f39e373e18a9229f0b36330a4019a8df9dd/requirements.txt",
           "contents_url": "https://api.github.com/repos/tier4/ros2caret/contents/requirements.txt?ref=91356f39e373e18a9229f0b36330a4019a8df9dd",
           "patch": "@@ -16,6 +16,8 @@ pybind11\n pandas>=1.4.0\n bokeh\n pandas-bokeh\n+nbformat>=5.4.0\n+nbconvert>=6.4.4\n jupyterlab\n graphviz\n "
+        }
+      ]
+    },
+    {
+      "author": "ver033",
+      "date": "2023-10-27T07:03:17Z",
+      "sha": "ce91b23399d38df3fb34b76cd1b6c6d210852739",
+      "message": "refactor: remove -d for ros2 caret command  (#129)\n\n* refactor: remove -d from ros2 caret command\r\n\r\nSigned-off-by: bopeng-saitama <peng.b.203@ms.saitama-u.ac.jp>\r\n\r\n* fix: flake8 error\r\n\r\nSigned-off-by: bopeng-saitama <peng.b.203@ms.saitama-u.ac.jp>\r\n\r\n* refactor: remove -w for ros2 caret command\r\n\r\nSigned-off-by: bopeng-saitama <peng.b.203@ms.saitama-u.ac.jp>\r\n\r\n---------\r\n\r\nSigned-off-by: bopeng-saitama <peng.b.203@ms.saitama-u.ac.jp>",
+      "files_changed": 5,
+      "additions": 11,
+      "deletions": 14,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "7a5025c769d0048c5395f56c90a47835668ea5d0",
+          "filename": "ros2caret/verb/check_caret_rclcpp.py",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "blob_url": "https://github.com/tier4/ros2caret/blob/ce91b23399d38df3fb34b76cd1b6c6d210852739/ros2caret%2Fverb%2Fcheck_caret_rclcpp.py",
+          "raw_url": "https://github.com/tier4/ros2caret/raw/ce91b23399d38df3fb34b76cd1b6c6d210852739/ros2caret%2Fverb%2Fcheck_caret_rclcpp.py",
+          "contents_url": "https://api.github.com/repos/tier4/ros2caret/contents/ros2caret%2Fverb%2Fcheck_caret_rclcpp.py?ref=ce91b23399d38df3fb34b76cd1b6c6d210852739",
+          "patch": "@@ -41,8 +41,9 @@ class CheckCaretRclcppVerb(VerbExtension):\n \n     def add_arguments(self, parser, cli_name):\n         parser.add_argument(\n-            '-w', '--workspace', dest='workspace', type=str,\n-            help='the path to the workspace to be checked', required=True)\n+            'workspace', type=str,\n+            help='the path to the workspace to be checked'\n+        )\n \n     def main(self, *, args):\n         root_dir_path = args.workspace + '/build/'"
+        },
+        {
+          "sha": "f65a5bbf656d09922d968fa08b5fd2799e1a3307",
+          "filename": "ros2caret/verb/check_ctf.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 4,
+          "changes": 6,
+          "blob_url": "https://github.com/tier4/ros2caret/blob/ce91b23399d38df3fb34b76cd1b6c6d210852739/ros2caret%2Fverb%2Fcheck_ctf.py",
+          "raw_url": "https://github.com/tier4/ros2caret/raw/ce91b23399d38df3fb34b76cd1b6c6d210852739/ros2caret%2Fverb%2Fcheck_ctf.py",
+          "contents_url": "https://api.github.com/repos/tier4/ros2caret/contents/ros2caret%2Fverb%2Fcheck_ctf.py?ref=ce91b23399d38df3fb34b76cd1b6c6d210852739",
+          "patch": "@@ -26,10 +26,8 @@ class CheckCTFVerb(VerbExtension):\n \n     def add_arguments(self, parser, cli_name):\n         parser.add_argument(\n-            '-d', '--trace_dir', dest='trace_dir', type=str,\n-            help='the path to the trace directory to be checked',\n-            required=True\n-        )\n+            'trace_dir', type=str,\n+            help='the path to the trace directory to be checked')\n \n     def main(self, *, args):\n         try:"
+        },
+        {
+          "sha": "61a4e273f29705002887da8d832f905e0b95b6f7",
+          "filename": "ros2caret/verb/node_summary.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 4,
+          "changes": 6,
+          "blob_url": "https://github.com/tier4/ros2caret/blob/ce91b23399d38df3fb34b76cd1b6c6d210852739/ros2caret%2Fverb%2Fnode_summary.py",
+          "raw_url": "https://github.com/tier4/ros2caret/raw/ce91b23399d38df3fb34b76cd1b6c6d210852739/ros2caret%2Fverb%2Fnode_summary.py",
+          "contents_url": "https://api.github.com/repos/tier4/ros2caret/contents/ros2caret%2Fverb%2Fnode_summary.py?ref=ce91b23399d38df3fb34b76cd1b6c6d210852739",
+          "patch": "@@ -20,11 +20,9 @@\n class NodeSummaryVerb(VerbExtension):\n \n     def add_arguments(self, parser, cli_name):\n-        # NOTE: It looks good to remove '-d', '--trace_dir',\n-        # since the argument is required.\n         parser.add_argument(\n-            '-d', '--trace_dir', dest='trace_dir', type=str,\n-            help='the path to the trace directory', required=True\n+            'trace_dir', type=str,\n+            help='the path to the trace directory'\n         )\n         parser.add_argument(\n             '--duration_filter', dest='d_filter_args',"
+        },
+        {
+          "sha": "db169ef7f36709fa4ea6c82fa3898d922bd76c71",
+          "filename": "ros2caret/verb/topic_summary.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/tier4/ros2caret/blob/ce91b23399d38df3fb34b76cd1b6c6d210852739/ros2caret%2Fverb%2Ftopic_summary.py",
+          "raw_url": "https://github.com/tier4/ros2caret/raw/ce91b23399d38df3fb34b76cd1b6c6d210852739/ros2caret%2Fverb%2Ftopic_summary.py",
+          "contents_url": "https://api.github.com/repos/tier4/ros2caret/contents/ros2caret%2Fverb%2Ftopic_summary.py?ref=ce91b23399d38df3fb34b76cd1b6c6d210852739",
+          "patch": "@@ -21,8 +21,8 @@ class TopicSummaryVerb(VerbExtension):\n \n     def add_arguments(self, parser, cli_name):\n         parser.add_argument(\n-            '-d', '--trace_dir', dest='trace_dir', type=str,\n-            help='the path to the trace directory', required=True\n+            'trace_dir', type=str,\n+            help='the path to the trace directory'\n         )\n         parser.add_argument(\n             '--duration_filter', dest='d_filter_args',"
+        },
+        {
+          "sha": "46540d021785f7a843921683e0ebaaaeed817fc6",
+          "filename": "ros2caret/verb/trace_point_summary.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/tier4/ros2caret/blob/ce91b23399d38df3fb34b76cd1b6c6d210852739/ros2caret%2Fverb%2Ftrace_point_summary.py",
+          "raw_url": "https://github.com/tier4/ros2caret/raw/ce91b23399d38df3fb34b76cd1b6c6d210852739/ros2caret%2Fverb%2Ftrace_point_summary.py",
+          "contents_url": "https://api.github.com/repos/tier4/ros2caret/contents/ros2caret%2Fverb%2Ftrace_point_summary.py?ref=ce91b23399d38df3fb34b76cd1b6c6d210852739",
+          "patch": "@@ -21,8 +21,8 @@ class TracePointSummaryVerb(VerbExtension):\n \n     def add_arguments(self, parser, cli_name):\n         parser.add_argument(\n-            '-d', '--trace_dir', dest='trace_dir', type=str,\n-            help='the path to the trace directory', required=True\n+            'trace_dir', type=str,\n+            help='the path to the trace directory'\n         )\n         parser.add_argument(\n             '--duration_filter', dest='d_filter_args',"
         }
       ]
     }

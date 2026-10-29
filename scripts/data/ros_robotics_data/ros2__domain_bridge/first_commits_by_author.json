@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:55:55Z",
+    "fetched_at": "2026-09-24T14:52:08Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "domain_bridge"
+    "repo": "domain_bridge",
+    "refreshed_at": "2026-09-24T14:52:08Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -304,6 +306,54 @@
           "raw_url": "https://github.com/ros2/domain_bridge/raw/d1ab6c5dbeec27abde569bca585faf11a6f8bdaa/CMakeLists.txt",
           "contents_url": "https://api.github.com/repos/ros2/domain_bridge/contents/CMakeLists.txt?ref=d1ab6c5dbeec27abde569bca585faf11a6f8bdaa",
           "patch": "@@ -37,6 +37,10 @@ target_include_directories(${PROJECT_NAME} PUBLIC\n   $<INSTALL_INTERFACE:include>\n )\n \n+if(CMAKE_COMPILER_IS_GNUCXX)\n+  target_link_libraries(${PROJECT_NAME} stdc++fs)\n+endif()\n+\n ament_target_dependencies(${PROJECT_NAME}\n   rclcpp\n   rcutils"
+        }
+      ]
+    },
+    {
+      "author": "christophebedard",
+      "date": "2026-04-27T19:50:21Z",
+      "sha": "75cdfae6d920a6b62284c22413344b42d06f14f2",
+      "message": "Merge pull request #89 from wentasah/fix-rosbag2-typesupport\n\nDon't use rosbag2_cpp/typesupport_helpers.hpp for Jazzy and later",
+      "files_changed": 1,
+      "additions": 13,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "bb168312bf4c5d1f7341d030ebf336ce304cbb8c",
+          "filename": "src/domain_bridge/domain_bridge.cpp",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 2,
+          "changes": 15,
+          "blob_url": "https://github.com/ros2/domain_bridge/blob/75cdfae6d920a6b62284c22413344b42d06f14f2/src%2Fdomain_bridge%2Fdomain_bridge.cpp",
+          "raw_url": "https://github.com/ros2/domain_bridge/raw/75cdfae6d920a6b62284c22413344b42d06f14f2/src%2Fdomain_bridge%2Fdomain_bridge.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/domain_bridge/contents/src%2Fdomain_bridge%2Fdomain_bridge.cpp?ref=75cdfae6d920a6b62284c22413344b42d06f14f2",
+          "patch": "@@ -35,7 +35,13 @@\n #include \"rclcpp/generic_subscription.hpp\"\n #include \"rclcpp/rclcpp.hpp\"\n #include \"rclcpp/serialization.hpp\"\n+#include \"rclcpp/version.h\"\n+#if RCLCPP_VERSION_MAJOR >= 25\n+#include \"rclcpp/typesupport_helpers.hpp\"\n+#else\n+// Humble\n #include \"rosbag2_cpp/typesupport_helpers.hpp\"\n+#endif\n #include \"rosidl_typesupport_cpp/message_type_support.hpp\"\n #include \"rmw/types.h\"\n \n@@ -211,8 +217,13 @@ class DomainBridgeImpl\n       // Typesupport library already loaded\n       return;\n     }\n-    loaded_typesupports_[type] = rosbag2_cpp::get_typesupport_library(\n-      type, \"rosidl_typesupport_cpp\");\n+    loaded_typesupports_[type] =\n+#if RCLCPP_VERSION_MAJOR >= 25\n+      rclcpp::get_typesupport_library(type, \"rosidl_typesupport_cpp\");\n+#else\n+      // Humble\n+      rosbag2_cpp::get_typesupport_library(type, \"rosidl_typesupport_cpp\");\n+#endif\n   }\n \n   std::shared_ptr<SerializedPublisher>"
+        }
+      ]
+    },
+    {
+      "author": "wentasah",
+      "date": "2026-04-03T11:07:16Z",
+      "sha": "4abe8a63ba82c816ccb46ec67bc89b05ff842604",
+      "message": "Don't use rosbag2_cpp/typesupport_helpers.hpp for Jazzy and later\n\nThis fixes the following compile error in Jazzy:\n\n    src/domain_bridge/domain_bridge.cpp:38:10: fatal error:\n    rosbag2_cpp/typesupport_helpers.hpp: No such file or directory\n       38 | #include \"rosbag2_cpp/typesupport_helpers.hpp\"\n          |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nIt happens since rosbag2 release 0.26.10 and is caused by\nros2/rosbag2#2017 and its backport to Jazzy (ros2/rclcpp#2902).\n\nWe keep the previous implementation, which is needed for Humble and\nadd a new one, which works for Jazzy and later.\n\nSigned-off-by: Michal Sojka <michal.sojka@cvut.cz>",
+      "files_changed": 1,
+      "additions": 13,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "bb168312bf4c5d1f7341d030ebf336ce304cbb8c",
+          "filename": "src/domain_bridge/domain_bridge.cpp",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 2,
+          "changes": 15,
+          "blob_url": "https://github.com/ros2/domain_bridge/blob/4abe8a63ba82c816ccb46ec67bc89b05ff842604/src%2Fdomain_bridge%2Fdomain_bridge.cpp",
+          "raw_url": "https://github.com/ros2/domain_bridge/raw/4abe8a63ba82c816ccb46ec67bc89b05ff842604/src%2Fdomain_bridge%2Fdomain_bridge.cpp",
+          "contents_url": "https://api.github.com/repos/ros2/domain_bridge/contents/src%2Fdomain_bridge%2Fdomain_bridge.cpp?ref=4abe8a63ba82c816ccb46ec67bc89b05ff842604",
+          "patch": "@@ -35,7 +35,13 @@\n #include \"rclcpp/generic_subscription.hpp\"\n #include \"rclcpp/rclcpp.hpp\"\n #include \"rclcpp/serialization.hpp\"\n+#include \"rclcpp/version.h\"\n+#if RCLCPP_VERSION_MAJOR >= 25\n+#include \"rclcpp/typesupport_helpers.hpp\"\n+#else\n+// Humble\n #include \"rosbag2_cpp/typesupport_helpers.hpp\"\n+#endif\n #include \"rosidl_typesupport_cpp/message_type_support.hpp\"\n #include \"rmw/types.h\"\n \n@@ -211,8 +217,13 @@ class DomainBridgeImpl\n       // Typesupport library already loaded\n       return;\n     }\n-    loaded_typesupports_[type] = rosbag2_cpp::get_typesupport_library(\n-      type, \"rosidl_typesupport_cpp\");\n+    loaded_typesupports_[type] =\n+#if RCLCPP_VERSION_MAJOR >= 25\n+      rclcpp::get_typesupport_library(type, \"rosidl_typesupport_cpp\");\n+#else\n+      // Humble\n+      rosbag2_cpp::get_typesupport_library(type, \"rosidl_typesupport_cpp\");\n+#endif\n   }\n \n   std::shared_ptr<SerializedPublisher>"
         }
       ]
     }

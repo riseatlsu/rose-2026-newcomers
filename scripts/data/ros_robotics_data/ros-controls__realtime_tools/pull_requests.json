@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:19:02Z",
+    "fetched_at": "2026-10-12T15:33:23Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros-controls",
@@ -8,6 +8,956 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4717406951,
+      "number": 604,
+      "state": "closed",
+      "title": "Feat/async slave pr test runners",
+      "created_at": "2026-10-02T14:06:06Z",
+      "closed_at": "2026-10-02T14:10:49Z",
+      "merged_at": null,
+      "user": "Nibanovic"
+    },
+    {
+      "id": 4702134578,
+      "number": 603,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #600)",
+      "created_at": "2026-10-01T09:58:02Z",
+      "closed_at": "2026-10-01T10:54:59Z",
+      "merged_at": "2026-10-01T10:54:59Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4702133839,
+      "number": 602,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #600)",
+      "created_at": "2026-10-01T09:57:57Z",
+      "closed_at": "2026-10-01T10:54:46Z",
+      "merged_at": "2026-10-01T10:54:46Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4702133142,
+      "number": 601,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #600)",
+      "created_at": "2026-10-01T09:57:53Z",
+      "closed_at": "2026-10-01T10:54:39Z",
+      "merged_at": "2026-10-01T10:54:38Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4697623646,
+      "number": 600,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-10-01T00:34:03Z",
+      "closed_at": "2026-10-01T09:57:40Z",
+      "merged_at": "2026-10-01T09:57:40Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 4633397212,
+      "number": 598,
+      "state": "closed",
+      "title": "Add a fail-on-deprecations workflow (backport #595)",
+      "created_at": "2026-09-25T02:41:58Z",
+      "closed_at": "2026-09-25T02:45:21Z",
+      "merged_at": "2026-09-25T02:45:21Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4633396811,
+      "number": 597,
+      "state": "closed",
+      "title": "Add a fail-on-deprecations workflow (backport #595)",
+      "created_at": "2026-09-25T02:41:54Z",
+      "closed_at": "2026-09-25T02:45:15Z",
+      "merged_at": "2026-09-25T02:45:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4633396459,
+      "number": 596,
+      "state": "closed",
+      "title": "Add a fail-on-deprecations workflow (backport #595)",
+      "created_at": "2026-09-25T02:41:50Z",
+      "closed_at": "2026-09-25T02:45:30Z",
+      "merged_at": "2026-09-25T02:45:30Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4606472779,
+      "number": 595,
+      "state": "closed",
+      "title": "Add a fail-on-deprecations workflow",
+      "created_at": "2026-09-22T20:17:38Z",
+      "closed_at": "2026-09-25T02:41:39Z",
+      "merged_at": "2026-09-25T02:41:39Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4602211915,
+      "number": 594,
+      "state": "closed",
+      "title": "Silence the deprecation warning from test library (backport #592)",
+      "created_at": "2026-09-22T12:43:54Z",
+      "closed_at": "2026-09-22T13:22:12Z",
+      "merged_at": "2026-09-22T13:22:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4602210205,
+      "number": 593,
+      "state": "closed",
+      "title": "Silence the deprecation warning from test library (backport #592)",
+      "created_at": "2026-09-22T12:43:44Z",
+      "closed_at": "2026-09-22T13:22:08Z",
+      "merged_at": "2026-09-22T13:22:08Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4595086363,
+      "number": 592,
+      "state": "closed",
+      "title": "Silence the deprecation warning from test library",
+      "created_at": "2026-09-21T19:02:24Z",
+      "closed_at": "2026-09-22T12:43:33Z",
+      "merged_at": "2026-09-22T12:43:33Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4512067967,
+      "number": 589,
+      "state": "closed",
+      "title": "Add trySetFeedback for rt access (backport #586)",
+      "created_at": "2026-09-12T06:46:45Z",
+      "closed_at": "2026-09-12T20:35:41Z",
+      "merged_at": "2026-09-12T20:35:41Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4512067793,
+      "number": 588,
+      "state": "closed",
+      "title": "Add trySetFeedback for rt access (backport #586)",
+      "created_at": "2026-09-12T06:46:42Z",
+      "closed_at": "2026-09-12T20:35:53Z",
+      "merged_at": "2026-09-12T20:35:53Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4512067525,
+      "number": 587,
+      "state": "closed",
+      "title": "Add trySetFeedback for rt access (backport #586)",
+      "created_at": "2026-09-12T06:46:36Z",
+      "closed_at": "2026-09-12T06:53:18Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4510286284,
+      "number": 586,
+      "state": "closed",
+      "title": "Add trySetFeedback for rt access",
+      "created_at": "2026-09-11T22:50:36Z",
+      "closed_at": "2026-09-12T06:46:20Z",
+      "merged_at": "2026-09-12T06:46:20Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4424561082,
+      "number": 585,
+      "state": "closed",
+      "title": "Install libboost-devel instead of boost with python support (backport #582)",
+      "created_at": "2026-09-02T16:50:06Z",
+      "closed_at": "2026-09-02T16:55:53Z",
+      "merged_at": "2026-09-02T16:55:53Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4424560311,
+      "number": 584,
+      "state": "closed",
+      "title": "Install libboost-devel instead of boost with python support (backport #582)",
+      "created_at": "2026-09-02T16:50:01Z",
+      "closed_at": "2026-09-02T16:55:42Z",
+      "merged_at": "2026-09-02T16:55:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4424558606,
+      "number": 583,
+      "state": "closed",
+      "title": "Install libboost-devel instead of boost with python support (backport #582)",
+      "created_at": "2026-09-02T16:49:50Z",
+      "closed_at": "2026-09-02T17:39:58Z",
+      "merged_at": "2026-09-02T17:39:58Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4420668859,
+      "number": 582,
+      "state": "closed",
+      "title": "Install libboost-devel instead of boost with python support",
+      "created_at": "2026-09-02T09:21:55Z",
+      "closed_at": "2026-09-02T16:48:46Z",
+      "merged_at": "2026-09-02T16:48:46Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4419142002,
+      "number": 581,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #578)",
+      "created_at": "2026-09-02T05:46:42Z",
+      "closed_at": "2026-09-02T05:52:24Z",
+      "merged_at": "2026-09-02T05:52:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4419141510,
+      "number": 580,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #578)",
+      "created_at": "2026-09-02T05:46:37Z",
+      "closed_at": "2026-09-02T05:52:30Z",
+      "merged_at": "2026-09-02T05:52:30Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4419141135,
+      "number": 579,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #578)",
+      "created_at": "2026-09-02T05:46:33Z",
+      "closed_at": "2026-09-02T05:52:10Z",
+      "merged_at": "2026-09-02T05:52:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4407531066,
+      "number": 578,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-09-01T00:32:53Z",
+      "closed_at": "2026-09-02T05:46:19Z",
+      "merged_at": "2026-09-02T05:46:19Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 4345830908,
+      "number": 577,
+      "state": "closed",
+      "title": "Fix headings in docs",
+      "created_at": "2026-08-24T06:09:39Z",
+      "closed_at": "2026-08-24T06:42:14Z",
+      "merged_at": "2026-08-24T06:42:14Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 4342181830,
+      "number": 576,
+      "state": "open",
+      "title": "feat: use promise/future for RealtimePublisher thread startup synchronization",
+      "created_at": "2026-08-23T13:11:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "SouriRishik"
+    },
+    {
+      "id": 4337115872,
+      "number": 575,
+      "state": "closed",
+      "title": "feat: create publisher internally in RealtimePublisher (backport #573)",
+      "created_at": "2026-08-22T06:14:02Z",
+      "closed_at": "2026-08-24T06:42:05Z",
+      "merged_at": "2026-08-24T06:42:05Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4337115629,
+      "number": 574,
+      "state": "closed",
+      "title": "feat: create publisher internally in RealtimePublisher (backport #573)",
+      "created_at": "2026-08-22T06:13:56Z",
+      "closed_at": "2026-08-24T06:08:03Z",
+      "merged_at": "2026-08-24T06:08:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4210052833,
+      "number": 573,
+      "state": "closed",
+      "title": "feat: create publisher internally in RealtimePublisher",
+      "created_at": "2026-08-05T07:17:45Z",
+      "closed_at": "2026-08-22T06:13:39Z",
+      "merged_at": "2026-08-22T06:13:39Z",
+      "user": "SouriRishik"
+    },
+    {
+      "id": 4191658205,
+      "number": 572,
+      "state": "closed",
+      "title": "Bump actions/stale from 10 to 11",
+      "created_at": "2026-08-03T05:44:03Z",
+      "closed_at": "2026-08-03T08:08:59Z",
+      "merged_at": "2026-08-03T08:08:59Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4191655602,
+      "number": 571,
+      "state": "closed",
+      "title": "Bump actions/stale from 10 to 11",
+      "created_at": "2026-08-03T05:43:24Z",
+      "closed_at": "2026-08-03T08:09:42Z",
+      "merged_at": "2026-08-03T08:09:41Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4191655585,
+      "number": 570,
+      "state": "closed",
+      "title": "Bump actions/stale from 10 to 11",
+      "created_at": "2026-08-03T05:43:24Z",
+      "closed_at": "2026-08-03T08:09:54Z",
+      "merged_at": "2026-08-03T08:09:54Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4191652471,
+      "number": 569,
+      "state": "closed",
+      "title": "Bump actions/stale from 10 to 11",
+      "created_at": "2026-08-03T05:42:39Z",
+      "closed_at": "2026-08-03T08:10:37Z",
+      "merged_at": "2026-08-03T08:10:37Z",
+      "user": "dependabot[bot]"
+    },
+    {
+      "id": 4189144487,
+      "number": 568,
+      "state": "closed",
+      "title": "print async thread pinned cores (backport #551)",
+      "created_at": "2026-08-02T16:57:43Z",
+      "closed_at": "2026-08-02T17:25:48Z",
+      "merged_at": "2026-08-02T17:25:48Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4189144245,
+      "number": 567,
+      "state": "closed",
+      "title": "print async thread pinned cores (backport #551)",
+      "created_at": "2026-08-02T16:57:38Z",
+      "closed_at": "2026-08-02T17:25:32Z",
+      "merged_at": "2026-08-02T17:25:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4182968115,
+      "number": 566,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #561)",
+      "created_at": "2026-08-01T07:16:55Z",
+      "closed_at": "2026-08-01T07:42:03Z",
+      "merged_at": "2026-08-01T07:42:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4182967888,
+      "number": 565,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #561)",
+      "created_at": "2026-08-01T07:16:50Z",
+      "closed_at": "2026-08-01T07:42:18Z",
+      "merged_at": "2026-08-01T07:42:18Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4182967537,
+      "number": 564,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #561)",
+      "created_at": "2026-08-01T07:16:46Z",
+      "closed_at": "2026-08-01T07:42:11Z",
+      "merged_at": "2026-08-01T07:42:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4182652905,
+      "number": 563,
+      "state": "closed",
+      "title": "Add configure_sched_rr() for SCHED_RR scheduling policy (backport #513)",
+      "created_at": "2026-08-01T05:35:15Z",
+      "closed_at": "2026-08-01T06:09:41Z",
+      "merged_at": "2026-08-01T06:09:41Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4182652277,
+      "number": 562,
+      "state": "closed",
+      "title": "Add configure_sched_rr() for SCHED_RR scheduling policy (backport #513)",
+      "created_at": "2026-08-01T05:35:04Z",
+      "closed_at": "2026-08-01T06:09:36Z",
+      "merged_at": "2026-08-01T06:09:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4182097086,
+      "number": 561,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-08-01T02:32:44Z",
+      "closed_at": "2026-08-01T07:16:30Z",
+      "merged_at": "2026-08-01T07:16:30Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 4175741517,
+      "number": 560,
+      "state": "closed",
+      "title": "refactor: deprecate RealtimeBuffer and its headerfile",
+      "created_at": "2026-07-31T07:03:48Z",
+      "closed_at": "2026-09-10T08:46:54Z",
+      "merged_at": "2026-09-10T08:46:54Z",
+      "user": "SouriRishik"
+    },
+    {
+      "id": 4168352352,
+      "number": 559,
+      "state": "closed",
+      "title": "Add thread renaming in async function handler (backport #550)",
+      "created_at": "2026-07-30T10:02:20Z",
+      "closed_at": "2026-07-30T11:27:36Z",
+      "merged_at": "2026-07-30T11:27:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4168351706,
+      "number": 558,
+      "state": "closed",
+      "title": "Add thread renaming in async function handler (backport #550)",
+      "created_at": "2026-07-30T10:02:15Z",
+      "closed_at": "2026-07-30T11:27:47Z",
+      "merged_at": "2026-07-30T11:27:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4142298988,
+      "number": 556,
+      "state": "open",
+      "title": "declare missing Async parameters",
+      "created_at": "2026-07-27T12:25:43Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Nibanovic"
+    },
+    {
+      "id": 4102674944,
+      "number": 555,
+      "state": "closed",
+      "title": "package.xml: correct license to a valid SPDX (backport #552)",
+      "created_at": "2026-07-21T19:41:35Z",
+      "closed_at": "2026-07-22T05:28:32Z",
+      "merged_at": "2026-07-22T05:28:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4102674381,
+      "number": 554,
+      "state": "closed",
+      "title": "package.xml: correct license to a valid SPDX (backport #552)",
+      "created_at": "2026-07-21T19:41:29Z",
+      "closed_at": "2026-07-22T05:28:39Z",
+      "merged_at": "2026-07-22T05:28:39Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4102673855,
+      "number": 553,
+      "state": "closed",
+      "title": "package.xml: correct license to a valid SPDX (backport #552)",
+      "created_at": "2026-07-21T19:41:24Z",
+      "closed_at": "2026-07-21T19:46:04Z",
+      "merged_at": "2026-07-21T19:46:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4102591952,
+      "number": 552,
+      "state": "closed",
+      "title": "package.xml: correct license to a valid SPDX",
+      "created_at": "2026-07-21T19:28:21Z",
+      "closed_at": "2026-07-21T19:41:10Z",
+      "merged_at": "2026-07-21T19:41:10Z",
+      "user": "vermaete"
+    },
+    {
+      "id": 4088956968,
+      "number": 551,
+      "state": "closed",
+      "title": "print async thread pinned cores",
+      "created_at": "2026-07-20T06:55:01Z",
+      "closed_at": "2026-08-02T16:57:27Z",
+      "merged_at": "2026-08-02T16:57:27Z",
+      "user": "Nibanovic"
+    },
+    {
+      "id": 4076976810,
+      "number": 550,
+      "state": "closed",
+      "title": "Add thread renaming in async function handler",
+      "created_at": "2026-07-17T13:47:48Z",
+      "closed_at": "2026-07-17T17:44:09Z",
+      "merged_at": "2026-07-17T17:44:09Z",
+      "user": "Nibanovic"
+    },
+    {
+      "id": 4050774743,
+      "number": 549,
+      "state": "closed",
+      "title": "Deactivate rolling-main CI job (backport #546)",
+      "created_at": "2026-07-14T08:11:33Z",
+      "closed_at": "2026-07-14T08:11:56Z",
+      "merged_at": "2026-07-14T08:11:56Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4050774133,
+      "number": 548,
+      "state": "closed",
+      "title": "Deactivate rolling-main CI job (backport #546)",
+      "created_at": "2026-07-14T08:11:28Z",
+      "closed_at": "2026-07-14T08:12:03Z",
+      "merged_at": "2026-07-14T08:12:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4050773556,
+      "number": 547,
+      "state": "closed",
+      "title": "Deactivate rolling-main CI job (backport #546)",
+      "created_at": "2026-07-14T08:11:23Z",
+      "closed_at": "2026-07-14T08:11:51Z",
+      "merged_at": "2026-07-14T08:11:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4050662965,
+      "number": 546,
+      "state": "closed",
+      "title": "Deactivate rolling-main CI job",
+      "created_at": "2026-07-14T07:51:57Z",
+      "closed_at": "2026-07-14T08:11:06Z",
+      "merged_at": "2026-07-14T08:11:06Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3973337736,
+      "number": 545,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #542)",
+      "created_at": "2026-07-01T19:24:04Z",
+      "closed_at": "2026-07-01T20:39:53Z",
+      "merged_at": "2026-07-01T20:39:53Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3973337330,
+      "number": 544,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #542)",
+      "created_at": "2026-07-01T19:23:59Z",
+      "closed_at": "2026-07-01T20:39:44Z",
+      "merged_at": "2026-07-01T20:39:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3973336938,
+      "number": 543,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #542)",
+      "created_at": "2026-07-01T19:23:54Z",
+      "closed_at": "2026-07-01T20:40:01Z",
+      "merged_at": "2026-07-01T20:40:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3967799145,
+      "number": 542,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-07-01T03:35:14Z",
+      "closed_at": "2026-07-01T19:23:27Z",
+      "merged_at": "2026-07-01T19:23:27Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 3844969760,
+      "number": 541,
+      "state": "closed",
+      "title": "Apply CMP0167 also for exported dependencies (backport #539)",
+      "created_at": "2026-06-11T06:09:52Z",
+      "closed_at": "2026-06-11T10:55:21Z",
+      "merged_at": "2026-06-11T10:55:21Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3844969277,
+      "number": 540,
+      "state": "closed",
+      "title": "Apply CMP0167 also for exported dependencies (backport #539)",
+      "created_at": "2026-06-11T06:09:47Z",
+      "closed_at": "2026-06-11T10:55:14Z",
+      "merged_at": "2026-06-11T10:55:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3842794319,
+      "number": 539,
+      "state": "closed",
+      "title": "Apply CMP0167 also for exported dependencies",
+      "created_at": "2026-06-10T21:29:16Z",
+      "closed_at": "2026-06-11T06:09:24Z",
+      "merged_at": "2026-06-11T06:09:24Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3780999471,
+      "number": 538,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #535)",
+      "created_at": "2026-06-01T12:44:14Z",
+      "closed_at": "2026-06-01T16:59:01Z",
+      "merged_at": "2026-06-01T16:59:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3780998999,
+      "number": 537,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #535)",
+      "created_at": "2026-06-01T12:44:09Z",
+      "closed_at": "2026-06-01T16:59:07Z",
+      "merged_at": "2026-06-01T16:59:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3780998332,
+      "number": 536,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #535)",
+      "created_at": "2026-06-01T12:44:03Z",
+      "closed_at": "2026-06-01T16:58:55Z",
+      "merged_at": "2026-06-01T16:58:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3778439333,
+      "number": 535,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-06-01T03:49:30Z",
+      "closed_at": "2026-06-01T12:43:45Z",
+      "merged_at": "2026-06-01T12:43:45Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 3697528546,
+      "number": 534,
+      "state": "closed",
+      "title": "Fix CMP0167 and remove FindBoost (backport #531)",
+      "created_at": "2026-05-17T14:47:52Z",
+      "closed_at": "2026-05-17T16:25:10Z",
+      "merged_at": "2026-05-17T16:25:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3697528350,
+      "number": 533,
+      "state": "closed",
+      "title": "Fix CMP0167 and remove FindBoost (backport #531)",
+      "created_at": "2026-05-17T14:47:46Z",
+      "closed_at": "2026-05-17T16:25:04Z",
+      "merged_at": "2026-05-17T16:25:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3669862745,
+      "number": 531,
+      "state": "closed",
+      "title": "Fix CMP0167 and remove FindBoost",
+      "created_at": "2026-05-12T15:33:36Z",
+      "closed_at": "2026-05-17T14:47:13Z",
+      "merged_at": "2026-05-17T14:47:13Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3638796516,
+      "number": 530,
+      "state": "closed",
+      "title": "Add lyrical workflows and update README (backport #525)",
+      "created_at": "2026-05-06T19:14:35Z",
+      "closed_at": "2026-05-06T19:17:00Z",
+      "merged_at": "2026-05-06T19:17:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3638796110,
+      "number": 529,
+      "state": "closed",
+      "title": "Add lyrical workflows and update README (backport #525)",
+      "created_at": "2026-05-06T19:14:29Z",
+      "closed_at": "2026-05-06T19:17:12Z",
+      "merged_at": "2026-05-06T19:17:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3638795710,
+      "number": 528,
+      "state": "closed",
+      "title": "Add lyrical workflows and update README (backport #525)",
+      "created_at": "2026-05-06T19:14:23Z",
+      "closed_at": "2026-05-06T19:16:40Z",
+      "merged_at": "2026-05-06T19:16:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3628568382,
+      "number": 526,
+      "state": "closed",
+      "title": "Test ici-rolling-resolute branch of ros2_control_ci",
+      "created_at": "2026-05-05T05:53:38Z",
+      "closed_at": "2026-05-05T19:02:04Z",
+      "merged_at": null,
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3618603391,
+      "number": 525,
+      "state": "closed",
+      "title": "Add lyrical workflows and update README",
+      "created_at": "2026-05-02T20:22:30Z",
+      "closed_at": "2026-05-06T19:14:06Z",
+      "merged_at": "2026-05-06T19:14:06Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3614127833,
+      "number": 524,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #521)",
+      "created_at": "2026-05-01T12:45:06Z",
+      "closed_at": "2026-05-01T16:07:01Z",
+      "merged_at": "2026-05-01T16:07:01Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3614127141,
+      "number": 523,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #521)",
+      "created_at": "2026-05-01T12:44:51Z",
+      "closed_at": "2026-05-01T16:07:10Z",
+      "merged_at": "2026-05-01T16:07:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3614126516,
+      "number": 522,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #521)",
+      "created_at": "2026-05-01T12:44:38Z",
+      "closed_at": "2026-05-01T16:06:51Z",
+      "merged_at": "2026-05-01T16:06:51Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3612561423,
+      "number": 521,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-05-01T02:50:21Z",
+      "closed_at": "2026-05-01T12:44:16Z",
+      "merged_at": "2026-05-01T12:44:16Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 3584261112,
+      "number": 520,
+      "state": "closed",
+      "title": "Bump C++ version to C++20",
+      "created_at": "2026-04-25T20:06:07Z",
+      "closed_at": "2026-04-27T20:35:51Z",
+      "merged_at": "2026-04-27T20:35:51Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3583091104,
+      "number": 519,
+      "state": "closed",
+      "title": "Fix cppreference link (backport #517)",
+      "created_at": "2026-04-25T08:36:27Z",
+      "closed_at": "2026-04-25T08:46:05Z",
+      "merged_at": "2026-04-25T08:46:05Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3583091002,
+      "number": 518,
+      "state": "closed",
+      "title": "Fix cppreference link (backport #517)",
+      "created_at": "2026-04-25T08:36:22Z",
+      "closed_at": "2026-04-25T08:46:11Z",
+      "merged_at": "2026-04-25T08:46:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3583063855,
+      "number": 517,
+      "state": "closed",
+      "title": "Fix cppreference link",
+      "created_at": "2026-04-25T08:15:52Z",
+      "closed_at": "2026-04-25T08:36:10Z",
+      "merged_at": "2026-04-25T08:36:10Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3518178620,
+      "number": 513,
+      "state": "closed",
+      "title": "Add configure_sched_rr() for SCHED_RR scheduling policy",
+      "created_at": "2026-04-11T20:11:39Z",
+      "closed_at": "2026-08-01T05:34:38Z",
+      "merged_at": "2026-08-01T05:34:38Z",
+      "user": "nsk126"
+    },
+    {
+      "id": 3476238349,
+      "number": 507,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #504)",
+      "created_at": "2026-04-01T09:34:55Z",
+      "closed_at": "2026-04-02T08:43:23Z",
+      "merged_at": "2026-04-02T08:43:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3476237932,
+      "number": 506,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #504)",
+      "created_at": "2026-04-01T09:34:49Z",
+      "closed_at": "2026-04-02T08:43:17Z",
+      "merged_at": "2026-04-02T08:43:17Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3476237317,
+      "number": 505,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #504)",
+      "created_at": "2026-04-01T09:34:43Z",
+      "closed_at": "2026-04-02T08:43:10Z",
+      "merged_at": "2026-04-02T08:43:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3474903908,
+      "number": 504,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-04-01T02:25:28Z",
+      "closed_at": "2026-04-01T09:34:31Z",
+      "merged_at": "2026-04-01T09:34:31Z",
+      "user": "github-actions[bot]"
+    },
+    {
+      "id": 3441615034,
+      "number": 503,
+      "state": "closed",
+      "title": "CI: Run Tier>1 platform ci also on push to save cache (backport #500)",
+      "created_at": "2026-03-24T21:10:30Z",
+      "closed_at": "2026-03-24T21:24:19Z",
+      "merged_at": "2026-03-24T21:24:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3441614620,
+      "number": 502,
+      "state": "closed",
+      "title": "CI: Run Tier>1 platform ci also on push to save cache (backport #500)",
+      "created_at": "2026-03-24T21:10:23Z",
+      "closed_at": "2026-03-24T21:12:52Z",
+      "merged_at": "2026-03-24T21:12:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3441613801,
+      "number": 501,
+      "state": "closed",
+      "title": "CI: Run Tier>1 platform ci also on push to save cache (backport #500)",
+      "created_at": "2026-03-24T21:10:10Z",
+      "closed_at": "2026-03-24T21:12:40Z",
+      "merged_at": "2026-03-24T21:12:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3441527340,
+      "number": 500,
+      "state": "closed",
+      "title": "CI: Run Tier>1 platform ci also on push to save cache",
+      "created_at": "2026-03-24T20:47:17Z",
+      "closed_at": "2026-03-24T21:09:50Z",
+      "merged_at": "2026-03-24T21:09:50Z",
+      "user": "christophfroehlich"
+    },
+    {
+      "id": 3343669419,
+      "number": 499,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #496)",
+      "created_at": "2026-03-02T10:58:56Z",
+      "closed_at": "2026-03-02T15:50:04Z",
+      "merged_at": "2026-03-02T15:50:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3343669117,
+      "number": 498,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #496)",
+      "created_at": "2026-03-02T10:58:51Z",
+      "closed_at": "2026-03-02T15:50:16Z",
+      "merged_at": "2026-03-02T15:50:16Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3343668872,
+      "number": 497,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks (backport #496)",
+      "created_at": "2026-03-02T10:58:47Z",
+      "closed_at": "2026-03-02T11:31:27Z",
+      "merged_at": "2026-03-02T11:31:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3339760971,
+      "number": 496,
+      "state": "closed",
+      "title": "Bump version of pre-commit hooks",
+      "created_at": "2026-03-01T02:05:40Z",
+      "closed_at": "2026-03-02T10:58:38Z",
+      "merged_at": "2026-03-02T10:58:38Z",
+      "user": "github-actions[bot]"
+    },
     {
       "id": 3273075597,
       "number": 495,
@@ -151,10 +1101,10 @@
     {
       "id": 3190317921,
       "number": 478,
-      "state": "open",
-      "title": "Draft: Feat/async slave controller",
+      "state": "closed",
+      "title": "Feature \"async\" - \"slave\" controller getting synchronized with a hardware",
       "created_at": "2026-01-20T08:29:49Z",
-      "closed_at": null,
+      "closed_at": "2026-04-07T13:59:11Z",
       "merged_at": null,
       "user": "Nibanovic"
     },
@@ -202,7 +1152,7 @@
       "id": 3126042214,
       "number": 473,
       "state": "open",
-      "title": "Draft: Feat/async slave",
+      "title": "Feature \"async\" - \"slave\" execution of HW Components enabling synchronizaiton to a robot controller and therefore better communicaiton stability.",
       "created_at": "2025-12-23T13:05:27Z",
       "closed_at": null,
       "merged_at": null,
@@ -311,10 +1261,10 @@
     {
       "id": 3037784687,
       "number": 460,
-      "state": "open",
+      "state": "closed",
       "title": "Cleanup gmock Test Dependencies",
       "created_at": "2025-11-23T18:35:29Z",
-      "closed_at": null,
+      "closed_at": "2026-07-29T19:06:31Z",
       "merged_at": null,
       "user": "bjin2364"
     },

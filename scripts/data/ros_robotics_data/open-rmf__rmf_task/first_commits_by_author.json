@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:23:19Z",
+    "fetched_at": "2026-09-24T14:51:29Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "open-rmf",
-    "repo": "rmf_task"
+    "repo": "rmf_task",
+    "refreshed_at": "2026-09-24T14:51:29Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -796,6 +798,42 @@
           "raw_url": "https://github.com/open-rmf/rmf_task/raw/e01cb941496f664ef25cab59d1cf04cb1844cc17/LICENSE.md",
           "contents_url": "https://api.github.com/repos/open-rmf/rmf_task/contents/LICENSE.md?ref=e01cb941496f664ef25cab59d1cf04cb1844cc17",
           "previous_filename": "LICENSE"
+        }
+      ]
+    },
+    {
+      "author": "nim65s",
+      "date": "2026-03-23T01:44:16Z",
+      "sha": "a1895d712e8e73635a78673dc39f836b90a10af6",
+      "message": "add missing includes for GCC 15 (#133)\n\nSigned-off-by: Guilhem Saurel <guilhem.saurel@laas.fr>",
+      "files_changed": 2,
+      "additions": 2,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "9243ce723216d5e52f518e53e7428c4e944d8294",
+          "filename": "rmf_task/include/rmf_task/Payload.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/open-rmf/rmf_task/blob/a1895d712e8e73635a78673dc39f836b90a10af6/rmf_task%2Finclude%2Frmf_task%2FPayload.hpp",
+          "raw_url": "https://github.com/open-rmf/rmf_task/raw/a1895d712e8e73635a78673dc39f836b90a10af6/rmf_task%2Finclude%2Frmf_task%2FPayload.hpp",
+          "contents_url": "https://api.github.com/repos/open-rmf/rmf_task/contents/rmf_task%2Finclude%2Frmf_task%2FPayload.hpp?ref=a1895d712e8e73635a78673dc39f836b90a10af6",
+          "patch": "@@ -20,6 +20,7 @@\n \n #include <rmf_utils/impl_ptr.hpp>\n \n+#include <cstdint>\n #include <string>\n #include <vector>\n "
+        },
+        {
+          "sha": "9f0e66b8eca1ef95b5bff626b912ee9d56ad79f7",
+          "filename": "rmf_task/src/rmf_task/detail/Backup.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/open-rmf/rmf_task/blob/a1895d712e8e73635a78673dc39f836b90a10af6/rmf_task%2Fsrc%2Frmf_task%2Fdetail%2FBackup.cpp",
+          "raw_url": "https://github.com/open-rmf/rmf_task/raw/a1895d712e8e73635a78673dc39f836b90a10af6/rmf_task%2Fsrc%2Frmf_task%2Fdetail%2FBackup.cpp",
+          "contents_url": "https://api.github.com/repos/open-rmf/rmf_task/contents/rmf_task%2Fsrc%2Frmf_task%2Fdetail%2FBackup.cpp?ref=a1895d712e8e73635a78673dc39f836b90a10af6",
+          "patch": "@@ -15,6 +15,7 @@\n  *\n */\n \n+#include <cstdint>\n #include <rmf_task/detail/Backup.hpp>\n \n namespace rmf_task {"
         }
       ]
     }

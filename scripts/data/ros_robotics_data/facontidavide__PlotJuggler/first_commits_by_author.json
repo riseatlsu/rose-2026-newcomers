@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:02:20Z",
+    "fetched_at": "2026-09-24T14:52:59Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "facontidavide",
-    "repo": "PlotJuggler"
+    "repo": "PlotJuggler",
+    "refreshed_at": "2026-09-24T14:52:59Z",
+    "refresh_note": "incrementally added 9 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -5794,6 +5796,485 @@
           "raw_url": "https://github.com/facontidavide/PlotJuggler/raw/b0cd733bd73a6bdff6bb70e4f0eb066d41b6cffc/plugins%2FROS%2Fshape_shifter_factory.hpp",
           "contents_url": "https://api.github.com/repos/facontidavide/PlotJuggler/contents/plugins%2FROS%2Fshape_shifter_factory.hpp?ref=b0cd733bd73a6bdff6bb70e4f0eb066d41b6cffc",
           "patch": "@@ -7,7 +7,7 @@ class ShapeShifterFactory{\n public:\n   static ShapeShifterFactory &getInstance();\n \n-  void registerMessage(const std::string& topic_name, const std::__cxx11::string &md5sum, const std::string& datatype, const std::string& definition );\n+  void registerMessage(const std::string& topic_name, const std::string &md5sum, const std::string& datatype, const std::string& definition );\n \n   boost::optional<RosIntrospection::ShapeShifter *> getMessage(const std::string& topic_name);\n "
+        }
+      ]
+    },
+    {
+      "author": "GNERSIS",
+      "date": "2026-04-22T22:41:35Z",
+      "sha": "ca81972056bfdc9db9850c606deacdc99e476964",
+      "message": "fix(appimage): HiDPI scaling + theme isolation on GNOME (#1344)\n\nOn HiDPI GNOME hosts the AppImage rendered with mixed widget sizes\n(Fusion scales by DPI, QSS px values don't) and mixed-theme colors\n(linuxdeploy-plugin-qt injects QT_QPA_PLATFORMTHEME=gtk2 but the gtk2\nplugin isn't bundled, so Qt silently falls back and loses fonts/icons).\n\n- main.cpp: AA_EnableHighDpiScaling + AA_UseHighDpiPixmaps before\n  QApplication; pin Fusion style so QSS paints on a known palette.\n- appimage/AppImage.sh: split linuxdeploy into two passes and sed the\n  QT_QPA_PLATFORMTHEME line out of the auto-generated Qt hook between\n  them. Exit-code checks on each stage.\n\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>",
+      "files_changed": 2,
+      "additions": 40,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "b0ea937818f62193f23ca1cf69fa656c218e631d",
+          "filename": "appimage/AppImage.sh",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 1,
+          "changes": 24,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/ca81972056bfdc9db9850c606deacdc99e476964/appimage%2FAppImage.sh",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/ca81972056bfdc9db9850c606deacdc99e476964/appimage%2FAppImage.sh",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/appimage%2FAppImage.sh?ref=ca81972056bfdc9db9850c606deacdc99e476964",
+          "patch": "@@ -14,4 +14,26 @@ fi\n \n \n \n-./linuxdeploy-x86_64.AppImage  --appimage-extract-and-run --appdir $APPDIRPATH -d ../io.plotjuggler.PlotJuggler.desktop -i ../plotjuggler.png --plugin qt --output appimage\n+# Populate AppDir with Qt libraries / plugins. No --output yet: we need\n+# to patch the auto-generated apprun-hooks/linuxdeploy-plugin-qt-hook.sh\n+# before packaging.\n+./linuxdeploy-x86_64.AppImage --appimage-extract-and-run \\\n+    --appdir \"$APPDIRPATH\" \\\n+    -d ../io.plotjuggler.PlotJuggler.desktop \\\n+    -i ../plotjuggler.png \\\n+    --plugin qt \\\n+    || { echo \"ERROR: linuxdeploy Qt deploy stage failed\" >&2; exit 1; }\n+\n+# linuxdeploy-plugin-qt auto-injects `export QT_QPA_PLATFORMTHEME=gtk2`\n+# on GNOME/XFCE for \"native look\" — but we don't bundle a gtk2\n+# platformtheme plugin, so Qt silently falls back and fonts/icons\n+# break. Fusion is already forced from main.cpp; drop just that line.\n+sed -i '/QT_QPA_PLATFORMTHEME/d' \\\n+    \"$APPDIRPATH/apprun-hooks/linuxdeploy-plugin-qt-hook.sh\" \\\n+    || { echo \"ERROR: failed to patch linuxdeploy-plugin-qt hook\" >&2; exit 1; }\n+\n+# Now package the patched AppDir into an AppImage.\n+./linuxdeploy-x86_64.AppImage --appimage-extract-and-run \\\n+    --appdir \"$APPDIRPATH\" \\\n+    --output appimage \\\n+    || { echo \"ERROR: AppImage packaging stage failed\" >&2; exit 1; }"
+        },
+        {
+          "sha": "bf4db3ad6f9662c72db9a59ebf88857d17f92b7f",
+          "filename": "plotjuggler_app/main.cpp",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 0,
+          "changes": 17,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/ca81972056bfdc9db9850c606deacdc99e476964/plotjuggler_app%2Fmain.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/ca81972056bfdc9db9850c606deacdc99e476964/plotjuggler_app%2Fmain.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fmain.cpp?ref=ca81972056bfdc9db9850c606deacdc99e476964",
+          "patch": "@@ -23,6 +23,7 @@\n #include <QHostInfo>\n #include <QSslConfiguration>\n #include <QSslSocket>\n+#include <QStyleFactory>\n \n #include \"PlotJuggler/transform_function.h\"\n #include \"transforms/binary_filter.h\"\n@@ -164,8 +165,24 @@ int main(int argc, char* argv[])\n     new_argv.push_back(args[i].data());\n   }\n \n+  // Must be set before QApplication is constructed. Tells Qt to scale\n+  // widget metrics and QSS pixel values by the screen's scale factor,\n+  // so XWayland (which reports DPI=N*96 with dpr=1) renders identically\n+  // to native Wayland (DPI=96 dpr=N). Without this, Fusion metrics\n+  // auto-scale by DPI but QSS hardcoded `px` values don't, causing\n+  // inconsistent widget sizing in the AppImage.\n+  QCoreApplication::setAttribute(Qt::AA_EnableHighDpiScaling);\n+  QCoreApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);\n+\n   QApplication app(new_argc, new_argv.data());\n \n+  // Pin the Qt base style so the app's QSS paints on top of a known\n+  // palette. Without this, the AppImage inherits the host's Qt platform\n+  // theme (e.g. GTK3 dark on Ubuntu), causing unstyled widgets like the\n+  // menu bar to render with system-dark colors while QSS-covered widgets\n+  // stay light — the mixed-theme look users report.\n+  QApplication::setStyle(QStyleFactory::create(\"Fusion\"));\n+\n   //-------------------------\n \n   QCoreApplication::setOrganizationName(\"PlotJuggler\");"
+        }
+      ]
+    },
+    {
+      "author": "pabloinigoblasco",
+      "date": "2026-04-28T12:38:07Z",
+      "sha": "c0c610ae72fbe6c0a6c85dd26572aeb50da3f1f3",
+      "message": "new meme (#1357)",
+      "files_changed": 3,
+      "additions": 2,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "7277cc61a0832c465242e8e88995279c43964152",
+          "filename": "plotjuggler_app/main.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/c0c610ae72fbe6c0a6c85dd26572aeb50da3f1f3/plotjuggler_app%2Fmain.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/c0c610ae72fbe6c0a6c85dd26572aeb50da3f1f3/plotjuggler_app%2Fmain.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fmain.cpp?ref=c0c610ae72fbe6c0a6c85dd26572aeb50da3f1f3",
+          "patch": "@@ -95,7 +95,7 @@ QPixmap getFunnySplashscreen()\n   srand(time(nullptr));\n \n   auto getNum = []() {\n-    const int last_image_num = 105;\n+    const int last_image_num = 106;\n     return rand() % (last_image_num);\n   };\n "
+        },
+        {
+          "sha": "b70b2d5b0d43a818a12e32e3678cd98fc3fab3db",
+          "filename": "plotjuggler_app/resource.qrc",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/c0c610ae72fbe6c0a6c85dd26572aeb50da3f1f3/plotjuggler_app%2Fresource.qrc",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/c0c610ae72fbe6c0a6c85dd26572aeb50da3f1f3/plotjuggler_app%2Fresource.qrc",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fresource.qrc?ref=c0c610ae72fbe6c0a6c85dd26572aeb50da3f1f3",
+          "patch": "@@ -337,6 +337,7 @@\n         <file>style_light/window_close_pressed.png</file>\n         <file>resources/memes/meme_103.jpg</file>\n         <file>resources/memes/meme_104.jpg</file>\n+        <file>resources/memes/meme_105.jpg</file>\n         <file>resources/svg/apps_box.svg</file>\n     </qresource>\n </RCC>"
+        },
+        {
+          "sha": "d6d47e6654cf41a6e686800d8c6000d501c76234",
+          "filename": "plotjuggler_app/resources/memes/meme_105.jpg",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/c0c610ae72fbe6c0a6c85dd26572aeb50da3f1f3/plotjuggler_app%2Fresources%2Fmemes%2Fmeme_105.jpg",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/c0c610ae72fbe6c0a6c85dd26572aeb50da3f1f3/plotjuggler_app%2Fresources%2Fmemes%2Fmeme_105.jpg",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fresources%2Fmemes%2Fmeme_105.jpg?ref=c0c610ae72fbe6c0a6c85dd26572aeb50da3f1f3"
+        }
+      ]
+    },
+    {
+      "author": "avalen2022",
+      "date": "2026-02-16T12:27:58Z",
+      "sha": "ceaf78289e3f33d3d874f2ac68878759ac3bbf0d",
+      "message": "New: Adding new CSV toolbox to improve the export csv files",
+      "files_changed": 5,
+      "additions": 666,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "3dba617719f1fa42e05385014b5c56d932fce29c",
+          "filename": "plotjuggler_plugins/CMakeLists.txt",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/ceaf78289e3f33d3d874f2ac68878759ac3bbf0d/plotjuggler_plugins%2FCMakeLists.txt",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/ceaf78289e3f33d3d874f2ac68878759ac3bbf0d/plotjuggler_plugins%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_plugins%2FCMakeLists.txt?ref=ceaf78289e3f33d3d874f2ac68878759ac3bbf0d",
+          "patch": "@@ -18,6 +18,7 @@ add_subdirectory(VideoViewer)\n add_subdirectory(ToolboxQuaternion)\n add_subdirectory(ToolboxFFT)\n add_subdirectory(ToolboxLuaEditor)\n+add_subdirectory(ToolboxCSV)\n \n add_subdirectory(ParserProtobuf)\n add_subdirectory(ParserROS)"
+        },
+        {
+          "sha": "e83a74ce3aada830ae16039f035c1a7cafe4c27d",
+          "filename": "plotjuggler_plugins/ToolboxCSV/CMakeLists.txt",
+          "status": "added",
+          "additions": 21,
+          "deletions": 0,
+          "changes": 21,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/ceaf78289e3f33d3d874f2ac68878759ac3bbf0d/plotjuggler_plugins%2FToolboxCSV%2FCMakeLists.txt",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/ceaf78289e3f33d3d874f2ac68878759ac3bbf0d/plotjuggler_plugins%2FToolboxCSV%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_plugins%2FToolboxCSV%2FCMakeLists.txt?ref=ceaf78289e3f33d3d874f2ac68878759ac3bbf0d",
+          "patch": "@@ -0,0 +1,21 @@\n+include_directories(../)\n+\n+qt5_wrap_ui(UI_SRC toolbox_csv.ui)\n+\n+add_library(ToolboxCSV SHARED\n+  toolbox_csv.cpp\n+  toolbox_csv.h\n+  ${UI_SRC}\n+)\n+\n+target_link_libraries(\n+  ToolboxCSV PRIVATE\n+  Qt5::Widgets\n+  Qt5::Xml\n+  plotjuggler_base\n+  plotjuggler_qwt\n+)\n+\n+target_compile_definitions(ToolboxCSV PRIVATE QT_PLUGIN)\n+\n+install(TARGETS ToolboxCSV DESTINATION ${PJ_PLUGIN_INSTALL_DIRECTORY})"
+        },
+        {
+          "sha": "7b5bfd362c6cadef00cdb99a65859880cc3b01df",
+          "filename": "plotjuggler_plugins/ToolboxCSV/toolbox_csv.cpp",
+          "status": "added",
+          "additions": 165,
+          "deletions": 0,
+          "changes": 165,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/ceaf78289e3f33d3d874f2ac68878759ac3bbf0d/plotjuggler_plugins%2FToolboxCSV%2Ftoolbox_csv.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/ceaf78289e3f33d3d874f2ac68878759ac3bbf0d/plotjuggler_plugins%2FToolboxCSV%2Ftoolbox_csv.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_plugins%2FToolboxCSV%2Ftoolbox_csv.cpp?ref=ceaf78289e3f33d3d874f2ac68878759ac3bbf0d",
+          "patch": "@@ -0,0 +1,165 @@\n+#include \"toolbox_csv.h\"\n+#include \"ui_toolbox_csv.h\"\n+\n+#include <QEvent>\n+#include <QDragEnterEvent>\n+#include <QDragMoveEvent>\n+#include <QDropEvent>\n+#include <QMimeData>\n+#include <QDataStream>\n+\n+ToolboxCSV::ToolboxCSV()\n+{\n+  _widget = new QWidget();\n+  ui = new Ui::toolBoxUI();\n+\n+  ui->setupUi(_widget);\n+\n+  // Solved UI style problems(Black blocks)\n+  ui->toolButton->setIcon(_widget->style()->standardIcon(QStyle::SP_DirOpenIcon));\n+  ui->toolButton->setAutoRaise(true);\n+  ui->toolButton->setStyleSheet(\"QToolButton { background: transparent; }\");\n+\n+  auto* corner = ui->tableWidget->findChild<QAbstractButton*>();\n+  if (corner)\n+  {\n+    corner->setToolTip(\"Click to select all topics\");\n+  }\n+\n+  ui->tableWidget->setStyleSheet(\n+      \"QTableCornerButton::section:hover {\"\n+      \"  background-color: palette(light);\"\n+      \"}\"\n+      );\n+\n+  // Drag/Drop event\n+  ui->tableWidget->installEventFilter(this);\n+  ui->tableWidget->viewport()->installEventFilter(this);\n+\n+  ui->plotBox->setChecked(true);\n+  ui->framePlotPreview->setVisible(true);\n+\n+  // Visible/Invisible plot data\n+  connect(ui->plotBox, &QCheckBox::toggled, this, [this](bool on) {\n+    ui->framePlotPreview->setVisible(on);\n+  });\n+\n+  // Cancel/Close\n+  connect(ui->buttonBox, &QDialogButtonBox::rejected, this, &ToolboxCSV::onClosed);\n+}\n+\n+ToolboxCSV::~ToolboxCSV()\n+{\n+}\n+\n+void ToolboxCSV::init(PJ::PlotDataMapRef& src_data, PJ::TransformsMap& transform_map)\n+{\n+  _plot_data = &src_data;\n+  _transforms = &transform_map;\n+\n+  _plot_widget = new PJ::PlotWidgetBase(ui->frame);\n+\n+  auto preview_layout = new QHBoxLayout(ui->framePlotPreview);\n+  preview_layout->setMargin(6);\n+  preview_layout->addWidget(_plot_widget);\n+}\n+\n+std::pair<QWidget*, PJ::ToolboxPlugin::WidgetType> ToolboxCSV::providedWidget() const\n+{\n+  return { _widget, PJ::ToolboxPlugin::WidgetType::FIXED };\n+}\n+\n+bool ToolboxCSV::onShowWidget()\n+{\n+  return true;\n+}\n+\n+bool ToolboxCSV::eventFilter(QObject* obj, QEvent* ev) {\n+  if (ev->type() == QEvent::DragEnter) {\n+    auto* event = static_cast<QDragEnterEvent*>(ev);\n+    const QMimeData* mimeData = event->mimeData();\n+    const QStringList mimeFormats = mimeData->formats();\n+\n+    for (const QString& format : mimeFormats) {\n+      if (format != \"curveslist/add_curve\") {\n+        continue;\n+      }\n+\n+      QByteArray encoded = mimeData->data(format);\n+      QDataStream stream(&encoded, QIODevice::ReadOnly);\n+\n+      QStringList curves;\n+      while (!stream.atEnd()) {\n+        QString curve_name;\n+        stream >> curve_name;\n+        if (!curve_name.isEmpty()) {\n+          curves.push_back(curve_name);\n+        }\n+      }\n+\n+      if (curves.isEmpty()) {\n+        return false;\n+      }\n+\n+      _dragging_curves = curves;\n+\n+      if (obj == ui->tableWidget || obj == ui->tableWidget->viewport()) {\n+        event->acceptProposedAction();\n+        return true;\n+      }\n+    }\n+\n+    return false;\n+  } else if (ev->type() == QEvent::DragMove) {\n+    auto* event = static_cast<QDragMoveEvent*>(ev);\n+    if (obj == ui->tableWidget || obj == ui->tableWidget->viewport()) {\n+      if (event->mimeData() && event->mimeData()->hasFormat(\"curveslist/add_curve\")) {\n+        event->acceptProposedAction();\n+        return true;\n+      }\n+    }\n+    return false;\n+  } else if (ev->type() == QEvent::Drop) {\n+    auto* event = static_cast<QDropEvent*>(ev);\n+\n+    if (obj != ui->tableWidget && obj != ui->tableWidget->viewport()) {\n+      return false;\n+    }\n+\n+    for (const QString& raw : _dragging_curves) {\n+      QString topic = raw.trimmed();\n+      if (topic.isEmpty()) {\n+        continue;\n+      }\n+\n+      bool exists = false;\n+      for (int r = 0; r < ui->tableWidget->rowCount(); r++) {\n+        QTableWidgetItem* item = ui->tableWidget->item(r, 0);\n+        if (item && item->text() == topic) {\n+          exists = true;\n+          break;\n+        }\n+      }\n+\n+      if (exists) {\n+        continue;\n+      }\n+\n+      int row = ui->tableWidget->rowCount();\n+      ui->tableWidget->insertRow(row);\n+      ui->tableWidget->setItem(row, 0, new QTableWidgetItem(topic));\n+    }\n+\n+    _dragging_curves.clear();\n+    event->acceptProposedAction();\n+    return true;\n+  }\n+\n+  return false;\n+}\n+\n+void ToolboxCSV::onClosed()\n+{\n+  emit this->closed();\n+}\n+"
+        },
+        {
+          "sha": "5f38b769e65ee3f42b90fb28244355ec164349f7",
+          "filename": "plotjuggler_plugins/ToolboxCSV/toolbox_csv.h",
+          "status": "added",
+          "additions": 52,
+          "deletions": 0,
+          "changes": 52,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/ceaf78289e3f33d3d874f2ac68878759ac3bbf0d/plotjuggler_plugins%2FToolboxCSV%2Ftoolbox_csv.h",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/ceaf78289e3f33d3d874f2ac68878759ac3bbf0d/plotjuggler_plugins%2FToolboxCSV%2Ftoolbox_csv.h",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_plugins%2FToolboxCSV%2Ftoolbox_csv.h?ref=ceaf78289e3f33d3d874f2ac68878759ac3bbf0d",
+          "patch": "@@ -0,0 +1,52 @@\n+#pragma once\n+\n+#include <QtPlugin>\n+#include <thread>\n+#include \"PlotJuggler/toolbox_base.h\"\n+#include \"PlotJuggler/plotwidget_base.h\"\n+\n+namespace Ui\n+{\n+class toolBoxUI;\n+}\n+\n+class ToolboxCSV : public PJ::ToolboxPlugin\n+{\n+  Q_OBJECT\n+  Q_PLUGIN_METADATA(IID \"facontidavide.PlotJuggler3.Toolbox\")\n+  Q_INTERFACES(PJ::ToolboxPlugin)\n+\n+public:\n+  ToolboxCSV();\n+\n+  ~ToolboxCSV() override;\n+\n+  const char* name() const override\n+  {\n+    return \"CSV data saver\";\n+  }\n+\n+  void init(PJ::PlotDataMapRef& src_data, PJ::TransformsMap& transform_map) override;\n+\n+  std::pair<QWidget*, WidgetType> providedWidget() const override;\n+\n+public slots:\n+\n+  bool onShowWidget() override;\n+\n+private slots:\n+\n+  void onClosed();\n+\n+private:\n+  QWidget* _widget;\n+  Ui::toolBoxUI* ui;\n+\n+  PJ::PlotWidgetBase* _plot_widget = nullptr;\n+  PJ::PlotDataMapRef* _plot_data = nullptr;\n+  PJ::TransformsMap* _transforms = nullptr;\n+\n+  QStringList _dragging_curves;\n+\n+  bool eventFilter(QObject* obj, QEvent* ev) override;\n+};"
+        },
+        {
+          "sha": "82b298190f11265297ee9a026e2f09c6bfd34be3",
+          "filename": "plotjuggler_plugins/ToolboxCSV/toolbox_csv.ui",
+          "status": "added",
+          "additions": 427,
+          "deletions": 0,
+          "changes": 427,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/ceaf78289e3f33d3d874f2ac68878759ac3bbf0d/plotjuggler_plugins%2FToolboxCSV%2Ftoolbox_csv.ui",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/ceaf78289e3f33d3d874f2ac68878759ac3bbf0d/plotjuggler_plugins%2FToolboxCSV%2Ftoolbox_csv.ui",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_plugins%2FToolboxCSV%2Ftoolbox_csv.ui?ref=ceaf78289e3f33d3d874f2ac68878759ac3bbf0d",
+          "patch": "@@ -0,0 +1,427 @@\n+<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n+<ui version=\"4.0\">\n+ <class>toolBoxUI</class>\n+ <widget class=\"QWidget\" name=\"toolBoxUI\">\n+  <property name=\"geometry\">\n+   <rect>\n+    <x>0</x>\n+    <y>0</y>\n+    <width>1305</width>\n+    <height>1050</height>\n+   </rect>\n+  </property>\n+  <property name=\"windowTitle\">\n+   <string>Form</string>\n+  </property>\n+  <layout class=\"QVBoxLayout\" name=\"verticalLayout\">\n+   <item>\n+    <layout class=\"QHBoxLayout\" name=\"horizontalLayout_3\" stretch=\"2,0\">\n+     <property name=\"topMargin\">\n+      <number>22</number>\n+     </property>\n+     <item>\n+      <widget class=\"QFrame\" name=\"frame\">\n+       <property name=\"sizePolicy\">\n+        <sizepolicy hsizetype=\"Preferred\" vsizetype=\"Preferred\">\n+         <horstretch>0</horstretch>\n+         <verstretch>0</verstretch>\n+        </sizepolicy>\n+       </property>\n+       <property name=\"frameShape\">\n+        <enum>QFrame::Box</enum>\n+       </property>\n+       <property name=\"frameShadow\">\n+        <enum>QFrame::Plain</enum>\n+       </property>\n+       <layout class=\"QVBoxLayout\" name=\"verticalLayoutLeft_3\" stretch=\"0,0,1,0\">\n+        <item alignment=\"Qt::AlignHCenter\">\n+         <widget class=\"QLabel\" name=\"label_19\">\n+          <property name=\"font\">\n+           <font>\n+            <pointsize>13</pointsize>\n+            <bold>true</bold>\n+           </font>\n+          </property>\n+          <property name=\"text\">\n+           <string>CSV Saver</string>\n+          </property>\n+          <property name=\"textFormat\">\n+           <enum>Qt::AutoText</enum>\n+          </property>\n+          <property name=\"scaledContents\">\n+           <bool>false</bool>\n+          </property>\n+          <property name=\"wordWrap\">\n+           <bool>false</bool>\n+          </property>\n+          <property name=\"openExternalLinks\">\n+           <bool>false</bool>\n+          </property>\n+         </widget>\n+        </item>\n+        <item>\n+         <widget class=\"QLabel\" name=\"label_13\">\n+          <property name=\"text\">\n+           <string>Drag and Drop the data:</string>\n+          </property>\n+         </widget>\n+        </item>\n+        <item>\n+         <layout class=\"QVBoxLayout\" name=\"verticalLayout_5\">\n+          <item>\n+           <widget class=\"QTableWidget\" name=\"tableWidget\">\n+            <property name=\"sizePolicy\">\n+             <sizepolicy hsizetype=\"Preferred\" vsizetype=\"Expanding\">\n+              <horstretch>0</horstretch>\n+              <verstretch>0</verstretch>\n+             </sizepolicy>\n+            </property>\n+            <property name=\"acceptDrops\">\n+             <bool>true</bool>\n+            </property>\n+            <property name=\"editTriggers\">\n+             <set>QAbstractItemView::NoEditTriggers</set>\n+            </property>\n+            <property name=\"dragDropMode\">\n+             <enum>QAbstractItemView::DropOnly</enum>\n+            </property>\n+            <property name=\"selectionBehavior\">\n+             <enum>QAbstractItemView::SelectRows</enum>\n+            </property>\n+            <property name=\"columnCount\">\n+             <number>1</number>\n+            </property>\n+            <attribute name=\"horizontalHeaderStretchLastSection\">\n+             <bool>true</bool>\n+            </attribute>\n+            <column>\n+             <property name=\"text\">\n+              <string>Topic</string>\n+             </property>\n+            </column>\n+           </widget>\n+          </item>\n+         </layout>\n+        </item>\n+        <item>\n+         <layout class=\"QHBoxLayout\" name=\"horizontalLayout_6\">\n+          <item>\n+           <widget class=\"QPushButton\" name=\"removedButton\">\n+            <property name=\"text\">\n+             <string>Removed</string>\n+            </property>\n+           </widget>\n+          </item>\n+          <item>\n+           <widget class=\"QPushButton\" name=\"clearButton\">\n+            <property name=\"text\">\n+             <string>Clear All</string>\n+            </property>\n+           </widget>\n+          </item>\n+         </layout>\n+        </item>\n+       </layout>\n+      </widget>\n+     </item>\n+     <item>\n+      <widget class=\"QFrame\" name=\"frame_8\">\n+       <property name=\"sizePolicy\">\n+        <sizepolicy hsizetype=\"Preferred\" vsizetype=\"Minimum\">\n+         <horstretch>0</horstretch>\n+         <verstretch>0</verstretch>\n+        </sizepolicy>\n+       </property>\n+       <property name=\"frameShape\">\n+        <enum>QFrame::Box</enum>\n+       </property>\n+       <property name=\"frameShadow\">\n+        <enum>QFrame::Plain</enum>\n+       </property>\n+       <layout class=\"QVBoxLayout\" name=\"verticalLayout_6\">\n+        <item>\n+         <widget class=\"QCheckBox\" name=\"plotBox\">\n+          <property name=\"toolTip\">\n+           <string>If enabled, one CSV file per topic will be created.\n+The selected path must be a folder.\n+</string>\n+          </property>\n+          <property name=\"text\">\n+           <string>Show preview plot</string>\n+          </property>\n+         </widget>\n+        </item>\n+        <item>\n+         <widget class=\"Line\" name=\"line_3\">\n+          <property name=\"orientation\">\n+           <enum>Qt::Horizontal</enum>\n+          </property>\n+         </widget>\n+        </item>\n+        <item>\n+         <widget class=\"QCheckBox\" name=\"checkBoxTime\">\n+          <property name=\"toolTip\">\n+           <string>If enabled, one CSV file per topic will be created.\n+The selected path must be a folder.\n+</string>\n+          </property>\n+          <property name=\"text\">\n+           <string>Check timestamp</string>\n+          </property>\n+         </widget>\n+        </item>\n+        <item>\n+         <widget class=\"Line\" name=\"line\">\n+          <property name=\"orientation\">\n+           <enum>Qt::Horizontal</enum>\n+          </property>\n+         </widget>\n+        </item>\n+        <item>\n+         <layout class=\"QGridLayout\" name=\"gridLayout\">\n+          <item row=\"1\" column=\"3\">\n+           <widget class=\"QCheckBox\" name=\"checkBoxLast\">\n+            <property name=\"text\">\n+             <string>last</string>\n+            </property>\n+           </widget>\n+          </item>\n+          <item row=\"0\" column=\"1\">\n+           <widget class=\"QLineEdit\" name=\"lineEditStart\">\n+            <property name=\"minimumSize\">\n+             <size>\n+              <width>0</width>\n+              <height>24</height>\n+             </size>\n+            </property>\n+            <property name=\"maximumSize\">\n+             <size>\n+              <width>16777215</width>\n+              <height>24</height>\n+             </size>\n+            </property>\n+            <property name=\"readOnly\">\n+             <bool>true</bool>\n+            </property>\n+           </widget>\n+          </item>\n+          <item row=\"1\" column=\"1\">\n+           <widget class=\"QLineEdit\" name=\"lineEditEnd\">\n+            <property name=\"sizePolicy\">\n+             <sizepolicy hsizetype=\"Preferred\" vsizetype=\"Fixed\">\n+              <horstretch>0</horstretch>\n+              <verstretch>0</verstretch>\n+             </sizepolicy>\n+            </property>\n+            <property name=\"minimumSize\">\n+             <size>\n+              <width>0</width>\n+              <height>24</height>\n+             </size>\n+            </property>\n+            <property name=\"maximumSize\">\n+             <size>\n+              <width>16777215</width>\n+              <height>24</height>\n+             </size>\n+            </property>\n+            <property name=\"readOnly\">\n+             <bool>true</bool>\n+            </property>\n+           </widget>\n+          </item>\n+          <item row=\"1\" column=\"2\">\n+           <widget class=\"QPushButton\" name=\"buttonGetEnd\">\n+            <property name=\"minimumSize\">\n+             <size>\n+              <width>24</width>\n+              <height>24</height>\n+             </size>\n+            </property>\n+            <property name=\"maximumSize\">\n+             <size>\n+              <width>24</width>\n+              <height>24</height>\n+             </size>\n+            </property>\n+            <property name=\"toolTip\">\n+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set end of time range to current time tracker position&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>\n+            </property>\n+            <property name=\"text\">\n+             <string>+</string>\n+            </property>\n+           </widget>\n+          </item>\n+          <item row=\"1\" column=\"0\">\n+           <widget class=\"QLabel\" name=\"label_15\">\n+            <property name=\"text\">\n+             <string>End time:</string>\n+            </property>\n+           </widget>\n+          </item>\n+          <item row=\"0\" column=\"0\">\n+           <widget class=\"QLabel\" name=\"label_14\">\n+            <property name=\"text\">\n+             <string>Start time:</string>\n+            </property>\n+           </widget>\n+          </item>\n+          <item row=\"0\" column=\"3\">\n+           <widget class=\"QCheckBox\" name=\"checkBoxFirst\">\n+            <property name=\"text\">\n+             <string>first</string>\n+            </property>\n+           </widget>\n+          </item>\n+          <item row=\"0\" column=\"2\">\n+           <widget class=\"QPushButton\" name=\"buttonGetStart\">\n+            <property name=\"minimumSize\">\n+             <size>\n+              <width>24</width>\n+              <height>24</height>\n+             </size>\n+            </property>\n+            <property name=\"maximumSize\">\n+             <size>\n+              <width>24</width>\n+              <height>24</height>\n+             </size>\n+            </property>\n+            <property name=\"toolTip\">\n+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Set start of time range to current time tracker position&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>\n+            </property>\n+            <property name=\"text\">\n+             <string>+</string>\n+            </property>\n+           </widget>\n+          </item>\n+         </layout>\n+        </item>\n+        <item>\n+         <spacer name=\"verticalSpacer_6\">\n+          <property name=\"orientation\">\n+           <enum>Qt::Vertical</enum>\n+          </property>\n+          <property name=\"sizeType\">\n+           <enum>QSizePolicy::Preferred</enum>\n+          </property>\n+          <property name=\"sizeHint\" stdset=\"0\">\n+           <size>\n+            <width>20</width>\n+            <height>40</height>\n+           </size>\n+          </property>\n+         </spacer>\n+        </item>\n+        <item>\n+         <widget class=\"Line\" name=\"line_2\">\n+          <property name=\"orientation\">\n+           <enum>Qt::Horizontal</enum>\n+          </property>\n+         </widget>\n+        </item>\n+        <item>\n+         <layout class=\"QHBoxLayout\" name=\"horizontalLayout_5\">\n+          <item>\n+           <widget class=\"QLineEdit\" name=\"lineEditPath\">\n+            <property name=\"sizePolicy\">\n+             <sizepolicy hsizetype=\"Preferred\" vsizetype=\"Fixed\">\n+              <horstretch>0</horstretch>\n+              <verstretch>0</verstretch>\n+             </sizepolicy>\n+            </property>\n+            <property name=\"readOnly\">\n+             <bool>true</bool>\n+            </property>\n+            <property name=\"placeholderText\">\n+             <string>Select output file...</string>\n+            </property>\n+           </widget>\n+          </item>\n+          <item>\n+           <widget class=\"QToolButton\" name=\"toolButton\">\n+            <property name=\"text\">\n+             <string>...</string>\n+            </property>\n+            <property name=\"icon\">\n+             <iconset theme=\"QIcon::ThemeIcon::FolderOpen\"/>\n+            </property>\n+           </widget>\n+          </item>\n+         </layout>\n+        </item>\n+        <item>\n+         <widget class=\"QPushButton\" name=\"saveButton\">\n+          <property name=\"enabled\">\n+           <bool>true</bool>\n+          </property>\n+          <property name=\"text\">\n+           <string>Save</string>\n+          </property>\n+         </widget>\n+        </item>\n+       </layout>\n+      </widget>\n+     </item>\n+    </layout>\n+   </item>\n+   <item>\n+    <widget class=\"QFrame\" name=\"framePlotPreview\">\n+     <property name=\"sizePolicy\">\n+      <sizepolicy hsizetype=\"Preferred\" vsizetype=\"Preferred\">\n+       <horstretch>0</horstretch>\n+       <verstretch>0</verstretch>\n+      </sizepolicy>\n+     </property>\n+     <property name=\"minimumSize\">\n+      <size>\n+       <width>0</width>\n+       <height>100</height>\n+      </size>\n+     </property>\n+     <property name=\"maximumSize\">\n+      <size>\n+       <width>16777215</width>\n+       <height>600</height>\n+      </size>\n+     </property>\n+     <property name=\"frameShape\">\n+      <enum>QFrame::Box</enum>\n+     </property>\n+     <property name=\"frameShadow\">\n+      <enum>QFrame::Plain</enum>\n+     </property>\n+    </widget>\n+   </item>\n+   <item>\n+    <layout class=\"QHBoxLayout\" name=\"horizontalLayout_4\">\n+     <property name=\"topMargin\">\n+      <number>11</number>\n+     </property>\n+     <item>\n+      <spacer name=\"horizontalSpacer_7\">\n+       <property name=\"orientation\">\n+        <enum>Qt::Horizontal</enum>\n+       </property>\n+       <property name=\"sizeHint\" stdset=\"0\">\n+        <size>\n+         <width>40</width>\n+         <height>20</height>\n+        </size>\n+       </property>\n+      </spacer>\n+     </item>\n+     <item>\n+      <widget class=\"QDialogButtonBox\" name=\"buttonBox\">\n+       <property name=\"standardButtons\">\n+        <set>QDialogButtonBox::Close</set>\n+       </property>\n+      </widget>\n+     </item>\n+    </layout>\n+   </item>\n+  </layout>\n+ </widget>\n+ <resources/>\n+ <connections/>\n+</ui>"
+        }
+      ]
+    },
+    {
+      "author": "Thieso",
+      "date": "2026-04-21T23:05:05Z",
+      "sha": "8704e4529a0102c5c8c4bbac4bb50312e2adfc4d",
+      "message": "Fixed curve reading from layout xml file such that all curves are not found correctly (#1339)\n\nCo-authored-by: Davide Faconti <davide.faconti@gmail.com>",
+      "files_changed": 1,
+      "additions": 18,
+      "deletions": 17,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "5a70604981f0240ebbe29f609edabc12c3fb709e",
+          "filename": "plotjuggler_app/mainwindow.cpp",
+          "status": "modified",
+          "additions": 18,
+          "deletions": 17,
+          "changes": 35,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/8704e4529a0102c5c8c4bbac4bb50312e2adfc4d/plotjuggler_app%2Fmainwindow.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/8704e4529a0102c5c8c4bbac4bb50312e2adfc4d/plotjuggler_app%2Fmainwindow.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fmainwindow.cpp?ref=8704e4529a0102c5c8c4bbac4bb50312e2adfc4d",
+          "patch": "@@ -3655,28 +3655,29 @@ QStringList MainWindow::readAllCurvesFromXML(QDomElement root_node)\n {\n   QStringList curves;\n \n-  QStringList level_names = { \"tabbed_widget\", \"Tab\",  \"Container\", \"DockSplitter\",\n-                              \"DockArea\",      \"plot\", \"curve\" };\n-\n-  std::function<void(int, QDomElement)> recursiveXmlStream;\n-  recursiveXmlStream = [&](int level, QDomElement parent_elem) {\n-    QString level_name = level_names[level];\n-    for (auto elem = parent_elem.firstChildElement(level_name); elem.isNull() == false;\n-         elem = elem.nextSiblingElement(level_name))\n-    {\n-      if (level_name == \"curve\")\n-      {\n-        curves.push_back(elem.attribute(\"name\"));\n-      }\n-      else\n+  // Recursively find all <curve> elements regardless of nesting\n+  std::function<void(QDomElement)> findCurves;\n+  findCurves = [&](QDomElement elem) {\n+    // Check if this element is a curve\n+    if (elem.tagName() == \"curve\")\n+    {\n+      QString name = elem.attribute(\"name\");\n+      if (!name.isEmpty())\n       {\n-        recursiveXmlStream(level + 1, elem);\n+        curves.push_back(name);\n       }\n+      return;  // curves don't have child curves\n+    }\n+\n+    // Recursively process all child elements\n+    for (QDomElement child = elem.firstChildElement(); !child.isNull();\n+         child = child.nextSiblingElement())\n+    {\n+      findCurves(child);\n     }\n   };\n \n-  // start recursion\n-  recursiveXmlStream(0, root_node);\n+  findCurves(root_node);\n \n   return curves;\n }"
+        }
+      ]
+    },
+    {
+      "author": "Lanove",
+      "date": "2026-03-18T15:05:19Z",
+      "sha": "8f97a72a12ffbbb2252e8670b7fd0aed6f57845f",
+      "message": "Added another common statistics metrics, rms, mav, stddev, peak to peak (#1325)",
+      "files_changed": 3,
+      "additions": 53,
+      "deletions": 5,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "0396423a4aff6bd8de74274578d9b388ef2495d6",
+          "filename": "plotjuggler_app/statistics_dialog.cpp",
+          "status": "modified",
+          "additions": 31,
+          "deletions": 5,
+          "changes": 36,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/8f97a72a12ffbbb2252e8670b7fd0aed6f57845f/plotjuggler_app%2Fstatistics_dialog.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/8f97a72a12ffbbb2252e8670b7fd0aed6f57845f/plotjuggler_app%2Fstatistics_dialog.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fstatistics_dialog.cpp?ref=8f97a72a12ffbbb2252e8670b7fd0aed6f57845f",
+          "patch": "@@ -7,6 +7,7 @@\n #include \"statistics_dialog.h\"\n #include \"ui_statistics_dialog.h\"\n #include <QTableWidgetItem>\n+#include <cmath>\n #include \"qwt_text.h\"\n \n StatisticsDialog::StatisticsDialog(PlotWidget* parent)\n@@ -79,8 +80,15 @@ void StatisticsDialog::update(PJ::Range range)\n         stat.max = std::max(stat.max, p.y());\n       }\n       stat.mean_tot += p.y();\n+      stat.square_tot += p.y() * p.y();\n+      stat.abs_tot += std::fabs(p.y());\n     }\n-    stat.mean_interval = (end_time - start_time) / double(stat.count);\n+\n+    if (stat.count > 0)\n+    {\n+      stat.mean_interval = (end_time - start_time) / double(stat.count - 1);\n+    }\n+\n     statistics[info.curve->title().text()] = stat;\n   }\n \n@@ -90,14 +98,32 @@ void StatisticsDialog::update(PJ::Range range)\n   {\n     const auto& stat = it.second;\n \n-    std::array<QString, 6> row_values;\n+    std::array<QString, 10> row_values;\n     row_values[0] = it.first;\n     row_values[1] = QString::number(stat.count);\n     row_values[2] = QString::number(stat.min, 'f');\n     row_values[3] = QString::number(stat.max, 'f');\n-    double mean = stat.mean_tot / double(stat.count);\n-    row_values[4] = QString::number(mean, 'f');\n-    row_values[5] = QString::number(stat.mean_interval, 'f');\n+    const double peak_to_peak = (stat.count > 0) ? (stat.max - stat.min) : 0.0;\n+    double mean = 0;\n+    double rms = 0;\n+    double stddev = 0;\n+    double mean_abs_value = 0;\n+    if (stat.count > 0)\n+    {\n+      const double count = double(stat.count);\n+      mean = stat.mean_tot / count;\n+      rms = std::sqrt(stat.square_tot / count);\n+      mean_abs_value = stat.abs_tot / count;\n+      const double variance = std::max(0.0, (stat.square_tot / count) - (mean * mean));\n+      stddev = std::sqrt(variance);\n+    }\n+\n+    row_values[4] = QString::number(peak_to_peak, 'f');\n+    row_values[5] = QString::number(mean, 'f');\n+    row_values[6] = QString::number(rms, 'f');\n+    row_values[7] = QString::number(stddev, 'f');\n+    row_values[8] = QString::number(mean_abs_value, 'f');\n+    row_values[9] = QString::number(stat.mean_interval, 'f');\n \n     for (size_t col = 0; col < row_values.size(); col++)\n     {"
+        },
+        {
+          "sha": "9938f7a284366e6d2eac913ad9d0c4158a794c42",
+          "filename": "plotjuggler_app/statistics_dialog.h",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/8f97a72a12ffbbb2252e8670b7fd0aed6f57845f/plotjuggler_app%2Fstatistics_dialog.h",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/8f97a72a12ffbbb2252e8670b7fd0aed6f57845f/plotjuggler_app%2Fstatistics_dialog.h",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fstatistics_dialog.h?ref=8f97a72a12ffbbb2252e8670b7fd0aed6f57845f",
+          "patch": "@@ -23,6 +23,8 @@ struct Statistics\n   double min = 0;\n   double max = 0;\n   double mean_tot = 0;\n+  double square_tot = 0;\n+  double abs_tot = 0;\n   double mean_interval = 0;\n };\n "
+        },
+        {
+          "sha": "f4239a888b227369a7bbb68be5da3c2410a00fe8",
+          "filename": "plotjuggler_app/statistics_dialog.ui",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 0,
+          "changes": 20,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/8f97a72a12ffbbb2252e8670b7fd0aed6f57845f/plotjuggler_app%2Fstatistics_dialog.ui",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/8f97a72a12ffbbb2252e8670b7fd0aed6f57845f/plotjuggler_app%2Fstatistics_dialog.ui",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fstatistics_dialog.ui?ref=8f97a72a12ffbbb2252e8670b7fd0aed6f57845f",
+          "patch": "@@ -45,11 +45,31 @@\n        <string>Maximum</string>\n       </property>\n      </column>\n+    <column>\n+     <property name=\"text\">\n+      <string>Peak to Peak</string>\n+     </property>\n+    </column>\n      <column>\n       <property name=\"text\">\n        <string>Average</string>\n       </property>\n      </column>\n+    <column>\n+     <property name=\"text\">\n+      <string>RMS</string>\n+     </property>\n+    </column>\n+    <column>\n+     <property name=\"text\">\n+      <string>Std Dev</string>\n+     </property>\n+    </column>\n+    <column>\n+     <property name=\"text\">\n+      <string>Mean Abs Value</string>\n+     </property>\n+    </column>\n      <column>\n       <property name=\"text\">\n        <string>Avg Interval</string>"
+        }
+      ]
+    },
+    {
+      "author": "phfix",
+      "date": "2026-03-10T11:09:31Z",
+      "sha": "7dd9dcf74e4138355c8a1fcb6b29a63d32998662",
+      "message": "Fix X-axis selection history ordering\n\nFixes #1",
+      "files_changed": 2,
+      "additions": 144,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "5ca593404b5bf4784cb49cee14165bb930706e73",
+          "filename": "plotjuggler_plugins/DataLoadCSV/dataload_csv.cpp",
+          "status": "modified",
+          "additions": 79,
+          "deletions": 2,
+          "changes": 81,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/7dd9dcf74e4138355c8a1fcb6b29a63d32998662/plotjuggler_plugins%2FDataLoadCSV%2Fdataload_csv.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/7dd9dcf74e4138355c8a1fcb6b29a63d32998662/plotjuggler_plugins%2FDataLoadCSV%2Fdataload_csv.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_plugins%2FDataLoadCSV%2Fdataload_csv.cpp?ref=7dd9dcf74e4138355c8a1fcb6b29a63d32998662",
+          "patch": "@@ -11,11 +11,14 @@\n #include <QDateTime>\n #include <QInputDialog>\n #include <QPushButton>\n+#include <QSet>\n #include <QSyntaxStyle>\n #include <QRadioButton>\n+#include <QListWidgetItem>\n \n #include <array>\n #include <set>\n+#include <algorithm>\n \n #include <QStandardItemModel>\n \n@@ -24,6 +27,59 @@ static constexpr int TIME_INDEX_NOT_DEFINED = -2;\n static constexpr int TIME_INDEX_GENERATED = -1;\n static constexpr const char* INDEX_AS_TIME = \"__TIME_INDEX_GENERATED__\";\n \n+namespace\n+{\n+QStringList prioritizedColumns(const std::vector<std::string>& column_names,\n+                               const QStringList& history)\n+{\n+  QStringList ordered;\n+  QSet<QString> added;\n+\n+  for (const auto& name : history)\n+  {\n+    const bool exists =\n+        std::any_of(column_names.begin(), column_names.end(),\n+                    [&name](const std::string& column) { return QString::fromStdString(column) == name; });\n+    if (exists && !added.contains(name))\n+    {\n+      ordered.push_back(name);\n+      added.insert(name);\n+    }\n+  }\n+\n+  for (const auto& name : column_names)\n+  {\n+    auto qname = QString::fromStdString(name);\n+    if (!added.contains(qname))\n+    {\n+      ordered.push_back(qname);\n+      added.insert(qname);\n+    }\n+  }\n+\n+  return ordered;\n+}\n+\n+QStringList updateColumnHistory(QStringList history, const QString& selected)\n+{\n+  if (selected.isEmpty())\n+  {\n+    return history;\n+  }\n+\n+  history.removeAll(selected);\n+  history.push_front(selected);\n+\n+  constexpr int kMaxHistorySize = 50;\n+  while (history.size() > kMaxHistorySize)\n+  {\n+    history.removeLast();\n+  }\n+\n+  return history;\n+}\n+}  // namespace\n+\n // Delegate to the pure C++ version in csv_parser\n char DetectDelimiter(const QString& first_line)\n {\n@@ -149,9 +205,22 @@ void DataLoadCSV::parseHeader(QFile& file, std::vector<std::string>& column_name\n   for (const auto& name : column_names)\n   {\n     auto qname = QString::fromStdString(name);\n-    _ui->listWidgetSeries->addItem(qname);\n     column_labels.push_back(qname);\n   }\n+\n+  QSettings settings;\n+  const auto ordered_columns =\n+      prioritizedColumns(column_names, settings.value(\"DataLoadCSV.timeHistory\").toStringList());\n+  for (const auto& name : ordered_columns)\n+  {\n+    auto* item = new QListWidgetItem(name);\n+    auto it = std::find(column_names.begin(), column_names.end(), name.toStdString());\n+    if (it != column_names.end())\n+    {\n+      item->setData(Qt::UserRole, static_cast<int>(std::distance(column_names.begin(), it)));\n+    }\n+    _ui->listWidgetSeries->addItem(item);\n+  }\n   _model->setColumnCount(column_labels.size());\n   _model->setHorizontalHeaderLabels(column_labels);\n \n@@ -329,7 +398,7 @@ int DataLoadCSV::launchDialog(QFile& file, std::vector<std::string>* column_name\n     int row = indexes.front().row();\n     auto item = _ui->listWidgetSeries->item(row);\n     settings.setValue(\"DataLoadCSV.timeIndex\", item->text());\n-    return row;\n+    return item->data(Qt::UserRole).toInt();\n   }\n \n   return TIME_INDEX_NOT_DEFINED;\n@@ -534,6 +603,14 @@ bool DataLoadCSV::readDataFromFile(FileLoadInfo* info, PlotDataMapRef& plot_data\n     _default_time_axis = INDEX_AS_TIME;\n   }\n \n+  if (time_index >= 0 && time_index < static_cast<int>(result.column_names.size()))\n+  {\n+    QSettings settings;\n+    settings.setValue(\"DataLoadCSV.timeHistory\",\n+                      updateColumnHistory(settings.value(\"DataLoadCSV.timeHistory\").toStringList(),\n+                                          QString::fromStdString(result.column_names[time_index])));\n+  }\n+\n   //--- Show skipped-lines warnings ---\n   bool has_skipped = false;\n   QString detailed_text;"
+        },
+        {
+          "sha": "44c77d967390d3edb33b63cc5e2eea9508a49be8",
+          "filename": "plotjuggler_plugins/DataLoadParquet/dataload_parquet.cpp",
+          "status": "modified",
+          "additions": 65,
+          "deletions": 1,
+          "changes": 66,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/7dd9dcf74e4138355c8a1fcb6b29a63d32998662/plotjuggler_plugins%2FDataLoadParquet%2Fdataload_parquet.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/7dd9dcf74e4138355c8a1fcb6b29a63d32998662/plotjuggler_plugins%2FDataLoadParquet%2Fdataload_parquet.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_plugins%2FDataLoadParquet%2Fdataload_parquet.cpp?ref=7dd9dcf74e4138355c8a1fcb6b29a63d32998662",
+          "patch": "@@ -9,8 +9,59 @@\n #include <QDateTime>\n #include <QInputDialog>\n #include <QListWidget>\n+#include <QSet>\n #include <QTimeZone>\n #include <cmath>\n+#include <algorithm>\n+\n+namespace\n+{\n+QStringList prioritizedColumns(const std::vector<QString>& column_names, const QStringList& history)\n+{\n+  QStringList ordered;\n+  QSet<QString> added;\n+\n+  for (const auto& name : history)\n+  {\n+    if (std::find(column_names.begin(), column_names.end(), name) != column_names.end() &&\n+        !added.contains(name))\n+    {\n+      ordered.push_back(name);\n+      added.insert(name);\n+    }\n+  }\n+\n+  for (const auto& name : column_names)\n+  {\n+    if (!added.contains(name))\n+    {\n+      ordered.push_back(name);\n+      added.insert(name);\n+    }\n+  }\n+\n+  return ordered;\n+}\n+\n+QStringList updateColumnHistory(QStringList history, const QString& selected)\n+{\n+  if (selected.isEmpty())\n+  {\n+    return history;\n+  }\n+\n+  history.removeAll(selected);\n+  history.push_front(selected);\n+\n+  constexpr int kMaxHistorySize = 50;\n+  while (history.size() > kMaxHistorySize)\n+  {\n+    history.removeLast();\n+  }\n+\n+  return history;\n+}\n+}  // namespace\n \n DataLoadParquet::DataLoadParquet()\n {\n@@ -183,6 +234,7 @@ bool DataLoadParquet::readDataFromFile(FileLoadInfo* info, PlotDataMapRef& plot_\n   }\n \n   std::vector<ColumnInfo> columns_info;\n+  std::vector<QString> selectable_columns;\n \n   for (size_t col = 0; col < file_metadata->num_columns(); col++)\n   {\n@@ -205,9 +257,18 @@ bool DataLoadParquet::readDataFromFile(FileLoadInfo* info, PlotDataMapRef& plot_\n     {\n       info.plot_data = &plot_data.getOrCreateNumeric(info.name, nullptr);\n       columns_info.push_back(info);\n+      selectable_columns.push_back(QString::fromStdString(info.name));\n     }\n+  }\n \n-    ui->listWidgetSeries->addItem(QString::fromStdString(info.name));\n+  {\n+    QSettings settings;\n+    const auto ordered_columns = prioritizedColumns(\n+        selectable_columns, settings.value(\"DataLoadParquet::timeHistory\").toStringList());\n+    for (const auto& name : ordered_columns)\n+    {\n+      ui->listWidgetSeries->addItem(name);\n+    }\n   }\n \n   {\n@@ -246,6 +307,9 @@ bool DataLoadParquet::readDataFromFile(FileLoadInfo* info, PlotDataMapRef& plot_\n \n   QSettings settings;\n   settings.setValue(\"DataLoadParquet::prevTimestamp\", selected_stamp);\n+  settings.setValue(\"DataLoadParquet::timeHistory\",\n+                    updateColumnHistory(settings.value(\"DataLoadParquet::timeHistory\").toStringList(),\n+                                        selected_stamp));\n   settings.setValue(\"DataLoadParquet::radioIndexChecked\", ui->radioButtonIndex->isChecked());\n   settings.setValue(\"DataLoadParquet::parseDateTime\", ui->checkBoxDateFormat->isChecked());\n   settings.setValue(\"DataLoadParquet::dateFromat\", ui->lineEditDateFormat->text());"
+        }
+      ]
+    },
+    {
+      "author": "tobias-auterion",
+      "date": "2026-03-01T18:08:27Z",
+      "sha": "ad3f85c11fc85eaaedf120a577366ff9093a7768",
+      "message": "fix: timestamp detection with array fields (#1310)\n\nCo-authored-by: Davide Faconti <davide.faconti@gmail.com>",
+      "files_changed": 2,
+      "additions": 37,
+      "deletions": 18,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "9c545fd087713e1bd80e4330c467fb19c8fff806",
+          "filename": "plotjuggler_plugins/DataLoadULog/dataload_ulog.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/ad3f85c11fc85eaaedf120a577366ff9093a7768/plotjuggler_plugins%2FDataLoadULog%2Fdataload_ulog.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/ad3f85c11fc85eaaedf120a577366ff9093a7768/plotjuggler_plugins%2FDataLoadULog%2Fdataload_ulog.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_plugins%2FDataLoadULog%2Fdataload_ulog.cpp?ref=ad3f85c11fc85eaaedf120a577366ff9093a7768",
+          "patch": "@@ -59,6 +59,7 @@ bool DataLoadULog::readDataFromFile(FileLoadInfo* fileload_info, PlotDataMapRef&\n \n       for (size_t i = 0; i < data.second.size(); i++)\n       {\n+        assert(i < timeseries.timestamps.size());\n         const uint64_t timestamp = timeseries.timestamps[i].value_or(static_cast<uint64_t>(i));\n         double msg_time = static_cast<double>(timestamp) * 0.000001;\n         min_msg_time = std::min(min_msg_time, msg_time);"
+        },
+        {
+          "sha": "0e4d70383cdcfd85036f14a0584fce2ab8b15592",
+          "filename": "plotjuggler_plugins/DataLoadULog/ulog_parser.cpp",
+          "status": "modified",
+          "additions": 36,
+          "deletions": 18,
+          "changes": 54,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/ad3f85c11fc85eaaedf120a577366ff9093a7768/plotjuggler_plugins%2FDataLoadULog%2Fulog_parser.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/ad3f85c11fc85eaaedf120a577366ff9093a7768/plotjuggler_plugins%2FDataLoadULog%2Fulog_parser.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_plugins%2FDataLoadULog%2Fulog_parser.cpp?ref=ad3f85c11fc85eaaedf120a577366ff9093a7768",
+          "patch": "@@ -159,30 +159,34 @@ void ULogParser::parseDataMessage(const ULogParser::Subscription& sub, char* mes\n char* ULogParser::parseSimpleDataMessage(Timeseries& timeseries, const Format* format,\n                                          char* message, size_t* index, bool read_timestamp)\n {\n-  for (const auto& field : format->fields)\n+  for (size_t i = 0; i <= format->fields.size(); i++)\n   {\n+    if (format->timestamp_idx == static_cast<int>(i))\n+    {\n+      uint64_t time_val = *reinterpret_cast<uint64_t*>(message);\n+      message += sizeof(uint64_t);\n+      if (read_timestamp)\n+      {\n+        timeseries.timestamps.push_back(time_val);\n+      }\n+    }\n+\n+    if (i == format->fields.size())\n+    {\n+      break;\n+    }\n+\n+    const auto& field = format->fields[i];\n+\n     // skip _padding messages which are one byte in size\n     if (startsWith(StringView(field.field_name), \"_padding\"))\n     {\n       message += field.array_size;\n       continue;\n     }\n \n-    bool timestamp_done = !read_timestamp;\n     for (int array_pos = 0; array_pos < field.array_size; array_pos++)\n     {\n-      if (format->timestamp_idx < 0)\n-      {\n-        // No timestamps defined in this message\n-        timeseries.timestamps.push_back(std::nullopt);\n-      }\n-      else if (*index == format->timestamp_idx && !timestamp_done)\n-      {\n-        timestamp_done = true;\n-        uint64_t time_val = *reinterpret_cast<uint64_t*>(message);\n-        timeseries.timestamps.push_back(time_val);\n-        message += sizeof(uint64_t);\n-      }\n       double value = 0;\n       switch (field.type)\n       {\n@@ -249,7 +253,6 @@ char* ULogParser::parseSimpleDataMessage(Timeseries& timeseries, const Format* f\n         case OTHER: {\n           // recursion!!!\n           auto child_format = _formats.at(field.other_type_ID);\n-          message += sizeof(uint64_t);  // skip timestamp\n           message = parseSimpleDataMessage(timeseries, &child_format, message, index, false);\n         }\n         break;\n@@ -262,6 +265,12 @@ char* ULogParser::parseSimpleDataMessage(Timeseries& timeseries, const Format* f\n       }\n     }  // end for\n   }\n+\n+  if (read_timestamp && format->timestamp_idx < 0)\n+  {\n+    timeseries.timestamps.push_back(std::nullopt);\n+  }\n+\n   return message;\n }\n \n@@ -488,8 +497,6 @@ bool ULogParser::readFlagBits(DataStream& datastream, uint16_t msg_size)\n \n bool ULogParser::readFormat(DataStream& datastream, uint16_t msg_size)\n {\n-  static int count = 0;\n-\n   _read_buffer.reserve(msg_size + 1);\n   char* buffer = (char*)_read_buffer.data();\n   datastream.read(buffer, msg_size);\n@@ -516,7 +523,18 @@ bool ULogParser::readFormat(DataStream& datastream, uint16_t msg_size)\n   format.fields.reserve(fields_split.size());\n   for (auto field_section : fields_split)\n   {\n-    auto field_pair = splitString(field_section, ' ');\n+    auto raw_tokens = splitString(field_section, ' ');\n+    std::vector<StringView> field_pair;\n+    for (const auto& token : raw_tokens)\n+    {\n+      if (!token.empty())\n+      {\n+        field_pair.push_back(token);\n+      }\n+    }\n+    if (field_pair.size() < 2)\n+      continue;\n+\n     auto field_type = field_pair.at(0);\n     auto field_name = field_pair.at(1);\n "
+        }
+      ]
+    },
+    {
+      "author": "viktor-av",
+      "date": "2025-12-27T11:14:13Z",
+      "sha": "4e46144ebe85d7f916fc4233157b2e3e947b44b2",
+      "message": "Feature: add option to swap pan/zoom mouse actions (#1235)\n\n* add option to swap pan/zoom actions\n\n* handle cursor updates in panner/zoomer\n\n* add swap pan/zoom to preferences dialog\n\n---------\n\nCo-authored-by: Davide Faconti <davide.faconti@gmail.com>",
+      "files_changed": 10,
+      "additions": 139,
+      "deletions": 33,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "975f9093a4e972ea08db19efd41527b7624ee2d1",
+          "filename": "plotjuggler_app/mainwindow.cpp",
+          "status": "modified",
+          "additions": 15,
+          "deletions": 0,
+          "changes": 15,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_app%2Fmainwindow.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_app%2Fmainwindow.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fmainwindow.cpp?ref=4e46144ebe85d7f916fc4233157b2e3e947b44b2",
+          "patch": "@@ -822,6 +822,10 @@ void MainWindow::onPlotAdded(PlotWidget* plot)\n   plot->setDefaultStyle(ui->buttonDots->isChecked() ? PlotWidgetBase::LINES_AND_DOTS :\n                                                       PlotWidgetBase::LINES);\n \n+  QSettings settings;\n+  bool swap_pan_zoom = settings.value(\"Preferences::swap_pan_zoom\", false).toBool();\n+  plot->setSwapZoomPan(swap_pan_zoom);\n+\n   if (ui->buttonReferencePoint->isChecked() && _reference_tracker_time.has_value())\n   {\n     plot->onReferenceLineChecked(ui->buttonReferencePoint->isChecked(),\n@@ -3141,6 +3145,7 @@ void MainWindow::on_actionPreferences_triggered()\n {\n   QSettings settings;\n   QString prev_style = settings.value(\"Preferences::theme\", \"light\").toString();\n+  bool prev_swap_pan_zoom = settings.value(\"Preferences::swap_pan_zoom\", false).toBool();\n \n   PreferencesDialog dialog;\n   dialog.exec();\n@@ -3151,6 +3156,16 @@ void MainWindow::on_actionPreferences_triggered()\n   {\n     loadStyleSheet(tr(\":/resources/stylesheet_%1.qss\").arg(theme));\n   }\n+\n+  // Apply swap pan/zoom preference to all existing plots\n+  bool swap_pan_zoom = settings.value(\"Preferences::swap_pan_zoom\", false).toBool();\n+  if (swap_pan_zoom != prev_swap_pan_zoom)\n+  {\n+    auto visitor = [swap_pan_zoom](PlotWidget* plot) {\n+      plot->setSwapZoomPan(swap_pan_zoom);\n+    };\n+    forEachWidget(visitor);\n+  }\n }\n \n void MainWindow::on_playbackStep_valueChanged(double step)"
+        },
+        {
+          "sha": "ba41d3e77cec0812c0f8f89594cc6dd625354488",
+          "filename": "plotjuggler_app/plotwidget.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 15,
+          "changes": 16,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_app%2Fplotwidget.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_app%2Fplotwidget.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fplotwidget.cpp?ref=4e46144ebe85d7f916fc4233157b2e3e947b44b2",
+          "patch": "@@ -1683,14 +1683,6 @@ bool PlotWidget::eventFilter(QObject* obj, QEvent* event)\n   return false;\n }\n \n-void PlotWidget::overrideCursonMove()\n-{\n-  QSettings settings;\n-  QString theme = settings.value(\"Preferences::theme\", \"light\").toString();\n-  auto pixmap = LoadSvg(\":/resources/svg/move_view.svg\", theme);\n-  QApplication::setOverrideCursor(QCursor(pixmap.scaled(24, 24)));\n-}\n-\n void PlotWidget::setAxisScale(QwtAxisId axisId, double min, double max)\n {\n   if (min > max)\n@@ -1746,17 +1738,12 @@ bool PlotWidget::canvasEventFilter(QEvent* event)\n           emit trackerMoved(pointF);\n           return true;  // don't pass to canvas().\n         }\n-        else if (mouse_event->modifiers() == Qt::ControlModifier)  // panner\n-        {\n-          overrideCursonMove();\n-        }\n         return false;  // send to canvas()\n       }\n       else if (mouse_event->buttons() == Qt::MiddleButton &&\n                mouse_event->modifiers() == Qt::NoModifier)\n       {\n-        overrideCursonMove();\n-        return false;\n+        return false; // send to canvas()\n       }\n       else if (mouse_event->button() == Qt::RightButton)\n       {\n@@ -1797,7 +1784,6 @@ bool PlotWidget::canvasEventFilter(QEvent* event)\n     case QEvent::MouseButtonRelease: {\n       if (_dragging.mode == DragInfo::NONE)\n       {\n-        QApplication::restoreOverrideCursor();\n         return false;\n       }\n     }"
+        },
+        {
+          "sha": "543ab20038718a7e107350c4b688eefabad2fd2a",
+          "filename": "plotjuggler_app/plotwidget.h",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_app%2Fplotwidget.h",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_app%2Fplotwidget.h",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fplotwidget.h?ref=4e46144ebe85d7f916fc4233157b2e3e947b44b2",
+          "patch": "@@ -247,7 +247,6 @@ private slots:\n \n   // void updateMaximumZoomArea();\n   void rescaleEqualAxisScaling();\n-  void overrideCursonMove();\n \n   void setAxisScale(QwtAxisId axisId, double min, double max);\n };"
+        },
+        {
+          "sha": "d9f4780011d25c9dbbc800173de8e065e6d5def8",
+          "filename": "plotjuggler_app/preferences_dialog.cpp",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 15,
+          "changes": 38,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_app%2Fpreferences_dialog.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_app%2Fpreferences_dialog.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fpreferences_dialog.cpp?ref=4e46144ebe85d7f916fc4233157b2e3e947b44b2",
+          "patch": "@@ -17,6 +17,8 @@ PreferencesDialog::PreferencesDialog(QWidget* parent)\n {\n   ui->setupUi(this);\n   QSettings settings;\n+\n+  // Apperance\n   QString theme = settings.value(\"Preferences::theme\", \"light\").toString();\n   if (theme == \"dark\")\n   {\n@@ -27,28 +29,26 @@ PreferencesDialog::PreferencesDialog(QWidget* parent)\n     ui->comboBoxTheme->setCurrentIndex(0);\n   }\n \n+  bool use_separator = settings.value(\"Preferences::use_separator\", true).toBool();\n+  ui->checkBoxSeparator->setChecked(use_separator);\n+\n+  bool use_opengl = settings.value(\"Preferences::use_opengl\", true).toBool();\n+  ui->checkBoxOpenGL->setChecked(use_opengl);\n+\n   int precision = settings.value(\"Preferences::precision\", 3).toInt();\n   ui->comboBoxPrecision->setCurrentIndex(precision);\n \n+  bool no_splash = settings.value(\"Preferences::no_splash\", false).toBool();\n+  ui->checkBoxSkipSplash->setChecked(no_splash);\n+\n+  // Behavior\n   bool use_plot_color_index = settings.value(\"Preferences::use_plot_color_index\", false).toBool();\n   bool remember_color = settings.value(\"Preferences::remember_color\", true).toBool();\n \n   ui->checkBoxRememberColor->setChecked(remember_color);\n   ui->radioLocalColorIndex->setChecked(use_plot_color_index);\n   ui->radioGlobalColorIndex->setChecked(!use_plot_color_index);\n \n-  ui->pushButtonAdd->setIcon(LoadSvg(\":/resources/svg/add_tab.svg\", theme));\n-  ui->pushButtonRemove->setIcon(LoadSvg(\":/resources/svg/trash.svg\", theme));\n-\n-  bool use_separator = settings.value(\"Preferences::use_separator\", true).toBool();\n-  ui->checkBoxSeparator->setChecked(use_separator);\n-\n-  bool use_opengl = settings.value(\"Preferences::use_opengl\", true).toBool();\n-  ui->checkBoxOpenGL->setChecked(use_opengl);\n-\n-  bool no_splash = settings.value(\"Preferences::no_splash\", false).toBool();\n-  ui->checkBoxSkipSplash->setChecked(no_splash);\n-\n   bool autozoom_visibility = settings.value(\"Preferences::autozoom_visibility\", true).toBool();\n   ui->checkBoxAutoZoomVisibility->setChecked(autozoom_visibility);\n \n@@ -59,14 +59,21 @@ PreferencesDialog::PreferencesDialog(QWidget* parent)\n       settings.value(\"Preferences::autozoom_filter_applied\", true).toBool();\n   ui->checkBoxAutoZoomFilter->setChecked(autozoom_filter_applied);\n \n-  bool truncation_check = settings.value(\"Preferences::truncation_check\", true).toBool();\n-  ui->checkBoxTruncation->setChecked(truncation_check);\n-\n   QSize export_plot =\n       settings.value(\"Preferences::export_plot_size\", default_document_dimentions).toSize();\n   ui->spinBoxExportX->setValue(export_plot.width());\n   ui->spinBoxExportY->setValue(export_plot.height());\n \n+  bool swap_pan_zoom = settings.value(\"Preferences::swap_pan_zoom\", false).toBool();\n+  ui->checkBoxSwapPanZoom->setChecked(swap_pan_zoom);\n+\n+  bool truncation_check = settings.value(\"Preferences::truncation_check\", true).toBool();\n+  ui->checkBoxTruncation->setChecked(truncation_check);\n+\n+  // Plugins\n+  ui->pushButtonAdd->setIcon(LoadSvg(\":/resources/svg/add_tab.svg\", theme));\n+  ui->pushButtonRemove->setIcon(LoadSvg(\":/resources/svg/trash.svg\", theme));\n+\n   //---------------\n   auto custom_plugin_folders = settings.value(\"Preferences::plugin_folders\", true).toStringList();\n   for (const auto& folder : custom_plugin_folders)\n@@ -113,6 +120,7 @@ void PreferencesDialog::on_buttonBox_accepted()\n   settings.setValue(\"Preferences::truncation_check\", ui->checkBoxTruncation->isChecked());\n   settings.setValue(\"Preferences::export_plot_size\",\n                     QSize{ ui->spinBoxExportX->value(), ui->spinBoxExportY->value() });\n+  settings.setValue(\"Preferences::swap_pan_zoom\", ui->checkBoxSwapPanZoom->isChecked());\n \n   QStringList plugin_folders;\n   for (int row = 0; row < ui->listWidgetCustom->count(); row++)"
+        },
+        {
+          "sha": "3f0ddf3cd5f0b51ac7a199a2bf48f15bce78f7a1",
+          "filename": "plotjuggler_app/preferences_dialog.ui",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 1,
+          "changes": 24,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_app%2Fpreferences_dialog.ui",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_app%2Fpreferences_dialog.ui",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fpreferences_dialog.ui?ref=4e46144ebe85d7f916fc4233157b2e3e947b44b2",
+          "patch": "@@ -7,7 +7,7 @@\n     <x>0</x>\n     <y>0</y>\n     <width>545</width>\n-    <height>545</height>\n+    <height>600</height>\n    </rect>\n   </property>\n   <property name=\"minimumSize\">\n@@ -452,6 +452,28 @@\n          </layout>\n         </widget>\n        </item>\n+       <item>\n+        <widget class=\"QGroupBox\" name=\"groupBoxMouseInteraction\">\n+         <property name=\"title\">\n+          <string>Mouse Interaction:</string>\n+         </property>\n+         <layout class=\"QVBoxLayout\" name=\"verticalLayout_8\">\n+          <item>\n+           <widget class=\"QCheckBox\" name=\"checkBoxSwapPanZoom\">\n+            <property name=\"toolTip\">\n+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Default: Left-click to zoom, Ctrl+Left-click to pan&lt;/p&gt;&lt;p&gt;Swapped: Left-click to pan, Ctrl+Left-click to zoom&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>\n+            </property>\n+            <property name=\"text\">\n+             <string>Swap pan/zoom mouse action modifiers</string>\n+            </property>\n+            <property name=\"checked\">\n+             <bool>false</bool>\n+            </property>\n+           </widget>\n+          </item>\n+         </layout>\n+        </widget>\n+       </item>\n        <item>\n         <widget class=\"QGroupBox\" name=\"groupBox_2\">\n          <property name=\"title\">"
+        },
+        {
+          "sha": "5591fa19b40ec0c0c58ef18b8a0d12b4ae3fdb9b",
+          "filename": "plotjuggler_base/include/PlotJuggler/plotwidget_base.h",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_base%2Finclude%2FPlotJuggler%2Fplotwidget_base.h",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_base%2Finclude%2FPlotJuggler%2Fplotwidget_base.h",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_base%2Finclude%2FPlotJuggler%2Fplotwidget_base.h?ref=4e46144ebe85d7f916fc4233157b2e3e947b44b2",
+          "patch": "@@ -104,6 +104,8 @@ class PlotWidgetBase : public QWidget\n \n   bool isZoomEnabled() const;\n \n+  void setSwapZoomPan(bool swapped);\n+\n   bool isXYPlot() const;\n \n   QRectF currentBoundingRect() const;\n@@ -166,6 +168,8 @@ public slots:\n   PlotLegend* legend();\n   PlotZoomer* zoomer();\n   PlotMagnifier* magnifier();\n+  PlotPanner* panner1();\n+  PlotPanner* panner2();\n \n   void updateMaximumZoomArea();\n "
+        },
+        {
+          "sha": "8c19090f5d2d9d1090e411ca434e92bbca07ed12",
+          "filename": "plotjuggler_base/src/plotpanner.cpp",
+          "status": "modified",
+          "additions": 36,
+          "deletions": 0,
+          "changes": 36,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_base%2Fsrc%2Fplotpanner.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_base%2Fsrc%2Fplotpanner.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_base%2Fsrc%2Fplotpanner.cpp?ref=4e46144ebe85d7f916fc4233157b2e3e947b44b2",
+          "patch": "@@ -3,6 +3,10 @@\n #include \"qwt_scale_div.h\"\n \n #include \"plotpanner.h\"\n+#include <QMouseEvent>\n+#include <QApplication>\n+#include <QSettings>\n+#include \"PlotJuggler/svg_util.h\"\n \n void PlotPanner::moveCanvas(int dx, int dy)\n {\n@@ -61,3 +65,35 @@ void PlotPanner::moveCanvas(int dx, int dy)\n   plot->setAutoReplot(doAutoReplot);\n   plot->replot();\n }\n+\n+void PlotPanner::widgetMousePressEvent(QMouseEvent* event)\n+{\n+  // Check if this event matches our panning button/modifiers\n+  Qt::MouseButton button;\n+  Qt::KeyboardModifiers modifiers;\n+  getMouseButton(button, modifiers);\n+  \n+  if (event->button() == button && event->modifiers() == modifiers)\n+  {\n+    // Set the move cursor when panning starts\n+    QSettings settings;\n+    QString theme = settings.value(\"Preferences::theme\", \"light\").toString();\n+    auto pixmap = LoadSvg(\":/resources/svg/move_view.svg\", theme);\n+    QApplication::setOverrideCursor(QCursor(pixmap.scaled(24, 24)));\n+    _cursor_overridden = true;\n+  }\n+  \n+  QwtPlotPanner::widgetMousePressEvent(event);\n+}\n+\n+void PlotPanner::widgetMouseReleaseEvent(QMouseEvent* event)\n+{\n+  // Restore cursor before calling base class\n+  if (_cursor_overridden)\n+  {\n+    QApplication::restoreOverrideCursor();\n+    _cursor_overridden = false;\n+  }\n+  \n+  QwtPlotPanner::widgetMouseReleaseEvent(event);\n+}"
+        },
+        {
+          "sha": "30cfacdb1b841b1989b969450a067bb9de321e9a",
+          "filename": "plotjuggler_base/src/plotpanner.h",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_base%2Fsrc%2Fplotpanner.h",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_base%2Fsrc%2Fplotpanner.h",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_base%2Fsrc%2Fplotpanner.h?ref=4e46144ebe85d7f916fc4233157b2e3e947b44b2",
+          "patch": "@@ -18,7 +18,12 @@ public Q_SLOTS:\n signals:\n   void rescaled(QRectF new_size);\n \n+protected:\n+  void widgetMousePressEvent(QMouseEvent* event) override;\n+  void widgetMouseReleaseEvent(QMouseEvent* event) override;\n+\n private:\n+  bool _cursor_overridden = false;\n };\n \n #endif  // PLOTPANNER_H"
+        },
+        {
+          "sha": "cbbfe80861d64233fac3dbd48c982f58a2b42409",
+          "filename": "plotjuggler_base/src/plotwidget_base.cpp",
+          "status": "modified",
+          "additions": 27,
+          "deletions": 0,
+          "changes": 27,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_base%2Fsrc%2Fplotwidget_base.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_base%2Fsrc%2Fplotwidget_base.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_base%2Fsrc%2Fplotwidget_base.cpp?ref=4e46144ebe85d7f916fc4233157b2e3e947b44b2",
+          "patch": "@@ -780,6 +780,22 @@ bool PlotWidgetBase::isZoomEnabled() const\n   return p->zoom_enabled;\n }\n \n+void PlotWidgetBase::setSwapZoomPan(bool swapped)\n+{\n+  if (swapped)\n+  {\n+    // Swap: Left button for pan, Ctrl+Left for zoom\n+    p->zoomer->setMousePattern(QwtEventPattern::MouseSelect1, Qt::LeftButton, Qt::ControlModifier);\n+    p->panner1->setMouseButton(Qt::LeftButton, Qt::NoModifier);\n+  }\n+  else\n+  {\n+    // Default: Left button for zoom, Ctrl+Left for pan\n+    p->zoomer->setMousePattern(QwtEventPattern::MouseSelect1, Qt::LeftButton, Qt::NoModifier);\n+    p->panner1->setMouseButton(Qt::LeftButton, Qt::ControlModifier);\n+  }\n+}\n+\n void PlotWidgetBase::overrideCurvesStyle(std::optional<CurveStyle> style)\n {\n   p->overridden_curve_style = style;\n@@ -818,6 +834,7 @@ PlotLegend* PlotWidgetBase::legend()\n {\n   return p->legend;\n }\n+\n PlotZoomer* PlotWidgetBase::zoomer()\n {\n   return p->zoomer;\n@@ -828,6 +845,16 @@ PlotMagnifier* PlotWidgetBase::magnifier()\n   return p->magnifier;\n }\n \n+PlotPanner* PlotWidgetBase::panner1()\n+{\n+  return p->panner1;\n+}\n+\n+PlotPanner* PlotWidgetBase::panner2()\n+{\n+  return p->panner2;\n+}\n+\n void PlotWidgetBase::updateMaximumZoomArea()\n {\n   QRectF max_rect;"
+        },
+        {
+          "sha": "752dfcaef929cb4c3fdb9ca51420a78ee2c29699",
+          "filename": "plotjuggler_base/src/plotzoomer.cpp",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 1,
+          "changes": 6,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_base%2Fsrc%2Fplotzoomer.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/4e46144ebe85d7f916fc4233157b2e3e947b44b2/plotjuggler_base%2Fsrc%2Fplotzoomer.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_base%2Fsrc%2Fplotzoomer.cpp?ref=4e46144ebe85d7f916fc4233157b2e3e947b44b2",
+          "patch": "@@ -83,7 +83,11 @@ void PlotZoomer::widgetMouseMoveEvent(QMouseEvent* me)\n void PlotZoomer::widgetMouseReleaseEvent(QMouseEvent* me)\n {\n   _mouse_pressed = false;\n-  _zoom_enabled = false;\n+  if (_zoom_enabled)\n+  {\n+    QApplication::restoreOverrideCursor();\n+    _zoom_enabled = false;\n+  }\n   QwtPlotPicker::widgetMouseReleaseEvent(me);\n   this->setTrackerMode(AlwaysOff);\n }"
+        }
+      ]
+    },
+    {
+      "author": "gerardo-rti",
+      "date": "2021-09-01T12:00:42Z",
+      "sha": "735c7750cc127683cbb202fb0624039b9ad0effd",
+      "message": "Fixed wrong slot name on PreferecesDialog and moved skin-based setting of MainWindowTitle after the setupUi() call",
+      "files_changed": 3,
+      "additions": 18,
+      "deletions": 17,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "5547c3851210ef24732ecc549da537571ab02837",
+          "filename": "plotjuggler_app/mainwindow.cpp",
+          "status": "modified",
+          "additions": 16,
+          "deletions": 15,
+          "changes": 31,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/735c7750cc127683cbb202fb0624039b9ad0effd/plotjuggler_app%2Fmainwindow.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/735c7750cc127683cbb202fb0624039b9ad0effd/plotjuggler_app%2Fmainwindow.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fmainwindow.cpp?ref=735c7750cc127683cbb202fb0624039b9ad0effd",
+          "patch": "@@ -83,21 +83,6 @@ MainWindow::MainWindow(const QCommandLineParser& commandline_parser, QWidget* pa\n   _test_option = commandline_parser.isSet(\"test\");\n   _autostart_publishers = commandline_parser.isSet(\"publish\");\n \n-  _skin_path =\"://resources/skin\";\n-  if( commandline_parser.isSet(\"skin_path\") )\n-  {\n-    QDir path( commandline_parser.value(\"skin_path\") );\n-    if( path.exists() )\n-    {\n-      _skin_path = path.absolutePath();\n-    }\n-  }\n-  QFile fileTitle( _skin_path + \"/mainwindow_title.txt\");\n-  if(fileTitle.open(QIODevice::ReadOnly)) {\n-    QString title = fileTitle.readAll();\n-    setWindowTitle(title);\n-  }\n-\n   if ( commandline_parser.isSet(\"enabled_plugins\"))\n   {\n     _enabled_plugins  = commandline_parser.value(\"enabled_plugins\").split(\";\", QString::SkipEmptyParts);\n@@ -116,6 +101,22 @@ MainWindow::MainWindow(const QCommandLineParser& commandline_parser, QWidget* pa\n \n   ui->setupUi(this);\n \n+  // setupUi() sets the windowTitle so the skin-based setting must be done after\n+    _skin_path =\"://resources/skin\";\n+  if( commandline_parser.isSet(\"skin_path\") )\n+  {\n+    QDir path( commandline_parser.value(\"skin_path\") );\n+    if( path.exists() )\n+    {\n+      _skin_path = path.absolutePath();\n+    }\n+  }\n+  QFile fileTitle( _skin_path + \"/mainwindow_title.txt\");\n+  if(fileTitle.open(QIODevice::ReadOnly)) {\n+    QString title = fileTitle.readAll();\n+    setWindowTitle(title);\n+  }\n+\n   QSettings settings;\n \n   ui->playbackLoop->setText(\"\");"
+        },
+        {
+          "sha": "4ec0ba664114c1782b5fb43e9e0a1237965fa2af",
+          "filename": "plotjuggler_app/preferences_dialog.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/735c7750cc127683cbb202fb0624039b9ad0effd/plotjuggler_app%2Fpreferences_dialog.cpp",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/735c7750cc127683cbb202fb0624039b9ad0effd/plotjuggler_app%2Fpreferences_dialog.cpp",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fpreferences_dialog.cpp?ref=735c7750cc127683cbb202fb0624039b9ad0effd",
+          "patch": "@@ -100,7 +100,7 @@ void PreferencesDialog::on_pushButtonRemove_clicked()\n   }\n }\n \n-void PreferencesDialog::on_listWidget_itemSelectionChanged()\n+void PreferencesDialog::on_listWidgetCustom_itemSelectionChanged()\n {\n    ui->pushButtonRemove->setEnabled( !ui->listWidgetCustom->selectedItems().isEmpty() );\n }"
+        },
+        {
+          "sha": "db1fa504a461b57dc14e0019db40179ef2814648",
+          "filename": "plotjuggler_app/preferences_dialog.h",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/PlotJuggler/PlotJuggler/blob/735c7750cc127683cbb202fb0624039b9ad0effd/plotjuggler_app%2Fpreferences_dialog.h",
+          "raw_url": "https://github.com/PlotJuggler/PlotJuggler/raw/735c7750cc127683cbb202fb0624039b9ad0effd/plotjuggler_app%2Fpreferences_dialog.h",
+          "contents_url": "https://api.github.com/repos/PlotJuggler/PlotJuggler/contents/plotjuggler_app%2Fpreferences_dialog.h?ref=735c7750cc127683cbb202fb0624039b9ad0effd",
+          "patch": "@@ -23,7 +23,7 @@ private slots:\n \n   void on_pushButtonRemove_clicked();\n \n-  void on_listWidget_itemSelectionChanged();\n+  void on_listWidgetCustom_itemSelectionChanged();\n \n private:\n   Ui::PreferencesDialog* ui;"
         }
       ]
     }

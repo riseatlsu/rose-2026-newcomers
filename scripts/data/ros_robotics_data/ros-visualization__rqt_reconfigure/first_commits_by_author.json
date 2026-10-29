@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:32:59Z",
+    "fetched_at": "2026-09-24T14:53:31Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-visualization",
-    "repo": "rqt_reconfigure"
+    "repo": "rqt_reconfigure",
+    "refreshed_at": "2026-09-24T14:53:31Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2150,6 +2152,78 @@
           "raw_url": "https://github.com/ros-visualization/rqt_reconfigure/raw/baede5798b516daef29c4925abbbb08da0a1fadb/rqt_reconfigure%2Fsrc%2Frqt_reconfigure%2Fparam_editors.py",
           "contents_url": "https://api.github.com/repos/ros-visualization/rqt_reconfigure/contents/rqt_reconfigure%2Fsrc%2Frqt_reconfigure%2Fparam_editors.py?ref=baede5798b516daef29c4925abbbb08da0a1fadb",
           "patch": "@@ -220,6 +220,9 @@ def __init__(self, updater, config):\n             self.ifunc = lambda x: math.tan(x)\n \n         self.scale = (self.func(self.max) - self.func(self.min)) / 100\n+        if self.scale == 0:\n+            self.setDisabled(True)\n+\n         self.offset = self.func(self.min)\n \n         self._slider_horizontal.setRange(self.slider_value(self.min),\n@@ -240,7 +243,7 @@ def get_value(self):\n         return self.ifunc(self._slider_horizontal.value() * self.scale)\n \n     def slider_value(self, value):\n-        return int(round((self.func(value)) / self.scale))\n+        return int(round((self.func(value)) / self.scale)) if self.scale else 0\n \n     def slider_released(self):\n         self.update_text(self.get_value())"
+        }
+      ]
+    },
+    {
+      "author": "christophfroehlich",
+      "date": "2026-03-16T11:54:51Z",
+      "sha": "c3f5e71e764a915ca9e3b93b33ca11e722ed7c55",
+      "message": "Scale IntegerEditor if range exceeds int32 (#160)",
+      "files_changed": 1,
+      "additions": 36,
+      "deletions": 18,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "50099311c1a109a763c4d19b504e54d8c43617c4",
+          "filename": "src/rqt_reconfigure/param_editors.py",
+          "status": "modified",
+          "additions": 36,
+          "deletions": 18,
+          "changes": 54,
+          "blob_url": "https://github.com/ros-visualization/rqt_reconfigure/blob/c3f5e71e764a915ca9e3b93b33ca11e722ed7c55/src%2Frqt_reconfigure%2Fparam_editors.py",
+          "raw_url": "https://github.com/ros-visualization/rqt_reconfigure/raw/c3f5e71e764a915ca9e3b93b33ca11e722ed7c55/src%2Frqt_reconfigure%2Fparam_editors.py",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt_reconfigure/contents/src%2Frqt_reconfigure%2Fparam_editors.py?ref=c3f5e71e764a915ca9e3b93b33ca11e722ed7c55",
+          "patch": "@@ -199,7 +199,6 @@ def _set_to_empty(self):\n \n \n class IntegerEditor(EditorWidget):\n-    _update_signal = Signal(int)\n \n     def __init__(self, *args, **kwargs):\n         super(IntegerEditor, self).__init__(*args, **kwargs)\n@@ -215,14 +214,27 @@ def __init__(self, *args, **kwargs):\n             self._min_val_label.setText(str(self._min))\n             self._max_val_label.setText(str(self._max))\n \n+            if self._max > 2**31-1 or self._min < -2**31:\n+                self.scale = (2**31-1) / (self._max - self._min)\n+                logging.warn(\n+                    f'The range of this parameter ({self._min} to {self._max}) is too large '\n+                    f'for the slider to handle. '\n+                    f'Scaling down to fit within 32 bits with factor {self.scale}.'\n+                )\n+            else:\n+                self.scale = 1\n+                # TODO: Fix that the naming of _paramval_lineEdit instance is not\n+                #       consistent among Editor's subclasses.\n+                self._paramval_lineEdit.setValidator(QIntValidator(self._min, self._max, self))\n+\n             self._step = int(self.descriptor.integer_range[0].step)\n-            self._slider_horizontal.setSingleStep(self._step)\n-            self._slider_horizontal.setTickInterval(self._step)\n-            self._slider_horizontal.setPageStep(self._step)\n-            self._slider_horizontal.setRange(self._min, self._max)\n+            self._slider_horizontal.setSingleStep(self._get_value_slider(self._step))\n+            self._slider_horizontal.setTickInterval(self._get_value_slider(self._step))\n+            self._slider_horizontal.setPageStep(self._get_value_slider(self._step))\n+            self._slider_horizontal.setRange(self._get_value_slider(self._min),\n+                                             self._get_value_slider(self._max))\n \n-            self._slider_horizontal.setValue(int(self.parameter.value))\n-            self._slider_horizontal.setValue(int(self.parameter.value))\n+            self._slider_horizontal.setValue(self._get_value_slider(int(self.parameter.value)))\n \n             # Make slider update text (locally)\n             self._slider_horizontal.sliderMoved.connect(self._slider_moved)\n@@ -238,25 +250,19 @@ def __init__(self, *args, **kwargs):\n             self.cmenu.addAction(self.tr('Set to Minimum')\n                                  ).triggered.connect(self._set_to_min)\n \n-            # TODO: Fix that the naming of _paramval_lineEdit instance is not\n-            #       consistent among Editor's subclasses.\n-            self._paramval_lineEdit.setValidator(QIntValidator(self._min,\n-                                                 self._max, self))\n         else:\n             self._paramval_lineEdit.setValidator(QIntValidator())\n             self._min_val_label.setVisible(False)\n             self._max_val_label.setVisible(False)\n             self._slider_horizontal.setVisible(False)\n+            self.scale = 0\n \n         # Make keyboard input change slider position and update param server\n         self._paramval_lineEdit.editingFinished.connect(self._text_changed)\n \n         # Initialize to default\n         self._paramval_lineEdit.setText(str(self.parameter.value))\n \n-        # Make the param server update selection\n-        self._update_signal.connect(self._update_gui)\n-\n         if self.descriptor.read_only:\n             self._paramval_lineEdit.setEnabled(False)\n             self._slider_horizontal.setEnabled(False)\n@@ -265,36 +271,48 @@ def __init__(self, *args, **kwargs):\n         # Don't process wheel events when not focused\n         self._slider_horizontal.installEventFilter(self)\n \n+    def _get_value_slider(self, value):\n+        return int(round((value) * self.scale))\n+\n+    def _get_value_textfield(self):\n+        return self._slider_horizontal.sliderPosition() / self.scale if self.scale else 0\n+\n     def eventFilter(self, obj, event):\n         if event.type() == QEvent.Wheel and not obj.hasFocus():\n             return True\n         return super(EditorWidget, self).eventFilter(obj, event)\n \n+    def _clamp_int(self, value):\n+        return max(-2**31, min(2**31 - 1, value))\n+\n     def _slider_moved(self):\n         # This is a \"local\" edit - only change the text\n         self._paramval_lineEdit.setText(str(\n-            self._slider_horizontal.sliderPosition()))\n+            self._get_value_textfield()))\n \n     def _text_changed(self):\n         # This is a final change - update param server\n         # No need to update slider... update() will\n+        logging.debug('_text_changed called with text: {}'.format(self._paramval_lineEdit.text()))\n         self.update(int(self._paramval_lineEdit.text()))\n \n     def _slider_changed(self):\n         # This is a final change - update param server\n         # No need to update text... update() will\n-        self.update(self._slider_horizontal.value())\n+        logging.debug('_slider_changed called with value: {}'.format(self._get_value_textfield()))\n+        self.update(int(self._get_value_textfield()))\n \n     def update_local(self, value):\n+        logging.debug('update_local called with value: {}'.format(value))\n         super(IntegerEditor, self).update_local(value)\n         self._update_gui(int(value))\n-        self._update_signal.emit(int(value))\n \n     def _update_gui(self, value):\n+        logging.debug('_update_gui called with value: {}'.format(value))\n         # Block all signals so we don't loop\n         self._slider_horizontal.blockSignals(True)\n         # Update the slider value\n-        self._slider_horizontal.setValue(value)\n+        self._slider_horizontal.setValue(self._get_value_slider(value))\n         # Make the text match\n         self._paramval_lineEdit.setText(str(value))\n         self._slider_horizontal.blockSignals(False)"
+        }
+      ]
+    },
+    {
+      "author": "InvincibleRMC",
+      "date": "2026-03-10T15:22:35Z",
+      "sha": "c5814ded305093c2567a44e3ba51c08bed302cb5",
+      "message": "Ignore A005 for future flake8 (#159)\n\nignore a005\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "40453099dc91dc82ea64475637d4ca8814918116",
+          "filename": "src/rqt_reconfigure/logging.py",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-visualization/rqt_reconfigure/blob/c5814ded305093c2567a44e3ba51c08bed302cb5/src%2Frqt_reconfigure%2Flogging.py",
+          "raw_url": "https://github.com/ros-visualization/rqt_reconfigure/raw/c5814ded305093c2567a44e3ba51c08bed302cb5/src%2Frqt_reconfigure%2Flogging.py",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt_reconfigure/contents/src%2Frqt_reconfigure%2Flogging.py?ref=c5814ded305093c2567a44e3ba51c08bed302cb5",
+          "patch": "@@ -26,6 +26,8 @@\n # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE\n # POSSIBILITY OF SUCH DAMAGE.\n \n+# flake8: noqa: A005\n+\n from rclpy.logging import get_logger\n \n logger = get_logger(__package__)"
+        }
+      ]
+    },
+    {
+      "author": "jackieokay",
+      "date": "2016-11-11T00:33:33Z",
+      "sha": "fb3ebf40788ef6a6d8d5fc0666bba5664ed4c682",
+      "message": "Add 'save' and 'load' files to rqt_reconfigure",
+      "files_changed": 1,
+      "additions": 50,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "2e5871959e7213a1546e312e6a31c3015935e2e6",
+          "filename": "rqt_reconfigure/src/rqt_reconfigure/dynreconf_client_widget.py",
+          "status": "modified",
+          "additions": 50,
+          "deletions": 0,
+          "changes": 50,
+          "blob_url": "https://github.com/ros-visualization/rqt_reconfigure/blob/fb3ebf40788ef6a6d8d5fc0666bba5664ed4c682/rqt_reconfigure%2Fsrc%2Frqt_reconfigure%2Fdynreconf_client_widget.py",
+          "raw_url": "https://github.com/ros-visualization/rqt_reconfigure/raw/fb3ebf40788ef6a6d8d5fc0666bba5664ed4c682/rqt_reconfigure%2Fsrc%2Frqt_reconfigure%2Fdynreconf_client_widget.py",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt_reconfigure/contents/rqt_reconfigure%2Fsrc%2Frqt_reconfigure%2Fdynreconf_client_widget.py?ref=fb3ebf40788ef6a6d8d5fc0666bba5664ed4c682",
+          "patch": "@@ -34,10 +34,16 @@\n \n import rospy\n \n+from python_qt_binding.QtCore import QMargins\n+from python_qt_binding.QtGui import QIcon\n+from python_qt_binding.QtWidgets import (QFileDialog, QHBoxLayout,\n+                                         QPushButton, QWidget)\n from .param_editors import EditorWidget\n from .param_groups import GroupWidget, find_cfg\n from .param_updater import ParamUpdater\n \n+import yaml\n+\n \n class DynreconfClientWidget(GroupWidget):\n     \"\"\"\n@@ -56,6 +62,23 @@ def __init__(self, reconf, node_name):\n         super(DynreconfClientWidget, self).__init__(ParamUpdater(reconf),\n                                                     group_desc, node_name)\n \n+        # Save and load buttons\n+        self.button_widget = QWidget(self)\n+        self.button_header = QHBoxLayout(self.button_widget)\n+        self.button_header.setContentsMargins(QMargins(0, 0, 0, 0))\n+\n+        self.load_button = QPushButton()\n+        self.save_button = QPushButton()\n+\n+        self.load_button.setIcon(QIcon.fromTheme('document-open'))\n+        self.save_button.setIcon(QIcon.fromTheme('document-save'))\n+\n+        self.load_button.clicked[bool].connect(self._handle_load_clicked)\n+        self.save_button.clicked[bool].connect(self._handle_save_clicked)\n+\n+        self.button_header.addWidget(self.save_button)\n+        self.button_header.addWidget(self.load_button)\n+\n         self.setMinimumWidth(150)\n \n         self.reconf = reconf\n@@ -90,6 +113,33 @@ def config_callback(self, config):\n                                    widget.param_name)\n                     widget.update_group(cfg)\n \n+    def _handle_load_clicked(self):\n+        filename = QFileDialog.getOpenFileName(\n+                self, self.tr('Load from File'), '.',\n+                self.tr('YAML file {.yaml} (*.yaml)'))\n+        if filename[0] != '':\n+            self.load_param(filename[0])\n+\n+    def _handle_save_clicked(self):\n+        filename = QFileDialog.getSaveFileName(\n+                self, self.tr('Save parameters to file...'), '.',\n+                self.tr('YAML files {.yaml} (*.yaml)'))\n+        if filename[0] != '':\n+            self.save_param(filename[0])\n+\n+    def save_param(self, filename):\n+        configuration = self.reconf.get_configuration()\n+        if configuration is not None:\n+            with file(filename, 'w') as f:\n+                yaml.dump(configuration, f)\n+\n+    def load_param(self, filename):\n+        with file(filename, 'r') as f:\n+            configuration = {}\n+            for doc in yaml.load_all(f.read()):\n+                configuration.update(doc)\n+        self.reconf.update_configuration(configuration)\n+\n     def close(self):\n         self.reconf.close()\n         self.updater.stop()"
         }
       ]
     }

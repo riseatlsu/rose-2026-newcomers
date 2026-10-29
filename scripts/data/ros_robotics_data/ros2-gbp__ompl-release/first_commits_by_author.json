@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:52:09Z",
+    "fetched_at": "2026-09-24T14:52:40Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2-gbp",
-    "repo": "ompl-release"
+    "repo": "ompl-release",
+    "refreshed_at": "2026-09-24T14:52:40Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -276,6 +278,30 @@
       "deletions": 0,
       "commit_type": "other",
       "files": []
+    },
+    {
+      "author": "sloretz",
+      "date": "2026-04-29T19:36:21Z",
+      "sha": "ef93c8bbedff113e904f388a8036c1969ceb1eb2",
+      "message": "Update lyrical track to release the same version as the source distribution.",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "7fd2ad4521d5214a5f103d1929e3fc97ce018af4",
+          "filename": "tracks.yaml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/ros2-gbp/ompl-release/blob/ef93c8bbedff113e904f388a8036c1969ceb1eb2/tracks.yaml",
+          "raw_url": "https://github.com/ros2-gbp/ompl-release/raw/ef93c8bbedff113e904f388a8036c1969ceb1eb2/tracks.yaml",
+          "contents_url": "https://api.github.com/repos/ros2-gbp/ompl-release/contents/tracks.yaml?ref=ef93c8bbedff113e904f388a8036c1969ceb1eb2",
+          "patch": "@@ -339,7 +339,8 @@ tracks:\n     ros_distro: lyrical\n     vcs_type: git\n     vcs_uri: https://github.com/ompl/ompl.git\n-    version: :{ask}\n+    version: 1.7.0\n+    version_saved: :{ask}\n   melodic:\n     actions:\n     - bloom-export-upstream :{vcs_local_uri} :{vcs_type} --tag :{release_tag} --display-uri"
+        }
+      ]
     }
   ]
 }

@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:55:25Z",
+    "fetched_at": "2026-09-24T14:51:13Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "luxonis",
-    "repo": "depthai-core"
+    "repo": "depthai-core",
+    "refreshed_at": "2026-09-24T14:51:13Z",
+    "refresh_note": "incrementally added 6 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -4695,6 +4697,305 @@
           "raw_url": "https://github.com/luxonis/depthai-core/raw/a9b3a05729c1923332c7a2ef584245d9c0632a26/build_py_module.sh",
           "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/build_py_module.sh?ref=a9b3a05729c1923332c7a2ef584245d9c0632a26",
           "patch": "@@ -3,11 +3,18 @@\n INITIAL_DIR=`pwd`\n SOURCE_DIR=$(dirname \"$0\")\n BUILD_DIR=build\n+UNIX_NAME=`uname`\n \n # Default 'make' to a number of jobs equal to CPU threads, but lower it\n # if the memory available is too low, to avoid a lock up (e.g for RPi)\n NUM_JOBS=`nproc`\n-MEM_AVAIL=`grep MemAvailable /proc/meminfo | awk '{print int($2/1024)}'`\n+\n+if [[ $UNIX_NAME = \"Darwin\" ]]; then\n+    MEM_AVAIL=`sysctl hw.memsize | awk '{print int($2/1024/1024)}'`\n+else\n+    MEM_AVAIL=`grep MemAvailable /proc/meminfo | awk '{print int($2/1024)}'`\n+fi\n+\n echo \"MemAvailable: $MEM_AVAIL MB\"\n if [ -z $MEM_AVAIL ]; then echo \"Unable to get MemAvailable\"\n elif [[ $MEM_AVAIL -lt  900 ]]; then NUM_JOBS=1"
+        }
+      ]
+    },
+    {
+      "author": "pheec",
+      "date": "2026-03-17T09:57:40Z",
+      "sha": "40ac6e94e8e7d619962eac05be7e69defb93de26",
+      "message": "Bugfix: Housing calibration translation vector missing applied rotation\n\nCo-authored-by: Tomas Fiala <tomas.fiala@luxonis.com>\nCo-authored-by: MaticTonin <matictonin@gmail.com>",
+      "files_changed": 4,
+      "additions": 137,
+      "deletions": 63,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "7e7baff7afcf4c5bea8774cf6027e901c0357f94",
+          "filename": "include/depthai/utility/matrixOps.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/40ac6e94e8e7d619962eac05be7e69defb93de26/include%2Fdepthai%2Futility%2FmatrixOps.hpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/40ac6e94e8e7d619962eac05be7e69defb93de26/include%2Fdepthai%2Futility%2FmatrixOps.hpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/include%2Fdepthai%2Futility%2FmatrixOps.hpp?ref=40ac6e94e8e7d619962eac05be7e69defb93de26",
+          "patch": "@@ -19,6 +19,7 @@ std::vector<std::vector<float>> createTranslationMatrix(float dx, float dy);\n std::vector<float> rotationMatrixToVector(const std::vector<std::vector<float>>& R);\n std::vector<std::vector<float>> rvecToRotationMatrix(const double rvec[3]);\n void printMatrix(std::vector<std::vector<float>>& matrix);\n+void invertSe3Matrix4x4InPlace(std::vector<std::vector<float>>& mat);\n \n }  // namespace matrix\n }  // namespace dai"
+        },
+        {
+          "sha": "15473d4b6bdec51805c0575e5a9254b300a4f90b",
+          "filename": "src/device/CalibrationHandler.cpp",
+          "status": "modified",
+          "additions": 34,
+          "deletions": 56,
+          "changes": 90,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/40ac6e94e8e7d619962eac05be7e69defb93de26/src%2Fdevice%2FCalibrationHandler.cpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/40ac6e94e8e7d619962eac05be7e69defb93de26/src%2Fdevice%2FCalibrationHandler.cpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/src%2Fdevice%2FCalibrationHandler.cpp?ref=40ac6e94e8e7d619962eac05be7e69defb93de26",
+          "patch": "@@ -6,6 +6,7 @@\n #include <fstream>\n #include <iomanip>\n #include <iostream>\n+#include <optional>\n #include <string>\n #include <tuple>\n #include <unordered_set>\n@@ -25,34 +26,20 @@ namespace dai {\n using namespace matrix;\n \n namespace {\n-void invertSe3Matrix4x4InPlace(std::vector<std::vector<float>>& mat) {\n-    // Transpose in-place\n-    float temp = mat[0][1];\n-    mat[0][1] = mat[1][0];\n-    mat[1][0] = temp;\n-\n-    temp = mat[0][2];\n-    mat[0][2] = mat[2][0];\n-    mat[2][0] = temp;\n-\n-    temp = mat[1][2];\n-    mat[1][2] = mat[2][1];\n-    mat[2][1] = temp;\n-\n-    // The inverse of an SE(3) transformation (R, t) is (R^T, -R^T t)\n-    float newTrans[3];\n-    for(int i = 0; i < 3; ++i) {\n-        newTrans[i] = 0;\n-        for(int j = 0; j < 3; ++j) {\n-            newTrans[i] -= mat[i][j] * mat[j][3];\n-        }\n-    }\n-    for(int i = 0; i < 3; ++i) mat[i][3] = newTrans[i];\n-}\n \n-float getDistanceUnitScale(LengthUnit targetUnit, LengthUnit sourceUnit) {\n-    return getLengthUnitMultiplier(targetUnit) / getLengthUnitMultiplier(sourceUnit);\n+std::optional<std::array<float, 3>> lookupHousingEntry(const std::string& productName, HousingCoordinateSystem housingCs) {\n+    if(productName.empty()) return std::nullopt;\n+\n+    const auto& housingData = getHousingCoordinates();\n+    auto productIt = housingData.find(productName);\n+    if(productIt == housingData.end()) return std::nullopt;\n+\n+    auto housingIt = productIt->second.find(housingCs);\n+    if(housingIt == productIt->second.end()) return std::nullopt;\n+\n+    return housingIt->second;\n }\n+\n }  // namespace\n \n LengthUnit CalibrationHandler::getEepromTranslationUnits() const {\n@@ -61,7 +48,7 @@ LengthUnit CalibrationHandler::getEepromTranslationUnits() const {\n \n void CalibrationHandler::scaleTranslationInPlace(std::vector<std::vector<float>>& mat, LengthUnit unit) const {\n     const LengthUnit myUnits = getEepromTranslationUnits();\n-    const float scale = getDistanceUnitScale(unit, myUnits);\n+    const float scale = getLengthUnitMultiplier(unit) / getLengthUnitMultiplier(myUnits);\n     if(scale == 1.0f) return;\n     for(int i = 0; i < 3; ++i) {\n         mat[i][3] *= scale;\n@@ -576,19 +563,15 @@ std::vector<std::vector<float>> CalibrationHandler::getHousingToHousingOrigin(co\n     // If using spec translation, try to get it from the database\n     // ------------------------------------------------------------\n     if(useSpecTranslation) {\n-        const auto& housingData = getHousingCoordinates();\n-\n-        if(!eepromData.productName.empty()) {\n-            auto productIt = housingData.find(eepromData.productName);\n-            if(productIt != housingData.end()) {\n-                auto housingIt = productIt->second.find(housingOrigin);\n-                if(housingIt != productIt->second.end()) {\n-                    // Get the translation from the database (in mm) and convert to cm\n-                    const auto& dbTranslation = housingIt->second;\n-                    housingSpecTranslation =\n-                        Point3f(-dbTranslation[0] / MM_TO_CM_SCALE, -dbTranslation[1] / MM_TO_CM_SCALE, -dbTranslation[2] / MM_TO_CM_SCALE);\n-                }\n-            }\n+        if(const auto dbTranslation = lookupHousingEntry(eepromData.productName, housingOrigin)) {\n+            // Get the translation from the database (in mm) and convert to cm.\n+            // The database positions are in the housing frame, but the translation\n+            // column of [R | t] must be in the destination (housing-origin) frame:\n+            // t = -R * db / scale\n+            std::vector<std::vector<float>> c = {\n+                {-(*dbTranslation)[0] / MM_TO_CM_SCALE}, {-(*dbTranslation)[1] / MM_TO_CM_SCALE}, {-(*dbTranslation)[2] / MM_TO_CM_SCALE}};\n+            auto rc = matMul(housingRotation, c);\n+            housingSpecTranslation = Point3f(rc[0][0], rc[1][0], rc[2][0]);\n         }\n     }\n \n@@ -616,22 +599,17 @@ std::vector<std::vector<float>> CalibrationHandler::getHousingToHousingOrigin(co\n     // Get the requested specific housing coordinate system translation and subtract it\n     // ------------------------------------------------------------\n     if(useSpecTranslation && housingCS != HousingCoordinateSystem::AUTO) {\n-        const auto& housingData = getHousingCoordinates();\n-\n-        if(!eepromData.productName.empty()) {\n-            auto productIt = housingData.find(eepromData.productName);\n-            if(productIt != housingData.end()) {\n-                auto requestedHousingIt = productIt->second.find(housingCS);\n-                if(requestedHousingIt != productIt->second.end()) {\n-                    // Get the translation from the database (in mm) and convert to cm\n-                    const auto& requestedDbTranslation = requestedHousingIt->second;\n-\n-                    // Subtract the requested housing translation (converting from mm to cm)\n-                    T_HousingToHousingOrigin[0][3] += requestedDbTranslation[0] / MM_TO_CM_SCALE;\n-                    T_HousingToHousingOrigin[1][3] += requestedDbTranslation[1] / MM_TO_CM_SCALE;\n-                    T_HousingToHousingOrigin[2][3] += requestedDbTranslation[2] / MM_TO_CM_SCALE;\n-                }\n-            }\n+        if(const auto requestedDbTranslation = lookupHousingEntry(eepromData.productName, housingCS)) {\n+            // All housing coordinate systems share the same orientation;\n+            // only their origins differ. Build the pure-translation transform\n+            // T_SpecificHousing_to_Housing from the database position.\n+            std::vector<std::vector<float>> T_SpecificHousingToHousing = {{1.0f, 0.0f, 0.0f, (*requestedDbTranslation)[0] / MM_TO_CM_SCALE},\n+                                                                          {0.0f, 1.0f, 0.0f, (*requestedDbTranslation)[1] / MM_TO_CM_SCALE},\n+                                                                          {0.0f, 0.0f, 1.0f, (*requestedDbTranslation)[2] / MM_TO_CM_SCALE},\n+                                                                          {0.0f, 0.0f, 0.0f, 1.0f}};\n+\n+            // Compose: T_SpecificHousing→HousingOrigin = T_Housing→HousingOrigin * T_SpecificHousing→Housing\n+            T_HousingToHousingOrigin = matMul(T_HousingToHousingOrigin, T_SpecificHousingToHousing);\n         }\n     }\n "
+        },
+        {
+          "sha": "ff99c138f8a9ae0ddadf77c5c3b6828aca0d1179",
+          "filename": "src/utility/matrixOps.cpp",
+          "status": "modified",
+          "additions": 65,
+          "deletions": 7,
+          "changes": 72,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/40ac6e94e8e7d619962eac05be7e69defb93de26/src%2Futility%2FmatrixOps.cpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/40ac6e94e8e7d619962eac05be7e69defb93de26/src%2Futility%2FmatrixOps.cpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/src%2Futility%2FmatrixOps.cpp?ref=40ac6e94e8e7d619962eac05be7e69defb93de26",
+          "patch": "@@ -9,22 +9,42 @@ namespace matrix {\n std::vector<std::vector<float>> matMul(std::vector<std::vector<float>>& firstMatrix, std::vector<std::vector<float>>& secondMatrix) {\n     std::vector<std::vector<float>> res;\n \n-    if(firstMatrix[0].size() != secondMatrix.size()) {\n-        throw std::runtime_error(\"Number of column of the first matrix should match with the number of rows of the second matrix \");\n-        // Return an empty vector\n-        return res;\n+    if(firstMatrix.empty() || firstMatrix[0].empty()) {\n+        throw std::invalid_argument(\"firstMatrix must be non-empty\");\n+    }\n+    if(secondMatrix.empty() || secondMatrix[0].empty()) {\n+        throw std::invalid_argument(\"secondMatrix must be non-empty\");\n+    }\n+\n+    const size_t colsA = firstMatrix[0].size();\n+    const size_t colsB = secondMatrix[0].size();\n+\n+    for(const auto& row : firstMatrix) {\n+        if(row.size() != colsA) {\n+            throw std::invalid_argument(\"firstMatrix must be rectangular\");\n+        }\n+    }\n+\n+    for(const auto& row : secondMatrix) {\n+        if(row.size() != colsB) {\n+            throw std::invalid_argument(\"secondMatrix must be rectangular\");\n+        }\n+    }\n+\n+    if(colsA != secondMatrix.size()) {\n+        throw std::invalid_argument(\"Number of columns of firstMatrix must match number of rows of secondMatrix\");\n     }\n \n     // Initializing elements of matrix mult to 0.\n     for(size_t i = 0; i < firstMatrix.size(); ++i) {\n-        std::vector<float> col_vec(secondMatrix[0].size(), 0);\n+        std::vector<float> col_vec(colsB, 0);\n         res.push_back(col_vec);\n     }\n \n     // Multiplying matrix firstMatrix and secondMatrix and storing in array mult.\n     for(size_t i = 0; i < firstMatrix.size(); ++i) {\n-        for(size_t j = 0; j < secondMatrix[0].size(); ++j) {\n-            for(size_t k = 0; k < firstMatrix[0].size(); ++k) {\n+        for(size_t j = 0; j < colsB; ++j) {\n+            for(size_t k = 0; k < colsA; ++k) {\n                 res[i][j] += firstMatrix[i][k] * secondMatrix[k][j];\n             }\n         }\n@@ -275,5 +295,43 @@ std::array<std::array<float, 3>, 3> getMatrixInverse(const std::array<std::array\n     return inv;\n }\n \n+void invertSe3Matrix4x4InPlace(std::vector<std::vector<float>>& mat) {\n+    if(mat.size() != 4) {\n+        throw std::invalid_argument(\"Expected a 4x4 matrix.\");\n+    }\n+    for(const auto& row : mat) {\n+        if(row.size() != 4) {\n+            throw std::invalid_argument(\"Expected a 4x4 matrix.\");\n+        }\n+    }\n+\n+    const float r00 = mat[0][0], r01 = mat[0][1], r02 = mat[0][2];\n+    const float r10 = mat[1][0], r11 = mat[1][1], r12 = mat[1][2];\n+    const float r20 = mat[2][0], r21 = mat[2][1], r22 = mat[2][2];\n+\n+    const float tx = mat[0][3], ty = mat[1][3], tz = mat[2][3];\n+\n+    // t' = -R^T t\n+    mat[0][3] = -(r00 * tx + r10 * ty + r20 * tz);\n+    mat[1][3] = -(r01 * tx + r11 * ty + r21 * tz);\n+    mat[2][3] = -(r02 * tx + r12 * ty + r22 * tz);\n+\n+    // R' = R^T\n+    mat[0][0] = r00;\n+    mat[0][1] = r10;\n+    mat[0][2] = r20;\n+    mat[1][0] = r01;\n+    mat[1][1] = r11;\n+    mat[1][2] = r21;\n+    mat[2][0] = r02;\n+    mat[2][1] = r12;\n+    mat[2][2] = r22;\n+\n+    mat[3][0] = 0.0f;\n+    mat[3][1] = 0.0f;\n+    mat[3][2] = 0.0f;\n+    mat[3][3] = 1.0f;\n+}\n+\n }  // namespace matrix\n }  // namespace dai"
+        },
+        {
+          "sha": "28412adad5bfabb68190252834e75239f7e8feca",
+          "filename": "tests/src/onhost_tests/calibration_handler_test.cpp",
+          "status": "modified",
+          "additions": 37,
+          "deletions": 0,
+          "changes": 37,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/40ac6e94e8e7d619962eac05be7e69defb93de26/tests%2Fsrc%2Fonhost_tests%2Fcalibration_handler_test.cpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/40ac6e94e8e7d619962eac05be7e69defb93de26/tests%2Fsrc%2Fonhost_tests%2Fcalibration_handler_test.cpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/tests%2Fsrc%2Fonhost_tests%2Fcalibration_handler_test.cpp?ref=40ac6e94e8e7d619962eac05be7e69defb93de26",
+          "patch": "@@ -304,6 +304,18 @@ static CalibrationHandler loadHandlerWithHousingRotation() {\n     return CalibrationHandler::fromJson(calibJson);\n }\n \n+// Same camera chain as loadHandlerWithHousing (identity camera rotations, OAK-4-D-AF database)\n+// but with a non-identity housing rotation Rz(90°) to exercise the database rotation path.\n+static CalibrationHandler loadHandlerWithHousingRotationAndDB() {\n+    auto baseHandler = loadHandlerWithHousing();\n+    auto eepromData = baseHandler.getEepromData();\n+\n+    // Patch only housing rotation to Rz(90°), keep shared fixture data from loadHandlerWithHousing().\n+    eepromData.housingExtrinsics.rotationMatrix = {{{0.0f, -1.0f, 0.0f}, {1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f}}};\n+\n+    return CalibrationHandler(eepromData);\n+}\n+\n static CalibrationHandler loadHandlerWithImuExtrinsics() {\n     dai::EepromData data;\n     data.cameraData[CameraBoardSocket::CAM_A];\n@@ -1147,6 +1159,31 @@ TEST_CASE(\"getHousingCalibration - all cameras with specTranslation\", \"[housingD\n     }\n }\n \n+TEST_CASE(\"getHousingCalibration - database with non-identity housing rotation\", \"[housingDatabase]\") {\n+    auto handler = loadHandlerWithHousingRotationAndDB();\n+\n+    // Housing rotation is Rz(90°), so the database translations must be rotated\n+    // into the housing-origin frame. Without the rotation, translations would be wrong.\n+\n+    // CAM_A → FRONT_CAM_A\n+    auto camAResult = handler.getHousingCalibration(CameraBoardSocket::CAM_A, dai::HousingCoordinateSystem::FRONT_CAM_A, true);\n+    std::vector<std::vector<float>> expectedCamA = {\n+        {0.0f, 1.0f, 0.0f, 3.75f}, {-1.0f, 0.0f, 0.0f, 3.75f}, {0.0f, 0.0f, 1.0f, -0.567f}, {0.0f, 0.0f, 0.0f, 1.0f}};\n+    requireMatrixApproxEqual(camAResult, expectedCamA, 1e-3);\n+\n+    // CAM_C → FRONT_CAM_A\n+    auto camCResult = handler.getHousingCalibration(CameraBoardSocket::CAM_C, dai::HousingCoordinateSystem::FRONT_CAM_A, true);\n+    std::vector<std::vector<float>> expectedCamC = {\n+        {0.0f, 1.0f, 0.0f, 3.75f}, {-1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, -0.567f}, {0.0f, 0.0f, 0.0f, 1.0f}};\n+    requireMatrixApproxEqual(camCResult, expectedCamC, 1e-3);\n+\n+    // CAM_B → FRONT_CAM_A\n+    auto camBResult = handler.getHousingCalibration(CameraBoardSocket::CAM_B, dai::HousingCoordinateSystem::FRONT_CAM_A, true);\n+    std::vector<std::vector<float>> expectedCamB = {\n+        {0.0f, 1.0f, 0.0f, 3.75f}, {-1.0f, 0.0f, 0.0f, 7.5f}, {0.0f, 0.0f, 1.0f, -0.567f}, {0.0f, 0.0f, 0.0f, 1.0f}};\n+    requireMatrixApproxEqual(camBResult, expectedCamB, 1e-3);\n+}\n+\n TEST_CASE(\"getHousingCalibration - All cameras to housing with specTranslation\", \"[getHousingCalibration]\") {\n     auto handler = loadHandlerWithHousingRotation();\n "
+        }
+      ]
+    },
+    {
+      "author": "banulucian",
+      "date": "2026-03-11T18:35:05Z",
+      "sha": "b62cf81746f0e3952b3334acd5f0509c0724cd88",
+      "message": "Added more accel/gyro calib. params.",
+      "files_changed": 8,
+      "additions": 266,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "c1f96ddaa78b1c022aefd6d21d1152c754bb2c08",
+          "filename": "bindings/python/src/CalibrationHandlerBindings.cpp",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/b62cf81746f0e3952b3334acd5f0509c0724cd88/bindings%2Fpython%2Fsrc%2FCalibrationHandlerBindings.cpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/b62cf81746f0e3952b3334acd5f0509c0724cd88/bindings%2Fpython%2Fsrc%2FCalibrationHandlerBindings.cpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/bindings%2Fpython%2Fsrc%2FCalibrationHandlerBindings.cpp?ref=b62cf81746f0e3952b3334acd5f0509c0724cd88",
+          "patch": "@@ -140,6 +140,9 @@ void CalibrationHandlerBindings::bind(pybind11::module& m, void* pCallstack) {\n              DOC(dai, CalibrationHandler, getStereoLeftRectificationRotation))\n         .def(\"getStereoLeftCameraId\", &CalibrationHandler::getStereoLeftCameraId, DOC(dai, CalibrationHandler, getStereoLeftCameraId))\n         .def(\"getStereoRightCameraId\", &CalibrationHandler::getStereoRightCameraId, DOC(dai, CalibrationHandler, getStereoRightCameraId))\n+        .def(\"getAccCalibParams\", &CalibrationHandler::getAccCalibParams)\n+        .def(\"getGyroCalibParams\", &CalibrationHandler::getGyroCalibParams)\n+        .def(\"getImuModelParams\", &CalibrationHandler::getImuModelParams)\n \n         .def(\"eepromToJsonFile\", &CalibrationHandler::eepromToJsonFile, py::arg(\"destPath\"), DOC(dai, CalibrationHandler, eepromToJsonFile))\n         .def(\"eepromToJson\", &CalibrationHandler::eepromToJson, DOC(dai, CalibrationHandler, eepromToJson))\n@@ -237,6 +240,8 @@ void CalibrationHandlerBindings::bind(pybind11::module& m, void* pCallstack) {\n              py::arg(\"cameraId\"),\n              py::arg(\"rectifiedRotation\"),\n              DOC(dai, CalibrationHandler, setStereoRight))\n+        .def(\"setAccCalibParams\", &CalibrationHandler::setAccCalibParams, py::arg(\"accCalibParams\"))\n+        .def(\"setGyroCalibParams\", &CalibrationHandler::setGyroCalibParams, py::arg(\"gyroCalibParams\"))\n         .def(\"validateCalibrationHandler\",\n              &CalibrationHandler::validateCalibrationHandler,\n              py::arg(\"throwOnError\") = true,"
+        },
+        {
+          "sha": "e5a8cdb81bc0e083350592c676c4939b7e2e7621",
+          "filename": "bindings/python/src/pipeline/CommonBindings.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/b62cf81746f0e3952b3334acd5f0509c0724cd88/bindings%2Fpython%2Fsrc%2Fpipeline%2FCommonBindings.cpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/b62cf81746f0e3952b3334acd5f0509c0724cd88/bindings%2Fpython%2Fsrc%2Fpipeline%2FCommonBindings.cpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/bindings%2Fpython%2Fsrc%2Fpipeline%2FCommonBindings.cpp?ref=b62cf81746f0e3952b3334acd5f0509c0724cd88",
+          "patch": "@@ -545,7 +545,10 @@ void CommonBindings::bind(pybind11::module& m, void* pCallstack) {\n         .def_readwrite(\"housingExtrinsics\", &EepromData::housingExtrinsics)\n         .def_readwrite(\"stereoUseSpecTranslation\", &EepromData::stereoUseSpecTranslation)\n         .def_readwrite(\"stereoEnableDistortionCorrection\", &EepromData::stereoEnableDistortionCorrection)\n-        .def_readwrite(\"verticalCameraSocket\", &EepromData::verticalCameraSocket);\n+        .def_readwrite(\"verticalCameraSocket\", &EepromData::verticalCameraSocket)\n+        .def_readwrite(\"accCalibParams\", &EepromData::accCalibParams)\n+        .def_readwrite(\"gyroCalibParams\", &EepromData::gyroCalibParams)\n+        .def_readwrite(\"imuModelParams\", &EepromData::imuModelParams);\n     // UsbSpeed\n     usbSpeed.value(\"UNKNOWN\", UsbSpeed::UNKNOWN)\n         .value(\"LOW\", UsbSpeed::LOW)"
+        },
+        {
+          "sha": null,
+          "filename": "examples/python/Calibration/calibration_dump.py",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/b62cf81746f0e3952b3334acd5f0509c0724cd88/examples%2Fpython%2FCalibration%2Fcalibration_dump.py",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/b62cf81746f0e3952b3334acd5f0509c0724cd88/examples%2Fpython%2FCalibration%2Fcalibration_dump.py",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/examples%2Fpython%2FCalibration%2Fcalibration_dump.py?ref=b62cf81746f0e3952b3334acd5f0509c0724cd88"
+        },
+        {
+          "sha": "fb2a586068b1670fa36b7ef2dbde4de3f5e177a1",
+          "filename": "include/depthai/common/EepromData.hpp",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 1,
+          "changes": 10,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/b62cf81746f0e3952b3334acd5f0509c0724cd88/include%2Fdepthai%2Fcommon%2FEepromData.hpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/b62cf81746f0e3952b3334acd5f0509c0724cd88/include%2Fdepthai%2Fcommon%2FEepromData.hpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/include%2Fdepthai%2Fcommon%2FEepromData.hpp?ref=b62cf81746f0e3952b3334acd5f0509c0724cd88",
+          "patch": "@@ -8,6 +8,7 @@\n #include \"depthai/common/Extrinsics.hpp\"\n #include \"depthai/common/Point3f.hpp\"\n #include \"depthai/common/StereoRectification.hpp\"\n+#include \"depthai/common/ImuModelParams.hpp\"\n #include \"depthai/utility/Serialization.hpp\"\n \n namespace dai {\n@@ -30,6 +31,10 @@ struct EepromData {\n     bool stereoUseSpecTranslation{true};\n     bool stereoEnableDistortionCorrection{false};\n     CameraBoardSocket verticalCameraSocket = dai::CameraBoardSocket::AUTO;\n+    std::vector<float> accCalibParams;\n+    std::vector<float> gyroCalibParams;\n+    // Hard-coded IMU model parameters, not really stored to EEPROM but part of the calibration data\n+    ImuModelParams imuModelParams;\n };\n \n DEPTHAI_SERIALIZE_OPTIONAL_EXT(EepromData,\n@@ -51,6 +56,9 @@ DEPTHAI_SERIALIZE_OPTIONAL_EXT(EepromData,\n                                miscellaneousData,\n                                stereoUseSpecTranslation,\n                                stereoEnableDistortionCorrection,\n-                               verticalCameraSocket);\n+                               verticalCameraSocket,\n+                               accCalibParams,\n+                               gyroCalibParams,\n+                               imuModelParams);\n \n }  // namespace dai"
+        },
+        {
+          "sha": "912423e87d5cf54f88e34446f8e4c1b6da8fea61",
+          "filename": "include/depthai/common/ImuModelParams.hpp",
+          "status": "added",
+          "additions": 55,
+          "deletions": 0,
+          "changes": 55,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/b62cf81746f0e3952b3334acd5f0509c0724cd88/include%2Fdepthai%2Fcommon%2FImuModelParams.hpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/b62cf81746f0e3952b3334acd5f0509c0724cd88/include%2Fdepthai%2Fcommon%2FImuModelParams.hpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/include%2Fdepthai%2Fcommon%2FImuModelParams.hpp?ref=b62cf81746f0e3952b3334acd5f0509c0724cd88",
+          "patch": "@@ -0,0 +1,55 @@\n+#pragma once\n+\n+#include <vector>\n+\n+#include \"depthai/utility/Serialization.hpp\"\n+\n+namespace dai {\n+\n+struct AccelAxisNoiseParams {\n+    double vrw; // velocity random walk\n+    double rrw; // rate random walk\n+    double bi;  // bias instability\n+\n+    DEPTHAI_SERIALIZE(AccelAxisNoiseParams, vrw, rrw, bi);\n+};\n+\n+struct GyroAxisNoiseParams {\n+    double arw; // angle random walk\n+    double rrw; // rate random walk\n+    double bi;  // bias instability\n+\n+    DEPTHAI_SERIALIZE(GyroAxisNoiseParams, arw, rrw, bi);\n+};\n+\n+struct AccelerometerNoiseParams {\n+    AccelAxisNoiseParams x;\n+    AccelAxisNoiseParams y;\n+    AccelAxisNoiseParams z;\n+\n+    DEPTHAI_SERIALIZE(AccelerometerNoiseParams, x, y, z);\n+};\n+\n+struct GyroscopeNoiseParams {\n+    GyroAxisNoiseParams x;\n+    GyroAxisNoiseParams y;\n+    GyroAxisNoiseParams z;\n+\n+    DEPTHAI_SERIALIZE(GyroscopeNoiseParams, x, y, z);\n+};\n+\n+/// Calibration parameters IMU type specific, such as noise parameters, etc.\n+struct ImuModelParams {\n+    // IMU type name, e.g. \"LSM6\", \"BMX160\", etc.\n+    std::string name;\n+\n+    // Accelerometer parameters\n+    AccelerometerNoiseParams accelerometer;\n+    \n+    // Gyroscope parameters\n+    GyroscopeNoiseParams gyroscope;\n+\n+    DEPTHAI_SERIALIZE(ImuModelParams, name, accelerometer, gyroscope);\n+};\n+\n+}  // namespace dai"
+        },
+        {
+          "sha": "81e5fd990fb29d2c7fc48591234128828f8d822c",
+          "filename": "include/depthai/device/CalibrationHandler.hpp",
+          "status": "modified",
+          "additions": 36,
+          "deletions": 0,
+          "changes": 36,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/b62cf81746f0e3952b3334acd5f0509c0724cd88/include%2Fdepthai%2Fdevice%2FCalibrationHandler.hpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/b62cf81746f0e3952b3334acd5f0509c0724cd88/include%2Fdepthai%2Fdevice%2FCalibrationHandler.hpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/include%2Fdepthai%2Fdevice%2FCalibrationHandler.hpp?ref=b62cf81746f0e3952b3334acd5f0509c0724cd88",
+          "patch": "@@ -389,6 +389,27 @@ class CalibrationHandler {\n      */\n     dai::CameraBoardSocket getStereoRightCameraId() const;\n \n+    /**\n+     * Get the accelerometer calibration parameters.\n+     *\n+     * @return returns a flat vector of 12 floats\n+     */\n+    std::vector<float> getAccCalibParams() const;\n+\n+    /**\n+     * Get the gyroscope calibration parameters.\n+     *\n+     * @return returns a flat vector of 12 floats\n+     */\n+    std::vector<float> getGyroCalibParams() const;\n+\n+    /**\n+     * Get the IMU model-specific parameters.\n+     *\n+     * @return returns IMU model parameters as ImuModelParams struct\n+     */\n+    dai::ImuModelParams getImuModelParams() const;\n+\n     /**\n      * Write raw calibration/board data to json file.\n      *\n@@ -613,6 +634,21 @@ class CalibrationHandler {\n      * @return true on proper connection with no loops.\n      */\n     bool validateCameraArray() const;\n+\n+    /**\n+     * Set the accelerometer calibration parameters.\n+     *\n+     * @param accCalibParams Up to 12 float array containing accelerometer calibration parameters\n+     */\n+    void setAccCalibParams(const std::vector<float>& accCalibParams);\n+\n+    /**\n+     * Set the gyroscope calibration parameters.\n+     *\n+     * @param gyroCalibParams Up to 12 float array containing gyroscope calibration parameters\n+     */\n+    void setGyroCalibParams(const std::vector<float>& gyroCalibParams);\n+\n     /**\n      * Validate Calibration handler properties and how they are set, so there is no:\n      *  - Cycling links"
+        },
+        {
+          "sha": "9ace1990b06417ae215c1bd74fc89e50bc6bccb7",
+          "filename": "src/device/CalibrationHandler.cpp",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 0,
+          "changes": 28,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/b62cf81746f0e3952b3334acd5f0509c0724cd88/src%2Fdevice%2FCalibrationHandler.cpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/b62cf81746f0e3952b3334acd5f0509c0724cd88/src%2Fdevice%2FCalibrationHandler.cpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/src%2Fdevice%2FCalibrationHandler.cpp?ref=b62cf81746f0e3952b3334acd5f0509c0724cd88",
+          "patch": "@@ -798,6 +798,18 @@ dai::CameraBoardSocket CalibrationHandler::getStereoRightCameraId() const {\n     return eepromData.stereoRectificationData.rightCameraSocket;\n }\n \n+std::vector<float> CalibrationHandler::getAccCalibParams() const {\n+    return eepromData.accCalibParams;\n+}\n+\n+std::vector<float> CalibrationHandler::getGyroCalibParams() const {\n+    return eepromData.gyroCalibParams;\n+}\n+\n+dai::ImuModelParams CalibrationHandler::getImuModelParams() const {\n+    return eepromData.imuModelParams;\n+}\n+\n bool CalibrationHandler::eepromToJsonFile(std::filesystem::path destPath) const {\n     nlohmann::json j = eepromData;\n     std::ofstream ob(destPath);\n@@ -1131,6 +1143,22 @@ bool CalibrationHandler::validateCameraArray() const {\n     }\n }\n \n+void CalibrationHandler::setAccCalibParams(const std::vector<float>& accCalibParams) {\n+    constexpr size_t kExpectedParams = 12;\n+    if(accCalibParams.size() > kExpectedParams) {\n+        throw std::runtime_error(\"Accelerometer calibration parameter array size should be at most 12\");\n+    }\n+    eepromData.accCalibParams = accCalibParams;\n+}\n+\n+void CalibrationHandler::setGyroCalibParams(const std::vector<float>& gyroCalibParams) {\n+    constexpr size_t kExpectedParams = 12;\n+    if(gyroCalibParams.size() > kExpectedParams) {\n+        throw std::runtime_error(\"Gyroscope calibration parameter array size should be at most 12\");\n+    }\n+    eepromData.gyroCalibParams = gyroCalibParams;\n+}\n+\n bool CalibrationHandler::checkSrcLinks(CameraBoardSocket headSocket) const {\n     bool isConnectionValidated = true;\n     std::unordered_set<dai::CameraBoardSocket> marked;"
+        },
+        {
+          "sha": "2ebab7934e76386405d5d66d8a31cf7378e24a1a",
+          "filename": "tests/src/onhost_tests/calibration_handler_test.cpp",
+          "status": "modified",
+          "additions": 129,
+          "deletions": 0,
+          "changes": 129,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/b62cf81746f0e3952b3334acd5f0509c0724cd88/tests%2Fsrc%2Fonhost_tests%2Fcalibration_handler_test.cpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/b62cf81746f0e3952b3334acd5f0509c0724cd88/tests%2Fsrc%2Fonhost_tests%2Fcalibration_handler_test.cpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/tests%2Fsrc%2Fonhost_tests%2Fcalibration_handler_test.cpp?ref=b62cf81746f0e3952b3334acd5f0509c0724cd88",
+          "patch": "@@ -7,6 +7,57 @@\n \n using namespace dai;\n \n+static ImuModelParams makeImuModelParams() {\n+    ImuModelParams params;\n+    params.name = \"BNO086\";\n+\n+    params.accelerometer.x = {0.11f, 0.21f, 0.31f};\n+    params.accelerometer.y = {0.12f, 0.22f, 0.32f};\n+    params.accelerometer.z = {0.13f, 0.23f, 0.33f};\n+\n+    params.gyroscope.x = {0.41f, 0.51f, 0.61f};\n+    params.gyroscope.y = {0.42f, 0.52f, 0.62f};\n+    params.gyroscope.z = {0.43f, 0.53f, 0.63f};\n+\n+    return params;\n+}\n+\n+static nlohmann::json makeImuModelParamsJson() {\n+    return {{\"name\", \"BNO086\"},\n+            {\"accelerometer\",\n+             {{\"x\", {{\"vrw\", 0.11f}, {\"rrw\", 0.21f}, {\"bi\", 0.31f}}},\n+              {\"y\", {{\"vrw\", 0.12f}, {\"rrw\", 0.22f}, {\"bi\", 0.32f}}},\n+              {\"z\", {{\"vrw\", 0.13f}, {\"rrw\", 0.23f}, {\"bi\", 0.33f}}}}},\n+            {\"gyroscope\",\n+             {{\"x\", {{\"arw\", 0.41f}, {\"rrw\", 0.51f}, {\"bi\", 0.61f}}},\n+              {\"y\", {{\"arw\", 0.42f}, {\"rrw\", 0.52f}, {\"bi\", 0.62f}}},\n+              {\"z\", {{\"arw\", 0.43f}, {\"rrw\", 0.53f}, {\"bi\", 0.63f}}}}}};\n+}\n+\n+static void requireImuModelParamsEqual(const ImuModelParams& actual, const ImuModelParams& expected) {\n+    REQUIRE(actual.name == expected.name);\n+\n+    REQUIRE(actual.accelerometer.x.vrw == Catch::Approx(expected.accelerometer.x.vrw).margin(1e-6));\n+    REQUIRE(actual.accelerometer.x.rrw == Catch::Approx(expected.accelerometer.x.rrw).margin(1e-6));\n+    REQUIRE(actual.accelerometer.x.bi == Catch::Approx(expected.accelerometer.x.bi).margin(1e-6));\n+    REQUIRE(actual.accelerometer.y.vrw == Catch::Approx(expected.accelerometer.y.vrw).margin(1e-6));\n+    REQUIRE(actual.accelerometer.y.rrw == Catch::Approx(expected.accelerometer.y.rrw).margin(1e-6));\n+    REQUIRE(actual.accelerometer.y.bi == Catch::Approx(expected.accelerometer.y.bi).margin(1e-6));\n+    REQUIRE(actual.accelerometer.z.vrw == Catch::Approx(expected.accelerometer.z.vrw).margin(1e-6));\n+    REQUIRE(actual.accelerometer.z.rrw == Catch::Approx(expected.accelerometer.z.rrw).margin(1e-6));\n+    REQUIRE(actual.accelerometer.z.bi == Catch::Approx(expected.accelerometer.z.bi).margin(1e-6));\n+\n+    REQUIRE(actual.gyroscope.x.arw == Catch::Approx(expected.gyroscope.x.arw).margin(1e-6));\n+    REQUIRE(actual.gyroscope.x.rrw == Catch::Approx(expected.gyroscope.x.rrw).margin(1e-6));\n+    REQUIRE(actual.gyroscope.x.bi == Catch::Approx(expected.gyroscope.x.bi).margin(1e-6));\n+    REQUIRE(actual.gyroscope.y.arw == Catch::Approx(expected.gyroscope.y.arw).margin(1e-6));\n+    REQUIRE(actual.gyroscope.y.rrw == Catch::Approx(expected.gyroscope.y.rrw).margin(1e-6));\n+    REQUIRE(actual.gyroscope.y.bi == Catch::Approx(expected.gyroscope.y.bi).margin(1e-6));\n+    REQUIRE(actual.gyroscope.z.arw == Catch::Approx(expected.gyroscope.z.arw).margin(1e-6));\n+    REQUIRE(actual.gyroscope.z.rrw == Catch::Approx(expected.gyroscope.z.rrw).margin(1e-6));\n+    REQUIRE(actual.gyroscope.z.bi == Catch::Approx(expected.gyroscope.z.bi).margin(1e-6));\n+}\n+\n // Helper to create calibration data directly in code\n static nlohmann::json loadCalibJson() {\n     nlohmann::json calibJson = {\n@@ -842,6 +893,84 @@ TEST_CASE(\"EEPROM data stereo flags consistency\", \"[getEepromData]\") {\n     REQUIRE(loaded.stereoEnableDistortionCorrection == true);\n }\n \n+TEST_CASE(\"IMU calibration params setters preserve accelerometer and gyroscope values\", \"[imuCalibration][getEepromData]\") {\n+    dai::CalibrationHandler handler;\n+\n+    const std::vector<float> expectedAcc = {0.1f, -0.2f, 0.3f, 1.0f, 1.1f, 1.2f, -0.4f, 0.5f, -0.6f, 9.81f, 0.01f, -0.02f};\n+    const std::vector<float> expectedGyro = {-0.7f, 0.8f, -0.9f, 0.001f, 0.002f, 0.003f, 1.3f, 1.4f, 1.5f, -0.03f, 0.04f, -0.05f};\n+    const auto expectedImuModel = makeImuModelParams();\n+\n+    handler.setAccCalibParams(expectedAcc);\n+    handler.setGyroCalibParams(expectedGyro);\n+    auto eepromData = handler.getEepromData();\n+    eepromData.imuModelParams = expectedImuModel;\n+    handler = dai::CalibrationHandler(eepromData);\n+\n+    REQUIRE(handler.getAccCalibParams() == expectedAcc);\n+    REQUIRE(handler.getGyroCalibParams() == expectedGyro);\n+    requireImuModelParamsEqual(handler.getImuModelParams(), expectedImuModel);\n+\n+    const auto eeprom = handler.getEepromData();\n+    REQUIRE(eeprom.accCalibParams == expectedAcc);\n+    REQUIRE(eeprom.gyroCalibParams == expectedGyro);\n+    requireImuModelParamsEqual(eeprom.imuModelParams, expectedImuModel);\n+}\n+\n+TEST_CASE(\"IMU calibration params setters reject more than twelve values\", \"[imuCalibration]\") {\n+    dai::CalibrationHandler handler;\n+\n+    const std::vector<float> tooManyParams(13, 1.0f);\n+\n+    REQUIRE_THROWS_WITH(handler.setAccCalibParams(tooManyParams),\n+                        Catch::Matchers::ContainsSubstring(\"Accelerometer calibration parameter array size should be at most 12\"));\n+    REQUIRE_THROWS_WITH(handler.setGyroCalibParams(tooManyParams),\n+                        Catch::Matchers::ContainsSubstring(\"Gyroscope calibration parameter array size should be at most 12\"));\n+}\n+\n+TEST_CASE(\"EEPROM constructor preserves IMU calibration params\", \"[imuCalibration][getEepromData]\") {\n+    dai::EepromData data;\n+    data.accCalibParams = {0.25f, -0.5f, 0.75f, 1.0f, 1.25f, 1.5f};\n+    data.gyroCalibParams = {-1.0f, -0.5f, 0.0f, 0.5f, 1.0f, 1.5f};\n+    data.imuModelParams = makeImuModelParams();\n+\n+    dai::CalibrationHandler handler(data);\n+    const auto loaded = handler.getEepromData();\n+\n+    REQUIRE(loaded.accCalibParams == data.accCalibParams);\n+    REQUIRE(loaded.gyroCalibParams == data.gyroCalibParams);\n+    REQUIRE(handler.getAccCalibParams() == data.accCalibParams);\n+    REQUIRE(handler.getGyroCalibParams() == data.gyroCalibParams);\n+    requireImuModelParamsEqual(loaded.imuModelParams, data.imuModelParams);\n+    requireImuModelParamsEqual(handler.getImuModelParams(), data.imuModelParams);\n+}\n+\n+TEST_CASE(\"JSON round-trip preserves IMU calibration params\", \"[imuCalibration][json]\") {\n+    auto calibJson = loadValidCalibJson();\n+    const std::vector<float> expectedAcc = {0.11f, 0.22f, 0.33f, 1.11f, 1.22f, 1.33f, -0.11f, -0.22f, -0.33f, 0.44f, 0.55f, 0.66f};\n+    const std::vector<float> expectedGyro = {-0.12f, -0.24f, -0.36f, 1.44f, 1.55f, 1.66f, 0.12f, 0.24f, 0.36f, -0.48f, -0.6f, -0.72f};\n+    const auto expectedImuModel = makeImuModelParams();\n+\n+    calibJson[\"accCalibParams\"] = expectedAcc;\n+    calibJson[\"gyroCalibParams\"] = expectedGyro;\n+    calibJson[\"imuModelParams\"] = makeImuModelParamsJson();\n+\n+    const auto handler = CalibrationHandler::fromJson(calibJson);\n+    REQUIRE(handler.getAccCalibParams() == expectedAcc);\n+    REQUIRE(handler.getGyroCalibParams() == expectedGyro);\n+    requireImuModelParamsEqual(handler.getImuModelParams(), expectedImuModel);\n+\n+    const auto serialized = handler.eepromToJson();\n+    REQUIRE(serialized.at(\"accCalibParams\").get<std::vector<float>>() == expectedAcc);\n+    REQUIRE(serialized.at(\"gyroCalibParams\").get<std::vector<float>>() == expectedGyro);\n+    REQUIRE(serialized.at(\"imuModelParams\").at(\"name\").get<std::string>() == expectedImuModel.name);\n+    REQUIRE(serialized.at(\"imuModelParams\").at(\"accelerometer\").at(\"x\").at(\"vrw\").get<double>() == Catch::Approx(expectedImuModel.accelerometer.x.vrw).margin(1e-6));\n+    REQUIRE(serialized.at(\"imuModelParams\").at(\"accelerometer\").at(\"y\").at(\"rrw\").get<double>() == Catch::Approx(expectedImuModel.accelerometer.y.rrw).margin(1e-6));\n+    REQUIRE(serialized.at(\"imuModelParams\").at(\"accelerometer\").at(\"z\").at(\"bi\").get<double>() == Catch::Approx(expectedImuModel.accelerometer.z.bi).margin(1e-6));\n+    REQUIRE(serialized.at(\"imuModelParams\").at(\"gyroscope\").at(\"x\").at(\"arw\").get<double>() == Catch::Approx(expectedImuModel.gyroscope.x.arw).margin(1e-6));\n+    REQUIRE(serialized.at(\"imuModelParams\").at(\"gyroscope\").at(\"y\").at(\"rrw\").get<double>() == Catch::Approx(expectedImuModel.gyroscope.y.rrw).margin(1e-6));\n+    REQUIRE(serialized.at(\"imuModelParams\").at(\"gyroscope\").at(\"z\").at(\"bi\").get<double>() == Catch::Approx(expectedImuModel.gyroscope.z.bi).margin(1e-6));\n+}\n+\n TEST_CASE(\"EEPROM cameraData is replaced correctly when constructing CalibrationHandler\", \"[getEepromData]\") {\n     // Load some real eeprom data to get correct board config\n     auto baseHandler = loadInvalidHandler();"
+        }
+      ]
+    },
+    {
+      "author": "Gaël Écorchard",
+      "date": "2026-03-11T12:16:58Z",
+      "sha": "fa859e875d505784a4a9ed9ece2b3cae9d02472a",
+      "message": "Move a function definition in imu_gyroscope_accelerometer.py\n\nMove the function definition of `timeDeltaToMilliS` to the top of the\nfile.\n\nSigned-off-by: Gaël Écorchard <gael@km-robotics.cz>",
+      "files_changed": 1,
+      "additions": 5,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "c7670b98526a7cb06e9b7f69d49e8dcda423780a",
+          "filename": "examples/python/IMU/imu_gyroscope_accelerometer.py",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 3,
+          "changes": 8,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/fa859e875d505784a4a9ed9ece2b3cae9d02472a/examples%2Fpython%2FIMU%2Fimu_gyroscope_accelerometer.py",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/fa859e875d505784a4a9ed9ece2b3cae9d02472a/examples%2Fpython%2FIMU%2Fimu_gyroscope_accelerometer.py",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/examples%2Fpython%2FIMU%2Fimu_gyroscope_accelerometer.py?ref=fa859e875d505784a4a9ed9ece2b3cae9d02472a",
+          "patch": "@@ -1,6 +1,11 @@\n #!/usr/bin/env python3\n import depthai as dai\n \n+\n+def timeDeltaToMilliS(delta) -> float:\n+    return delta.total_seconds()*1000\n+\n+\n # Create pipeline\n with dai.Pipeline() as pipeline:\n     # Define sources and outputs\n@@ -22,9 +27,6 @@\n \n     pipeline.start()\n     baseTs = None\n-    def timeDeltaToMilliS(delta) -> float:\n-        return delta.total_seconds()*1000\n-\n     while pipeline.isRunning():\n         imuData = imuQueue.get()\n         assert isinstance(imuData, dai.IMUData)"
+        }
+      ]
+    },
+    {
+      "author": "Jure Rebernik",
+      "date": "2025-08-26T12:08:56Z",
+      "sha": "cb0376bfcccc0c2a209391b24111a10f413509a8",
+      "message": "multi_device.py: autodetect camera socket, print frame timestamp difference\n\nSigned-off-by: Jure Rebernik <jure.rebernik@luxonis.com>",
+      "files_changed": 1,
+      "additions": 28,
+      "deletions": 11,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "11f8cf0b9898e3dd939d3b66136d67eab8923c01",
+          "filename": "examples/python/Misc/MultiDevice/multi_device.py",
+          "status": "modified",
+          "additions": 28,
+          "deletions": 11,
+          "changes": 39,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/cb0376bfcccc0c2a209391b24111a10f413509a8/examples%2Fpython%2FMisc%2FMultiDevice%2Fmulti_device.py",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/cb0376bfcccc0c2a209391b24111a10f413509a8/examples%2Fpython%2FMisc%2FMultiDevice%2Fmulti_device.py",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/examples%2Fpython%2FMisc%2FMultiDevice%2Fmulti_device.py?ref=cb0376bfcccc0c2a209391b24111a10f413509a8",
+          "patch": "@@ -16,11 +16,11 @@\n # ---------------------------------------------------------------------------\n # Configuration\n # ---------------------------------------------------------------------------\n-TARGET_FPS = 8  # Must match sensorFps in createPipeline()\n+TARGET_FPS = 25  # Must match sensorFps in createPipeline()\n SYNC_THRESHOLD_SEC = 1.0 / (2 * TARGET_FPS)  # Max drift to accept as \"in sync\"\n-SET_MANUAL_EXPOSURE = True  # Set to True to use manual exposure settings\n-DEVICE_INFOS: list[dai.DeviceInfo] = [] # Insert the device IPs here, e.g.:\n-# DEVICE_INFOS = [dai.DeviceInfo(ip) for ip in [\"[IP_MASTER]\", \"[IP_SLAVE_1]\"]] # The master camera needs to be first here\n+SET_MANUAL_EXPOSURE = False  # Set to True to use manual exposure settings\n+# DEVICE_INFOS: list[dai.DeviceInfo] = [\"IP_MASTER\", \"IP_SLAVE_1\"] # Insert the device IPs here, e.g.:\n+DEVICE_INFOS = [dai.DeviceInfo(ip) for ip in [\"192.168.0.146\", \"192.168.0.149\"]] # The master camera needs to be first here\n assert len(DEVICE_INFOS) > 1, \"At least two devices are required for this example.\"\n # ---------------------------------------------------------------------------\n # Helpers\n@@ -55,14 +55,14 @@ def format_time(td: datetime.timedelta) -> str:\n # ---------------------------------------------------------------------------\n # Pipeline creation (unchanged API – only uses TARGET_FPS constant)\n # ---------------------------------------------------------------------------\n-def createPipeline(pipeline: dai.Pipeline):\n+def createPipeline(pipeline: dai.Pipeline, socket: dai.CameraBoardSocket = dai.CameraBoardSocket.CAM_A):\n     camRgb = (\n         pipeline.create(dai.node.Camera)\n-        .build(dai.CameraBoardSocket.CAM_A, sensorFps=TARGET_FPS)\n+        .build(socket, sensorFps=TARGET_FPS)\n     )\n     output = (\n         camRgb.requestOutput(\n-            (1200, 800), dai.ImgFrame.Type.NV12, dai.ImgResizeMode.STRETCH\n+            (640, 480), dai.ImgFrame.Type.NV12, dai.ImgResizeMode.STRETCH\n         ).createOutputQueue()\n     )\n     if SET_MANUAL_EXPOSURE:\n@@ -89,7 +89,8 @@ def createPipeline(pipeline: dai.Pipeline):\n         print(\"    Device ID:\", device.getDeviceId())\n         print(\"    Num of cameras:\", len(device.getConnectedCameras()))\n \n-        pipeline, out_q = createPipeline(pipeline)\n+        socket = device.getConnectedCameras()[0]\n+        pipeline, out_q = createPipeline(pipeline, socket)\n         pipeline.start()\n \n         pipelines.append(pipeline)\n@@ -127,19 +128,35 @@ def createPipeline(pipeline: dai.Pipeline):\n                     fps = fpsCounters[i].getFps()\n                     cv2.putText(\n                         frame,\n-                        f\"{device_ids[i]} | {format_time(msg.getTimestamp(dai.CameraExposureOffset.END))} FPS:{fps:.2f}\",\n+                        f\"{device_ids[i]} | Timestamp: {ts_values[i]} | FPS:{fps:.2f}\",\n                         (20, 40),\n                         cv2.FONT_HERSHEY_SIMPLEX,\n                         0.6,\n-                        (255, 255, 255),\n+                        (255, 0, 50),\n                         2,\n                         cv2.LINE_AA,\n                     )\n                     imgs.append(frame)\n+\n+                sync_status = \"in sync\" if abs(max(ts_values) - min(ts_values)) < 0.001 else \"out of sync\"\n+                delta = max(ts_values) - min(ts_values)\n+                color = (0, 255, 0) if sync_status == \"in sync\" else (0, 0, 255)\n+                \n+                cv2.putText(\n+                    imgs[0],\n+                    f\"{sync_status} | delta = {delta*1e3:.3f} ms\",\n+                    (20, 80),\n+                    cv2.FONT_HERSHEY_SIMPLEX,\n+                    0.7,\n+                    color,\n+                    2,\n+                    cv2.LINE_AA,\n+                )\n+\n                 cv2.imshow(\"synced_view\", cv2.hconcat(imgs))\n                 latest_frames.clear()  # Wait for next batch\n \n         if cv2.waitKey(1) & 0xFF == ord(\"q\"):\n             break\n \n-cv2.destroyAllWindows()\n\\ No newline at end of file\n+cv2.destroyAllWindows()"
+        }
+      ]
+    },
+    {
+      "author": "blackfry",
+      "date": "2026-01-29T18:54:56Z",
+      "sha": "6060c9f58317fbb4c260eefb0378f972dc01854c",
+      "message": "fix: Add null pointer checks to FileGroup methods\n\nFileGroup::addFile and FileGroup::addImageDetectionsPair now throw\nstd::invalid_argument when passed null shared_ptr for ImgFrame,\nEncodedFrame, or ImgDetections.\n\nPreviously, passing null would cause a segfault when the code tried to\ndereference the null pointer (e.g., calling imgFrame->getCvFrame()).\n\nThis is consistent with other null handling in the codebase (e.g.,\nImgFrame::setMetadata throws std::invalid_argument for null input).\n\nFixes #1665",
+      "files_changed": 3,
+      "additions": 109,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "5cb595d691d6794ccf179c2a9cf12449453536f3",
+          "filename": "src/utility/EventsManager.cpp",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/6060c9f58317fbb4c260eefb0378f972dc01854c/src%2Futility%2FEventsManager.cpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/6060c9f58317fbb4c260eefb0378f972dc01854c/src%2Futility%2FEventsManager.cpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/src%2Futility%2FEventsManager.cpp?ref=6060c9f58317fbb4c260eefb0378f972dc01854c",
+          "patch": "@@ -8,6 +8,7 @@\n #include <iostream>\n #include <random>\n #include <sstream>\n+#include <stdexcept>\n #include <utility>\n \n #include \"Environment.hpp\"\n@@ -36,11 +37,17 @@ void FileGroup::addFile(std::string fileName, std::filesystem::path filePath) {\n }\n \n void FileGroup::addFile(const std::optional<std::string>& fileName, const std::shared_ptr<ImgFrame>& imgFrame) {\n+    if(!imgFrame) {\n+        throw std::invalid_argument(\"FileGroup::addFile called with null ImgFrame\");\n+    }\n     std::string dataFileName = fileName.value_or(\"Image\");\n     addToFileData<dai::utility::FileData>(fileData, imgFrame, std::move(dataFileName));\n }\n \n void FileGroup::addFile(const std::optional<std::string>& fileName, const std::shared_ptr<EncodedFrame>& encodedFrame) {\n+    if(!encodedFrame) {\n+        throw std::invalid_argument(\"FileGroup::addFile called with null EncodedFrame\");\n+    }\n     std::string dataFileName = fileName.value_or(\"Image\");\n     addToFileData<dai::utility::FileData>(fileData, encodedFrame, std::move(dataFileName));\n }\n@@ -50,13 +57,22 @@ void FileGroup::addFile(const std::optional<std::string>& fileName, const std::s\n // }\n \n void FileGroup::addFile(const std::optional<std::string>& fileName, const std::shared_ptr<ImgDetections>& imgDetections) {\n+    if(!imgDetections) {\n+        throw std::invalid_argument(\"FileGroup::addFile called with null ImgDetections\");\n+    }\n     std::string dataFileName = fileName.value_or(\"Detections\");\n     addToFileData<dai::utility::FileData>(fileData, imgDetections, std::move(dataFileName));\n }\n \n void FileGroup::addImageDetectionsPair(const std::optional<std::string>& fileName,\n                                        const std::shared_ptr<ImgFrame>& imgFrame,\n                                        const std::shared_ptr<ImgDetections>& imgDetections) {\n+    if(!imgFrame) {\n+        throw std::invalid_argument(\"FileGroup::addImageDetectionsPair called with null ImgFrame\");\n+    }\n+    if(!imgDetections) {\n+        throw std::invalid_argument(\"FileGroup::addImageDetectionsPair called with null ImgDetections\");\n+    }\n     std::string dataFileName = fileName.value_or(\"ImageDetection\");\n     addToFileData<dai::utility::FileData>(fileData, imgFrame, dataFileName);\n     addToFileData<dai::utility::FileData>(fileData, imgDetections, std::move(dataFileName));\n@@ -65,6 +81,12 @@ void FileGroup::addImageDetectionsPair(const std::optional<std::string>& fileNam\n void FileGroup::addImageDetectionsPair(const std::optional<std::string>& fileName,\n                                        const std::shared_ptr<EncodedFrame>& encodedFrame,\n                                        const std::shared_ptr<ImgDetections>& imgDetections) {\n+    if(!encodedFrame) {\n+        throw std::invalid_argument(\"FileGroup::addImageDetectionsPair called with null EncodedFrame\");\n+    }\n+    if(!imgDetections) {\n+        throw std::invalid_argument(\"FileGroup::addImageDetectionsPair called with null ImgDetections\");\n+    }\n     std::string dataFileName = fileName.value_or(\"ImageDetection\");\n     addToFileData<dai::utility::FileData>(fileData, encodedFrame, dataFileName);\n     addToFileData<dai::utility::FileData>(fileData, imgDetections, std::move(dataFileName));"
+        },
+        {
+          "sha": "d8ec89c44296147ec6ab7ef9f2b436a5ae442492",
+          "filename": "tests/CMakeLists.txt",
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0,
+          "changes": 6,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/6060c9f58317fbb4c260eefb0378f972dc01854c/tests%2FCMakeLists.txt",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/6060c9f58317fbb4c260eefb0378f972dc01854c/tests%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/tests%2FCMakeLists.txt?ref=6060c9f58317fbb4c260eefb0378f972dc01854c",
+          "patch": "@@ -426,6 +426,12 @@ add_dependencies(platform_test fslock_dummy)\n dai_add_test(circular_buffer_test src/onhost_tests/utility/circular_buffer_test.cpp)\n dai_set_test_labels(circular_buffer_test onhost ci)\n \n+# EventsManager test\n+if(DEPTHAI_ENABLE_EVENTS_MANAGER)\n+    dai_add_test(events_manager_test src/onhost_tests/utility/events_manager_test.cpp)\n+    dai_set_test_labels(events_manager_test onhost ci)\n+endif()\n+\n # Pipeline debugging tests\n dai_add_test(pipeline_debugging_host_test src/onhost_tests/pipeline_debugging_host_test.cpp)\n dai_set_test_labels(pipeline_debugging_host_test onhost ci)"
+        },
+        {
+          "sha": "fa465d440276804ac9ee66edb847c563c48852a5",
+          "filename": "tests/src/onhost_tests/utility/events_manager_test.cpp",
+          "status": "added",
+          "additions": 81,
+          "deletions": 0,
+          "changes": 81,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/6060c9f58317fbb4c260eefb0378f972dc01854c/tests%2Fsrc%2Fonhost_tests%2Futility%2Fevents_manager_test.cpp",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/6060c9f58317fbb4c260eefb0378f972dc01854c/tests%2Fsrc%2Fonhost_tests%2Futility%2Fevents_manager_test.cpp",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/tests%2Fsrc%2Fonhost_tests%2Futility%2Fevents_manager_test.cpp?ref=6060c9f58317fbb4c260eefb0378f972dc01854c",
+          "patch": "@@ -0,0 +1,81 @@\n+#include <catch2/catch_all.hpp>\n+#include <memory>\n+#include <stdexcept>\n+\n+#include \"depthai/pipeline/datatype/EncodedFrame.hpp\"\n+#include \"depthai/pipeline/datatype/ImgDetections.hpp\"\n+#include \"depthai/pipeline/datatype/ImgFrame.hpp\"\n+#include \"depthai/utility/EventsManager.hpp\"\n+\n+using namespace dai;\n+using namespace dai::utility;\n+\n+TEST_CASE(\"FileGroup throws on null pointer inputs\", \"[FileGroup][EventsManager]\") {\n+    FileGroup fileGroup;\n+\n+    SECTION(\"addFile with null ImgFrame throws\") {\n+        std::shared_ptr<ImgFrame> nullFrame = nullptr;\n+        REQUIRE_THROWS_AS(fileGroup.addFile(\"test.jpg\", nullFrame), std::invalid_argument);\n+    }\n+\n+    SECTION(\"addFile with null EncodedFrame throws\") {\n+        std::shared_ptr<EncodedFrame> nullFrame = nullptr;\n+        REQUIRE_THROWS_AS(fileGroup.addFile(\"test.jpg\", nullFrame), std::invalid_argument);\n+    }\n+\n+    SECTION(\"addFile with null ImgDetections throws\") {\n+        std::shared_ptr<ImgDetections> nullDetections = nullptr;\n+        REQUIRE_THROWS_AS(fileGroup.addFile(\"test.json\", nullDetections), std::invalid_argument);\n+    }\n+\n+    SECTION(\"addImageDetectionsPair with null ImgFrame throws\") {\n+        std::shared_ptr<ImgFrame> nullFrame = nullptr;\n+        auto detections = std::make_shared<ImgDetections>();\n+        REQUIRE_THROWS_AS(fileGroup.addImageDetectionsPair(\"test\", nullFrame, detections), std::invalid_argument);\n+    }\n+\n+    SECTION(\"addImageDetectionsPair with null EncodedFrame throws\") {\n+        std::shared_ptr<EncodedFrame> nullFrame = nullptr;\n+        auto detections = std::make_shared<ImgDetections>();\n+        REQUIRE_THROWS_AS(fileGroup.addImageDetectionsPair(\"test\", nullFrame, detections), std::invalid_argument);\n+    }\n+\n+    SECTION(\"addImageDetectionsPair with null ImgDetections throws\") {\n+        auto frame = std::make_shared<ImgFrame>();\n+        frame->setType(ImgFrame::Type::BGR888i).setSize(4, 4);\n+        std::vector<uint8_t> data(4 * 4 * 3, 128);\n+        frame->setData(data);\n+        std::shared_ptr<ImgDetections> nullDetections = nullptr;\n+        REQUIRE_THROWS_AS(fileGroup.addImageDetectionsPair(\"test\", frame, nullDetections), std::invalid_argument);\n+    }\n+}\n+\n+TEST_CASE(\"FileGroup accepts valid inputs\", \"[FileGroup][EventsManager]\") {\n+    FileGroup fileGroup;\n+\n+    SECTION(\"addFile with valid ImgFrame works\") {\n+        auto frame = std::make_shared<ImgFrame>();\n+        frame->setType(ImgFrame::Type::BGR888i).setSize(4, 4);\n+        std::vector<uint8_t> data(4 * 4 * 3, 128);  // Gray image\n+        frame->setData(data);\n+        REQUIRE_NOTHROW(fileGroup.addFile(\"test.jpg\", frame));\n+    }\n+\n+    SECTION(\"addFile with valid ImgDetections works\") {\n+        auto detections = std::make_shared<ImgDetections>();\n+        REQUIRE_NOTHROW(fileGroup.addFile(\"test.json\", detections));\n+    }\n+\n+    SECTION(\"addImageDetectionsPair with valid inputs works\") {\n+        auto frame = std::make_shared<ImgFrame>();\n+        frame->setType(ImgFrame::Type::BGR888i).setSize(4, 4);\n+        std::vector<uint8_t> data(4 * 4 * 3, 128);\n+        frame->setData(data);\n+        auto detections = std::make_shared<ImgDetections>();\n+        REQUIRE_NOTHROW(fileGroup.addImageDetectionsPair(\"test\", frame, detections));\n+    }\n+\n+    SECTION(\"addFile with string data works\") {\n+        REQUIRE_NOTHROW(fileGroup.addFile(\"test.txt\", \"hello world\", \"text/plain\"));\n+    }\n+}"
+        }
+      ]
+    },
+    {
+      "author": "Filippo Mutta",
+      "date": "2025-07-01T16:09:27Z",
+      "sha": "2cd0570cfba2b5bdd9dbb390841873cba3ec61e0",
+      "message": "Changed XLink commit.",
+      "files_changed": 2,
+      "additions": 2,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "dc67109443dd9763532dd0c36385f68ac4d05db7",
+          "filename": "cmake/depthaiDependencies.cmake",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/luxonis/depthai-core/blob/2cd0570cfba2b5bdd9dbb390841873cba3ec61e0/cmake%2FdepthaiDependencies.cmake",
+          "raw_url": "https://github.com/luxonis/depthai-core/raw/2cd0570cfba2b5bdd9dbb390841873cba3ec61e0/cmake%2FdepthaiDependencies.cmake",
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/cmake%2FdepthaiDependencies.cmake?ref=2cd0570cfba2b5bdd9dbb390841873cba3ec61e0",
+          "patch": "@@ -176,7 +176,7 @@ else()\n     FetchContent_Declare(\n         XLink\n         GIT_REPOSITORY https://github.com/luxonis/XLink.git\n-        GIT_TAG        87785828fabdb1718760bb0a044405d5bbfbb3a2\n+        GIT_TAG        1958f31ab14dff84b0edba35db524ebecd00b1f8\n     )\n \n     FetchContent_MakeAvailable("
+        },
+        {
+          "sha": "9762f334f39fc841a5bbea9b1114bbac933710e0",
+          "filename": "shared/depthai-shared",
+          "status": "added",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": null,
+          "raw_url": null,
+          "contents_url": "https://api.github.com/repos/luxonis/depthai-core/contents/shared%2Fdepthai-shared?ref=2cd0570cfba2b5bdd9dbb390841873cba3ec61e0",
+          "patch": "@@ -0,0 +1 @@\n+Subproject commit 9762f334f39fc841a5bbea9b1114bbac933710e0"
         }
       ]
     }

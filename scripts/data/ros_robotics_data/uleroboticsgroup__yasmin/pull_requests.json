@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T03:44:30Z",
+    "fetched_at": "2026-10-12T15:09:54Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "uleroboticsgroup",
@@ -8,6 +8,466 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4456924996,
+      "number": 131,
+      "state": "closed",
+      "title": " Fix Concurrence GIL deadlock with factory-loaded Python states + clean node shutdown (#130)",
+      "created_at": "2026-09-06T15:38:30Z",
+      "closed_at": "2026-09-08T10:13:44Z",
+      "merged_at": "2026-09-08T10:13:44Z",
+      "user": "mwjunonn"
+    },
+    {
+      "id": 4229273279,
+      "number": 129,
+      "state": "closed",
+      "title": "Allow remote connections to yasmin_viewer",
+      "created_at": "2026-08-07T14:36:05Z",
+      "closed_at": "2026-08-07T19:30:20Z",
+      "merged_at": "2026-08-07T19:30:20Z",
+      "user": "MCFurry"
+    },
+    {
+      "id": 4229106390,
+      "number": 128,
+      "state": "closed",
+      "title": "Minimize boost dependencies as only headers are used during build",
+      "created_at": "2026-08-07T14:12:37Z",
+      "closed_at": "2026-08-07T14:36:02Z",
+      "merged_at": "2026-08-07T14:36:02Z",
+      "user": "MCFurry"
+    },
+    {
+      "id": 4184003805,
+      "number": 127,
+      "state": "closed",
+      "title": "yasmin_msgs: Depend on action_msgs",
+      "created_at": "2026-08-01T13:21:04Z",
+      "closed_at": "2026-08-01T15:08:31Z",
+      "merged_at": "2026-08-01T15:08:31Z",
+      "user": "wentasah"
+    },
+    {
+      "id": 4131077688,
+      "number": 126,
+      "state": "closed",
+      "title": "Declare yasmin_ros as an editor runtime dependency",
+      "created_at": "2026-07-25T04:40:31Z",
+      "closed_at": "2026-07-25T15:52:21Z",
+      "merged_at": "2026-07-25T15:52:21Z",
+      "user": "Plumezz"
+    },
+    {
+      "id": 4054716096,
+      "number": 124,
+      "state": "closed",
+      "title": "YASMIN Factory Action Server",
+      "created_at": "2026-07-14T18:01:35Z",
+      "closed_at": "2026-07-20T15:58:40Z",
+      "merged_at": "2026-07-20T15:58:40Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 4035386313,
+      "number": 123,
+      "state": "closed",
+      "title": "Fix graphics item mobility with PyQt6",
+      "created_at": "2026-07-11T12:36:34Z",
+      "closed_at": "2026-07-12T17:07:18Z",
+      "merged_at": "2026-07-12T17:07:18Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3991909257,
+      "number": 122,
+      "state": "closed",
+      "title": "Relicense project to Apache 2.0",
+      "created_at": "2026-07-04T21:52:38Z",
+      "closed_at": "2026-07-05T09:18:25Z",
+      "merged_at": "2026-07-05T09:18:25Z",
+      "user": "mgonzs13"
+    },
+    {
+      "id": 3933677384,
+      "number": 121,
+      "state": "closed",
+      "title": "Feature/orthogonal regions",
+      "created_at": "2026-06-25T08:21:13Z",
+      "closed_at": "2026-06-25T08:24:59Z",
+      "merged_at": "2026-06-25T08:24:59Z",
+      "user": "mgonzs13"
+    },
+    {
+      "id": 3583192654,
+      "number": 117,
+      "state": "closed",
+      "title": "fix nested state machine transition scope in editor XML roundtrip",
+      "created_at": "2026-04-25T09:46:46Z",
+      "closed_at": "2026-04-25T19:26:10Z",
+      "merged_at": "2026-04-25T19:26:10Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3572385334,
+      "number": 116,
+      "state": "closed",
+      "title": "fix: store Python CallbackSignal as native shared_ptr across blackboard",
+      "created_at": "2026-04-23T09:55:16Z",
+      "closed_at": "2026-04-24T20:03:35Z",
+      "merged_at": "2026-04-24T20:03:35Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3568918080,
+      "number": 115,
+      "state": "closed",
+      "title": "Blackboard python copy constructor",
+      "created_at": "2026-04-22T18:19:22Z",
+      "closed_at": "2026-04-24T20:02:57Z",
+      "merged_at": "2026-04-24T20:02:57Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3568442790,
+      "number": 114,
+      "state": "closed",
+      "title": "fix plugin cache serialization for non-primitive defaults",
+      "created_at": "2026-04-22T16:35:50Z",
+      "closed_at": "2026-04-24T20:02:01Z",
+      "merged_at": "2026-04-24T20:02:01Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3561028994,
+      "number": 113,
+      "state": "closed",
+      "title": "add callback signal",
+      "created_at": "2026-04-21T09:48:11Z",
+      "closed_at": "2026-04-21T21:01:42Z",
+      "merged_at": "2026-04-21T21:01:42Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3555828052,
+      "number": 112,
+      "state": "closed",
+      "title": "fix: create TfBufferState node during configure instead of constructor",
+      "created_at": "2026-04-20T12:25:12Z",
+      "closed_at": "2026-04-20T15:25:27Z",
+      "merged_at": "2026-04-20T15:25:27Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3545810284,
+      "number": 111,
+      "state": "closed",
+      "title": "fix segfault in factory node",
+      "created_at": "2026-04-17T14:19:52Z",
+      "closed_at": "2026-04-18T07:44:12Z",
+      "merged_at": "2026-04-18T07:44:12Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3527503184,
+      "number": 110,
+      "state": "closed",
+      "title": "Editor enhancements",
+      "created_at": "2026-04-14T09:21:43Z",
+      "closed_at": "2026-04-15T19:23:21Z",
+      "merged_at": "2026-04-15T19:23:21Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3504935663,
+      "number": 109,
+      "state": "closed",
+      "title": "Interactive shell improvements and runtime breakpoints",
+      "created_at": "2026-04-08T19:16:53Z",
+      "closed_at": "2026-04-09T08:36:59Z",
+      "merged_at": "2026-04-09T08:36:59Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3503198004,
+      "number": 108,
+      "state": "closed",
+      "title": "normalize cpp metadata types in editor and plugin cache path",
+      "created_at": "2026-04-08T12:44:55Z",
+      "closed_at": "2026-04-08T22:18:51Z",
+      "merged_at": "2026-04-08T22:18:51Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3499567174,
+      "number": 107,
+      "state": "closed",
+      "title": "Fix YasminNode shutdown lifecycle and stabilize yasmin_ros teardown",
+      "created_at": "2026-04-07T18:50:50Z",
+      "closed_at": "2026-04-08T08:33:13Z",
+      "merged_at": "2026-04-08T08:33:13Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3498992887,
+      "number": 105,
+      "state": "closed",
+      "title": "Fix state machine cancel propagation and add hard cancel API",
+      "created_at": "2026-04-07T16:27:02Z",
+      "closed_at": "2026-04-08T08:31:36Z",
+      "merged_at": "2026-04-08T08:31:36Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3494444411,
+      "number": 104,
+      "state": "closed",
+      "title": "add tf_buffer_state",
+      "created_at": "2026-04-06T18:41:38Z",
+      "closed_at": "2026-04-07T12:26:39Z",
+      "merged_at": "2026-04-07T12:26:39Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3494199812,
+      "number": 103,
+      "state": "closed",
+      "title": "Fix renaming states inside entered nested containers",
+      "created_at": "2026-04-06T17:40:54Z",
+      "closed_at": "2026-04-06T18:50:05Z",
+      "merged_at": "2026-04-06T18:50:05Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3494046542,
+      "number": 101,
+      "state": "closed",
+      "title": "Refactor blackboard storage to isolate remappings in concurrence",
+      "created_at": "2026-04-06T16:58:01Z",
+      "closed_at": "2026-04-06T19:43:25Z",
+      "merged_at": "2026-04-06T19:43:25Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3488441047,
+      "number": 100,
+      "state": "closed",
+      "title": "add remapping-aware blackboard iteration",
+      "created_at": "2026-04-04T06:10:17Z",
+      "closed_at": "2026-04-05T20:46:39Z",
+      "merged_at": "2026-04-05T20:46:39Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3488407115,
+      "number": 99,
+      "state": "closed",
+      "title": "Improve interactive shell in editor",
+      "created_at": "2026-04-04T05:44:21Z",
+      "closed_at": "2026-04-05T20:45:09Z",
+      "merged_at": "2026-04-05T20:45:09Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3487187582,
+      "number": 98,
+      "state": "closed",
+      "title": "Hide dot-prefixed blackboard keys by default and add toggle",
+      "created_at": "2026-04-03T18:47:22Z",
+      "closed_at": "2026-04-05T20:44:19Z",
+      "merged_at": "2026-04-05T20:44:19Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3487162424,
+      "number": 97,
+      "state": "closed",
+      "title": "Add ignore mechanisms for discovery via env, package.xml, and XML marker",
+      "created_at": "2026-04-03T18:36:28Z",
+      "closed_at": "2026-04-06T10:21:15Z",
+      "merged_at": "2026-04-06T10:21:14Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3486738244,
+      "number": 96,
+      "state": "closed",
+      "title": "Yasmin pcl",
+      "created_at": "2026-04-03T15:51:10Z",
+      "closed_at": "2026-04-05T20:42:37Z",
+      "merged_at": "2026-04-05T20:42:37Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3486301922,
+      "number": 95,
+      "state": "closed",
+      "title": "Adding state metadata",
+      "created_at": "2026-04-03T13:16:31Z",
+      "closed_at": "2026-04-03T13:43:11Z",
+      "merged_at": "2026-04-03T13:43:11Z",
+      "user": "mgonzs13"
+    },
+    {
+      "id": 3486057594,
+      "number": 94,
+      "state": "closed",
+      "title": "Update docs",
+      "created_at": "2026-04-03T11:42:50Z",
+      "closed_at": "2026-04-03T13:14:29Z",
+      "merged_at": "2026-04-03T13:14:29Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3485930351,
+      "number": 93,
+      "state": "closed",
+      "title": "Blackboard pywrapper support for homogeneous lists and dictionaries",
+      "created_at": "2026-04-03T10:49:29Z",
+      "closed_at": "2026-04-03T13:14:44Z",
+      "merged_at": "2026-04-03T13:14:44Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3485927728,
+      "number": 92,
+      "state": "closed",
+      "title": "Add missing include",
+      "created_at": "2026-04-03T10:48:16Z",
+      "closed_at": "2026-04-03T11:21:01Z",
+      "merged_at": "2026-04-03T11:21:01Z",
+      "user": "wentasah"
+    },
+    {
+      "id": 3482204193,
+      "number": 91,
+      "state": "closed",
+      "title": "add configure and local state parameters",
+      "created_at": "2026-04-02T13:04:16Z",
+      "closed_at": "2026-04-03T11:24:33Z",
+      "merged_at": "2026-04-03T11:24:33Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3481339332,
+      "number": 90,
+      "state": "closed",
+      "title": "Nested remappings",
+      "created_at": "2026-04-02T09:33:08Z",
+      "closed_at": "2026-04-03T11:24:13Z",
+      "merged_at": "2026-04-03T11:24:13Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3481279615,
+      "number": 89,
+      "state": "closed",
+      "title": "fix(validate): destroy state machine explicitly before returning",
+      "created_at": "2026-04-02T09:18:44Z",
+      "closed_at": "2026-04-02T09:38:14Z",
+      "merged_at": "2026-04-02T09:38:14Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3473461010,
+      "number": 88,
+      "state": "closed",
+      "title": "add validate CLI verb",
+      "created_at": "2026-03-31T18:41:10Z",
+      "closed_at": "2026-04-01T10:37:10Z",
+      "merged_at": "2026-04-01T10:37:10Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3470806751,
+      "number": 86,
+      "state": "closed",
+      "title": "Editor refactoring",
+      "created_at": "2026-03-31T08:44:13Z",
+      "closed_at": "2026-04-02T09:39:14Z",
+      "merged_at": "2026-04-02T09:39:14Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3445611829,
+      "number": 84,
+      "state": "closed",
+      "title": "Faster plugin discovery",
+      "created_at": "2026-03-25T14:42:14Z",
+      "closed_at": "2026-03-28T09:56:18Z",
+      "merged_at": "2026-03-28T09:56:18Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3438631022,
+      "number": 83,
+      "state": "closed",
+      "title": "Cleaner default value dialog in editor",
+      "created_at": "2026-03-24T10:35:20Z",
+      "closed_at": "2026-04-01T10:32:44Z",
+      "merged_at": "2026-04-01T10:32:44Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3434898080,
+      "number": 82,
+      "state": "closed",
+      "title": "C++ Viewer",
+      "created_at": "2026-03-23T16:24:55Z",
+      "closed_at": "2026-03-28T21:05:06Z",
+      "merged_at": "2026-03-28T21:05:06Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3419668913,
+      "number": 81,
+      "state": "closed",
+      "title": "store and restore node positions from xml",
+      "created_at": "2026-03-19T11:55:12Z",
+      "closed_at": "2026-03-20T07:45:32Z",
+      "merged_at": "2026-03-20T07:45:32Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3418526364,
+      "number": 80,
+      "state": "closed",
+      "title": "Viewer fastapi",
+      "created_at": "2026-03-19T06:31:26Z",
+      "closed_at": "2026-03-23T16:25:34Z",
+      "merged_at": null,
+      "user": "Maik13579"
+    },
+    {
+      "id": 3413552614,
+      "number": 78,
+      "state": "closed",
+      "title": "Cli edit/viewer verb",
+      "created_at": "2026-03-18T08:30:10Z",
+      "closed_at": "2026-03-19T20:55:23Z",
+      "merged_at": "2026-03-19T20:55:23Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3404387721,
+      "number": 77,
+      "state": "closed",
+      "title": "State metadata demos",
+      "created_at": "2026-03-16T13:07:18Z",
+      "closed_at": "2026-03-17T17:52:12Z",
+      "merged_at": "2026-03-17T17:52:12Z",
+      "user": "Maik13579"
+    },
+    {
+      "id": 3396010237,
+      "number": 76,
+      "state": "closed",
+      "title": "Add bytes support to Python blackboard wrapper for cross-language ROS interface exchange",
+      "created_at": "2026-03-13T16:31:12Z",
+      "closed_at": "2026-03-14T08:45:17Z",
+      "merged_at": "2026-03-14T08:45:17Z",
+      "user": "Maik13579"
+    },
     {
       "id": 3210424844,
       "number": 74,

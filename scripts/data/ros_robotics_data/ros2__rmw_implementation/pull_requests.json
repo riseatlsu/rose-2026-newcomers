@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:33:24Z",
+    "fetched_at": "2026-10-12T15:19:46Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -8,6 +8,196 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4775956013,
+      "number": 295,
+      "state": "closed",
+      "title": "Remove rmw_fastrtps_dynamic_cpp",
+      "created_at": "2026-10-07T17:12:34Z",
+      "closed_at": "2026-10-08T04:24:36Z",
+      "merged_at": "2026-10-08T04:24:36Z",
+      "user": "christophebedard"
+    },
+    {
+      "id": 4754900653,
+      "number": 294,
+      "state": "closed",
+      "title": "Add publisher_gid test for message types with uint8[] fields",
+      "created_at": "2026-10-06T06:13:25Z",
+      "closed_at": "2026-10-12T07:17:46Z",
+      "merged_at": "2026-10-12T07:17:45Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4618313656,
+      "number": 293,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:27:01Z",
+      "closed_at": "2026-09-29T21:21:42Z",
+      "merged_at": "2026-09-29T21:21:42Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4558065714,
+      "number": 292,
+      "state": "closed",
+      "title": "Including missing dependencies",
+      "created_at": "2026-09-17T11:50:20Z",
+      "closed_at": "2026-09-29T07:15:47Z",
+      "merged_at": "2026-09-29T07:15:47Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4419861593,
+      "number": 291,
+      "state": "closed",
+      "title": "address compiler warning from ignored rmw_publish and rmw_take_event.",
+      "created_at": "2026-09-02T07:36:05Z",
+      "closed_at": "2026-09-03T00:42:13Z",
+      "merged_at": "2026-09-03T00:42:13Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4367780945,
+      "number": 289,
+      "state": "closed",
+      "title": "Clean up QoS test entities (backport #285)",
+      "created_at": "2026-08-26T14:00:25Z",
+      "closed_at": "2026-08-31T00:04:14Z",
+      "merged_at": "2026-08-31T00:04:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4367779995,
+      "number": 288,
+      "state": "closed",
+      "title": "Clean up QoS test entities (backport #285)",
+      "created_at": "2026-08-26T14:00:18Z",
+      "closed_at": "2026-08-31T00:04:00Z",
+      "merged_at": "2026-08-31T00:04:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4367778889,
+      "number": 287,
+      "state": "closed",
+      "title": "Clean up QoS test entities (backport #285)",
+      "created_at": "2026-08-26T14:00:11Z",
+      "closed_at": "2026-08-30T23:58:33Z",
+      "merged_at": "2026-08-30T23:58:33Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4367777815,
+      "number": 286,
+      "state": "closed",
+      "title": "Clean up QoS test entities (backport #285)",
+      "created_at": "2026-08-26T14:00:04Z",
+      "closed_at": "2026-08-26T17:23:10Z",
+      "merged_at": "2026-08-26T17:23:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4366808448,
+      "number": 285,
+      "state": "closed",
+      "title": "Clean up QoS test entities",
+      "created_at": "2026-08-26T12:01:59Z",
+      "closed_at": "2026-08-26T13:57:59Z",
+      "merged_at": "2026-08-26T13:57:59Z",
+      "user": "sqt"
+    },
+    {
+      "id": 4089909029,
+      "number": 284,
+      "state": "closed",
+      "title": "Add regression test for unread subscription readiness across waits (backport #282)",
+      "created_at": "2026-07-20T09:31:22Z",
+      "closed_at": "2026-07-29T14:38:59Z",
+      "merged_at": "2026-07-29T14:38:59Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4077673667,
+      "number": 283,
+      "state": "closed",
+      "title": "Add a publish-and-take test for rmw_take_sequence",
+      "created_at": "2026-07-17T15:38:45Z",
+      "closed_at": "2026-08-06T02:33:25Z",
+      "merged_at": "2026-08-06T02:33:25Z",
+      "user": "xiao-yang25"
+    },
+    {
+      "id": 4056500995,
+      "number": 282,
+      "state": "closed",
+      "title": "Add regression test for unread subscription readiness across waits",
+      "created_at": "2026-07-14T23:22:54Z",
+      "closed_at": "2026-07-20T09:29:52Z",
+      "merged_at": "2026-07-20T09:29:51Z",
+      "user": "nvcyc"
+    },
+    {
+      "id": 4028446548,
+      "number": 281,
+      "state": "open",
+      "title": "Add test for possible race in guard condition notification (2)",
+      "created_at": "2026-07-10T09:56:25Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "jmachowinski"
+    },
+    {
+      "id": 4013859553,
+      "number": 280,
+      "state": "open",
+      "title": "Add test for possible race in guard condition notification",
+      "created_at": "2026-07-08T10:58:30Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "MiguelCompany"
+    },
+    {
+      "id": 3992741052,
+      "number": 279,
+      "state": "closed",
+      "title": "use C++ 20 in default.",
+      "created_at": "2026-07-05T05:28:17Z",
+      "closed_at": "2026-07-08T17:54:48Z",
+      "merged_at": "2026-07-08T17:54:48Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3884107143,
+      "number": 278,
+      "state": "closed",
+      "title": "Add regression test for take_event/on_sample_lost lock-order inversion",
+      "created_at": "2026-06-17T14:03:39Z",
+      "closed_at": "2026-08-31T00:36:10Z",
+      "merged_at": "2026-08-31T00:36:10Z",
+      "user": "thomasmoore-torc"
+    },
+    {
+      "id": 3524711281,
+      "number": 277,
+      "state": "open",
+      "title": "test_rmw_implementation: add test isolation (backport #275)",
+      "created_at": "2026-04-13T19:16:51Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3460520967,
+      "number": 276,
+      "state": "closed",
+      "title": "Use new aggregate rosidl target instead of _TARGETS",
+      "created_at": "2026-03-28T11:10:06Z",
+      "closed_at": "2026-03-30T07:24:26Z",
+      "merged_at": "2026-03-30T07:24:26Z",
+      "user": "Zyrin"
+    },
     {
       "id": 3320990080,
       "number": 275,
@@ -101,10 +291,10 @@
     {
       "id": 2910837336,
       "number": 266,
-      "state": "open",
+      "state": "closed",
       "title": "RMW implementation library wrapper/shim ",
       "created_at": "2025-10-13T16:44:07Z",
-      "closed_at": null,
+      "closed_at": "2026-04-10T17:19:40Z",
       "merged_at": null,
       "user": "emersonknapp"
     },
@@ -1681,11 +1871,11 @@
     {
       "id": 412245143,
       "number": 99,
-      "state": "open",
+      "state": "closed",
       "title": "change rmw_implementation deps to be buildtool and not exec",
       "created_at": "2020-05-01T18:30:13Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-08-21T08:15:08Z",
+      "merged_at": "2026-08-21T08:15:08Z",
       "user": "wjwwood"
     },
     {

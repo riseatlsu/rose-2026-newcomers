@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:27:32Z",
+    "fetched_at": "2026-09-24T14:51:36Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-visualization",
-    "repo": "rqt_bag"
+    "repo": "rqt_bag",
+    "refreshed_at": "2026-09-24T14:51:36Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2234,6 +2236,42 @@
           "raw_url": "https://github.com/ros-visualization/rqt_bag/raw/e5d3e177f2ce43ae853254f95db7b0bfeccfc7a6/rqt_bag_plugins%2Fpackage.xml",
           "contents_url": "https://api.github.com/repos/ros-visualization/rqt_bag/contents/rqt_bag_plugins%2Fpackage.xml?ref=e5d3e177f2ce43ae853254f95db7b0bfeccfc7a6",
           "patch": "@@ -1,6 +1,6 @@\n <package>\n   <name>rqt_bag_plugins</name>\n-  <version>0.2.7</version>\n+  <version>0.2.8</version>\n   <description>rqt_bag provides a GUI plugin for displaying and replaying ROS bag files.</description>\n   <maintainer email=\"ablasdel@willowgarage.com\">Aaron Blasdel</maintainer>\n "
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2023-02-14T15:58:38Z",
+      "sha": "fa4f61384f3f0ac15deb45014eef34fed69db383",
+      "message": "Changelog.\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 2,
+      "additions": 17,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "fd755d5d477c6ba758075db31e9e7717d73b7501",
+          "filename": "rqt_bag/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 12,
+          "deletions": 0,
+          "changes": 12,
+          "blob_url": "https://github.com/ros-visualization/rqt_bag/blob/fa4f61384f3f0ac15deb45014eef34fed69db383/rqt_bag%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/rqt_bag/raw/fa4f61384f3f0ac15deb45014eef34fed69db383/rqt_bag%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt_bag/contents/rqt_bag%2FCHANGELOG.rst?ref=fa4f61384f3f0ac15deb45014eef34fed69db383",
+          "patch": "@@ -2,6 +2,18 @@\n Changelog for package rqt_bag\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+* Use rosbag2_py API instead of direct bag parsing\n+* [rolling] Update maintainers - 2022-11-07 (`#132 <https://github.com/ros-visualization/rqt_bag/issues/132>`_)\n+* For get_entry_after, bump by 1 nanosecond otherwise always get the same message equal to the timestamp\n+* Use rosbag2_py.reader for all message queries, remove sqlite3 direct usage\n+* Cleanup for review\n+* Improved logging\n+* Use a rosbag2_py.Reader to get bag metadata\n+* Disable reading from bag while recording - use direct caching to index for timeline\n+* Contributors: Audrow Nash, Emerson Knapp\n+\n 1.2.1 (2022-09-13)\n ------------------\n * Increase publishing checkbox size (`#122 <https://github.com/ros-visualization/rqt_bag/issues/122>`_)"
+        },
+        {
+          "sha": "ac3f19e56afc2ead1500c31843018a6b0007a463",
+          "filename": "rqt_bag_plugins/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-visualization/rqt_bag/blob/fa4f61384f3f0ac15deb45014eef34fed69db383/rqt_bag_plugins%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ros-visualization/rqt_bag/raw/fa4f61384f3f0ac15deb45014eef34fed69db383/rqt_bag_plugins%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt_bag/contents/rqt_bag_plugins%2FCHANGELOG.rst?ref=fa4f61384f3f0ac15deb45014eef34fed69db383",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package rqt_bag_plugins\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+Forthcoming\n+-----------\n+* [rolling] Update maintainers - 2022-11-07 (`#132 <https://github.com/ros-visualization/rqt_bag/issues/132>`_)\n+* Contributors: Audrow Nash\n+\n 1.2.1 (2022-09-13)\n ------------------\n "
         }
       ]
     }

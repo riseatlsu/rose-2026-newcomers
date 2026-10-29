@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-26T02:58:38Z",
+    "fetched_at": "2026-10-12T15:34:24Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -9,13 +9,203 @@
   },
   "data": [
     {
-      "id": 3248925767,
-      "number": 249,
+      "id": 4736635536,
+      "number": 271,
+      "state": "closed",
+      "title": "Remove set support",
+      "created_at": "2026-10-04T18:32:26Z",
+      "closed_at": "2026-10-06T08:07:35Z",
+      "merged_at": "2026-10-06T08:07:35Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 4678992400,
+      "number": 270,
+      "state": "closed",
+      "title": "Fix test library dirs for single config generators",
+      "created_at": "2026-09-29T15:12:55Z",
+      "closed_at": "2026-09-30T12:43:53Z",
+      "merged_at": "2026-09-30T12:43:53Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4654903895,
+      "number": 269,
       "state": "open",
-      "title": "Cast Sequence to list on assignment (with templates)",
-      "created_at": "2026-02-05T07:26:38Z",
+      "title": "Keep the Python bindings library out of `<pkg>_TARGETS`",
+      "created_at": "2026-09-27T15:39:46Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "mini-1235"
+    },
+    {
+      "id": 4641806850,
+      "number": 268,
+      "state": "open",
+      "title": "Use rosidl_find_package_idl() to find .idl file paths",
+      "created_at": "2026-09-25T19:19:34Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nwn"
+    },
+    {
+      "id": 4618323567,
+      "number": 267,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:28:09Z",
+      "closed_at": "2026-09-25T15:12:21Z",
+      "merged_at": "2026-09-25T15:12:21Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4339400073,
+      "number": 266,
+      "state": "closed",
+      "title": "Skip redundant find_package(Python3) in generator extensions",
+      "created_at": "2026-08-22T18:49:07Z",
+      "closed_at": "2026-08-25T08:06:18Z",
+      "merged_at": "2026-08-25T08:06:18Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4333767016,
+      "number": 265,
+      "state": "closed",
+      "title": "feat: Cache internal string 3x speedup",
+      "created_at": "2026-08-21T17:05:54Z",
+      "closed_at": "2026-09-23T14:19:45Z",
+      "merged_at": "2026-09-23T14:19:45Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 4261145768,
+      "number": 263,
+      "state": "open",
+      "title": "Add testcase and fix for include order of generated code with stdint.h",
+      "created_at": "2026-08-12T09:54:49Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mathias-luedtke"
+    },
+    {
+      "id": 3884020723,
+      "number": 262,
+      "state": "closed",
+      "title": "fix(generator): emit .msg syntax in _fields_and_field_types for bounded types",
+      "created_at": "2026-06-17T13:51:16Z",
+      "closed_at": "2026-09-09T05:48:31Z",
+      "merged_at": null,
+      "user": "vik-shah-ai"
+    },
+    {
+      "id": 3599369007,
+      "number": 261,
+      "state": "open",
+      "title": "Use absolute imports for generated local type support",
+      "created_at": "2026-04-29T00:53:51Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Lidang-Jiang"
+    },
+    {
+      "id": 3594466847,
+      "number": 260,
+      "state": "open",
+      "title": "perf: clear generated primitive arrays with slice deletion",
+      "created_at": "2026-04-28T07:56:18Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Lidang-Jiang"
+    },
+    {
+      "id": 3564207285,
+      "number": 259,
+      "state": "open",
+      "title": "Enable capability to build with pedantic flags.",
+      "created_at": "2026-04-21T21:50:52Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "leander-dsouza"
+    },
+    {
+      "id": 3500795145,
+      "number": 258,
+      "state": "closed",
+      "title": "Use Absolute names for type hints",
+      "created_at": "2026-04-08T01:22:39Z",
+      "closed_at": "2026-04-11T15:10:21Z",
+      "merged_at": "2026-04-11T15:10:21Z",
+      "user": "InvincibleRMC"
+    },
+    {
+      "id": 3486540818,
+      "number": 256,
+      "state": "open",
+      "title": "Add Python generator support for deprecated interface fields",
+      "created_at": "2026-04-03T14:38:55Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Pengkun-ZHU"
+    },
+    {
+      "id": 3475875555,
+      "number": 254,
+      "state": "closed",
+      "title": "Feature: add depends flag for ament_python_install_package",
+      "created_at": "2026-04-01T08:09:37Z",
+      "closed_at": "2026-04-08T01:20:33Z",
+      "merged_at": "2026-04-08T01:20:33Z",
+      "user": "nadavelkabets"
+    },
+    {
+      "id": 3460946185,
+      "number": 253,
+      "state": "closed",
+      "title": "rosidl_generator_py_generate_interfaces: link Python3::Module instead of Python3::Python",
+      "created_at": "2026-03-28T16:35:30Z",
+      "closed_at": "2026-09-27T14:16:30Z",
+      "merged_at": null,
+      "user": "traversaro"
+    },
+    {
+      "id": 3446003642,
+      "number": 252,
+      "state": "closed",
+      "title": "Add Python generator support for deprecated interface fields",
+      "created_at": "2026-03-25T15:48:18Z",
+      "closed_at": "2026-04-03T14:38:11Z",
+      "merged_at": null,
+      "user": "Pengkun-ZHU"
+    },
+    {
+      "id": 3420515424,
+      "number": 251,
+      "state": "closed",
+      "title": "Fix issue #1679: Add deprecation of interface variables",
+      "created_at": "2026-03-19T15:02:36Z",
+      "closed_at": "2026-03-25T15:46:44Z",
+      "merged_at": null,
+      "user": "Pengkun-ZHU"
+    },
+    {
+      "id": 3406122119,
+      "number": 250,
+      "state": "closed",
+      "title": "Add support for rosidl::Buffer in rosidl Python path for rclpy",
+      "created_at": "2026-03-16T19:40:37Z",
+      "closed_at": "2026-04-06T23:01:30Z",
+      "merged_at": "2026-04-06T23:01:30Z",
+      "user": "nvcyc"
+    },
+    {
+      "id": 3248925767,
+      "number": 249,
+      "state": "closed",
+      "title": "Cast Sequence to list on assignment (with templates)",
+      "created_at": "2026-02-05T07:26:38Z",
+      "closed_at": "2026-03-02T00:16:37Z",
+      "merged_at": "2026-03-02T00:16:37Z",
       "user": "InvincibleRMC"
     },
     {
@@ -31,20 +221,20 @@
     {
       "id": 3237691213,
       "number": 247,
-      "state": "open",
+      "state": "closed",
       "title": "Cast Sequence to list on assignment",
       "created_at": "2026-02-02T17:51:55Z",
-      "closed_at": null,
+      "closed_at": "2026-02-27T19:08:12Z",
       "merged_at": null,
       "user": "InvincibleRMC"
     },
     {
       "id": 3232516529,
       "number": 246,
-      "state": "open",
+      "state": "closed",
       "title": "Refactor Check Fields into helper function",
       "created_at": "2026-02-01T04:52:54Z",
-      "closed_at": null,
+      "closed_at": "2026-02-27T19:07:59Z",
       "merged_at": null,
       "user": "InvincibleRMC"
     },
@@ -121,10 +311,10 @@
     {
       "id": 2876630646,
       "number": 237,
-      "state": "open",
+      "state": "closed",
       "title": "Extract imports out from `__init__()` and `__type_support__()`",
       "created_at": "2025-10-01T02:25:26Z",
-      "closed_at": null,
+      "closed_at": "2026-04-07T16:11:38Z",
       "merged_at": null,
       "user": "InvincibleRMC"
     },

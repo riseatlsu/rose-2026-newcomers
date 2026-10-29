@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T02:17:27Z",
+    "fetched_at": "2026-10-12T15:05:13Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "gazebosim",
@@ -8,6 +8,1126 @@
     "per_page": 100
   },
   "data": [
+    {
+      "id": 4828957326,
+      "number": 984,
+      "state": "open",
+      "title": "Fix consistent failure in CI",
+      "created_at": "2026-10-12T11:49:13Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 4818554761,
+      "number": 983,
+      "state": "open",
+      "title": "ros_gz_sim: add shell launch argument to gz_sim.launch.py",
+      "created_at": "2026-10-11T10:58:39Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "jaiminlabs"
+    },
+    {
+      "id": 4803625758,
+      "number": 982,
+      "state": "open",
+      "title": "convert: report +Inf in Range when LaserScan detects nothing",
+      "created_at": "2026-10-09T17:18:06Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nekomario28"
+    },
+    {
+      "id": 4803600549,
+      "number": 981,
+      "state": "open",
+      "title": "image_bridge: guard OnImage against teardown race",
+      "created_at": "2026-10-09T17:15:34Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nekomario28"
+    },
+    {
+      "id": 4802422627,
+      "number": 980,
+      "state": "open",
+      "title": "ros_gz_sim: quote POSIX executable paths and retain process ownership",
+      "created_at": "2026-10-09T15:22:49Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "yeseorizi"
+    },
+    {
+      "id": 4771539414,
+      "number": 978,
+      "state": "open",
+      "title": "Add multi-robot namespace and automated bridge demo",
+      "created_at": "2026-10-07T10:49:59Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "C88-YQ"
+    },
+    {
+      "id": 4734197389,
+      "number": 977,
+      "state": "closed",
+      "title": "Release bridge nodes and complete ROS shutdown before exit",
+      "created_at": "2026-10-04T12:03:19Z",
+      "closed_at": "2026-10-08T08:53:02Z",
+      "merged_at": "2026-10-08T08:53:02Z",
+      "user": "nekomario28"
+    },
+    {
+      "id": 4734194842,
+      "number": 976,
+      "state": "closed",
+      "title": "Publish step Action feedback only after progress begins",
+      "created_at": "2026-10-04T12:02:58Z",
+      "closed_at": "2026-10-08T08:46:28Z",
+      "merged_at": "2026-10-08T08:46:28Z",
+      "user": "nekomario28"
+    },
+    {
+      "id": 4688746464,
+      "number": 975,
+      "state": "closed",
+      "title": "Preserve image rows and scan endpoints",
+      "created_at": "2026-09-30T09:39:26Z",
+      "closed_at": "2026-10-08T08:45:56Z",
+      "merged_at": "2026-10-08T08:45:55Z",
+      "user": "Yuhx141"
+    },
+    {
+      "id": 4688745046,
+      "number": 974,
+      "state": "closed",
+      "title": "Enforce simulation state and query contracts",
+      "created_at": "2026-09-30T09:39:17Z",
+      "closed_at": "2026-10-09T09:02:00Z",
+      "merged_at": "2026-10-09T09:02:00Z",
+      "user": "Yuhx141"
+    },
+    {
+      "id": 4688743309,
+      "number": 973,
+      "state": "closed",
+      "title": "Fix SpawnEntity result contracts",
+      "created_at": "2026-09-30T09:39:08Z",
+      "closed_at": "2026-10-09T08:44:24Z",
+      "merged_at": "2026-10-09T08:44:24Z",
+      "user": "Yuhx141"
+    },
+    {
+      "id": 4688741772,
+      "number": 972,
+      "state": "closed",
+      "title": "Fix StepSimulation state and completion semantics",
+      "created_at": "2026-09-30T09:39:00Z",
+      "closed_at": "2026-10-09T08:34:24Z",
+      "merged_at": "2026-10-09T08:34:23Z",
+      "user": "Yuhx141"
+    },
+    {
+      "id": 4663154136,
+      "number": 969,
+      "state": "closed",
+      "title": "Fix service-only YAML reload loop",
+      "created_at": "2026-09-28T11:42:52Z",
+      "closed_at": "2026-10-08T09:13:52Z",
+      "merged_at": "2026-10-08T09:13:52Z",
+      "user": "jaiminlabs"
+    },
+    {
+      "id": 4579997409,
+      "number": 958,
+      "state": "open",
+      "title": "Fix syntax error bridging /clock",
+      "created_at": "2026-09-19T19:11:27Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "sloretz"
+    },
+    {
+      "id": 4540116308,
+      "number": 957,
+      "state": "closed",
+      "title": "Avoid an extra-copy of data when using intra-process",
+      "created_at": "2026-09-15T18:03:44Z",
+      "closed_at": "2026-09-25T15:40:45Z",
+      "merged_at": "2026-09-25T15:40:45Z",
+      "user": "j-rivero"
+    },
+    {
+      "id": 4404143118,
+      "number": 956,
+      "state": "closed",
+      "title": "Break the parameter bridge handle ownership cycle (backport #952)",
+      "created_at": "2026-08-31T16:13:40Z",
+      "closed_at": "2026-08-31T17:11:39Z",
+      "merged_at": "2026-08-31T17:11:39Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4404142422,
+      "number": 955,
+      "state": "closed",
+      "title": "Break the parameter bridge handle ownership cycle (backport #952)",
+      "created_at": "2026-08-31T16:13:34Z",
+      "closed_at": "2026-08-31T17:11:27Z",
+      "merged_at": "2026-08-31T17:11:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4404141747,
+      "number": 954,
+      "state": "closed",
+      "title": "Break the parameter bridge handle ownership cycle (backport #952)",
+      "created_at": "2026-08-31T16:13:29Z",
+      "closed_at": "2026-08-31T17:11:24Z",
+      "merged_at": "2026-08-31T17:11:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4404141140,
+      "number": 953,
+      "state": "closed",
+      "title": "Break the parameter bridge handle ownership cycle (backport #952)",
+      "created_at": "2026-08-31T16:13:24Z",
+      "closed_at": "2026-08-31T17:11:49Z",
+      "merged_at": "2026-08-31T17:11:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4401936590,
+      "number": 952,
+      "state": "closed",
+      "title": "Break the parameter bridge handle ownership cycle",
+      "created_at": "2026-08-31T11:42:54Z",
+      "closed_at": "2026-08-31T13:14:24Z",
+      "merged_at": "2026-08-31T13:14:24Z",
+      "user": "yeseorizi"
+    },
+    {
+      "id": 4332333411,
+      "number": 950,
+      "state": "open",
+      "title": "Fix reset completion and preserve pause during state synchronization",
+      "created_at": "2026-08-21T13:47:28Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nekomario28"
+    },
+    {
+      "id": 4332153885,
+      "number": 949,
+      "state": "closed",
+      "title": "Fix entity type values in sim tools and docs (backport #927)",
+      "created_at": "2026-08-21T13:24:40Z",
+      "closed_at": "2026-08-21T13:27:57Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4332153128,
+      "number": 948,
+      "state": "closed",
+      "title": "Fix entity type values in sim tools and docs (backport #927)",
+      "created_at": "2026-08-21T13:24:34Z",
+      "closed_at": "2026-08-21T13:42:41Z",
+      "merged_at": "2026-08-21T13:42:40Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4332152397,
+      "number": 947,
+      "state": "closed",
+      "title": "Fix entity type values in sim tools and docs (backport #927)",
+      "created_at": "2026-08-21T13:24:28Z",
+      "closed_at": "2026-08-21T13:42:36Z",
+      "merged_at": "2026-08-21T13:42:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4332151701,
+      "number": 946,
+      "state": "closed",
+      "title": "Fix entity type values in sim tools and docs (backport #927)",
+      "created_at": "2026-08-21T13:24:22Z",
+      "closed_at": "2026-08-21T13:42:31Z",
+      "merged_at": "2026-08-21T13:42:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4330971158,
+      "number": 945,
+      "state": "closed",
+      "title": "Document all supported service bridge types (backport #928)",
+      "created_at": "2026-08-21T10:26:38Z",
+      "closed_at": "2026-08-21T11:04:44Z",
+      "merged_at": "2026-08-21T11:04:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4330970581,
+      "number": 944,
+      "state": "closed",
+      "title": "Document all supported service bridge types (backport #928)",
+      "created_at": "2026-08-21T10:26:32Z",
+      "closed_at": "2026-08-21T10:41:00Z",
+      "merged_at": "2026-08-21T10:41:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4330969928,
+      "number": 943,
+      "state": "closed",
+      "title": "Document all supported service bridge types (backport #928)",
+      "created_at": "2026-08-21T10:26:25Z",
+      "closed_at": "2026-08-21T10:40:57Z",
+      "merged_at": "2026-08-21T10:40:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4330969250,
+      "number": 942,
+      "state": "closed",
+      "title": "Document all supported service bridge types (backport #928)",
+      "created_at": "2026-08-21T10:26:19Z",
+      "closed_at": "2026-08-21T10:40:54Z",
+      "merged_at": "2026-08-21T10:40:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4330854368,
+      "number": 941,
+      "state": "closed",
+      "title": "Set default spawn pose arguments to 0.0 (backport #926)",
+      "created_at": "2026-08-21T10:07:44Z",
+      "closed_at": "2026-08-21T10:23:45Z",
+      "merged_at": "2026-08-21T10:23:45Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4330853812,
+      "number": 940,
+      "state": "closed",
+      "title": "Set default spawn pose arguments to 0.0 (backport #926)",
+      "created_at": "2026-08-21T10:07:38Z",
+      "closed_at": "2026-08-21T10:21:33Z",
+      "merged_at": "2026-08-21T10:21:33Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4330852552,
+      "number": 939,
+      "state": "closed",
+      "title": "Set default spawn pose arguments to 0.0 (backport #926)",
+      "created_at": "2026-08-21T10:07:26Z",
+      "closed_at": "2026-08-21T10:21:28Z",
+      "merged_at": "2026-08-21T10:21:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4330748590,
+      "number": 938,
+      "state": "closed",
+      "title": "Fixed package xml deps",
+      "created_at": "2026-08-21T09:52:01Z",
+      "closed_at": "2026-09-02T07:14:09Z",
+      "merged_at": "2026-09-02T07:14:09Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4324912551,
+      "number": 937,
+      "state": "closed",
+      "title": "Correctly initialize std::atomic_flag with ATOMIC_FLAG_INIT to fix Windows compilation of tests (backport #929)",
+      "created_at": "2026-08-20T16:54:51Z",
+      "closed_at": "2026-08-20T18:34:30Z",
+      "merged_at": "2026-08-20T18:34:30Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4324911813,
+      "number": 936,
+      "state": "closed",
+      "title": "Correctly initialize std::atomic_flag with ATOMIC_FLAG_INIT to fix Windows compilation of tests (backport #929)",
+      "created_at": "2026-08-20T16:54:45Z",
+      "closed_at": "2026-08-20T18:34:32Z",
+      "merged_at": "2026-08-20T18:34:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4324911111,
+      "number": 935,
+      "state": "closed",
+      "title": "Correctly initialize std::atomic_flag with ATOMIC_FLAG_INIT to fix Windows compilation of tests (backport #929)",
+      "created_at": "2026-08-20T16:54:38Z",
+      "closed_at": "2026-08-20T18:35:12Z",
+      "merged_at": "2026-08-20T18:35:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4324910381,
+      "number": 934,
+      "state": "closed",
+      "title": "Correctly initialize std::atomic_flag with ATOMIC_FLAG_INIT to fix Windows compilation of tests (backport #929)",
+      "created_at": "2026-08-20T16:54:31Z",
+      "closed_at": "2026-08-20T18:35:32Z",
+      "merged_at": "2026-08-20T18:35:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4315884672,
+      "number": 933,
+      "state": "closed",
+      "title": "update vehicle model to spawn above ground (backport #921)",
+      "created_at": "2026-08-19T17:00:54Z",
+      "closed_at": "2026-08-19T17:03:32Z",
+      "merged_at": "2026-08-19T17:03:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4315883934,
+      "number": 932,
+      "state": "closed",
+      "title": "update vehicle model to spawn above ground (backport #921)",
+      "created_at": "2026-08-19T17:00:48Z",
+      "closed_at": "2026-08-19T17:03:04Z",
+      "merged_at": "2026-08-19T17:03:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4315883019,
+      "number": 931,
+      "state": "closed",
+      "title": "update vehicle model to spawn above ground (backport #921)",
+      "created_at": "2026-08-19T17:00:42Z",
+      "closed_at": "2026-08-19T17:02:25Z",
+      "merged_at": "2026-08-19T17:02:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4291642178,
+      "number": 930,
+      "state": "closed",
+      "title": "ros_gz_bridge: Explicitly handle visibility of exported symbols",
+      "created_at": "2026-08-16T20:48:56Z",
+      "closed_at": "2026-08-21T10:05:06Z",
+      "merged_at": "2026-08-21T10:05:06Z",
+      "user": "traversaro"
+    },
+    {
+      "id": 4291329371,
+      "number": 929,
+      "state": "closed",
+      "title": "Correctly initialize std::atomic_flag with ATOMIC_FLAG_INIT to fix Windows compilation of tests",
+      "created_at": "2026-08-16T19:06:33Z",
+      "closed_at": "2026-08-20T16:33:05Z",
+      "merged_at": "2026-08-20T16:33:05Z",
+      "user": "traversaro"
+    },
+    {
+      "id": 4244833985,
+      "number": 928,
+      "state": "closed",
+      "title": "Document all supported service bridge types",
+      "created_at": "2026-08-10T12:55:43Z",
+      "closed_at": "2026-08-21T10:25:16Z",
+      "merged_at": "2026-08-21T10:25:16Z",
+      "user": "C88-YQ"
+    },
+    {
+      "id": 4239182277,
+      "number": 927,
+      "state": "closed",
+      "title": "Fix entity type values in sim tools and docs",
+      "created_at": "2026-08-09T16:05:02Z",
+      "closed_at": "2026-08-21T13:23:58Z",
+      "merged_at": "2026-08-21T13:23:58Z",
+      "user": "C88-YQ"
+    },
+    {
+      "id": 4238723413,
+      "number": 926,
+      "state": "closed",
+      "title": "Set default spawn pose arguments to 0.0",
+      "created_at": "2026-08-09T13:51:27Z",
+      "closed_at": "2026-08-21T10:07:07Z",
+      "merged_at": "2026-08-21T10:07:07Z",
+      "user": "C88-YQ"
+    },
+    {
+      "id": 4235074389,
+      "number": 925,
+      "state": "open",
+      "title": "Add entity_namespace support for spawned entities",
+      "created_at": "2026-08-08T15:45:59Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "C88-YQ"
+    },
+    {
+      "id": 4188811587,
+      "number": 923,
+      "state": "open",
+      "title": "Support automated bridging",
+      "created_at": "2026-08-02T15:22:53Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "C88-YQ"
+    },
+    {
+      "id": 4168950150,
+      "number": 921,
+      "state": "closed",
+      "title": "update vehicle model to spawn above ground",
+      "created_at": "2026-07-30T11:31:38Z",
+      "closed_at": "2026-08-19T16:59:29Z",
+      "merged_at": "2026-08-19T16:59:29Z",
+      "user": "knmcguire"
+    },
+    {
+      "id": 3999410247,
+      "number": 918,
+      "state": "closed",
+      "title": "Add AirSpeed message and bridge mapping (backport #914)",
+      "created_at": "2026-07-06T14:06:15Z",
+      "closed_at": "2026-07-06T16:39:14Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3999409391,
+      "number": 917,
+      "state": "closed",
+      "title": "Add AirSpeed message and bridge mapping (backport #914)",
+      "created_at": "2026-07-06T14:06:09Z",
+      "closed_at": "2026-07-06T16:21:29Z",
+      "merged_at": "2026-07-06T16:21:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3999408651,
+      "number": 916,
+      "state": "closed",
+      "title": "Add AirSpeed message and bridge mapping (backport #914)",
+      "created_at": "2026-07-06T14:06:02Z",
+      "closed_at": "2026-07-06T16:24:10Z",
+      "merged_at": "2026-07-06T16:24:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3999407764,
+      "number": 915,
+      "state": "closed",
+      "title": "Add AirSpeed message and bridge mapping (backport #914)",
+      "created_at": "2026-07-06T14:05:55Z",
+      "closed_at": "2026-07-06T14:54:04Z",
+      "merged_at": "2026-07-06T14:54:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3994832059,
+      "number": 914,
+      "state": "closed",
+      "title": "Add AirSpeed message and bridge mapping",
+      "created_at": "2026-07-05T21:08:56Z",
+      "closed_at": "2026-07-06T13:50:04Z",
+      "merged_at": "2026-07-06T13:50:04Z",
+      "user": "Sammy-Dabbas"
+    },
+    {
+      "id": 3986263446,
+      "number": 913,
+      "state": "open",
+      "title": "Added implementation to get entity bound",
+      "created_at": "2026-07-03T13:14:30Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "michalpelka"
+    },
+    {
+      "id": 3971067082,
+      "number": 912,
+      "state": "open",
+      "title": "Port to ROS 2 ros_gz_point_cloud",
+      "created_at": "2026-07-01T13:26:28Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 3947526186,
+      "number": 910,
+      "state": "open",
+      "title": "Dynamic ros gz bridges",
+      "created_at": "2026-06-27T12:00:26Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Tuxliri"
+    },
+    {
+      "id": 3939556856,
+      "number": 909,
+      "state": "closed",
+      "title": "Set default values for gz_spawn_model action arguments",
+      "created_at": "2026-06-26T02:44:05Z",
+      "closed_at": "2026-06-26T10:42:32Z",
+      "merged_at": "2026-06-26T10:42:32Z",
+      "user": "C88-YQ"
+    },
+    {
+      "id": 3851908327,
+      "number": 908,
+      "state": "closed",
+      "title": "Add multi-robot demo",
+      "created_at": "2026-06-12T03:29:05Z",
+      "closed_at": "2026-10-08T05:49:42Z",
+      "merged_at": null,
+      "user": "C88-YQ"
+    },
+    {
+      "id": 3823709642,
+      "number": 907,
+      "state": "closed",
+      "title": "Lyrical: update package build status",
+      "created_at": "2026-06-08T12:56:25Z",
+      "closed_at": "2026-06-24T16:45:38Z",
+      "merged_at": "2026-06-24T16:45:37Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3823698313,
+      "number": 906,
+      "state": "closed",
+      "title": "update package build status",
+      "created_at": "2026-06-08T12:54:38Z",
+      "closed_at": "2026-06-24T16:46:07Z",
+      "merged_at": "2026-06-24T16:46:07Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3811493356,
+      "number": 905,
+      "state": "closed",
+      "title": "Fix bridge params xml parse (backport #903)",
+      "created_at": "2026-06-05T16:48:16Z",
+      "closed_at": "2026-06-05T17:04:24Z",
+      "merged_at": "2026-06-05T17:04:24Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3811492721,
+      "number": 904,
+      "state": "closed",
+      "title": "Fix bridge params xml parse (backport #903)",
+      "created_at": "2026-06-05T16:48:10Z",
+      "closed_at": "2026-06-05T17:04:21Z",
+      "merged_at": "2026-06-05T17:04:21Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3805939573,
+      "number": 903,
+      "state": "closed",
+      "title": "Fix bridge params xml parse",
+      "created_at": "2026-06-04T20:51:33Z",
+      "closed_at": "2026-06-05T16:47:48Z",
+      "merged_at": "2026-06-05T16:47:48Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3805730759,
+      "number": 902,
+      "state": "closed",
+      "title": "Fix bridge_params TypeError (backport #899)",
+      "created_at": "2026-06-04T20:15:51Z",
+      "closed_at": "2026-06-04T20:32:45Z",
+      "merged_at": "2026-06-04T20:32:45Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3805730195,
+      "number": 901,
+      "state": "closed",
+      "title": "Fix bridge_params TypeError (backport #899)",
+      "created_at": "2026-06-04T20:15:45Z",
+      "closed_at": "2026-06-04T20:32:49Z",
+      "merged_at": "2026-06-04T20:32:49Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3805719814,
+      "number": 900,
+      "state": "closed",
+      "title": "Fixed tests failures",
+      "created_at": "2026-06-04T20:13:41Z",
+      "closed_at": "2026-06-05T15:57:19Z",
+      "merged_at": "2026-06-05T15:57:19Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3802739175,
+      "number": 899,
+      "state": "closed",
+      "title": "Fix bridge_params TypeError",
+      "created_at": "2026-06-04T11:46:35Z",
+      "closed_at": "2026-06-04T20:14:33Z",
+      "merged_at": "2026-06-04T20:14:33Z",
+      "user": "JBeck-SRW"
+    },
+    {
+      "id": 3764876961,
+      "number": 898,
+      "state": "closed",
+      "title": "Update possible combinantion with Lyrical (backport #894)",
+      "created_at": "2026-05-28T20:58:18Z",
+      "closed_at": "2026-05-28T21:18:34Z",
+      "merged_at": "2026-05-28T21:18:34Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3764875700,
+      "number": 897,
+      "state": "closed",
+      "title": "Update possible combinantion with Lyrical (backport #894)",
+      "created_at": "2026-05-28T20:58:05Z",
+      "closed_at": "2026-05-28T21:17:33Z",
+      "merged_at": "2026-05-28T21:17:33Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3764873745,
+      "number": 896,
+      "state": "closed",
+      "title": "Update possible combinantion with Lyrical (backport #894)",
+      "created_at": "2026-05-28T20:57:44Z",
+      "closed_at": "2026-05-28T21:18:04Z",
+      "merged_at": "2026-05-28T21:18:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3764871969,
+      "number": 895,
+      "state": "closed",
+      "title": "Update possible combinantion with Lyrical (backport #894)",
+      "created_at": "2026-05-28T20:57:27Z",
+      "closed_at": "2026-05-28T21:07:47Z",
+      "merged_at": "2026-05-28T21:07:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3755441200,
+      "number": 894,
+      "state": "closed",
+      "title": "Update possible combinantion with Lyrical",
+      "created_at": "2026-05-27T13:38:13Z",
+      "closed_at": "2026-05-28T20:56:33Z",
+      "merged_at": "2026-05-28T20:56:33Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3755125126,
+      "number": 893,
+      "state": "closed",
+      "title": "update lyrical CI",
+      "created_at": "2026-05-27T12:41:22Z",
+      "closed_at": "2026-05-28T19:31:10Z",
+      "merged_at": "2026-05-28T19:31:10Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3755061248,
+      "number": 892,
+      "state": "closed",
+      "title": "Added missing headers in convert (backport #888)",
+      "created_at": "2026-05-27T12:30:37Z",
+      "closed_at": "2026-05-27T12:43:37Z",
+      "merged_at": "2026-05-27T12:43:37Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3755059831,
+      "number": 891,
+      "state": "closed",
+      "title": "Added missing headers in convert (backport #888)",
+      "created_at": "2026-05-27T12:30:22Z",
+      "closed_at": "2026-05-27T12:44:57Z",
+      "merged_at": "2026-05-27T12:44:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3755058607,
+      "number": 890,
+      "state": "closed",
+      "title": "Added missing headers in convert (backport #888)",
+      "created_at": "2026-05-27T12:30:12Z",
+      "closed_at": "2026-05-27T12:45:03Z",
+      "merged_at": "2026-05-27T12:45:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3755056960,
+      "number": 889,
+      "state": "closed",
+      "title": "Added missing headers in convert (backport #888)",
+      "created_at": "2026-05-27T12:29:55Z",
+      "closed_at": "2026-05-28T19:52:05Z",
+      "merged_at": "2026-05-28T19:52:05Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3754127143,
+      "number": 888,
+      "state": "closed",
+      "title": "Added missing headers in convert",
+      "created_at": "2026-05-27T09:32:07Z",
+      "closed_at": "2026-05-27T12:09:45Z",
+      "merged_at": "2026-05-27T12:09:45Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3753888075,
+      "number": 887,
+      "state": "closed",
+      "title": "update lyrical CI",
+      "created_at": "2026-05-27T08:51:52Z",
+      "closed_at": "2026-05-27T12:40:39Z",
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 3753290490,
+      "number": 886,
+      "state": "closed",
+      "title": "sensor_msgs bounds fixes (backport #882)",
+      "created_at": "2026-05-27T06:59:47Z",
+      "closed_at": "2026-05-27T08:26:20Z",
+      "merged_at": "2026-05-27T08:26:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3753289040,
+      "number": 885,
+      "state": "closed",
+      "title": "sensor_msgs bounds fixes (backport #882)",
+      "created_at": "2026-05-27T06:59:29Z",
+      "closed_at": "2026-05-27T08:26:12Z",
+      "merged_at": "2026-05-27T08:26:12Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3753287648,
+      "number": 884,
+      "state": "closed",
+      "title": "sensor_msgs bounds fixes (backport #882)",
+      "created_at": "2026-05-27T06:59:12Z",
+      "closed_at": "2026-05-27T08:26:03Z",
+      "merged_at": "2026-05-27T08:26:03Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3751191040,
+      "number": 883,
+      "state": "closed",
+      "title": "Restore rolling CI on Ubuntu 26.04 resolute",
+      "created_at": "2026-05-26T21:51:55Z",
+      "closed_at": "2026-05-27T06:35:05Z",
+      "merged_at": "2026-05-27T06:35:05Z",
+      "user": "caguero"
+    },
+    {
+      "id": 3751135622,
+      "number": 882,
+      "state": "closed",
+      "title": "sensor_msgs bounds fixes",
+      "created_at": "2026-05-26T21:40:03Z",
+      "closed_at": "2026-05-27T06:42:23Z",
+      "merged_at": "2026-05-27T06:42:23Z",
+      "user": "caguero"
+    },
+    {
+      "id": 3637661425,
+      "number": 879,
+      "state": "closed",
+      "title": "ci: install ros-base in ubuntu container",
+      "created_at": "2026-05-06T15:09:25Z",
+      "closed_at": "2026-05-08T21:06:58Z",
+      "merged_at": null,
+      "user": "Exokern"
+    },
+    {
+      "id": 3618970795,
+      "number": 878,
+      "state": "closed",
+      "title": "Fix service-only YAML reload loop in ros_gz_bridge",
+      "created_at": "2026-05-02T23:59:14Z",
+      "closed_at": "2026-07-27T00:13:54Z",
+      "merged_at": null,
+      "user": "Exokern"
+    },
+    {
+      "id": 3547145619,
+      "number": 876,
+      "state": "closed",
+      "title": "Added rosdoc2 documentatation for ros_gz_sim",
+      "created_at": "2026-04-17T19:26:26Z",
+      "closed_at": "2026-05-28T22:36:04Z",
+      "merged_at": "2026-05-28T22:36:04Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3546978566,
+      "number": 875,
+      "state": "open",
+      "title": "Added rosdoc2 documentation for ros_gz_bridge",
+      "created_at": "2026-04-17T18:43:30Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ahcorde"
+    },
+    {
+      "id": 3462100475,
+      "number": 873,
+      "state": "open",
+      "title": "Fix CLI namespace expansion for expand_gz_topic_names",
+      "created_at": "2026-03-29T08:03:50Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "AyushSuri8"
+    },
+    {
+      "id": 3459931044,
+      "number": 872,
+      "state": "open",
+      "title": "Add start_paused option to GzServer",
+      "created_at": "2026-03-28T05:35:32Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "Cnoobmaster69"
+    },
+    {
+      "id": 3458633803,
+      "number": 871,
+      "state": "open",
+      "title": "Migrate ros_gz_bridge documentation to gazebosim/docs per #708",
+      "created_at": "2026-03-27T20:14:24Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "ShubhkarmanSingh7"
+    },
+    {
+      "id": 3449987864,
+      "number": 870,
+      "state": "open",
+      "title": "Bridge DVL messages (backport #789)",
+      "created_at": "2026-03-26T08:58:41Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3449987486,
+      "number": 869,
+      "state": "closed",
+      "title": "Bridge DVL messages (backport #789)",
+      "created_at": "2026-03-26T08:58:36Z",
+      "closed_at": "2026-03-26T09:49:44Z",
+      "merged_at": "2026-03-26T09:49:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3449987126,
+      "number": 868,
+      "state": "closed",
+      "title": "Bridge DVL messages (backport #789)",
+      "created_at": "2026-03-26T08:58:30Z",
+      "closed_at": "2026-03-26T10:24:08Z",
+      "merged_at": "2026-03-26T10:24:08Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3439722995,
+      "number": 867,
+      "state": "closed",
+      "title": "ros_gz_bridge: Allow setting QoS profile from YAML files and launch action.",
+      "created_at": "2026-03-24T14:12:16Z",
+      "closed_at": "2026-03-24T14:52:05Z",
+      "merged_at": "2026-03-24T14:52:05Z",
+      "user": "peci1"
+    },
+    {
+      "id": 3438549706,
+      "number": 866,
+      "state": "closed",
+      "title": "fix(ros_gz_bridge)!: Fixed BridgeConfig initializer args",
+      "created_at": "2026-03-24T10:19:19Z",
+      "closed_at": "2026-03-24T11:28:43Z",
+      "merged_at": "2026-03-24T11:28:42Z",
+      "user": "peci1"
+    },
+    {
+      "id": 3436887149,
+      "number": 865,
+      "state": "closed",
+      "title": "ros_gz_bridge: Allow setting QoS profile from YAML files and launch action.",
+      "created_at": "2026-03-24T01:19:48Z",
+      "closed_at": "2026-03-24T10:52:02Z",
+      "merged_at": "2026-03-24T10:52:02Z",
+      "user": "peci1"
+    },
+    {
+      "id": 3436728146,
+      "number": 864,
+      "state": "closed",
+      "title": " test(ros_gz_bridge): Added tests for per-bridge frame_id setting from launch action.",
+      "created_at": "2026-03-24T00:13:05Z",
+      "closed_at": "2026-03-24T09:46:35Z",
+      "merged_at": "2026-03-24T09:46:35Z",
+      "user": "peci1"
+    },
+    {
+      "id": 3436641537,
+      "number": 863,
+      "state": "closed",
+      "title": " test(ros_gz_bridge): Added tests for per-bridge frame_id setting from launch action.",
+      "created_at": "2026-03-23T23:38:16Z",
+      "closed_at": "2026-03-24T09:45:48Z",
+      "merged_at": "2026-03-24T09:45:48Z",
+      "user": "peci1"
+    },
+    {
+      "id": 3436632884,
+      "number": 862,
+      "state": "closed",
+      "title": "Pass frame_id per-bridge as ROS parameter. (#854)",
+      "created_at": "2026-03-23T23:35:01Z",
+      "closed_at": "2026-03-24T13:01:29Z",
+      "merged_at": null,
+      "user": "peci1"
+    },
+    {
+      "id": 3435432665,
+      "number": 861,
+      "state": "open",
+      "title": "Handle frame id in tfmessage conversions",
+      "created_at": "2026-03-23T18:27:59Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "RobertBlakeAnderson"
+    },
+    {
+      "id": 3431519309,
+      "number": 860,
+      "state": "closed",
+      "title": " test(ros_gz_bridge): Added tests for per-bridge frame_id setting from launch action.",
+      "created_at": "2026-03-22T23:29:56Z",
+      "closed_at": "2026-03-23T09:25:04Z",
+      "merged_at": "2026-03-23T09:25:04Z",
+      "user": "peci1"
+    },
+    {
+      "id": 3431244719,
+      "number": 859,
+      "state": "closed",
+      "title": "Bugfix: `if \"false\"` is always `True` (backport #617)",
+      "created_at": "2026-03-22T19:58:22Z",
+      "closed_at": "2026-03-23T09:24:42Z",
+      "merged_at": "2026-03-23T09:24:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3431114344,
+      "number": 858,
+      "state": "closed",
+      "title": "Pass frame_id per-bridge as ROS parameter. (#854)",
+      "created_at": "2026-03-22T18:29:42Z",
+      "closed_at": "2026-03-23T09:24:02Z",
+      "merged_at": "2026-03-23T09:24:02Z",
+      "user": "peci1"
+    },
+    {
+      "id": 3428269418,
+      "number": 857,
+      "state": "closed",
+      "title": "Automatic topic type resolution for ROS <-> Gazebo bridges",
+      "created_at": "2026-03-21T10:05:35Z",
+      "closed_at": "2026-05-01T13:05:52Z",
+      "merged_at": null,
+      "user": "Karthikeya819"
+    },
+    {
+      "id": 3418844982,
+      "number": 856,
+      "state": "closed",
+      "title": "Pass frame_id per-bridge as ROS parameter. (backport #854)",
+      "created_at": "2026-03-19T08:16:08Z",
+      "closed_at": "2026-05-05T21:07:14Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3418844642,
+      "number": 855,
+      "state": "closed",
+      "title": "Pass frame_id per-bridge as ROS parameter. (backport #854)",
+      "created_at": "2026-03-19T08:16:01Z",
+      "closed_at": "2026-03-23T09:24:08Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3415910342,
+      "number": 854,
+      "state": "closed",
+      "title": "Pass frame_id per-bridge as ROS parameter.",
+      "created_at": "2026-03-18T16:44:13Z",
+      "closed_at": "2026-03-19T08:00:19Z",
+      "merged_at": "2026-03-19T08:00:19Z",
+      "user": "peci1"
+    },
+    {
+      "id": 3395488698,
+      "number": 853,
+      "state": "closed",
+      "title": "Added package build status",
+      "created_at": "2026-03-13T14:41:35Z",
+      "closed_at": "2026-03-13T16:08:20Z",
+      "merged_at": "2026-03-13T16:08:20Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3395181628,
+      "number": 852,
+      "state": "closed",
+      "title": "fix: Node level lazy parameter fix",
+      "created_at": "2026-03-13T13:36:38Z",
+      "closed_at": "2026-03-16T11:54:18Z",
+      "merged_at": "2026-03-16T11:54:18Z",
+      "user": "TannerGilbert"
+    },
+    {
+      "id": 3394730953,
+      "number": 851,
+      "state": "closed",
+      "title": "feat: Added lazy subscribe support for GZ image bridge",
+      "created_at": "2026-03-13T11:56:38Z",
+      "closed_at": "2026-03-18T14:39:00Z",
+      "merged_at": "2026-03-18T14:39:00Z",
+      "user": "TannerGilbert"
+    },
+    {
+      "id": 3394709856,
+      "number": 850,
+      "state": "closed",
+      "title": "ros_gz_bridge improvements",
+      "created_at": "2026-03-13T11:51:34Z",
+      "closed_at": "2026-03-13T14:48:07Z",
+      "merged_at": "2026-03-13T14:48:07Z",
+      "user": "ahcorde"
+    },
     {
       "id": 3307490119,
       "number": 847,
@@ -511,11 +1631,11 @@
     {
       "id": 2686758762,
       "number": 789,
-      "state": "open",
+      "state": "closed",
       "title": "Bridge DVL messages",
       "created_at": "2025-07-22T20:37:11Z",
-      "closed_at": null,
-      "merged_at": null,
+      "closed_at": "2026-03-26T08:57:56Z",
+      "merged_at": "2026-03-26T08:57:56Z",
       "user": "caguero"
     },
     {

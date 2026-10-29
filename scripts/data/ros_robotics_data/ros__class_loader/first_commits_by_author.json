@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:48:01Z",
+    "fetched_at": "2026-09-24T14:52:04Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros",
-    "repo": "class_loader"
+    "repo": "class_loader",
+    "refreshed_at": "2026-09-24T14:52:04Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1612,6 +1614,78 @@
           "raw_url": "https://github.com/ros/class_loader/raw/17b09871b1c886e258fe4e27d79b0519f5af2986/include%2Fclass_loader%2Fclass_loader.h",
           "contents_url": "https://api.github.com/repos/ros/class_loader/contents/include%2Fclass_loader%2Fclass_loader.h?ref=17b09871b1c886e258fe4e27d79b0519f5af2986",
           "patch": "@@ -97,7 +97,7 @@ class ClassLoader\n       boost::mutex::scoped_lock lock(plugin_ref_count_mutex_);\n       plugin_ref_count_ = plugin_ref_count_ + 1;\n \n-      boost::shared_ptr<T> smart_obj(obj, boost::bind(&(ClassLoader::onPluginDeletion<T>), this, _1));\n+      boost::shared_ptr<T> smart_obj(obj, boost::bind(static_cast<void(class_loader::ClassLoader::*)(T*)>(&(ClassLoader::onPluginDeletion<T>)), this, _1));\n       return(smart_obj);\n     }\n "
+        }
+      ]
+    },
+    {
+      "author": "nvcyc",
+      "date": "2026-03-18T17:34:22Z",
+      "sha": "0047511cbd80e307796c3a699d26f4d491425200",
+      "message": "Remove ament_cmake_ros dependency (#226)\n\nThe dependent ament_cmake_ros package transitively pulls in RMW-layer packages which is unnecessarily heavy to class_loader that is supposed to be an independent plugin loading library. This commit removes the ament_cmake_ros dependency and replaces with a plain ament_cmake with an explicit SHARED library type to keep the dependency minimal.\n\nSigned-off-by: CY Chen <cyc@nvidia.com>",
+      "files_changed": 2,
+      "additions": 2,
+      "deletions": 4,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "0eafb8648b94bed39591552346ad115cdf7bcd8b",
+          "filename": "CMakeLists.txt",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 3,
+          "changes": 5,
+          "blob_url": "https://github.com/ros/class_loader/blob/0047511cbd80e307796c3a699d26f4d491425200/CMakeLists.txt",
+          "raw_url": "https://github.com/ros/class_loader/raw/0047511cbd80e307796c3a699d26f4d491425200/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros/class_loader/contents/CMakeLists.txt?ref=0047511cbd80e307796c3a699d26f4d491425200",
+          "patch": "@@ -14,9 +14,8 @@ endif()\n set(CLASS_LOADER_IGNORE_AMENT FALSE CACHE BOOL\n   \"Do not use ament when building this package.\")\n if(NOT CLASS_LOADER_IGNORE_AMENT)\n-  find_package(ament_cmake)\n-  find_package(ament_cmake_ros REQUIRED)\n-  set(explicit_library_type \"\")\n+  find_package(ament_cmake REQUIRED)\n+  set(explicit_library_type \"SHARED\")\n else()\n   set(explicit_library_type \"SHARED\")\n endif()"
+        },
+        {
+          "sha": "84f03dbbec4cb42b9effe707382c1417fb84ac3f",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/ros/class_loader/blob/0047511cbd80e307796c3a699d26f4d491425200/package.xml",
+          "raw_url": "https://github.com/ros/class_loader/raw/0047511cbd80e307796c3a699d26f4d491425200/package.xml",
+          "contents_url": "https://api.github.com/repos/ros/class_loader/contents/package.xml?ref=0047511cbd80e307796c3a699d26f4d491425200",
+          "patch": "@@ -23,7 +23,6 @@\n   <build_depend>libconsole-bridge-dev</build_depend>\n \n   <buildtool_depend>ament_cmake</buildtool_depend>\n-  <buildtool_depend>ament_cmake_ros</buildtool_depend>\n \n   <exec_depend>console_bridge_vendor</exec_depend>\n   <exec_depend>libconsole-bridge-dev</exec_depend>"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-05-08T23:29:02Z",
+      "sha": "bcaae90f6bbf74ebceb80f885f868c4e7d9e367d",
+      "message": "1.3.1\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 2,
+      "additions": 6,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "f717d65baffe2965fa7b31189fc363a475ead35a",
+          "filename": "CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros/class_loader/blob/bcaae90f6bbf74ebceb80f885f868c4e7d9e367d/CHANGELOG.rst",
+          "raw_url": "https://github.com/ros/class_loader/raw/bcaae90f6bbf74ebceb80f885f868c4e7d9e367d/CHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ros/class_loader/contents/CHANGELOG.rst?ref=bcaae90f6bbf74ebceb80f885f868c4e7d9e367d",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package class_loader\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+1.3.1 (2019-05.08)\n+------------------\n+* Using ament_target_dependencies when possible (`#124 <https://github.com/ros/class_loader/issues/124>`_)\n+* Contributors: ivanpauno\n+\n 1.3.0 (2019-04-12)\n ------------------\n * Updated test configuration to check copyright of files where possible. (`#123 <https://github.com/ros/class_loader/issues/123>`_)"
+        },
+        {
+          "sha": "2eb5da90a993ce0631af7fb1f9eef9a940cce060",
+          "filename": "package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros/class_loader/blob/bcaae90f6bbf74ebceb80f885f868c4e7d9e367d/package.xml",
+          "raw_url": "https://github.com/ros/class_loader/raw/bcaae90f6bbf74ebceb80f885f868c4e7d9e367d/package.xml",
+          "contents_url": "https://api.github.com/repos/ros/class_loader/contents/package.xml?ref=bcaae90f6bbf74ebceb80f885f868c4e7d9e367d",
+          "patch": "@@ -1,7 +1,7 @@\n <?xml version=\"1.0\"?>\n <package format=\"2\">\n   <name>class_loader</name>\n-  <version>1.3.0</version>\n+  <version>1.3.1</version>\n   <description>\n     The class_loader package is a ROS-independent package for loading plugins during runtime and the foundation of the higher level ROS \"pluginlib\" library.\n     class_loader utilizes the host operating system's runtime loader to open runtime libraries (e.g. .so/.dll files), introspect the library for exported plugin classes, and allows users to instantiate objects of these exported classes without the explicit declaration (i.e. header file) for those classes."
         }
       ]
     }

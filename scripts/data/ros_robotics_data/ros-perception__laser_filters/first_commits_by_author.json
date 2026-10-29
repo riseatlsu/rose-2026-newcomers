@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T05:17:55Z",
+    "fetched_at": "2026-09-24T14:52:27Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-perception",
-    "repo": "laser_filters"
+    "repo": "laser_filters",
+    "refreshed_at": "2026-09-24T14:52:27Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2980,6 +2982,54 @@
           "raw_url": "https://github.com/ros-perception/laser_filters/raw/abe3e870a6ce128d42020c39ac6adf55e50ae601/src%2Fscan_to_cloud.cpp",
           "contents_url": "https://api.github.com/repos/ros-perception/laser_filters/contents/src%2Fscan_to_cloud.cpp?ref=abe3e870a6ce128d42020c39ac6adf55e50ae601",
           "patch": "@@ -34,7 +34,7 @@\n \n  */\n \n-#include <ros/node.h>\n+#include <ros/ros.h>\n #include <sensor_msgs/PointCloud.h>\n #include <sensor_msgs/LaserScan.h>\n \n@@ -74,27 +74,33 @@ class ScanToCloud\n     double tf_tolerance_;\n     filters::FilterChain<sensor_msgs::PointCloud> cloud_filter_chain_;\n     filters::FilterChain<sensor_msgs::LaserScan> scan_filter_chain_;\n+    ros::Publisher cloud_pub_;\n \n     ////////////////////////////////////////////////////////////////////////////////\n   ScanToCloud () : laser_max_range_ (DBL_MAX), notifier_(NULL), cloud_filter_chain_(\"sensor_msgs::PointCloud\"), scan_filter_chain_(\"sensor_msgs::LaserScan\")\n     {\n       tf_ = new tf::TransformListener() ;\n \n-      ros::Node::instance()->param (\"~filter_window\", window_, 2);\n+      {\n+\tros::NodeHandle nh(\"~\");\n+\tnh.param (\"filter_window\", window_, 2);\n+\t\n+\tnh.param(\"high_fidelity\", high_fidelity_, false);\n+\tnh.param(\"target_frame\", target_frame_, std::string (\"base_link\"));\n+\tnh.param(\"preservative\", preservative_, false);\n+\tnh.param(\"scan_topic\", scan_topic_, std::string(\"tilt_scan\"));\n+\tnh.param(\"cloud_topic\", cloud_topic_, std::string(\"tilt_laser_cloud_filtered\"));\n+\tnh.param(\"laser_max_range\", laser_max_range_, DBL_MAX);\n+\tnh.param(\"notifier_tolerance\", tf_tolerance_, 0.03);\n+      }\n \n-      ros::Node::instance()->param (\"~high_fidelity\", high_fidelity_, false);\n-      ros::Node::instance()->param (\"~target_frame\", target_frame_, std::string (\"base_link\"));\n-      ros::Node::instance()->param (\"~preservative\", preservative_, false);\n-      ros::Node::instance()->param (\"~scan_topic\", scan_topic_, std::string(\"tilt_scan\"));\n-      ros::Node::instance()->param (\"~cloud_topic\", cloud_topic_, std::string(\"tilt_laser_cloud_filtered\"));\n-      ros::Node::instance()->param (\"~laser_max_range\", laser_max_range_, DBL_MAX);\n-      ros::Node::instance()->param (\"~notifier_tolerance\", tf_tolerance_, 0.03);\n+      ros::NodeHandle nh;\n \n-      notifier_ = new tf::MessageNotifier<sensor_msgs::LaserScan>(tf_, ros::Node::instance(), \n-          boost::bind(&ScanToCloud::scanCallback, this, _1), scan_topic_, \"base_link\", 50);\n+      notifier_ = new tf::MessageNotifier<sensor_msgs::LaserScan>(*tf_, boost::bind(&ScanToCloud::scanCallback, this, _1), \n+\t\t\t\t\t\t\t\t  scan_topic_, \"base_link\", 50);\n       notifier_->setTolerance(ros::Duration(tf_tolerance_));\n \n-      ros::Node::instance()->advertise<sensor_msgs::PointCloud> (cloud_topic_, 10);\n+      cloud_pub_ = nh.advertise<sensor_msgs::PointCloud> (cloud_topic_, 10);\n \n       std::string cloud_filter_xml;\n       cloud_filter_chain_.configure(\"~cloud_filters\");\n@@ -220,7 +226,7 @@ class ScanToCloud\n       cloud_filter_chain_.update (filtered_cloud, clear_footprint_cloud);\n \n       // Set timestamp/frameid and publish\n-      ros::Node::instance()->publish (cloud_topic_, clear_footprint_cloud);\n+      cloud_pub_.publish(clear_footprint_cloud);\n     }\n \n } ;\n@@ -229,10 +235,11 @@ class ScanToCloud\n int\n   main (int argc, char** argv)\n {\n-  ros::init (argc, argv);\n-  ros::Node n(\"scan_to_cloud\");\n+  ros::init (argc, argv, \"scan_to_cloud\");\n+  ros::NodeHandle nh;\n   ScanToCloud f;\n-  n.spin ();\n+\n+  ros::spin();\n \n   return (0);\n }"
+        }
+      ]
+    },
+    {
+      "author": "Hugal31",
+      "date": "2026-03-31T14:04:50Z",
+      "sha": "5cceafb002d6eb41fbc3fd56b72d586feab9c8a8",
+      "message": "Enable qos overriding for the output topic",
+      "files_changed": 3,
+      "additions": 11,
+      "deletions": 7,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "b5bf312485255f887ad5376353c0d40310c2743a",
+          "filename": "src/generic_laser_filter_node.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1,
+          "changes": 4,
+          "blob_url": "https://github.com/ros-perception/laser_filters/blob/5cceafb002d6eb41fbc3fd56b72d586feab9c8a8/src%2Fgeneric_laser_filter_node.cpp",
+          "raw_url": "https://github.com/ros-perception/laser_filters/raw/5cceafb002d6eb41fbc3fd56b72d586feab9c8a8/src%2Fgeneric_laser_filter_node.cpp",
+          "contents_url": "https://api.github.com/repos/ros-perception/laser_filters/contents/src%2Fgeneric_laser_filter_node.cpp?ref=5cceafb002d6eb41fbc3fd56b72d586feab9c8a8",
+          "patch": "@@ -89,7 +89,9 @@ class GenericLaserScanFilterNode\n     tf_filter_.setTolerance(0.03s);\n \n     // Advertise output\n-    output_pub_ = nh_->create_publisher<sensor_msgs::msg::LaserScan>(\"output\", 1000);\n+    rclcpp::PublisherOptions pub_options;\n+    pub_options.qos_overriding_options = rclcpp::QosOverridingOptions::with_default_policies();\n+    output_pub_ = nh_->create_publisher<sensor_msgs::msg::LaserScan>(\"output\", 1000, pub_options);\n \n     std::function<void(const sensor_msgs::msg::LaserScan::SharedPtr)> standard_callback =\n       std::bind(&GenericLaserScanFilterNode::foo, this, std::placeholders::_1);"
+        },
+        {
+          "sha": "a608f2dd273e6f514d1100887a6bd781648ad02f",
+          "filename": "src/scan_to_cloud_filter_chain.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 3,
+          "changes": 7,
+          "blob_url": "https://github.com/ros-perception/laser_filters/blob/5cceafb002d6eb41fbc3fd56b72d586feab9c8a8/src%2Fscan_to_cloud_filter_chain.cpp",
+          "raw_url": "https://github.com/ros-perception/laser_filters/raw/5cceafb002d6eb41fbc3fd56b72d586feab9c8a8/src%2Fscan_to_cloud_filter_chain.cpp",
+          "contents_url": "https://api.github.com/repos/ros-perception/laser_filters/contents/src%2Fscan_to_cloud_filter_chain.cpp?ref=5cceafb002d6eb41fbc3fd56b72d586feab9c8a8",
+          "patch": "@@ -88,9 +88,10 @@ ScanToCloudFilterChain::ScanToCloudFilterChain(\n     this->get_node_timers_interface());\n   buffer_.setCreateTimerInterface(timer_interface);\n \n+  rclcpp::PublisherOptions pub_options;\n+  pub_options.qos_overriding_options = rclcpp::QosOverridingOptions::with_default_policies();\n   #ifdef RCLCPP_SUPPORTS_MATCHED_CALLBACKS\n   if (lazy_subscription_) {\n-    rclcpp::PublisherOptions pub_options;\n     pub_options.event_callbacks.matched_callback =\n       [this](rclcpp::MatchedInfo & s)\n       {\n@@ -103,11 +104,11 @@ ScanToCloudFilterChain::ScanToCloudFilterChain(\n     cloud_pub_ = this->create_publisher<sensor_msgs::msg::PointCloud2>(\n       \"cloud_filtered\", 10, pub_options);\n   } else {\n-    cloud_pub_ = this->create_publisher<sensor_msgs::msg::PointCloud2>(\"cloud_filtered\", 10);\n+    cloud_pub_ = this->create_publisher<sensor_msgs::msg::PointCloud2>(\"cloud_filtered\", 10, pub_options);\n     scan_sub_.subscribe(this, \"scan\", rclcpp::SensorDataQoS());\n   }\n   #else\n-  cloud_pub_ = this->create_publisher<sensor_msgs::msg::PointCloud2>(\"cloud_filtered\", 10);\n+  cloud_pub_ = this->create_publisher<sensor_msgs::msg::PointCloud2>(\"cloud_filtered\", 10, pub_options);\n   scan_sub_.subscribe(this, \"scan\", rclcpp::SensorDataQoS());\n   #endif\n "
+        },
+        {
+          "sha": "4157a26468295504568532f90cf8e82b8a31280e",
+          "filename": "src/scan_to_scan_filter_chain.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 3,
+          "changes": 7,
+          "blob_url": "https://github.com/ros-perception/laser_filters/blob/5cceafb002d6eb41fbc3fd56b72d586feab9c8a8/src%2Fscan_to_scan_filter_chain.cpp",
+          "raw_url": "https://github.com/ros-perception/laser_filters/raw/5cceafb002d6eb41fbc3fd56b72d586feab9c8a8/src%2Fscan_to_scan_filter_chain.cpp",
+          "contents_url": "https://api.github.com/repos/ros-perception/laser_filters/contents/src%2Fscan_to_scan_filter_chain.cpp?ref=5cceafb002d6eb41fbc3fd56b72d586feab9c8a8",
+          "patch": "@@ -92,9 +92,10 @@ ScanToScanFilterChain::ScanToScanFilterChain(\n         std::placeholders::_1));\n   }\n \n+  rclcpp::PublisherOptions pub_options;\n+  pub_options.qos_overriding_options = rclcpp::QosOverridingOptions::with_default_policies();\n   #ifdef RCLCPP_SUPPORTS_MATCHED_CALLBACKS\n   if (lazy_subscription_) {\n-    rclcpp::PublisherOptions pub_options;\n     pub_options.event_callbacks.matched_callback =\n       [this](rclcpp::MatchedInfo & s)\n       {\n@@ -108,12 +109,12 @@ ScanToScanFilterChain::ScanToScanFilterChain(\n       \"scan_filtered\", scan_filtered_history_depth_, pub_options);\n   } else {\n     output_pub_ = this->create_publisher<sensor_msgs::msg::LaserScan>(\n-      \"scan_filtered\", scan_filtered_history_depth_);\n+      \"scan_filtered\", scan_filtered_history_depth_, pub_options);\n     scan_sub_.subscribe(this, \"scan\", rclcpp::SensorDataQoS());\n   }\n   #else\n   output_pub_ = this->create_publisher<sensor_msgs::msg::LaserScan>(\n-    \"scan_filtered\", scan_filtered_history_depth_);\n+    \"scan_filtered\", scan_filtered_history_depth_, pub_options);\n   scan_sub_.subscribe(this, \"scan\", rclcpp::SensorDataQoS());\n   #endif\n }"
         }
       ]
     }

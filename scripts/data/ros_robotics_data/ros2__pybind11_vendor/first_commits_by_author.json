@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:05:29Z",
+    "fetched_at": "2026-09-24T14:53:01Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "pybind11_vendor"
+    "repo": "pybind11_vendor",
+    "refreshed_at": "2026-09-24T14:53:01Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -400,6 +402,42 @@
           "raw_url": "https://github.com/ros2/pybind11_vendor/raw/67f385eb28b4767ba74a2b72b2bc5bc4397c6358/CMakeLists.txt",
           "contents_url": "https://api.github.com/repos/ros2/pybind11_vendor/contents/CMakeLists.txt?ref=67f385eb28b4767ba74a2b72b2bc5bc4397c6358",
           "patch": "@@ -47,6 +47,7 @@ macro(build_pybind11)\n     TIMEOUT 600\n     CMAKE_ARGS\n       -DCMAKE_INSTALL_PREFIX=${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}_install\n+      -DPYBIND11_TEST=OFF\n       ${extra_cmake_args}\n   )\n "
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-06-25T17:37:04Z",
+      "sha": "45c3ddfc1413cc0bd65e98d3905dab9a146d73ff",
+      "message": "Create pybind11 vendor package.\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 2,
+      "additions": 91,
+      "deletions": 0,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "0bae5c1a7088209627ff126c18b57c4a149f97ce",
+          "filename": "CMakeLists.txt",
+          "status": "added",
+          "additions": 68,
+          "deletions": 0,
+          "changes": 68,
+          "blob_url": "https://github.com/ros2/pybind11_vendor/blob/45c3ddfc1413cc0bd65e98d3905dab9a146d73ff/CMakeLists.txt",
+          "raw_url": "https://github.com/ros2/pybind11_vendor/raw/45c3ddfc1413cc0bd65e98d3905dab9a146d73ff/CMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/pybind11_vendor/contents/CMakeLists.txt?ref=45c3ddfc1413cc0bd65e98d3905dab9a146d73ff",
+          "patch": "@@ -0,0 +1,68 @@\n+cmake_minimum_required(VERSION 3.5)\n+\n+project(pybind11_vendor)\n+\n+find_package(ament_cmake REQUIRED)\n+\n+macro(build_pybind11)\n+  set(extra_cmake_args)\n+  if(DEFINED CMAKE_BUILD_TYPE)\n+    list(APPEND extra_cmake_args -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE})\n+  endif()\n+  if(DEFINED CMAKE_TOOLCHAIN_FILE)\n+    list(APPEND extra_cmake_args \"-DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE}\")\n+    if(ANDROID)\n+      if(DEFINED ANDROID_ABI)\n+        list(APPEND extra_cmake_args \"-DANDROID_ABI=${ANDROID_ABI}\")\n+      endif()\n+      if(DEFINED ANDROID_CPP_FEATURES)\n+        list(APPEND extra_cmake_args \"-DANDROID_CPP_FEATURES=${ANDROID_CPP_FEATURES}\")\n+      endif()\n+      if(DEFINED ANDROID_FUNCTION_LEVEL_LINKING)\n+        list(APPEND extra_cmake_args \"-DANDROID_FUNCTION_LEVEL_LINKING=${ANDROID_FUNCTION_LEVEL_LINKING}\")\n+      endif()\n+      if(DEFINED ANDROID_NATIVE_API_LEVEL)\n+        list(APPEND extra_cmake_args \"-DANDROID_NATIVE_API_LEVEL=${ANDROID_NATIVE_API_LEVEL}\")\n+      endif()\n+      if(DEFINED ANDROID_NDK)\n+        list(APPEND extra_cmake_args \"-DANDROID_NDK=${ANDROID_NDK}\")\n+      endif()\n+      if(DEFINED ANDROID_STL)\n+        list(APPEND extra_cmake_args \"-DANDROID_STL=${ANDROID_STL}\")\n+      endif()\n+      if(DEFINED ANDROID_TOOLCHAIN_NAME)\n+        list(APPEND extra_cmake_args \"-DANDROID_TOOLCHAIN_NAME=${ANDROID_TOOLCHAIN_NAME}\")\n+      endif()\n+    endif()\n+  else()\n+    list(APPEND extra_cmake_args \"-DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}\")\n+    list(APPEND extra_cmake_args \"-DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}\")\n+  endif()\n+  list(APPEND extra_cmake_args \"-DCMAKE_CXX_FLAGS=${CMAKE_CXX_FLAGS}\")\n+\n+\n+  include(ExternalProject)\n+  ExternalProject_Add(pybind11-2.2.4\n+    URL https://github.com/pybind/pybind11/archive/v2.2.4.tar.gz\n+    URL_MD5 c533a107bc95bd0c5525ff650b11bfa1\n+    TIMEOUT 600\n+    CMAKE_ARGS\n+      -DCMAKE_INSTALL_PREFIX=${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}_install\n+      ${extra_cmake_args}\n+  )\n+\n+  # The external project will install to the build folder, but we'll install that on make install.\n+  install(\n+    DIRECTORY\n+      ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}_install/\n+    DESTINATION\n+      ${CMAKE_INSTALL_PREFIX}\n+    USE_SOURCE_PERMISSIONS\n+  )\n+endmacro()\n+\n+# Currently, always build.\n+# This could be improved with logic to use installed platform packages.\n+build_pybind11()\n+\n+ament_package()"
+        },
+        {
+          "sha": "581df97eef54aa74559a3cf8285a1d71c8b19000",
+          "filename": "package.xml",
+          "status": "added",
+          "additions": 23,
+          "deletions": 0,
+          "changes": 23,
+          "blob_url": "https://github.com/ros2/pybind11_vendor/blob/45c3ddfc1413cc0bd65e98d3905dab9a146d73ff/package.xml",
+          "raw_url": "https://github.com/ros2/pybind11_vendor/raw/45c3ddfc1413cc0bd65e98d3905dab9a146d73ff/package.xml",
+          "contents_url": "https://api.github.com/repos/ros2/pybind11_vendor/contents/package.xml?ref=45c3ddfc1413cc0bd65e98d3905dab9a146d73ff",
+          "patch": "@@ -0,0 +1,23 @@\n+<?xml version=\"1.0\"?>\n+<?xml-model\n+  href=\"http://download.ros.org/schema/package_format2.xsd\"\n+  schematypens=\"http://www.w3.org/2001/XMLSchema\"?>\n+<package format=\"2\">\n+  <name>pybind11_vendor</name>\n+  <version>2.2.4</version>\n+  <description>\n+    Wrapper around pybind11.\n+  </description>\n+  <maintainer email=\"michael@openrobotics.org\">Michael Carroll</maintainer>\n+  <license>Apache License 2.0</license>  <!-- the contents of this package are Apache 2.0 -->\n+  <license>BSD</license>  <!-- pybind11 is BSD -->\n+\n+  <url type=\"website\">https://github.com/pybind/pybind11</url>\n+\n+  <buildtool_depend>ament_cmake</buildtool_depend>\n+\n+  <export>\n+    <build_type>ament_cmake</build_type>\n+  </export>\n+</package>\n+"
         }
       ]
     }

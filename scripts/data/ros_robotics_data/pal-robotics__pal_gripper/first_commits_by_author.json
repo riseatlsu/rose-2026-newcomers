@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:22:34Z",
+    "fetched_at": "2026-09-24T14:50:24Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "pal-robotics",
-    "repo": "pal_gripper"
+    "repo": "pal_gripper",
+    "refreshed_at": "2026-09-24T14:50:24Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -939,6 +941,66 @@
           "raw_url": "https://github.com/pal-robotics/pal_gripper/raw/9c95ff45656c235c8051afdff7ad97d57b40d498/pal_gripper_description%2Furdf%2Fmaterials.urdf.xacro",
           "contents_url": "https://api.github.com/repos/pal-robotics/pal_gripper/contents/pal_gripper_description%2Furdf%2Fmaterials.urdf.xacro?ref=9c95ff45656c235c8051afdff7ad97d57b40d498",
           "patch": "@@ -0,0 +1,44 @@\n+<?xml version=\"1.0\"?>\n+<!--\n+\n+  Copyright (c) 2011-2015, PAL Robotics, S.L.\n+  All rights reserved.\n+\n+  This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivs 3.0 Unported License.\n+  To view a copy of this license, visit http://creativecommons.org/licenses/by-nc-nd/3.0/ or send a letter to\n+  Creative Commons, 444 Castro Street, Suite 900, Mountain View, California, 94041, USA.\n+-->\n+\n+<robot>\n+  <material name=\"Blue\">\n+    <color rgba=\"0.0 0.0 0.8 1.0\"/>\n+  </material>\n+\n+  <material name=\"Green\">\n+    <color rgba=\"0.0 0.8 0.0 1.0\"/>\n+  </material>\n+\n+  <material name=\"Grey\">\n+    <color rgba=\"0.7 0.7 0.7 1.0\"/>\n+  </material>\n+\n+  <material name=\"LightGrey\">\n+    <color rgba=\"0.9 0.9 0.9 1.0\"/>\n+  </material>\n+\n+ <material name=\"DarkGrey\">\n+   <color rgba=\"0.1 0.1 0.1 1.0\"/>\n+ </material>\n+\n+  <material name=\"Red\">\n+    <color rgba=\"0.8 0.0 0.0 1.0\"/>\n+  </material>\n+\n+  <material name=\"White\">\n+    <color rgba=\"1.0 1.0 1.0 1.0\"/>\n+  </material>\n+\n+  <material name=\"Yellow\">\n+    <color rgba=\"0.96 0.88 0.14 1.0\"/>\n+  </material>\n+</robot>"
+        }
+      ]
+    },
+    {
+      "author": "Viviana-Morl",
+      "date": "2026-04-10T09:01:16Z",
+      "sha": "2ad44ff17d1e449ce60627ccfa22bb1809d37d69",
+      "message": "Fixing open loop param",
+      "files_changed": 1,
+      "additions": 11,
+      "deletions": 1,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "80cbcd6304af7e58010471a6f37e808683281e0a",
+          "filename": "pal_gripper_controller_configuration/config/gripper_controller.yaml",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 1,
+          "changes": 12,
+          "blob_url": "https://github.com/pal-robotics/pal_gripper/blob/2ad44ff17d1e449ce60627ccfa22bb1809d37d69/pal_gripper_controller_configuration%2Fconfig%2Fgripper_controller.yaml",
+          "raw_url": "https://github.com/pal-robotics/pal_gripper/raw/2ad44ff17d1e449ce60627ccfa22bb1809d37d69/pal_gripper_controller_configuration%2Fconfig%2Fgripper_controller.yaml",
+          "contents_url": "https://api.github.com/repos/pal-robotics/pal_gripper/contents/pal_gripper_controller_configuration%2Fconfig%2Fgripper_controller.yaml?ref=2ad44ff17d1e449ce60627ccfa22bb1809d37d69",
+          "patch": "@@ -9,8 +9,18 @@ ${EE_SIDE_PREFIX}_controller:\n     state_interfaces:\n       - position\n \n-    open_loop_control: true\n+    gains:\n+      ${EE_SIDE_PREFIX}_right_finger_joint:\n+        p: 0.0\n+        i: 0.0\n+        d: 0.0\n+      ${EE_SIDE_PREFIX}_left_finger_joint:\n+        p: 0.0\n+        i: 0.0\n+        d: 0.0\n \n+    interpolate_from_desired_state: true\n+    \n     constraints:\n       goal_time: 0.6\n       stopped_velocity_tolerance: 5.0"
+        }
+      ]
+    },
+    {
+      "author": "susannamastromauro",
+      "date": "2026-01-21T15:44:42Z",
+      "sha": "23687eeb45c9b3bec8d38fdb49022d6e2acc0f65",
+      "message": "add calibration tool",
+      "files_changed": 2,
+      "additions": 62,
+      "deletions": 9,
+      "commit_type": "other",
+      "files": [
+        {
+          "sha": "268cd159111701b7f9e5363c8aebf80049a9d383",
+          "filename": "pal_gripper_description/robots/gripper_test.urdf.xacro",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 1,
+          "changes": 6,
+          "blob_url": "https://github.com/pal-robotics/pal_gripper/blob/23687eeb45c9b3bec8d38fdb49022d6e2acc0f65/pal_gripper_description%2Frobots%2Fgripper_test.urdf.xacro",
+          "raw_url": "https://github.com/pal-robotics/pal_gripper/raw/23687eeb45c9b3bec8d38fdb49022d6e2acc0f65/pal_gripper_description%2Frobots%2Fgripper_test.urdf.xacro",
+          "contents_url": "https://api.github.com/repos/pal-robotics/pal_gripper/contents/pal_gripper_description%2Frobots%2Fgripper_test.urdf.xacro?ref=23687eeb45c9b3bec8d38fdb49022d6e2acc0f65",
+          "patch": "@@ -16,6 +16,10 @@ limitations under the License.\n  -->\n <robot xmlns:xacro=\"http://ros.org/wiki/xacro\"\n        name=\"pal_gripper\">\n+\n+  <!-- Properties-->\n+  <xacro:property name=\"calibration_tool\" value=\"$(arg calibration_tool)\" />\n+\n   <!--External resources-->\n   <xacro:include filename=\"$(find pal_urdf_utils)/urdf/deg_to_rad.urdf.xacro\" />\n   <xacro:include filename=\"$(find pal_gripper_description)/urdf/gripper.urdf.xacro\" />\n@@ -37,7 +41,7 @@ limitations under the License.\n   <!--Spawn gripper-->\n   <link name=\"base_link\"/>\n \n-  <xacro:pal_gripper parent=\"base_link\" name=\"gripper\">\n+  <xacro:pal_gripper parent=\"base_link\" name=\"gripper\" calibration_tool=\"${calibration_tool}\">\n     <origin xyz=\"0 0 0\" rpy=\"${0 * deg_to_rad} ${-180 * deg_to_rad} 0\" />\n   </xacro:pal_gripper>\n "
+        },
+        {
+          "sha": "dd4da942659642d8dbe8c36e5b5622b2873c9440",
+          "filename": "pal_gripper_description/urdf/gripper.urdf.xacro",
+          "status": "modified",
+          "additions": 57,
+          "deletions": 8,
+          "changes": 65,
+          "blob_url": "https://github.com/pal-robotics/pal_gripper/blob/23687eeb45c9b3bec8d38fdb49022d6e2acc0f65/pal_gripper_description%2Furdf%2Fgripper.urdf.xacro",
+          "raw_url": "https://github.com/pal-robotics/pal_gripper/raw/23687eeb45c9b3bec8d38fdb49022d6e2acc0f65/pal_gripper_description%2Furdf%2Fgripper.urdf.xacro",
+          "contents_url": "https://api.github.com/repos/pal-robotics/pal_gripper/contents/pal_gripper_description%2Furdf%2Fgripper.urdf.xacro?ref=23687eeb45c9b3bec8d38fdb49022d6e2acc0f65",
+          "patch": "@@ -8,7 +8,7 @@\n \n   <xacro:property name=\"gripper_eps\" value=\"0.001\" />\n \n-  <xacro:macro name=\"pal_gripper\" params=\"name parent *origin\">\n+  <xacro:macro name=\"pal_gripper\" params=\"name parent *origin calibration_tool:=False\">\n \n   <link name=\"${name}_tool_link\"/>\n \n@@ -142,13 +142,62 @@\n   </joint>\n \n   <!-- Grasping frame -->\n-  <joint name=\"${name}_grasping_frame_joint\" type=\"fixed\">\n-    <parent link=\"${name}_link\" />\n-    <child link=\"${name}_grasping_frame\" />\n-    <origin xyz=\"0 0 -0.13\" rpy=\"-1.5708 1.5708 0\" />\n-  </joint>\n-  <link name=\"${name}_grasping_frame\"/>\n-\n+  <xacro:if value=\"${calibration_tool}\">\n+    <joint name=\"${name}_grasping_frame_joint\" type=\"fixed\">\n+      <parent link=\"${name}_link\" />\n+      <child link=\"${name}_grasping_frame\" />\n+      <origin xyz=\"0 0 -0.13\" rpy=\"-1.5708 1.5708 0\" />\n+    </joint>\n+\n+    <link name=\"${name}_grasping_frame\">\n+      <inertial>\n+        <mass value=\"0.1\" />\n+        <origin xyz=\"0.21 0 0.0\" rpy=\"0 0 0\" />\n+        <inertia ixx=\"0.000341\" ixy=\"0\" ixz=\"0\" iyy=\"0.000241\" iyz=\"0\" izz=\"0.000101\" />\n+      </inertial>\n+    \n+      <visual>\n+        <origin xyz=\"0.21 0 0.0\" rpy=\"0 0 1.5708\" />\n+        <geometry>\n+          <box size=\"0.01 0.21 0.21\" />\n+        </geometry>\n+        <material name=\"grasp_box_color\">\n+          <color rgba=\"0 0 1 1\" />\n+        </material>\n+      </visual>\n+\n+      <collision>\n+        <origin xyz=\"0.21 0 0.0\" rpy=\"0 0 1.5708\" />\n+        <geometry>\n+          <box size=\"0.01 0.21 0.21\" />\n+        </geometry>\n+      </collision>\n+    </link>\n+\n+    <gazebo reference=\"${name}_grasping_frame\">\n+      <material>Gazebo/Blue</material>\n+      <turnGravityOff>true</turnGravityOff>\n+    </gazebo>\n+      \n+    </xacro:if>\n+\n+    <xacro:unless value=\"${calibration_tool}\">\n+      <joint name=\"${name}_grasping_frame_joint\" type=\"fixed\">\n+        <parent link=\"${name}_link\"/>\n+        <child link=\"${name}_grasping_frame\"/>\n+        <origin xyz=\"0 0 -0.13\" rpy=\"-1.5708 1.5708 0\" />\n+      </joint>\n+      \n+      <link name=\"${name}_grasping_frame\">\n+        <inertial>\n+        <mass value=\"0.1\" />\n+        <origin xyz=\"0.21 0 0.0\" rpy=\"0 0 0\" />\n+        <inertia ixx=\"0.000341\" ixy=\"0\" ixz=\"0\" iyy=\"0.000241\" iyz=\"0\" izz=\"0.000101\" />\n+        </inertial>\n+      </link>\n+      \n+    </xacro:unless>\n+   \n   <xacro:finger_gazebo name=\"${name}_left_finger\"/>\n   <xacro:finger_gazebo name=\"${name}_right_finger\"/>\n "
         }
       ]
     }

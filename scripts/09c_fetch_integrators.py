@@ -95,8 +95,13 @@ def load_repos(csv_path: str) -> list[tuple[str, str]]:
 
 def fetch_gql(query: str, variables: dict):
     time.sleep(REQUEST_SLEEP)
-    r = requests.post(GRAPHQL_URL, headers=HEADERS_GQL,
-                      json={"query": query, "variables": variables})
+    try:
+        r = requests.post(GRAPHQL_URL, headers=HEADERS_GQL,
+                          json={"query": query, "variables": variables},
+                          timeout=30)
+    except requests.RequestException as e:
+        print(f"  [GQL] request failed: {e}")
+        return None
     if r.status_code == 200:
         payload = r.json()
         if "errors" in payload:
@@ -107,8 +112,12 @@ def fetch_gql(query: str, variables: dict):
     return None
 
 
-def fetch_integrators(owner: str, repo: str) -> list[str]:
-    """Return sorted list of unique logins who merged at least one PR."""
+def fetch_integrators(owner: str, repo: str) -> list[str] | None:
+    """Return sorted list of unique logins who merged at least one PR.
+
+    Returns None if any page fails, so a partial list is never saved as if
+    it were complete.
+    """
     integrators: set[str] = set()
     cursor = None
 
@@ -116,9 +125,14 @@ def fetch_integrators(owner: str, repo: str) -> list[str]:
         variables = {"owner": owner, "repo": repo, "cursor": cursor}
         payload = fetch_gql(GQL_MERGED_BY, variables)
         if not payload:
-            break
+            return None
 
-        pr_conn = (payload.get("data") or {}).get("repository", {}).get("pullRequests", {})
+        repository = (payload.get("data") or {}).get("repository")
+        if repository is None:
+            print("  [GQL] repository not found")
+            return None
+
+        pr_conn = repository.get("pullRequests") or {}
         nodes = pr_conn.get("nodes") or []
 
         for node in nodes:
@@ -154,6 +168,7 @@ def main():
         integrators = fetch_integrators(owner, repo)
 
         if integrators is None:
+            print("  [FAIL] not saved; rerun to retry")
             failed += 1
             continue
 

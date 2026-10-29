@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:32:15Z",
+    "fetched_at": "2026-09-24T14:53:29Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-visualization",
-    "repo": "rqt_py_console"
+    "repo": "rqt_py_console",
+    "refreshed_at": "2026-09-24T14:53:29Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -744,6 +746,42 @@
           "raw_url": "https://github.com/ros-visualization/rqt_py_console/raw/53f41650b041961e751c694141fbc78f664a7625/rqt_py_console%2Fsrc%2Frqt_py_console%2Fpy_console_widget.ui",
           "contents_url": "https://api.github.com/repos/ros-visualization/rqt_py_console/contents/rqt_py_console%2Fsrc%2Frqt_py_console%2Fpy_console_widget.ui?ref=53f41650b041961e751c694141fbc78f664a7625",
           "patch": "@@ -0,0 +1,27 @@\n+<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n+<ui version=\"4.0\">\n+ <class>PyConsole</class>\n+ <widget class=\"QWidget\" name=\"PyConsole\">\n+  <property name=\"windowTitle\">\n+   <string>PyConsole</string>\n+  </property>\n+  <layout class=\"QVBoxLayout\" name=\"_2\">\n+   <item>\n+    <layout class=\"QHBoxLayout\" name=\"header_layout\">\n+     <item>\n+      <widget class=\"PyConsoleTextEdit\" name=\"py_console\"/>\n+     </item>\n+    </layout>\n+   </item>\n+  </layout>\n+ </widget>\n+ <customwidgets>\n+  <customwidget>\n+   <class>PyConsoleTextEdit</class>\n+   <extends>QTextEdit</extends>\n+   <header>rqt_py_console.py_console_text_edit</header>\n+  </customwidget>\n+ </customwidgets>\n+ <resources/>\n+ <connections/>\n+</ui>"
+        }
+      ]
+    },
+    {
+      "author": "sloretz",
+      "date": "2026-03-31T12:16:22Z",
+      "sha": "d22f9f4b5cdaa99a340a0e4226c41e27ce679a3a",
+      "message": "Add Qt6 compatibility (#25)\n\nSigned-off-by: Shane Loretz <sloretz@intrinsic.ai>\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>\nCo-authored-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>",
+      "files_changed": 2,
+      "additions": 4,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "166338ac3cd03e2a177d96031f02521000f68ba8",
+          "filename": "src/rqt_py_console/py_console_text_edit.py",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-visualization/rqt_py_console/blob/d22f9f4b5cdaa99a340a0e4226c41e27ce679a3a/src%2Frqt_py_console%2Fpy_console_text_edit.py",
+          "raw_url": "https://github.com/ros-visualization/rqt_py_console/raw/d22f9f4b5cdaa99a340a0e4226c41e27ce679a3a/src%2Frqt_py_console%2Fpy_console_text_edit.py",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt_py_console/contents/src%2Frqt_py_console%2Fpy_console_text_edit.py?ref=d22f9f4b5cdaa99a340a0e4226c41e27ce679a3a",
+          "patch": "@@ -32,13 +32,14 @@\n import sys\n \n from python_qt_binding import QT_BINDING, QT_BINDING_VERSION\n-from python_qt_binding.QtCore import Qt, Signal\n+from python_qt_binding.QtCore import Signal\n+from python_qt_binding.QtGui import QColorConstants\n \n from qt_gui_py_common.console_text_edit import ConsoleTextEdit\n \n \n class PyConsoleTextEdit(ConsoleTextEdit):\n-    _color_stdin = Qt.darkGreen\n+    _color_stdin = QColorConstants.DarkGreen\n     _multi_line_char = ':'\n     _multi_line_indent = '    '\n     _prompt = ('>>> ', '... ')  # prompt for single and multi line"
+        },
+        {
+          "sha": "dd3b4abb6b4cae5cf134fd26dd23179b484f58c2",
+          "filename": "src/rqt_py_console/py_console_widget.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-visualization/rqt_py_console/blob/d22f9f4b5cdaa99a340a0e4226c41e27ce679a3a/src%2Frqt_py_console%2Fpy_console_widget.py",
+          "raw_url": "https://github.com/ros-visualization/rqt_py_console/raw/d22f9f4b5cdaa99a340a0e4226c41e27ce679a3a/src%2Frqt_py_console%2Fpy_console_widget.py",
+          "contents_url": "https://api.github.com/repos/ros-visualization/rqt_py_console/contents/src%2Frqt_py_console%2Fpy_console_widget.py?ref=d22f9f4b5cdaa99a340a0e4226c41e27ce679a3a",
+          "patch": "@@ -55,4 +55,4 @@ def __init__(self, context=None):\n         self.py_console.update_interpreter_locals(my_locals)\n         self.py_console.print_message(\n             'The variable \"context\" is set to the PluginContext of this plugin.')\n-        self.py_console.exit.connect(context.close_plugin)\n+        self.py_console.widget_exit.connect(context.close_plugin)"
         }
       ]
     }

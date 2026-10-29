@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:43:18Z",
+    "fetched_at": "2026-09-24T14:50:50Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros",
-    "repo": "geometry_tutorials"
+    "repo": "geometry_tutorials",
+    "refreshed_at": "2026-09-24T14:50:50Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -1896,6 +1898,90 @@
           "raw_url": "https://github.com/ros/geometry_tutorials/raw/434b2620f93e4b8baa8429f22e3919b23c461ea1/stack.xml",
           "contents_url": "https://api.github.com/repos/ros/geometry_tutorials/contents/stack.xml?ref=434b2620f93e4b8baa8429f22e3919b23c461ea1",
           "patch": "@@ -6,7 +6,8 @@\n   <url>http://ros.org/wiki/geometry_tutorials</url>\n   <depend stack=\"geometry\" /> <!-- tf -->\n   <depend stack=\"joystick_drivers_tutorials\" /> <!-- turtle_teleop -->\n-  <depend stack=\"ros\" /> <!-- rospy, roscpp -->\n+  <depend stack=\"ros\" />\n+  <depend stack=\"ros_comm\" /> <!-- rospy, roscpp -->\n   <depend stack=\"ros_tutorials\" /> <!-- turtlesim -->\n \n </stack>"
+        }
+      ]
+    },
+    {
+      "author": "ppswaroopa",
+      "date": "2026-05-04T13:56:01Z",
+      "sha": "8e677416092ac97606a4a23256c815ba2fe762d4",
+      "message": "Updated deprecated .h headers from tf2_ros (#93)",
+      "files_changed": 6,
+      "additions": 10,
+      "deletions": 10,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "bd056c4d896cc45ebcec62aab8f6111549e6a410",
+          "filename": "turtle_tf2_cpp/src/dynamic_frame_tf2_broadcaster.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros/geometry_tutorials/blob/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Fdynamic_frame_tf2_broadcaster.cpp",
+          "raw_url": "https://github.com/ros/geometry_tutorials/raw/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Fdynamic_frame_tf2_broadcaster.cpp",
+          "contents_url": "https://api.github.com/repos/ros/geometry_tutorials/contents/turtle_tf2_cpp%2Fsrc%2Fdynamic_frame_tf2_broadcaster.cpp?ref=8e677416092ac97606a4a23256c815ba2fe762d4",
+          "patch": "@@ -18,7 +18,7 @@\n \n #include \"geometry_msgs/msg/transform_stamped.hpp\"\n #include \"rclcpp/rclcpp.hpp\"\n-#include \"tf2_ros/transform_broadcaster.h\"\n+#include \"tf2_ros/transform_broadcaster.hpp\"\n \n using namespace std::chrono_literals;\n "
+        },
+        {
+          "sha": "b68f1f34bf97d4587f6983b4032b36cda2f868de",
+          "filename": "turtle_tf2_cpp/src/fixed_frame_tf2_broadcaster.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros/geometry_tutorials/blob/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Ffixed_frame_tf2_broadcaster.cpp",
+          "raw_url": "https://github.com/ros/geometry_tutorials/raw/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Ffixed_frame_tf2_broadcaster.cpp",
+          "contents_url": "https://api.github.com/repos/ros/geometry_tutorials/contents/turtle_tf2_cpp%2Fsrc%2Ffixed_frame_tf2_broadcaster.cpp?ref=8e677416092ac97606a4a23256c815ba2fe762d4",
+          "patch": "@@ -18,7 +18,7 @@\n \n #include \"geometry_msgs/msg/transform_stamped.hpp\"\n #include \"rclcpp/rclcpp.hpp\"\n-#include \"tf2_ros/transform_broadcaster.h\"\n+#include \"tf2_ros/transform_broadcaster.hpp\"\n \n using namespace std::chrono_literals;\n "
+        },
+        {
+          "sha": "bb659f29ac13e394a70346d12a3c051f98b543fc",
+          "filename": "turtle_tf2_cpp/src/static_turtle_tf2_broadcaster.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros/geometry_tutorials/blob/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Fstatic_turtle_tf2_broadcaster.cpp",
+          "raw_url": "https://github.com/ros/geometry_tutorials/raw/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Fstatic_turtle_tf2_broadcaster.cpp",
+          "contents_url": "https://api.github.com/repos/ros/geometry_tutorials/contents/turtle_tf2_cpp%2Fsrc%2Fstatic_turtle_tf2_broadcaster.cpp?ref=8e677416092ac97606a4a23256c815ba2fe762d4",
+          "patch": "@@ -17,7 +17,7 @@\n #include \"geometry_msgs/msg/transform_stamped.hpp\"\n #include \"rclcpp/rclcpp.hpp\"\n #include \"tf2/LinearMath/Quaternion.hpp\"\n-#include \"tf2_ros/static_transform_broadcaster.h\"\n+#include \"tf2_ros/static_transform_broadcaster.hpp\"\n \n class StaticFramePublisher : public rclcpp::Node\n {"
+        },
+        {
+          "sha": "bacfbcf77762db6859c133c5006f4d6e1eb1b001",
+          "filename": "turtle_tf2_cpp/src/turtle_tf2_broadcaster.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros/geometry_tutorials/blob/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Fturtle_tf2_broadcaster.cpp",
+          "raw_url": "https://github.com/ros/geometry_tutorials/raw/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Fturtle_tf2_broadcaster.cpp",
+          "contents_url": "https://api.github.com/repos/ros/geometry_tutorials/contents/turtle_tf2_cpp%2Fsrc%2Fturtle_tf2_broadcaster.cpp?ref=8e677416092ac97606a4a23256c815ba2fe762d4",
+          "patch": "@@ -20,7 +20,7 @@\n #include \"geometry_msgs/msg/transform_stamped.hpp\"\n #include \"rclcpp/rclcpp.hpp\"\n #include \"tf2/LinearMath/Quaternion.hpp\"\n-#include \"tf2_ros/transform_broadcaster.h\"\n+#include \"tf2_ros/transform_broadcaster.hpp\"\n #include \"turtlesim_msgs/msg/pose.hpp\"\n \n class FramePublisher : public rclcpp::Node"
+        },
+        {
+          "sha": "264b41b406853ea3dd02bbf19476fa2022004a14",
+          "filename": "turtle_tf2_cpp/src/turtle_tf2_listener.cpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros/geometry_tutorials/blob/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Fturtle_tf2_listener.cpp",
+          "raw_url": "https://github.com/ros/geometry_tutorials/raw/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Fturtle_tf2_listener.cpp",
+          "contents_url": "https://api.github.com/repos/ros/geometry_tutorials/contents/turtle_tf2_cpp%2Fsrc%2Fturtle_tf2_listener.cpp?ref=8e677416092ac97606a4a23256c815ba2fe762d4",
+          "patch": "@@ -21,8 +21,8 @@\n #include \"geometry_msgs/msg/twist.hpp\"\n #include \"rclcpp/rclcpp.hpp\"\n #include \"tf2/exceptions.hpp\"\n-#include \"tf2_ros/transform_listener.h\"\n-#include \"tf2_ros/buffer.h\"\n+#include \"tf2_ros/transform_listener.hpp\"\n+#include \"tf2_ros/buffer.hpp\"\n #include \"turtlesim_msgs/srv/spawn.hpp\"\n \n using namespace std::chrono_literals;"
+        },
+        {
+          "sha": "fab2926110263043861d7d54ffac6c943fb7eb35",
+          "filename": "turtle_tf2_cpp/src/turtle_tf2_message_filter.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4,
+          "changes": 8,
+          "blob_url": "https://github.com/ros/geometry_tutorials/blob/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Fturtle_tf2_message_filter.cpp",
+          "raw_url": "https://github.com/ros/geometry_tutorials/raw/8e677416092ac97606a4a23256c815ba2fe762d4/turtle_tf2_cpp%2Fsrc%2Fturtle_tf2_message_filter.cpp",
+          "contents_url": "https://api.github.com/repos/ros/geometry_tutorials/contents/turtle_tf2_cpp%2Fsrc%2Fturtle_tf2_message_filter.cpp?ref=8e677416092ac97606a4a23256c815ba2fe762d4",
+          "patch": "@@ -19,10 +19,10 @@\n #include \"geometry_msgs/msg/point_stamped.hpp\"\n #include \"message_filters/subscriber.hpp\"\n #include \"rclcpp/rclcpp.hpp\"\n-#include \"tf2_ros/buffer.h\"\n-#include \"tf2_ros/create_timer_ros.h\"\n-#include \"tf2_ros/message_filter.h\"\n-#include \"tf2_ros/transform_listener.h\"\n+#include \"tf2_ros/buffer.hpp\"\n+#include \"tf2_ros/create_timer_ros.hpp\"\n+#include \"tf2_ros/message_filter.hpp\"\n+#include \"tf2_ros/transform_listener.hpp\"\n #ifdef TF2_CPP_HEADERS\n   #include \"tf2_geometry_msgs/tf2_geometry_msgs.hpp\"\n #else"
         }
       ]
     }

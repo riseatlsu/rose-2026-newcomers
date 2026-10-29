@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:13:18Z",
+    "fetched_at": "2026-09-24T14:51:17Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ament",
-    "repo": "googletest"
+    "repo": "googletest",
+    "refreshed_at": "2026-09-24T14:51:17Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -22464,6 +22466,42 @@
           "raw_url": "https://github.com/ament/googletest/raw/0bbdb14f74f70d0e1b50f5510a61d98d8e82bd2e/xcode%2Fgtest.xcodeproj%2Fproject.pbxproj",
           "contents_url": "https://api.github.com/repos/ament/googletest/contents/xcode%2Fgtest.xcodeproj%2Fproject.pbxproj?ref=0bbdb14f74f70d0e1b50f5510a61d98d8e82bd2e",
           "patch": "@@ -25,6 +25,8 @@\n \t\t22A865FD0E70A35700F7AE6E /* gtest-typed-test.cc in Sources */ = {isa = PBXBuildFile; fileRef = 22A865FC0E70A35700F7AE6E /* gtest-typed-test.cc */; };\n \t\t22A866080E70A39900F7AE6E /* gtest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8D07F2C80486CC7A007CD1D0 /* gtest.framework */; };\n \t\t22A866190E70A41000F7AE6E /* sample6_unittest.cc in Sources */ = {isa = PBXBuildFile; fileRef = 22A866180E70A41000F7AE6E /* sample6_unittest.cc */; };\n+\t\t3BF6F2A00E79B5AD000F2EEE /* gtest-type-util.h in Copy Headers Internal */ = {isa = PBXBuildFile; fileRef = 3BF6F29F0E79B5AD000F2EEE /* gtest-type-util.h */; };\n+\t\t3BF6F2A50E79B616000F2EEE /* gtest-typed-test.h in Headers */ = {isa = PBXBuildFile; fileRef = 3BF6F2A40E79B616000F2EEE /* gtest-typed-test.h */; settings = {ATTRIBUTES = (Public, ); }; };\n \t\t404884380E2F799B00CF7658 /* gtest-death-test.h in Headers */ = {isa = PBXBuildFile; fileRef = 404883DB0E2F799B00CF7658 /* gtest-death-test.h */; settings = {ATTRIBUTES = (Public, ); }; };\n \t\t404884390E2F799B00CF7658 /* gtest-message.h in Headers */ = {isa = PBXBuildFile; fileRef = 404883DC0E2F799B00CF7658 /* gtest-message.h */; settings = {ATTRIBUTES = (Public, ); }; };\n \t\t4048843A0E2F799B00CF7658 /* gtest-spi.h in Headers */ = {isa = PBXBuildFile; fileRef = 404883DD0E2F799B00CF7658 /* gtest-spi.h */; settings = {ATTRIBUTES = (Public, ); }; };\n@@ -125,6 +127,7 @@\n \t\t\t\t404884A20E2F7BE600CF7658 /* gtest-internal.h in Copy Headers Internal */,\n \t\t\t\t404884A30E2F7BE600CF7658 /* gtest-port.h in Copy Headers Internal */,\n \t\t\t\t404884A40E2F7BE600CF7658 /* gtest-string.h in Copy Headers Internal */,\n+\t\t\t\t3BF6F2A00E79B5AD000F2EEE /* gtest-type-util.h in Copy Headers Internal */,\n \t\t\t);\n \t\t\tname = \"Copy Headers Internal\";\n \t\t\trunOnlyForDeploymentPostprocessing = 0;\n@@ -135,6 +138,8 @@\n \t\t22A865FC0E70A35700F7AE6E /* gtest-typed-test.cc */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = \"gtest-typed-test.cc\"; sourceTree = \"<group>\"; };\n \t\t22A8660C0E70A39900F7AE6E /* sample6 */ = {isa = PBXFileReference; explicitFileType = \"compiled.mach-o.executable\"; includeInIndex = 0; path = sample6; sourceTree = BUILT_PRODUCTS_DIR; };\n \t\t22A866180E70A41000F7AE6E /* sample6_unittest.cc */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = sample6_unittest.cc; sourceTree = \"<group>\"; };\n+\t\t3BF6F29F0E79B5AD000F2EEE /* gtest-type-util.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = \"gtest-type-util.h\"; sourceTree = \"<group>\"; };\n+\t\t3BF6F2A40E79B616000F2EEE /* gtest-typed-test.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = \"gtest-typed-test.h\"; sourceTree = \"<group>\"; };\n \t\t403EE37C0E377822004BD1E2 /* versiongenerate.py */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.script.python; path = versiongenerate.py; sourceTree = \"<group>\"; };\n \t\t404883DB0E2F799B00CF7658 /* gtest-death-test.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = \"gtest-death-test.h\"; sourceTree = \"<group>\"; };\n \t\t404883DC0E2F799B00CF7658 /* gtest-message.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = \"gtest-message.h\"; sourceTree = \"<group>\"; };\n@@ -169,7 +174,7 @@\n \t\t404884A90E2F7CD900CF7658 /* CHANGES */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = CHANGES; path = ../CHANGES; sourceTree = SOURCE_ROOT; };\n \t\t404884AA0E2F7CD900CF7658 /* CONTRIBUTORS */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = CONTRIBUTORS; path = ../CONTRIBUTORS; sourceTree = SOURCE_ROOT; };\n \t\t404884AB0E2F7CD900CF7658 /* COPYING */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = COPYING; path = ../COPYING; sourceTree = SOURCE_ROOT; };\n-\t\t404885930E2F814C00CF7658 /* sample1 */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = \"compiled.mach-o.executable\"; path = sample1; sourceTree = BUILT_PRODUCTS_DIR; };\n+\t\t404885930E2F814C00CF7658 /* sample1 */ = {isa = PBXFileReference; explicitFileType = \"compiled.mach-o.executable\"; includeInIndex = 0; path = sample1; sourceTree = BUILT_PRODUCTS_DIR; };\n \t\t404885BB0E2F82BA00CF7658 /* sample2 */ = {isa = PBXFileReference; explicitFileType = \"compiled.mach-o.executable\"; includeInIndex = 0; path = sample2; sourceTree = BUILT_PRODUCTS_DIR; };\n \t\t404885DF0E2F832A00CF7658 /* sample3 */ = {isa = PBXFileReference; explicitFileType = \"compiled.mach-o.executable\"; includeInIndex = 0; path = sample3; sourceTree = BUILT_PRODUCTS_DIR; };\n \t\t404885EC0E2F833000CF7658 /* sample4 */ = {isa = PBXFileReference; explicitFileType = \"compiled.mach-o.executable\"; includeInIndex = 0; path = sample4; sourceTree = BUILT_PRODUCTS_DIR; };\n@@ -178,7 +183,7 @@\n \t\t40D4CDF20E30E07400294801 /* FrameworkTarget.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = FrameworkTarget.xcconfig; sourceTree = \"<group>\"; };\n \t\t40D4CDF30E30E07400294801 /* General.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = General.xcconfig; sourceTree = \"<group>\"; };\n \t\t40D4CDF40E30E07400294801 /* ReleaseProject.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = ReleaseProject.xcconfig; sourceTree = \"<group>\"; };\n-\t\t40D4CF510E30F5E200294801 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = Info.plist; sourceTree = \"<group>\"; };\n+\t\t40D4CF510E30F5E200294801 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = \"<group>\"; };\n \t\t8D07F2C80486CC7A007CD1D0 /* gtest.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = gtest.framework; sourceTree = BUILT_PRODUCTS_DIR; };\n /* End PBXFileReference section */\n \n@@ -308,6 +313,7 @@\n \t\t\t\t404883DF0E2F799B00CF7658 /* gtest_pred_impl.h */,\n \t\t\t\t404883E00E2F799B00CF7658 /* gtest_prod.h */,\n \t\t\t\t404883E10E2F799B00CF7658 /* internal */,\n+\t\t\t\t3BF6F2A40E79B616000F2EEE /* gtest-typed-test.h */,\n \t\t\t);\n \t\t\tpath = gtest;\n \t\t\tsourceTree = \"<group>\";\n@@ -320,6 +326,7 @@\n \t\t\t\t404883E40E2F799B00CF7658 /* gtest-internal.h */,\n \t\t\t\t404883E50E2F799B00CF7658 /* gtest-port.h */,\n \t\t\t\t404883E60E2F799B00CF7658 /* gtest-string.h */,\n+\t\t\t\t3BF6F29F0E79B5AD000F2EEE /* gtest-type-util.h */,\n \t\t\t);\n \t\t\tpath = internal;\n \t\t\tsourceTree = \"<group>\";\n@@ -388,6 +395,7 @@\n \t\t\tfiles = (\n \t\t\t\t404884380E2F799B00CF7658 /* gtest-death-test.h in Headers */,\n \t\t\t\t404884390E2F799B00CF7658 /* gtest-message.h in Headers */,\n+\t\t\t\t3BF6F2A50E79B616000F2EEE /* gtest-typed-test.h in Headers */,\n \t\t\t\t4048843A0E2F799B00CF7658 /* gtest-spi.h in Headers */,\n \t\t\t\t4048843B0E2F799B00CF7658 /* gtest.h in Headers */,\n \t\t\t\t4048843C0E2F799B00CF7658 /* gtest_pred_impl.h in Headers */,"
+        }
+      ]
+    },
+    {
+      "author": "ahcorde",
+      "date": "2026-04-08T11:06:57Z",
+      "sha": "41d3d1ba9f6ad5fd8955467f47f8748a70236b62",
+      "message": "Changelog\n\nSigned-off-by: Alejandro Hernandez Cordero <ahcorde@gmail.com>",
+      "files_changed": 2,
+      "additions": 10,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "ccf4ad329217d0aba8d47bf04ff99dd429220eff",
+          "filename": "googlemock/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ament/googletest/blob/41d3d1ba9f6ad5fd8955467f47f8748a70236b62/googlemock%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ament/googletest/raw/41d3d1ba9f6ad5fd8955467f47f8748a70236b62/googlemock%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ament/googletest/contents/googlemock%2FCHANGELOG.rst?ref=41d3d1ba9f6ad5fd8955467f47f8748a70236b62",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package gmock_vendor\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+1.16.01 (2026-04-08)\n+--------------------\n+* Deprecate gtest_vendor and gmock_vendor (`#41 <https://github.com/ament/googletest/issues/41>`_)\n+* Contributors: Shane Loretz\n+\n 1.16.0 (2025-04-24)\n -------------------\n "
+        },
+        {
+          "sha": "e1037a150418daedd195cdf52028094b564b6f85",
+          "filename": "googletest/CHANGELOG.rst",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ament/googletest/blob/41d3d1ba9f6ad5fd8955467f47f8748a70236b62/googletest%2FCHANGELOG.rst",
+          "raw_url": "https://github.com/ament/googletest/raw/41d3d1ba9f6ad5fd8955467f47f8748a70236b62/googletest%2FCHANGELOG.rst",
+          "contents_url": "https://api.github.com/repos/ament/googletest/contents/googletest%2FCHANGELOG.rst?ref=41d3d1ba9f6ad5fd8955467f47f8748a70236b62",
+          "patch": "@@ -2,6 +2,11 @@\n Changelog for package gtest_vendor\n ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n \n+1.16.01 (2026-04-08)\n+--------------------\n+* Deprecate gtest_vendor and gmock_vendor (`#41 <https://github.com/ament/googletest/issues/41>`_)\n+* Contributors: Shane Loretz\n+\n 1.16.0 (2025-04-24)\n -------------------\n "
         }
       ]
     }

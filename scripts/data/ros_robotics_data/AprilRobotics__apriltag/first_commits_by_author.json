@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T04:38:53Z",
+    "fetched_at": "2026-09-24T14:51:54Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "AprilRobotics",
-    "repo": "apriltag"
+    "repo": "apriltag",
+    "refreshed_at": "2026-09-24T14:51:54Z",
+    "refresh_note": "incrementally added 5 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -3382,6 +3384,162 @@
           "raw_url": "https://github.com/AprilRobotics/apriltag/raw/2a0e3ac9edad394fe98858e326a3feda8649c2c1/apriltag.c",
           "contents_url": "https://api.github.com/repos/AprilRobotics/apriltag/contents/apriltag.c?ref=2a0e3ac9edad394fe98858e326a3feda8649c2c1",
           "patch": "@@ -900,7 +900,7 @@ static void quad_decode_task(void *_u)\n                 det->hamming = entry.hamming;\n                 det->decision_margin = decision_margin;\n \n-                double theta = -entry.rotation * M_PI / 2.0;\n+                double theta = entry.rotation * M_PI / 2.0;\n                 double c = cos(theta), s = sin(theta);\n \n                 // Fix the rotation of our homography to properly orient the tag"
+        }
+      ]
+    },
+    {
+      "author": "bharatjoshi-dex",
+      "date": "2026-04-21T17:37:42Z",
+      "sha": "8a5657a8b9f417c5a55205e1c524511e525ae350",
+      "message": "Fix data race in unionfind_get_representative using relaxed atomics\n\nMultiple worker threads call unionfind_get_representative concurrently\nduring do_gradient_clusters. The path-halving writes race with reads\nfrom other threads, triggering ThreadSanitizer warnings. Use relaxed\natomic loads/stores to make these accesses TSan-clean. On x86, relaxed\natomics compile to plain mov instructions with zero performance cost.\n\nFalls back to plain loads/stores on MSVC which lacks TSan support.",
+      "files_changed": 1,
+      "additions": 23,
+      "deletions": 5,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "2b298eea6f1b955aa38a6fe298c856ada2cc6d98",
+          "filename": "common/unionfind.h",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 5,
+          "changes": 28,
+          "blob_url": "https://github.com/AprilRobotics/apriltag/blob/8a5657a8b9f417c5a55205e1c524511e525ae350/common%2Funionfind.h",
+          "raw_url": "https://github.com/AprilRobotics/apriltag/raw/8a5657a8b9f417c5a55205e1c524511e525ae350/common%2Funionfind.h",
+          "contents_url": "https://api.github.com/repos/AprilRobotics/apriltag/contents/common%2Funionfind.h?ref=8a5657a8b9f417c5a55205e1c524511e525ae350",
+          "patch": "@@ -49,6 +49,24 @@ struct unionfind\n     struct unionfind_node *data;\n };\n \n+static inline uint32_t uf_load_parent(unionfind_t *uf, uint32_t id)\n+{\n+#if defined(__GNUC__) || defined(__clang__)\n+    return __atomic_load_n(&uf->data[id].parent, __ATOMIC_RELAXED);\n+#else\n+    return uf->data[id].parent;\n+#endif\n+}\n+\n+static inline void uf_store_parent(unionfind_t *uf, uint32_t id, uint32_t val)\n+{\n+#if defined(__GNUC__) || defined(__clang__)\n+    __atomic_store_n(&uf->data[id].parent, val, __ATOMIC_RELAXED);\n+#else\n+    uf->data[id].parent = val;\n+#endif\n+}\n+\n static inline unionfind_t *unionfind_create(uint32_t maxid)\n {\n     unionfind_t *uf = (unionfind_t*) calloc(1, sizeof(unionfind_t));\n@@ -89,15 +107,15 @@ static inline uint32_t unionfind_get_representative(unionfind_t *uf, uint32_t id\n static inline uint32_t unionfind_get_representative(unionfind_t *uf, uint32_t id)\n {\n     // unititialized node, so set to self\n-    if (uf->data[id].parent == 0xffffffff) {\n-        uf->data[id].parent = id;\n+    if (uf_load_parent(uf, id) == 0xffffffff) {\n+        uf_store_parent(uf, id, id);\n         return id;\n     }\n \n     // Path halving: make every node point to its grandparent (single pass)\n-    while (uf->data[id].parent != id) {\n-        uf->data[id].parent = uf->data[uf->data[id].parent].parent;\n-        id = uf->data[id].parent;\n+    while (uf_load_parent(uf, id) != id) {\n+        uf_store_parent(uf, id, uf_load_parent(uf, uf_load_parent(uf, id)));\n+        id = uf_load_parent(uf, id);\n     }\n \n     return id;"
+        }
+      ]
+    },
+    {
+      "author": "iabdalkader",
+      "date": "2026-03-21T10:38:28Z",
+      "sha": "ee7030131395b3a0e7e83edcf226eede09772966",
+      "message": "Optimize unionfind cache locality.\n\nThis patch interleaves node parent and size to improve cache locality.\nWith this, accessing parent[i] and size[i] hits the same cache line\ninstead of arrays that are MBs apart arrays.\n\nSigned-off-by: iabdalkader <i.abdalkader@gmail.com>",
+      "files_changed": 1,
+      "additions": 29,
+      "deletions": 24,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "7957d4c3f1e3ee2ea9941183d46f4e7210be01dd",
+          "filename": "common/unionfind.h",
+          "status": "modified",
+          "additions": 29,
+          "deletions": 24,
+          "changes": 53,
+          "blob_url": "https://github.com/AprilRobotics/apriltag/blob/ee7030131395b3a0e7e83edcf226eede09772966/common%2Funionfind.h",
+          "raw_url": "https://github.com/AprilRobotics/apriltag/raw/ee7030131395b3a0e7e83edcf226eede09772966/common%2Funionfind.h",
+          "contents_url": "https://api.github.com/repos/AprilRobotics/apriltag/contents/common%2Funionfind.h?ref=ee7030131395b3a0e7e83edcf226eede09772966",
+          "patch": "@@ -33,31 +33,37 @@ either expressed or implied, of the Regents of The University of Michigan.\n \n typedef struct unionfind unionfind_t;\n \n-struct unionfind\n+// Interleave node parent and size to improve cache locality.\n+// Accessing parent[i] and size[i] hits the same cache line.\n+struct unionfind_node\n {\n-    uint32_t maxid;\n-\n     // Parent node for each. Initialized to 0xffffffff\n-    uint32_t *parent;\n-\n+    uint32_t parent;\n     // The size of the tree excluding the root\n-    uint32_t *size;\n+    uint32_t size;\n+};\n+\n+struct unionfind\n+{\n+    uint32_t maxid;\n+    struct unionfind_node *data;\n };\n \n static inline unionfind_t *unionfind_create(uint32_t maxid)\n {\n     unionfind_t *uf = (unionfind_t*) calloc(1, sizeof(unionfind_t));\n     uf->maxid = maxid;\n-    uf->parent = (uint32_t *) malloc((maxid+1) * sizeof(uint32_t) * 2);\n-    memset(uf->parent, 0xff, (maxid+1) * sizeof(uint32_t));\n-    uf->size = uf->parent + (maxid+1);\n-    memset(uf->size, 0, (maxid+1) * sizeof(uint32_t));\n+    uf->data = (struct unionfind_node *) malloc((maxid+1) * sizeof(struct unionfind_node));\n+    for (uint32_t i = 0; i <= maxid; i++) {\n+        uf->data[i].parent = 0xffffffff;\n+        uf->data[i].size = 0;\n+    }\n     return uf;\n }\n \n static inline void unionfind_destroy(unionfind_t *uf)\n {\n-    free(uf->parent);\n+    free(uf->data);\n     free(uf);\n }\n \n@@ -83,16 +89,15 @@ static inline uint32_t unionfind_get_representative(unionfind_t *uf, uint32_t id\n static inline uint32_t unionfind_get_representative(unionfind_t *uf, uint32_t id)\n {\n     // unititialized node, so set to self\n-    if (uf->parent[id] == 0xffffffff) {\n-        uf->parent[id] = id;\n+    if (uf->data[id].parent == 0xffffffff) {\n+        uf->data[id].parent = id;\n         return id;\n     }\n \n     // Path halving: make every node point to its grandparent (single pass)\n-    // This is simpler and faster than full path compression while still effective\n-    while (uf->parent[id] != id) {\n-        uf->parent[id] = uf->parent[uf->parent[id]];  // Point to grandparent\n-        id = uf->parent[id];  // Move to grandparent\n+    while (uf->data[id].parent != id) {\n+        uf->data[id].parent = uf->data[uf->data[id].parent].parent;\n+        id = uf->data[id].parent;\n     }\n \n     return id;\n@@ -101,7 +106,7 @@ static inline uint32_t unionfind_get_representative(unionfind_t *uf, uint32_t id\n static inline uint32_t unionfind_get_set_size(unionfind_t *uf, uint32_t id)\n {\n     uint32_t repid = unionfind_get_representative(uf, id);\n-    return uf->size[repid] + 1;\n+    return uf->data[repid].size + 1;\n }\n \n static inline uint32_t unionfind_connect(unionfind_t *uf, uint32_t aid, uint32_t bid)\n@@ -119,21 +124,21 @@ static inline uint32_t unionfind_connect(unionfind_t *uf, uint32_t aid, uint32_t\n     // for rank.  In my testing, it's often *faster* to use size than\n     // rank, perhaps because the rank of the tree isn't that critical\n     // if there are very few nodes in it.\n-    uint32_t asize = uf->size[aroot] + 1;\n-    uint32_t bsize = uf->size[broot] + 1;\n+    uint32_t asize = uf->data[aroot].size + 1;\n+    uint32_t bsize = uf->data[broot].size + 1;\n \n     // optimization idea: We could shortcut some or all of the tree\n     // that is grafted onto the other tree. Pro: those nodes were just\n     // read and so are probably in cache. Con: it might end up being\n     // wasted effort -- the tree might be grafted onto another tree in\n     // a moment!\n     if (asize > bsize) {\n-        uf->parent[broot] = aroot;\n-        uf->size[aroot] += bsize;\n+        uf->data[broot].parent = aroot;\n+        uf->data[aroot].size += bsize;\n         return aroot;\n     } else {\n-        uf->parent[aroot] = broot;\n-        uf->size[broot] += asize;\n+        uf->data[aroot].parent = broot;\n+        uf->data[broot].size += asize;\n         return broot;\n     }\n }"
+        }
+      ]
+    },
+    {
+      "author": "lleoliang",
+      "date": "2026-04-06T14:53:03Z",
+      "sha": "dacee727993c044d8d4c2815549a567cfa8b8948",
+      "message": "docs: improve apriltag_detector_detect comment",
+      "files_changed": 1,
+      "additions": 11,
+      "deletions": 4,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "39ef282f6a0118e9056f4f279c9d2df5d78a2776",
+          "filename": "apriltag.h",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 4,
+          "changes": 15,
+          "blob_url": "https://github.com/AprilRobotics/apriltag/blob/dacee727993c044d8d4c2815549a567cfa8b8948/apriltag.h",
+          "raw_url": "https://github.com/AprilRobotics/apriltag/raw/dacee727993c044d8d4c2815549a567cfa8b8948/apriltag.h",
+          "contents_url": "https://api.github.com/repos/AprilRobotics/apriltag/contents/apriltag.h?ref=dacee727993c044d8d4c2815549a567cfa8b8948",
+          "patch": "@@ -255,10 +255,17 @@ void apriltag_detector_clear_families(apriltag_detector_t *td);\n // apriltag_family_t used to initialize it.)\n void apriltag_detector_destroy(apriltag_detector_t *td);\n \n-// Detect tags from an image and return an array of\n-// apriltag_detection_t*. You can use apriltag_detections_destroy to\n-// free the array and the detections it contains, or call\n-// _detection_destroy and zarray_destroy yourself.\n+// Detect tags in a grayscale 8-bit image.\n+//\n+// Parameters:\n+//   td      - A configured detector\n+//   im_orig - A grayscale 8-bit image to search. \n+//\n+// Returns a zarray_t* containing apriltag_detection_t* pointers, one per\n+// detected tag. The array may be empty but is never NULL. The caller is\n+// responsible for freeing the result: use apriltag_detections_destroy() to\n+// free both the array and all detections, or call apriltag_detection_destroy()\n+// on each element then zarray_destroy() separately.\n zarray_t *apriltag_detector_detect(apriltag_detector_t *td, image_u8_t *im_orig);\n \n // Call this method on each of the tags returned by apriltag_detector_detect"
+        }
+      ]
+    },
+    {
+      "author": "fspindle",
+      "date": "2026-03-05T10:24:41Z",
+      "sha": "57918a2380308e35554cde7f761e79c84ff5a349",
+      "message": "Add copy utilities for apriltag_detection_t and apriltag_detector_t\n\n- Add apriltag_detection_copy() and apriltag_detections_copy() to deep copy\n  detection results including the matd_t* H homography matrix.\n- Add apriltag_detector_copy() to clone detector configuration by copying\n  all scalar fields and reinitializing pointer fields (tag_families, tp, wp)\n  to independent default values to avoid shared ownership and double-free\n  issues on destruction.",
+      "files_changed": 3,
+      "additions": 72,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "d3a5971a6b2705a08bfed9e5478e4707e7d71172",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "blob_url": "https://github.com/AprilRobotics/apriltag/blob/57918a2380308e35554cde7f761e79c84ff5a349/README.md",
+          "raw_url": "https://github.com/AprilRobotics/apriltag/raw/57918a2380308e35554cde7f761e79c84ff5a349/README.md",
+          "contents_url": "https://api.github.com/repos/AprilRobotics/apriltag/contents/README.md?ref=57918a2380308e35554cde7f761e79c84ff5a349",
+          "patch": "@@ -193,6 +193,14 @@ Note: The tag size should not be measured from the outside of the tag. The tag s\n ### Coordinate System\n The coordinate system has the origin at the camera center. The z-axis points from the camera center out the camera lens. The x-axis is to the right in the image taken by the camera, and y is down. The tag's coordinate frame is centered at the center of the tag. From the viewer's perspective, the x-axis is to the right, y-axis down, and z-axis is into the tag.\n \n+Utility Functions\n+=================\n+AprilTag 3 now includes helper functions for deep-copying structures, which is essential for multi-threaded applications or when you need to store detections beyond the detector's lifecycle.\n+\n+* `apriltag_detector_copy(td)`: Creates a clone of the detector configuration.\n+* `apriltag_detections_copy(detections)`: Returns a new `zarray_t` with deep copies of all `apriltag_detection_t` objects.\n+* `apriltag_detection_copy(src, dst)`: Performs a deep copy of a single detection into an existing structure.\n+\n Debugging\n =========\n "
+        },
+        {
+          "sha": "6a90358f1ee195376a9249cc5888da938b0745ca",
+          "filename": "apriltag.c",
+          "status": "modified",
+          "additions": 55,
+          "deletions": 0,
+          "changes": 55,
+          "blob_url": "https://github.com/AprilRobotics/apriltag/blob/57918a2380308e35554cde7f761e79c84ff5a349/apriltag.c",
+          "raw_url": "https://github.com/AprilRobotics/apriltag/raw/57918a2380308e35554cde7f761e79c84ff5a349/apriltag.c",
+          "contents_url": "https://api.github.com/repos/AprilRobotics/apriltag/contents/apriltag.c?ref=57918a2380308e35554cde7f761e79c84ff5a349",
+          "patch": "@@ -1496,3 +1496,58 @@ image_u8_t *apriltag_to_image(apriltag_family_t *fam, uint32_t idx)\n     }\n     return im;\n }\n+\n+void apriltag_detection_copy(apriltag_detection_t* src, apriltag_detection_t* dst)\n+{\n+    assert(src != NULL);\n+    assert(dst != NULL);\n+\n+    if (dst->H) {\n+        matd_destroy(dst->H);\n+    }\n+    dst->H = matd_copy(src->H);\n+\n+    dst->c[0] = src->c[0];\n+    dst->c[1] = src->c[1];\n+\n+    for (int i = 0; i < 4; i++) {\n+        for (int j = 0; j < 2; j++) {\n+            dst->p[i][j] = src->p[i][j];\n+        }\n+    }\n+\n+    dst->id = src->id;\n+    dst->family = src->family;\n+    dst->hamming = src->hamming;\n+    dst->decision_margin = src->decision_margin;\n+}\n+\n+zarray_t* apriltag_detections_copy(zarray_t* detections)\n+{\n+    zarray_t* detections_copy = zarray_create(sizeof(apriltag_detection_t*));\n+    for (int i = 0; i < zarray_size(detections); i++) {\n+        apriltag_detection_t* det;\n+        zarray_get(detections, i, &det);\n+\n+        apriltag_detection_t* det_copy = (apriltag_detection_t*)calloc(1, sizeof(apriltag_detection_t));\n+        apriltag_detection_copy(det, det_copy);\n+        zarray_add(detections_copy, &det_copy);\n+    }\n+\n+    return detections_copy;\n+}\n+\n+apriltag_detector_t *apriltag_detector_copy(apriltag_detector_t *src)\n+{\n+    apriltag_detector_t *dst = (apriltag_detector_t *)malloc(sizeof(apriltag_detector_t));\n+    // Shallow copy of all scalar fields\n+    *dst = *src;\n+\n+    // Reinitialize pointer fields to independent default values to avoid shared ownership and double-free issues\n+    dst->tag_families = zarray_create(sizeof(apriltag_family_t *));\n+    dst->tp = timeprofile_create();\n+    dst->wp = workerpool_create(src->nthreads);\n+\n+    return dst;\n+}\n+"
+        },
+        {
+          "sha": "cef9ab3c4af8c100278e6724fe97487f396c4b9d",
+          "filename": "apriltag.h",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 0,
+          "changes": 9,
+          "blob_url": "https://github.com/AprilRobotics/apriltag/blob/57918a2380308e35554cde7f761e79c84ff5a349/apriltag.h",
+          "raw_url": "https://github.com/AprilRobotics/apriltag/raw/57918a2380308e35554cde7f761e79c84ff5a349/apriltag.h",
+          "contents_url": "https://api.github.com/repos/AprilRobotics/apriltag/contents/apriltag.h?ref=57918a2380308e35554cde7f761e79c84ff5a349",
+          "patch": "@@ -267,6 +267,15 @@ void apriltag_detection_destroy(apriltag_detection_t *det);\n // destroys the array AND the detections within it.\n void apriltag_detections_destroy(zarray_t *detections);\n \n+// Performs a deep copy of an AprilTag detection structure from a source to a destination.\n+void apriltag_detection_copy(apriltag_detection_t* src, apriltag_detection_t* dst);\n+\n+// Creates a complete deep copy of a list of AprilTag detections.\n+zarray_t* apriltag_detections_copy(zarray_t* detections);\n+\n+// Clones an AprilTag detector configuration into a new instance.\n+apriltag_detector_t *apriltag_detector_copy(apriltag_detector_t *src);\n+\n // Renders the apriltag.\n // Caller is responsible for calling image_u8_destroy on the image\n image_u8_t *apriltag_to_image(apriltag_family_t *fam, uint32_t idx);"
+        }
+      ]
+    },
+    {
+      "author": "Gold856",
+      "date": "2026-02-28T23:29:17Z",
+      "sha": "02674c1f25597115afbd789c521b99c2318feb0b",
+      "message": "Remove redundant cluster size check (#423)\n\nSince fit_quad checks that the cluster size is above 24, the min_cluster_pixels comparision is essentially useless for values below 24. Invert it so that min_cluster_pixels is now 24, and remove the now redundant hardcoded 24 check. Move the size variable down as well for better locality of behavior.",
+      "files_changed": 2,
+      "additions": 2,
+      "deletions": 5,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "768814bac8dcfe496d925fe65a392bea3462b14e",
+          "filename": "apriltag.c",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/AprilRobotics/apriltag/blob/02674c1f25597115afbd789c521b99c2318feb0b/apriltag.c",
+          "raw_url": "https://github.com/AprilRobotics/apriltag/raw/02674c1f25597115afbd789c521b99c2318feb0b/apriltag.c",
+          "contents_url": "https://api.github.com/repos/AprilRobotics/apriltag/contents/apriltag.c?ref=02674c1f25597115afbd789c521b99c2318feb0b",
+          "patch": "@@ -378,7 +378,7 @@ apriltag_detector_t *apriltag_detector_create()\n     td->quad_sigma = 0.0;\n \n     td->qtp.max_nmaxima = 10;\n-    td->qtp.min_cluster_pixels = 5;\n+    td->qtp.min_cluster_pixels = 24;\n \n     td->qtp.max_line_fit_mse = 10.0;\n     td->qtp.cos_critical_rad = cos(10 * M_PI / 180);"
+        },
+        {
+          "sha": "3ad0443e64256d3d811e5d980577f9952d61a0f2",
+          "filename": "apriltag_quad_thresh.c",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 4,
+          "changes": 5,
+          "blob_url": "https://github.com/AprilRobotics/apriltag/blob/02674c1f25597115afbd789c521b99c2318feb0b/apriltag_quad_thresh.c",
+          "raw_url": "https://github.com/AprilRobotics/apriltag/raw/02674c1f25597115afbd789c521b99c2318feb0b/apriltag_quad_thresh.c",
+          "contents_url": "https://api.github.com/repos/AprilRobotics/apriltag/contents/apriltag_quad_thresh.c?ref=02674c1f25597115afbd789c521b99c2318feb0b",
+          "patch": "@@ -778,10 +778,6 @@ int fit_quad(\n         bool reversed_border) {\n     int res = 0;\n \n-    int sz = zarray_size(cluster);\n-    if (sz < 24) // Synchronize with later check.\n-        return 0;\n-\n     /////////////////////////////////////////////////////////////\n     // Step 1. Sort points so they wrap around the center of the\n     // quad. We will constrain our quad fit to simply partition this\n@@ -866,6 +862,7 @@ int fit_quad(\n         ptsort((struct pt*) cluster->data, zarray_size(cluster));\n     }\n \n+    int sz = zarray_size(cluster);\n     struct line_fit_pt *lfps = compute_lfps(sz, cluster, im);\n \n     int indices[4];"
         }
       ]
     }

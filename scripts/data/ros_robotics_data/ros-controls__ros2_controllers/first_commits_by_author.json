@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:00:47Z",
+    "fetched_at": "2026-09-24T14:48:14Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros-controls",
-    "repo": "ros2_controllers"
+    "repo": "ros2_controllers",
+    "refreshed_at": "2026-09-24T14:48:14Z",
+    "refresh_note": "incrementally added 16 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -8848,6 +8850,617 @@
           "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/bc59b0945d3660777222955d4e8e731031a25427/ros_controllers%2Ftest%2Ftest_trajectory_controller.cpp",
           "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/ros_controllers%2Ftest%2Ftest_trajectory_controller.cpp?ref=bc59b0945d3660777222955d4e8e731031a25427",
           "patch": "@@ -59,7 +59,7 @@ class TestTrajectoryController : public ::testing::Test\n     joint_names = {{test_robot->joint_name1, test_robot->joint_name2, test_robot->joint_name3}};\n     op_mode = {{test_robot->write_op_handle_name1}};\n \n-    pub_node = std::make_shared<rclcpp::node::Node>(\"trajectory_publisher\");\n+    pub_node = std::make_shared<rclcpp::Node>(\"trajectory_publisher\");\n     trajectory_publisher = pub_node->create_publisher<trajectory_msgs::msg::JointTrajectory>(\n       controller_name + \"/joint_trajectory\");\n   }\n@@ -127,7 +127,7 @@ class TestTrajectoryController : public ::testing::Test\n   std::vector<std::string> joint_names;\n   std::vector<std::string> op_mode;\n \n-  rclcpp::node::Node::SharedPtr pub_node;\n+  rclcpp::Node::SharedPtr pub_node;\n   rclcpp::Publisher<trajectory_msgs::msg::JointTrajectory>::SharedPtr trajectory_publisher;\n };\n "
+        }
+      ]
+    },
+    {
+      "author": "sviridovm",
+      "date": "2026-05-03T19:47:58Z",
+      "sha": "ce8521e4cb49ea8fc218e933cb1a8f2a4dc70197",
+      "message": "added warning messages when unable to remap the interface properly in Joint State Broadcaster.  (#2082)\n\nCo-authored-by: Sai Kishor Kothakota <saisastra3@gmail.com>\nCo-authored-by: Christoph Fröhlich <christophfroehlich@users.noreply.github.com>\nCo-authored-by: Surya! <thedevmystic@gmail.com>",
+      "files_changed": 1,
+      "additions": 20,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "d93ee6d67ee20beb4d90a08c223df9d0ff8cfd4b",
+          "filename": "joint_state_broadcaster/src/joint_state_broadcaster.cpp",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 0,
+          "changes": 20,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/ce8521e4cb49ea8fc218e933cb1a8f2a4dc70197/joint_state_broadcaster%2Fsrc%2Fjoint_state_broadcaster.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/ce8521e4cb49ea8fc218e933cb1a8f2a4dc70197/joint_state_broadcaster%2Fsrc%2Fjoint_state_broadcaster.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/joint_state_broadcaster%2Fsrc%2Fjoint_state_broadcaster.cpp?ref=ce8521e4cb49ea8fc218e933cb1a8f2a4dc70197",
+          "patch": "@@ -260,11 +260,20 @@ bool JointStateBroadcaster::init_joint_data()\n       name_if_value_mapping_[prefix_name] = {};\n     }\n     // add interface name\n+\n     std::string interface_name = si->get_interface_name();\n     if (map_interface_to_joint_state_.count(interface_name) > 0)\n     {\n       interface_name = map_interface_to_joint_state_[interface_name];\n     }\n+    else\n+    {\n+      RCLCPP_WARN(\n+        get_node()->get_logger(),\n+        \"Interface '%s' of joint '%s' is not mapped to any joint state field. The default value %f \"\n+        \"will be used.\",\n+        interface_name.c_str(), prefix_name.c_str(), kUninitializedValue);\n+    }\n     name_if_value_mapping_[prefix_name][interface_name] = kUninitializedValue;\n \n     // filter state interfaces that have at least one of the joint_states fields,\n@@ -283,7 +292,18 @@ bool JointStateBroadcaster::init_joint_data()\n         }\n       }\n     }\n+    else\n+    {\n+      // If default interfaces (pos/vel/eff) are missing, log a warning and return NaN in\n+      // the fields.\n+      RCLCPP_WARN(\n+        get_node()->get_logger(),\n+        \"Interface '%s' of joint '%s' is not present in JointState message fields. NaN's will be \"\n+        \"filled in the respective field.\",\n+        interface_name.c_str(), prefix_name.c_str());\n+    }\n   }\n+\n   std::reverse(joint_names_.begin(), joint_names_.end());\n   if (is_model_loaded_ && params_.use_urdf_to_filter && params_.joints.empty())\n   {"
+        }
+      ]
+    },
+    {
+      "author": "SouriRishik",
+      "date": "2026-05-01T11:44:19Z",
+      "sha": "b822e35b088b8b45719efadd20f635884ba2a51e",
+      "message": "fix: correct ASSERT_EQ to ASSERT_NE in admittance controller load test (#2264)",
+      "files_changed": 2,
+      "additions": 72,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "026e59b4220e9bb4a823407a6481ed7c4e3473c3",
+          "filename": "admittance_controller/test/test_load_admittance_controller.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/b822e35b088b8b45719efadd20f635884ba2a51e/admittance_controller%2Ftest%2Ftest_load_admittance_controller.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/b822e35b088b8b45719efadd20f635884ba2a51e/admittance_controller%2Ftest%2Ftest_load_admittance_controller.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/admittance_controller%2Ftest%2Ftest_load_admittance_controller.cpp?ref=b822e35b088b8b45719efadd20f635884ba2a51e",
+          "patch": "@@ -36,7 +36,7 @@ TEST(TestLoadAdmittanceController, load_controller)\n   cm.set_parameter(\n     {\"load_admittance_controller.type\", \"admittance_controller/AdmittanceController\"});\n \n-  ASSERT_EQ(cm.load_controller(\"load_admittance_controller\"), nullptr);\n+  ASSERT_NE(cm.load_controller(\"load_admittance_controller\"), nullptr);\n }\n \n int main(int argc, char ** argv)"
+        },
+        {
+          "sha": "0aa568dec468008979664fb569629b7b0a23e22d",
+          "filename": "admittance_controller/test/test_params.yaml",
+          "status": "modified",
+          "additions": 71,
+          "deletions": 0,
+          "changes": 71,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/b822e35b088b8b45719efadd20f635884ba2a51e/admittance_controller%2Ftest%2Ftest_params.yaml",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/b822e35b088b8b45719efadd20f635884ba2a51e/admittance_controller%2Ftest%2Ftest_params.yaml",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/admittance_controller%2Ftest%2Ftest_params.yaml?ref=b822e35b088b8b45719efadd20f635884ba2a51e",
+          "patch": "@@ -16,6 +16,77 @@ load_admittance_controller:\n       - position\n       - velocity\n \n+    kinematics:\n+      plugin_name: kinematics_interface_kdl/KinematicsInterfaceKDL\n+      plugin_package: kinematics_interface\n+      base: base_link # Assumed to be stationary\n+      tip: tool0\n+      group_name: arm\n+      alpha: 0.0005\n+\n+    ft_sensor:\n+      name: ft_sensor_name\n+      frame:\n+        id: link_6 # tool0 Wrench measurements are in this frame\n+        external: false # force torque frame exists within URDF kinematic chain\n+      filter_coefficient: 0.005\n+\n+    control:\n+      frame:\n+        id: tool0 # Admittance calcs (displacement etc) are done in this frame. Usually the tool or end-effector\n+        external: false # control frame exists within URDF kinematic chain\n+\n+    fixed_world_frame: # Gravity points down (neg. Z) in this frame (Usually: world or base_link)\n+      frame:\n+        id: base_link # Admittance calcs (displacement etc) are done in this frame. Usually the tool or end-effector\n+        external: false # control frame exists within URDF kinematic chain\n+\n+    gravity_compensation:\n+      frame:\n+        id: tool0\n+        external: false\n+\n+      CoG: # specifies the center of gravity of the end effector\n+        pos:\n+          - 0.1 # x\n+          - 0.0 # y\n+          - 0.0 # z\n+        force: 23.0 # mass * 9.81\n+\n+    admittance:\n+      selected_axes:\n+        - true # x\n+        - true # y\n+        - true # z\n+        - true # rx\n+        - true # ry\n+        - true # rz\n+\n+      # Having \".0\" at the end is MUST, otherwise there is a loading error\n+      # F = M*a + D*v + S*(x - x_d)\n+      mass:\n+        - 5.5\n+        - 6.6\n+        - 7.7\n+        - 8.8\n+        - 9.9\n+        - 10.10\n+\n+      damping_ratio: # damping can be used instead: zeta = D / (2 * sqrt( M * S ))\n+        - 2.828427 # x\n+        - 2.828427 # y\n+        - 2.828427 # z\n+        - 2.828427 # rx\n+        - 2.828427 # ry\n+        - 2.828427 # rz\n+\n+      stiffness:\n+        - 214.1\n+        - 214.2\n+        - 214.3\n+        - 214.4\n+        - 214.5\n+        - 214.6\n \n test_admittance_controller:\n   # contains minimal needed parameters for kuka_kr6"
+        }
+      ]
+    },
+    {
+      "author": "Bhavin-umatiya",
+      "date": "2026-03-29T09:08:50Z",
+      "sha": "fc570f842a52faab6162c83a88a11735a4dd1e27",
+      "message": "Deprecate publish_rate and resolve initialization anti-pattern in diff_drive_controller (#2245)",
+      "files_changed": 3,
+      "additions": 28,
+      "deletions": 12,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "9675a5d6fdbd2bb2a120960406229700730da90c",
+          "filename": "diff_drive_controller/include/diff_drive_controller/diff_drive_controller.hpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/fc570f842a52faab6162c83a88a11735a4dd1e27/diff_drive_controller%2Finclude%2Fdiff_drive_controller%2Fdiff_drive_controller.hpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/fc570f842a52faab6162c83a88a11735a4dd1e27/diff_drive_controller%2Finclude%2Fdiff_drive_controller%2Fdiff_drive_controller.hpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Finclude%2Fdiff_drive_controller%2Fdiff_drive_controller.hpp?ref=fc570f842a52faab6162c83a88a11735a4dd1e27",
+          "patch": "@@ -150,9 +150,10 @@ class DiffDriveController : public controller_interface::ChainableControllerInte\n   rclcpp::Time previous_update_timestamp_{0};\n \n   // publish rate limiter\n+  // TODO(bhavin-umatiya): Remove these two member variables\n   double publish_rate_ = 50.0;\n-  rclcpp::Duration publish_period_ = rclcpp::Duration::from_nanoseconds(0);\n-  rclcpp::Time previous_publish_timestamp_{0, 0, RCL_CLOCK_UNINITIALIZED};\n+  rclcpp::Duration publish_period_ = rclcpp::Duration::from_seconds(0.0);\n+  rclcpp::Time previous_publish_timestamp_{0};\n \n   rclcpp::Service<control_msgs::srv::SetOdometry>::SharedPtr set_odom_service_;\n   std::atomic<bool> set_odom_requested_{false};"
+        },
+        {
+          "sha": "8511486cecffda4dc19d07f78168dcce732bb20b",
+          "filename": "diff_drive_controller/src/diff_drive_controller.cpp",
+          "status": "modified",
+          "additions": 23,
+          "deletions": 9,
+          "changes": 32,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/fc570f842a52faab6162c83a88a11735a4dd1e27/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/fc570f842a52faab6162c83a88a11735a4dd1e27/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp?ref=fc570f842a52faab6162c83a88a11735a4dd1e27",
+          "patch": "@@ -238,24 +238,28 @@ controller_interface::return_type DiffDriveController::update_and_write_commands\n     tf2::Quaternion orientation;\n     orientation.setRPY(0.0, 0.0, odometry_.getHeading());\n \n+    // TODO(bhavin-umatiya): Remove publish rate functionality\n     bool should_publish = false;\n-    try\n+    if (previous_publish_timestamp_.get_clock_type() != time.get_clock_type())\n     {\n-      if (previous_publish_timestamp_ + publish_period_ <= time)\n-      {\n-        previous_publish_timestamp_ += publish_period_;\n-        should_publish = true;\n-      }\n+      should_publish = true;\n     }\n-    catch (const std::runtime_error &)\n+    else if (previous_publish_timestamp_ + publish_period_ <= time)\n     {\n-      // Handle exceptions when the time source changes and initialize publish timestamp\n-      previous_publish_timestamp_ = time;\n       should_publish = true;\n     }\n \n     if (should_publish)\n     {\n+      if (previous_publish_timestamp_.get_clock_type() != time.get_clock_type())\n+      {\n+        previous_publish_timestamp_ = time;\n+      }\n+      else\n+      {\n+        previous_publish_timestamp_ += publish_period_;\n+      }\n+\n       if (realtime_odometry_publisher_)\n       {\n         odometry_message_.header.stamp = time;\n@@ -486,6 +490,15 @@ controller_interface::CallbackReturn DiffDriveController::on_configure(\n   publish_rate_ = params_.publish_rate;\n   publish_period_ = rclcpp::Duration::from_seconds(1.0 / publish_rate_);\n \n+  // TODO(bhavin-umatiya): Remove this warning\n+  if (publish_rate_ > 0.0 && !std::isnan(publish_rate_))\n+  {\n+    RCLCPP_WARN(\n+      get_node()->get_logger(),\n+      \"[deprecated] publish_rate parameter is deprecated and will be removed in a future release. \"\n+      \"The publish rate of odometry and TF messages should not be limited.\");\n+  }\n+\n   // initialize odom values zeros\n   odometry_message_.twist =\n     geometry_msgs::msg::TwistWithCovariance(rosidl_runtime_cpp::MessageInitialization::ALL);\n@@ -517,6 +530,7 @@ controller_interface::CallbackReturn DiffDriveController::on_configure(\n                                 std::placeholders::_2, std::placeholders::_3));\n \n   previous_update_timestamp_ = get_node()->get_clock()->now();\n+  previous_publish_timestamp_ = get_node()->get_clock()->now();\n   return controller_interface::CallbackReturn::SUCCESS;\n }\n "
+        },
+        {
+          "sha": "b852ebc6ca23e73dd36b0f30ec4a385d1d203855",
+          "filename": "diff_drive_controller/src/diff_drive_controller_parameter.yaml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 1,
+          "changes": 3,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/fc570f842a52faab6162c83a88a11735a4dd1e27/diff_drive_controller%2Fsrc%2Fdiff_drive_controller_parameter.yaml",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/fc570f842a52faab6162c83a88a11735a4dd1e27/diff_drive_controller%2Fsrc%2Fdiff_drive_controller_parameter.yaml",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Fsrc%2Fdiff_drive_controller_parameter.yaml?ref=fc570f842a52faab6162c83a88a11735a4dd1e27",
+          "patch": "@@ -106,10 +106,11 @@ diff_drive_controller:\n     default_value: 10,\n     description: \"Size of the rolling window for calculation of mean velocity use in odometry.\",\n   }\n+  # TODO(bhavin-umatiya): Remove this parameter as it is deprecated\n   publish_rate: {\n     type: double,\n     default_value: 50.0, # Hz\n-    description: \"Publishing rate (Hz) of the odometry and TF messages.\",\n+    description: \"Publishing rate (Hz) of the odometry and TF messages. This parameter is deprecated and will be removed in a future release.\",\n   }\n   linear:\n     x:"
+        }
+      ]
+    },
+    {
+      "author": "greencookie-afk",
+      "date": "2026-04-27T20:31:38Z",
+      "sha": "f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7",
+      "message": "fix(joint_state_broadcaster): suppress confusing warning for standard interfaces (#2276)",
+      "files_changed": 5,
+      "additions": 61,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "a631ffce904f7877b7ea35812520be0f2481cc42",
+          "filename": "joint_state_broadcaster/doc/joint_state_broadcaster_parameter_context.yml",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7/joint_state_broadcaster%2Fdoc%2Fjoint_state_broadcaster_parameter_context.yml",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7/joint_state_broadcaster%2Fdoc%2Fjoint_state_broadcaster_parameter_context.yml",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/joint_state_broadcaster%2Fdoc%2Fjoint_state_broadcaster_parameter_context.yml?ref=f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7",
+          "patch": "@@ -18,6 +18,11 @@ map_interface_to_joint_state: |\n         \\t\\tvelocity: <custom_interface>\n         \\t\\teffort: <custom_interface>\n \n+  If ``interfaces`` explicitly contains ``position``, ``velocity``, or ``effort``, the matching\n+  ``map_interface_to_joint_state`` entry is ignored because the standard interface is already\n+  requested directly. In that wrong configuration, a warning is printed only when the configured\n+  mapping value differs from the standard interface name.\n+\n \n   Examples:\n "
+        },
+        {
+          "sha": "95437b2c8d75fcc9b5c06084dfaa52c7ab0a56f3",
+          "filename": "joint_state_broadcaster/src/joint_state_broadcaster.cpp",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 2,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7/joint_state_broadcaster%2Fsrc%2Fjoint_state_broadcaster.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7/joint_state_broadcaster%2Fsrc%2Fjoint_state_broadcaster.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/joint_state_broadcaster%2Fsrc%2Fjoint_state_broadcaster.cpp?ref=f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7",
+          "patch": "@@ -124,8 +124,9 @@ controller_interface::CallbackReturn JointStateBroadcaster::on_configure(\n       params_.interfaces.end())\n     {\n       map_interface_to_joint_state_[interface] = interface;\n-      RCLCPP_WARN(\n-        get_node()->get_logger(),\n+      // Warn if custom mapping is being ignored\n+      RCLCPP_WARN_EXPRESSION(\n+        get_node()->get_logger(), interface != interface_to_map,\n         \"Mapping from '%s' to interface '%s' will not be done, because '%s' is defined \"\n         \"in 'interface' parameter.\",\n         interface_to_map.c_str(), interface.c_str(), interface.c_str());"
+        },
+        {
+          "sha": "cfe4104ac8a41c4b1f4ff931d276799b773ae2d8",
+          "filename": "joint_state_broadcaster/src/joint_state_broadcaster_parameters.yaml",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 1,
+          "changes": 6,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7/joint_state_broadcaster%2Fsrc%2Fjoint_state_broadcaster_parameters.yaml",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7/joint_state_broadcaster%2Fsrc%2Fjoint_state_broadcaster_parameters.yaml",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/joint_state_broadcaster%2Fsrc%2Fjoint_state_broadcaster_parameters.yaml?ref=f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7",
+          "patch": "@@ -28,7 +28,11 @@ joint_state_broadcaster:\n     description: \"Parameter to support broadcasting of only specific joints and interfaces.\n     It has to be used in combination with the ``joints`` parameter.\n     If either ``joints`` or ``interfaces`` is left empty, all available state interfaces will be\n-    published.\"\n+    published.\n+    If this parameter contains ``position``, ``velocity``, or ``effort``, the corresponding\n+    ``map_interface_to_joint_state.<field>`` setting is ignored because the standard interface is\n+    already requested directly. A warning is printed only when such an ignored mapping is set to a\n+    different custom interface name.\"\n   }\n   map_interface_to_joint_state:\n     position: {"
+        },
+        {
+          "sha": "621aed384748887877cde01144613914c68a7753",
+          "filename": "joint_state_broadcaster/test/test_joint_state_broadcaster.cpp",
+          "status": "modified",
+          "additions": 46,
+          "deletions": 0,
+          "changes": 46,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7/joint_state_broadcaster%2Ftest%2Ftest_joint_state_broadcaster.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7/joint_state_broadcaster%2Ftest%2Ftest_joint_state_broadcaster.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/joint_state_broadcaster%2Ftest%2Ftest_joint_state_broadcaster.cpp?ref=f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7",
+          "patch": "@@ -703,6 +703,52 @@ TEST_F(JointStateBroadcasterTest, TestCustomInterfaceMapping)\n   ASSERT_TRUE(state_broadcaster_->joint_state_publisher_);\n }\n \n+TEST_F(JointStateBroadcasterTest, TestCustomInterfaceMappingIgnoredWhenVelocityInterfaceIsRequested)\n+{\n+  constexpr auto custom_velocity_interface = \"derived_velocity\";\n+  const std::vector<std::string> JOINT_NAMES = {joint_names_[0]};\n+  const std::vector<std::string> IF_NAMES = {HW_IF_VELOCITY};\n+  SetUpStateBroadcaster(\n+    JOINT_NAMES, IF_NAMES,\n+    {rclcpp::Parameter(\n+      std::string(\"map_interface_to_joint_state.\") + HW_IF_VELOCITY, custom_velocity_interface)});\n+\n+  // configure ok; a warning is expected because the custom velocity mapping is ignored\n+  ASSERT_EQ(state_broadcaster_->on_configure(rclcpp_lifecycle::State()), NODE_SUCCESS);\n+\n+  const auto velocity_mapping =\n+    state_broadcaster_->map_interface_to_joint_state_.find(HW_IF_VELOCITY);\n+  ASSERT_NE(velocity_mapping, state_broadcaster_->map_interface_to_joint_state_.end());\n+  EXPECT_EQ(velocity_mapping->second, HW_IF_VELOCITY);\n+  EXPECT_EQ(state_broadcaster_->map_interface_to_joint_state_.count(custom_velocity_interface), 0u);\n+\n+  ASSERT_EQ(state_broadcaster_->on_activate(rclcpp_lifecycle::State()), NODE_SUCCESS);\n+\n+  const size_t NUM_JOINTS = JOINT_NAMES.size();\n+\n+  // check interface configuration\n+  auto cmd_if_conf = state_broadcaster_->command_interface_configuration();\n+  ASSERT_THAT(cmd_if_conf.names, IsEmpty());\n+  EXPECT_EQ(cmd_if_conf.type, controller_interface::interface_configuration_type::NONE);\n+  auto state_if_conf = state_broadcaster_->state_interface_configuration();\n+  ASSERT_THAT(state_if_conf.names, SizeIs(JOINT_NAMES.size() * IF_NAMES.size()));\n+  EXPECT_EQ(state_if_conf.type, controller_interface::interface_configuration_type::INDIVIDUAL);\n+\n+  // joint state initialized\n+  const auto & joint_state_msg = state_broadcaster_->joint_state_msg_;\n+  ASSERT_EQ(joint_state_msg.header.frame_id, frame_id_);\n+  ASSERT_THAT(joint_state_msg.name, ElementsAreArray(JOINT_NAMES));\n+  ASSERT_THAT(joint_state_msg.position, SizeIs(NUM_JOINTS));\n+  ASSERT_TRUE(std::isnan(joint_state_msg.position[0]));\n+  ASSERT_THAT(joint_state_msg.velocity, SizeIs(NUM_JOINTS));\n+  ASSERT_TRUE(std::isnan(joint_state_msg.velocity[0]));\n+  ASSERT_THAT(joint_state_msg.effort, SizeIs(NUM_JOINTS));\n+  ASSERT_TRUE(std::isnan(joint_state_msg.effort[0]));\n+\n+  // publisher initialized\n+  ASSERT_TRUE(state_broadcaster_->joint_state_publisher_);\n+}\n+\n TEST_F(JointStateBroadcasterTest, TestCustomInterfaceMappingUpdate)\n {\n   const std::vector<std::string> JOINT_NAMES = {joint_names_[0]};"
+        },
+        {
+          "sha": "35980611d58e5434b29054090cbafe9e4d33c335",
+          "filename": "joint_state_broadcaster/test/test_joint_state_broadcaster.hpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7/joint_state_broadcaster%2Ftest%2Ftest_joint_state_broadcaster.hpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7/joint_state_broadcaster%2Ftest%2Ftest_joint_state_broadcaster.hpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/joint_state_broadcaster%2Ftest%2Ftest_joint_state_broadcaster.hpp?ref=f6ebc8bfcae9ebc99d8823c5bf3bf9841ce5dba7",
+          "patch": "@@ -47,6 +47,8 @@ class FriendJointStateBroadcaster : public joint_state_broadcaster::JointStateBr\n   FRIEND_TEST(JointStateBroadcasterTest, ActivateTestTwoJointTwoInterfacesOneMissing);\n   FRIEND_TEST(JointStateBroadcasterTest, TestCustomInterfaceWithoutMapping);\n   FRIEND_TEST(JointStateBroadcasterTest, TestCustomInterfaceMapping);\n+  FRIEND_TEST(\n+    JointStateBroadcasterTest, TestCustomInterfaceMappingIgnoredWhenVelocityInterfaceIsRequested);\n   FRIEND_TEST(JointStateBroadcasterTest, TestCustomInterfaceMappingUpdate);\n   FRIEND_TEST(JointStateBroadcasterTest, ExtraJointStatePublishTest);\n   FRIEND_TEST(JointStateBroadcasterTest, NoThrowWithBooleanInterfaceTest);"
+        }
+      ]
+    },
+    {
+      "author": "kamal2730",
+      "date": "2026-04-25T18:50:59Z",
+      "sha": "ede5b332f0205570506f778ac5dbf896ed790e2d",
+      "message": "diff_drive: set parameters as read_only or dynamically update them (#2293)",
+      "files_changed": 4,
+      "additions": 196,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "ad93bfd038a9bc115f526b70c5f7d3b946b2819f",
+          "filename": "diff_drive_controller/include/diff_drive_controller/speed_limiter.hpp",
+          "status": "modified",
+          "additions": 27,
+          "deletions": 1,
+          "changes": 28,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/ede5b332f0205570506f778ac5dbf896ed790e2d/diff_drive_controller%2Finclude%2Fdiff_drive_controller%2Fspeed_limiter.hpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/ede5b332f0205570506f778ac5dbf896ed790e2d/diff_drive_controller%2Finclude%2Fdiff_drive_controller%2Fspeed_limiter.hpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Finclude%2Fdiff_drive_controller%2Fspeed_limiter.hpp?ref=ede5b332f0205570506f778ac5dbf896ed790e2d",
+          "patch": "@@ -55,7 +55,33 @@ class SpeedLimiter\n       min_velocity, max_velocity, max_acceleration_reverse, max_acceleration, max_deceleration,\n       max_deceleration_reverse, min_jerk, max_jerk);\n   }\n-\n+  /**\n+   * \\brief Update parameters at runtime\n+   * \\param [in] min_velocity Minimum velocity [m/s], usually <= 0\n+   * \\param [in] max_velocity Maximum velocity [m/s], usually >= 0\n+   * \\param [in] max_acceleration_reverse Maximum acceleration in reverse direction [m/s^2], usually\n+   * <= 0\n+   * \\param [in] max_acceleration Maximum acceleration [m/s^2], usually >= 0\n+   * \\param [in] max_deceleration Maximum deceleration [m/s^2], usually <= 0\n+   * \\param [in] max_deceleration_reverse Maximum deceleration in reverse direction [m/s^2], usually\n+   * >= 0\n+   * \\param [in] min_jerk Minimum jerk [m/s^3], usually <= 0\n+   * \\param [in] max_jerk Maximum jerk [m/s^3], usually >= 0\n+   *\n+   * \\note\n+   * If max_* values are NAN, the respective limit is deactivated\n+   * If min_* values are NAN (unspecified), defaults to -max\n+   * If min_first_derivative_pos/max_first_derivative_neg values are NAN, symmetric limits are used\n+   */\n+  void set_params(\n+    double min_velocity, double max_velocity, double max_acceleration_reverse,\n+    double max_acceleration, double max_deceleration, double max_deceleration_reverse,\n+    double min_jerk, double max_jerk)\n+  {\n+    speed_limiter_.set_params(\n+      min_velocity, max_velocity, max_acceleration_reverse, max_acceleration, max_deceleration,\n+      max_deceleration_reverse, min_jerk, max_jerk);\n+  }\n   /**\n    * \\brief Limit the velocity, acceleration, and jerk\n    * \\param [in, out] v  Velocity [m/s]"
+        },
+        {
+          "sha": "45e9db2409c6e927df443bf4e0329fcbeb627a4f",
+          "filename": "diff_drive_controller/src/diff_drive_controller.cpp",
+          "status": "modified",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/ede5b332f0205570506f778ac5dbf896ed790e2d/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/ede5b332f0205570506f778ac5dbf896ed790e2d/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp?ref=ede5b332f0205570506f778ac5dbf896ed790e2d",
+          "patch": "@@ -147,6 +147,28 @@ controller_interface::return_type DiffDriveController::update_and_write_commands\n {\n   auto logger = get_node()->get_logger();\n \n+  if (param_listener_->try_update_params(params_))\n+  {\n+    cmd_vel_timeout_ = rclcpp::Duration::from_seconds(params_.cmd_vel_timeout);\n+    try\n+    {\n+      limiter_linear_->set_params(\n+        params_.linear.x.min_velocity, params_.linear.x.max_velocity,\n+        params_.linear.x.max_acceleration_reverse, params_.linear.x.max_acceleration,\n+        params_.linear.x.max_deceleration, params_.linear.x.max_deceleration_reverse,\n+        params_.linear.x.min_jerk, params_.linear.x.max_jerk);\n+      limiter_angular_->set_params(\n+        params_.angular.z.min_velocity, params_.angular.z.max_velocity,\n+        params_.angular.z.max_acceleration_reverse, params_.angular.z.max_acceleration,\n+        params_.angular.z.max_deceleration, params_.angular.z.max_deceleration_reverse,\n+        params_.angular.z.min_jerk, params_.angular.z.max_jerk);\n+    }\n+    catch (const std::invalid_argument & e)\n+    {\n+      RCLCPP_ERROR(logger, \"Failed to update speed limiter parameters: %s\", e.what());\n+    }\n+  }\n+\n   // command may be limited further by SpeedLimit,\n   // without affecting the stored twist command\n   double linear_command = reference_interfaces_[0];"
+        },
+        {
+          "sha": "97acd56721a6d21620c723a20de5311f0071d3f7",
+          "filename": "diff_drive_controller/src/diff_drive_controller_parameter.yaml",
+          "status": "modified",
+          "additions": 17,
+          "deletions": 0,
+          "changes": 17,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/ede5b332f0205570506f778ac5dbf896ed790e2d/diff_drive_controller%2Fsrc%2Fdiff_drive_controller_parameter.yaml",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/ede5b332f0205570506f778ac5dbf896ed790e2d/diff_drive_controller%2Fsrc%2Fdiff_drive_controller_parameter.yaml",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Fsrc%2Fdiff_drive_controller_parameter.yaml?ref=ede5b332f0205570506f778ac5dbf896ed790e2d",
+          "patch": "@@ -3,6 +3,7 @@ diff_drive_controller:\n     type: string_array,\n     default_value: [],\n     description: \"Names of the left side wheels' joints\",\n+    read_only: true,\n     validation: {\n       not_empty<>: []\n     }\n@@ -11,6 +12,7 @@ diff_drive_controller:\n     type: string_array,\n     default_value: [],\n     description: \"Names of the right side wheels' joints\",\n+    read_only: true,\n     validation: {\n       not_empty<>: []\n     }\n@@ -19,6 +21,7 @@ diff_drive_controller:\n     type: double,\n     default_value: 0.0,\n     description: \"Shortest distance between the left and right wheels. If this parameter is wrong, the robot will not behave correctly in curves.\",\n+    read_only: true,\n     validation: {\n       gt<>: [0.0]\n     }\n@@ -27,6 +30,7 @@ diff_drive_controller:\n     type: double,\n     default_value: 0.0,\n     description: \"Radius of a wheel, i.e., wheels size, used for transformation of linear velocity into wheel rotations. If this parameter is wrong the robot will move faster or slower than expected.\",\n+    read_only: true,\n     validation: {\n       gt<>: [0.0]\n     }\n@@ -35,56 +39,67 @@ diff_drive_controller:\n     type: double,\n     default_value: 1.0,\n     description: \"Correction factor when the actual wheel separation differs from the nominal value in the ``wheel_separation`` parameter.\",\n+    read_only: true,\n   }\n   left_wheel_radius_multiplier: {\n     type: double,\n     default_value: 1.0,\n     description: \"Correction factor when radius of left wheels differs from the nominal value in ``wheel_radius`` parameter.\",\n+    read_only: true,\n   }\n   right_wheel_radius_multiplier: {\n     type: double,\n     default_value: 1.0,\n     description: \"Correction factor when radius of right wheels differs from the nominal value in ``wheel_radius`` parameter.\",\n+    read_only: true,\n   }\n   tf_frame_prefix_enable: {\n     type: bool,\n     default_value: true,\n     description:  \"Deprecated: this parameter will be removed in a future release. Use 'tf_frame_prefix' instead.\",\n+    read_only: true,\n   }\n   tf_frame_prefix: {\n     type: string,\n     default_value: \"\",\n     description:  \"(optional) Prefix to be appended to the tf frames, will be added to odom_id and base_frame_id before publishing. If the parameter is empty, controller's namespace will be used.\",\n+    read_only: true,\n   }\n   odom_frame_id: {\n     type: string,\n     default_value: \"odom\",\n     description:  \"Name of the frame for odometry. This frame is parent of ``base_frame_id`` when controller publishes odometry.\",\n+    read_only: true,\n   }\n   base_frame_id: {\n     type: string,\n     default_value: \"base_link\",\n     description: \"Name of the robot's base frame that is child of the odometry frame.\",\n+    read_only: true,\n   }\n   pose_covariance_diagonal: {\n     type: double_array,\n     default_value: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],\n     description: \"Odometry covariance for the encoder output of the robot for the pose. These values should be tuned to your robot's sample odometry data, but these values are a good place to start: ``[0.001, 0.001, 0.001, 0.001, 0.001, 0.01]``.\",\n+    read_only: true,\n   }\n   twist_covariance_diagonal: {\n     type: double_array,\n     default_value: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],\n     description: \"Odometry covariance for the encoder output of the robot for the speed. These values should be tuned to your robot's sample odometry data, but these values are a good place to start: ``[0.001, 0.001, 0.001, 0.001, 0.001, 0.01]``.\",\n+    read_only: true,\n   }\n   open_loop: {\n     type: bool,\n     default_value: false,\n     description: \"If set to true the odometry of the robot will be calculated from the commanded values and not from feedback.\",\n+    read_only: true,\n   }\n   position_feedback: {\n     type: bool,\n     default_value: true,\n     description: \"Is there position feedback from hardware.\",\n+    read_only: true,\n   }\n   enable_odom_tf: {\n     type: bool,\n@@ -105,12 +120,14 @@ diff_drive_controller:\n     type: int,\n     default_value: 10,\n     description: \"Size of the rolling window for calculation of mean velocity use in odometry.\",\n+    read_only: true,\n   }\n   # TODO(bhavin-umatiya): Remove this parameter as it is deprecated\n   publish_rate: {\n     type: double,\n     default_value: 50.0, # Hz\n     description: \"Publishing rate (Hz) of the odometry and TF messages. This parameter is deprecated and will be removed in a future release.\",\n+    read_only: true,\n   }\n   linear:\n     x:"
+        },
+        {
+          "sha": "3e7d8b356a12d80525e110b0aaadd11fc5722a03",
+          "filename": "diff_drive_controller/test/test_diff_drive_controller.cpp",
+          "status": "modified",
+          "additions": 130,
+          "deletions": 0,
+          "changes": 130,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/ede5b332f0205570506f778ac5dbf896ed790e2d/diff_drive_controller%2Ftest%2Ftest_diff_drive_controller.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/ede5b332f0205570506f778ac5dbf896ed790e2d/diff_drive_controller%2Ftest%2Ftest_diff_drive_controller.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Ftest%2Ftest_diff_drive_controller.cpp?ref=ede5b332f0205570506f778ac5dbf896ed790e2d",
+          "patch": "@@ -672,6 +672,136 @@ TEST_F(TestDiffDriveController, test_speed_limiter)\n   }\n }\n \n+TEST_F(TestDiffDriveController, test_speed_limiter_runtime_update)\n+{\n+  // If you send a linear velocity command without acceleration limits,\n+  // then the wheel velocity command (rotations/s) will be:\n+  // ideal_wheel_velocity_command (rotations/s) = linear_velocity_command (m/s) / wheel_radius (m).\n+  // (The velocity command looks like a step function).\n+  // However, if there are acceleration limits, then the actual wheel velocity command\n+  // should always be less than the ideal velocity, and should only become\n+  // equal at time = linear_velocity_command (m/s) / acceleration_limit (m/s^2).\n+  // This test verifies that parameters can be updated at runtime.\n+  const double max_acceleration_1 = 2.0;\n+  const double max_acceleration_2 = 5.0;\n+  const double max_deceleration = -4.0;\n+  ASSERT_EQ(\n+    InitController(\n+      left_wheel_names, right_wheel_names,\n+      {\n+        rclcpp::Parameter(\"linear.x.max_acceleration\", rclcpp::ParameterValue(max_acceleration_1)),\n+        rclcpp::Parameter(\"linear.x.max_deceleration\", rclcpp::ParameterValue(max_deceleration)),\n+      }),\n+    controller_interface::return_type::OK);\n+  rclcpp::executors::SingleThreadedExecutor executor;\n+  executor.add_node(controller_->get_node()->get_node_base_interface());\n+\n+  ASSERT_TRUE(configure_succeeds(controller_));\n+\n+  assignResourcesPosFeedback();\n+\n+  auto wait_for_limiter = [&](double expected_vel)\n+  {\n+    for (int i = 0; i < 3; ++i)\n+    {\n+      ASSERT_EQ(\n+        controller_->update(rclcpp::Time(0, 0, RCL_ROS_TIME), rclcpp::Duration::from_seconds(0.01)),\n+        controller_interface::return_type::OK);\n+      EXPECT_NEAR(expected_vel, left_wheel_vel_cmd_->get_optional().value(), 1e-3);\n+      EXPECT_NEAR(expected_vel, right_wheel_vel_cmd_->get_optional().value(), 1e-3);\n+    }\n+  };\n+\n+  ASSERT_TRUE(activate_succeeds(controller_));\n+\n+  waitForSetup(executor);\n+\n+  // send msg\n+  publish(0.0, 0.0);\n+  // wait for msg is be published to the system\n+  controller_->wait_for_twist(executor);\n+  // wait for the speed limiter to fill the queue\n+  wait_for_limiter(0.0);\n+\n+  const double dt = 0.001;\n+  const double wheel_radius = 0.1;\n+  // Phase 1: accelerate with max_acceleration = 2.0\n+  {\n+    const double linear = 1.0;\n+    // send msg\n+    publish(linear, 0.0);\n+    // wait for msg is be published to the system\n+    controller_->wait_for_twist(executor);\n+    const double time_acc = linear / max_acceleration_1;\n+    for (int i = 0; i < floor(time_acc / dt) - 1; ++i)\n+    {\n+      ASSERT_EQ(\n+        controller_->update(rclcpp::Time(0, 0, RCL_ROS_TIME), rclcpp::Duration::from_seconds(dt)),\n+        controller_interface::return_type::OK);\n+    }\n+    ASSERT_EQ(\n+      controller_->update(rclcpp::Time(0, 0, RCL_ROS_TIME), rclcpp::Duration::from_seconds(dt)),\n+      controller_interface::return_type::OK);\n+    EXPECT_NEAR(linear / wheel_radius, left_wheel_vel_cmd_->get_optional().value(), 1e-3);\n+    EXPECT_NEAR(linear / wheel_radius, right_wheel_vel_cmd_->get_optional().value(), 1e-3);\n+    // wait for the speed limiter to fill the queue\n+    wait_for_limiter(linear / wheel_radius);\n+  }\n+  // Stop the robot\n+  {\n+    const double linear = 0.0;\n+    // send msg\n+    publish(linear, 0.0);\n+    // wait for msg is be published to the system\n+    controller_->wait_for_twist(executor);\n+    const double time_dec = 1.0 / std::abs(max_deceleration);\n+    for (int i = 0; i < floor(time_dec / dt) - 1; ++i)\n+    {\n+      ASSERT_EQ(\n+        controller_->update(rclcpp::Time(0, 0, RCL_ROS_TIME), rclcpp::Duration::from_seconds(dt)),\n+        controller_interface::return_type::OK);\n+    }\n+    ASSERT_EQ(\n+      controller_->update(rclcpp::Time(0, 0, RCL_ROS_TIME), rclcpp::Duration::from_seconds(dt)),\n+      controller_interface::return_type::OK);\n+    EXPECT_NEAR(linear / wheel_radius, left_wheel_vel_cmd_->get_optional().value(), 1e-3);\n+    EXPECT_NEAR(linear / wheel_radius, right_wheel_vel_cmd_->get_optional().value(), 1e-3);\n+    // wait for the speed limiter to fill the queue\n+    wait_for_limiter(0.0);\n+  }\n+  // Phase 2: update parameter at runtime to max_acceleration = 5.0\n+  {\n+    auto result = controller_->get_node()->set_parameter(\n+      rclcpp::Parameter(\"linear.x.max_acceleration\", rclcpp::ParameterValue(max_acceleration_2)));\n+    ASSERT_TRUE(result.successful);\n+  }\n+  // Phase 3: accelerate with max_acceleration = 5.0\n+  {\n+    const double linear = 1.0;\n+    // send msg\n+    publish(linear, 0.0);\n+    // wait for msg is be published to the system\n+    controller_->wait_for_twist(executor);\n+    const double time_acc_1 = linear / max_acceleration_1;\n+    const double time_acc_2 = linear / max_acceleration_2;\n+    // With higher acceleration, should reach target faster\n+    ASSERT_LT(time_acc_2, time_acc_1);\n+    for (int i = 0; i < floor(time_acc_2 / dt) - 1; ++i)\n+    {\n+      ASSERT_EQ(\n+        controller_->update(rclcpp::Time(0, 0, RCL_ROS_TIME), rclcpp::Duration::from_seconds(dt)),\n+        controller_interface::return_type::OK);\n+    }\n+    ASSERT_EQ(\n+      controller_->update(rclcpp::Time(0, 0, RCL_ROS_TIME), rclcpp::Duration::from_seconds(dt)),\n+      controller_interface::return_type::OK);\n+    EXPECT_NEAR(linear / wheel_radius, left_wheel_vel_cmd_->get_optional().value(), 1e-3);\n+    EXPECT_NEAR(linear / wheel_radius, right_wheel_vel_cmd_->get_optional().value(), 1e-3);\n+    // wait for the speed limiter to fill the queue\n+    wait_for_limiter(linear / wheel_radius);\n+  }\n+}\n+\n TEST_F(TestDiffDriveController, activate_fails_with_wrong_resources_assigned_1)\n {\n   ASSERT_EQ("
+        }
+      ]
+    },
+    {
+      "author": "ahmedbilal9",
+      "date": "2026-04-25T08:01:08Z",
+      "sha": "2f0ab5c377dc88c189ca3ef3134a4cf1d5fb19c4",
+      "message": "fix JTC userdoc YAML indentation and stray quote (#2327)",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "f38c2d17bdebaca21093135449f89d572c4755ad",
+          "filename": "joint_trajectory_controller/doc/userdoc.rst",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/2f0ab5c377dc88c189ca3ef3134a4cf1d5fb19c4/joint_trajectory_controller%2Fdoc%2Fuserdoc.rst",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/2f0ab5c377dc88c189ca3ef3134a4cf1d5fb19c4/joint_trajectory_controller%2Fdoc%2Fuserdoc.rst",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/joint_trajectory_controller%2Fdoc%2Fuserdoc.rst?ref=2f0ab5c377dc88c189ca3ef3134a4cf1d5fb19c4",
+          "patch": "@@ -48,7 +48,7 @@ This leads to the following allowed combinations of command and state interfaces\n Further restrictions of state interfaces exist:\n \n * ``velocity`` state interface cannot be used if ``position`` interface  is missing.\n-* ``acceleration`` state interface cannot be used if ``position`` and ``velocity`` interfaces are not present.\"\n+* ``acceleration`` state interface cannot be used if ``position`` and ``velocity`` interfaces are not present.\n \n Example controller configurations can be found :ref:`below <ROS 2 interface>`.\n \n@@ -80,7 +80,7 @@ A yaml file for using it could be:\n       controller_manager:\n         ros__parameters:\n           joint_trajectory_controller:\n-          type: \"joint_trajectory_controller/JointTrajectoryController\"\n+            type: \"joint_trajectory_controller/JointTrajectoryController\"\n \n       joint_trajectory_controller:\n         ros__parameters:"
+        }
+      ]
+    },
+    {
+      "author": "lakhmanisahil",
+      "date": "2026-04-12T20:22:54Z",
+      "sha": "4ccff70a0304b09e5369a0d3496d10e7c8e97dfc",
+      "message": "[RQT_JTC] add unit tests for parse_joint_limits (#2281)",
+      "files_changed": 4,
+      "additions": 459,
+      "deletions": 66,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "6117d2c7a35eae7a5ac829efd98e66bfbb48808d",
+          "filename": "rqt_joint_trajectory_controller/package.xml",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/4ccff70a0304b09e5369a0d3496d10e7c8e97dfc/rqt_joint_trajectory_controller%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/4ccff70a0304b09e5369a0d3496d10e7c8e97dfc/rqt_joint_trajectory_controller%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/rqt_joint_trajectory_controller%2Fpackage.xml?ref=4ccff70a0304b09e5369a0d3496d10e7c8e97dfc",
+          "patch": "@@ -30,6 +30,7 @@\n   <exec_depend>rqt_gui</exec_depend>\n   <exec_depend>rqt_gui_py</exec_depend>\n   <exec_depend>qt_gui</exec_depend>\n+  <test_depend>python3-pytest</test_depend>\n \n   <export>\n     <build_type>ament_python</build_type>"
+        },
+        {
+          "sha": "542663f1bde2229d17f14fcc4085353d494c698c",
+          "filename": "rqt_joint_trajectory_controller/rqt_joint_trajectory_controller/joint_limits_urdf.py",
+          "status": "modified",
+          "additions": 124,
+          "deletions": 66,
+          "changes": 190,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/4ccff70a0304b09e5369a0d3496d10e7c8e97dfc/rqt_joint_trajectory_controller%2Frqt_joint_trajectory_controller%2Fjoint_limits_urdf.py",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/4ccff70a0304b09e5369a0d3496d10e7c8e97dfc/rqt_joint_trajectory_controller%2Frqt_joint_trajectory_controller%2Fjoint_limits_urdf.py",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/rqt_joint_trajectory_controller%2Frqt_joint_trajectory_controller%2Fjoint_limits_urdf.py?ref=4ccff70a0304b09e5369a0d3496d10e7c8e97dfc",
+          "patch": "@@ -45,81 +45,139 @@ def subscribe_to_robot_description(node, key=\"robot_description\"):\n     node.create_subscription(String, key, callback, qos_profile)\n \n \n-def get_joint_limits(node, joints_names, use_smallest_joint_limits=True):\n+def parse_joint_limits(urdf_string, joints_names, use_smallest_joint_limits=True):\n+    \"\"\"\n+    Parse joint position and velocity limits from a URDF XML string.\n+\n+    This function contains all the real parsing logic and has no dependency\n+    on ROS, global variables, or any running infrastructure. It accepts the\n+    URDF as a plain Python string, which makes it directly unit-testable\n+    without needing a ROS node or a robot_description topic.\n+\n+    Parameters\n+    ----------\n+    urdf_string : str\n+        A complete URDF XML document as a string.\n+    joints_names : list[str]\n+        The joints that the active controller manages. A joint in this list\n+        that is missing its <limit> element will raise an Exception. Joints\n+        NOT in this list that are missing limits are silently skipped.\n+    use_smallest_joint_limits : bool\n+        When True, safety_controller soft limits narrow the reported range.\n+\n+    Returns\n+    -------\n+    dict\n+        Maps joint name to a dict with keys:\n+        min_position, max_position, has_position_limits, max_velocity.\n+\n+    \"\"\"\n     use_small = use_smallest_joint_limits\n     use_mimic = True\n \n-    count = 0\n-    while description == \"\" and count < 10:\n-        print(\"Waiting for the robot_description!\")\n-        count += 1\n-        rclpy.spin_once(node, timeout_sec=1.0)\n-\n     free_joints = {}\n     dependent_joints = {}\n \n-    if description != \"\":\n-        robot = xml.dom.minidom.parseString(description).getElementsByTagName(\"robot\")[0]\n-\n-        # Find all non-fixed joints\n-        for child in robot.childNodes:\n-            if child.nodeType is child.TEXT_NODE:\n+    # minidom raises xml.parsers.expat.ExpatError for completely invalid XML.\n+    # We let that propagate naturally — the caller (get_joint_limits) can\n+    # decide how to handle it. For unit tests, we test our own logic only.\n+    robot = xml.dom.minidom.parseString(urdf_string).getElementsByTagName(\"robot\")[0]\n+\n+    # Walk every direct child of the <robot> element.\n+    # Non-joint tags like <link>, <ros2_control>, <gazebo> are naturally\n+    # skipped because we only act when localName == \"joint\".\n+    for child in robot.childNodes:\n+        # minidom includes whitespace text nodes between elements — skip them\n+        if child.nodeType is child.TEXT_NODE:\n+            continue\n+        if child.localName == \"joint\":\n+            jtype = child.getAttribute(\"type\")\n+            if jtype == \"fixed\":\n+                # Fixed joints have no DOF — no slider needed in the GUI\n                 continue\n-            if child.localName == \"joint\":\n-                jtype = child.getAttribute(\"type\")\n-                if jtype == \"fixed\":\n-                    continue\n-                name = child.getAttribute(\"name\")\n+            name = child.getAttribute(\"name\")\n \n+            try:\n+                limit = child.getElementsByTagName(\"limit\")[0]\n+\n+                # minidom returns \"\" for absent attributes.\n+                # float(\"\") raises ValueError, which we catch below.\n                 try:\n-                    limit = child.getElementsByTagName(\"limit\")[0]\n-                    try:\n-                        minval = float(limit.getAttribute(\"lower\"))\n-                        maxval = float(limit.getAttribute(\"upper\"))\n-                    except ValueError:\n-                        if jtype == \"continuous\":\n-                            minval = -pi\n-                            maxval = pi\n-                        else:\n-                            raise Exception(\n-                                f\"Missing lower/upper position limits for the joint : {name} of type : {jtype} in the robot_description!\"\n-                            )\n-                    try:\n-                        maxvel = float(limit.getAttribute(\"velocity\"))\n-                    except ValueError:\n-                        raise Exception(\n-                            f\"Missing velocity limits for the joint : {name} of type : {jtype} in the robot_description!\"\n-                        )\n-                except IndexError:\n-                    if name in joints_names:\n+                    minval = float(limit.getAttribute(\"lower\"))\n+                    maxval = float(limit.getAttribute(\"upper\"))\n+                except ValueError:\n+                    if jtype == \"continuous\":\n+                        # Continuous joints have no position bounds by definition\n+                        minval = -pi\n+                        maxval = pi\n+                    else:\n                         raise Exception(\n-                            f\"Missing limits tag for the joint : {name} in the robot_description!\"\n+                            f\"Missing lower/upper position limits for the joint\"\n+                            f\" : {name} of type : {jtype} in the robot_description!\"\n                         )\n-                safety_tags = child.getElementsByTagName(\"safety_controller\")\n-                if use_small and len(safety_tags) == 1:\n-                    tag = safety_tags[0]\n-                    if tag.hasAttribute(\"soft_lower_limit\"):\n-                        minval = max(minval, float(tag.getAttribute(\"soft_lower_limit\")))\n-                    if tag.hasAttribute(\"soft_upper_limit\"):\n-                        maxval = min(maxval, float(tag.getAttribute(\"soft_upper_limit\")))\n-\n-                mimic_tags = child.getElementsByTagName(\"mimic\")\n-                if use_mimic and len(mimic_tags) == 1:\n-                    tag = mimic_tags[0]\n-                    entry = {\"parent\": tag.getAttribute(\"joint\")}\n-                    if tag.hasAttribute(\"multiplier\"):\n-                        entry[\"factor\"] = float(tag.getAttribute(\"multiplier\"))\n-                    if tag.hasAttribute(\"offset\"):\n-                        entry[\"offset\"] = float(tag.getAttribute(\"offset\"))\n-\n-                    dependent_joints[name] = entry\n-                    continue\n-\n-                if name in dependent_joints:\n-                    continue\n-\n-                joint = {\"min_position\": minval, \"max_position\": maxval}\n-                joint[\"has_position_limits\"] = jtype != \"continuous\"\n-                joint[\"max_velocity\"] = maxvel\n-                free_joints[name] = joint\n+\n+                try:\n+                    maxvel = float(limit.getAttribute(\"velocity\"))\n+                except ValueError:\n+                    raise Exception(\n+                        f\"Missing velocity limits for the joint\"\n+                        f\" : {name} of type : {jtype} in the robot_description!\"\n+                    )\n+\n+            except IndexError:\n+                # No <limit> element found at all for this joint\n+                if name in joints_names:\n+                    raise Exception(\n+                        f\"Missing limits tag for the joint\" f\" : {name} in the robot_description!\"\n+                    )\n+                # Joint is not managed by this controller — skip silently\n+                continue\n+\n+            # Optionally narrow the range with safety controller soft limits\n+            safety_tags = child.getElementsByTagName(\"safety_controller\")\n+            if use_small and len(safety_tags) == 1:\n+                tag = safety_tags[0]\n+                if tag.hasAttribute(\"soft_lower_limit\"):\n+                    minval = max(minval, float(tag.getAttribute(\"soft_lower_limit\")))\n+                if tag.hasAttribute(\"soft_upper_limit\"):\n+                    maxval = min(maxval, float(tag.getAttribute(\"soft_upper_limit\")))\n+\n+            # Mimic joints follow another joint — exclude from free_joints\n+            mimic_tags = child.getElementsByTagName(\"mimic\")\n+            if use_mimic and len(mimic_tags) == 1:\n+                tag = mimic_tags[0]\n+                entry = {\"parent\": tag.getAttribute(\"joint\")}\n+                if tag.hasAttribute(\"multiplier\"):\n+                    entry[\"factor\"] = float(tag.getAttribute(\"multiplier\"))\n+                if tag.hasAttribute(\"offset\"):\n+                    entry[\"offset\"] = float(tag.getAttribute(\"offset\"))\n+\n+                dependent_joints[name] = entry\n+                continue\n+\n+            joint = {\"min_position\": minval, \"max_position\": maxval}\n+            joint[\"has_position_limits\"] = jtype != \"continuous\"\n+            joint[\"max_velocity\"] = maxvel\n+            free_joints[name] = joint\n+\n     return free_joints\n+\n+\n+def get_joint_limits(node, joints_names, use_smallest_joint_limits=True):\n+    \"\"\"\n+    ROS-aware wrapper around parse_joint_limits.\n+\n+    Waits for the robot_description topic to publish, then delegates all\n+    real parsing work to parse_joint_limits(). This separation means\n+    parse_joint_limits() can be tested without any ROS infrastructure.\n+    \"\"\"\n+    count = 0\n+    while description == \"\" and count < 10:\n+        print(\"Waiting for the robot_description!\")\n+        count += 1\n+        rclpy.spin_once(node, timeout_sec=1.0)\n+\n+    if description == \"\":\n+        return {}\n+\n+    return parse_joint_limits(description, joints_names, use_smallest_joint_limits)"
+        },
+        {
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filename": "rqt_joint_trajectory_controller/test/__init__.py",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/4ccff70a0304b09e5369a0d3496d10e7c8e97dfc/rqt_joint_trajectory_controller%2Ftest%2F__init__.py",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/4ccff70a0304b09e5369a0d3496d10e7c8e97dfc/rqt_joint_trajectory_controller%2Ftest%2F__init__.py",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/rqt_joint_trajectory_controller%2Ftest%2F__init__.py?ref=4ccff70a0304b09e5369a0d3496d10e7c8e97dfc"
+        },
+        {
+          "sha": "6306c90a33864b499a9fb7e674bf58eba6b3c1a3",
+          "filename": "rqt_joint_trajectory_controller/test/test_joint_limits_urdf.py",
+          "status": "added",
+          "additions": 334,
+          "deletions": 0,
+          "changes": 334,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/4ccff70a0304b09e5369a0d3496d10e7c8e97dfc/rqt_joint_trajectory_controller%2Ftest%2Ftest_joint_limits_urdf.py",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/4ccff70a0304b09e5369a0d3496d10e7c8e97dfc/rqt_joint_trajectory_controller%2Ftest%2Ftest_joint_limits_urdf.py",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/rqt_joint_trajectory_controller%2Ftest%2Ftest_joint_limits_urdf.py?ref=4ccff70a0304b09e5369a0d3496d10e7c8e97dfc",
+          "patch": "@@ -0,0 +1,334 @@\n+# Copyright 2026 ros2_control Development Team\n+#\n+# Licensed under the Apache License, Version 2.0 (the \"License\");\n+# you may not use this file except in compliance with the License.\n+# You may obtain a copy of the License at\n+#\n+#     http://www.apache.org/licenses/LICENSE-2.0\n+#\n+# Unless required by applicable law or agreed to in writing, software\n+# distributed under the License is distributed on an \"AS IS\" BASIS,\n+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n+# See the License for the specific language governing permissions and\n+# limitations under the License.\n+\n+\"\"\"Unit tests for parse_joint_limits() in joint_limits_urdf.py.\n+\n+All tests are ROS-free. They call parse_joint_limits() directly with\n+URDF strings and assert on the returned dict. No node, no topic, no\n+robot_description publisher is needed.\n+\n+Run with:\n+    pytest rqt_joint_trajectory_controller/test/test_joint_limits_urdf.py -v\n+\"\"\"\n+\n+import math\n+import pytest\n+\n+from rqt_joint_trajectory_controller.joint_limits_urdf import parse_joint_limits\n+\n+# ---------------------------------------------------------------------------\n+# Small URDF builder helpers\n+#\n+# Real robot URDFs are hundreds of lines long, but for testing we only need\n+# the minimum valid XML that exercises one specific behaviour. These helpers\n+# let each test build exactly what it needs in two or three lines.\n+# ---------------------------------------------------------------------------\n+\n+\n+def _robot(*joint_snippets):\n+    \"\"\"Wrap joint snippets inside a minimal valid <robot> element.\"\"\"\n+    body = \"\\n\".join(joint_snippets)\n+    return f'<?xml version=\"1.0\"?><robot name=\"r\"><link name=\"base\"/>{body}</robot>'\n+\n+\n+def _revolute(name, lower, upper, velocity):\n+    \"\"\"A revolute joint with explicit position and velocity limits.\"\"\"\n+    return (\n+        f'<link name=\"{name}_link\"/>'\n+        f'<joint name=\"{name}\" type=\"revolute\">'\n+        f'<parent link=\"base\"/><child link=\"{name}_link\"/>'\n+        f'<limit lower=\"{lower}\" upper=\"{upper}\" velocity=\"{velocity}\" effort=\"10\"/>'\n+        f\"</joint>\"\n+    )\n+\n+\n+def _continuous(name, velocity):\n+    \"\"\"A continuous joint — no lower/upper attributes.\"\"\"\n+    return (\n+        f'<link name=\"{name}_link\"/>'\n+        f'<joint name=\"{name}\" type=\"continuous\">'\n+        f'<parent link=\"base\"/><child link=\"{name}_link\"/>'\n+        f'<limit velocity=\"{velocity}\" effort=\"10\"/>'\n+        f\"</joint>\"\n+    )\n+\n+\n+def _fixed(name):\n+    \"\"\"A fixed joint — no limits element at all.\"\"\"\n+    return (\n+        f'<link name=\"{name}_link\"/>'\n+        f'<joint name=\"{name}\" type=\"fixed\">'\n+        f'<parent link=\"base\"/><child link=\"{name}_link\"/>'\n+        f\"</joint>\"\n+    )\n+\n+\n+# ---------------------------------------------------------------------------\n+# Group 1: Revolute joint — the most common joint type in a robot arm.\n+# The function must return exactly the values written in the URDF.\n+# ---------------------------------------------------------------------------\n+\n+\n+def test_revolute_joint_appears_in_result():\n+    result = parse_joint_limits(_robot(_revolute(\"j1\", -1.5, 1.5, 2.0)), [\"j1\"])\n+    assert \"j1\" in result\n+\n+\n+def test_revolute_joint_min_position():\n+    result = parse_joint_limits(_robot(_revolute(\"j1\", -1.5, 1.5, 2.0)), [\"j1\"])\n+    assert result[\"j1\"][\"min_position\"] == pytest.approx(-1.5)\n+\n+\n+def test_revolute_joint_max_position():\n+    result = parse_joint_limits(_robot(_revolute(\"j1\", -1.5, 1.5, 2.0)), [\"j1\"])\n+    assert result[\"j1\"][\"max_position\"] == pytest.approx(1.5)\n+\n+\n+def test_revolute_joint_max_velocity():\n+    result = parse_joint_limits(_robot(_revolute(\"j1\", -1.5, 1.5, 2.0)), [\"j1\"])\n+    assert result[\"j1\"][\"max_velocity\"] == pytest.approx(2.0)\n+\n+\n+def test_revolute_joint_has_position_limits_true():\n+    # Revolute joints are bounded — the GUI slider should enforce limits\n+    result = parse_joint_limits(_robot(_revolute(\"j1\", -1.5, 1.5, 2.0)), [\"j1\"])\n+    assert result[\"j1\"][\"has_position_limits\"] is True\n+\n+\n+# ---------------------------------------------------------------------------\n+# Group 2: Continuous joint — like a wheel, no position bounds.\n+# When lower/upper are absent, minidom returns \"\", float(\"\") raises\n+# ValueError, and our code must default to -pi / +pi so the slider\n+# has a usable range.\n+# ---------------------------------------------------------------------------\n+\n+\n+def test_continuous_joint_appears_in_result():\n+    result = parse_joint_limits(_robot(_continuous(\"wheel\", 5.0)), [\"wheel\"])\n+    assert \"wheel\" in result\n+\n+\n+def test_continuous_joint_min_defaults_to_minus_pi():\n+    result = parse_joint_limits(_robot(_continuous(\"wheel\", 5.0)), [\"wheel\"])\n+    assert result[\"wheel\"][\"min_position\"] == pytest.approx(-math.pi)\n+\n+\n+def test_continuous_joint_max_defaults_to_plus_pi():\n+    result = parse_joint_limits(_robot(_continuous(\"wheel\", 5.0)), [\"wheel\"])\n+    assert result[\"wheel\"][\"max_position\"] == pytest.approx(math.pi)\n+\n+\n+def test_continuous_joint_has_position_limits_false():\n+    # Continuous joints are unbounded — the GUI should not enforce limits\n+    result = parse_joint_limits(_robot(_continuous(\"wheel\", 5.0)), [\"wheel\"])\n+    assert result[\"wheel\"][\"has_position_limits\"] is False\n+\n+\n+def test_continuous_joint_velocity_is_preserved():\n+    result = parse_joint_limits(_robot(_continuous(\"wheel\", 5.0)), [\"wheel\"])\n+    assert result[\"wheel\"][\"max_velocity\"] == pytest.approx(5.0)\n+\n+\n+# ---------------------------------------------------------------------------\n+# Group 3: Fixed joints — they have no DOF and must be completely ignored.\n+# ---------------------------------------------------------------------------\n+\n+\n+def test_urdf_with_only_fixed_joints_returns_empty_dict():\n+    result = parse_joint_limits(_robot(_fixed(\"j1\"), _fixed(\"j2\")), [])\n+    assert result == {}\n+\n+\n+# ---------------------------------------------------------------------------\n+# Group 4: Multiple joints — all non-fixed joints must appear in the result.\n+# This mirrors a real robot arm with mixed joint types.\n+# ---------------------------------------------------------------------------\n+\n+\n+def test_multiple_joints_all_present():\n+    urdf = _robot(\n+        _revolute(\"shoulder\", -1.0, 1.0, 1.0),\n+        _revolute(\"elbow\", -2.0, 2.0, 1.5),\n+        _continuous(\"wrist_roll\", 3.0),\n+        _fixed(\"tool_mount\"),\n+    )\n+    result = parse_joint_limits(urdf, [\"shoulder\", \"elbow\", \"wrist_roll\"])\n+    assert set(result.keys()) == {\"shoulder\", \"elbow\", \"wrist_roll\"}\n+\n+\n+def test_multiple_joints_fixed_excluded():\n+    urdf = _robot(\n+        _revolute(\"shoulder\", -1.0, 1.0, 1.0),\n+        _fixed(\"tool_mount\"),\n+    )\n+    result = parse_joint_limits(urdf, [])\n+    assert \"tool_mount\" not in result\n+\n+\n+def test_multiple_joints_individual_limits_correct():\n+    urdf = _robot(\n+        _revolute(\"shoulder\", -1.0, 1.0, 1.0),\n+        _revolute(\"elbow\", -2.0, 2.0, 1.5),\n+    )\n+    result = parse_joint_limits(urdf, [\"shoulder\", \"elbow\"])\n+    assert result[\"elbow\"][\"min_position\"] == pytest.approx(-2.0)\n+    assert result[\"shoulder\"][\"max_velocity\"] == pytest.approx(1.0)\n+\n+\n+# ---------------------------------------------------------------------------\n+# Group 5: Safety controller soft limits.\n+# When use_smallest_joint_limits=True, soft limits should narrow the range.\n+# When False, only the hard limits from <limit> should be used.\n+# This is entirely our application logic — minidom knows nothing about it.\n+# ---------------------------------------------------------------------------\n+\n+\n+def test_soft_limits_narrow_range_when_flag_true():\n+    urdf = _robot(\n+        '<link name=\"j1_link\"/>'\n+        '<joint name=\"j1\" type=\"revolute\">'\n+        '<parent link=\"base\"/><child link=\"j1_link\"/>'\n+        '<limit lower=\"-2.0\" upper=\"2.0\" velocity=\"1.0\" effort=\"10\"/>'\n+        '<safety_controller soft_lower_limit=\"-1.0\" soft_upper_limit=\"1.0\"'\n+        ' k_position=\"100\" k_velocity=\"10\"/>'\n+        \"</joint>\"\n+    )\n+    result = parse_joint_limits(urdf, [\"j1\"], use_smallest_joint_limits=True)\n+    assert result[\"j1\"][\"min_position\"] == pytest.approx(-1.0)\n+    assert result[\"j1\"][\"max_position\"] == pytest.approx(1.0)\n+\n+\n+def test_soft_limits_ignored_when_flag_false():\n+    urdf = _robot(\n+        '<link name=\"j1_link\"/>'\n+        '<joint name=\"j1\" type=\"revolute\">'\n+        '<parent link=\"base\"/><child link=\"j1_link\"/>'\n+        '<limit lower=\"-2.0\" upper=\"2.0\" velocity=\"1.0\" effort=\"10\"/>'\n+        '<safety_controller soft_lower_limit=\"-1.0\" soft_upper_limit=\"1.0\"'\n+        ' k_position=\"100\" k_velocity=\"10\"/>'\n+        \"</joint>\"\n+    )\n+    result = parse_joint_limits(urdf, [\"j1\"], use_smallest_joint_limits=False)\n+    assert result[\"j1\"][\"min_position\"] == pytest.approx(-2.0)\n+    assert result[\"j1\"][\"max_position\"] == pytest.approx(2.0)\n+\n+\n+# ---------------------------------------------------------------------------\n+# Group 6: Mimic joints — follow another joint mechanically.\n+# They cannot be independently commanded, so the GUI must not show a\n+# slider for them. They must be absent from free_joints.\n+# ---------------------------------------------------------------------------\n+\n+\n+def test_mimic_joint_excluded_from_result():\n+    urdf = _robot(\n+        _revolute(\"driver\", -1.0, 1.0, 1.0),\n+        '<link name=\"follower_link\"/>'\n+        '<joint name=\"follower\" type=\"revolute\">'\n+        '<parent link=\"base\"/><child link=\"follower_link\"/>'\n+        '<limit lower=\"-1.0\" upper=\"1.0\" velocity=\"1.0\" effort=\"5\"/>'\n+        '<mimic joint=\"driver\" multiplier=\"1.0\" offset=\"0.0\"/>'\n+        \"</joint>\",\n+    )\n+    result = parse_joint_limits(urdf, [\"driver\"])\n+    assert \"follower\" not in result\n+\n+\n+def test_driver_joint_present_when_follower_is_mimic():\n+    urdf = _robot(\n+        _revolute(\"driver\", -1.0, 1.0, 1.0),\n+        '<link name=\"follower_link\"/>'\n+        '<joint name=\"follower\" type=\"revolute\">'\n+        '<parent link=\"base\"/><child link=\"follower_link\"/>'\n+        '<limit lower=\"-1.0\" upper=\"1.0\" velocity=\"1.0\" effort=\"5\"/>'\n+        '<mimic joint=\"driver\" multiplier=\"1.0\" offset=\"0.0\"/>'\n+        \"</joint>\",\n+    )\n+    result = parse_joint_limits(urdf, [\"driver\"])\n+    assert \"driver\" in result\n+\n+\n+# ---------------------------------------------------------------------------\n+# Group 7: Error cases — our application logic, not minidom's.\n+# minidom parses all of these successfully and returns data.\n+# Our code is the one that decides they are errors.\n+# ---------------------------------------------------------------------------\n+\n+\n+def test_missing_limit_tag_for_required_joint_raises():\n+    \"\"\"Joint in joints_names with no <limit> element at all must raise.\n+\n+    minidom parses this fine — joint.getElementsByTagName(\"limit\") just\n+    returns an empty list, and [0] raises IndexError. Our except block\n+    is what turns that into a meaningful exception message.\n+    \"\"\"\n+    urdf = _robot(\n+        '<link name=\"j_link\"/>'\n+        '<joint name=\"j\" type=\"revolute\">'\n+        '<parent link=\"base\"/><child link=\"j_link\"/>'\n+        \"</joint>\"\n+    )\n+    with pytest.raises(Exception, match=\"Missing limits tag\"):\n+        parse_joint_limits(urdf, [\"j\"])\n+\n+\n+def test_missing_limit_tag_for_unrequired_joint_skipped_silently():\n+    \"\"\"Joint NOT in joints_names with no <limit> is silently ignored.\n+\n+    The URDF may describe joints that this controller does not manage.\n+    Those joints do not need limits.\n+    \"\"\"\n+    urdf = _robot(\n+        '<link name=\"j_link\"/>'\n+        '<joint name=\"j\" type=\"revolute\">'\n+        '<parent link=\"base\"/><child link=\"j_link\"/>'\n+        \"</joint>\"\n+    )\n+    result = parse_joint_limits(urdf, [])\n+    assert \"j\" not in result\n+\n+\n+def test_revolute_joint_missing_lower_upper_raises():\n+    \"\"\"Revolute joint with no lower/upper attributes raises.\n+\n+    minidom returns \"\" for absent attributes. float(\"\") raises ValueError.\n+    Our except block turns that into a meaningful message for non-continuous\n+    joints. This is our own logic — worth testing.\n+    \"\"\"\n+    urdf = _robot(\n+        '<link name=\"j_link\"/>'\n+        '<joint name=\"j\" type=\"revolute\">'\n+        '<parent link=\"base\"/><child link=\"j_link\"/>'\n+        '<limit velocity=\"1.0\" effort=\"5\"/>'\n+        \"</joint>\"\n+    )\n+    with pytest.raises(Exception, match=\"Missing lower/upper position limits\"):\n+        parse_joint_limits(urdf, [\"j\"])\n+\n+\n+def test_missing_velocity_raises():\n+    \"\"\"Joint with no velocity attribute raises.\n+\n+    minidom returns \"\" for absent velocity. float(\"\") raises ValueError.\n+    Our except block turns that into a meaningful message. Our own logic.\n+    \"\"\"\n+    urdf = _robot(\n+        '<link name=\"j_link\"/>'\n+        '<joint name=\"j\" type=\"revolute\">'\n+        '<parent link=\"base\"/><child link=\"j_link\"/>'\n+        '<limit lower=\"-1.0\" upper=\"1.0\" effort=\"5\"/>'\n+        \"</joint>\"\n+    )\n+    with pytest.raises(Exception, match=\"Missing velocity limits\"):\n+        parse_joint_limits(urdf, [\"j\"])"
+        }
+      ]
+    },
+    {
+      "author": "InigoMoreno",
+      "date": "2026-04-20T19:27:15Z",
+      "sha": "5a52e843140f42a6070425012e1378972be36b63",
+      "message": "Fix segfault in jtc if joint name not in urdf (#2321)",
+      "files_changed": 1,
+      "additions": 4,
+      "deletions": 1,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "e138279f4f353b01cdb52fdd197465dbf1cddc4e",
+          "filename": "joint_trajectory_controller/src/joint_trajectory_controller.cpp",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/5a52e843140f42a6070425012e1378972be36b63/joint_trajectory_controller%2Fsrc%2Fjoint_trajectory_controller.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/5a52e843140f42a6070425012e1378972be36b63/joint_trajectory_controller%2Fsrc%2Fjoint_trajectory_controller.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/joint_trajectory_controller%2Fsrc%2Fjoint_trajectory_controller.cpp?ref=5a52e843140f42a6070425012e1378972be36b63",
+          "patch": "@@ -80,7 +80,10 @@ controller_interface::CallbackReturn JointTrajectoryController::on_init()\n       for (size_t i = 0; i < params_.joints.size(); ++i)\n       {\n         auto urdf_joint = model.getJoint(params_.joints[i]);\n-        max_joint_vel[i] = urdf_joint->limits->velocity;\n+        if (urdf_joint)\n+        {\n+          max_joint_vel[i] = urdf_joint->limits->velocity;\n+        }\n         if (urdf_joint && urdf_joint->type == urdf::Joint::CONTINUOUS)\n         {\n           RCLCPP_DEBUG("
+        }
+      ]
+    },
+    {
+      "author": "AkshayArjun",
+      "date": "2026-04-17T07:04:48Z",
+      "sha": "5a74f297b61c2a230b1fa8822c713fae9fcd9d8d",
+      "message": "fix(parallel_gripper): rename variables for consistency (#2314)",
+      "files_changed": 2,
+      "additions": 24,
+      "deletions": 24,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "f7dbd23358060912100c648b5e7e8e70456658ae",
+          "filename": "parallel_gripper_controller/include/parallel_gripper_controller/parallel_gripper_action_controller.hpp",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5,
+          "changes": 10,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/5a74f297b61c2a230b1fa8822c713fae9fcd9d8d/parallel_gripper_controller%2Finclude%2Fparallel_gripper_controller%2Fparallel_gripper_action_controller.hpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/5a74f297b61c2a230b1fa8822c713fae9fcd9d8d/parallel_gripper_controller%2Finclude%2Fparallel_gripper_controller%2Fparallel_gripper_action_controller.hpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/parallel_gripper_controller%2Finclude%2Fparallel_gripper_controller%2Fparallel_gripper_action_controller.hpp?ref=5a74f297b61c2a230b1fa8822c713fae9fcd9d8d",
+          "patch": "@@ -62,8 +62,8 @@ class GripperActionController : public controller_interface::ControllerInterface\n   struct Commands\n   {\n     double position_cmd_;  // Commanded position\n-    double max_velocity_;  // Desired max gripper velocity\n-    double max_effort_;    // Desired max allowed effort\n+    double velocity_cmd_;  // Commanded velocity\n+    double effort_cmd_;    // Commanded effort\n   };\n   GripperActionController();\n \n@@ -112,11 +112,11 @@ class GripperActionController : public controller_interface::ControllerInterface\n \n   std::string name_;  ///< Controller name.\n   std::optional<std::reference_wrapper<hardware_interface::LoanedCommandInterface>>\n-    joint_command_interface_;\n+    joint_position_command_interface_;\n   std::optional<std::reference_wrapper<hardware_interface::LoanedCommandInterface>>\n-    effort_interface_;\n+    joint_effort_command_interface_;\n   std::optional<std::reference_wrapper<hardware_interface::LoanedCommandInterface>>\n-    speed_interface_;\n+    joint_speed_command_interface_;\n   std::optional<std::reference_wrapper<hardware_interface::LoanedStateInterface>>\n     joint_position_state_interface_;\n   std::optional<std::reference_wrapper<hardware_interface::LoanedStateInterface>>"
+        },
+        {
+          "sha": "7c39013c5c2e2a044fc389f48e60161dd534aad8",
+          "filename": "parallel_gripper_controller/include/parallel_gripper_controller/parallel_gripper_action_controller_impl.hpp",
+          "status": "modified",
+          "additions": 19,
+          "deletions": 19,
+          "changes": 38,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/5a74f297b61c2a230b1fa8822c713fae9fcd9d8d/parallel_gripper_controller%2Finclude%2Fparallel_gripper_controller%2Fparallel_gripper_action_controller_impl.hpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/5a74f297b61c2a230b1fa8822c713fae9fcd9d8d/parallel_gripper_controller%2Finclude%2Fparallel_gripper_controller%2Fparallel_gripper_action_controller_impl.hpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/parallel_gripper_controller%2Finclude%2Fparallel_gripper_controller%2Fparallel_gripper_action_controller_impl.hpp?ref=5a74f297b61c2a230b1fa8822c713fae9fcd9d8d",
+          "patch": "@@ -83,25 +83,25 @@ controller_interface::return_type GripperActionController::update(\n   check_for_success(\n     get_node()->now(), error_position, current_position_op.value(), current_velocity_op.value());\n \n-  if (!joint_command_interface_->get().set_value(command_struct_rt_.position_cmd_))\n+  if (!joint_position_command_interface_->get().set_value(command_struct_rt_.position_cmd_))\n   {\n     RCLCPP_WARN(\n       logger, \"Unable to set the joint position command to: %f\", command_struct_rt_.position_cmd_);\n     return controller_interface::return_type::OK;\n   }\n   if (\n-    speed_interface_.has_value() &&\n-    !speed_interface_->get().set_value(command_struct_rt_.max_velocity_))\n+    joint_speed_command_interface_.has_value() &&\n+    !joint_speed_command_interface_->get().set_value(command_struct_rt_.velocity_cmd_))\n   {\n-    RCLCPP_WARN(logger, \"Unable to set the speed command to: %f\", command_struct_rt_.max_velocity_);\n+    RCLCPP_WARN(logger, \"Unable to set the speed command to: %f\", command_struct_rt_.velocity_cmd_);\n \n     return controller_interface::return_type::OK;\n   }\n   if (\n-    effort_interface_.has_value() &&\n-    !effort_interface_->get().set_value(command_struct_rt_.max_effort_))\n+    joint_effort_command_interface_.has_value() &&\n+    !joint_effort_command_interface_->get().set_value(command_struct_rt_.effort_cmd_))\n   {\n-    RCLCPP_WARN(logger, \"Unable to set the effort command to: %f\", command_struct_rt_.max_effort_);\n+    RCLCPP_WARN(logger, \"Unable to set the effort command to: %f\", command_struct_rt_.effort_cmd_);\n     return controller_interface::return_type::OK;\n   }\n \n@@ -140,19 +140,19 @@ void GripperActionController::accepted_callback(\n   command_struct_.position_cmd_ = goal_handle->get_goal()->command.position[0];\n   if (!params_.max_velocity_interface.empty() && !goal_handle->get_goal()->command.velocity.empty())\n   {\n-    command_struct_.max_velocity_ = goal_handle->get_goal()->command.velocity[0];\n+    command_struct_.velocity_cmd_ = goal_handle->get_goal()->command.velocity[0];\n   }\n   else\n   {\n-    command_struct_.max_velocity_ = params_.max_velocity;\n+    command_struct_.velocity_cmd_ = params_.max_velocity;\n   }\n   if (!params_.max_effort_interface.empty() && !goal_handle->get_goal()->command.effort.empty())\n   {\n-    command_struct_.max_effort_ = goal_handle->get_goal()->command.effort[0];\n+    command_struct_.effort_cmd_ = goal_handle->get_goal()->command.effort[0];\n   }\n   else\n   {\n-    command_struct_.max_effort_ = params_.max_effort;\n+    command_struct_.effort_cmd_ = params_.max_effort;\n   }\n   command_.set(command_struct_);\n \n@@ -206,8 +206,8 @@ void GripperActionController::set_hold_position()\n     RCLCPP_DEBUG(get_node()->get_logger(), \"Unable to retrieve data of joint position\");\n   }\n   command_struct_.position_cmd_ = position_op.value();\n-  command_struct_.max_effort_ = params_.max_effort;\n-  command_struct_.max_velocity_ = params_.max_velocity;\n+  command_struct_.effort_cmd_ = params_.max_effort;\n+  command_struct_.velocity_cmd_ = params_.max_velocity;\n   command_.set(command_struct_);\n }\n \n@@ -347,19 +347,19 @@ controller_interface::CallbackReturn GripperActionController::on_activate(\n     return controller_interface::CallbackReturn::ERROR;\n   }\n \n-  joint_command_interface_ = *command_interface_it;\n+  joint_position_command_interface_ = *command_interface_it;\n   joint_position_state_interface_ = *position_state_interface_it;\n   joint_velocity_state_interface_ = *velocity_state_interface_it;\n \n   for (auto & interface : command_interfaces_)\n   {\n     if (interface.get_interface_name() == \"set_gripper_max_effort\")\n     {\n-      effort_interface_ = interface;\n+      joint_effort_command_interface_ = interface;\n     }\n     else if (interface.get_interface_name() == \"set_gripper_max_velocity\")\n     {\n-      speed_interface_ = interface;\n+      joint_speed_command_interface_ = interface;\n     }\n   }\n \n@@ -373,8 +373,8 @@ controller_interface::CallbackReturn GripperActionController::on_activate(\n   {\n     command_struct_.position_cmd_ = position_op.value();\n   }\n-  command_struct_.max_effort_ = params_.max_effort;\n-  command_struct_.max_velocity_ = params_.max_velocity;\n+  command_struct_.effort_cmd_ = params_.max_effort;\n+  command_struct_.velocity_cmd_ = params_.max_velocity;\n   command_.try_set(command_struct_);\n \n   // Result\n@@ -401,7 +401,7 @@ controller_interface::CallbackReturn GripperActionController::on_activate(\n controller_interface::CallbackReturn GripperActionController::on_deactivate(\n   const rclcpp_lifecycle::State &)\n {\n-  joint_command_interface_ = std::nullopt;\n+  joint_position_command_interface_ = std::nullopt;\n   joint_position_state_interface_ = std::nullopt;\n   joint_velocity_state_interface_ = std::nullopt;\n   return controller_interface::CallbackReturn::SUCCESS;"
+        }
+      ]
+    },
+    {
+      "author": "naitikpahwa18",
+      "date": "2026-04-16T08:42:31Z",
+      "sha": "799f93e8898722bda72e5552627e4b961ab2f506",
+      "message": "Update admittance_controller to use shared 6D robot description (#2173)",
+      "files_changed": 2,
+      "additions": 1,
+      "deletions": 312,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "5d7634fd504041a5d7d1e6d9ca5fd4e76e54712c",
+          "filename": "admittance_controller/test/test_admittance_controller.hpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/799f93e8898722bda72e5552627e4b961ab2f506/admittance_controller%2Ftest%2Ftest_admittance_controller.hpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/799f93e8898722bda72e5552627e4b961ab2f506/admittance_controller%2Ftest%2Ftest_admittance_controller.hpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/admittance_controller%2Ftest%2Ftest_admittance_controller.hpp?ref=799f93e8898722bda72e5552627e4b961ab2f506",
+          "patch": "@@ -40,8 +40,8 @@\n #include \"rclcpp/node_interfaces/node_interfaces.hpp\"\n #endif\n #include \"rclcpp_lifecycle/node_interfaces/lifecycle_node_interface.hpp\"\n+#include \"ros2_control_test_assets/test_asset_6d_robot_description.hpp\"\n #include \"semantic_components/force_torque_sensor.hpp\"\n-#include \"test_asset_6d_robot_description.hpp\"\n #include \"tf2_ros/transform_broadcaster.hpp\"\n \n // TODO(anyone): replace the state and command message types"
+        },
+        {
+          "sha": "11412ebbab6a9ced47abd0bc8679f6768bcfb993",
+          "filename": "admittance_controller/test/test_asset_6d_robot_description.hpp",
+          "status": "removed",
+          "additions": 0,
+          "deletions": 311,
+          "changes": 311,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/ab5ce0ccccbbd6707bd9d80310ada7d96058b5a9/admittance_controller%2Ftest%2Ftest_asset_6d_robot_description.hpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/ab5ce0ccccbbd6707bd9d80310ada7d96058b5a9/admittance_controller%2Ftest%2Ftest_asset_6d_robot_description.hpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/admittance_controller%2Ftest%2Ftest_asset_6d_robot_description.hpp?ref=ab5ce0ccccbbd6707bd9d80310ada7d96058b5a9",
+          "patch": "@@ -1,311 +0,0 @@\n-// Copyright (c) 2021, Stogl Robotics Consulting UG (haftungsbeschränkt)\n-//\n-// Licensed under the Apache License, Version 2.0 (the \"License\");\n-// you may not use this file except in compliance with the License.\n-// You may obtain a copy of the License at\n-//\n-//     http://www.apache.org/licenses/LICENSE-2.0\n-//\n-// Unless required by applicable law or agreed to in writing, software\n-// distributed under the License is distributed on an \"AS IS\" BASIS,\n-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n-// See the License for the specific language governing permissions and\n-// limitations under the License.\n-\n-#ifndef TEST_ASSET_6D_ROBOT_DESCRIPTION_HPP_\n-#define TEST_ASSET_6D_ROBOT_DESCRIPTION_HPP_\n-\n-namespace ros2_control_test_assets\n-{\n-const auto valid_6d_robot_urdf =\n-  R\"(\n-<?xml version=\"1.0\" ?>\n-<!-- =================================================================================== -->\n-<!-- |    This document was autogenerated by xacro from ./kr6.urdf.xacro               | -->\n-<!-- |    EDITING THIS FILE BY HAND IS NOT RECOMMENDED                                 | -->\n-<!-- =================================================================================== -->\n-<robot name=\"kuka_kr6\">\n-  <!-- colours based on RAL values given in \"FAQ - Colours of robot and robot\n-       controller\", version \"KUKA.Tifs | 2010-01-21 |YM| DefaultColorsRobotAndController.doc\",\n-       downloaded 2015-07-18 from\n-       http://www.kuka.be/main/cservice/faqs/hardware/DefaultColorsRobotAndController.pdf\n-\n-       all RAL colours converted using http://www.visual-graphics.de/en/customer-care/ral-colours\n-  -->\n-  <link name=\"base_link\">\n-    <visual>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/visual/base_link.dae\"/>\n-      </geometry>\n-      <material name=\"\">\n-        <color rgba=\"0.5058823529411764 0.47058823529411764 0.38823529411764707 1.0\"/>\n-      </material>\n-    </visual>\n-    <collision>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/collision/base_link.stl\"/>\n-      </geometry>\n-    </collision>\n-  </link>\n-  <link name=\"link_1\">\n-    <visual>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/visual/link_1.dae\"/>\n-      </geometry>\n-      <material name=\"\">\n-        <color rgba=\"0.9647058823529412 0.47058823529411764 0.1568627450980392 1.0\"/>\n-      </material>\n-    </visual>\n-    <collision>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/collision/link_1.stl\"/>\n-      </geometry>\n-    </collision>\n-  </link>\n-  <link name=\"link_2\">\n-    <visual>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/visual/link_2.dae\"/>\n-      </geometry>\n-      <material name=\"\">\n-        <color rgba=\"0.9647058823529412 0.47058823529411764 0.1568627450980392 1.0\"/>\n-      </material>\n-    </visual>\n-    <collision>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/collision/link_2.stl\"/>\n-      </geometry>\n-    </collision>\n-  </link>\n-  <link name=\"link_3\">\n-    <visual>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/visual/link_3.dae\"/>\n-      </geometry>\n-      <material name=\"\">\n-        <color rgba=\"0.9647058823529412 0.47058823529411764 0.1568627450980392 1.0\"/>\n-      </material>\n-    </visual>\n-    <collision>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/collision/link_3.stl\"/>\n-      </geometry>\n-    </collision>\n-  </link>\n-  <link name=\"link_4\">\n-    <visual>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/visual/link_4.dae\"/>\n-      </geometry>\n-      <material name=\"\">\n-        <color rgba=\"0.9647058823529412 0.47058823529411764 0.1568627450980392 1.0\"/>\n-      </material>\n-    </visual>\n-    <collision>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/collision/link_4.stl\"/>\n-      </geometry>\n-    </collision>\n-  </link>\n-  <link name=\"link_5\">\n-    <visual>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/visual/link_5.dae\"/>\n-      </geometry>\n-      <material name=\"\">\n-        <color rgba=\"0.9647058823529412 0.47058823529411764 0.1568627450980392 1.0\"/>\n-      </material>\n-    </visual>\n-    <collision>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/collision/link_5.stl\"/>\n-      </geometry>\n-    </collision>\n-  </link>\n-  <link name=\"link_6\">\n-    <visual>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/visual/link_6.dae\"/>\n-      </geometry>\n-      <material name=\"\">\n-        <color rgba=\"0.5058823529411764 0.47058823529411764 0.38823529411764707 1.0\"/>\n-      </material>\n-    </visual>\n-    <collision>\n-      <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-      <geometry>\n-        <mesh filename=\"package://ros2_control_test_assets/meshes/collision/link_6.stl\"/>\n-      </geometry>\n-    </collision>\n-  </link>\n-  <!-- This frame corresponds to the $FLANGE coordinate system in KUKA KRC controllers. -->\n-  <link name=\"tool0\"/>\n-  <joint name=\"joint_a1\" type=\"revolute\">\n-    <origin rpy=\"0 0 0\" xyz=\"0 0 0.400\"/>\n-    <parent link=\"base_link\"/>\n-    <child link=\"link_1\"/>\n-    <axis xyz=\"0 0 -1\"/>\n-    <limit effort=\"0\" lower=\"-2.9670597283903604\" upper=\"2.9670597283903604\" velocity=\"6.283185307179586\"/>\n-  </joint>\n-  <joint name=\"joint_a2\" type=\"revolute\">\n-    <origin rpy=\"0 0 0\" xyz=\"0.025 0 0\"/>\n-    <parent link=\"link_1\"/>\n-    <child link=\"link_2\"/>\n-    <axis xyz=\"0 1 0\"/>\n-    <limit effort=\"0\" lower=\"-3.3161255787892263\" upper=\"0.7853981633974483\" velocity=\"5.235987755982989\"/>\n-  </joint>\n-  <joint name=\"joint_a3\" type=\"revolute\">\n-    <origin rpy=\"0 0 0\" xyz=\"0.455 0 0\"/>\n-    <parent link=\"link_2\"/>\n-    <child link=\"link_3\"/>\n-    <axis xyz=\"0 1 0\"/>\n-    <limit effort=\"0\" lower=\"-2.0943951023931953\" upper=\"2.722713633111154\" velocity=\"6.283185307179586\"/>\n-  </joint>\n-  <joint name=\"joint_a4\" type=\"revolute\">\n-    <origin rpy=\"0 0 0\" xyz=\"0 0 0.035\"/>\n-    <parent link=\"link_3\"/>\n-    <child link=\"link_4\"/>\n-    <axis xyz=\"-1 0 0\"/>\n-    <limit effort=\"0\" lower=\"-3.2288591161895095\" upper=\"3.2288591161895095\" velocity=\"6.649704450098396\"/>\n-  </joint>\n-  <joint name=\"joint_a5\" type=\"revolute\">\n-    <origin rpy=\"0 0 0\" xyz=\"0.420 0 0\"/>\n-    <parent link=\"link_4\"/>\n-    <child link=\"link_5\"/>\n-    <axis xyz=\"0 1 0\"/>\n-    <limit effort=\"0\" lower=\"-2.0943951023931953\" upper=\"2.0943951023931953\" velocity=\"6.771877497737998\"/>\n-  </joint>\n-  <joint name=\"joint_a6\" type=\"revolute\">\n-    <origin rpy=\"0 0 0\" xyz=\"0.080 0 0\"/>\n-    <parent link=\"link_5\"/>\n-    <child link=\"link_6\"/>\n-    <axis xyz=\"-1 0 0\"/>\n-    <limit effort=\"0\" lower=\"-6.1086523819801535\" upper=\"6.1086523819801535\" velocity=\"10.733774899765127\"/>\n-  </joint>\n-  <joint name=\"joint_a6-tool0\" type=\"fixed\">\n-    <parent link=\"link_6\"/>\n-    <child link=\"tool0\"/>\n-    <origin rpy=\"0 1.5707963267948966 0\" xyz=\"0 0 0\"/>\n-  </joint>\n-  <!-- ROS base_link to KUKA $ROBROOT coordinate system transform -->\n-  <link name=\"base\"/>\n-  <joint name=\"base_link-base\" type=\"fixed\">\n-    <origin rpy=\"0 0 0\" xyz=\"0 0 0\"/>\n-    <parent link=\"base_link\"/>\n-    <child link=\"base\"/>\n-  </joint>\n-  <ros2_control name=\"KukaSystemPositionOnlyHardware\" type=\"system\">\n-    <hardware>\n-      <plugin>ros2_control_kuka_demo_driver/KukaSystemPositionOnlyHardware</plugin>\n-      <param name=\"example_param_hw_start_duration_sec\">2.0</param>\n-      <param name=\"example_param_hw_stop_duration_sec\">3.0</param>\n-      <param name=\"example_param_hw_slowdown\">2.0</param>\n-    </hardware>\n-    <joint name=\"joint_a1\">\n-      <command_interface name=\"position\">\n-        <param name=\"min\">-1</param>\n-        <param name=\"max\">1</param>\n-      </command_interface>\n-      <state_interface name=\"position\"/>\n-    </joint>\n-    <joint name=\"joint_a2\">\n-      <command_interface name=\"position\">\n-        <param name=\"min\">-1</param>\n-        <param name=\"max\">1</param>\n-      </command_interface>\n-      <state_interface name=\"position\"/>\n-    </joint>\n-    <joint name=\"joint_a3\">\n-      <command_interface name=\"position\">\n-        <param name=\"min\">-1</param>\n-        <param name=\"max\">1</param>\n-      </command_interface>\n-      <state_interface name=\"position\"/>\n-    </joint>\n-    <joint name=\"joint_a4\">\n-      <command_interface name=\"position\">\n-        <param name=\"min\">-1</param>\n-        <param name=\"max\">1</param>\n-      </command_interface>\n-      <state_interface name=\"position\"/>\n-    </joint>\n-    <joint name=\"joint_a5\">\n-      <command_interface name=\"position\">\n-        <param name=\"min\">-1</param>\n-        <param name=\"max\">1</param>\n-      </command_interface>\n-      <state_interface name=\"position\"/>\n-    </joint>\n-    <joint name=\"joint_a6\">\n-      <command_interface name=\"position\">\n-        <param name=\"min\">-1</param>\n-        <param name=\"max\">1</param>\n-      </command_interface>\n-      <state_interface name=\"position\"/>\n-    </joint>\n-  </ros2_control>\n-</robot>\n-)\";\n-\n-const auto valid_6d_robot_srdf =\n-  R\"(\n-<?xml version=\"1.0\" ?>\n-<robot name=\"kuka_kr6\">\n-    <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->\n-    <!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->\n-    <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->\n-    <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->\n-    <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->\n-    <group name=\"arm\">\n-        <chain base_link=\"base_link\" tip_link=\"tool0\" />\n-    </group>\n-    <!--GROUP STATES: Purpose: Define a named state for a particular group, in terms of joint values. This is useful to define states like 'folded arms'-->\n-    <group_state name=\"home\" group=\"arm\">\n-        <joint name=\"joint_a1\" value=\"0\" />\n-        <joint name=\"joint_a2\" value=\"-1.5708\" />\n-        <joint name=\"joint_a3\" value=\"1.5708\" />\n-        <joint name=\"joint_a4\" value=\"0\" />\n-        <joint name=\"joint_a5\" value=\"1.5708\" />\n-        <joint name=\"joint_a6\" value=\"0\" />\n-    </group_state>\n-    <group_state name=\"zero\" group=\"arm\">\n-        <joint name=\"joint_a1\" value=\"0\" />\n-        <joint name=\"joint_a2\" value=\"0\" />\n-        <joint name=\"joint_a3\" value=\"0\" />\n-        <joint name=\"joint_a4\" value=\"0\" />\n-        <joint name=\"joint_a5\" value=\"0\" />\n-        <joint name=\"joint_a6\" value=\"0\" />\n-    </group_state>\n-    <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->\n-    <disable_collisions link1=\"base_link\" link2=\"link_1\" reason=\"Adjacent\" />\n-    <disable_collisions link1=\"link_1\" link2=\"link_2\" reason=\"Adjacent\" />\n-    <disable_collisions link1=\"link_2\" link2=\"link_3\" reason=\"Adjacent\" />\n-    <disable_collisions link1=\"link_2\" link2=\"link_4\" reason=\"Never\" />\n-    <disable_collisions link1=\"link_2\" link2=\"link_5\" reason=\"Never\" />\n-    <disable_collisions link1=\"link_2\" link2=\"link_6\" reason=\"Never\" />\n-    <disable_collisions link1=\"link_3\" link2=\"link_4\" reason=\"Adjacent\" />\n-    <disable_collisions link1=\"link_3\" link2=\"link_5\" reason=\"Never\" />\n-    <disable_collisions link1=\"link_3\" link2=\"link_6\" reason=\"Never\" />\n-    <disable_collisions link1=\"link_4\" link2=\"link_5\" reason=\"Adjacent\" />\n-    <disable_collisions link1=\"link_4\" link2=\"link_6\" reason=\"Never\" />\n-    <disable_collisions link1=\"link_5\" link2=\"link_6\" reason=\"Adjacent\" />\n-</robot>\n-\n-)\";\n-\n-}  // namespace ros2_control_test_assets\n-\n-#endif  // TEST_ASSET_6D_ROBOT_DESCRIPTION_HPP_"
+        }
+      ]
+    },
+    {
+      "author": "hjh059",
+      "date": "2026-04-13T13:29:01Z",
+      "sha": "cbc948eaefae6fb0d5ab4e03d0e3fd605cd83610",
+      "message": "RateLimiter: Don't update parameters before input checks (#2074)",
+      "files_changed": 1,
+      "additions": 26,
+      "deletions": 11,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "1d2b3836fc20d9dad7c0d1dfa37d9d321905a4dc",
+          "filename": "diff_drive_controller/src/diff_drive_controller.cpp",
+          "status": "modified",
+          "additions": 26,
+          "deletions": 11,
+          "changes": 37,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/cbc948eaefae6fb0d5ab4e03d0e3fd605cd83610/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/cbc948eaefae6fb0d5ab4e03d0e3fd605cd83610/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp?ref=cbc948eaefae6fb0d5ab4e03d0e3fd605cd83610",
+          "patch": "@@ -367,17 +367,32 @@ controller_interface::CallbackReturn DiffDriveController::on_configure(\n   const int nr_ref_itfs = 2;\n   reference_interfaces_.resize(nr_ref_itfs, std::numeric_limits<double>::quiet_NaN());\n \n-  limiter_linear_ = std::make_unique<SpeedLimiter>(\n-    params_.linear.x.min_velocity, params_.linear.x.max_velocity,\n-    params_.linear.x.max_acceleration_reverse, params_.linear.x.max_acceleration,\n-    params_.linear.x.max_deceleration, params_.linear.x.max_deceleration_reverse,\n-    params_.linear.x.min_jerk, params_.linear.x.max_jerk);\n-\n-  limiter_angular_ = std::make_unique<SpeedLimiter>(\n-    params_.angular.z.min_velocity, params_.angular.z.max_velocity,\n-    params_.angular.z.max_acceleration_reverse, params_.angular.z.max_acceleration,\n-    params_.angular.z.max_deceleration, params_.angular.z.max_deceleration_reverse,\n-    params_.angular.z.min_jerk, params_.angular.z.max_jerk);\n+  try\n+  {\n+    limiter_linear_ = std::make_unique<SpeedLimiter>(\n+      params_.linear.x.min_velocity, params_.linear.x.max_velocity,\n+      params_.linear.x.max_acceleration_reverse, params_.linear.x.max_acceleration,\n+      params_.linear.x.max_deceleration, params_.linear.x.max_deceleration_reverse,\n+      params_.linear.x.min_jerk, params_.linear.x.max_jerk);\n+  }\n+  catch (const std::invalid_argument & e)\n+  {\n+    RCLCPP_ERROR(logger, \"Failed to configure linear speed limiter: %s\", e.what());\n+    return controller_interface::CallbackReturn::ERROR;\n+  }\n+  try\n+  {\n+    limiter_angular_ = std::make_unique<SpeedLimiter>(\n+      params_.angular.z.min_velocity, params_.angular.z.max_velocity,\n+      params_.angular.z.max_acceleration_reverse, params_.angular.z.max_acceleration,\n+      params_.angular.z.max_deceleration, params_.angular.z.max_deceleration_reverse,\n+      params_.angular.z.min_jerk, params_.angular.z.max_jerk);\n+  }\n+  catch (const std::invalid_argument & e)\n+  {\n+    RCLCPP_ERROR(logger, \"Failed to configure angular speed limiter: %s\", e.what());\n+    return controller_interface::CallbackReturn::ERROR;\n+  }\n \n   if (!reset())\n   {"
+        }
+      ]
+    },
+    {
+      "author": "Devdoot57",
+      "date": "2026-04-10T07:08:01Z",
+      "sha": "6c1299fd446ad3ff4b0a54a109be1ce2f6f0ac08",
+      "message": "Added test for open-loop odometry with clamped input (#2280)",
+      "files_changed": 1,
+      "additions": 127,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "dbe9dd8ec85f79718bc8669901625470e2917e07",
+          "filename": "diff_drive_controller/test/test_diff_drive_controller.cpp",
+          "status": "modified",
+          "additions": 127,
+          "deletions": 0,
+          "changes": 127,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/6c1299fd446ad3ff4b0a54a109be1ce2f6f0ac08/diff_drive_controller%2Ftest%2Ftest_diff_drive_controller.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/6c1299fd446ad3ff4b0a54a109be1ce2f6f0ac08/diff_drive_controller%2Ftest%2Ftest_diff_drive_controller.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Ftest%2Ftest_diff_drive_controller.cpp?ref=6c1299fd446ad3ff4b0a54a109be1ce2f6f0ac08",
+          "patch": "@@ -1248,6 +1248,133 @@ TEST_F(TestDiffDriveController, odometry_set_service)\n   executor.cancel();\n }\n \n+TEST_F(TestDiffDriveController, test_open_loop_odometry_with_clamped_input)\n+{\n+  const double max_linear_vel = 0.5;\n+  const double max_angular_vel = 0.5;\n+\n+  // Initialize the controller with open_loop enabled and strict velocity limits\n+  ASSERT_EQ(\n+    InitController(\n+      left_wheel_names, right_wheel_names,\n+      {rclcpp::Parameter(\"open_loop\", rclcpp::ParameterValue(true)),\n+       rclcpp::Parameter(\"linear.x.max_velocity\", rclcpp::ParameterValue(max_linear_vel)),\n+       rclcpp::Parameter(\"angular.z.max_velocity\", rclcpp::ParameterValue(max_angular_vel))}),\n+    controller_interface::return_type::OK);\n+\n+  rclcpp::executors::SingleThreadedExecutor executor;\n+  executor.add_node(controller_->get_node()->get_node_base_interface());\n+\n+  auto state = controller_->configure();\n+  ASSERT_EQ(State::PRIMARY_STATE_INACTIVE, state.id());\n+\n+  assignResourcesNoFeedback();\n+\n+  state = controller_->get_node()->activate();\n+  ASSERT_EQ(State::PRIMARY_STATE_ACTIVE, state.id());\n+\n+  waitForSetup(executor);\n+\n+  const double dt = 0.1;\n+\n+  // Test Linear Clamping\n+  const double commanded_linear = 5.0;\n+  publish(commanded_linear, 0.0);\n+  controller_->wait_for_twist(executor);\n+\n+  ASSERT_EQ(\n+    controller_->update(rclcpp::Time(0, 0, RCL_ROS_TIME), rclcpp::Duration::from_seconds(dt)),\n+    controller_interface::return_type::OK);\n+\n+  // Odometry should reflect the clamped linear velocity\n+  EXPECT_NEAR(controller_->odometry_.getLinear(), max_linear_vel, 1e-3);\n+\n+  // Verify that the position integration uses the clamped value (0.5 * 0.1s = 0.05m)\n+  EXPECT_NEAR(controller_->odometry_.getX(), max_linear_vel * dt, 1e-3);\n+\n+  // Test Angular Clamping\n+  const double commanded_angular = 5.0;\n+  publish(0.0, commanded_angular);\n+  controller_->wait_for_twist(executor);\n+\n+  ASSERT_EQ(\n+    controller_->update(rclcpp::Time(0, 0, RCL_ROS_TIME), rclcpp::Duration::from_seconds(dt)),\n+    controller_interface::return_type::OK);\n+\n+  // Verify the angular velocity and heading integration are properly clamped\n+  EXPECT_NEAR(controller_->odometry_.getAngular(), max_angular_vel, 1e-3);\n+  EXPECT_NEAR(controller_->odometry_.getHeading(), max_angular_vel * dt, 1e-3);\n+\n+  // Safely spin down the lifecycle\n+  std::this_thread::sleep_for(std::chrono::milliseconds(300));\n+  state = controller_->get_node()->deactivate();\n+  ASSERT_EQ(State::PRIMARY_STATE_INACTIVE, state.id());\n+  state = controller_->get_node()->cleanup();\n+  ASSERT_EQ(State::PRIMARY_STATE_UNCONFIGURED, state.id());\n+  executor.cancel();\n+}\n+\n+TEST_F(TestDiffDriveController, test_open_loop_odometry_with_unclamped_input)\n+{\n+  // Initialize the controller with open_loop enabled without velocity limits\n+  ASSERT_EQ(\n+    InitController(\n+      left_wheel_names, right_wheel_names,\n+      {rclcpp::Parameter(\"open_loop\", rclcpp::ParameterValue(true))}),\n+    controller_interface::return_type::OK);\n+\n+  rclcpp::executors::SingleThreadedExecutor executor;\n+  executor.add_node(controller_->get_node()->get_node_base_interface());\n+\n+  auto state = controller_->configure();\n+  ASSERT_EQ(State::PRIMARY_STATE_INACTIVE, state.id());\n+\n+  assignResourcesNoFeedback();\n+\n+  state = controller_->get_node()->activate();\n+  ASSERT_EQ(State::PRIMARY_STATE_ACTIVE, state.id());\n+\n+  waitForSetup(executor);\n+\n+  const double dt = 0.1;\n+\n+  // Test Linear\n+  const double commanded_linear = 5.0;\n+  publish(commanded_linear, 0.0);\n+  controller_->wait_for_twist(executor);\n+\n+  ASSERT_EQ(\n+    controller_->update(rclcpp::Time(0, 0, RCL_ROS_TIME), rclcpp::Duration::from_seconds(dt)),\n+    controller_interface::return_type::OK);\n+\n+  // Odometry should exactly reflect the commanded linear velocity\n+  EXPECT_NEAR(controller_->odometry_.getLinear(), commanded_linear, 1e-3);\n+\n+  // Verify that the position integration uses the commanded value (5.0 * 0.1s = 0.5m)\n+  EXPECT_NEAR(controller_->odometry_.getX(), commanded_linear * dt, 1e-3);\n+\n+  // Test Angular\n+  const double commanded_angular = 5.0;\n+  publish(0.0, commanded_angular);\n+  controller_->wait_for_twist(executor);\n+\n+  ASSERT_EQ(\n+    controller_->update(rclcpp::Time(0, 0, RCL_ROS_TIME), rclcpp::Duration::from_seconds(dt)),\n+    controller_interface::return_type::OK);\n+\n+  // Verify the angular velocity and heading integration use the commanded value\n+  EXPECT_NEAR(controller_->odometry_.getAngular(), commanded_angular, 1e-3);\n+  EXPECT_NEAR(controller_->odometry_.getHeading(), commanded_angular * dt, 1e-3);\n+\n+  // Safely spin down the lifecycle\n+  std::this_thread::sleep_for(std::chrono::milliseconds(300));\n+  state = controller_->get_node()->deactivate();\n+  ASSERT_EQ(State::PRIMARY_STATE_INACTIVE, state.id());\n+  state = controller_->get_node()->cleanup();\n+  ASSERT_EQ(State::PRIMARY_STATE_UNCONFIGURED, state.id());\n+  executor.cancel();\n+}\n+\n int main(int argc, char ** argv)\n {\n   ::testing::InitGoogleTest(&argc, argv);"
+        }
+      ]
+    },
+    {
+      "author": "Saitejabojja07",
+      "date": "2026-04-02T14:24:52Z",
+      "sha": "7c64f3adc8322e7ab24a4a62ffbf404e83bba0d0",
+      "message": "Fix open-loop odometry by applying SpeedLimiter first (#2260)",
+      "files_changed": 1,
+      "additions": 11,
+      "deletions": 10,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "a3d4a3999b852c6e5cc88e593e56d6feb522be89",
+          "filename": "diff_drive_controller/src/diff_drive_controller.cpp",
+          "status": "modified",
+          "additions": 11,
+          "deletions": 10,
+          "changes": 21,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/7c64f3adc8322e7ab24a4a62ffbf404e83bba0d0/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/7c64f3adc8322e7ab24a4a62ffbf404e83bba0d0/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp?ref=7c64f3adc8322e7ab24a4a62ffbf404e83bba0d0",
+          "patch": "@@ -158,6 +158,17 @@ controller_interface::return_type DiffDriveController::update_and_write_commands\n     return controller_interface::return_type::OK;\n   }\n \n+  // Apply speed limits and update buffers\n+  double & last_linear = previous_two_commands_.back()[0];\n+  double & second_to_last_linear = previous_two_commands_.front()[0];\n+  double & last_angular = previous_two_commands_.back()[1];\n+  double & second_to_last_angular = previous_two_commands_.front()[1];\n+\n+  limiter_linear_->limit(linear_command, last_linear, second_to_last_linear, period.seconds());\n+  limiter_angular_->limit(angular_command, last_angular, second_to_last_angular, period.seconds());\n+  previous_two_commands_.pop();\n+  previous_two_commands_.push({{linear_command, angular_command}});\n+\n   // Apply (possibly new) multipliers:\n   const double wheel_separation = params_.wheel_separation_multiplier * params_.wheel_separation;\n   const double left_wheel_radius = params_.left_wheel_radius_multiplier * params_.wheel_radius;\n@@ -289,16 +300,6 @@ controller_interface::return_type DiffDriveController::update_and_write_commands\n     }\n   }\n \n-  double & last_linear = previous_two_commands_.back()[0];\n-  double & second_to_last_linear = previous_two_commands_.front()[0];\n-  double & last_angular = previous_two_commands_.back()[1];\n-  double & second_to_last_angular = previous_two_commands_.front()[1];\n-\n-  limiter_linear_->limit(linear_command, last_linear, second_to_last_linear, period.seconds());\n-  limiter_angular_->limit(angular_command, last_angular, second_to_last_angular, period.seconds());\n-  previous_two_commands_.pop();\n-  previous_two_commands_.push({{linear_command, angular_command}});\n-\n   //    Publish limited velocity\n   if (params_.publish_limited_velocity && realtime_limited_velocity_publisher_)\n   {"
+        }
+      ]
+    },
+    {
+      "author": "rainingmp3",
+      "date": "2026-03-31T20:40:38Z",
+      "sha": "7d3babc88467044ba1bd4ac90803c7d31ffb6ce7",
+      "message": "Remove ament linters (#2267)",
+      "files_changed": 3,
+      "additions": 0,
+      "deletions": 6,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "e728847cf168277a120ff2553bd190ddba3bfa22",
+          "filename": "gps_sensor_broadcaster/package.xml",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 2,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/7d3babc88467044ba1bd4ac90803c7d31ffb6ce7/gps_sensor_broadcaster%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/7d3babc88467044ba1bd4ac90803c7d31ffb6ce7/gps_sensor_broadcaster%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/gps_sensor_broadcaster%2Fpackage.xml?ref=7d3babc88467044ba1bd4ac90803c7d31ffb6ce7",
+          "patch": "@@ -27,8 +27,6 @@\n   <depend>sensor_msgs</depend>\n \n   <test_depend>ament_cmake_gmock</test_depend>\n-  <test_depend>ament_lint_auto</test_depend>\n-  <test_depend>ament_lint_common</test_depend>\n   <test_depend>controller_manager</test_depend>\n   <test_depend>ros2_control_test_assets</test_depend>\n "
+        },
+        {
+          "sha": "08556751a03a09ea25cb43169762af67ed1d7f6d",
+          "filename": "imu_sensor_broadcaster/package.xml",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 2,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/7d3babc88467044ba1bd4ac90803c7d31ffb6ce7/imu_sensor_broadcaster%2Fpackage.xml",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/7d3babc88467044ba1bd4ac90803c7d31ffb6ce7/imu_sensor_broadcaster%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/imu_sensor_broadcaster%2Fpackage.xml?ref=7d3babc88467044ba1bd4ac90803c7d31ffb6ce7",
+          "patch": "@@ -34,8 +34,6 @@\n   <depend>sensor_msgs</depend>\n \n   <test_depend>ament_cmake_gmock</test_depend>\n-  <test_depend>ament_lint_auto</test_depend>\n-  <test_depend>ament_lint_common</test_depend>\n   <test_depend>controller_manager</test_depend>\n   <test_depend>hardware_interface_testing</test_depend>\n   <test_depend>ros2_control_test_assets</test_depend>"
+        },
+        {
+          "sha": "af7ef7735d2d2662827cf8168c8d25720f8ea951",
+          "filename": "omni_wheel_drive_controller/CMakeLists.txt",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 2,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/7d3babc88467044ba1bd4ac90803c7d31ffb6ce7/omni_wheel_drive_controller%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/7d3babc88467044ba1bd4ac90803c7d31ffb6ce7/omni_wheel_drive_controller%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/omni_wheel_drive_controller%2FCMakeLists.txt?ref=7d3babc88467044ba1bd4ac90803c7d31ffb6ce7",
+          "patch": "@@ -81,8 +81,6 @@ if(BUILD_TESTING)\n \n   add_definitions(-DTEST_FILES_DIRECTORY=\"${CMAKE_CURRENT_SOURCE_DIR}/test\")\n   ament_add_gmock(test_load_${PROJECT_NAME} test/test_load_${PROJECT_NAME}.cpp)\n-  find_package(ament_lint_auto REQUIRED)\n-  ament_lint_auto_find_test_dependencies()\n   target_link_libraries(test_load_${PROJECT_NAME}\n     controller_manager::controller_manager\n     ros2_control_test_assets::ros2_control_test_assets"
+        }
+      ]
+    },
+    {
+      "author": "ZacharyLain",
+      "date": "2026-03-31T20:39:57Z",
+      "sha": "2bf30933fb8b3280762dfd5976f05c7e6807e017",
+      "message": "Remove unnecessary publish_limited_velocity_ member (#2266)",
+      "files_changed": 2,
+      "additions": 2,
+      "deletions": 4,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "46a7a2c63eafe08b5920fe5f2f707b649ca7ba2f",
+          "filename": "diff_drive_controller/include/diff_drive_controller/diff_drive_controller.hpp",
+          "status": "modified",
+          "additions": 0,
+          "deletions": 1,
+          "changes": 1,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/2bf30933fb8b3280762dfd5976f05c7e6807e017/diff_drive_controller%2Finclude%2Fdiff_drive_controller%2Fdiff_drive_controller.hpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/2bf30933fb8b3280762dfd5976f05c7e6807e017/diff_drive_controller%2Finclude%2Fdiff_drive_controller%2Fdiff_drive_controller.hpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Finclude%2Fdiff_drive_controller%2Fdiff_drive_controller.hpp?ref=2bf30933fb8b3280762dfd5976f05c7e6807e017",
+          "patch": "@@ -141,7 +141,6 @@ class DiffDriveController : public controller_interface::ChainableControllerInte\n   std::unique_ptr<SpeedLimiter> limiter_linear_;\n   std::unique_ptr<SpeedLimiter> limiter_angular_;\n \n-  bool publish_limited_velocity_ = false;\n   std::shared_ptr<rclcpp::Publisher<TwistStamped>> limited_velocity_publisher_ = nullptr;\n   std::shared_ptr<realtime_tools::RealtimePublisher<TwistStamped>>\n     realtime_limited_velocity_publisher_ = nullptr;"
+        },
+        {
+          "sha": "83c5fd5b970b2b32020f2d909bb4c9f4d9dd6776",
+          "filename": "diff_drive_controller/src/diff_drive_controller.cpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 3,
+          "changes": 5,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/2bf30933fb8b3280762dfd5976f05c7e6807e017/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/2bf30933fb8b3280762dfd5976f05c7e6807e017/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp?ref=2bf30933fb8b3280762dfd5976f05c7e6807e017",
+          "patch": "@@ -300,7 +300,7 @@ controller_interface::return_type DiffDriveController::update_and_write_commands\n   previous_two_commands_.push({{linear_command, angular_command}});\n \n   //    Publish limited velocity\n-  if (publish_limited_velocity_ && realtime_limited_velocity_publisher_)\n+  if (params_.publish_limited_velocity && realtime_limited_velocity_publisher_)\n   {\n     limited_velocity_message_.header.stamp = time;\n     limited_velocity_message_.twist.linear.x = linear_command;\n@@ -361,7 +361,6 @@ controller_interface::CallbackReturn DiffDriveController::on_configure(\n   odometry_.setVelocityRollingWindowSize(static_cast<size_t>(params_.velocity_rolling_window_size));\n \n   cmd_vel_timeout_ = rclcpp::Duration::from_seconds(params_.cmd_vel_timeout);\n-  publish_limited_velocity_ = params_.publish_limited_velocity;\n \n   // Allocate reference interfaces if needed\n   const int nr_ref_itfs = 2;\n@@ -387,7 +386,7 @@ controller_interface::CallbackReturn DiffDriveController::on_configure(\n   // left and right sides are both equal at this point\n   wheels_per_side_ = static_cast<int>(params_.left_wheel_names.size());\n \n-  if (publish_limited_velocity_)\n+  if (params_.publish_limited_velocity)\n   {\n     limited_velocity_publisher_ = get_node()->create_publisher<TwistStamped>(\n       DEFAULT_COMMAND_OUT_TOPIC, rclcpp::SystemDefaultsQoS());"
+        }
+      ]
+    },
+    {
+      "author": "C88-YQ",
+      "date": "2026-02-25T19:14:04Z",
+      "sha": "eaefb1ebc86f0d82de1085962fd0fd03ba6e6813",
+      "message": "Fix deprecation warning in diff_drive_controller (#2174)",
+      "files_changed": 2,
+      "additions": 2,
+      "deletions": 2,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "c6e1f2a2473d4b657ef76bc641383383b2f13c3c",
+          "filename": "diff_drive_controller/src/diff_drive_controller.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/eaefb1ebc86f0d82de1085962fd0fd03ba6e6813/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/eaefb1ebc86f0d82de1085962fd0fd03ba6e6813/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Fsrc%2Fdiff_drive_controller.cpp?ref=eaefb1ebc86f0d82de1085962fd0fd03ba6e6813",
+          "patch": "@@ -604,7 +604,7 @@ void DiffDriveController::set_odometry(\n \n bool DiffDriveController::reset()\n {\n-  odometry_.resetOdometry();\n+  odometry_.setOdometry(0.0, 0.0, 0.0);\n \n   reset_buffers();\n "
+        },
+        {
+          "sha": "8b15176a02bf5ff88fb38a30cafb29ad66df0083",
+          "filename": "diff_drive_controller/test/test_odometry.cpp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros-controls/ros2_controllers/blob/eaefb1ebc86f0d82de1085962fd0fd03ba6e6813/diff_drive_controller%2Ftest%2Ftest_odometry.cpp",
+          "raw_url": "https://github.com/ros-controls/ros2_controllers/raw/eaefb1ebc86f0d82de1085962fd0fd03ba6e6813/diff_drive_controller%2Ftest%2Ftest_odometry.cpp",
+          "contents_url": "https://api.github.com/repos/ros-controls/ros2_controllers/contents/diff_drive_controller%2Ftest%2Ftest_odometry.cpp?ref=eaefb1ebc86f0d82de1085962fd0fd03ba6e6813",
+          "patch": "@@ -146,7 +146,7 @@ TEST_F(OdometryTest, TestReset)\n   EXPECT_NE(odometry_.getX(), 0.0);\n \n   // 2. Reset\n-  odometry_.resetOdometry();\n+  odometry_.setOdometry(0.0, 0.0, 0.0);\n \n   // 3. Verify position is cleared\n   EXPECT_DOUBLE_EQ(odometry_.getX(), 0.0);"
         }
       ]
     }

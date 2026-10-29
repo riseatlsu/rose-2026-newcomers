@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T07:07:22Z",
+    "fetched_at": "2026-09-24T14:54:17Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ompl",
-    "repo": "ompl"
+    "repo": "ompl",
+    "refreshed_at": "2026-09-24T14:54:17Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -8666,6 +8668,30 @@
           "raw_url": "https://github.com/ompl/ompl/raw/140dc0a71f6cc84e7c76d95a6e1a7c36ea40c086/pkg%2Ftrunk%2Fmotion_planning%2Fompl%2Fcode%2Fompl%2Fbase%2FSpaceInformation.h",
           "contents_url": "https://api.github.com/repos/ompl/ompl/contents/pkg%2Ftrunk%2Fmotion_planning%2Fompl%2Fcode%2Fompl%2Fbase%2FSpaceInformation.h?ref=140dc0a71f6cc84e7c76d95a6e1a7c36ea40c086",
           "patch": "@@ -85,6 +85,11 @@ namespace ompl\n \tclass StateValidityChecker\n \t{\n \tpublic:\n+\t  /** Destructor */\n+\t  virtual ~StateValidityChecker(void){\n+\n+\t  }\n+\n \t    /** Return true if the state is valid */\n \t    virtual bool operator()(const State_t state) = 0;\n \t};\n@@ -96,6 +101,10 @@ namespace ompl\n \tclass StateDistanceEvaluator\n \t{\n \tpublic:\n+\t  /** Destructor */\n+\t  virtual ~StateDistanceEvaluator(void){\n+\n+\t  }\n \t    /** Return true if the state is valid */\n \t    virtual double operator()(const State_t state1, const State_t state2) = 0;\n \t};"
+        }
+      ]
+    },
+    {
+      "author": "EmilianoHFlores",
+      "date": "2026-03-13T15:11:16Z",
+      "sha": "c4a8833f71cb29f20a0c4a0670377b11f875e5b1",
+      "message": "Demo with VAMP-OMPL integration, clean",
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 1,
+      "commit_type": "other",
+      "files": [
+        {
+          "sha": "397a839f5ea5d5b4925c961d4cbcd5f569275318",
+          "filename": "external/vamp",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": null,
+          "raw_url": null,
+          "contents_url": "https://api.github.com/repos/ompl/ompl/contents/external%2Fvamp?ref=c4a8833f71cb29f20a0c4a0670377b11f875e5b1",
+          "patch": "@@ -1 +1 @@\n-Subproject commit a66129b90b7262c132baf2eebec8d0b73d0d042c\n+Subproject commit 397a839f5ea5d5b4925c961d4cbcd5f569275318"
         }
       ]
     }

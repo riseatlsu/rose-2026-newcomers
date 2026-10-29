@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T02:30:36Z",
+    "fetched_at": "2026-09-24T14:49:04Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "ros2",
-    "repo": "rcl_interfaces"
+    "repo": "rcl_interfaces",
+    "refreshed_at": "2026-09-24T14:49:04Z",
+    "refresh_note": "incrementally added 2 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2799,6 +2801,113 @@
           "raw_url": "https://github.com/ros2/rcl_interfaces/raw/9e80c32742fe924aeb4dbcd69a63d9f473a41781/rcl_interfaces%2Fsrv%2FHasParam.srv",
           "contents_url": "https://api.github.com/repos/ros2/rcl_interfaces/contents/rcl_interfaces%2Fsrv%2FHasParam.srv?ref=9e80c32742fe924aeb4dbcd69a63d9f473a41781",
           "patch": "@@ -0,0 +1,7 @@\n+# Parameter to test if it exists.\n+rcl_interfaces/ParamDescription param_description\n+\n+---\n+\n+# Whether the requested parameter exists or not.\n+bool result"
+        }
+      ]
+    },
+    {
+      "author": "InvincibleRMC",
+      "date": "2026-03-15T03:33:50Z",
+      "sha": "b3b661a66935450fd94e176a20612a7c6a27bfe6",
+      "message": "[test_msgs] Add ament_cmake_mypy (#187)\n\n* Add ament_mypy\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n* Add py.typed\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>\n\n---------\n\nSigned-off-by: Michael Carlstrom <rmc@carlstrom.com>",
+      "files_changed": 5,
+      "additions": 192,
+      "deletions": 49,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "2678662055f7aa7734aa8d926186d927d9307d66",
+          "filename": "test_msgs/CMakeLists.txt",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "blob_url": "https://github.com/ros2/rcl_interfaces/blob/b3b661a66935450fd94e176a20612a7c6a27bfe6/test_msgs%2FCMakeLists.txt",
+          "raw_url": "https://github.com/ros2/rcl_interfaces/raw/b3b661a66935450fd94e176a20612a7c6a27bfe6/test_msgs%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_interfaces/contents/test_msgs%2FCMakeLists.txt?ref=b3b661a66935450fd94e176a20612a7c6a27bfe6",
+          "patch": "@@ -47,8 +47,13 @@ ament_export_targets(export_${PROJECT_NAME})\n \n if(BUILD_TESTING)\n   find_package(ament_lint_auto REQUIRED)\n+  list(APPEND AMENT_LINT_AUTO_EXCLUDE ament_cmake_mypy)\n   ament_lint_auto_find_test_dependencies()\n \n+  ament_mypy(\n+    AMENT_STRICT\n+  )\n+\n   rosidl_get_typesupport_target(c_typesupport_target \"test_msgs\" \"rosidl_typesupport_c\")\n   rosidl_get_typesupport_target(cpp_typesupport_target \"test_msgs\" \"rosidl_typesupport_cpp\")\n "
+        },
+        {
+          "sha": "120276eb6bc7a3a01c7d8dea6328e64376ca7510",
+          "filename": "test_msgs/package.xml",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rcl_interfaces/blob/b3b661a66935450fd94e176a20612a7c6a27bfe6/test_msgs%2Fpackage.xml",
+          "raw_url": "https://github.com/ros2/rcl_interfaces/raw/b3b661a66935450fd94e176a20612a7c6a27bfe6/test_msgs%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_interfaces/contents/test_msgs%2Fpackage.xml?ref=b3b661a66935450fd94e176a20612a7c6a27bfe6",
+          "patch": "@@ -22,10 +22,12 @@\n \n   <exec_depend>builtin_interfaces</exec_depend>\n   <exec_depend>rosidl_default_runtime</exec_depend>\n+  <exec_depend>python3-typing-extensions</exec_depend>\n \n   <test_depend>ament_lint_auto</test_depend>\n   <test_depend>ament_lint_common</test_depend>\n   <test_depend>ament_cmake_gtest</test_depend>\n+  <test_depend>ament_cmake_mypy</test_depend>\n \n   <member_of_group>rosidl_interface_packages</member_of_group>\n "
+        },
+        {
+          "sha": "48ebfc2a79c3f0a51c615d461c651ea8538867ec",
+          "filename": "test_msgs/src/test_msgs/message_fixtures.py",
+          "status": "modified",
+          "additions": 150,
+          "deletions": 37,
+          "changes": 187,
+          "blob_url": "https://github.com/ros2/rcl_interfaces/blob/b3b661a66935450fd94e176a20612a7c6a27bfe6/test_msgs%2Fsrc%2Ftest_msgs%2Fmessage_fixtures.py",
+          "raw_url": "https://github.com/ros2/rcl_interfaces/raw/b3b661a66935450fd94e176a20612a7c6a27bfe6/test_msgs%2Fsrc%2Ftest_msgs%2Fmessage_fixtures.py",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_interfaces/contents/test_msgs%2Fsrc%2Ftest_msgs%2Fmessage_fixtures.py?ref=b3b661a66935450fd94e176a20612a7c6a27bfe6",
+          "patch": "@@ -12,6 +12,10 @@\n # See the License for the specific language governing permissions and\n # limitations under the License.\n \n+from typing import Literal\n+from typing import overload\n+from typing import Union\n+\n from test_msgs.msg import Arrays\n from test_msgs.msg import BasicTypes\n from test_msgs.msg import BoundedPlainSequences\n@@ -31,14 +35,14 @@\n from test_msgs.msg import WStrings\n \n \n-def int_from_uint(value, nbits):\n+def int_from_uint(value: int, nbits: int) -> int:\n     value = value % (1 << nbits)\n     if value >= (1 << (nbits - 1)):\n         value = value - (1 << nbits)\n     return value\n \n \n-def get_msg_builtins():\n+def get_msg_builtins() -> list[Builtins]:\n     msg = Builtins()\n     msg.duration_value.sec = -1234567890\n     msg.duration_value.nanosec = 123456789\n@@ -48,13 +52,13 @@ def get_msg_builtins():\n     return [msg]\n \n \n-def get_msg_empty():\n+def get_msg_empty() -> list[Empty]:\n     msg = Empty()\n \n     return [msg]\n \n \n-def get_msg_basic_types():\n+def get_msg_basic_types() -> list[BasicTypes]:\n     msgs = []\n     msg = BasicTypes()\n     msg.bool_value = False\n@@ -123,17 +127,17 @@ def get_msg_basic_types():\n     return msgs\n \n \n-def get_msg_constants():\n+def get_msg_constants() -> list[Constants]:\n     msg = Constants()\n     return [msg]\n \n \n-def get_msg_defaults():\n+def get_msg_defaults() -> list[Defaults]:\n     msg = Defaults()\n     return [msg]\n \n \n-def get_msg_strings():\n+def get_msg_strings() -> list[Strings]:\n     msgs = []\n     msg = Strings()\n     msg.string_value = ''\n@@ -163,7 +167,7 @@ def get_msg_strings():\n     return msgs\n \n \n-def get_msg_nested():\n+def get_msg_nested() -> list[Nested]:\n     msgs = []\n \n     basic_types_msgs = get_msg_basic_types()\n@@ -175,7 +179,7 @@ def get_msg_nested():\n     return msgs\n \n \n-def get_msg_arrays():\n+def get_msg_arrays() -> list[Arrays]:\n     basic_types_msgs = get_msg_basic_types()\n     msgs = []\n     msg = Arrays()\n@@ -200,7 +204,7 @@ def get_msg_arrays():\n     return msgs\n \n \n-def get_msg_unbounded_sequences():\n+def get_msg_unbounded_sequences() -> list[UnboundedSequences]:\n     basic_types_msgs = get_msg_basic_types()\n     msgs = []\n     msg = UnboundedSequences()\n@@ -288,7 +292,7 @@ def get_msg_unbounded_sequences():\n     return msgs\n \n \n-def get_msg_bounded_sequences():\n+def get_msg_bounded_sequences() -> list[BoundedSequences]:\n     basic_types_msgs = get_msg_basic_types()\n     msgs = []\n     msg = BoundedSequences()\n@@ -317,7 +321,7 @@ def get_msg_bounded_sequences():\n     return msgs\n \n \n-def get_msg_bounded_plain_sequences():\n+def get_msg_bounded_plain_sequences() -> list[BoundedPlainSequences]:\n     basic_types_msgs = get_msg_basic_types()\n     msgs = []\n     msg = BoundedPlainSequences()\n@@ -345,7 +349,7 @@ def get_msg_bounded_plain_sequences():\n     return msgs\n \n \n-def get_msg_multi_nested():\n+def get_msg_multi_nested() -> list[MultiNested]:\n     arrays_msgs = get_msg_arrays()\n     bounded_sequences_msgs = get_msg_bounded_sequences()\n     unbounded_sequences_msgs = get_msg_unbounded_sequences()\n@@ -374,7 +378,7 @@ def get_msg_multi_nested():\n     return [msg]\n \n \n-def get_msg_wstrings():\n+def get_msg_wstrings() -> list[WStrings]:\n     msgs = []\n \n     msg = WStrings()\n@@ -399,7 +403,7 @@ def get_msg_wstrings():\n     return msgs\n \n \n-def get_msg_keyed_long():\n+def get_msg_keyed_long() -> list[KeyedLong]:\n     msgs = []\n \n     msg = KeyedLong()\n@@ -415,7 +419,7 @@ def get_msg_keyed_long():\n     return msgs\n \n \n-def get_msg_keyed_string():\n+def get_msg_keyed_string() -> list[KeyedString]:\n     msgs = []\n \n     msg = KeyedString()\n@@ -431,7 +435,7 @@ def get_msg_keyed_string():\n     return msgs\n \n \n-def get_msg_non_keyed_with_nested_key():\n+def get_msg_non_keyed_with_nested_key() -> list[NonKeyedWithNestedKey]:\n     msgs = []\n \n     keyed_string_msgs = get_msg_keyed_string()\n@@ -444,7 +448,7 @@ def get_msg_non_keyed_with_nested_key():\n     return msgs\n \n \n-def get_msg_complex_nested_key():\n+def get_msg_complex_nested_key() -> list[ComplexNestedKey]:\n     msgs = []\n \n     non_keyed_with_nested_key_msgs = get_msg_non_keyed_with_nested_key()\n@@ -458,41 +462,150 @@ def get_msg_complex_nested_key():\n     return msgs\n \n \n-def get_test_msg(message_name):\n+@overload\n+def get_test_msg(message_name: Literal['Builtins']) -> list[Builtins]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['Empty']) -> list[Empty]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['BasicTypes']) -> list[BasicTypes]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['Constants']) -> list[Constants]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['Defaults']) -> list[Defaults]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['Strings']) -> list[Strings]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['Nested']) -> list[Nested]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['Arrays']) -> list[Arrays]: ...\n+\n+\n+@overload\n+def get_test_msg(\n+    message_name: Literal['BoundedPlainSequences']\n+) -> list[BoundedPlainSequences]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['BoundedSequences']) -> list[BoundedSequences]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['UnboundedSequences']) -> list[UnboundedSequences]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['MultiNested']) -> list[MultiNested]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['WStrings']) -> list[WStrings]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['KeyedLong']) -> list[KeyedLong]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['KeyedString']) -> list[KeyedString]: ...\n+\n+\n+@overload\n+def get_test_msg(\n+    message_name: Literal['NonKeyedWithNestedKey']\n+) -> list[NonKeyedWithNestedKey]: ...\n+\n+\n+@overload\n+def get_test_msg(message_name: Literal['ComplexNestedKey']) -> list[ComplexNestedKey]: ...\n+\n+\n+def get_test_msg(\n+    message_name: Literal[\n+        'Builtins',\n+        'Empty',\n+        'BasicTypes',\n+        'Constants',\n+        'Defaults',\n+        'Strings',\n+        'Nested',\n+        'Arrays',\n+        'BoundedPlainSequences',\n+        'BoundedSequences',\n+        'UnboundedSequences',\n+        'MultiNested',\n+        'WStrings',\n+        'KeyedLong',\n+        'KeyedString',\n+        'NonKeyedWithNestedKey',\n+        'ComplexNestedKey'\n+    ]\n+) -> Union[\n+    list[Builtins],\n+    list[Empty],\n+    list[BasicTypes],\n+    list[Constants],\n+    list[Defaults],\n+    list[Strings],\n+    list[Nested],\n+    list[Arrays],\n+    list[BoundedPlainSequences],\n+    list[BoundedSequences],\n+    list[UnboundedSequences],\n+    list[MultiNested],\n+    list[WStrings],\n+    list[KeyedLong],\n+    list[KeyedString],\n+    list[NonKeyedWithNestedKey],\n+    list[ComplexNestedKey]\n+]:\n     if 'Builtins' == message_name:\n-        msg = get_msg_builtins()\n+        return get_msg_builtins()\n     elif 'Empty' == message_name:\n-        msg = get_msg_empty()\n+        return get_msg_empty()\n     elif 'BasicTypes' == message_name:\n-        msg = get_msg_basic_types()\n+        return get_msg_basic_types()\n     elif 'Constants' == message_name:\n-        msg = get_msg_constants()\n+        return get_msg_constants()\n     elif 'Defaults' == message_name:\n-        msg = get_msg_defaults()\n+        return get_msg_defaults()\n     elif 'Strings' == message_name:\n-        msg = get_msg_strings()\n+        return get_msg_strings()\n     elif 'Nested' == message_name:\n-        msg = get_msg_nested()\n+        return get_msg_nested()\n     elif 'Arrays' == message_name:\n-        msg = get_msg_arrays()\n+        return get_msg_arrays()\n     elif 'BoundedPlainSequences' == message_name:\n-        msg = get_msg_bounded_plain_sequences()\n+        return get_msg_bounded_plain_sequences()\n     elif 'BoundedSequences' == message_name:\n-        msg = get_msg_bounded_sequences()\n+        return get_msg_bounded_sequences()\n     elif 'UnboundedSequences' == message_name:\n-        msg = get_msg_unbounded_sequences()\n+        return get_msg_unbounded_sequences()\n     elif 'MultiNested' == message_name:\n-        msg = get_msg_multi_nested()\n+        return get_msg_multi_nested()\n     elif 'WStrings' == message_name:\n-        msg = get_msg_wstrings()\n+        return get_msg_wstrings()\n     elif 'KeyedLong' == message_name:\n-        msg = get_msg_keyed_long()\n+        return get_msg_keyed_long()\n     elif 'KeyedString' == message_name:\n-        msg = get_msg_keyed_string()\n+        return get_msg_keyed_string()\n     elif 'NonKeyedWithNestedKey' == message_name:\n-        msg = get_msg_non_keyed_with_nested_key()\n+        return get_msg_non_keyed_with_nested_key()\n     elif 'ComplexNestedKey' == message_name:\n-        msg = get_msg_complex_nested_key()\n+        return get_msg_complex_nested_key()\n     else:\n         raise NotImplementedError\n-    return msg"
+        },
+        {
+          "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "filename": "test_msgs/src/test_msgs/py.typed",
+          "status": "added",
+          "additions": 0,
+          "deletions": 0,
+          "changes": 0,
+          "blob_url": "https://github.com/ros2/rcl_interfaces/blob/b3b661a66935450fd94e176a20612a7c6a27bfe6/test_msgs%2Fsrc%2Ftest_msgs%2Fpy.typed",
+          "raw_url": "https://github.com/ros2/rcl_interfaces/raw/b3b661a66935450fd94e176a20612a7c6a27bfe6/test_msgs%2Fsrc%2Ftest_msgs%2Fpy.typed",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_interfaces/contents/test_msgs%2Fsrc%2Ftest_msgs%2Fpy.typed?ref=b3b661a66935450fd94e176a20612a7c6a27bfe6"
+        },
+        {
+          "sha": "a42f9562ac2e2530b16d3f483a1d21b253911d08",
+          "filename": "test_msgs/src/test_msgs/service_fixtures.py",
+          "status": "modified",
+          "additions": 35,
+          "deletions": 12,
+          "changes": 47,
+          "blob_url": "https://github.com/ros2/rcl_interfaces/blob/b3b661a66935450fd94e176a20612a7c6a27bfe6/test_msgs%2Fsrc%2Ftest_msgs%2Fservice_fixtures.py",
+          "raw_url": "https://github.com/ros2/rcl_interfaces/raw/b3b661a66935450fd94e176a20612a7c6a27bfe6/test_msgs%2Fsrc%2Ftest_msgs%2Fservice_fixtures.py",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_interfaces/contents/test_msgs%2Fsrc%2Ftest_msgs%2Fservice_fixtures.py?ref=b3b661a66935450fd94e176a20612a7c6a27bfe6",
+          "patch": "@@ -12,21 +12,30 @@\n # See the License for the specific language governing permissions and\n # limitations under the License.\n \n+from typing import Literal\n+from typing import overload\n+from typing import Union\n+\n # TODO(jacobperron): Rename functions to match C++ equivalents\n from test_msgs.message_fixtures import get_msg_basic_types as get_messages_basic_types\n from test_msgs.srv import Arrays\n from test_msgs.srv import BasicTypes\n from test_msgs.srv import Empty\n+from typing_extensions import TypeAlias\n+\n+EmptySrvTupleList: TypeAlias = list[tuple[Empty.Request, Empty.Response]]\n+BasicSrvTupleList: TypeAlias = list[tuple[BasicTypes.Request, BasicTypes.Response]]\n+ArraysSrvTupleList: TypeAlias = list[tuple[Arrays.Request, Arrays.Response]]\n \n \n-def get_msg_empty():\n+def get_msg_empty() -> EmptySrvTupleList:\n     req = Empty.Request()\n     resp = Empty.Response()\n \n-    return [[req, resp]]\n+    return [(req, resp)]\n \n \n-def get_msg_basic_types():\n+def get_msg_basic_types() -> BasicSrvTupleList:\n     srvs = []\n     req = BasicTypes.Request()\n     req.bool_value = False\n@@ -58,7 +67,7 @@ def get_msg_basic_types():\n     resp.int64_value = 0\n     resp.uint64_value = 0\n     resp.string_value = 'reply'\n-    srvs.append([req, resp])\n+    srvs.append((req, resp))\n \n     req = BasicTypes.Request()\n     req.bool_value = True\n@@ -96,11 +105,11 @@ def get_msg_basic_types():\n     resp.string_value = ''\n     for i in range(20000):\n         resp.string_value += str(i % 10)\n-    srvs.append([req, resp])\n+    srvs.append((req, resp))\n     return srvs\n \n \n-def get_msg_arrays():\n+def get_msg_arrays() -> ArraysSrvTupleList:\n     srvs = []\n     req = Arrays.Request()\n     req.bool_values = [False, True, False]\n@@ -141,17 +150,31 @@ def get_msg_arrays():\n     resp.basic_types_values[1] = basic_types_msgs[0]\n     resp.basic_types_values[2] = basic_types_msgs[2]\n \n-    srvs.append([req, resp])\n+    srvs.append((req, resp))\n     return srvs\n \n \n-def get_test_srv(service_name):\n+@overload\n+def get_test_srv(service_name: Literal['Empty']) -> EmptySrvTupleList: ...\n+\n+\n+@overload\n+def get_test_srv(service_name: Literal['BasicTypes']) -> BasicSrvTupleList: ...\n+\n+\n+@overload\n+def get_test_srv(service_name: Literal['Arrays']) -> ArraysSrvTupleList: ...\n+\n+\n+def get_test_srv(service_name: Literal['Empty', 'BasicTypes', 'Arrays']) -> Union[\n+        EmptySrvTupleList,\n+        BasicSrvTupleList,\n+        ArraysSrvTupleList]:\n     if 'Arrays' == service_name:\n-        srv = get_msg_arrays()\n+        return get_msg_arrays()\n     elif 'BasicTypes' == service_name:\n-        srv = get_msg_basic_types()\n+        return get_msg_basic_types()\n     elif 'Empty' == service_name:\n-        srv = get_msg_empty()\n+        return get_msg_empty()\n     else:\n         raise NotImplementedError('%s service is not part of the test suite', service_name)\n-    return srv"
+        }
+      ]
+    },
+    {
+      "author": "Michael Carroll",
+      "date": "2019-03-05T19:29:15Z",
+      "sha": "e631d8f93a48f2aeaa192ecc8ed9bf218330c69a",
+      "message": "Correct minor typo (#65)\n\nSigned-off-by: Michael Carroll <michael@openrobotics.org>",
+      "files_changed": 2,
+      "additions": 3,
+      "deletions": 3,
+      "commit_type": "other",
+      "files": [
+        {
+          "sha": "973b0e3738f0d96b0e8d86ec2a1809bdb49a7b69",
+          "filename": "composition_interfaces/srv/LoadNode.srv",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2,
+          "changes": 4,
+          "blob_url": "https://github.com/ros2/rcl_interfaces/blob/e631d8f93a48f2aeaa192ecc8ed9bf218330c69a/composition_interfaces%2Fsrv%2FLoadNode.srv",
+          "raw_url": "https://github.com/ros2/rcl_interfaces/raw/e631d8f93a48f2aeaa192ecc8ed9bf218330c69a/composition_interfaces%2Fsrv%2FLoadNode.srv",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_interfaces/contents/composition_interfaces%2Fsrv%2FLoadNode.srv?ref=e631d8f93a48f2aeaa192ecc8ed9bf218330c69a",
+          "patch": "@@ -21,8 +21,8 @@ rcl_interfaces/Parameter[] extra_arguments\n # True if the node was successfully loaded\n bool success\n # Human readable error message if success is false, else empty string\n-string error_messsage\n+string error_message\n # Name of the loaded composable node (including namespace)\n string full_node_name\n # A unique identifier for the loaded node\n-uint64 unique_id\n\\ No newline at end of file\n+uint64 unique_id"
+        },
+        {
+          "sha": "15f310d8f44a76ec189b731054184767b50a6ab8",
+          "filename": "composition_interfaces/srv/UnloadNode.srv",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1,
+          "changes": 2,
+          "blob_url": "https://github.com/ros2/rcl_interfaces/blob/e631d8f93a48f2aeaa192ecc8ed9bf218330c69a/composition_interfaces%2Fsrv%2FUnloadNode.srv",
+          "raw_url": "https://github.com/ros2/rcl_interfaces/raw/e631d8f93a48f2aeaa192ecc8ed9bf218330c69a/composition_interfaces%2Fsrv%2FUnloadNode.srv",
+          "contents_url": "https://api.github.com/repos/ros2/rcl_interfaces/contents/composition_interfaces%2Fsrv%2FUnloadNode.srv?ref=e631d8f93a48f2aeaa192ecc8ed9bf218330c69a",
+          "patch": "@@ -4,4 +4,4 @@ uint64 unique_id\n # True if the node existed and was unloaded\n bool success\n # Human readable error message if success is false, else empty string\n-string error_messsage\n\\ No newline at end of file\n+string error_message"
         }
       ]
     }

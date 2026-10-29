@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:45:50Z",
+    "fetched_at": "2026-09-24T14:50:50Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "orbbec",
-    "repo": "OrbbecSDK_ROS2"
+    "repo": "OrbbecSDK_ROS2",
+    "refreshed_at": "2026-09-24T14:50:50Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -3063,6 +3065,30 @@
           "raw_url": "https://github.com/orbbec/OrbbecSDK_ROS2/raw/2efbf3f284e405a0f8136165f377f35439d89b84/orbbec_camera%2Fscripts%2F99-obsensor-libusb.rules",
           "contents_url": "https://api.github.com/repos/orbbec/OrbbecSDK_ROS2/contents/orbbec_camera%2Fscripts%2F99-obsensor-libusb.rules?ref=2efbf3f284e405a0f8136165f377f35439d89b84",
           "patch": "@@ -11,7 +11,9 @@ SUBSYSTEMS==\"usb\", ATTRS{idVendor}==\"2bc5\", ATTRS{idProduct}==\"0660\", MODE:=\"066\n SUBSYSTEMS==\"usb\", ATTRS{idVendor}==\"2bc5\", ATTRS{idProduct}==\"060f\", MODE:=\"0666\",  OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"AstraPlus\"\n SUBSYSTEMS==\"usb\", ATTRS{idVendor}==\"2bc5\", ATTRS{idProduct}==\"050f\", MODE:=\"0666\",  OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"AstraPlus_rgb\"\n SUBSYSTEMS==\"usb\", ATTRS{idVendor}==\"2bc5\", ATTRS{idProduct}==\"0670\", MODE:=\"0666\",  OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"Orbbec Gemini 2\"\n-SUBSYSTEMS==\"usb\", ATTRS{idVendor}==\"2bc5\", ATTRS{idProduct}==\"0673\", MODE:=\"0666\",  OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"Orbbec Gemini 2 L \"\n+SUBSYSTEMS==\"usb\", ATTRS{idVendor}==\"2bc5\", ATTRS{idProduct}==\"0671\", MODE:=\"0666\",  OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"Orbbec Gemini 2 XL\"\n+SUBSYSTEMS==\"usb\", ATTRS{idVendor}==\"2bc5\", ATTRS{idProduct}==\"0673\", MODE:=\"0666\",  OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"Orbbec Gemini 2 L\"\n+SUBSYSTEMS==\"usb\", ATTRS{idVendor}==\"2bc5\", ATTRS{idProduct}==\"0675\", MODE:=\"0666\",  OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"Orbbec Gemini 2 VL\"\n SUBSYSTEMS==\"usb\", ATTRS{idVendor}==\"2bc5\", ATTRS{idProduct}==\"0701\", MODE:=\"0666\",  OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"Dabai DCL\"\n \n # OpenNI Modules\n@@ -78,5 +80,22 @@ SUBSYSTEM==\"usb\", ATTR{idProduct}==\"065b\", ATTR{idVendor}==\"2bc5\", MODE:=\"0666\",\n SUBSYSTEM==\"usb\", ATTR{idProduct}==\"065c\", ATTR{idVendor}==\"2bc5\", MODE:=\"0666\", OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"gemini_e\"\n SUBSYSTEM==\"usb\", ATTR{idProduct}==\"055c\", ATTR{idVendor}==\"2bc5\", MODE:=\"0666\", OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"gemini_e_rgb\"\n SUBSYSTEM==\"usb\", ATTR{idProduct}==\"065d\", ATTR{idVendor}==\"2bc5\", MODE:=\"0666\", OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"gemini_e_lite\"\n+SUBSYSTEM==\"usb\", ATTR{idProduct}==\"065e\", ATTR{idVendor}==\"2bc5\", MODE:=\"0666\", OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"astra_mini_s_pro\"\n SUBSYSTEM==\"usb\", ATTR{idProduct}==\"0698\", ATTR{idVendor}==\"2bc5\", MODE:=\"0666\", OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"j1\"\n SUBSYSTEM==\"usb\", ATTR{idProduct}==\"069c\", ATTR{idVendor}==\"2bc5\", MODE:=\"0666\", OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"TB2201\"\n+SUBSYSTEM==\"usb\", ATTR{idProduct}==\"06a0\", ATTR{idVendor}==\"2bc5\", MODE:=\"0666\", OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"dabai_dcw2\"\n+SUBSYSTEM==\"usb\", ATTR{idProduct}==\"069f\", ATTR{idVendor}==\"2bc5\", MODE:=\"0666\", OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"dabai_dw2\"\n+SUBSYSTEM==\"usb\", ATTR{idProduct}==\"069a\", ATTR{idVendor}==\"2bc5\", MODE:=\"0666\", OWNER:=\"root\", GROUP:=\"video\", SYMLINK+=\"dabai_max\"\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+\n+"
+        }
+      ]
+    },
+    {
+      "author": "HansRobo",
+      "date": "2026-03-08T23:12:15Z",
+      "sha": "d8d2a02707815edcbd445cdda553b96f73bbd94e",
+      "message": "Set row_step after resizing point cloud",
+      "files_changed": 1,
+      "additions": 2,
+      "deletions": 0,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "34f22bb760dc74e37751409f746f18feb0541c8b",
+          "filename": "orbbec_camera/src/ob_camera_node.cpp",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "blob_url": "https://github.com/orbbec/OrbbecSDK_ROS2/blob/d8d2a02707815edcbd445cdda553b96f73bbd94e/orbbec_camera%2Fsrc%2Fob_camera_node.cpp",
+          "raw_url": "https://github.com/orbbec/OrbbecSDK_ROS2/raw/d8d2a02707815edcbd445cdda553b96f73bbd94e/orbbec_camera%2Fsrc%2Fob_camera_node.cpp",
+          "contents_url": "https://api.github.com/repos/orbbec/OrbbecSDK_ROS2/contents/orbbec_camera%2Fsrc%2Fob_camera_node.cpp?ref=d8d2a02707815edcbd445cdda553b96f73bbd94e",
+          "patch": "@@ -2774,6 +2774,7 @@ void OBCameraNode::publishDepthPointCloud(const std::shared_ptr<ob::FrameSet> &f\n     point_cloud_msg->width = valid_count;\n     point_cloud_msg->height = 1;\n     modifier.resize(valid_count);\n+    point_cloud_msg->row_step = point_cloud_msg->width * point_cloud_msg->point_step;\n   }\n   auto frame_timestamp = getFrameTimestampUs(depth_frame);\n   auto timestamp = fromUsToROSTime(frame_timestamp);\n@@ -2906,6 +2907,7 @@ void OBCameraNode::publishColoredPointCloud(const std::shared_ptr<ob::FrameSet>\n     point_cloud_msg->width = valid_count;\n     point_cloud_msg->height = 1;\n     modifier.resize(valid_count);\n+    point_cloud_msg->row_step = point_cloud_msg->width * point_cloud_msg->point_step;\n   }\n   auto frame_timestamp = getFrameTimestampUs(depth_frame);\n   std::string frame_id = optical_frame_id_[COLOR];"
         }
       ]
     }

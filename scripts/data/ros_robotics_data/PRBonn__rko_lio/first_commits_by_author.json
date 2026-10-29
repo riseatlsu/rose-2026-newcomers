@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T06:14:31Z",
+    "fetched_at": "2026-09-24T14:53:07Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "PRBonn",
-    "repo": "rko_lio"
+    "repo": "rko_lio",
+    "refreshed_at": "2026-09-24T14:53:07Z",
+    "refresh_note": "incrementally added 1 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -184,6 +186,30 @@
           "raw_url": "https://github.com/PRBonn/rko_lio/raw/b20d1d5c160576a36777c7db6a2664d16203b78c/python%2Frko_lio%2Fdataloaders%2Fraw.py",
           "contents_url": "https://api.github.com/repos/PRBonn/rko_lio/contents/python%2Frko_lio%2Fdataloaders%2Fraw.py?ref=b20d1d5c160576a36777c7db6a2664d16203b78c",
           "patch": "@@ -130,7 +130,7 @@ def extrinsics(self):\n         return self.T_imu_to_base, self.T_lidar_to_base\n \n     def __iter__(self):\n-        self._iter = iter(entries)\n+        self._iter = iter(self.entries)\n         return self\n \n     def __next__(self):"
+        }
+      ]
+    },
+    {
+      "author": "ExpectedArgument",
+      "date": "2026-03-17T07:17:07Z",
+      "sha": "f09dc8ae0e65103173c9015336a116ac3e9772fa",
+      "message": "Fix rosbag typestore initialization (#117)",
+      "files_changed": 1,
+      "additions": 7,
+      "deletions": 3,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "bfab9d5673ba2cca82571da6c86bd185de9f33e6",
+          "filename": "rko_lio/python/rko_lio/dataloaders/rosbag.py",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 3,
+          "changes": 10,
+          "blob_url": "https://github.com/PRBonn/rko_lio/blob/f09dc8ae0e65103173c9015336a116ac3e9772fa/rko_lio%2Fpython%2Frko_lio%2Fdataloaders%2Frosbag.py",
+          "raw_url": "https://github.com/PRBonn/rko_lio/raw/f09dc8ae0e65103173c9015336a116ac3e9772fa/rko_lio%2Fpython%2Frko_lio%2Fdataloaders%2Frosbag.py",
+          "contents_url": "https://api.github.com/repos/PRBonn/rko_lio/contents/rko_lio%2Fpython%2Frko_lio%2Fdataloaders%2Frosbag.py?ref=f09dc8ae0e65103173c9015336a116ac3e9772fa",
+          "patch": "@@ -57,6 +57,7 @@\n \n try:\n     from rosbags.highlevel import AnyReader\n+    from rosbags.typesys import Stores, get_typestore\n except ModuleNotFoundError:\n     error_and_exit(\n         'rosbags library not installed for using rosbag dataloader, please install with \"pip install -U rosbags\"'\n@@ -91,12 +92,14 @@ def __init__(\n         if ros1_bagfiles:\n             self.bag_type = \"ROS1\"  # for logging\n             bagfiles = ros1_bagfiles\n+            default_typestore = get_typestore(Stores.ROS1_NOETIC)\n         else:\n             self.bag_type = \"ROS2\"\n             bagfiles = [data_path]\n+            default_typestore = get_typestore(Stores.LATEST)\n \n         self.first_bag_path = bagfiles[0]  # for logging\n-        self.bag = AnyReader(bagfiles)\n+        self.bag = AnyReader(bagfiles, default_typestore=default_typestore)\n         if len(bagfiles) > 1:\n             print(\"Reading multiple .bag files in directory:\")\n             print(\"\\n\".join(sorted([path.name for path in bagfiles])))\n@@ -280,5 +283,6 @@ def __repr__(self):\n         return f\"RosbagDataLoader({bag_type}, {path_info}, {imu_info}, {lidar_info}, {msg_counts})\"\n \n     def __del__(self):\n-        if hasattr(self, \"bag\"):\n-            self.bag.close()\n+        bag = getattr(self, \"bag\", None)\n+        if bag is not None and getattr(bag, \"isopen\", False):\n+            bag.close()"
         }
       ]
     }

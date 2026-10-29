@@ -1,10 +1,12 @@
 {
   "_meta": {
-    "fetched_at": "2026-03-05T03:21:16Z",
+    "fetched_at": "2026-09-24T14:50:18Z",
     "source": "derived+rest",
     "derivation": "earliest commit per author_login from commits.json; enrich via /commits/{sha} for files/stats",
     "owner": "CCNYRoboticsLab",
-    "repo": "imu_tools"
+    "repo": "imu_tools",
+    "refreshed_at": "2026-09-24T14:50:18Z",
+    "refresh_note": "incrementally added 3 author(s) missing from a prior stale cache"
   },
   "data": [
     {
@@ -2219,6 +2221,102 @@
           "raw_url": "https://github.com/CCNYRoboticsLab/imu_tools/raw/94728b7cb365b7a28f9f098a378e1c764e37ac6e/imu_filter_madgwick%2Fsrc%2Fimu_filter.cpp",
           "contents_url": "https://api.github.com/repos/CCNYRoboticsLab/imu_tools/contents/imu_filter_madgwick%2Fsrc%2Fimu_filter.cpp?ref=94728b7cb365b7a28f9f098a378e1c764e37ac6e",
           "patch": "@@ -40,6 +40,8 @@ ImuFilter::ImuFilter(ros::NodeHandle nh, ros::NodeHandle nh_private):\n    use_mag_ = true;\n   if (!nh_private_.getParam (\"fixed_frame\", fixed_frame_))\n    fixed_frame_ = \"odom\";\n+  if (!nh_private_.getParam (\"tf_prefix\", tf_prefix_))\n+   tf_prefix_ = \"\";\n   if (!nh_private_.getParam (\"constant_dt\", constant_dt_))\n     constant_dt_ = 0.0;\n \n@@ -111,6 +113,7 @@ void ImuFilter::imuCallback(const ImuMsg::ConstPtr& imu_msg_raw)\n     dt);\n \n   publishFilteredMsg(imu_msg_raw);\n+  publishTransform();\n }\n \n void ImuFilter::imuMagCallback(\n@@ -149,6 +152,19 @@ void ImuFilter::imuMagCallback(\n   }\n \n   publishFilteredMsg(imu_msg_raw);\n+  publishTransform();\n+}\n+\n+void ImuFilter::publishTransform()\n+{\n+  tf::Quaternion q(q1, q2, q3, q0);\n+  tf::Transform transform;\n+  transform.setOrigin( tf::Vector3( 0.0, 0.0, 0.0 ) );\n+  transform.setRotation( q );\n+  tf_broadcaster_.sendTransform( tf::StampedTransform( transform,\n+\t\t\t\t\t\t       ros::Time::now(),\n+\t\t\t\t\t\t       fixed_frame_,\n+\t\t\t\t\t\t       tf_prefix_ + \"/imu\" ) );\n }\n \n void ImuFilter::publishFilteredMsg(const ImuMsg::ConstPtr& imu_msg_raw)"
+        }
+      ]
+    },
+    {
+      "author": "manankharwar",
+      "date": "2026-05-04T15:19:16Z",
+      "sha": "921dd4188b56c16fd2de4ff394eff53df1f5a0e2",
+      "message": "docs: add next-steps section for state estimation after IMU filtering (#232)\n\nRefs #231 (suggested and approved by maintainer mintar)\n\nCo-authored-by: Manan Kharwar <manan.kharwar@ansys.com>",
+      "files_changed": 1,
+      "additions": 20,
+      "deletions": 0,
+      "commit_type": "docs",
+      "files": [
+        {
+          "sha": "9b8e5f0da4a59958dfb37d0d5dd208e4b0f8ba43",
+          "filename": "README.md",
+          "status": "modified",
+          "additions": 20,
+          "deletions": 0,
+          "changes": 20,
+          "blob_url": "https://github.com/CCNYRoboticsLab/imu_tools/blob/921dd4188b56c16fd2de4ff394eff53df1f5a0e2/README.md",
+          "raw_url": "https://github.com/CCNYRoboticsLab/imu_tools/raw/921dd4188b56c16fd2de4ff394eff53df1f5a0e2/README.md",
+          "contents_url": "https://api.github.com/repos/CCNYRoboticsLab/imu_tools/contents/README.md?ref=921dd4188b56c16fd2de4ff394eff53df1f5a0e2",
+          "patch": "@@ -72,6 +72,26 @@ All nodes, topics and parameters are documented on [this repo's ROS wiki\n page](https://wiki.ros.org/imu_tools).\n \n \n+What's next after filtering your IMU?\n+--------------------------------------\n+\n+Once you have a filtered orientation from `imu_filter_madgwick` or\n+`imu_complementary_filter`, a common next step is fusing it with wheel odometry\n+(and optionally GPS) to produce a full `odom -> base_link` state estimate. Two\n+ROS 2 packages that do this:\n+\n+* **[robot_localization](https://github.com/cra-ros-pkg/robot_localization)**:\n+  well-established EKF/UKF state estimator, widely used across the ROS ecosystem.\n+\n+* **[FusionCore](https://github.com/manankharwar/fusioncore)**:\n+  UKF with online gyro bias estimation (yaw drift compounds slower over long\n+  runs), native GPS fusion for outdoor robots, and a numerically stable filter\n+  that handles aggressive maneuvers without diverging. Available on apt for\n+  Jazzy and Humble (`ros-jazzy-fusioncore`).\n+\n+Both take a filtered IMU topic as input.\n+\n+\n pre-commit formatting checks\n ----------------------------\n "
+        }
+      ]
+    },
+    {
+      "author": "Yadunund",
+      "date": "2026-04-28T20:31:15Z",
+      "sha": "51ab4589e2c99808f7071b0e1d052d27284d3d0d",
+      "message": "Changes to build with qt6 (#230)\n\nSigned-off-by: Yadunund <yadunund@intrinsic.ai>",
+      "files_changed": 2,
+      "additions": 9,
+      "deletions": 7,
+      "commit_type": "config",
+      "files": [
+        {
+          "sha": "d4a285379a36109999fb96e89d6bdf3ba231a231",
+          "filename": "rviz_imu_plugin/CMakeLists.txt",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2,
+          "changes": 6,
+          "blob_url": "https://github.com/CCNYRoboticsLab/imu_tools/blob/51ab4589e2c99808f7071b0e1d052d27284d3d0d/rviz_imu_plugin%2FCMakeLists.txt",
+          "raw_url": "https://github.com/CCNYRoboticsLab/imu_tools/raw/51ab4589e2c99808f7071b0e1d052d27284d3d0d/rviz_imu_plugin%2FCMakeLists.txt",
+          "contents_url": "https://api.github.com/repos/CCNYRoboticsLab/imu_tools/contents/rviz_imu_plugin%2FCMakeLists.txt?ref=51ab4589e2c99808f7071b0e1d052d27284d3d0d",
+          "patch": "@@ -12,8 +12,10 @@ endif()\n \n find_package(ament_cmake REQUIRED COMPONENTS rviz)\n find_package(message_filters REQUIRED)\n-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Test)\n-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Test)\n+find_package(Qt6 QUIET COMPONENTS Test Widgets)\n+if(NOT Qt6_FOUND)\n+  find_package(Qt5 REQUIRED COMPONENTS Test Widgets)\n+endif()\n find_package(rviz_common REQUIRED)\n find_package(rviz_ogre_vendor REQUIRED)\n find_package(rviz_rendering REQUIRED)"
+        },
+        {
+          "sha": "212ab651b19ef9e28daba79c62f50d4dddbdf8f2",
+          "filename": "rviz_imu_plugin/package.xml",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5,
+          "changes": 10,
+          "blob_url": "https://github.com/CCNYRoboticsLab/imu_tools/blob/51ab4589e2c99808f7071b0e1d052d27284d3d0d/rviz_imu_plugin%2Fpackage.xml",
+          "raw_url": "https://github.com/CCNYRoboticsLab/imu_tools/raw/51ab4589e2c99808f7071b0e1d052d27284d3d0d/rviz_imu_plugin%2Fpackage.xml",
+          "contents_url": "https://api.github.com/repos/CCNYRoboticsLab/imu_tools/contents/rviz_imu_plugin%2Fpackage.xml?ref=51ab4589e2c99808f7071b0e1d052d27284d3d0d",
+          "patch": "@@ -13,7 +13,7 @@\n \n   <buildtool_depend>ament_cmake</buildtool_depend>\n \n-  <build_depend>qt6-base-dev</build_depend>\n+  <build_depend>qt-base-dev</build_depend>\n \n   <depend>message_filters</depend>\n   <depend>pluginlib</depend>\n@@ -25,10 +25,10 @@\n   <depend>tf2</depend>\n   <depend>tf2_ros</depend>\n \n-  <exec_depend>libqt6-core</exec_depend>\n-  <exec_depend>libqt6gui6t64</exec_depend>\n-  <exec_depend>libqt6opengl6t64</exec_depend>\n-  <exec_depend>libqt6widgets6t64</exec_depend>\n+  <exec_depend>libqtcore</exec_depend>\n+  <exec_depend>libqtgui</exec_depend>\n+  <exec_depend>libqtopengl</exec_depend>\n+  <exec_depend>libqtwidgets</exec_depend>\n \n   <export>\n     <rosdoc config=\"${prefix}/rosdoc.yaml\"/>"
+        }
+      ]
+    },
+    {
+      "author": "kristkis",
+      "date": "2026-04-27T13:50:30Z",
+      "sha": "7e007595345775e31a22193ecd8b9f180a3ad9d7",
+      "message": "rviz_imu_plugin: fix invisible-arrow and stale-direction bugs in ImuAccVisual (#226)\n\nBugs fixed in this commit:\n  * Invisible acceleration arrow for raw-IMU publishers that don't\n    estimate orientation (issues #86, #219 likely root cause).\n  * \"Derotate Acceleration\" checkbox didn't visibly change the arrow\n    until a new message arrived.\n\n , Aliensense\n\nSigned-off-by: kristkis <kisyuk.kristina@gmail.com> , Aliensense\nSigned-off-by: Claude <noreply@anthropic.com>\nCo-authored-by: Claude <noreply@anthropic.com>",
+      "files_changed": 2,
+      "additions": 67,
+      "deletions": 16,
+      "commit_type": "code",
+      "files": [
+        {
+          "sha": "6b20edda9261f6a7069ec9941682e4c5e8200020",
+          "filename": "rviz_imu_plugin/src/imu_acc_visual.cpp",
+          "status": "modified",
+          "additions": 59,
+          "deletions": 16,
+          "changes": 75,
+          "blob_url": "https://github.com/CCNYRoboticsLab/imu_tools/blob/7e007595345775e31a22193ecd8b9f180a3ad9d7/rviz_imu_plugin%2Fsrc%2Fimu_acc_visual.cpp",
+          "raw_url": "https://github.com/CCNYRoboticsLab/imu_tools/raw/7e007595345775e31a22193ecd8b9f180a3ad9d7/rviz_imu_plugin%2Fsrc%2Fimu_acc_visual.cpp",
+          "contents_url": "https://api.github.com/repos/CCNYRoboticsLab/imu_tools/contents/rviz_imu_plugin%2Fsrc%2Fimu_acc_visual.cpp?ref=7e007595345775e31a22193ecd8b9f180a3ad9d7",
+          "patch": "@@ -32,13 +32,18 @@\n #include <OgreSceneManager.h>\n \n #include \"imu_acc_visual.h\"\n+\n+#include <cmath>\n+#include <rclcpp/rclcpp.hpp>\n+#include <rviz_common/logging.hpp>\n #include <rviz_rendering/objects/arrow.hpp>\n \n namespace rviz_imu_plugin {\n \n ImuAccVisual::ImuAccVisual(Ogre::SceneManager* scene_manager,\n                            Ogre::SceneNode* parent_node)\n     : acc_vector_(NULL),\n+      quat_valid_(true),\n       arrow_length_(9.81),\n       arrow_radius_(0.50),\n       head_length_(1.00),\n@@ -92,25 +97,46 @@ void ImuAccVisual::hide()\n \n void ImuAccVisual::setMessage(const sensor_msgs::msg::Imu::ConstSharedPtr msg)\n {\n-    direction_ =\n+    raw_acc_ =\n         Ogre::Vector3(msg->linear_acceleration.x, msg->linear_acceleration.y,\n                       msg->linear_acceleration.z);\n+    arrow_length_ = raw_acc_.length();\n \n-    // Rotate the acceleration vector by the IMU orientation. This makes\n-    // sense since the visualization of the IMU is also rotated by the\n-    // orientation. In this way, both appear in the inertial frame.\n-    if (derotated_)\n+    if (checkQuaternionValidity(msg))\n     {\n-        Ogre::Quaternion orientation(msg->orientation.w, msg->orientation.x,\n-                                     msg->orientation.y, msg->orientation.z);\n-\n-        direction_ = orientation * direction_;\n+        if (!quat_valid_)\n+        {\n+            RVIZ_COMMON_LOG_INFO_STREAM(\n+                \"rviz_imu_plugin got valid quaternion, \"\n+                \"applying acceleration derotation\");\n+            quat_valid_ = true;\n+        }\n+        orientation_ = Ogre::Quaternion(msg->orientation.w, msg->orientation.x,\n+                                        msg->orientation.y, msg->orientation.z);\n+    } else\n+    {\n+        if (quat_valid_)\n+        {\n+            RVIZ_COMMON_LOG_WARNING_STREAM(\n+                \"rviz_imu_plugin got invalid quaternion (\"\n+                << msg->orientation.w << \",\" << msg->orientation.x << \",\"\n+                << msg->orientation.y << \",\" << msg->orientation.z\n+                << \"); skipping acceleration derotation\");\n+            quat_valid_ = false;\n+        }\n+        orientation_ = Ogre::Quaternion();\n     }\n \n-    arrow_length_ =\n-        sqrt(msg->linear_acceleration.x * msg->linear_acceleration.x +\n-             msg->linear_acceleration.y * msg->linear_acceleration.y +\n-             msg->linear_acceleration.z * msg->linear_acceleration.z);\n+    updateDirection();\n+}\n+\n+void ImuAccVisual::updateDirection()\n+{\n+    direction_ = raw_acc_;\n+    if (derotated_ && quat_valid_)\n+    {\n+        direction_ = orientation_ * direction_;\n+    }\n \n     if (acc_vector_)\n     {\n@@ -150,9 +176,7 @@ void ImuAccVisual::setAlpha(float alpha)\n void ImuAccVisual::setDerotated(bool derotated)\n {\n     derotated_ = derotated;\n-    if (acc_vector_)\n-        acc_vector_->setColor(color_.redF(), color_.greenF(), color_.blueF(),\n-                              alpha_);\n+    updateDirection();\n }\n \n void ImuAccVisual::setFramePosition(const Ogre::Vector3& position)\n@@ -165,4 +189,23 @@ void ImuAccVisual::setFrameOrientation(const Ogre::Quaternion& orientation)\n     frame_node_->setOrientation(orientation);\n }\n \n+bool ImuAccVisual::checkQuaternionValidity(\n+    const sensor_msgs::msg::Imu::ConstSharedPtr msg)\n+{\n+    // REP-145: orientation_covariance[0] == -1 signals \"not estimated\".\n+    if (msg->orientation_covariance[0] == -1.0)\n+    {\n+        return false;\n+    }\n+    double x = msg->orientation.x, y = msg->orientation.y,\n+           z = msg->orientation.z, w = msg->orientation.w;\n+    // Near-zero length indicates the default (0, 0, 0, 0) quaternion,\n+    // which would silently zero out any vector multiplication.\n+    if (std::sqrt(x * x + y * y + z * z + w * w) < 0.0001)\n+    {\n+        return false;\n+    }\n+    return true;\n+}\n+\n }  // namespace rviz_imu_plugin"
+        },
+        {
+          "sha": "3b84ad20b113e926aa5e9d1b2190290d0661e18e",
+          "filename": "rviz_imu_plugin/src/imu_acc_visual.h",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "blob_url": "https://github.com/CCNYRoboticsLab/imu_tools/blob/7e007595345775e31a22193ecd8b9f180a3ad9d7/rviz_imu_plugin%2Fsrc%2Fimu_acc_visual.h",
+          "raw_url": "https://github.com/CCNYRoboticsLab/imu_tools/raw/7e007595345775e31a22193ecd8b9f180a3ad9d7/rviz_imu_plugin%2Fsrc%2Fimu_acc_visual.h",
+          "contents_url": "https://api.github.com/repos/CCNYRoboticsLab/imu_tools/contents/rviz_imu_plugin%2Fsrc%2Fimu_acc_visual.h?ref=7e007595345775e31a22193ecd8b9f180a3ad9d7",
+          "patch": "@@ -91,11 +91,19 @@ class ImuAccVisual\n \n   private:\n     void create();\n+    void updateDirection();\n+\n+    static bool checkQuaternionValidity(\n+        const sensor_msgs::msg::Imu::ConstSharedPtr msg);\n \n     rviz_rendering::Arrow* acc_vector_;\n \n     Ogre::Vector3 direction_;  // computed from IMU message\n \n+    Ogre::Vector3 raw_acc_;\n+    Ogre::Quaternion orientation_;\n+    bool quat_valid_;\n+\n     float arrow_length_;  // computed from IMU message\n     float arrow_radius_;\n     float head_length_;"
         }
       ]
     }

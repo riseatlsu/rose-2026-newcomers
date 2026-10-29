@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "fetched_at": "2026-02-25T08:09:21Z",
+    "fetched_at": "2026-10-12T15:14:41Z",
     "source": "github_rest",
     "endpoint": "/repos/{owner}/{repo}/pulls?state=all",
     "owner": "ros2",
@@ -9,13 +9,1293 @@
   },
   "data": [
     {
-      "id": 3319822399,
-      "number": 913,
+      "id": 4684654420,
+      "number": 1074,
       "state": "open",
-      "title": "Use get_package_share_path",
-      "created_at": "2026-02-24T09:54:41Z",
+      "title": "Deserialize subscription payloads in place",
+      "created_at": "2026-09-30T01:42:18Z",
       "closed_at": null,
       "merged_at": null,
+      "user": "Quchaosheng"
+    },
+    {
+      "id": 4618314289,
+      "number": 1073,
+      "state": "closed",
+      "title": "Use the SPDX identifier Apache-2.0 in license declarations",
+      "created_at": "2026-09-23T20:27:05Z",
+      "closed_at": "2026-09-24T13:15:36Z",
+      "merged_at": "2026-09-24T13:15:36Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4614597929,
+      "number": 1072,
+      "state": "closed",
+      "title": "Bump zenoh to 1.10.1 + extra fixes (commit 9fcd9cb) (backport #1068)",
+      "created_at": "2026-09-23T14:10:11Z",
+      "closed_at": "2026-10-01T22:06:26Z",
+      "merged_at": "2026-10-01T22:06:26Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4614595372,
+      "number": 1071,
+      "state": "closed",
+      "title": "Bump zenoh to 1.10.1 + extra fixes (commit 9fcd9cb) (backport #1068)",
+      "created_at": "2026-09-23T14:09:55Z",
+      "closed_at": "2026-10-02T08:14:09Z",
+      "merged_at": "2026-10-02T08:14:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4614593814,
+      "number": 1070,
+      "state": "closed",
+      "title": "Bump zenoh to 1.10.1 + extra fixes (commit 9fcd9cb) (backport #1068)",
+      "created_at": "2026-09-23T14:09:46Z",
+      "closed_at": "2026-10-06T17:06:23Z",
+      "merged_at": "2026-10-06T17:06:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4614592528,
+      "number": 1069,
+      "state": "closed",
+      "title": "Bump zenoh to 1.10.1 + extra fixes (commit 9fcd9cb) (backport #1068)",
+      "created_at": "2026-09-23T14:09:39Z",
+      "closed_at": "2026-10-01T20:17:06Z",
+      "merged_at": "2026-10-01T20:17:06Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4576738124,
+      "number": 1068,
+      "state": "closed",
+      "title": "Bump zenoh to 1.10.1 + extra fixes (commit 9fcd9cb)",
+      "created_at": "2026-09-19T09:09:31Z",
+      "closed_at": "2026-09-23T14:08:39Z",
+      "merged_at": "2026-09-23T14:08:39Z",
+      "user": "JEnoch"
+    },
+    {
+      "id": 4567265147,
+      "number": 1067,
+      "state": "closed",
+      "title": "Remove unnecessary immutable getter locks (backport #1059)",
+      "created_at": "2026-09-18T09:13:20Z",
+      "closed_at": "2026-09-18T19:11:31Z",
+      "merged_at": "2026-09-18T19:11:31Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4567264531,
+      "number": 1066,
+      "state": "closed",
+      "title": "Remove unnecessary immutable getter locks (backport #1059)",
+      "created_at": "2026-09-18T09:13:15Z",
+      "closed_at": "2026-09-18T19:11:29Z",
+      "merged_at": "2026-09-18T19:11:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4567263950,
+      "number": 1065,
+      "state": "closed",
+      "title": "Remove unnecessary immutable getter locks (backport #1059)",
+      "created_at": "2026-09-18T09:13:10Z",
+      "closed_at": "2026-09-18T19:11:23Z",
+      "merged_at": "2026-09-18T19:11:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4567263170,
+      "number": 1064,
+      "state": "closed",
+      "title": "Remove unnecessary immutable getter locks (backport #1059)",
+      "created_at": "2026-09-18T09:13:05Z",
+      "closed_at": "2026-10-05T08:25:24Z",
+      "merged_at": "2026-10-05T08:25:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4558074006,
+      "number": 1062,
+      "state": "closed",
+      "title": "Including missing dependencies",
+      "created_at": "2026-09-17T11:51:11Z",
+      "closed_at": "2026-10-01T08:52:04Z",
+      "merged_at": "2026-10-01T08:52:04Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4507695716,
+      "number": 1061,
+      "state": "open",
+      "title": "fix: release lock before calling into DataCallbackManager",
+      "created_at": "2026-09-11T16:14:41Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "YuanYuYuan"
+    },
+    {
+      "id": 4503095755,
+      "number": 1059,
+      "state": "closed",
+      "title": "Remove unnecessary immutable getter locks",
+      "created_at": "2026-09-11T06:14:02Z",
+      "closed_at": "2026-09-18T09:09:03Z",
+      "merged_at": "2026-09-18T09:09:03Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4485773925,
+      "number": 1058,
+      "state": "closed",
+      "title": "Return topic info by const reference (backport #1053)",
+      "created_at": "2026-09-09T14:01:46Z",
+      "closed_at": "2026-09-09T17:26:39Z",
+      "merged_at": "2026-09-09T17:26:39Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4485771284,
+      "number": 1057,
+      "state": "closed",
+      "title": "Return topic info by const reference (backport #1053)",
+      "created_at": "2026-09-09T14:01:30Z",
+      "closed_at": "2026-09-09T17:26:32Z",
+      "merged_at": "2026-09-09T17:26:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4485769307,
+      "number": 1056,
+      "state": "closed",
+      "title": "Return topic info by const reference (backport #1053)",
+      "created_at": "2026-09-09T14:01:17Z",
+      "closed_at": "2026-09-12T00:30:22Z",
+      "merged_at": "2026-09-12T00:30:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4485767685,
+      "number": 1055,
+      "state": "closed",
+      "title": "Return topic info by const reference (backport #1053)",
+      "created_at": "2026-09-09T14:01:07Z",
+      "closed_at": "2026-09-10T08:02:27Z",
+      "merged_at": "2026-09-10T08:02:27Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4466731251,
+      "number": 1053,
+      "state": "closed",
+      "title": "Return topic info by const reference",
+      "created_at": "2026-09-07T18:00:50Z",
+      "closed_at": "2026-09-09T08:48:25Z",
+      "merged_at": "2026-09-09T08:48:25Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4464883802,
+      "number": 1052,
+      "state": "closed",
+      "title": "Remove unnecessary topic info locks (backport #1048)",
+      "created_at": "2026-09-07T13:53:06Z",
+      "closed_at": "2026-09-07T14:15:39Z",
+      "merged_at": "2026-09-07T14:15:39Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4464882924,
+      "number": 1051,
+      "state": "closed",
+      "title": "Remove unnecessary topic info locks (backport #1048)",
+      "created_at": "2026-09-07T13:53:00Z",
+      "closed_at": "2026-09-07T14:15:36Z",
+      "merged_at": "2026-09-07T14:15:36Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4464881797,
+      "number": 1050,
+      "state": "closed",
+      "title": "Remove unnecessary topic info locks (backport #1048)",
+      "created_at": "2026-09-07T13:52:54Z",
+      "closed_at": "2026-09-08T07:38:08Z",
+      "merged_at": "2026-09-08T07:38:08Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4464881093,
+      "number": 1049,
+      "state": "closed",
+      "title": "Remove unnecessary topic info locks (backport #1048)",
+      "created_at": "2026-09-07T13:52:48Z",
+      "closed_at": "2026-09-08T07:35:43Z",
+      "merged_at": "2026-09-08T07:35:43Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4444507205,
+      "number": 1048,
+      "state": "closed",
+      "title": "Remove unnecessary topic info locks",
+      "created_at": "2026-09-04T16:21:58Z",
+      "closed_at": "2026-09-07T13:52:17Z",
+      "merged_at": "2026-09-07T13:52:17Z",
+      "user": "mini-1235"
+    },
+    {
+      "id": 4435545925,
+      "number": 1047,
+      "state": "closed",
+      "title": "Silence informational zenoh-c build-script warnings",
+      "created_at": "2026-09-03T17:56:08Z",
+      "closed_at": "2026-09-04T14:03:14Z",
+      "merged_at": "2026-09-04T14:03:14Z",
+      "user": "mjcarroll"
+    },
+    {
+      "id": 4428142485,
+      "number": 1045,
+      "state": "closed",
+      "title": "Add rmw_zenoh_cpp to zenoh_cpp_vendor runtime dep (backport #1044)",
+      "created_at": "2026-09-03T01:14:42Z",
+      "closed_at": "2026-09-03T02:44:14Z",
+      "merged_at": "2026-09-03T02:44:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4424780423,
+      "number": 1044,
+      "state": "closed",
+      "title": "Add rmw_zenoh_cpp to zenoh_cpp_vendor runtime dep",
+      "created_at": "2026-09-02T17:14:14Z",
+      "closed_at": "2026-09-03T01:14:03Z",
+      "merged_at": "2026-09-03T01:14:03Z",
+      "user": "cottsay"
+    },
+    {
+      "id": 4421010267,
+      "number": 1043,
+      "state": "closed",
+      "title": "Granular rclcpp/rclcpp.hpp and include what you use",
+      "created_at": "2026-09-02T10:04:06Z",
+      "closed_at": "2026-09-09T13:59:00Z",
+      "merged_at": "2026-09-09T13:59:00Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 4384832182,
+      "number": 1041,
+      "state": "closed",
+      "title": "Do not update wait_set_data triggered flag outside of mutex lock (backport #1036)",
+      "created_at": "2026-08-28T12:52:11Z",
+      "closed_at": "2026-08-28T14:03:07Z",
+      "merged_at": "2026-08-28T14:03:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4383327840,
+      "number": 1040,
+      "state": "closed",
+      "title": "Do not update wait_set_data triggered flag outside of mutex lock (backport #1036)",
+      "created_at": "2026-08-28T09:01:59Z",
+      "closed_at": "2026-08-28T14:03:00Z",
+      "merged_at": "2026-08-28T14:03:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4383327412,
+      "number": 1039,
+      "state": "closed",
+      "title": "Do not update wait_set_data triggered flag outside of mutex lock (backport #1036)",
+      "created_at": "2026-08-28T09:01:55Z",
+      "closed_at": "2026-09-03T00:39:00Z",
+      "merged_at": "2026-09-03T00:39:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4383327016,
+      "number": 1038,
+      "state": "closed",
+      "title": "Do not update wait_set_data triggered flag outside of mutex lock (backport #1036)",
+      "created_at": "2026-08-28T09:01:50Z",
+      "closed_at": "2026-09-02T18:03:15Z",
+      "merged_at": "2026-09-02T18:03:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4363939211,
+      "number": 1036,
+      "state": "closed",
+      "title": "Do not update wait_set_data triggered flag outside of mutex lock",
+      "created_at": "2026-08-26T04:20:29Z",
+      "closed_at": "2026-08-28T09:00:22Z",
+      "merged_at": "2026-08-28T09:00:22Z",
+      "user": "Yadunund"
+    },
+    {
+      "id": 4337178769,
+      "number": 1034,
+      "state": "closed",
+      "title": "Remove deprecated routing options from the default configs",
+      "created_at": "2026-08-22T06:35:20Z",
+      "closed_at": "2026-08-24T15:59:20Z",
+      "merged_at": null,
+      "user": "catplotlib"
+    },
+    {
+      "id": 4319449950,
+      "number": 1033,
+      "state": "closed",
+      "title": "Fix lost wakeup during wait set attachment",
+      "created_at": "2026-08-20T03:37:07Z",
+      "closed_at": "2026-08-27T16:48:28Z",
+      "merged_at": null,
+      "user": "ktyang512"
+    },
+    {
+      "id": 4205410779,
+      "number": 1028,
+      "state": "open",
+      "title": "Replace hash_gid std::stringstream with FNV-1a",
+      "created_at": "2026-08-04T16:49:16Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "zacheryasc"
+    },
+    {
+      "id": 4201228851,
+      "number": 1027,
+      "state": "closed",
+      "title": "return early when unable to find any topic endpoints. (backport #1017)",
+      "created_at": "2026-08-04T07:41:41Z",
+      "closed_at": "2026-08-07T15:19:55Z",
+      "merged_at": "2026-08-07T15:19:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4201228182,
+      "number": 1026,
+      "state": "closed",
+      "title": "return early when unable to find any topic endpoints. (backport #1017)",
+      "created_at": "2026-08-04T07:41:36Z",
+      "closed_at": "2026-08-04T08:01:25Z",
+      "merged_at": "2026-08-04T08:01:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4201227659,
+      "number": 1025,
+      "state": "closed",
+      "title": "return early when unable to find any topic endpoints. (backport #1017)",
+      "created_at": "2026-08-04T07:41:31Z",
+      "closed_at": "2026-08-04T08:01:04Z",
+      "merged_at": "2026-08-04T08:01:04Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4163214382,
+      "number": 1024,
+      "state": "closed",
+      "title": "When SHM enabled, enable transport_optimization (backport #1020)",
+      "created_at": "2026-07-29T18:31:01Z",
+      "closed_at": "2026-07-30T13:50:47Z",
+      "merged_at": "2026-07-30T13:50:47Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4163212871,
+      "number": 1023,
+      "state": "closed",
+      "title": "When SHM enabled, enable transport_optimization (backport #1020)",
+      "created_at": "2026-07-29T18:30:49Z",
+      "closed_at": "2026-07-30T13:50:25Z",
+      "merged_at": "2026-07-30T13:50:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4163212076,
+      "number": 1022,
+      "state": "closed",
+      "title": "When SHM enabled, enable transport_optimization (backport #1020)",
+      "created_at": "2026-07-29T18:30:41Z",
+      "closed_at": "2026-07-31T16:10:22Z",
+      "merged_at": "2026-07-31T16:10:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4163211264,
+      "number": 1021,
+      "state": "closed",
+      "title": "When SHM enabled, enable transport_optimization (backport #1020)",
+      "created_at": "2026-07-29T18:30:34Z",
+      "closed_at": "2026-07-31T06:52:54Z",
+      "merged_at": "2026-07-31T06:52:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4150532795,
+      "number": 1020,
+      "state": "closed",
+      "title": "When SHM enabled, enable transport_optimization",
+      "created_at": "2026-07-28T10:35:36Z",
+      "closed_at": "2026-07-29T18:29:12Z",
+      "merged_at": "2026-07-29T18:29:12Z",
+      "user": "JEnoch"
+    },
+    {
+      "id": 4126385156,
+      "number": 1019,
+      "state": "closed",
+      "title": "return early when unable to find any topic endpoints. (backport #1017)",
+      "created_at": "2026-07-24T16:51:43Z",
+      "closed_at": "2026-07-27T06:49:07Z",
+      "merged_at": "2026-07-27T06:49:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4122708783,
+      "number": 1018,
+      "state": "closed",
+      "title": "return early with a zero-initialized array. (backport #1012)",
+      "created_at": "2026-07-24T07:10:07Z",
+      "closed_at": "2026-07-24T16:49:55Z",
+      "merged_at": "2026-07-24T16:49:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4122690692,
+      "number": 1017,
+      "state": "closed",
+      "title": "return early when unable to find any topic endpoints.",
+      "created_at": "2026-07-24T07:07:10Z",
+      "closed_at": "2026-07-24T16:48:13Z",
+      "merged_at": "2026-07-24T16:48:13Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4089783016,
+      "number": 1015,
+      "state": "closed",
+      "title": "fix: Fix lock order inversion / deadlock (backport #1010)",
+      "created_at": "2026-07-20T09:14:23Z",
+      "closed_at": "2026-07-20T11:04:42Z",
+      "merged_at": "2026-07-20T11:04:42Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4089782298,
+      "number": 1014,
+      "state": "closed",
+      "title": "fix: Fix lock order inversion / deadlock (backport #1010)",
+      "created_at": "2026-07-20T09:14:18Z",
+      "closed_at": "2026-07-20T10:46:55Z",
+      "merged_at": "2026-07-20T10:46:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4089781572,
+      "number": 1013,
+      "state": "closed",
+      "title": "fix: Fix lock order inversion / deadlock (backport #1010)",
+      "created_at": "2026-07-20T09:14:12Z",
+      "closed_at": "2026-07-20T10:44:56Z",
+      "merged_at": "2026-07-20T10:44:55Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4087476405,
+      "number": 1012,
+      "state": "closed",
+      "title": "return early with a zero-initialized array.",
+      "created_at": "2026-07-19T23:16:32Z",
+      "closed_at": "2026-07-21T00:54:46Z",
+      "merged_at": "2026-07-21T00:54:46Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 4077924007,
+      "number": 1011,
+      "state": "closed",
+      "title": "Fix transient-local publishing for buffer-aware path (backport #1009)",
+      "created_at": "2026-07-17T16:21:56Z",
+      "closed_at": "2026-07-20T09:47:14Z",
+      "merged_at": "2026-07-20T09:47:14Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4076236407,
+      "number": 1010,
+      "state": "closed",
+      "title": "fix: Fix lock order inversion / deadlock",
+      "created_at": "2026-07-17T11:51:00Z",
+      "closed_at": "2026-07-20T09:07:42Z",
+      "merged_at": "2026-07-20T09:07:42Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 4056893625,
+      "number": 1009,
+      "state": "closed",
+      "title": "Fix transient-local publishing for buffer-aware path",
+      "created_at": "2026-07-15T00:56:37Z",
+      "closed_at": "2026-07-17T12:55:48Z",
+      "merged_at": "2026-07-17T12:55:48Z",
+      "user": "nvcyc"
+    },
+    {
+      "id": 4014360897,
+      "number": 1008,
+      "state": "closed",
+      "title": "fix: keep pub_ valid for simple publishers (debug nightly crash) (backport #990)",
+      "created_at": "2026-07-08T12:23:54Z",
+      "closed_at": "2026-07-17T00:05:01Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 4005969278,
+      "number": 1007,
+      "state": "closed",
+      "title": "publish-deny topic correctly denied",
+      "created_at": "2026-07-07T10:28:13Z",
+      "closed_at": "2026-07-08T17:55:57Z",
+      "merged_at": "2026-07-08T17:55:57Z",
+      "user": "ahcorde"
+    },
+    {
+      "id": 3992741251,
+      "number": 1006,
+      "state": "closed",
+      "title": "use C++ 20 in default.",
+      "created_at": "2026-07-05T05:28:24Z",
+      "closed_at": "2026-07-07T08:49:57Z",
+      "merged_at": "2026-07-07T08:49:57Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3980502018,
+      "number": 1005,
+      "state": "closed",
+      "title": "Fix lock order inversion in rmw_wait",
+      "created_at": "2026-07-02T18:05:29Z",
+      "closed_at": "2026-07-16T08:15:58Z",
+      "merged_at": "2026-07-16T08:15:57Z",
+      "user": "jmachowinski"
+    },
+    {
+      "id": 3978363627,
+      "number": 1004,
+      "state": "open",
+      "title": "Populate type hashes in zenoh graph cache (#356)",
+      "created_at": "2026-07-02T12:53:45Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "tisomi"
+    },
+    {
+      "id": 3893396225,
+      "number": 1002,
+      "state": "closed",
+      "title": "Fix deadlock between wait_set condition_mutex and entity-specific mutexes (backport #992)",
+      "created_at": "2026-06-18T17:48:56Z",
+      "closed_at": "2026-07-02T17:02:00Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3893395635,
+      "number": 1001,
+      "state": "closed",
+      "title": "Fix deadlock between wait_set condition_mutex and entity-specific mutexes (backport #992)",
+      "created_at": "2026-06-18T17:48:49Z",
+      "closed_at": "2026-07-02T17:02:19Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3893395008,
+      "number": 1000,
+      "state": "closed",
+      "title": "Fix deadlock between wait_set condition_mutex and entity-specific mutexes (backport #992)",
+      "created_at": "2026-06-18T17:48:42Z",
+      "closed_at": "2026-07-02T17:04:30Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3893394203,
+      "number": 999,
+      "state": "closed",
+      "title": "Fix deadlock between wait_set condition_mutex and entity-specific mutexes (backport #992)",
+      "created_at": "2026-06-18T17:48:34Z",
+      "closed_at": "2026-07-02T17:59:49Z",
+      "merged_at": null,
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3878481473,
+      "number": 997,
+      "state": "closed",
+      "title": "Make use of `ServiceData::is_shutdown()` when possible",
+      "created_at": "2026-06-16T20:02:48Z",
+      "closed_at": "2026-07-16T22:50:31Z",
+      "merged_at": "2026-07-16T22:50:31Z",
+      "user": "roncapat"
+    },
+    {
+      "id": 3878350801,
+      "number": 996,
+      "state": "open",
+      "title": "Drop unnecessary mutex lock in `.event_mgr()`",
+      "created_at": "2026-06-16T19:40:37Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "roncapat"
+    },
+    {
+      "id": 3852077471,
+      "number": 994,
+      "state": "closed",
+      "title": "Shut down entities on the application thread when deleting them",
+      "created_at": "2026-06-12T04:14:00Z",
+      "closed_at": "2026-10-08T05:13:20Z",
+      "merged_at": "2026-10-08T05:13:20Z",
+      "user": "BOURBONCASK"
+    },
+    {
+      "id": 3850804030,
+      "number": 992,
+      "state": "closed",
+      "title": "Fix deadlock between wait_set condition_mutex and entity-specific mutexes",
+      "created_at": "2026-06-11T22:33:12Z",
+      "closed_at": "2026-06-18T16:43:42Z",
+      "merged_at": "2026-06-18T16:43:42Z",
+      "user": "Yadunund"
+    },
+    {
+      "id": 3833703357,
+      "number": 990,
+      "state": "closed",
+      "title": "fix: keep pub_ valid for simple publishers (debug nightly crash)",
+      "created_at": "2026-06-09T18:28:33Z",
+      "closed_at": "2026-07-08T10:50:10Z",
+      "merged_at": "2026-07-08T10:50:10Z",
+      "user": "YuanYuYuan"
+    },
+    {
+      "id": 3812503628,
+      "number": 988,
+      "state": "open",
+      "title": "Expose rosidl buffer backend metadata in rmw_zenoh graph endpoint info",
+      "created_at": "2026-06-05T19:52:51Z",
+      "closed_at": null,
+      "merged_at": null,
+      "user": "nvcyc"
+    },
+    {
+      "id": 3801993231,
+      "number": 987,
+      "state": "closed",
+      "title": "Add support for rosidl::Buffer-aware per-endpoint pub/sub (backport #930)",
+      "created_at": "2026-06-04T09:35:37Z",
+      "closed_at": "2026-07-16T23:00:58Z",
+      "merged_at": "2026-07-16T23:00:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3787385103,
+      "number": 986,
+      "state": "closed",
+      "title": "Update CI for lyrical branch",
+      "created_at": "2026-06-02T10:32:47Z",
+      "closed_at": "2026-06-02T12:25:17Z",
+      "merged_at": "2026-06-02T12:25:17Z",
+      "user": "JEnoch"
+    },
+    {
+      "id": 3787305704,
+      "number": 985,
+      "state": "closed",
+      "title": "Update CI for kilted branch",
+      "created_at": "2026-06-02T10:19:30Z",
+      "closed_at": "2026-06-02T10:39:09Z",
+      "merged_at": "2026-06-02T10:39:09Z",
+      "user": "JEnoch"
+    },
+    {
+      "id": 3787262166,
+      "number": 984,
+      "state": "closed",
+      "title": "fix(ci): migrate Ubuntu from noble to resolute",
+      "created_at": "2026-06-02T10:12:25Z",
+      "closed_at": "2026-06-02T11:15:04Z",
+      "merged_at": "2026-06-02T11:15:04Z",
+      "user": "JEnoch"
+    },
+    {
+      "id": 3786938057,
+      "number": 983,
+      "state": "closed",
+      "title": "fix(ci): replace logging check with path-scoped diff scan (backport #979)",
+      "created_at": "2026-06-02T09:18:12Z",
+      "closed_at": "2026-06-02T10:08:07Z",
+      "merged_at": "2026-06-02T10:08:07Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3786937555,
+      "number": 982,
+      "state": "closed",
+      "title": "fix(ci): replace logging check with path-scoped diff scan (backport #979)",
+      "created_at": "2026-06-02T09:18:06Z",
+      "closed_at": "2026-06-02T10:01:54Z",
+      "merged_at": "2026-06-02T10:01:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3786937023,
+      "number": 981,
+      "state": "closed",
+      "title": "fix(ci): replace logging check with path-scoped diff scan (backport #979)",
+      "created_at": "2026-06-02T09:18:00Z",
+      "closed_at": "2026-06-02T10:01:28Z",
+      "merged_at": "2026-06-02T10:01:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3786936483,
+      "number": 980,
+      "state": "closed",
+      "title": "fix(ci): replace logging check with path-scoped diff scan (backport #979)",
+      "created_at": "2026-06-02T09:17:54Z",
+      "closed_at": "2026-06-02T10:04:23Z",
+      "merged_at": "2026-06-02T10:04:23Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3782148422,
+      "number": 979,
+      "state": "closed",
+      "title": "fix(ci): replace logging check with path-scoped diff scan",
+      "created_at": "2026-06-01T15:59:44Z",
+      "closed_at": "2026-06-02T09:16:03Z",
+      "merged_at": "2026-06-02T09:16:03Z",
+      "user": "YuanYuYuan"
+    },
+    {
+      "id": 3716015855,
+      "number": 975,
+      "state": "closed",
+      "title": "consistent warning suppression across compilers. (backport #974)",
+      "created_at": "2026-05-20T11:07:54Z",
+      "closed_at": "2026-05-21T09:41:43Z",
+      "merged_at": "2026-05-21T09:41:43Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3707104798,
+      "number": 974,
+      "state": "closed",
+      "title": "consistent warning suppression across compilers.",
+      "created_at": "2026-05-19T07:22:44Z",
+      "closed_at": "2026-05-20T11:07:17Z",
+      "merged_at": "2026-05-20T11:07:17Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3668431801,
+      "number": 973,
+      "state": "closed",
+      "title": "Avoid deadlocks when dispatching event callbacks",
+      "created_at": "2026-05-12T11:47:16Z",
+      "closed_at": "2026-06-19T16:51:28Z",
+      "merged_at": null,
+      "user": "zhufangda-vita"
+    },
+    {
+      "id": 3572596586,
+      "number": 970,
+      "state": "closed",
+      "title": "fix(liveliness): escape '/' in backend names embedded in key expressions",
+      "created_at": "2026-04-23T10:40:03Z",
+      "closed_at": "2026-05-12T16:25:40Z",
+      "merged_at": "2026-05-12T16:25:40Z",
+      "user": "YuanYuYuan"
+    },
+    {
+      "id": 3552890186,
+      "number": 969,
+      "state": "closed",
+      "title": "Use zenoh-cpp 481b71b fixing build with MSVC 2022 in C++20 mode",
+      "created_at": "2026-04-19T21:37:37Z",
+      "closed_at": "2026-04-20T13:44:40Z",
+      "merged_at": "2026-04-20T13:44:40Z",
+      "user": "JEnoch"
+    },
+    {
+      "id": 3527522811,
+      "number": 968,
+      "state": "closed",
+      "title": "fix(zenoh_cpp_vendor): bump zenoh-cpp to fix MSVC 19.44 build failure",
+      "created_at": "2026-04-14T09:25:35Z",
+      "closed_at": "2026-06-01T16:07:45Z",
+      "merged_at": null,
+      "user": "YuanYuYuan"
+    },
+    {
+      "id": 3521604421,
+      "number": 967,
+      "state": "closed",
+      "title": "Bump zenoh to 1.8.0 - 2nd attempt (backport #964)",
+      "created_at": "2026-04-13T07:47:48Z",
+      "closed_at": "2026-04-13T17:49:00Z",
+      "merged_at": "2026-04-13T17:49:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3521604153,
+      "number": 966,
+      "state": "closed",
+      "title": "Bump zenoh to 1.8.0 - 2nd attempt (backport #964)",
+      "created_at": "2026-04-13T07:47:43Z",
+      "closed_at": "2026-04-13T17:48:54Z",
+      "merged_at": "2026-04-13T17:48:54Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3521603875,
+      "number": 965,
+      "state": "closed",
+      "title": "Bump zenoh to 1.8.0 - 2nd attempt (backport #964)",
+      "created_at": "2026-04-13T07:47:38Z",
+      "closed_at": "2026-04-13T17:54:25Z",
+      "merged_at": "2026-04-13T17:54:25Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3515426603,
+      "number": 964,
+      "state": "closed",
+      "title": "Bump zenoh to 1.8.0 - 2nd attempt",
+      "created_at": "2026-04-10T18:24:02Z",
+      "closed_at": "2026-04-13T03:11:31Z",
+      "merged_at": "2026-04-13T03:11:31Z",
+      "user": "YuanYuYuan"
+    },
+    {
+      "id": 3504031867,
+      "number": 963,
+      "state": "closed",
+      "title": "Revert 1.8.0 (backport #960)",
+      "created_at": "2026-04-08T15:37:47Z",
+      "closed_at": "2026-04-09T09:23:10Z",
+      "merged_at": "2026-04-09T09:23:10Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3504031418,
+      "number": 962,
+      "state": "closed",
+      "title": "Revert 1.8.0 (backport #960)",
+      "created_at": "2026-04-08T15:37:41Z",
+      "closed_at": "2026-04-08T18:53:28Z",
+      "merged_at": "2026-04-08T18:53:28Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3504030983,
+      "number": 961,
+      "state": "closed",
+      "title": "Revert 1.8.0 (backport #960)",
+      "created_at": "2026-04-08T15:37:35Z",
+      "closed_at": "2026-04-09T09:22:52Z",
+      "merged_at": "2026-04-09T09:22:52Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3500731651,
+      "number": 960,
+      "state": "closed",
+      "title": "Revert 1.8.0",
+      "created_at": "2026-04-08T00:49:48Z",
+      "closed_at": "2026-04-08T07:29:51Z",
+      "merged_at": "2026-04-08T07:29:51Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3499809320,
+      "number": 959,
+      "state": "closed",
+      "title": "Revert \"Patch Cargo.lock with newew Zenoh commit (#957)\"",
+      "created_at": "2026-04-07T19:51:10Z",
+      "closed_at": "2026-04-07T19:55:36Z",
+      "merged_at": "2026-04-07T19:55:36Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3497296141,
+      "number": 958,
+      "state": "closed",
+      "title": "Fix Windows CI timeouts with Zenoh 1.8.0",
+      "created_at": "2026-04-07T10:18:16Z",
+      "closed_at": "2026-04-12T14:25:06Z",
+      "merged_at": null,
+      "user": "JEnoch"
+    },
+    {
+      "id": 3495211889,
+      "number": 957,
+      "state": "closed",
+      "title": "Patch Cargo.lock with newer Zenoh commit",
+      "created_at": "2026-04-06T22:15:25Z",
+      "closed_at": "2026-04-07T03:39:34Z",
+      "merged_at": "2026-04-07T03:39:34Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3492815433,
+      "number": 955,
+      "state": "closed",
+      "title": "fix(graph_cache): release graph_mutex_ before invoking discovery callbacks",
+      "created_at": "2026-04-06T11:21:24Z",
+      "closed_at": "2026-04-16T22:17:13Z",
+      "merged_at": "2026-04-16T22:17:13Z",
+      "user": "YuanYuYuan"
+    },
+    {
+      "id": 3490962580,
+      "number": 954,
+      "state": "closed",
+      "title": "Don't hold both locks when processing event data (backport #937)",
+      "created_at": "2026-04-05T20:56:01Z",
+      "closed_at": "2026-04-06T07:38:29Z",
+      "merged_at": "2026-04-06T07:38:29Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3490962518,
+      "number": 953,
+      "state": "closed",
+      "title": "Don't hold both locks when processing event data (backport #937)",
+      "created_at": "2026-04-05T20:55:57Z",
+      "closed_at": "2026-04-06T07:38:09Z",
+      "merged_at": "2026-04-06T07:38:09Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3490962446,
+      "number": 952,
+      "state": "closed",
+      "title": "Don't hold both locks when processing event data (backport #937)",
+      "created_at": "2026-04-05T20:55:53Z",
+      "closed_at": "2026-04-06T07:39:32Z",
+      "merged_at": "2026-04-06T07:39:32Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3490141175,
+      "number": 950,
+      "state": "closed",
+      "title": "Build against rust >= 1.75 for ROS Lyrical (backport #945)",
+      "created_at": "2026-04-05T09:00:52Z",
+      "closed_at": "2026-04-05T13:31:44Z",
+      "merged_at": "2026-04-05T13:31:44Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3490141116,
+      "number": 949,
+      "state": "closed",
+      "title": "Build against rust >= 1.75 for ROS Lyrical (backport #945)",
+      "created_at": "2026-04-05T09:00:48Z",
+      "closed_at": "2026-04-05T13:31:22Z",
+      "merged_at": "2026-04-05T13:31:22Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3490141041,
+      "number": 948,
+      "state": "closed",
+      "title": "Build against rust >= 1.75 for ROS Lyrical (backport #945)",
+      "created_at": "2026-04-05T09:00:43Z",
+      "closed_at": "2026-04-05T16:57:21Z",
+      "merged_at": "2026-04-05T16:57:21Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3489954388,
+      "number": 947,
+      "state": "closed",
+      "title": "fix: update wrong hash for zenoh-c 1.8.0",
+      "created_at": "2026-04-05T05:40:00Z",
+      "closed_at": "2026-04-05T09:03:24Z",
+      "merged_at": null,
+      "user": "wep21"
+    },
+    {
+      "id": 3486412508,
+      "number": 946,
+      "state": "closed",
+      "title": "Fix issue following bump to Zenoh 1.8.0",
+      "created_at": "2026-04-03T13:56:05Z",
+      "closed_at": "2026-04-03T17:25:34Z",
+      "merged_at": null,
+      "user": "JEnoch"
+    },
+    {
+      "id": 3483809163,
+      "number": 945,
+      "state": "closed",
+      "title": "Build against rust >= 1.75 for ROS Lyrical",
+      "created_at": "2026-04-02T19:24:34Z",
+      "closed_at": "2026-04-05T08:59:23Z",
+      "merged_at": "2026-04-05T08:59:22Z",
+      "user": "sloretz"
+    },
+    {
+      "id": 3477338950,
+      "number": 944,
+      "state": "closed",
+      "title": "fix(event): add deadline/liveliness QoS events to rmw_zenoh_cpp (backport #934)",
+      "created_at": "2026-04-01T13:46:33Z",
+      "closed_at": "2026-04-02T17:14:30Z",
+      "merged_at": "2026-04-02T17:14:30Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3477338366,
+      "number": 943,
+      "state": "closed",
+      "title": "fix(event): add deadline/liveliness QoS events to rmw_zenoh_cpp (backport #934)",
+      "created_at": "2026-04-01T13:46:25Z",
+      "closed_at": "2026-04-02T17:16:34Z",
+      "merged_at": "2026-04-02T17:16:34Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3477337820,
+      "number": 942,
+      "state": "closed",
+      "title": "fix(event): add deadline/liveliness QoS events to rmw_zenoh_cpp (backport #934)",
+      "created_at": "2026-04-01T13:46:18Z",
+      "closed_at": "2026-04-05T16:58:02Z",
+      "merged_at": "2026-04-05T16:58:02Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3476130589,
+      "number": 941,
+      "state": "closed",
+      "title": "Bump zenoh to 1.8.0 (backport #935)",
+      "created_at": "2026-04-01T09:10:27Z",
+      "closed_at": "2026-04-01T13:48:16Z",
+      "merged_at": "2026-04-01T13:48:15Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3476130266,
+      "number": 940,
+      "state": "closed",
+      "title": "Bump zenoh to 1.8.0 (backport #935)",
+      "created_at": "2026-04-01T09:10:22Z",
+      "closed_at": "2026-04-01T12:35:50Z",
+      "merged_at": "2026-04-01T12:35:50Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3476129980,
+      "number": 939,
+      "state": "closed",
+      "title": "Bump zenoh to 1.8.0 (backport #935)",
+      "created_at": "2026-04-01T09:10:18Z",
+      "closed_at": "2026-04-02T07:55:33Z",
+      "merged_at": "2026-04-02T07:55:33Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3470236562,
+      "number": 938,
+      "state": "closed",
+      "title": "set false explicitly for content filtering feature.",
+      "created_at": "2026-03-31T06:21:58Z",
+      "closed_at": "2026-04-01T07:30:43Z",
+      "merged_at": "2026-04-01T07:30:43Z",
+      "user": "fujitatomoya"
+    },
+    {
+      "id": 3469983873,
+      "number": 937,
+      "state": "closed",
+      "title": "Don't hold both locks when processing event data",
+      "created_at": "2026-03-31T04:53:07Z",
+      "closed_at": "2026-04-05T20:55:05Z",
+      "merged_at": "2026-04-05T20:55:05Z",
+      "user": "haudren-woven"
+    },
+    {
+      "id": 3457664491,
+      "number": 935,
+      "state": "closed",
+      "title": "Bump zenoh to 1.8.0",
+      "created_at": "2026-03-27T15:55:25Z",
+      "closed_at": "2026-04-01T07:50:11Z",
+      "merged_at": "2026-04-01T07:50:11Z",
+      "user": "JEnoch"
+    },
+    {
+      "id": 3452922376,
+      "number": 934,
+      "state": "closed",
+      "title": "fix(event): add deadline/liveliness QoS events to rmw_zenoh_cpp",
+      "created_at": "2026-03-26T17:56:04Z",
+      "closed_at": "2026-04-01T07:29:03Z",
+      "merged_at": "2026-04-01T07:29:03Z",
+      "user": "YuanYuYuan"
+    },
+    {
+      "id": 3444546248,
+      "number": 933,
+      "state": "closed",
+      "title": "Fix synchronization due to changes in undeclare in zenoh 1.8.0",
+      "created_at": "2026-03-25T11:10:11Z",
+      "closed_at": "2026-03-25T11:12:17Z",
+      "merged_at": null,
+      "user": "DenisBiryukov91"
+    },
+    {
+      "id": 3407498054,
+      "number": 930,
+      "state": "closed",
+      "title": "Add support for rosidl::Buffer-aware per-endpoint pub/sub",
+      "created_at": "2026-03-17T04:12:52Z",
+      "closed_at": "2026-06-04T09:32:04Z",
+      "merged_at": "2026-06-04T09:32:04Z",
+      "user": "nvcyc"
+    },
+    {
+      "id": 3386598699,
+      "number": 928,
+      "state": "closed",
+      "title": "Fix the domain id in the liveliness token examples of the design doc (backport #925)",
+      "created_at": "2026-03-11T22:43:17Z",
+      "closed_at": "2026-03-11T23:01:57Z",
+      "merged_at": "2026-03-11T23:01:57Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3386598478,
+      "number": 927,
+      "state": "closed",
+      "title": "Fix the domain id in the liveliness token examples of the design doc (backport #925)",
+      "created_at": "2026-03-11T22:43:11Z",
+      "closed_at": "2026-03-11T23:02:00Z",
+      "merged_at": "2026-03-11T23:02:00Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3386598127,
+      "number": 926,
+      "state": "closed",
+      "title": "Fix the domain id in the liveliness token examples of the design doc (backport #925)",
+      "created_at": "2026-03-11T22:43:06Z",
+      "closed_at": "2026-03-12T08:44:50Z",
+      "merged_at": "2026-03-12T08:44:50Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3384118282,
+      "number": 925,
+      "state": "closed",
+      "title": "Fix the domain id in the liveliness token examples of the design doc",
+      "created_at": "2026-03-11T13:25:37Z",
+      "closed_at": "2026-03-11T22:42:31Z",
+      "merged_at": "2026-03-11T22:42:31Z",
+      "user": "romainreignier"
+    },
+    {
+      "id": 3382883889,
+      "number": 924,
+      "state": "closed",
+      "title": "fix: populate reception_sequence_number and advertise sequence number features (backport #920)",
+      "created_at": "2026-03-11T08:46:51Z",
+      "closed_at": "2026-03-23T12:11:11Z",
+      "merged_at": "2026-03-23T12:11:11Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3382883612,
+      "number": 923,
+      "state": "closed",
+      "title": "fix: populate reception_sequence_number and advertise sequence number features (backport #920)",
+      "created_at": "2026-03-11T08:46:46Z",
+      "closed_at": "2026-03-11T10:24:20Z",
+      "merged_at": "2026-03-11T10:24:20Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3382883301,
+      "number": 922,
+      "state": "closed",
+      "title": "fix: populate reception_sequence_number and advertise sequence number features (backport #920)",
+      "created_at": "2026-03-11T08:46:40Z",
+      "closed_at": "2026-03-11T22:35:19Z",
+      "merged_at": "2026-03-11T22:35:19Z",
+      "user": "mergify[bot]"
+    },
+    {
+      "id": 3372768821,
+      "number": 920,
+      "state": "closed",
+      "title": "fix: populate reception_sequence_number and advertise sequence number features",
+      "created_at": "2026-03-09T10:40:52Z",
+      "closed_at": "2026-03-10T08:20:00Z",
+      "merged_at": "2026-03-10T08:20:00Z",
+      "user": "YuanYuYuan"
+    },
+    {
+      "id": 3372751309,
+      "number": 919,
+      "state": "closed",
+      "title": "fix: populate reception_sequence_number and advertise sequence number features",
+      "created_at": "2026-03-09T10:36:59Z",
+      "closed_at": "2026-03-09T10:40:30Z",
+      "merged_at": null,
+      "user": "YuanYuYuan"
+    },
+    {
+      "id": 3363747507,
+      "number": 917,
+      "state": "closed",
+      "title": "Log warnings in send_response when query data is missing",
+      "created_at": "2026-03-06T12:50:24Z",
+      "closed_at": "2026-03-06T13:37:55Z",
+      "merged_at": null,
+      "user": "kshinjo-pfr"
+    },
+    {
+      "id": 3336278560,
+      "number": 915,
+      "state": "closed",
+      "title": "Catch `PackageNotFoundError` during default config uri loading to prevent crash",
+      "created_at": "2026-02-27T15:45:30Z",
+      "closed_at": "2026-03-13T14:16:33Z",
+      "merged_at": "2026-03-13T14:16:33Z",
+      "user": "Nibanovic"
+    },
+    {
+      "id": 3319822399,
+      "number": 913,
+      "state": "closed",
+      "title": "Use get_package_share_path",
+      "created_at": "2026-02-24T09:54:41Z",
+      "closed_at": "2026-02-25T09:53:12Z",
+      "merged_at": "2026-02-25T09:53:12Z",
       "user": "ahcorde"
     },
     {
@@ -241,10 +1521,10 @@
     {
       "id": 3114299983,
       "number": 880,
-      "state": "open",
+      "state": "closed",
       "title": "fix: add dependence version of zenoh-cpp-vendor",
       "created_at": "2025-12-18T15:59:41Z",
-      "closed_at": null,
+      "closed_at": "2026-07-22T08:45:18Z",
       "merged_at": null,
       "user": "YuanYuYuan"
     },
